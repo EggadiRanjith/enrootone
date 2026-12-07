@@ -1,15 +1,15 @@
 (() => {
   const STORAGE_KEYS = {
-    seen: 'terviq_seen_v5',
-    queue: 'terviq_queue_v5',
-    relay: 'terviq_relay_url',
-    retention: 'terviq_retention_hours',
-    includeEnglish: 'terviq_include_en'
+    seen: 'enrootone_seen_v5',
+    queue: 'enrootone_queue_v5',
+    relay: 'enrootone_relay_url',
+    retention: 'enrootone_retention_hours',
+    includeEnglish: 'enrootone_include_en'
   };
 
   // Clear legacy cache versions once so old cards rebuild with spacious capacity pagination
   try {
-    ['terviq_seen_v1', 'terviq_queue_v1', 'terviq_seen_v2', 'terviq_queue_v2', 'terviq_seen_v3', 'terviq_queue_v3', 'terviq_seen_v4', 'terviq_queue_v4']
+    ['terviq_seen_v1', 'terviq_queue_v1', 'terviq_seen_v2', 'terviq_queue_v2', 'terviq_seen_v3', 'terviq_queue_v3', 'terviq_seen_v4', 'terviq_queue_v4', 'terviq_seen_v5', 'terviq_queue_v5']
       .forEach(k => localStorage.removeItem(k));
   } catch (_) {}
 
@@ -441,7 +441,8 @@
         continue;
       }
 
-      const region = window.TERVIQ_MATCHER.detectRegion(story);
+      const matcher = window.ENROOTONE_MATCHER || window.TERVIQ_MATCHER;
+      const region = matcher.detectRegion(story);
       if (region.code === 'andhra-pradesh') {
         if (apPicked.length >= perRegionLimit) continue;
         apPicked.push(story);
@@ -461,14 +462,16 @@
     for (let i = 0; i < freshStories.length; i += CONCURRENCY) {
       const batch = freshStories.slice(i, i + CONCURRENCY);
       const results = await Promise.all(batch.map(async story => {
-        const media = await window.TERVIQ_MEDIA.resolveStoryImage(story, relayUrl);
-        const preset = window.TERVIQ_MATCHER.pickPreset(story, registry, Boolean(media.imageUrl));
-        const cardData = window.TERVIQ_MATCHER.buildCardDataForStory(story, media);
+        const mediaApi = window.ENROOTONE_MEDIA || window.TERVIQ_MEDIA;
+        const matcher = window.ENROOTONE_MATCHER || window.TERVIQ_MATCHER;
+        const media = await mediaApi.resolveStoryImage(story, relayUrl);
+        const preset = matcher.pickPreset(story, registry, Boolean(media.imageUrl));
+        const cardData = matcher.buildCardDataForStory(story, media);
         seen[story.id] = now;
         return {
           id: story.id,
           collectedAt: now,
-          region: window.TERVIQ_MATCHER.detectRegion(story),
+          region: matcher.detectRegion(story),
           story,
           media,
           presetId: preset.id,
@@ -509,7 +512,7 @@
     return next;
   }
 
-  window.TERVIQ_NEWS = {
+  window.ENROOTONE_NEWS = {
     collectLatestNews,
     getCachedQueue,
     removeQueueItem,
@@ -524,4 +527,5 @@
     setRelayUrl,
     getStorageStats
   };
+  window.TERVIQ_NEWS = window.ENROOTONE_NEWS;
 })();

@@ -5,10 +5,10 @@
   "type": "module",
   "description": "Zero-touch headless renderer, Lean OpenAI/Gemini Polish, and Instagram/Facebook auto-publisher for EnrootOne",
   "scripts": {
-    "dry-run": "node autopost.mjs --dry-run",
-    "post": "node autopost.mjs",
-    "inspect": "node inspect.mjs",
-    "test": "node test_automation.mjs"
+    "dry-run": "node scripts/autopost.mjs --dry-run",
+    "post": "node scripts/autopost.mjs",
+    "inspect": "node scripts/inspect.mjs",
+    "test": "node scripts/test_automation.mjs"
   },
   "dependencies": {
     "playwright": "^1.52.0"

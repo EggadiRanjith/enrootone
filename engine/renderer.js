@@ -1974,7 +1974,7 @@
     return { open, addSlide, downloadAll, setData, close, getData: () => data, getCurrent: () => currentTpl };
   }
 
-  window.PRESSROOM_ENGINE = {
+  window.ENROOTONE_ENGINE = {
     W,
     H,
     LIMITS,
@@ -1989,4 +1989,5 @@
     downloadCarouselZip,
     createCarouselController
   };
+  window.PRESSROOM_ENGINE = window.ENROOTONE_ENGINE;
 })();

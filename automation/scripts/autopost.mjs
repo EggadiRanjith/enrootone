@@ -10,22 +10,23 @@ import {
   rankStoriesByImportance,
   resolveStoryMediaNode,
   saveState
-} from './collect.mjs';
-import { polishStoryWithSafeAI } from './ai_polish.mjs';
-import { createBatchRenderer, removeDirSafe } from './render_carousel.mjs';
-import { destroyCloudinaryAssets, isCloudinaryConfigured, uploadTempPngsToCloudinary } from './storage_host.mjs';
-import { publishFacebookCarousel, publishInstagramCarousel, verifyMetaAccessToken } from './meta_publisher.mjs';
+} from '../lib/collect.mjs';
+import { polishStoryWithSafeAI } from '../lib/ai_polish.mjs';
+import { createBatchRenderer, removeDirSafe } from '../lib/render_carousel.mjs';
+import { destroyCloudinaryAssets, isCloudinaryConfigured, uploadTempPngsToCloudinary } from '../lib/storage_host.mjs';
+import { publishFacebookCarousel, publishInstagramCarousel, verifyMetaAccessToken } from '../lib/meta_publisher.mjs';
 import {
   loadPendingQueue,
   notifyTelegramApproval,
   runQualityGate,
   savePendingQueue,
   shouldHoldForHumanApproval
-} from './gatekeeper.mjs';
+} from '../lib/gatekeeper.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = path.resolve(__dirname, '..');
-const OUT_ROOT = path.join(__dirname, 'out');
+const AUTOMATION_ROOT = path.resolve(__dirname, '..');
+const REPO_ROOT = path.resolve(AUTOMATION_ROOT, '..');
+const OUT_ROOT = path.join(AUTOMATION_ROOT, 'out');
 
 async function loadLocalEnvIfPresent(envPath) {
   try {
@@ -202,11 +203,11 @@ async function publishItemWithChecks({
 }
 
 async function run() {
-  await loadLocalEnvIfPresent(path.join(__dirname, '.env'));
+  await loadLocalEnvIfPresent(path.join(AUTOMATION_ROOT, '.env'));
   const flags = parseFlags(process.argv.slice(2));
-  const channel = await loadChannelConfig(__dirname, flags.channelId);
-  const statePath = path.join(__dirname, 'state', `${channel.id}.json`);
-  const pendingPath = path.join(__dirname, 'pending', `${channel.id}.json`);
+  const channel = await loadChannelConfig(REPO_ROOT, flags.channelId);
+  const statePath = path.join(REPO_ROOT, 'data', 'state', `${channel.id}.json`);
+  const pendingPath = path.join(REPO_ROOT, 'data', 'pending', `${channel.id}.json`);
   const outChannelRoot = path.join(OUT_ROOT, channel.id);
 
   const includeEnglish = process.env.INCLUDE_ENGLISH !== 'false';

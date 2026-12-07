@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { decodeHtmlEntities, extractArticleFromHtml, extractHtmlTextAndMedia, filterFreshCandidates, getImageDimensions, isSimilarTitle, loadChannelConfig, parseFeedTimestamp, parseRssXmlString, pickBalancedBatch, rankStoriesByImportance } from './collect.mjs';
-import { buildLeanPolishPrompt, classifyTonePolicy, loadBrowserMatcherContext, parseStrictOrFencedJson, polishStoryWithSafeAI, selectAiProviders, validatePolishedCandidate } from './ai_polish.mjs';
-import { runQualityGate, shouldHoldForHumanApproval } from './gatekeeper.mjs';
-import { verifyMetaAccessToken } from './meta_publisher.mjs';
+import { decodeHtmlEntities, extractArticleFromHtml, extractHtmlTextAndMedia, filterFreshCandidates, getImageDimensions, isSimilarTitle, loadChannelConfig, loadChannelRegistry, parseFeedTimestamp, parseRssXmlString, pickBalancedBatch, rankStoriesByImportance } from '../lib/collect.mjs';
+import { buildLeanPolishPrompt, classifyTonePolicy, loadBrowserMatcherContext, parseStrictOrFencedJson, polishStoryWithSafeAI, selectAiProviders, validatePolishedCandidate } from '../lib/ai_polish.mjs';
+import { runQualityGate, shouldHoldForHumanApproval } from '../lib/gatekeeper.mjs';
+import { verifyMetaAccessToken } from '../lib/meta_publisher.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = path.resolve(__dirname, '..');
+const REPO_ROOT = path.resolve(__dirname, '../..');
 
 // 1. Test double-escaped ABP Desam HTML unwrapping & image exclusion
 const sampleXml = `
@@ -197,14 +197,21 @@ assert.equal(
   'Must never merge unrelated English and Telugu headlines sharing only year token'
 );
 
-// 6. Verify all 4 EnrootOne channels load and localize badges/tags without TS/AP leak
-const [tsapCfg, indiaCfg, usaCfg, worldCfg] = await Promise.all([
-  loadChannelConfig(path.join(REPO_ROOT, 'automation'), 'ts-ap'),
-  loadChannelConfig(path.join(REPO_ROOT, 'automation'), 'india'),
-  loadChannelConfig(path.join(REPO_ROOT, 'automation'), 'usa'),
-  loadChannelConfig(path.join(REPO_ROOT, 'automation'), 'world')
+// 6. Verify channels registry + all 4 EnrootOne channels load and localize badges/tags without TS/AP leak
+const registry = await loadChannelRegistry(REPO_ROOT);
+assert.deepEqual(registry.activeChannels, ['ts-ap', 'india', 'usa', 'world']);
+assert.ok(registry.futureNiches.includes('finance') && registry.futureNiches.includes('health'));
+
+const [tsapCfg, indiaCfg, usaCfg, worldCfg, financeBlueprint] = await Promise.all([
+  loadChannelConfig(REPO_ROOT, 'ts-ap'),
+  loadChannelConfig(REPO_ROOT, 'india'),
+  loadChannelConfig(REPO_ROOT, 'usa'),
+  loadChannelConfig(REPO_ROOT, 'world'),
+  loadChannelConfig(REPO_ROOT, '_template.niche')
 ]);
 assert.ok(tsapCfg.feeds.length >= 6 && indiaCfg.feeds.length >= 4 && usaCfg.feeds.length >= 4 && worldCfg.feeds.length >= 4);
+assert.equal(financeBlueprint.postingBrand, 'enrootone.finance.news');
+assert.ok(financeBlueprint.extraAiRule.includes('NEVER give personalized'));
 
 const usaPolished = await polishStoryWithSafeAI(
   {
@@ -293,6 +300,23 @@ const cleanLongCard = M.buildCardDataForStory({
 }, {}, indiaCfg);
 assert.ok(!cleanLongCard.headline.endsWith('…'), `Headline should trim at clause cleanly, got: ${cleanLongCard.headline}`);
 assert.ok(!cleanLongCard.slides[0].body.startsWith(cleanLongCard.summary), 'Slide 2 should continue story rather than repeating Cover summary');
+
+// 6f. Future Niche Blueprint check: finance prefers data/editorial templates & forwards custom extraAiRule into prompt
+const finPrompt = buildLeanPolishPrompt({
+  story: {
+    title: 'RBI holds repo rate steady at 6.5 percent amid steady GDP outlook',
+    publisher: 'Mint',
+    rssParagraphs: ['The Reserve Bank of India kept the repo rate unchanged for household EMIs and bank lending.']
+  },
+  region: { code: 'banking', label: 'RBI & BANKING' },
+  tone: { mode: 'CLEAR_EDITORIAL', guidance: 'Clear neutral explanation' },
+  channel: financeBlueprint
+});
+assert.ok(finPrompt.includes('NEVER give personalized buy/sell investment or stock tips'), 'Channel extraAiRule must enter AI prompt');
+const finMatchWithPhoto = M.explainPresetMatch({ title: 'RBI holds repo rate steady', snippet: 'Bank lending rates steady.' }, T, true, financeBlueprint);
+assert.ok(financeBlueprint.preferredTemplates.includes(finMatchWithPhoto.preset.id), `Finance niche should prefer preferredTemplates when photo exists, got ${finMatchWithPhoto.preset.id}`);
+const finMatchNoPhoto = M.explainPresetMatch({ title: 'RBI holds repo rate steady', snippet: 'Bank lending rates steady.' }, T, false, financeBlueprint);
+assert.ok(financeBlueprint.preferredTextFirst.includes(finMatchNoPhoto.preset.id), `Finance niche should prefer preferredTextFirst without photo, got ${finMatchNoPhoto.preset.id}`);
 
 // 6c. Test Gatekeeper blocks sparse slides (<300 chars) so empty-space cards are never posted
 const sparseGate = runQualityGate({

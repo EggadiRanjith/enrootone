@@ -5,18 +5,19 @@ import {
   collectUnseenStories,
   enrichStoryFromArticlePage,
   loadChannelConfig,
+  loadChannelRegistry,
   loadState,
   rankStoriesByImportance,
   resolveStoryMediaNode
-} from './collect.mjs';
-import { loadBrowserMatcherContext } from './ai_polish.mjs';
-import { createBatchRenderer } from './render_carousel.mjs';
-import { runQualityGate } from './gatekeeper.mjs';
+} from '../lib/collect.mjs';
+import { loadBrowserMatcherContext } from '../lib/ai_polish.mjs';
+import { createBatchRenderer } from '../lib/render_carousel.mjs';
+import { runQualityGate } from '../lib/gatekeeper.mjs';
 import { resolveChannelCredentials } from './autopost.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = path.resolve(__dirname, '..');
-const CHANNELS = ['ts-ap', 'india', 'usa', 'world'];
+const AUTOMATION_ROOT = path.resolve(__dirname, '..');
+const REPO_ROOT = path.resolve(AUTOMATION_ROOT, '..');
 
 async function loadLocalEnv(envPath) {
   try {
@@ -51,9 +52,13 @@ function parseArgs(argv) {
 }
 
 async function main() {
-  await loadLocalEnv(path.join(__dirname, '.env'));
+  await loadLocalEnv(path.join(AUTOMATION_ROOT, '.env'));
   const opts = parseArgs(process.argv.slice(2));
-  const targetChannels = opts.channel === 'all' ? CHANNELS : [opts.channel];
+  const registry = await loadChannelRegistry(REPO_ROOT);
+  const activeChannels = Array.isArray(registry.activeChannels) && registry.activeChannels.length
+    ? registry.activeChannels
+    : ['ts-ap', 'india', 'usa', 'world'];
+  const targetChannels = opts.channel === 'all' ? activeChannels : [opts.channel];
   const { MATCHER, TEMPLATES } = await loadBrowserMatcherContext(REPO_ROOT);
 
   console.log('=== EnrootOne Automation & Template Diagnostic ===');
@@ -65,11 +70,11 @@ async function main() {
 
   try {
     for (const chId of targetChannels) {
-      const ch = await loadChannelConfig(__dirname, chId);
-      const state = await loadState(path.join(__dirname, 'state', `${ch.id}.json`), 168);
+      const ch = await loadChannelConfig(REPO_ROOT, chId);
+      const state = await loadState(path.join(REPO_ROOT, 'data', 'state', `${ch.id}.json`), 168);
       let pending = [];
       try {
-        pending = JSON.parse(await fs.readFile(path.join(__dirname, 'pending', `${ch.id}.json`), 'utf8'));
+        pending = JSON.parse(await fs.readFile(path.join(REPO_ROOT, 'data', 'pending', `${ch.id}.json`), 'utf8'));
       } catch (_) {}
 
       const creds = resolveChannelCredentials(ch);
@@ -155,7 +160,7 @@ async function main() {
     }
 
     if (opts.save) {
-      const outPath = path.join(__dirname, 'out', 'inspect-report.json');
+      const outPath = path.join(AUTOMATION_ROOT, 'out', 'inspect-report.json');
       await fs.mkdir(path.dirname(outPath), { recursive: true });
       await fs.writeFile(outPath, JSON.stringify(report, null, 2) + '\n', 'utf8');
       console.log(`\nSaved live inspection report -> ${outPath}`);

@@ -16,7 +16,7 @@
   function loadPreset(id) {
     return new Promise((resolve, reject) => {
       const s = document.createElement('script');
-      s.src = `templates/presets/${id}.js`;
+      s.src = `engine/presets/${id}.js`;
       s.onload = () => resolve(window.PRESSROOM_ACTIVE_TEMPLATE);
       s.onerror = () => reject(new Error(`Preset "${id}" not found.`));
       document.head.appendChild(s);
@@ -29,8 +29,9 @@
   const dlAll = document.getElementById('download-all');
   if (dlAll) dlAll.addEventListener('click', () => carousel.downloadAll());
 
-  window.TERVIQ_SET_DATA = nextInput => carousel.setData(nextInput);
-  window.PRESSROOM_SET_DATA = window.TERVIQ_SET_DATA;
+  window.ENROOTONE_SET_DATA = nextInput => carousel.setData(nextInput);
+  window.TERVIQ_SET_DATA = window.ENROOTONE_SET_DATA;
+  window.PRESSROOM_SET_DATA = window.ENROOTONE_SET_DATA;
 
   async function init() {
     if (document.fonts?.load) {
@@ -44,7 +45,7 @@
       const tpl = await loadPreset(safeId);
       document.title = `${tpl.number} · ${tpl.name} | EnrootOne`;
       const scriptTagEl = document.getElementById('preset-path');
-      if (scriptTagEl) scriptTagEl.textContent = `templates/presets/${safeId}.js`;
+      if (scriptTagEl) scriptTagEl.textContent = `engine/presets/${safeId}.js`;
       carousel.open(tpl);
     } catch (err) {
       const status = document.getElementById('studio-status');

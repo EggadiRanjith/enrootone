@@ -8,7 +8,13 @@ const ENGAGING_RE = /\b(scheme|welfare|scholarship|metro|inaugurat|launch|festiv
 const OPENAI_DEFAULT_MODEL = 'gpt-4o-mini';
 const GEMINI_DEFAULT_MODEL = 'gemini-2.5-flash';
 
-export function classifyTonePolicy(story) {
+export function classifyTonePolicy(story, channel = null) {
+  if (channel?.toneOverride === 'STRICT_FACTUAL') {
+    return {
+      mode: 'STRICT_FACTUAL',
+      guidance: 'Strict dignified newsroom accuracy. Zero exaggeration, zero miracle claims or unverified advice.'
+    };
+  }
   const text = `${story.title || ''} ${story.snippet || ''}`;
   if (SENSITIVE_RE.test(text)) {
     return {
@@ -38,16 +44,16 @@ export async function loadBrowserMatcherContext(repoRoot) {
   };
   vm.createContext(ctx);
   for (const rel of [
-    'templates/registry.js',
-    'templates/core/engine.js',
-    'templates/core/matcher.js'
+    'engine/registry.js',
+    'engine/renderer.js',
+    'engine/matcher.js'
   ]) {
     const code = await fs.readFile(path.join(repoRoot, rel), 'utf8');
     vm.runInContext(code, ctx, { filename: rel });
   }
   return {
-    ENGINE: ctx.window.PRESSROOM_ENGINE,
-    MATCHER: ctx.window.TERVIQ_MATCHER,
+    ENGINE: ctx.window.ENROOTONE_ENGINE || ctx.window.PRESSROOM_ENGINE,
+    MATCHER: ctx.window.ENROOTONE_MATCHER || ctx.window.TERVIQ_MATCHER,
     TEMPLATES: ctx.window.PRESSROOM_TEMPLATES
   };
 }
@@ -162,6 +168,7 @@ export function buildLeanPolishPrompt({ story, region, tone, channel = null }) {
   return [
     `Role: Senior social news editor for ${editorBrand}.`,
     `Tone [${tone.mode}]: ${tone.guidance}`,
+    ...(channel?.extraAiRule ? [`Domain rule: ${channel.extraAiRule}`] : []),
     `Language: ${isTeluguStory ? 'Crisp natural journalistic Telugu' : 'Crisp engaging editorial English'}.`,
     'Rules: Use ONLY verified facts/numbers below. Zero hallucinated stats or hashtags.',
     'Write engaging, complete editorial prose for each slide (420-700 chars per slide, NEVER short fragments or empty space). Add slide 2 only if total facts support 2 rich full slides.',
@@ -268,11 +275,11 @@ export function selectAiProviders() {
 export async function polishStoryWithSafeAI(story, media, repoRoot, channel = null) {
   const { ENGINE, MATCHER, TEMPLATES } = await loadBrowserMatcherContext(repoRoot);
   const validPresetIds = TEMPLATES.map(t => t.id);
-  const basePreset = MATCHER.pickPreset(story, TEMPLATES, Boolean(media.imageUrl));
+  const basePreset = MATCHER.pickPreset(story, TEMPLATES, Boolean(media.imageUrl), channel);
   const baseCardData = MATCHER.buildCardDataForStory(story, media, channel);
   const region = MATCHER.detectRegion(story, channel);
   const fallbackCaption = buildDeterministicCaption(story, baseCardData, region, channel);
-  const tone = classifyTonePolicy(story);
+  const tone = classifyTonePolicy(story, channel);
 
   if (process.env.AI_SKIP_SENSITIVE === 'true' && tone.mode === 'STRICT_FACTUAL') {
     return {

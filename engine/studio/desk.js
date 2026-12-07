@@ -1,6 +1,6 @@
 (() => {
-  const ENGINE = window.PRESSROOM_ENGINE;
-  const NEWS = window.TERVIQ_NEWS;
+  const ENGINE = window.ENROOTONE_ENGINE || window.PRESSROOM_ENGINE;
+  const NEWS = window.ENROOTONE_NEWS || window.TERVIQ_NEWS;
   const registry = window.PRESSROOM_TEMPLATES || [];
 
   const gridEl = document.getElementById('desk-grid');
@@ -83,8 +83,9 @@
 
     for (const item of filtered) {
       // Upgrade older cached queue items that predate the Full Story carousel structure
-      if (!item.cardData?.slides?.some(s => s.type === 'full-story') && window.TERVIQ_MATCHER) {
-        item.cardData = window.TERVIQ_MATCHER.buildCardDataForStory(item.story, item.media || {});
+      const matcher = window.ENROOTONE_MATCHER || window.TERVIQ_MATCHER;
+      if (!item.cardData?.slides?.some(s => s.type === 'full-story') && matcher) {
+        item.cardData = matcher.buildCardDataForStory(item.story, item.media || {});
         NEWS.updateQueueItem(item);
       }
       let tpl = registry.find(p => p.id === item.presetId) || registry[0];

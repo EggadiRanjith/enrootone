@@ -1,17 +1,17 @@
 # EnrootOne — Zero-Touch Instagram & Facebook Auto-Poster
 
-This folder runs your exact editorial design engine (`templates/core/engine.js`, `matcher.js`, and 18 flagship templates) headlessly on a free **GitHub Actions** schedule (`every 2 hours`), so your static website can stay hosted on Google Studio while fresh TS & AP carousels post automatically.
+This folder runs your exact editorial design engine (`engine/renderer.js`, `engine/matcher.js`, and 18 flagship templates) headlessly on a free **GitHub Actions** schedule (`every 2 hours`), so your static website can stay hosted on GitHub Pages / Google Studio while fresh carousels run automatically across active verticals (`channels/registry.json`).
 
 ---
 
 ## How the Pipeline Works
 
-1. **Fetch & Cross-Run Deduplicate (`collect.mjs`)**: Pulls full-text TS & AP RSS feeds (ABP Desam, 10TV Telugu, Namasthe Telangana, Government of Telangana, Telangana Today, Hans India), drops stale items older than `36h` (`MAX_STORY_AGE_HOURS`), strips multi-escaped HTML, deduplicates against both previous runs (`state.seen`, `state.published`, `pending.json`, capped retries) and `>= 82%` similar cross-outlet titles, and filters out tiny low-res photos (`< 10 KB` or `< 360px` wide).
-2. **Lean OpenAI / Gemini Polish + Fact Guard (`ai_polish.mjs`)**:
+1. **Fetch & Cross-Run Deduplicate (`automation/lib/collect.mjs`)**: Pulls full-text RSS feeds configured in `channels/<id>.json`, drops stale items older than `36h` (`MAX_STORY_AGE_HOURS`), strips multi-escaped HTML, deduplicates against both previous runs (`data/state/<id>.json`, `data/pending/<id>.json`, capped retries) and cross-outlet similar titles, and filters out tiny or unsuitable photos.
+2. **Lean OpenAI / Gemini Polish + Fact Guard (`automation/lib/ai_polish.mjs`)**:
    - **Optional** (`OPENAI_API_KEY` with `gpt-4o-mini` by default, and/or `GEMINI_API_KEY` as fallback).
    - **Minimal Token Design (~400–550 tokens/post):** AI only generates the cover `headline`, cover `summary`, and `socialCaption` (`max_tokens: 260`), keeping Slides 2–N rendered from full verified RSS paragraphs via `matcher.js` so internal story pages never bloat cost or hallucinate.
    - Uses beat-aware tone gating (`STRICT_FACTUAL` vs `ENGAGING_HUMAN` vs `CLEAR_EDITORIAL`) and verifies all multi-digit numbers match the RSS source cleanly. Optional `AI_SKIP_SENSITIVE=true` spends `0` tokens on accident/crime beats. If AI hits quota or hallucinates a figure, falls back seamlessly to non-AI `matcher.js`.
-3. **Pre-Publish Gatekeeper & Failure Checks (`gatekeeper.mjs`, `autopost.mjs`)**:
+3. **Pre-Publish Gatekeeper & Failure Checks (`automation/lib/gatekeeper.mjs`, `automation/scripts/autopost.mjs`)**:
    - **Mandatory Quality & PNG Gate:** Every run validates zero leaked HTML tags (`<p`, `<a`, `href=`), zero placeholder text, valid `>= 2` slide structure with Credits strictly on the final slide, blocked keyword filter (`GATE_BLOCK_WORDS`), and real PNG header/size verification (`>= 15 KB`) before uploading anything.
    - **Approval Gate Options:**
      - `REQUIRE_APPROVAL=true`: Holds every verified post in `pending.json` (and optionally sends a Telegram preview alert) until you approve it (`--approve=<story_id>` or GitHub Actions `approve_id` input).
@@ -44,7 +44,7 @@ Go to **GitHub Repo → Settings → Secrets and variables → Actions → New r
 cd automation
 npm install
 npx playwright install chromium
-node autopost.mjs --dry-run
+node scripts/autopost.mjs --dry-run
 ```
 
 Generated PNG slides + `caption.txt` for inspection are saved under `automation/out/<story_id>/` (gitignored).

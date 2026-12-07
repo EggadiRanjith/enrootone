@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="templates.css">
+  <link rel="stylesheet" href="styles/site.css">
+  <link rel="stylesheet" href="styles/studio.css">
 </head>
 <body class="gallery-page">
   <header class="header">
@@ -26,7 +26,7 @@
       <div>
         <span class="eyebrow"><i></i> 18 EDITORIAL POSTURES · MODULAR TEMPLATES</span>
         <h1>18 flagship editions.<br><em>Pick one or use alone.</em></h1>
-        <p>Pass your image URL and card copy via URL query parameters or <code>window.ENROOTONE_INPUT</code>. Each template enforces strict character limits, lives in its own file under <code>templates/presets/</code>, and expands into a downloadable carousel when selected.</p>
+        <p>Pass your image URL and card copy via URL query parameters or <code>window.ENROOTONE_INPUT</code>. Each template enforces strict character limits, lives in its own file under <code>engine/presets/</code>, and expands into a downloadable carousel when selected.</p>
       </div>
       <aside class="format-note">
         <b>STORY &amp; CAROUSEL</b>
@@ -83,8 +83,8 @@
     </footer>
   </main>
 
-  <script src="templates/core/engine.js" defer></script>
-  <script src="templates/registry.js" defer></script>
-  <script src="templates/gallery.js" defer></script>
+  <script src="engine/renderer.js" defer></script>
+  <script src="engine/registry.js" defer></script>
+  <script src="engine/studio/gallery.js" defer></script>
 </body>
 </html>

@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="templates.css">
+  <link rel="stylesheet" href="styles/site.css">
+  <link rel="stylesheet" href="styles/studio.css">
 </head>
 <body class="gallery-page">
   <header class="header">
@@ -22,7 +22,7 @@
     <section class="solo-banner">
       <div>
         <span class="eyebrow"><i></i> STANDALONE SINGLE TEMPLATE</span>
-        <p class="solo-note">Loaded independently from <code id="preset-path">templates/presets/post-001.js</code>. Pass <code>?id=post-001</code> plus <code>&amp;imageUrl=...&amp;headline=...</code> or set <code>window.ENROOTONE_INPUT</code>.</p>
+        <p class="solo-note">Loaded independently from <code id="preset-path">engine/presets/post-001.js</code>. Pass <code>?id=post-001</code> plus <code>&amp;imageUrl=...&amp;headline=...</code> or set <code>window.ENROOTONE_INPUT</code>.</p>
       </div>
     </section>
 
@@ -60,7 +60,7 @@
     </footer>
   </main>
 
-  <script src="templates/core/engine.js" defer></script>
-  <script src="templates/single.js" defer></script>
+  <script src="engine/renderer.js" defer></script>
+  <script src="engine/studio/single.js" defer></script>
 </body>
 </html>

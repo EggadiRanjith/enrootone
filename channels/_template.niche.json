@@ -1,0 +1,33 @@
+{
+  "id": "finance",
+  "category": "niche",
+  "envPrefix": "FINANCE",
+  "postingBrand": "enrootone.finance.news",
+  "brandSuffix": "finance.news",
+  "brandName": "enrootone.finance.news",
+  "brandBadge": "ENROOTONE.FINANCE.NEWS",
+  "brandHandle": "@enrootone.finance.news",
+  "sourceFallback": "ENROOTONE.FINANCE.NEWS",
+  "accentHex": "#c2410c",
+  "defaultRegion": { "code": "finance", "label": "PERSONAL FINANCE" },
+  "preferredTemplates": ["post-016", "post-010", "post-009", "post-008"],
+  "preferredTextFirst": ["post-010", "post-008", "post-009"],
+  "toneOverride": "CLEAR_EDITORIAL",
+  "extraAiRule": "Finance neutrality rule: explain verified numbers, RBI/Fed rates, tax/budget rules, and citizen financial impact accurately. NEVER give personalized buy/sell investment or stock tips.",
+  "regionRules": [
+    { "code": "markets", "label": "MARKETS", "terms": ["sensex", "nifty", "nasdaq", "s&p 500", "stock", "ipo", "equity", "sebi"] },
+    { "code": "banking", "label": "RBI & BANKING", "terms": ["rbi", "repo rate", "loan", "emi", "interest rate", "upi", "bank", "credit card"] },
+    { "code": "tax", "label": "TAX & BUDGET", "terms": ["income tax", "gst", "itr", "pension", "epfo", "nps", "budget", "mutual fund"] }
+  ],
+  "balancedRegions": false,
+  "includeEnglish": true,
+  "baseHashtags": ["#Finance", "#PersonalFinance", "#EnrootOne"],
+  "topicTags": [
+    { "pattern": "\\b(?:sensex|nifty|ipo|stock|equity|sebi)\\b", "tag": "#StockMarket" },
+    { "pattern": "\\b(?:rbi|repo|loan|emi|upi|bank)\\b", "tag": "#Banking" },
+    { "pattern": "\\b(?:tax|gst|itr|mutual fund|sip|nps|epfo)\\b", "tag": "#Wealth" }
+  ],
+  "feeds": [
+    { "id": "example-feed", "regionHint": "finance", "publisher": "Financial Desk", "rssUrl": "https://example.com/rss.xml" }
+  ]
+}

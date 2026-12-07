@@ -155,9 +155,14 @@
     return len > 0 ? h % len : 0;
   }
 
-  function explainPresetMatch(story, registry, hasPhoto) {
+  function explainPresetMatch(story, registry, hasPhoto, channel = null) {
     const haystack = `${story.title || ''} ${story.snippet || ''}`.toLowerCase();
-    const textOnlyPool = TEXT_FIRST_PRESET_IDS.map(id => registry.find(p => p.id === id)).filter(Boolean);
+    const prefTextIds = Array.isArray(channel?.preferredTextFirst) && channel.preferredTextFirst.length
+      ? channel.preferredTextFirst.filter(id => TEXT_FIRST_PRESET_IDS.includes(id))
+      : TEXT_FIRST_PRESET_IDS;
+    const textOnlyPool = (prefTextIds.length ? prefTextIds : TEXT_FIRST_PRESET_IDS)
+      .map(id => registry.find(p => p.id === id))
+      .filter(Boolean);
     const seed = story.title || story.link || '';
 
     const pickFrom = (ids, matchedRule) => {
@@ -172,7 +177,7 @@
     };
 
     if (story.sourceType === 'official_government_release') {
-      if (!hasPhoto) return pickFrom(['post-009', 'post-008', 'post-010'], 'official_government_release');
+      if (!hasPhoto) return pickFrom(prefTextIds, 'official_government_release');
       if (/inaugurat|foundation stone|launch|metro|highway|bridge/.test(haystack)) {
         return pickFrom(['post-005'], 'official:launch');
       }
@@ -194,6 +199,10 @@
       }
     }
 
+    if (hasPhoto && Array.isArray(channel?.preferredTemplates) && channel.preferredTemplates.length) {
+      return pickFrom(channel.preferredTemplates, `niche:${channel.id}`);
+    }
+
     if (hasPhoto) {
       const preset = registry.find(p => p.id === 'post-004') || registry[0];
       return { preset, reason: 'default:photo-briefing' };
@@ -202,8 +211,8 @@
     return { preset, reason: 'default:text-first' };
   }
 
-  function pickPreset(story, registry, hasPhoto) {
-    return explainPresetMatch(story, registry, hasPhoto).preset;
+  function pickPreset(story, registry, hasPhoto, channel = null) {
+    return explainPresetMatch(story, registry, hasPhoto, channel).preset;
   }
 
   function splitIntoSentences(text) {
@@ -456,7 +465,7 @@
     });
   }
 
-  window.TERVIQ_MATCHER = {
+  window.ENROOTONE_MATCHER = {
     cleanHeadline,
     fitCleanHeadline,
     fitCompleteSentences,
@@ -468,4 +477,5 @@
     hasTopicTerm,
     buildCardDataForStory
   };
+  window.TERVIQ_MATCHER = window.ENROOTONE_MATCHER;
 })();

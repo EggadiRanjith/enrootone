@@ -175,11 +175,12 @@
     if (closeBtn) closeBtn.addEventListener('click', () => carousel.close());
   }
 
-  window.TERVIQ_SET_DATA = async nextInput => {
+  window.ENROOTONE_SET_DATA = async nextInput => {
     carousel.setData(nextInput);
     await refreshGalleryCanvases();
   };
-  window.PRESSROOM_SET_DATA = window.TERVIQ_SET_DATA;
+  window.TERVIQ_SET_DATA = window.ENROOTONE_SET_DATA;
+  window.PRESSROOM_SET_DATA = window.ENROOTONE_SET_DATA;
 
   async function init() {
     if (document.fonts?.load) {

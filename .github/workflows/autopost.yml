@@ -7,22 +7,16 @@ on:
   workflow_dispatch:
     inputs:
       channel:
-        description: "Channel to run (ts-ap, india, usa, world, or all)"
+        description: "Channel ID from channels/registry.json (e.g. ts-ap, india, usa, world) or all"
         required: true
-        type: choice
+        type: string
         default: "all"
-        options:
-          - all
-          - ts-ap
-          - india
-          - usa
-          - world
       dry_run:
         description: "Test fetch + AI Polish + PNG render + Gatekeeper without publishing"
         required: false
         default: "false"
       approve_id:
-        description: "Story ID from pending/<channel>.json to approve & publish now (optional)"
+        description: "Story ID from data/pending/<channel>.json to approve & publish now (optional)"
         required: false
         default: ""
 
@@ -34,41 +28,39 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      channels: ${{ steps.load.outputs.channels }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: load
+        run: |
+          CHANNELS=$(node -e "const fs=require('fs');const reg=JSON.parse(fs.readFileSync('channels/registry.json','utf8'));const req='${{ github.event.inputs.channel || 'all' }}';const list=req==='all'?reg.activeChannels:[req];console.log(JSON.stringify(list));")
+          echo "channels=$CHANNELS" >> "$GITHUB_OUTPUT"
+
   autopost:
+    needs: prepare
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       max-parallel: 1
       matrix:
-        channel: ["ts-ap", "india", "usa", "world"]
+        channel: ${{ fromJson(needs.prepare.outputs.channels) }}
     steps:
-      - name: Check if selected channel applies
-        id: filter
-        run: |
-          SELECTED="${{ github.event.inputs.channel || 'all' }}"
-          if [ "$SELECTED" = "all" ] || [ "$SELECTED" = "${{ matrix.channel }}" ]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Checkout repository
-        if: steps.filter.outputs.run == 'true'
         uses: actions/checkout@v4
 
       - name: Setup Node.js
-        if: steps.filter.outputs.run == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
       - name: Install automation dependencies
-        if: steps.filter.outputs.run == 'true'
         working-directory: automation
         run: npm install --no-audit --no-fund
 
       - name: Install Playwright Chromium & Telugu fonts
-        if: steps.filter.outputs.run == 'true'
         working-directory: automation
         run: |
           sudo apt-get update
@@ -76,7 +68,6 @@ jobs:
           npx playwright install chromium
 
       - name: Run EnrootOne Auto-Publisher (${{ matrix.channel }})
-        if: steps.filter.outputs.run == 'true'
         working-directory: automation
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -119,17 +110,17 @@ jobs:
           APPROVE_ID: ${{ github.event.inputs.approve_id }}
         run: |
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            node autopost.mjs --channel=${{ matrix.channel }} --dry-run
+            node scripts/autopost.mjs --channel=${{ matrix.channel }} --dry-run
           else
-            node autopost.mjs --channel=${{ matrix.channel }}
+            node scripts/autopost.mjs --channel=${{ matrix.channel }}
           fi
 
       - name: Commit ledger and pending queue (${{ matrix.channel }})
-        if: always() && steps.filter.outputs.run == 'true' && github.event.inputs.dry_run != 'true'
+        if: always() && github.event.inputs.dry_run != 'true'
         run: |
           git config user.name "enrootone-autopost-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add automation/state automation/pending
+          git add data/state data/pending
           if ! git diff --cached --quiet; then
             git commit -m "chore(automation): update ${{ matrix.channel }} ledger [skip ci]"
             git pull --rebase --autostash

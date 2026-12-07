@@ -1,8 +1,8 @@
 (() => {
-  const ENGINE = window.PRESSROOM_ENGINE;
-  const MATCHER = window.TERVIQ_MATCHER;
+  const ENGINE = window.ENROOTONE_ENGINE || window.PRESSROOM_ENGINE;
+  const MATCHER = window.ENROOTONE_MATCHER || window.TERVIQ_MATCHER;
   const TEMPLATES = window.PRESSROOM_TEMPLATES || [];
-  const CHANNELS = ['ts-ap', 'india', 'usa', 'world'];
+  let activeChannels = ['ts-ap', 'india', 'usa', 'world'];
   const TEXT_FIRST_SET = new Set(MATCHER?.TEXT_FIRST_PRESET_IDS || ['post-008', 'post-009', 'post-010', 'post-013']);
 
   const channelMap = {};
@@ -31,18 +31,30 @@
     const grid = document.getElementById('admin-channels-grid');
     if (!grid) return;
 
+    const reg = await fetchJsonSafe('channels/registry.json', null);
+    if (Array.isArray(reg?.activeChannels) && reg.activeChannels.length) {
+      activeChannels = reg.activeChannels;
+    }
+
     const [inspectReport, ...perChannel] = await Promise.all([
       fetchJsonSafe('automation/out/inspect-report.json', null),
-      ...CHANNELS.map(async id => {
+      ...activeChannels.map(async id => {
         const [cfg, state, pending] = await Promise.all([
-          fetchJsonSafe(`automation/channels/${id}.json`, { id, postingBrand: `enrootone.${id}.news`, feeds: [] }),
-          fetchJsonSafe(`automation/state/${id}.json`, { seen: {}, published: [], failed: [], blocked: [] }),
-          fetchJsonSafe(`automation/pending/${id}.json`, [])
+          fetchJsonSafe(`channels/${id}.json`, { id, postingBrand: `enrootone.${id}.news`, feeds: [] }),
+          fetchJsonSafe(`data/state/${id}.json`, { seen: {}, published: [], failed: [], blocked: [] }),
+          fetchJsonSafe(`data/pending/${id}.json`, [])
         ]);
         channelMap[id] = cfg;
         return { id, cfg, state, pending };
       })
     ]);
+
+    const chSel = document.getElementById('sim-channel');
+    if (chSel) {
+      const prevVal = chSel.value;
+      chSel.innerHTML = perChannel.map(({ id, cfg }) => `<option value="${escHtml(id)}">${escHtml(id)} (${escHtml(cfg.postingBrand || id)})</option>`).join('');
+      if (activeChannels.includes(prevVal)) chSel.value = prevVal;
+    }
 
     if (ledgerNote) {
       if (window.location.protocol === 'file:') {
@@ -222,7 +234,7 @@
 
     const imgCheck = await inspectImageInBrowser(rawImg);
     const media = { imageUrl: imgCheck.suitable && rawImg ? rawImg : '', credit: `Photo: ${publisher}` };
-    const match = MATCHER.explainPresetMatch(story, TEMPLATES, Boolean(media.imageUrl));
+    const match = MATCHER.explainPresetMatch(story, TEMPLATES, Boolean(media.imageUrl), ch);
     const cardData = MATCHER.buildCardDataForStory(story, media, ch);
 
     const slideChars = cardData.slides.map(s => s.body.length);

@@ -428,9 +428,15 @@ export function filterFreshCandidates(rawItems, {
     return unique;
 }
 
-export async function loadChannelConfig(automationDir, channelId = 'ts-ap') {
-  const safeId = String(channelId || 'ts-ap').trim().toLowerCase().replace(/[^a-z0-9-]/g, '');
-  const cfgPath = path.join(automationDir, 'channels', `${safeId}.json`);
+export async function loadChannelRegistry(repoRoot) {
+  const regPath = path.join(repoRoot, 'channels', 'registry.json');
+  const raw = await fs.readFile(regPath, 'utf8');
+  return JSON.parse(raw);
+}
+
+export async function loadChannelConfig(repoRoot, channelId = 'ts-ap') {
+  const safeId = String(channelId || 'ts-ap').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '').replace(/\.{2,}/g, '');
+  const cfgPath = path.join(repoRoot, 'channels', `${safeId}.json`);
   const raw = await fs.readFile(cfgPath, 'utf8');
   return JSON.parse(raw);
 }

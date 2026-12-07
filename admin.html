@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="templates.css">
+  <link rel="stylesheet" href="styles/site.css">
+  <link rel="stylesheet" href="styles/studio.css">
 </head>
 <body class="gallery-page">
   <header class="header">
@@ -120,18 +120,18 @@ Planning authorities noted that multi-modal feeder buses and unified digital tic
         </div>
         <div class="admin-cmd-card">
           <b>Dry-Run Single Vertical</b>
-          <code>node automation/autopost.mjs --channel=usa --dry-run</code>
+          <code>node automation/scripts/autopost.mjs --channel=usa --dry-run</code>
           <small>Swap <code>usa</code> for <code>ts-ap</code>, <code>india</code>, or <code>world</code> to render real PNG slides + <code>caption.txt</code> locally.</small>
         </div>
         <div class="admin-cmd-card">
           <b>Release Pending Gatekeeper Hold</b>
-          <code>node automation/autopost.mjs --channel=ts-ap --approve=&lt;story_id&gt;</code>
-          <small>Publishes a story held in <code>automation/pending/&lt;channel&gt;.json</code> after manual review.</small>
+          <code>node automation/scripts/autopost.mjs --channel=ts-ap --approve=&lt;story_id&gt;</code>
+          <small>Publishes a story held in <code>data/pending/&lt;channel&gt;.json</code> after manual review.</small>
         </div>
         <div class="admin-cmd-card">
           <b>Run Unit &amp; Canvas Verification Suites</b>
-          <code>node automation/test_automation.mjs</code>
-          <small>Validates RSS HTML cleanup, multi-channel isolation, English/Telugu non-merge, boilerplate filter, and strict &ge;300-char content gate.</small>
+          <code>npm --prefix automation test</code>
+          <small>Validates RSS HTML cleanup, multi-channel isolation, future niche blueprints, boilerplate filter, and strict &ge;300-char content gate.</small>
         </div>
       </div>
     </section>
@@ -142,27 +142,27 @@ Planning authorities noted that multi-modal feeder buses and unified digital tic
     </footer>
   </main>
 
-  <script src="templates/core/engine.js" defer></script>
-  <script src="templates/registry.js" defer></script>
-  <script src="templates/core/matcher.js" defer></script>
-  <script src="templates/presets/post-001.js" defer></script>
-  <script src="templates/presets/post-002.js" defer></script>
-  <script src="templates/presets/post-003.js" defer></script>
-  <script src="templates/presets/post-004.js" defer></script>
-  <script src="templates/presets/post-005.js" defer></script>
-  <script src="templates/presets/post-006.js" defer></script>
-  <script src="templates/presets/post-007.js" defer></script>
-  <script src="templates/presets/post-008.js" defer></script>
-  <script src="templates/presets/post-009.js" defer></script>
-  <script src="templates/presets/post-010.js" defer></script>
-  <script src="templates/presets/post-011.js" defer></script>
-  <script src="templates/presets/post-012.js" defer></script>
-  <script src="templates/presets/post-013.js" defer></script>
-  <script src="templates/presets/post-014.js" defer></script>
-  <script src="templates/presets/post-015.js" defer></script>
-  <script src="templates/presets/post-016.js" defer></script>
-  <script src="templates/presets/post-017.js" defer></script>
-  <script src="templates/presets/post-018.js" defer></script>
-  <script src="templates/admin.js" defer></script>
+  <script src="engine/renderer.js" defer></script>
+  <script src="engine/registry.js" defer></script>
+  <script src="engine/matcher.js" defer></script>
+  <script src="engine/presets/post-001.js" defer></script>
+  <script src="engine/presets/post-002.js" defer></script>
+  <script src="engine/presets/post-003.js" defer></script>
+  <script src="engine/presets/post-004.js" defer></script>
+  <script src="engine/presets/post-005.js" defer></script>
+  <script src="engine/presets/post-006.js" defer></script>
+  <script src="engine/presets/post-007.js" defer></script>
+  <script src="engine/presets/post-008.js" defer></script>
+  <script src="engine/presets/post-009.js" defer></script>
+  <script src="engine/presets/post-010.js" defer></script>
+  <script src="engine/presets/post-011.js" defer></script>
+  <script src="engine/presets/post-012.js" defer></script>
+  <script src="engine/presets/post-013.js" defer></script>
+  <script src="engine/presets/post-014.js" defer></script>
+  <script src="engine/presets/post-015.js" defer></script>
+  <script src="engine/presets/post-016.js" defer></script>
+  <script src="engine/presets/post-017.js" defer></script>
+  <script src="engine/presets/post-018.js" defer></script>
+  <script src="engine/studio/admin.js" defer></script>
 </body>
 </html>

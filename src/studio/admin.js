@@ -58,12 +58,15 @@
     }
 
     if (ledgerNote) {
+      const nichesNote = Array.isArray(reg?.futureNiches) && reg.futureNiches.length
+        ? ` · Planned niches ready: ${reg.futureNiches.join(', ')}`
+        : '';
       if (window.location.protocol === 'file:') {
         ledgerNote.textContent = 'Opened via file:// — run "python -m http.server 8080" or "npx serve ." to load live JSON ledgers and inspect reports.';
       } else {
         ledgerNote.textContent = inspectReport
-          ? `Loaded live ledgers + CLI inspect snapshot (${formatRelTime(Date.parse(inspectReport.generatedAt))}).`
-          : 'Loaded channel configs & ledgers. Run "npm run inspect -- --live --save" to attach live feed findings.';
+          ? `Loaded live ledgers + CLI inspect snapshot (${formatRelTime(Date.parse(inspectReport.generatedAt))})${nichesNote}.`
+          : `Loaded channel configs & ledgers${nichesNote}. Run "npm run inspect -- --live --save" locally to attach live feed findings.`;
       }
     }
 
@@ -184,12 +187,19 @@
     try {
       const img = await new Promise(resolve => {
         const i = new Image();
+        let settled = false;
+        const done = val => {
+          if (settled) return;
+          settled = true;
+          resolve(val);
+        };
+        const timer = setTimeout(() => done(null), 4500);
         i.crossOrigin = 'anonymous';
-        i.onload = () => resolve(i);
-        i.onerror = () => resolve(null);
+        i.onload = () => { clearTimeout(timer); done(i); };
+        i.onerror = () => { clearTimeout(timer); done(null); };
         i.src = url;
       });
-      if (!img) return { suitable: true, reason: 'Preview loaded external image URL (pixel probe skipped due to CORS)' };
+      if (!img) return { suitable: true, reason: 'Cross-origin or slow host — pixel probe skipped (CLI inspect verifies bytes)' };
       const probe = document.createElement('canvas');
       probe.width = 64;
       probe.height = 64;

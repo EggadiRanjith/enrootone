@@ -202,16 +202,19 @@ const registry = await loadChannelRegistry(REPO_ROOT);
 assert.deepEqual(registry.activeChannels, ['ts-ap', 'india', 'usa', 'world']);
 assert.ok(registry.futureNiches.includes('finance') && registry.futureNiches.includes('health'));
 
-const [tsapCfg, indiaCfg, usaCfg, worldCfg, financeBlueprint] = await Promise.all([
+const [tsapCfg, indiaCfg, usaCfg, worldCfg, financeBlueprint, healthBlueprint] = await Promise.all([
   loadChannelConfig(REPO_ROOT, 'ts-ap'),
   loadChannelConfig(REPO_ROOT, 'india'),
   loadChannelConfig(REPO_ROOT, 'usa'),
   loadChannelConfig(REPO_ROOT, 'world'),
-  loadChannelConfig(REPO_ROOT, 'finance.template')
+  loadChannelConfig(REPO_ROOT, 'finance.template'),
+  loadChannelConfig(REPO_ROOT, 'health.template')
 ]);
 assert.ok(tsapCfg.feeds.length >= 6 && indiaCfg.feeds.length >= 4 && usaCfg.feeds.length >= 4 && worldCfg.feeds.length >= 4);
 assert.equal(financeBlueprint.postingBrand, 'enrootone.finance.news');
 assert.ok(financeBlueprint.extraAiRule.includes('NEVER give personalized'));
+assert.equal(healthBlueprint.postingBrand, 'enrootone.health.news');
+assert.equal(classifyTonePolicy({ title: 'New sleep study released' }, healthBlueprint).mode, 'STRICT_FACTUAL');
 
 const usaPolished = await polishStoryWithSafeAI(
   {

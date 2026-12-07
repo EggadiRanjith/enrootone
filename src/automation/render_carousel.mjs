@@ -17,6 +17,11 @@ function startStaticServer(repoRoot) {
     const server = http.createServer(async (req, res) => {
       try {
         const reqPath = decodeURIComponent((req.url || '/').split('?')[0]);
+        if (reqPath === '/favicon.ico') {
+          res.writeHead(204);
+          res.end();
+          return;
+        }
         if (reqPath === '/__render_harness.html') {
           res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
           res.end(`<!doctype html>

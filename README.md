@@ -8,7 +8,7 @@ Editorial newsroom automation & multi-channel carousel engine (`EnrootOne` on we
 ├── .github/workflows/       # GitHub Actions (autopost schedule + GitHub Pages deploy)
 ├── config/
 │   └── channels/            # Channel registry + per-vertical RSS & brand configs (ts-ap, india, usa, world)
-│       └── niches/          # Starter blueprints for future verticals (e.g. finance.template.json)
+│       └── niches/          # Starter blueprints for future verticals (finance.template.json, health.template.json)
 ├── data/
 │   ├── pending/             # Gatekeeper holds awaiting manual approval (when REQUIRE_APPROVAL=true)
 │   └── state/               # Seen, published & failed story ledgers per channel
@@ -38,6 +38,6 @@ npm run build:pages                     # Assemble clean static `_site/` artifac
 
 ## Expanding to a New Niche (Finance, Health, etc.)
 
-1. Copy [finance.template.json](config/channels/niches/finance.template.json) to `config/channels/<niche-id>.json` and configure `postingBrand`, `preferredTemplates`, `extraAiRule`, and RSS `feeds`.
+1. Copy [finance.template.json](config/channels/niches/finance.template.json) or [health.template.json](config/channels/niches/health.template.json) to `config/channels/<niche-id>.json` and configure `postingBrand`, `preferredTemplates`, `extraAiRule`, and RSS `feeds`.
 2. Add `"<niche-id>"` to `activeChannels` in [config/channels/registry.json](config/channels/registry.json).
 3. Add optional `META_PAGE_ACCESS_TOKEN_<ENV_PREFIX>`, `META_IG_USER_ID_<ENV_PREFIX>`, and `META_FB_PAGE_ID_<ENV_PREFIX>` secrets in GitHub Actions. Both the scheduler workflow and the admin dashboard load channels dynamically from `registry.json`.

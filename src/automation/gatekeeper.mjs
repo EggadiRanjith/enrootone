@@ -144,7 +144,7 @@ export async function notifyTelegramApproval({ story, preset, cardData, socialCa
     `Summary: ${cardData.summary}`,
     '',
     `Approve in GitHub Actions (approve_id=${story.id}) or run:`,
-    `node automation/scripts/autopost.mjs --approve=${story.id}`
+    `node scripts/autopost.mjs --approve=${story.id}`
   ].join('\n');
 
   try {

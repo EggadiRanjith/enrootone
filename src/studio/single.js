@@ -13,10 +13,12 @@
     editorsEl: document.getElementById('slide-editors')
   });
 
+  const ROOT_PREFIX = (document.querySelector('script[src*="src/studio/"]')?.getAttribute('src') || '').startsWith('../') ? '../' : '';
+
   function loadPreset(id) {
     return new Promise((resolve, reject) => {
       const s = document.createElement('script');
-      s.src = `engine/presets/${id}.js`;
+      s.src = `${ROOT_PREFIX}src/engine/presets/${id}.js`;
       s.onload = () => resolve(window.PRESSROOM_ACTIVE_TEMPLATE);
       s.onerror = () => reject(new Error(`Preset "${id}" not found.`));
       document.head.appendChild(s);
@@ -45,7 +47,7 @@
       const tpl = await loadPreset(safeId);
       document.title = `${tpl.number} · ${tpl.name} | EnrootOne`;
       const scriptTagEl = document.getElementById('preset-path');
-      if (scriptTagEl) scriptTagEl.textContent = `engine/presets/${safeId}.js`;
+      if (scriptTagEl) scriptTagEl.textContent = `src/engine/presets/${safeId}.js`;
       carousel.open(tpl);
     } catch (err) {
       const status = document.getElementById('studio-status');

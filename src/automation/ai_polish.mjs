@@ -44,9 +44,9 @@ export async function loadBrowserMatcherContext(repoRoot) {
   };
   vm.createContext(ctx);
   for (const rel of [
-    'engine/registry.js',
-    'engine/renderer.js',
-    'engine/matcher.js'
+    'src/engine/registry.js',
+    'src/engine/renderer.js',
+    'src/engine/matcher.js'
   ]) {
     const code = await fs.readFile(path.join(repoRoot, rel), 'utf8');
     vm.runInContext(code, ctx, { filename: rel });

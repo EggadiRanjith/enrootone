@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { decodeHtmlEntities, extractArticleFromHtml, extractHtmlTextAndMedia, filterFreshCandidates, getImageDimensions, isSimilarTitle, loadChannelConfig, loadChannelRegistry, parseFeedTimestamp, parseRssXmlString, pickBalancedBatch, rankStoriesByImportance } from '../lib/collect.mjs';
-import { buildLeanPolishPrompt, classifyTonePolicy, loadBrowserMatcherContext, parseStrictOrFencedJson, polishStoryWithSafeAI, selectAiProviders, validatePolishedCandidate } from '../lib/ai_polish.mjs';
-import { runQualityGate, shouldHoldForHumanApproval } from '../lib/gatekeeper.mjs';
-import { verifyMetaAccessToken } from '../lib/meta_publisher.mjs';
+import { decodeHtmlEntities, extractArticleFromHtml, extractHtmlTextAndMedia, filterFreshCandidates, getImageDimensions, isSimilarTitle, loadChannelConfig, loadChannelRegistry, parseFeedTimestamp, parseRssXmlString, pickBalancedBatch, rankStoriesByImportance } from '../src/automation/collect.mjs';
+import { buildLeanPolishPrompt, classifyTonePolicy, loadBrowserMatcherContext, parseStrictOrFencedJson, polishStoryWithSafeAI, selectAiProviders, validatePolishedCandidate } from '../src/automation/ai_polish.mjs';
+import { runQualityGate, shouldHoldForHumanApproval } from '../src/automation/gatekeeper.mjs';
+import { verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const REPO_ROOT = path.resolve(__dirname, '../..');
+const REPO_ROOT = path.resolve(__dirname, '..');
 
 // 1. Test double-escaped ABP Desam HTML unwrapping & image exclusion
 const sampleXml = `
@@ -207,7 +207,7 @@ const [tsapCfg, indiaCfg, usaCfg, worldCfg, financeBlueprint] = await Promise.al
   loadChannelConfig(REPO_ROOT, 'india'),
   loadChannelConfig(REPO_ROOT, 'usa'),
   loadChannelConfig(REPO_ROOT, 'world'),
-  loadChannelConfig(REPO_ROOT, '_template.niche')
+  loadChannelConfig(REPO_ROOT, 'finance.template')
 ]);
 assert.ok(tsapCfg.feeds.length >= 6 && indiaCfg.feeds.length >= 4 && usaCfg.feeds.length >= 4 && worldCfg.feeds.length >= 4);
 assert.equal(financeBlueprint.postingBrand, 'enrootone.finance.news');

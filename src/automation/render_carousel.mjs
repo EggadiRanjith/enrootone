@@ -29,8 +29,8 @@ function startStaticServer(repoRoot) {
 </head>
 <body>
   <canvas id="c" width="1080" height="1920"></canvas>
-  <script src="/engine/registry.js"></script>
-  <script src="/engine/renderer.js"></script>
+  <script src="/src/engine/registry.js"></script>
+  <script src="/src/engine/renderer.js"></script>
 </body>
 </html>`);
           return;

@@ -31,18 +31,19 @@
     const grid = document.getElementById('admin-channels-grid');
     if (!grid) return;
 
-    const reg = await fetchJsonSafe('channels/registry.json', null);
+    const ROOT_PREFIX = (document.querySelector('script[src*="src/studio/"]')?.getAttribute('src') || '').startsWith('../') ? '../' : '';
+    const reg = await fetchJsonSafe(`${ROOT_PREFIX}config/channels/registry.json`, null);
     if (Array.isArray(reg?.activeChannels) && reg.activeChannels.length) {
       activeChannels = reg.activeChannels;
     }
 
     const [inspectReport, ...perChannel] = await Promise.all([
-      fetchJsonSafe('automation/out/inspect-report.json', null),
+      fetchJsonSafe(`${ROOT_PREFIX}out/inspect-report.json`, null),
       ...activeChannels.map(async id => {
         const [cfg, state, pending] = await Promise.all([
-          fetchJsonSafe(`channels/${id}.json`, { id, postingBrand: `enrootone.${id}.news`, feeds: [] }),
-          fetchJsonSafe(`data/state/${id}.json`, { seen: {}, published: [], failed: [], blocked: [] }),
-          fetchJsonSafe(`data/pending/${id}.json`, [])
+          fetchJsonSafe(`${ROOT_PREFIX}config/channels/${id}.json`, { id, postingBrand: `enrootone.${id}.news`, feeds: [] }),
+          fetchJsonSafe(`${ROOT_PREFIX}data/state/${id}.json`, { seen: {}, published: [], failed: [], blocked: [] }),
+          fetchJsonSafe(`${ROOT_PREFIX}data/pending/${id}.json`, [])
         ]);
         channelMap[id] = cfg;
         return { id, cfg, state, pending };
@@ -62,7 +63,7 @@
       } else {
         ledgerNote.textContent = inspectReport
           ? `Loaded live ledgers + CLI inspect snapshot (${formatRelTime(Date.parse(inspectReport.generatedAt))}).`
-          : 'Loaded channel configs & ledgers. Run "npm --prefix automation run inspect -- --live --save" to attach live feed findings.';
+          : 'Loaded channel configs & ledgers. Run "npm run inspect -- --live --save" to attach live feed findings.';
       }
     }
 

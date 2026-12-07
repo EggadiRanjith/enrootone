@@ -9,15 +9,14 @@ import {
   loadState,
   rankStoriesByImportance,
   resolveStoryMediaNode
-} from '../lib/collect.mjs';
-import { loadBrowserMatcherContext } from '../lib/ai_polish.mjs';
-import { createBatchRenderer } from '../lib/render_carousel.mjs';
-import { runQualityGate } from '../lib/gatekeeper.mjs';
+} from '../src/automation/collect.mjs';
+import { loadBrowserMatcherContext } from '../src/automation/ai_polish.mjs';
+import { createBatchRenderer } from '../src/automation/render_carousel.mjs';
+import { runQualityGate } from '../src/automation/gatekeeper.mjs';
 import { resolveChannelCredentials } from './autopost.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const AUTOMATION_ROOT = path.resolve(__dirname, '..');
-const REPO_ROOT = path.resolve(AUTOMATION_ROOT, '..');
+const REPO_ROOT = path.resolve(__dirname, '..');
 
 async function loadLocalEnv(envPath) {
   try {
@@ -52,7 +51,7 @@ function parseArgs(argv) {
 }
 
 async function main() {
-  await loadLocalEnv(path.join(AUTOMATION_ROOT, '.env'));
+  await loadLocalEnv(path.join(REPO_ROOT, '.env'));
   const opts = parseArgs(process.argv.slice(2));
   const registry = await loadChannelRegistry(REPO_ROOT);
   const activeChannels = Array.isArray(registry.activeChannels) && registry.activeChannels.length
@@ -160,7 +159,7 @@ async function main() {
     }
 
     if (opts.save) {
-      const outPath = path.join(AUTOMATION_ROOT, 'out', 'inspect-report.json');
+      const outPath = path.join(REPO_ROOT, 'out', 'inspect-report.json');
       await fs.mkdir(path.dirname(outPath), { recursive: true });
       await fs.writeFile(outPath, JSON.stringify(report, null, 2) + '\n', 'utf8');
       console.log(`\nSaved live inspection report -> ${outPath}`);

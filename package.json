@@ -1,14 +1,15 @@
 {
-  "name": "enrootone-automation",
+  "name": "enrootone",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Zero-touch headless renderer, Lean OpenAI/Gemini Polish, and Instagram/Facebook auto-publisher for EnrootOne",
   "scripts": {
+    "test": "node tests/automation.test.mjs",
+    "inspect": "node scripts/inspect.mjs",
     "dry-run": "node scripts/autopost.mjs --dry-run",
     "post": "node scripts/autopost.mjs",
-    "inspect": "node scripts/inspect.mjs",
-    "test": "node scripts/test_automation.mjs"
+    "build:pages": "node scripts/build_pages.mjs"
   },
   "dependencies": {
     "playwright": "^1.52.0"

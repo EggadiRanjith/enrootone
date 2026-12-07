@@ -10,23 +10,22 @@ import {
   rankStoriesByImportance,
   resolveStoryMediaNode,
   saveState
-} from '../lib/collect.mjs';
-import { polishStoryWithSafeAI } from '../lib/ai_polish.mjs';
-import { createBatchRenderer, removeDirSafe } from '../lib/render_carousel.mjs';
-import { destroyCloudinaryAssets, isCloudinaryConfigured, uploadTempPngsToCloudinary } from '../lib/storage_host.mjs';
-import { publishFacebookCarousel, publishInstagramCarousel, verifyMetaAccessToken } from '../lib/meta_publisher.mjs';
+} from '../src/automation/collect.mjs';
+import { polishStoryWithSafeAI } from '../src/automation/ai_polish.mjs';
+import { createBatchRenderer, removeDirSafe } from '../src/automation/render_carousel.mjs';
+import { destroyCloudinaryAssets, isCloudinaryConfigured, uploadTempPngsToCloudinary } from '../src/automation/storage_host.mjs';
+import { publishFacebookCarousel, publishInstagramCarousel, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 import {
   loadPendingQueue,
   notifyTelegramApproval,
   runQualityGate,
   savePendingQueue,
   shouldHoldForHumanApproval
-} from '../lib/gatekeeper.mjs';
+} from '../src/automation/gatekeeper.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const AUTOMATION_ROOT = path.resolve(__dirname, '..');
-const REPO_ROOT = path.resolve(AUTOMATION_ROOT, '..');
-const OUT_ROOT = path.join(AUTOMATION_ROOT, 'out');
+const REPO_ROOT = path.resolve(__dirname, '..');
+const OUT_ROOT = path.join(REPO_ROOT, 'out');
 
 async function loadLocalEnvIfPresent(envPath) {
   try {
@@ -203,7 +202,7 @@ async function publishItemWithChecks({
 }
 
 async function run() {
-  await loadLocalEnvIfPresent(path.join(AUTOMATION_ROOT, '.env'));
+  await loadLocalEnvIfPresent(path.join(REPO_ROOT, '.env'));
   const flags = parseFlags(process.argv.slice(2));
   const channel = await loadChannelConfig(REPO_ROOT, flags.channelId);
   const statePath = path.join(REPO_ROOT, 'data', 'state', `${channel.id}.json`);

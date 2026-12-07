@@ -115,22 +115,22 @@ Planning authorities noted that multi-modal feeder buses and unified digital tic
       <div class="admin-cmd-grid">
         <div class="admin-cmd-card">
           <b>Full 4-Channel Diagnostic (with Image &amp; Density Audit)</b>
-          <code>npm --prefix automation run inspect -- --live --save</code>
-          <small>Fetches top unseen feeds per channel, checks photo suitability, logs slide char counts, and saves <code>automation/out/inspect-report.json</code> for this dashboard.</small>
+          <code>npm run inspect -- --live --save</code>
+          <small>Fetches top unseen feeds per channel, checks photo suitability, logs slide char counts, and saves <code>out/inspect-report.json</code> for this dashboard.</small>
         </div>
         <div class="admin-cmd-card">
           <b>Dry-Run Single Vertical</b>
-          <code>node automation/scripts/autopost.mjs --channel=usa --dry-run</code>
+          <code>npm run dry-run -- --channel=usa</code>
           <small>Swap <code>usa</code> for <code>ts-ap</code>, <code>india</code>, or <code>world</code> to render real PNG slides + <code>caption.txt</code> locally.</small>
         </div>
         <div class="admin-cmd-card">
           <b>Release Pending Gatekeeper Hold</b>
-          <code>node automation/scripts/autopost.mjs --channel=ts-ap --approve=&lt;story_id&gt;</code>
+          <code>npm run post -- --channel=ts-ap --approve=&lt;story_id&gt;</code>
           <small>Publishes a story held in <code>data/pending/&lt;channel&gt;.json</code> after manual review.</small>
         </div>
         <div class="admin-cmd-card">
           <b>Run Unit &amp; Canvas Verification Suites</b>
-          <code>npm --prefix automation test</code>
+          <code>npm test</code>
           <small>Validates RSS HTML cleanup, multi-channel isolation, future niche blueprints, boilerplate filter, and strict &ge;300-char content gate.</small>
         </div>
       </div>
@@ -142,27 +142,27 @@ Planning authorities noted that multi-modal feeder buses and unified digital tic
     </footer>
   </main>
 
-  <script src="engine/renderer.js" defer></script>
-  <script src="engine/registry.js" defer></script>
-  <script src="engine/matcher.js" defer></script>
-  <script src="engine/presets/post-001.js" defer></script>
-  <script src="engine/presets/post-002.js" defer></script>
-  <script src="engine/presets/post-003.js" defer></script>
-  <script src="engine/presets/post-004.js" defer></script>
-  <script src="engine/presets/post-005.js" defer></script>
-  <script src="engine/presets/post-006.js" defer></script>
-  <script src="engine/presets/post-007.js" defer></script>
-  <script src="engine/presets/post-008.js" defer></script>
-  <script src="engine/presets/post-009.js" defer></script>
-  <script src="engine/presets/post-010.js" defer></script>
-  <script src="engine/presets/post-011.js" defer></script>
-  <script src="engine/presets/post-012.js" defer></script>
-  <script src="engine/presets/post-013.js" defer></script>
-  <script src="engine/presets/post-014.js" defer></script>
-  <script src="engine/presets/post-015.js" defer></script>
-  <script src="engine/presets/post-016.js" defer></script>
-  <script src="engine/presets/post-017.js" defer></script>
-  <script src="engine/presets/post-018.js" defer></script>
-  <script src="engine/studio/admin.js" defer></script>
+  <script src="../src/engine/renderer.js" defer></script>
+  <script src="../src/engine/registry.js" defer></script>
+  <script src="../src/engine/matcher.js" defer></script>
+  <script src="../src/engine/presets/post-001.js" defer></script>
+  <script src="../src/engine/presets/post-002.js" defer></script>
+  <script src="../src/engine/presets/post-003.js" defer></script>
+  <script src="../src/engine/presets/post-004.js" defer></script>
+  <script src="../src/engine/presets/post-005.js" defer></script>
+  <script src="../src/engine/presets/post-006.js" defer></script>
+  <script src="../src/engine/presets/post-007.js" defer></script>
+  <script src="../src/engine/presets/post-008.js" defer></script>
+  <script src="../src/engine/presets/post-009.js" defer></script>
+  <script src="../src/engine/presets/post-010.js" defer></script>
+  <script src="../src/engine/presets/post-011.js" defer></script>
+  <script src="../src/engine/presets/post-012.js" defer></script>
+  <script src="../src/engine/presets/post-013.js" defer></script>
+  <script src="../src/engine/presets/post-014.js" defer></script>
+  <script src="../src/engine/presets/post-015.js" defer></script>
+  <script src="../src/engine/presets/post-016.js" defer></script>
+  <script src="../src/engine/presets/post-017.js" defer></script>
+  <script src="../src/engine/presets/post-018.js" defer></script>
+  <script src="../src/studio/admin.js" defer></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 .env
-automation/.env
-automation/node_modules/
-automation/out/
+node_modules/
+out/
+_site/
 *.log
 .DS_Store

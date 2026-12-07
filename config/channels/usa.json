@@ -9,6 +9,17 @@
   "sourceFallback": "ENROOTONE.USA.NEWS",
   "accentHex": "#1e40af",
   "defaultRegion": { "code": "usa", "label": "UNITED STATES" },
+  "automationEnabled": false,
+  "autoPostEnabled": false,
+  "constraints": {
+    "minSlideChars": 300,
+    "minTotalChars": 420,
+    "maxStoryAgeHours": 36,
+    "maxPostsPerRun": 1,
+    "rejectWhitePoster": true,
+    "holdSensitive": false,
+    "includeEnglish": true
+  },
   "regionRules": [
     { "code": "us-economy", "label": "US ECONOMY", "terms": ["fed", "federal reserve", "wall street", "nasdaq", "s&p 500", "dow", "inflation", "jobs report", "tariff", "treasury"] },
     { "code": "us-tech", "label": "US TECH & AI", "terms": ["silicon valley", "openai", "nvidia", "apple", "google", "microsoft", "meta", "tesla", "ai", "semiconductor"] },

@@ -377,8 +377,8 @@
     for (let idx = 0; idx < rawParagraphs.length; idx++) {
       const cleanP = String(rawParagraphs[idx] || '').replace(/\s+/g, ' ').trim();
       if (cleanP.length < 25) continue;
-      // Skip leading wire image captions (e.g. "Minister X with legislators on Monday") when article body follows
-      if (idx === 0 && rawParagraphs.length > 1 && cleanP.length < 120 && !/[.?!।]$/.test(cleanP)) {
+      // Skip leading wire image captions (e.g. "Minister X with students on Monday") when article body follows
+      if (idx === 0 && rawParagraphs.length > 1 && cleanP.length < 180 && !/[.?!।]$/.test(cleanP)) {
         continue;
       }
       const dedupedP = dedupeRepeatedSentences(cleanP, seenSentences);

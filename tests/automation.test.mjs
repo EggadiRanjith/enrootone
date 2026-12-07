@@ -405,7 +405,16 @@ const goodGate = runQualityGate({
 });
 assert.equal(goodGate.passed, true, 'Valid payload must pass quality gate: ' + goodGate.reasons.join('; '));
 
-// Test HOLD_SENSITIVE & REQUIRE_APPROVAL holds
+// Test HOLD_SENSITIVE, channel.autoPostEnabled & per-channel constraints
+assert.equal(tsapCfg.automationEnabled, true);
+assert.equal(tsapCfg.autoPostEnabled, false);
+assert.equal(indiaCfg.automationEnabled, false);
+assert.equal(usaCfg.automationEnabled, false);
+assert.equal(worldCfg.automationEnabled, false);
+assert.equal(shouldHoldForHumanApproval({ toneMode: 'ENGAGING_HUMAN' }, { id: 'ts-ap', autoPostEnabled: false }).hold, true);
+assert.equal(shouldHoldForHumanApproval({ toneMode: 'ENGAGING_HUMAN' }, { id: 'ts-ap', autoPostEnabled: true }).hold, false);
+assert.equal(shouldHoldForHumanApproval({ toneMode: 'STRICT_FACTUAL' }, { id: 'ts-ap', autoPostEnabled: true, constraints: { holdSensitive: true } }).hold, true);
+
 process.env.HOLD_SENSITIVE = 'true';
 assert.equal(shouldHoldForHumanApproval({ toneMode: 'STRICT_FACTUAL' }).hold, true);
 assert.equal(shouldHoldForHumanApproval({ toneMode: 'ENGAGING_HUMAN' }).hold, false);

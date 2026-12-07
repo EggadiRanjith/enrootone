@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2f1ed">
-  <meta name="description" content="EnrootOne USA Edition — staged next after Telugu (TS & AP) testing.">
+  <meta name="description" content="EnrootOne USA Newsroom Test Page — inspect live US RSS feeds, template selection, and continuous carousel PNG previews.">
   <title>USA Edition | EnrootOne</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161614'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23f7f7f5'%3EE%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles/site.css">
   <link rel="stylesheet" href="styles/studio.css">
 </head>
-<body class="gallery-page">
+<body class="gallery-page" data-desk-channel="usa">
   <header class="header">
     <a class="brand" href="index.html"><span class="mark">E</span><span class="brand-word">EnrootOne</span></a>
     <nav class="header-links" aria-label="Primary Editions">
@@ -26,20 +26,105 @@
   </header>
 
   <main class="gallery-main">
-    <section class="edition-stage-card">
-      <span class="eyebrow"><i></i> ENROOTONE.USA.NEWS · STAGED NEXT</span>
-      <h1>USA Edition<br><em>Starts after Telugu.</em></h1>
-      <p>We are finishing and testing the <strong>Telugu (TS &amp; AP)</strong> pipeline first. Once TS &amp; AP runs cleanly, the USA desk and automation will open here.</p>
-      <div class="edition-stage-actions">
-        <a href="desk.html" class="download-button">Open Telugu (TS &amp; AP) Desk →</a>
-        <a href="admin.html" class="secondary-btn">Admin Controls</a>
+    <section class="gallery-intro">
+      <div>
+        <span class="eyebrow"><i></i> ENROOTONE.USA.NEWS · LIVE TEST DESK</span>
+        <h1>USA News Desk.<br><em>Template &amp; Flow Test.</em></h1>
+        <p>Test how live US feeds (NPR, CNBC, PBS, CBS, BBC US) match editorial layouts and flow across slides. Toggle automation independently in <a href="admin.html" class="solo-link">Admin</a>.</p>
       </div>
+      <aside class="format-note">
+        <b>PIPELINE STATUS</b>
+        <span id="storage-stats">0 cached</span>
+        <span id="desk-automation-badge" class="desk-pill subtle">Loading…</span>
+      </aside>
     </section>
 
+    <section class="desk-controls" aria-label="USA collector and test controls">
+      <div id="channel-tabs" class="desk-tabs" role="tablist" aria-label="News Editions" hidden></div>
+      <div class="desk-controls-row">
+        <div class="desk-btn-group">
+          <button type="button" id="fetch-news" class="download-button">Fetch Latest USA News</button>
+          <select id="auto-interval" class="slide-type-select" aria-label="Auto refresh interval">
+            <option value="0">Auto-fetch: Off</option>
+            <option value="15">Auto-fetch: 15 min</option>
+            <option value="30">Auto-fetch: 30 min</option>
+          </select>
+          <select id="region-filter" class="slide-type-select" aria-label="Filter by beat">
+            <option value="all">All USA</option>
+          </select>
+          <label id="include-english-wrap" class="retention-label" hidden>
+            <input type="checkbox" id="include-english">
+            <span>Include English RSS</span>
+          </label>
+        </div>
+
+        <div class="desk-btn-group">
+          <label class="retention-label">
+            <span>Auto-delete after:</span>
+            <select id="retention-hours" class="slide-type-select">
+              <option value="6">6 hours</option>
+              <option value="12">12 hours</option>
+              <option value="24" selected>24 hours</option>
+              <option value="48">48 hours</option>
+            </select>
+          </label>
+          <button type="button" id="purge-space" class="secondary-btn">Free space now</button>
+        </div>
+      </div>
+
+      <details class="relay-box">
+        <summary>Optional: Free Google Apps Script Relay URL (for unlimited RSS &amp; article og:image proxy)</summary>
+        <div class="relay-row">
+          <input id="relay-url" type="url" placeholder="https://script.google.com/macros/s/.../exec (leave blank to use built-in free fallback)">
+          <button type="button" id="save-relay" class="mini-btn">Save Relay</button>
+        </div>
+      </details>
+
+      <p id="desk-status" class="render-status" role="status">Click “Fetch Latest USA News” to test live stories and matched templates.</p>
+    </section>
+
+    <section id="carousel-studio" class="carousel-studio" aria-label="Selected story carousel" hidden>
+      <div class="studio-head">
+        <div>
+          <span class="eyebrow"><i></i> MATCHED STORY · CONTINUOUS FLOW PREVIEW</span>
+          <h2 id="studio-title">Story</h2>
+          <p id="studio-meta" class="studio-meta"></p>
+        </div>
+        <div class="studio-actions">
+          <button type="button" id="download-all" class="download-button">Download All (ZIP)</button>
+          <button type="button" id="close-studio" class="secondary-btn">Close</button>
+        </div>
+      </div>
+
+      <p id="studio-status" class="render-status" role="status"></p>
+      <div id="slides-track" class="slides-track" aria-live="polite"></div>
+
+      <div class="extend-bar">
+        <span>Extend carousel:</span>
+        <button type="button" class="mini-btn" data-add-slide="point">+ Key Point</button>
+        <button type="button" class="mini-btn" data-add-slide="quote">+ Quote</button>
+        <button type="button" class="mini-btn" data-add-slide="stat">+ Stat</button>
+        <button type="button" class="mini-btn" data-add-slide="photo">+ Photo</button>
+        <button type="button" class="mini-btn" data-add-slide="full-story">+ Full Story</button>
+        <button type="button" class="mini-btn" data-add-slide="cta">+ CTA</button>
+      </div>
+
+      <div id="slide-editors" class="slide-editors"></div>
+    </section>
+
+    <section id="desk-grid" class="template-grid" aria-live="polite"></section>
+
     <footer>
-      <span>ENROOTONE · USA EDITION</span>
-      <span>Waiting for TS &amp; AP completion</span>
+      <span>ENROOTONE · USA TEST DESK</span>
+      <span>enrootone.usa.news · Template &amp; feed preview</span>
     </footer>
   </main>
+
+  <script src="../src/engine/renderer.js" defer></script>
+  <script src="../src/engine/registry.js" defer></script>
+  <script src="../src/engine/matcher.js" defer></script>
+  <script src="../src/engine/media.js" defer></script>
+  <script src="../src/engine/news.js" defer></script>
+  <script src="../src/studio/desk.js" defer></script>
 </body>
 </html>

@@ -9,6 +9,17 @@
   "sourceFallback": "ENROOTONE.INDIA.NEWS",
   "accentHex": "#d95d24",
   "defaultRegion": { "code": "india", "label": "INDIA" },
+  "automationEnabled": false,
+  "autoPostEnabled": false,
+  "constraints": {
+    "minSlideChars": 300,
+    "minTotalChars": 420,
+    "maxStoryAgeHours": 36,
+    "maxPostsPerRun": 1,
+    "rejectWhitePoster": true,
+    "holdSensitive": false,
+    "includeEnglish": true
+  },
   "regionRules": [
     { "code": "delhi", "label": "NEW DELHI", "terms": ["new delhi", "parliament", "lok sabha", "rajya sabha", "supreme court", "rbi", "union cabinet"] },
     { "code": "business", "label": "INDIA ECONOMY", "terms": ["sensex", "nifty", "rupee", "rbi", "gdp", "inflation", "gst", "upi", "sebi"] },

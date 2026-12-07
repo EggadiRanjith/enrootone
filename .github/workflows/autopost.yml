@@ -32,15 +32,31 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       channels: ${{ steps.load.outputs.channels }}
+      hasChannels: ${{ steps.load.outputs.hasChannels }}
     steps:
       - uses: actions/checkout@v4
       - id: load
         run: |
-          CHANNELS=$(node -e "const fs=require('fs');const reg=JSON.parse(fs.readFileSync('config/channels/registry.json','utf8'));const req='${{ github.event.inputs.channel || 'all' }}';const list=req==='all'?reg.activeChannels:[req];console.log(JSON.stringify(list));")
-          echo "channels=$CHANNELS" >> "$GITHUB_OUTPUT"
+          node -e "
+            const fs = require('fs');
+            const reg = JSON.parse(fs.readFileSync('config/channels/registry.json', 'utf8'));
+            const req = '${{ github.event.inputs.channel || 'all' }}';
+            const candidates = req === 'all'
+              ? [...new Set([...(reg.activeChannels || []), ...(reg.stagedChannels || [])])]
+              : [req];
+            const enabled = req === 'all'
+              ? candidates.filter(id => {
+                  try { return JSON.parse(fs.readFileSync('config/channels/' + id + '.json', 'utf8')).automationEnabled === true; }
+                  catch { return false; }
+                })
+              : candidates;
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, 'channels=' + JSON.stringify(enabled) + '\n');
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, 'hasChannels=' + (enabled.length > 0 ? 'true' : 'false') + '\n');
+          "
 
   autopost:
     needs: prepare
+    if: ${{ needs.prepare.outputs.hasChannels == 'true' }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -104,9 +120,8 @@ jobs:
           MAX_STORY_AGE_HOURS: "36"
           MAX_STORY_RETRIES: "2"
           RETENTION_HOURS: "48"
-          # Safe Live-Testing Mode: runs RSS + AI + Chromium PNG render + Gatekeeper live & logs into pending/<channel>.json without posting to IG/FB.
-          # Switch REQUIRE_APPROVAL to "false" when ready for automatic IG & FB publishing.
-          REQUIRE_APPROVAL: "true"
+          # Safe Testing Mode: set REQUIRE_APPROVAL to "auto" so per-channel `autoPostEnabled` inside config/channels/<id>.json controls live IG/FB posting.
+          REQUIRE_APPROVAL: "auto"
           HOLD_SENSITIVE: "false"
           GATE_BLOCK_WORDS: ""
           KEEP_LOCAL_PNGS: "false"

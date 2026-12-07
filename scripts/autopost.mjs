@@ -209,12 +209,19 @@ async function run() {
   const pendingPath = path.join(REPO_ROOT, 'data', 'pending', `${channel.id}.json`);
   const outChannelRoot = path.join(OUT_ROOT, channel.id);
 
-  const includeEnglish = process.env.INCLUDE_ENGLISH !== 'false';
+  const c = channel.constraints || {};
+  if (!flags.dryRun && !flags.approveId && !process.argv.includes('--force') && channel.automationEnabled === false) {
+    console.log(`Channel [${channel.id}] (${channel.postingBrand}) skipped: automationEnabled=false.`);
+    return;
+  }
+
+  const includeEnglish = process.env.INCLUDE_ENGLISH !== undefined ? process.env.INCLUDE_ENGLISH !== 'false' : (c.includeEnglish ?? channel.includeEnglish ?? true);
   const retentionHours = Number(process.env.RETENTION_HOURS) || 48;
-  const maxPosts = flags.maxPosts || Number(process.env.MAX_POSTS_PER_RUN) || 1;
+  const maxPosts = flags.maxPosts || Number(process.env.MAX_POSTS_PER_RUN) || Number(c.maxPostsPerRun) || 1;
   const postDelayMs = flags.dryRun ? 0 : (Number(process.env.POST_DELAY_SECONDS ?? 45) * 1000);
   const keepLocal = flags.dryRun || process.env.KEEP_LOCAL_PNGS === 'true';
   const useBalanced = process.env.BALANCED_REGIONS === 'true' || Boolean(channel.balancedRegions);
+  const allowLivePublish = !flags.dryRun && process.env.REQUIRE_APPROVAL !== 'true' && channel.autoPostEnabled !== false;
 
   if (!keepLocal) await cleanupOldOutputDirs(outChannelRoot);
 
@@ -223,7 +230,7 @@ async function run() {
 
   const { accessToken, igUserId, fbPageId } = resolveChannelCredentials(channel);
 
-  if (!flags.dryRun && process.env.REQUIRE_APPROVAL !== 'true') {
+  if (allowLivePublish) {
     if (process.env.SKIP_IF_UNCONFIGURED === 'true' && channel.id !== 'ts-ap' && (!accessToken || (!igUserId && !fbPageId))) {
       console.log(`Channel [${channel.id}] (${channel.brandName}) skipped: META_*_${channel.envPrefix} secrets not configured yet.`);
       return;
@@ -280,7 +287,7 @@ async function run() {
     return;
   }
 
-  const maxAgeHours = Number(process.env.MAX_STORY_AGE_HOURS ?? 36);
+  const maxAgeHours = Number(process.env.MAX_STORY_AGE_HOURS ?? c.maxStoryAgeHours ?? 36);
   const maxRetries = Math.max(1, Number(process.env.MAX_STORY_RETRIES ?? 2));
   const retrySkipIds = buildRetrySkipSet(state.failed, maxRetries);
 
@@ -351,7 +358,7 @@ async function run() {
           secondaryAudit = await batchRenderer.inspectImageSuitability(media.secondaryImageUrl);
           if (!secondaryAudit.suitable) media.secondaryImageUrl = '';
         }
-        if (batchRenderer && media.imageUrl) {
+        if (batchRenderer && c.rejectWhitePoster !== false && media.imageUrl) {
           const imgAudit = await batchRenderer.inspectImageSuitability(media.imageUrl);
           if (!imgAudit.suitable) {
             if (media.secondaryImageUrl && secondaryAudit?.suitable) {
@@ -383,7 +390,8 @@ async function run() {
           cardData: polished.cardData,
           socialCaption: polished.socialCaption,
           files,
-          skipRender: flags.skipRender
+          skipRender: flags.skipRender,
+          constraints: c
         });
         if (!gate.passed) {
           const isSparseOnly = gate.reasons.every(r => r.includes('content insufficient'));
@@ -412,7 +420,7 @@ async function run() {
           continue;
         }
 
-        const holdCheck = shouldHoldForHumanApproval(polished);
+        const holdCheck = shouldHoldForHumanApproval(polished, channel);
         if (holdCheck.hold) {
           console.log(`  GATEKEEPER HOLD [${story.id}]: ${holdCheck.reason}`);
           const leanPendingCard = {

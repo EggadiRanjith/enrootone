@@ -1079,24 +1079,7 @@
           ctx.fillText(capText, innerX + 28, textY + qL.height + 87, innerW - 56);
         } else {
           drawElevatedCard(ctx, padX, sheetY, cw, sheetH, s.radius + 8, s, 'left');
-          // Subtle tinted editorial header zone at top of quote sheet
-          ctx.save();
-          ctx.beginPath();
-          if (typeof ctx.roundRect === 'function') ctx.roundRect(padX, sheetY, cw, sheetH, s.radius + 8);
-          else ctx.rect(padX, sheetY, cw, sheetH);
-          ctx.clip();
-          const hL = measureTextBlock(ctx, data.headline, innerW, { size: 36, min: 26, maxLines: 2, font: s.font, weight: 600, lineHeight: 1.24 });
-          const headerBandH = 88 + hL.height;
-          ctx.fillStyle = hexToRgba(s.accent, s.dark ? 0.12 : 0.055);
-          ctx.fillRect(padX, sheetY, cw, headerBandH);
-          ctx.restore();
-
-          drawTextBlock(ctx, data.headline, innerX, sheetY + 58, innerW, { size: 36, min: 26, maxLines: 2, color: s.muted, font: s.font, weight: 600, lineHeight: 1.24 });
-          const divY = sheetY + 88 + hL.height;
-          ctx.fillStyle = s.line;
-          ctx.fillRect(padX, divY, cw, 1.5);
-
-          const bodyZoneTop = divY + 46;
+          const bodyZoneTop = sheetY + 56;
           const bodyZoneH = (sheetY + sheetH - 130) - bodyZoneTop;
           const qL = measureTextBlock(ctx, qText, innerW, { size: 62, min: 36, maxLines: 10, maxHeight: bodyZoneH - 210, font: 'serif', lineHeight: 1.36 });
           // Sculptural watermark glyph
@@ -1130,9 +1113,7 @@
         const innerW = cw - 112;
         const bodyText = slide.body || 'Context explaining this number.';
 
-        const hL = measureTextBlock(ctx, data.headline, cw, { size: 36, min: 26, maxLines: 2, font: s.font, weight: 600, lineHeight: 1.24 });
-        drawTextBlock(ctx, data.headline, padX, sheetY + 34, cw, { size: 36, min: 26, maxLines: 2, color: s.muted, font: s.font, weight: 600, lineHeight: 1.24 });
-        const topStart = sheetY + 56 + hL.height;
+        const topStart = sheetY + 20;
         const remH = sheetY + sheetH - topStart;
 
         const photoH = hasSlideImage ? 350 : 0;
@@ -1258,41 +1239,15 @@
         const sheetH = availH - 16;
         const innerX = padX + 56;
         const innerW = cw - 112;
-        const headText = data.headline;
         const bodyText = slide.body || data.summary;
 
         drawElevatedCard(ctx, padX, sheetY, cw, sheetH, s.radius + 8, s, 'top');
 
-        let contentStartY = sheetY + 74;
+        let contentStartY = sheetY + 84;
         if (hasSlideImage) {
           const photoH = 420;
           drawImageSlot(ctx, slideImg, innerX, sheetY + 46, innerW, photoH, tpl, s.radius + 6);
           contentStartY = sheetY + photoH + 98;
-        } else {
-          // Dual-tone editorial header band inside sheet top
-          const hL = measureTextBlock(ctx, headText, innerW, { size: 44, min: 30, maxLines: 3, font: s.font, lineHeight: 1.2 });
-          const bandH = 120 + hL.height;
-          ctx.save();
-          ctx.beginPath();
-          if (typeof ctx.roundRect === 'function') ctx.roundRect(padX, sheetY, cw, sheetH, s.radius + 8);
-          else ctx.rect(padX, sheetY, cw, sheetH);
-          ctx.clip();
-          ctx.fillStyle = hexToRgba(s.accent, s.dark ? 0.13 : 0.055);
-          ctx.fillRect(padX, sheetY + 8, cw, bandH);
-          ctx.restore();
-
-          ctx.fillStyle = s.accent;
-          ctx.beginPath();
-          ctx.arc(innerX + 6, sheetY + 50, 5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = s.muted;
-          ctx.font = '700 14px "Plus Jakarta Sans", Arial, sans-serif';
-          ctx.fillText(data.meta.toUpperCase(), innerX + 20, sheetY + 55, innerW - 20);
-
-          drawTextBlock(ctx, headText, innerX, sheetY + 104, innerW, { size: 44, min: 30, maxLines: 3, color: s.ink, font: s.font, lineHeight: 1.2 });
-          ctx.fillStyle = s.line;
-          ctx.fillRect(padX, sheetY + 8 + bandH, cw, 1.5);
-          contentStartY = sheetY + 8 + bandH + 54;
         }
 
         const bottomReserve = 136;
@@ -1305,7 +1260,7 @@
           const restText = paras.slice(1).join('\n\n');
           const leadBoxW = innerW - 56;
           const totalCharLen = bodyText.length;
-          const baseSize = totalCharLen <= 520 ? 40 : (totalCharLen <= 720 ? 35 : 31);
+          const baseSize = totalCharLen <= 520 ? 43 : (totalCharLen <= 720 ? 38 : 34);
 
           const leadL = measureTextBlock(ctx, leadText, leadBoxW, {
             size: Math.min(42, baseSize + 2), min: 25, maxLines: 12, maxHeight: Math.round(maxBodyH * 0.50), font: s.font, weight: 600, lineHeight: 1.44

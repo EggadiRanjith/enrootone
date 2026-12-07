@@ -18,20 +18,20 @@
 
   const channelTabsEl = document.getElementById('channel-tabs');
   const includeEnglishWrap = document.getElementById('include-english-wrap');
+  const autoBadgeEl = document.getElementById('desk-automation-badge');
 
   const KNOWN_LABELS = {
     all: 'All Editions',
-    'ts-ap': 'TS & AP',
+    'ts-ap': 'Telugu (TS & AP)',
     india: 'India',
     usa: 'USA',
-    world: 'World',
-    finance: 'Finance',
-    health: 'Health'
+    world: 'World'
   };
 
-  let CHANNEL_META = [{ id: 'ts-ap', label: 'TS & AP' }];
+  const pageDeclaredChannel = document.body?.dataset?.deskChannel || document.querySelector('main')?.dataset?.deskChannel || '';
   const urlChannel = new URLSearchParams(window.location.search).get('channel') || '';
-  let activeChannelId = 'ts-ap';
+  let CHANNEL_META = [{ id: pageDeclaredChannel || 'ts-ap', label: KNOWN_LABELS[pageDeclaredChannel || 'ts-ap'] || 'TS & AP' }];
+  let activeChannelId = pageDeclaredChannel || (KNOWN_LABELS[urlChannel] ? urlChannel : 'ts-ap');
   let channelConfigs = {};
   let autoTimerId = 0;
   let activeDeskContext = null;
@@ -43,9 +43,9 @@
 
   function renderChannelTabs() {
     if (!channelTabsEl) return;
-    const isSingleChannel = Object.keys(channelConfigs).length <= 1;
-    channelTabsEl.hidden = isSingleChannel;
-    if (isSingleChannel) return;
+    const hideTabs = Boolean(pageDeclaredChannel) || Object.keys(channelConfigs).length <= 1;
+    channelTabsEl.hidden = hideTabs;
+    if (hideTabs) return;
 
     const queue = NEWS.getCachedQueue();
     const counts = { all: queue.length };
@@ -82,6 +82,17 @@
     }
     if (includeEnglishWrap) {
       includeEnglishWrap.hidden = activeChannelId !== 'all' && activeChannelId !== 'ts-ap';
+    }
+    if (autoBadgeEl) {
+      const cfg = channelConfigs[activeChannelId];
+      if (cfg) {
+        const autoOn = cfg.automationEnabled === true;
+        const postOn = cfg.autoPostEnabled === true;
+        autoBadgeEl.textContent = autoOn
+          ? (postOn ? 'AUTOMATION ON · AUTO-POST LIVE' : 'AUTOMATION ON · SAFE HOLD MODE')
+          : 'AUTOMATION OFF · LIVE TEST PAGE';
+        autoBadgeEl.className = `desk-pill ${autoOn ? '' : 'subtle'}`;
+      }
     }
     if (regionFilterEl) {
       const cfg = channelConfigs[activeChannelId];
@@ -421,13 +432,16 @@
     }
     channelConfigs = await NEWS.loadChannelConfigs();
     const activeIds = Object.keys(channelConfigs);
-    CHANNEL_META = activeIds.length > 1
-      ? [{ id: 'all', label: 'All Editions' }, ...activeIds.map(id => ({ id, label: KNOWN_LABELS[id] || id.toUpperCase() }))]
-      : activeIds.map(id => ({ id, label: KNOWN_LABELS[id] || id.toUpperCase() }));
-    if (CHANNEL_META.some(c => c.id === urlChannel)) {
-      activeChannelId = urlChannel;
+    if (pageDeclaredChannel) {
+      CHANNEL_META = [{ id: pageDeclaredChannel, label: KNOWN_LABELS[pageDeclaredChannel] || pageDeclaredChannel.toUpperCase() }];
+      activeChannelId = pageDeclaredChannel;
     } else {
-      activeChannelId = activeIds.length > 1 ? 'all' : (activeIds[0] || 'ts-ap');
+      CHANNEL_META = activeIds.length > 1
+        ? [{ id: 'all', label: 'All Editions' }, ...activeIds.map(id => ({ id, label: KNOWN_LABELS[id] || id.toUpperCase() }))]
+        : activeIds.map(id => ({ id, label: KNOWN_LABELS[id] || id.toUpperCase() }));
+      activeChannelId = CHANNEL_META.some(c => c.id === urlChannel)
+        ? urlChannel
+        : (activeIds.length > 1 ? 'all' : (activeIds[0] || 'ts-ap'));
     }
     bindControls();
     syncChannelUI();

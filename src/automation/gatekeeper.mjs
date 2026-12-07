@@ -9,8 +9,10 @@ export const MIN_SUMMARY_CHARS = 45;
 export const MIN_SLIDE_BODY_CHARS = 300;
 export const MIN_TOTAL_STORY_CHARS = 420;
 
-export function runQualityGate({ story, cardData, socialCaption, files = [], skipRender = false }) {
+export function runQualityGate({ story, cardData, socialCaption, files = [], skipRender = false, constraints = null }) {
   const reasons = [];
+  const minSlideChars = Number(constraints?.minSlideChars) || MIN_SLIDE_BODY_CHARS;
+  const minTotalChars = Number(constraints?.minTotalChars) || MIN_TOTAL_STORY_CHARS;
 
   if (!cardData || typeof cardData !== 'object') {
     reasons.push('Missing cardData payload');
@@ -45,8 +47,8 @@ export function runQualityGate({ story, cardData, socialCaption, files = [], ski
       const s = slides[i];
       const bodyLen = String(s.body || '').trim().length;
       totalBodyChars += bodyLen;
-      if (bodyLen < MIN_SLIDE_BODY_CHARS) {
-        reasons.push(`Slide ${i + 2} content insufficient (<${MIN_SLIDE_BODY_CHARS} chars, got ${bodyLen})`);
+      if (bodyLen < minSlideChars) {
+        reasons.push(`Slide ${i + 2} content insufficient (<${minSlideChars} chars, got ${bodyLen})`);
       }
       if (/^\d{1,2}\s*[·•:\-]/.test(String(s.title || ''))) {
         reasons.push(`Slide ${i + 2} contains numbered prefix in title`);
@@ -58,8 +60,8 @@ export function runQualityGate({ story, cardData, socialCaption, files = [], ski
         reasons.push(`Slide ${i + 2} is not the last slide but has credits/caption`);
       }
     }
-    if (slides.length >= 1 && totalBodyChars < MIN_TOTAL_STORY_CHARS) {
-      reasons.push(`Total story content insufficient (<${MIN_TOTAL_STORY_CHARS} chars, got ${totalBodyChars})`);
+    if (slides.length >= 1 && totalBodyChars < minTotalChars) {
+      reasons.push(`Total story content insufficient (<${minTotalChars} chars, got ${totalBodyChars})`);
     }
 
     const lastSlide = slides[slides.length - 1];
@@ -103,12 +105,15 @@ export function runQualityGate({ story, cardData, socialCaption, files = [], ski
   };
 }
 
-export function shouldHoldForHumanApproval(polished) {
+export function shouldHoldForHumanApproval(polished, channel = null) {
   if (process.env.REQUIRE_APPROVAL === 'true') {
     return { hold: true, reason: 'REQUIRE_APPROVAL=true (manual gate enabled)' };
   }
-  if (process.env.HOLD_SENSITIVE === 'true' && polished?.toneMode === 'STRICT_FACTUAL') {
-    return { hold: true, reason: 'HOLD_SENSITIVE=true (sensitive/breaking beat queued for review)' };
+  if (channel && channel.autoPostEnabled === false) {
+    return { hold: true, reason: `autoPostEnabled=false for [${channel.id}] (safe testing mode)` };
+  }
+  if ((process.env.HOLD_SENSITIVE === 'true' || channel?.constraints?.holdSensitive === true) && polished?.toneMode === 'STRICT_FACTUAL') {
+    return { hold: true, reason: 'holdSensitive enabled (sensitive/breaking beat queued for review)' };
   }
   return { hold: false, reason: '' };
 }

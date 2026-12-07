@@ -9,6 +9,17 @@
   "sourceFallback": "ENROOTONE.WORLD.NEWS",
   "accentHex": "#0f766e",
   "defaultRegion": { "code": "world", "label": "WORLD BRIEF" },
+  "automationEnabled": false,
+  "autoPostEnabled": false,
+  "constraints": {
+    "minSlideChars": 300,
+    "minTotalChars": 420,
+    "maxStoryAgeHours": 36,
+    "maxPostsPerRun": 1,
+    "rejectWhitePoster": true,
+    "holdSensitive": false,
+    "includeEnglish": true
+  },
   "regionRules": [
     { "code": "europe", "label": "EUROPE", "terms": ["europe", "european union", "brussels", "eu", "uk", "britain", "london", "france", "germany", "ukraine", "nato"] },
     { "code": "asia", "label": "ASIA-PACIFIC", "terms": ["china", "japan", "korea", "taiwan", "singapore", "australia", "asean", "indo-pacific"] },

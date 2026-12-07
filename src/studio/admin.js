@@ -1,11 +1,19 @@
 (() => {
-  // SHA-256 of default passcode ("enroot2026"). Update this hash to customize your admin passcode.
   const PASSCODE_HASH = '4dd53ff274e6dcc3fe6a19e6ffd679a68584ca250aee1e710c4fb8aa9ad4ecb1';
   const SESSION_KEY = 'enrootone_admin_unlocked_v1';
   const TOKEN_KEY = 'enrootone_gh_actions_pat';
-  const LOCAL_STATE_KEY = 'enrootone_tsap_auto_pref';
-  const WORKFLOW_API = 'https://api.github.com/repos/EggadiRanjith/enrootone/actions/workflows/autopost.yml';
-  const WORKFLOW_URL = 'https://github.com/EggadiRanjith/enrootone/actions/workflows/autopost.yml';
+  const REPO_OWNER = 'EggadiRanjith';
+  const REPO_NAME = 'enrootone';
+  const WORKFLOW_API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/actions/workflows/autopost.yml`;
+  const WORKFLOW_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}/actions/workflows/autopost.yml`;
+  const ROOT_PREFIX = (document.querySelector('script[src*="src/studio/"]')?.getAttribute('src') || '').startsWith('../') ? '../' : '';
+
+  const CHANNEL_PAGES = {
+    'ts-ap': { title: 'Telugu (TS & AP)', page: 'desk.html' },
+    india: { title: 'India', page: 'india.html' },
+    usa: { title: 'USA', page: 'usa.html' },
+    world: { title: 'World', page: 'world.html' }
+  };
 
   const lockSection = document.getElementById('admin-lock');
   const appSection = document.getElementById('admin-app');
@@ -14,15 +22,22 @@
   const lockError = document.getElementById('admin-lock-error');
   const lockBtn = document.getElementById('admin-lock-btn');
 
-  const statusBadge = document.getElementById('tsap-status-badge');
-  const toggleInput = document.getElementById('tsap-auto-toggle');
-  const switchLabel = document.getElementById('tsap-switch-label');
-  const toggleDesc = document.getElementById('tsap-toggle-desc');
-  const actionMsg = document.getElementById('tsap-action-msg');
-  const runNowBtn = document.getElementById('tsap-run-now');
+  const globalToggle = document.getElementById('global-wf-toggle');
+  const globalLabel = document.getElementById('global-wf-label');
+  const globalBadge = document.getElementById('global-wf-badge');
+  const globalDesc = document.getElementById('global-wf-desc');
+  const globalMsg = document.getElementById('admin-global-msg');
   const tokenInput = document.getElementById('gh-token-input');
   const tokenSaveBtn = document.getElementById('gh-token-save');
   const tokenClearBtn = document.getElementById('gh-token-clear');
+  const hubEl = document.getElementById('admin-channels-hub');
+
+  const channelConfigs = {};
+  const channelShas = {};
+
+  function escHtml(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
 
   async function sha256Hex(text) {
     if (window.crypto?.subtle) {
@@ -33,28 +48,7 @@
     return '';
   }
 
-  function showUnlockedState(unlocked) {
-    if (lockSection) lockSection.hidden = unlocked;
-    if (appSection) appSection.hidden = !unlocked;
-    if (unlocked) loadWorkflowState();
-  }
-
-  function setMsg(msg, isWarn = false) {
-    if (!actionMsg) return;
-    actionMsg.textContent = msg;
-    actionMsg.className = `admin-action-msg ${isWarn ? 'warn' : ''}`;
-  }
-
-  function applyToggleVisual(enabled, badgeText) {
-    if (toggleInput) toggleInput.checked = Boolean(enabled);
-    if (switchLabel) switchLabel.textContent = enabled ? 'ON' : 'OFF';
-    if (statusBadge && badgeText) {
-      statusBadge.textContent = badgeText;
-      statusBadge.className = `desk-pill ${enabled ? '' : 'subtle'}`;
-    }
-  }
-
-  function getStoredToken() {
+  function getToken() {
     try {
       return (localStorage.getItem(TOKEN_KEY) || '').trim();
     } catch (_) {
@@ -62,8 +56,34 @@
     }
   }
 
-  async function loadWorkflowState() {
-    const token = getStoredToken();
+  function setGlobalMsg(msg, isWarn = false) {
+    if (!globalMsg) return;
+    globalMsg.textContent = msg;
+    globalMsg.className = `admin-action-msg ${isWarn ? 'warn' : ''}`;
+  }
+
+  function encodeBase64Utf8(str) {
+    const bytes = new TextEncoder().encode(str);
+    let bin = '';
+    for (const b of bytes) bin += String.fromCharCode(b);
+    return btoa(bin);
+  }
+
+  function decodeBase64Utf8(b64) {
+    const bin = atob(String(b64 || '').replace(/\n/g, ''));
+    const bytes = Uint8Array.from(bin, ch => ch.charCodeAt(0));
+    return new TextDecoder().decode(bytes);
+  }
+
+  function showUnlockedState(unlocked) {
+    if (lockSection) lockSection.hidden = unlocked;
+    if (appSection) appSection.hidden = !unlocked;
+    if (lockBtn) lockBtn.hidden = !unlocked;
+    if (unlocked) loadHub();
+  }
+
+  async function loadMasterWorkflow() {
+    const token = getToken();
     if (tokenInput && token) tokenInput.value = '••••••••••••';
     try {
       const headers = { Accept: 'application/vnd.github+json' };
@@ -71,130 +91,305 @@
       const res = await fetch(WORKFLOW_API, { headers });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const wf = await res.json();
-      const isActive = wf.state === 'active';
-      applyToggleVisual(isActive, isActive ? 'AUTOMATION ON' : 'AUTOMATION OFF');
-      if (toggleDesc) {
-        toggleDesc.textContent = isActive
-          ? 'GitHub Actions workflow is active for TS & AP (runs every 2 hours in safe mode until live posting is enabled).'
-          : 'GitHub Actions workflow is currently paused.';
+      const active = wf.state === 'active';
+      if (globalToggle) globalToggle.checked = active;
+      if (globalLabel) globalLabel.textContent = active ? 'ON' : 'OFF';
+      if (globalBadge) {
+        globalBadge.textContent = active ? 'RUNNER ACTIVE' : 'RUNNER PAUSED';
+        globalBadge.className = `desk-pill ${active ? '' : 'subtle'}`;
+      }
+      if (globalDesc) {
+        globalDesc.textContent = active
+          ? 'Master 2-hour runner is ON. Only channels with Automation ON below run on schedule.'
+          : 'Master runner is PAUSED cleanly on GitHub.';
       }
     } catch (_) {
-      const savedLocal = localStorage.getItem(LOCAL_STATE_KEY) === 'on';
-      applyToggleVisual(savedLocal, token ? 'OFFLINE / RETRY' : 'GITHUB STATUS UNAVAILABLE');
-      setMsg('Connect online or add your GitHub PAT below to sync live workflow status.');
+      if (globalBadge) globalBadge.textContent = 'GITHUB STATUS UNAVAILABLE';
     }
   }
 
-  async function handleToggleChange() {
-    const wantOn = Boolean(toggleInput?.checked);
-    const token = getStoredToken();
-    try {
-      localStorage.setItem(LOCAL_STATE_KEY, wantOn ? 'on' : 'off');
-    } catch (_) {}
-
-    if (!token) {
-      applyToggleVisual(wantOn, wantOn ? 'PENDING GITHUB' : 'PENDING GITHUB');
-      setMsg(
-        `Browser switch set to ${wantOn ? 'ON' : 'OFF'}. Paste a GitHub PAT below (Actions: write) to apply automatically, or toggle directly on GitHub Actions.`,
-        true
-      );
-      return;
-    }
-
-    setMsg(`${wantOn ? 'Enabling' : 'Disabling'} TS & AP workflow on GitHub…`);
-    try {
-      const endpoint = `${WORKFLOW_API}/${wantOn ? 'enable' : 'disable'}`;
-      const res = await fetch(endpoint, {
-        method: 'PUT',
-        headers: {
-          Accept: 'application/vnd.github+json',
-          Authorization: `Bearer ${token}`
+  async function fetchChannelConfig(id) {
+    const token = getToken();
+    if (token) {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/config/channels/${id}.json`, {
+          headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` }
+        });
+        if (res.ok) {
+          const payload = await res.json();
+          channelShas[id] = payload.sha;
+          return JSON.parse(decodeBase64Utf8(payload.content));
         }
-      });
-      if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-      applyToggleVisual(wantOn, wantOn ? 'AUTOMATION ON' : 'AUTOMATION OFF');
-      setMsg(`TS & AP automation is now ${wantOn ? 'ON' : 'OFF'} on GitHub.`);
-    } catch (err) {
-      applyToggleVisual(!wantOn, !wantOn ? 'AUTOMATION ON' : 'AUTOMATION OFF');
-      setMsg(`Could not update GitHub (${err.message}). Verify PAT Actions permission or open GitHub Actions directly.`, true);
+      } catch (_) {}
     }
+    const localRes = await fetch(`${ROOT_PREFIX}config/channels/${id}.json?t=${Date.now()}`);
+    if (!localRes.ok) throw new Error(`Failed loading ${id}`);
+    return localRes.json();
   }
 
-  async function handleRunNow() {
-    const token = getStoredToken();
-    if (!token) {
-      window.open(WORKFLOW_URL, '_blank', 'noopener,noreferrer');
-      setMsg('Opened GitHub Actions in a new tab—click "Run workflow" for ts-ap, or save a PAT below for 1-click triggering.');
-      return;
-    }
-    setMsg('Triggering TS & AP workflow run on GitHub…');
-    try {
-      const res = await fetch(`${WORKFLOW_API}/dispatches`, {
-        method: 'POST',
-        headers: {
-          Accept: 'application/vnd.github+json',
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${token}`
-        },
-        body: JSON.stringify({
-          ref: 'main',
-          inputs: { channel: 'ts-ap', dry_run: 'false' }
-        })
-      });
-      if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-      setMsg('Triggered live TS & AP run on GitHub Actions!');
-    } catch (err) {
-      setMsg(`Trigger failed (${err.message}). Check token permissions or run directly on GitHub Actions.`, true);
-    }
+  function renderChannelCards(ids) {
+    if (!hubEl) return;
+    hubEl.innerHTML = ids.map(id => {
+      const cfg = channelConfigs[id];
+      const meta = CHANNEL_PAGES[id] || { title: id.toUpperCase(), page: 'desk.html' };
+      const c = cfg.constraints || {};
+      const autoOn = cfg.automationEnabled === true;
+      const postOn = cfg.autoPostEnabled === true;
+
+      return `
+        <article class="admin-channel-card" data-channel="${escHtml(id)}">
+          <div class="admin-ch-top">
+            <div>
+              <span class="admin-dot" style="background:${escHtml(cfg.accentHex || '#ad342b')}"></span>
+              <div>
+                <strong>${escHtml(meta.title)}</strong>
+                <div class="admin-brand-sub">${escHtml(cfg.postingBrand || id)} · ${cfg.feeds?.length || 0} feeds</div>
+              </div>
+            </div>
+            <a class="ghost-button admin-open-test" href="${escHtml(meta.page)}">Test Page ↗</a>
+          </div>
+
+          <div class="admin-switches-pair">
+            <div class="admin-toggle-row compact">
+              <div>
+                <b class="admin-toggle-title">Automation Pipeline</b>
+                <p class="admin-toggle-sub">Fetch RSS, render slides &amp; audit</p>
+              </div>
+              <label class="admin-switch">
+                <input type="checkbox" class="ch-auto-toggle" ${autoOn ? 'checked' : ''}>
+                <span class="admin-switch-slider"></span>
+                <span class="admin-switch-text">${autoOn ? 'ON' : 'OFF'}</span>
+              </label>
+            </div>
+
+            <div class="admin-toggle-row compact">
+              <div>
+                <b class="admin-toggle-title">Auto-Post IG &amp; FB</b>
+                <p class="admin-toggle-sub">${postOn ? 'Publishes directly when checks pass' : 'Safe Hold Mode (does not publish yet)'}</p>
+              </div>
+              <label class="admin-switch">
+                <input type="checkbox" class="ch-post-toggle" ${postOn ? 'checked' : ''}>
+                <span class="admin-switch-slider"></span>
+                <span class="admin-switch-text">${postOn ? 'ON' : 'OFF'}</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="admin-constraints-grid">
+            <label>Min Slide Chars
+              <input type="number" class="ch-c-minchars" min="150" max="600" value="${Number(c.minSlideChars) || 300}">
+            </label>
+            <label>Max Story Age (hrs)
+              <input type="number" class="ch-c-maxage" min="4" max="168" value="${Number(c.maxStoryAgeHours) || 36}">
+            </label>
+            <label>Posts / Run
+              <input type="number" class="ch-c-maxposts" min="1" max="5" value="${Number(c.maxPostsPerRun) || 1}">
+            </label>
+          </div>
+
+          <div class="admin-checks-row">
+            <label class="retention-label"><input type="checkbox" class="ch-c-white" ${c.rejectWhitePoster !== false ? 'checked' : ''}><span>Reject White Posters</span></label>
+            <label class="retention-label"><input type="checkbox" class="ch-c-sensitive" ${c.holdSensitive === true ? 'checked' : ''}><span>Hold Sensitive Beats</span></label>
+            <label class="retention-label"><input type="checkbox" class="ch-c-english" ${c.includeEnglish !== false ? 'checked' : ''}><span>Include English RSS</span></label>
+          </div>
+
+          <p class="admin-action-msg ch-status-msg" role="status"></p>
+
+          <div class="admin-action-bar">
+            <button type="button" class="download-button ch-save-btn">Save ${escHtml(meta.title)} Settings</button>
+            <button type="button" class="secondary-btn ch-run-btn">Run ${escHtml(meta.title)} Now</button>
+          </div>
+        </article>`;
+    }).join('');
+
+    hubEl.querySelectorAll('.admin-channel-card').forEach(wireCardEvents);
   }
 
-  function wireEvents() {
-    lockForm?.addEventListener('submit', async e => {
-      e.preventDefault();
-      const entered = String(passcodeInput?.value || '').trim();
-      const digest = await sha256Hex(entered);
-      const ok = digest ? digest === PASSCODE_HASH : entered === 'enroot2026';
-      if (ok) {
-        if (lockError) lockError.hidden = true;
-        if (passcodeInput) passcodeInput.value = '';
-        try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
-        showUnlockedState(true);
-      } else {
-        if (lockError) {
-          lockError.textContent = 'Incorrect passcode. Please try again.';
-          lockError.hidden = false;
+  function wireCardEvents(card) {
+    const id = card.dataset.channel;
+    const autoChk = card.querySelector('.ch-auto-toggle');
+    const postChk = card.querySelector('.ch-post-toggle');
+    const saveBtn = card.querySelector('.ch-save-btn');
+    const runBtn = card.querySelector('.ch-run-btn');
+    const msgEl = card.querySelector('.ch-status-msg');
+
+    const showCardMsg = (txt, isWarn = false) => {
+      if (!msgEl) return;
+      msgEl.textContent = txt;
+      msgEl.className = `admin-action-msg ch-status-msg ${isWarn ? 'warn' : ''}`;
+    };
+
+    autoChk?.addEventListener('change', () => {
+      autoChk.parentElement.querySelector('.admin-switch-text').textContent = autoChk.checked ? 'ON' : 'OFF';
+    });
+    postChk?.addEventListener('change', () => {
+      postChk.parentElement.querySelector('.admin-switch-text').textContent = postChk.checked ? 'ON' : 'OFF';
+      const sub = postChk.closest('.admin-toggle-row')?.querySelector('.admin-toggle-sub');
+      if (sub) sub.textContent = postChk.checked ? 'Publishes directly when checks pass' : 'Safe Hold Mode (does not publish yet)';
+    });
+
+    saveBtn?.addEventListener('click', async () => {
+      const cfg = { ...channelConfigs[id] };
+      cfg.automationEnabled = Boolean(autoChk?.checked);
+      cfg.autoPostEnabled = Boolean(postChk?.checked);
+      cfg.constraints = {
+        minSlideChars: Math.max(150, Number(card.querySelector('.ch-c-minchars')?.value) || 300),
+        minTotalChars: Math.max(300, (Number(card.querySelector('.ch-c-minchars')?.value) || 300) + 120),
+        maxStoryAgeHours: Math.max(4, Number(card.querySelector('.ch-c-maxage')?.value) || 36),
+        maxPostsPerRun: Math.max(1, Math.min(5, Number(card.querySelector('.ch-c-maxposts')?.value) || 1)),
+        rejectWhitePoster: Boolean(card.querySelector('.ch-c-white')?.checked),
+        holdSensitive: Boolean(card.querySelector('.ch-c-sensitive')?.checked),
+        includeEnglish: Boolean(card.querySelector('.ch-c-english')?.checked)
+      };
+
+      const token = getToken();
+      if (!token) {
+        showCardMsg('Connect your GitHub Token above to push this update to config/channels/' + id + '.json on GitHub.', true);
+        return;
+      }
+
+      saveBtn.disabled = true;
+      showCardMsg(`Saving ${id}.json to GitHub…`);
+      try {
+        const apiPath = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/config/channels/${id}.json`;
+        if (!channelShas[id]) {
+          const cur = await fetch(apiPath, { headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` } });
+          if (cur.ok) channelShas[id] = (await cur.json()).sha;
         }
-        passcodeInput?.focus();
+        const putRes = await fetch(apiPath, {
+          method: 'PUT',
+          headers: {
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            message: `chore(admin): update ${id} automation=${cfg.automationEnabled} autoPost=${cfg.autoPostEnabled}`,
+            content: encodeBase64Utf8(JSON.stringify(cfg, null, 2) + '\n'),
+            sha: channelShas[id]
+          })
+        });
+        if (!putRes.ok) throw new Error(`GitHub API ${putRes.status}`);
+        const saved = await putRes.json();
+        channelShas[id] = saved.content?.sha || channelShas[id];
+        channelConfigs[id] = cfg;
+        showCardMsg(`Saved ${id} settings cleanly to GitHub!`);
+      } catch (err) {
+        showCardMsg(`Save failed (${err.message}). Verify PAT has Contents: write permission.`, true);
+      } finally {
+        saveBtn.disabled = false;
       }
     });
 
-    lockBtn?.addEventListener('click', () => {
-      try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
-      showUnlockedState(false);
-    });
-
-    toggleInput?.addEventListener('change', handleToggleChange);
-    runNowBtn?.addEventListener('click', handleRunNow);
-
-    tokenSaveBtn?.addEventListener('click', () => {
-      const val = String(tokenInput?.value || '').trim();
-      if (!val || val.startsWith('••••')) return;
+    runBtn?.addEventListener('click', async () => {
+      const token = getToken();
+      if (!token) {
+        window.open(WORKFLOW_URL, '_blank', 'noopener,noreferrer');
+        showCardMsg(`Opened GitHub Actions—choose "${id}" under Run workflow, or connect PAT above for 1-click runs.`);
+        return;
+      }
+      runBtn.disabled = true;
+      showCardMsg(`Dispatching ${id} run on GitHub Actions…`);
       try {
-        localStorage.setItem(TOKEN_KEY, val);
-        setMsg('Saved GitHub token in this browser. Syncing workflow state…');
-        loadWorkflowState();
-      } catch (_) {}
-    });
-
-    tokenClearBtn?.addEventListener('click', () => {
-      try { localStorage.removeItem(TOKEN_KEY); } catch (_) {}
-      if (tokenInput) tokenInput.value = '';
-      setMsg('Cleared stored GitHub token.');
-      loadWorkflowState();
+        const res = await fetch(`${WORKFLOW_API}/dispatches`, {
+          method: 'POST',
+          headers: {
+            Accept: 'application/vnd.github+json',
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`
+          },
+          body: JSON.stringify({ ref: 'main', inputs: { channel: id, dry_run: 'false' } })
+        });
+        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+        showCardMsg(`Started ${id} run on GitHub Actions!`);
+      } catch (err) {
+        showCardMsg(`Run dispatch failed (${err.message}).`, true);
+      } finally {
+        runBtn.disabled = false;
+      }
     });
   }
 
-  wireEvents();
+  async function loadHub() {
+    const ids = ['ts-ap', 'india', 'usa', 'world'];
+    await Promise.all([
+      loadMasterWorkflow(),
+      Promise.all(ids.map(async id => {
+        channelConfigs[id] = await fetchChannelConfig(id);
+      })).then(() => renderChannelCards(ids)).catch(err => {
+        if (hubEl) hubEl.innerHTML = `<div class="empty-desk">Unable to load channel configurations: ${escHtml(err.message)}</div>`;
+      })
+    ]);
+  }
+
+  globalToggle?.addEventListener('change', async () => {
+    const wantOn = Boolean(globalToggle.checked);
+    const token = getToken();
+    if (!token) {
+      globalToggle.checked = !wantOn;
+      setGlobalMsg('Save your GitHub Token below (Actions: write) to switch the master workflow ON/OFF from here.', true);
+      return;
+    }
+    setGlobalMsg(`${wantOn ? 'Enabling' : 'Pausing'} master workflow on GitHub…`);
+    try {
+      const res = await fetch(`${WORKFLOW_API}/${wantOn ? 'enable' : 'disable'}`, {
+        method: 'PUT',
+        headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` }
+      });
+      if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+      if (globalLabel) globalLabel.textContent = wantOn ? 'ON' : 'OFF';
+      if (globalBadge) {
+        globalBadge.textContent = wantOn ? 'RUNNER ACTIVE' : 'RUNNER PAUSED';
+        globalBadge.className = `desk-pill ${wantOn ? '' : 'subtle'}`;
+      }
+      setGlobalMsg(`Master workflow is now ${wantOn ? 'ON' : 'OFF'} on GitHub.`);
+    } catch (err) {
+      globalToggle.checked = !wantOn;
+      setGlobalMsg(`Failed updating workflow (${err.message}).`, true);
+    }
+  });
+
+  lockForm?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const entered = String(passcodeInput?.value || '').trim();
+    const digest = await sha256Hex(entered);
+    const ok = digest ? digest === PASSCODE_HASH : entered === 'enroot2026';
+    if (ok) {
+      if (lockError) lockError.hidden = true;
+      if (passcodeInput) passcodeInput.value = '';
+      try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
+      showUnlockedState(true);
+    } else {
+      if (lockError) {
+        lockError.textContent = 'Incorrect passcode. Please try again.';
+        lockError.hidden = false;
+      }
+      passcodeInput?.focus();
+    }
+  });
+
+  lockBtn?.addEventListener('click', () => {
+    try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+    showUnlockedState(false);
+  });
+
+  tokenSaveBtn?.addEventListener('click', () => {
+    const val = String(tokenInput?.value || '').trim();
+    if (!val || val.startsWith('••••')) return;
+    try {
+      localStorage.setItem(TOKEN_KEY, val);
+      setGlobalMsg('Saved GitHub token in this browser.');
+      loadHub();
+    } catch (_) {}
+  });
+
+  tokenClearBtn?.addEventListener('click', () => {
+    try { localStorage.removeItem(TOKEN_KEY); } catch (_) {}
+    if (tokenInput) tokenInput.value = '';
+    setGlobalMsg('Cleared stored GitHub token.');
+    loadHub();
+  });
+
   const alreadyUnlocked = (() => {
     try { return sessionStorage.getItem(SESSION_KEY) === '1'; } catch (_) { return false; }
   })();

@@ -421,9 +421,10 @@
         const regRes = await fetch(`${ROOT_PREFIX}config/channels/registry.json?t=${Date.now()}`);
         if (!regRes.ok) return fallback;
         const reg = await regRes.json();
-        const ids = Array.isArray(reg?.activeChannels) && reg.activeChannels.length
-          ? reg.activeChannels
-          : ['ts-ap', 'india', 'usa', 'world'];
+        const ids = Array.from(new Set([
+          ...(Array.isArray(reg?.activeChannels) ? reg.activeChannels : ['ts-ap']),
+          ...(Array.isArray(reg?.stagedChannels) ? reg.stagedChannels : ['india', 'usa', 'world'])
+        ]));
         const loaded = {};
         await Promise.all(ids.map(async id => {
           try {

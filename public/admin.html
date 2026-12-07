@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2f1ed">
-  <meta name="description" content="EnrootOne Admin — passcode-protected Telugu (TS & AP) automation switch and edition status.">
-  <title>Admin | EnrootOne</title>
+  <meta name="description" content="EnrootOne Admin Center — central control for independent channel automations, auto-posting toggles, and editorial constraints.">
+  <title>Admin Center | EnrootOne</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -22,6 +22,7 @@
       <a class="header-note" href="india.html">INDIA</a>
       <a class="header-note" href="usa.html">USA</a>
       <a class="header-note" href="world.html">WORLD</a>
+      <button type="button" id="admin-lock-btn" class="header-lock-btn" hidden>Lock</button>
     </nav>
   </header>
 
@@ -30,7 +31,7 @@
       <form id="admin-lock-form" class="admin-lock-card">
         <span class="eyebrow"><i></i> RESTRICTED ACCESS</span>
         <h1>Admin Passcode</h1>
-        <p>Enter your passcode to manage Telugu (TS &amp; AP) automation.</p>
+        <p>Enter your passcode to control channel automations, auto-posting, and constraints.</p>
         <div class="admin-lock-row">
           <input id="admin-passcode-input" type="password" autocomplete="current-password" placeholder="Enter passcode" required>
           <button type="submit" id="admin-unlock-btn" class="download-button">Unlock</button>
@@ -42,83 +43,50 @@
     <div id="admin-app" hidden>
       <section class="gallery-intro">
         <div>
-          <span class="eyebrow"><i></i> ADMIN · TELUGU AUTOMATION FOCUS</span>
-          <h1>Telugu Automation.<br><em>TS &amp; AP Control.</em></h1>
-          <p>Turn automated Instagram &amp; Facebook runs for <code>enrootone.telugu.news</code> on or off. India, USA, and World stay paused until Telugu testing is finished.</p>
+          <span class="eyebrow"><i></i> CENTRAL AUTOMATION HEART · INDEPENDENT CHANNELS</span>
+          <h1>Automation &amp; Posting<br><em>Control Center.</em></h1>
+          <p>Independently enable automation pipelines, Instagram &amp; Facebook posting, and editorial constraints per channel. Open any edition tab above to inspect live RSS feeds and template matching.</p>
         </div>
-        <aside class="format-note">
-          <b>ACTIVE FOCUS</b>
-          <span>Telugu (TS &amp; AP)</span>
-          <button type="button" id="admin-lock-btn" class="ghost-button admin-lock-pill">Lock Admin</button>
-        </aside>
       </section>
 
-      <section class="admin-section" aria-label="Telugu Automation Switch">
-        <article class="admin-channel-card admin-control-hero">
-          <div class="admin-ch-top">
+      <section class="admin-section" aria-label="Global GitHub Actions Workflow">
+        <article class="admin-channel-card admin-global-bar">
+          <div class="admin-toggle-row admin-global-row">
             <div>
-              <span class="admin-dot" style="background:#ad342b"></span>
-              <strong>enrootone.telugu.news</strong>
-              <span class="desk-pill">TELANGANA &amp; ANDHRA PRADESH</span>
+              <b class="admin-toggle-title">Master GitHub Actions Runner (2-Hour Cron)</b>
+              <p id="global-wf-desc" class="admin-toggle-sub">Runs enabled channels automatically on schedule while keeping auto-posting governed by each channel below.</p>
             </div>
-            <span id="tsap-status-badge" class="desk-pill subtle">Checking GitHub status…</span>
-          </div>
-
-          <div class="admin-toggle-row">
-            <div>
-              <b class="admin-toggle-title">Automated 2-Hour Schedule</b>
-              <p id="tsap-toggle-desc" class="admin-toggle-sub">Controls scheduled GitHub Actions publishing workflow for TS &amp; AP.</p>
+            <div class="admin-global-controls">
+              <span id="global-wf-badge" class="desk-pill subtle">Checking…</span>
+              <label class="admin-switch" aria-label="Toggle master workflow">
+                <input type="checkbox" id="global-wf-toggle">
+                <span class="admin-switch-slider"></span>
+                <span id="global-wf-label" class="admin-switch-text">OFF</span>
+              </label>
+              <a class="ghost-button" href="https://github.com/EggadiRanjith/enrootone/actions/workflows/autopost.yml" target="_blank" rel="noopener noreferrer">GitHub Actions ↗</a>
             </div>
-            <label class="admin-switch" aria-label="Toggle TS and AP automation">
-              <input type="checkbox" id="tsap-auto-toggle">
-              <span class="admin-switch-slider"></span>
-              <span id="tsap-switch-label" class="admin-switch-text">OFF</span>
-            </label>
-          </div>
-
-          <p id="tsap-action-msg" class="admin-action-msg" role="status"></p>
-
-          <div class="admin-action-bar">
-            <button type="button" id="tsap-run-now" class="download-button">Run TS &amp; AP Workflow Now</button>
-            <a class="secondary-btn" href="desk.html">Open Telugu News Desk ↗</a>
-            <a class="ghost-button" href="https://github.com/EggadiRanjith/enrootone/actions/workflows/autopost.yml" target="_blank" rel="noopener noreferrer">Open on GitHub Actions ↗</a>
           </div>
 
           <details class="admin-token-box">
-            <summary>GitHub Token (Required only for 1-click ON/OFF toggle from this browser)</summary>
+            <summary>Connect GitHub Token (enables saving channel switches &amp; constraints directly from Admin)</summary>
             <div class="relay-row">
-              <input id="gh-token-input" type="password" placeholder="Paste fine-grained GitHub PAT with Actions: write (stored only in this browser)">
+              <input id="gh-token-input" type="password" placeholder="Paste fine-grained GitHub PAT (Contents: write + Actions: write; stored only in this browser)">
               <button type="button" id="gh-token-save" class="mini-btn">Save Token</button>
               <button type="button" id="gh-token-clear" class="mini-btn danger">Clear</button>
             </div>
+            <p id="admin-global-msg" class="admin-action-msg" role="status"></p>
           </details>
         </article>
       </section>
 
-      <section class="admin-section" aria-label="Staged Editions">
-        <div class="admin-staged-row">
-          <div class="admin-staged-card">
-            <b>India</b>
-            <span>Not active yet — queued after TS &amp; AP</span>
-            <a href="india.html" class="solo-link">View page ↗</a>
-          </div>
-          <div class="admin-staged-card">
-            <b>USA</b>
-            <span>Not active yet — queued after TS &amp; AP</span>
-            <a href="usa.html" class="solo-link">View page ↗</a>
-          </div>
-          <div class="admin-staged-card">
-            <b>World</b>
-            <span>Not active yet — queued after TS &amp; AP</span>
-            <a href="world.html" class="solo-link">View page ↗</a>
-          </div>
-        </div>
+      <section class="admin-section" aria-label="Independent Channel Automations and Constraints">
+        <div id="admin-channels-hub" class="admin-channels-grid"></div>
       </section>
     </div>
 
     <footer>
-      <span>ENROOTONE · ADMIN</span>
-      <span>Telugu (TS &amp; AP) testing first · No ledger clutter</span>
+      <span>ENROOTONE · ADMIN CENTER</span>
+      <span>Independent channel automation &amp; constraints</span>
     </footer>
   </main>
 

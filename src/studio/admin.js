@@ -1,324 +1,202 @@
 (() => {
-  const ENGINE = window.ENROOTONE_ENGINE || window.PRESSROOM_ENGINE;
-  const MATCHER = window.ENROOTONE_MATCHER || window.TERVIQ_MATCHER;
-  const TEMPLATES = window.PRESSROOM_TEMPLATES || [];
-  let activeChannels = ['ts-ap', 'india', 'usa', 'world'];
-  const TEXT_FIRST_SET = new Set(MATCHER?.TEXT_FIRST_PRESET_IDS || ['post-008', 'post-009', 'post-010', 'post-013']);
+  // SHA-256 of default passcode ("enroot2026"). Update this hash to customize your admin passcode.
+  const PASSCODE_HASH = '4dd53ff274e6dcc3fe6a19e6ffd679a68584ca250aee1e710c4fb8aa9ad4ecb1';
+  const SESSION_KEY = 'enrootone_admin_unlocked_v1';
+  const TOKEN_KEY = 'enrootone_gh_actions_pat';
+  const LOCAL_STATE_KEY = 'enrootone_tsap_auto_pref';
+  const WORKFLOW_API = 'https://api.github.com/repos/EggadiRanjith/enrootone/actions/workflows/autopost.yml';
+  const WORKFLOW_URL = 'https://github.com/EggadiRanjith/enrootone/actions/workflows/autopost.yml';
 
-  const channelMap = {};
+  const lockSection = document.getElementById('admin-lock');
+  const appSection = document.getElementById('admin-app');
+  const lockForm = document.getElementById('admin-lock-form');
+  const passcodeInput = document.getElementById('admin-passcode-input');
+  const lockError = document.getElementById('admin-lock-error');
+  const lockBtn = document.getElementById('admin-lock-btn');
 
-  function escHtml(s) {
-    return String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+  const statusBadge = document.getElementById('tsap-status-badge');
+  const toggleInput = document.getElementById('tsap-auto-toggle');
+  const switchLabel = document.getElementById('tsap-switch-label');
+  const toggleDesc = document.getElementById('tsap-toggle-desc');
+  const actionMsg = document.getElementById('tsap-action-msg');
+  const runNowBtn = document.getElementById('tsap-run-now');
+  const tokenInput = document.getElementById('gh-token-input');
+  const tokenSaveBtn = document.getElementById('gh-token-save');
+  const tokenClearBtn = document.getElementById('gh-token-clear');
+
+  async function sha256Hex(text) {
+    if (window.crypto?.subtle) {
+      const buf = new TextEncoder().encode(String(text || ''));
+      const digest = await window.crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    return '';
   }
 
-  async function fetchJsonSafe(url, fallback) {
+  function showUnlockedState(unlocked) {
+    if (lockSection) lockSection.hidden = unlocked;
+    if (appSection) appSection.hidden = !unlocked;
+    if (unlocked) loadWorkflowState();
+  }
+
+  function setMsg(msg, isWarn = false) {
+    if (!actionMsg) return;
+    actionMsg.textContent = msg;
+    actionMsg.className = `admin-action-msg ${isWarn ? 'warn' : ''}`;
+  }
+
+  function applyToggleVisual(enabled, badgeText) {
+    if (toggleInput) toggleInput.checked = Boolean(enabled);
+    if (switchLabel) switchLabel.textContent = enabled ? 'ON' : 'OFF';
+    if (statusBadge && badgeText) {
+      statusBadge.textContent = badgeText;
+      statusBadge.className = `desk-pill ${enabled ? '' : 'subtle'}`;
+    }
+  }
+
+  function getStoredToken() {
     try {
-      const res = await fetch(`${url}?t=${Date.now()}`);
-      if (!res.ok) return fallback;
-      return await res.json();
+      return (localStorage.getItem(TOKEN_KEY) || '').trim();
     } catch (_) {
-      return fallback;
+      return '';
     }
   }
 
-  function formatRelTime(ms) {
-    if (!ms) return 'never';
-    return new Date(ms).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' });
-  }
-
-  async function loadDashboardData() {
-    const ledgerNote = document.getElementById('admin-ledger-note');
-    const grid = document.getElementById('admin-channels-grid');
-    if (!grid) return;
-
-    const ROOT_PREFIX = (document.querySelector('script[src*="src/studio/"]')?.getAttribute('src') || '').startsWith('../') ? '../' : '';
-    const reg = await fetchJsonSafe(`${ROOT_PREFIX}config/channels/registry.json`, null);
-    if (Array.isArray(reg?.activeChannels) && reg.activeChannels.length) {
-      activeChannels = reg.activeChannels;
-    }
-
-    const hasLocalRepoOut = ROOT_PREFIX === '../';
-    const [inspectReport, ...perChannel] = await Promise.all([
-      hasLocalRepoOut ? fetchJsonSafe(`${ROOT_PREFIX}out/inspect-report.json`, null) : Promise.resolve(null),
-      ...activeChannels.map(async id => {
-        const [cfg, state, pending] = await Promise.all([
-          fetchJsonSafe(`${ROOT_PREFIX}config/channels/${id}.json`, { id, postingBrand: `enrootone.${id}.news`, feeds: [] }),
-          fetchJsonSafe(`${ROOT_PREFIX}data/state/${id}.json`, { seen: {}, published: [], failed: [], blocked: [] }),
-          fetchJsonSafe(`${ROOT_PREFIX}data/pending/${id}.json`, [])
-        ]);
-        channelMap[id] = cfg;
-        return { id, cfg, state, pending };
-      })
-    ]);
-
-    const chSel = document.getElementById('sim-channel');
-    if (chSel) {
-      const prevVal = chSel.value;
-      chSel.innerHTML = perChannel.map(({ id, cfg }) => `<option value="${escHtml(id)}">${escHtml(id)} (${escHtml(cfg.postingBrand || id)})</option>`).join('');
-      if (activeChannels.includes(prevVal)) chSel.value = prevVal;
-    }
-
-    if (ledgerNote) {
-      const stagedNote = Array.isArray(reg?.stagedChannels) && reg.stagedChannels.length
-        ? ` · Staged next: ${reg.stagedChannels.join(', ')}`
-        : '';
-      const nichesNote = Array.isArray(reg?.futureNiches) && reg.futureNiches.length
-        ? ` · Planned niches: ${reg.futureNiches.join(', ')}`
-        : '';
-      if (window.location.protocol === 'file:') {
-        ledgerNote.textContent = 'Opened via file:// — run "python -m http.server 8080" or "npx serve ." to load live JSON ledgers and inspect reports.';
-      } else {
-        ledgerNote.textContent = inspectReport
-          ? `Loaded active channel ledgers + CLI snapshot (${formatRelTime(Date.parse(inspectReport.generatedAt))})${stagedNote}${nichesNote}.`
-          : `Active pipeline healthy${stagedNote}${nichesNote}. Run "npm run inspect -- --live --save" locally to attach live feed diagnostics.`;
+  async function loadWorkflowState() {
+    const token = getStoredToken();
+    if (tokenInput && token) tokenInput.value = '••••••••••••';
+    try {
+      const headers = { Accept: 'application/vnd.github+json' };
+      if (token) headers.Authorization = `Bearer ${token}`;
+      const res = await fetch(WORKFLOW_API, { headers });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const wf = await res.json();
+      const isActive = wf.state === 'active';
+      applyToggleVisual(isActive, isActive ? 'AUTOMATION ON' : 'AUTOMATION OFF');
+      if (toggleDesc) {
+        toggleDesc.textContent = isActive
+          ? 'GitHub Actions workflow is active for TS & AP (runs every 2 hours in safe mode until live posting is enabled).'
+          : 'GitHub Actions workflow is currently paused.';
       }
+    } catch (_) {
+      const savedLocal = localStorage.getItem(LOCAL_STATE_KEY) === 'on';
+      applyToggleVisual(savedLocal, token ? 'OFFLINE / RETRY' : 'GITHUB STATUS UNAVAILABLE');
+      setMsg('Connect online or add your GitHub PAT below to sync live workflow status.');
     }
-
-    grid.innerHTML = perChannel.map(({ id, cfg, state, pending }) => {
-      const liveInfo = inspectReport?.channels?.[id]?.liveFindings || [];
-      const pubList = Array.isArray(state.published) ? state.published : [];
-      const blockedList = Array.isArray(state.blocked) ? state.blocked : [];
-      const failedList = Array.isArray(state.failed) ? state.failed : [];
-      const tplCounts = {};
-      for (const p of pubList) {
-        if (p?.presetId) tplCounts[p.presetId] = (tplCounts[p.presetId] || 0) + 1;
-      }
-      const tplSummary = Object.keys(tplCounts).length
-        ? Object.entries(tplCounts).map(([k, v]) => `${k} (${v})`).join(', ')
-        : 'No posts yet';
-
-      const liveHtml = liveInfo.length
-        ? `<div class="admin-sublist"><strong>Latest CLI Feed Probe</strong>${liveInfo.map((f, idx) => `
-            <div class="admin-mini-row">
-              <span><b>${escHtml(f.presetId)}</b> · ${escHtml(f.title.slice(0, 54))}…</span>
-              <small>${escHtml(f.imageStatus)} · [${(f.slideCharCounts || []).join('/')}] chars · <b class="${f.gatePassed ? 'ok' : 'warn'}">${f.gatePassed ? 'PASS' : 'SKIP'}</b> · <button type="button" class="admin-inline-btn" data-sim-ch="${escHtml(id)}" data-sim-idx="${idx}">Simulate ↗</button></small>
-            </div>`).join('')}</div>`
-        : '';
-
-      const blockHtml = blockedList.length
-        ? `<div class="admin-sublist"><strong>Recent Skips / Gatekeeper Blocks</strong>${blockedList.slice(0, 3).map(b => `
-            <div class="admin-mini-row">
-              <span>${escHtml((b.title || b.id).slice(0, 58))}</span>
-              <small class="warn">${escHtml((b.reasons || []).join('; '))}</small>
-            </div>`).join('')}</div>`
-        : '';
-
-      const pubHtml = pubList.length
-        ? `<div class="admin-sublist"><strong>Recent Published</strong>${pubList.slice(0, 3).map(p => `
-            <div class="admin-mini-row">
-              <span><b>${escHtml(p.presetId)}</b> · ${escHtml((p.title || p.id).slice(0, 56))}</span>
-              <small>${p.slides || 0} slides · ${p.aiUsed ? 'AI' : 'Rules'} · ${formatRelTime(p.at)}</small>
-            </div>`).join('')}</div>`
-        : '';
-
-      return `
-        <article class="admin-channel-card">
-          <div class="admin-ch-top">
-            <div>
-              <span class="admin-dot" style="background:${escHtml(cfg.accentHex || '#ad342b')}"></span>
-              <strong>${escHtml(cfg.postingBrand || cfg.brandName || id)}</strong>
-            </div>
-            <code>${escHtml(id)} · ${cfg.feeds?.length || 0} feeds</code>
-          </div>
-          <div class="admin-kpis">
-            <div><b>${pubList.length}</b><span>Published</span></div>
-            <div><b>${Object.keys(state.seen || {}).length}</b><span>Seen IDs</span></div>
-            <div><b>${pending.length}</b><span>Pending</span></div>
-            <div><b>${blockedList.length}</b><span>Skipped</span></div>
-            <div><b>${failedList.length}</b><span>Failed</span></div>
-          </div>
-          <div class="admin-tpl-line"><span>Templates used:</span> ${escHtml(tplSummary)}</div>
-          ${liveHtml}${pubHtml}${blockHtml}
-        </article>`;
-    }).join('');
-
-    grid.querySelectorAll('.admin-inline-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const chId = btn.dataset.simCh;
-        const idx = Number(btn.dataset.simIdx);
-        const item = inspectReport?.channels?.[chId]?.liveFindings?.[idx];
-        if (!item) return;
-        const chSel = document.getElementById('sim-channel');
-        const pubEl = document.getElementById('sim-publisher');
-        const imgEl = document.getElementById('sim-image');
-        const titleEl = document.getElementById('sim-title');
-        const bodyEl = document.getElementById('sim-body');
-        if (chSel) chSel.value = chId;
-        if (pubEl) pubEl.value = item.publisher || '';
-        if (imgEl) imgEl.value = String(item.imageStatus || '').startsWith('REJECTED') ? '' : (item.imageUrl || '');
-        if (titleEl) titleEl.value = item.title || '';
-        if (bodyEl) bodyEl.value = item.storyText || '';
-        runSimulator();
-        document.getElementById('sim-verdict')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      });
-    });
   }
 
-  function renderTemplatesMatrix() {
-    const grid = document.getElementById('admin-templates-grid');
-    if (!grid) return;
+  async function handleToggleChange() {
+    const wantOn = Boolean(toggleInput?.checked);
+    const token = getStoredToken();
+    try {
+      localStorage.setItem(LOCAL_STATE_KEY, wantOn ? 'on' : 'off');
+    } catch (_) {}
 
-    grid.innerHTML = TEMPLATES.map(tpl => {
-      const isTextFirst = TEXT_FIRST_SET.has(tpl.id);
-      return `
-        <article class="admin-tpl-card">
-          <div class="admin-tpl-top">
-            <span class="template-num">${escHtml(tpl.number)}</span>
-            <span class="desk-pill ${isTextFirst ? '' : 'subtle'}">${isTextFirst ? 'TEXT-FIRST SAFE' : 'PHOTO-LED'}</span>
-          </div>
-          <canvas width="1080" height="1920" data-tpl="${escHtml(tpl.id)}"></canvas>
-          <h3>${escHtml(tpl.name)}</h3>
-          <p>${escHtml(tpl.useFor)}</p>
-          <a class="ghost-button" href="card.html?id=${encodeURIComponent(tpl.id)}">Open in Studio ↗</a>
-        </article>`;
-    }).join('');
+    if (!token) {
+      applyToggleVisual(wantOn, wantOn ? 'PENDING GITHUB' : 'PENDING GITHUB');
+      setMsg(
+        `Browser switch set to ${wantOn ? 'ON' : 'OFF'}. Paste a GitHub PAT below (Actions: write) to apply automatically, or toggle directly on GitHub Actions.`,
+        true
+      );
+      return;
+    }
 
-    const previewData = ENGINE.normalizeData({});
-    const canvases = [...grid.querySelectorAll('canvas')];
-    (async () => {
-      for (const canvas of canvases) {
-        const tpl = TEMPLATES.find(t => t.id === canvas.dataset.tpl);
-        if (tpl) {
-          await ENGINE.renderToCanvas(canvas, tpl, previewData, 0, 1 + previewData.slides.length, null);
+    setMsg(`${wantOn ? 'Enabling' : 'Disabling'} TS & AP workflow on GitHub…`);
+    try {
+      const endpoint = `${WORKFLOW_API}/${wantOn ? 'enable' : 'disable'}`;
+      const res = await fetch(endpoint, {
+        method: 'PUT',
+        headers: {
+          Accept: 'application/vnd.github+json',
+          Authorization: `Bearer ${token}`
         }
-      }
-    })();
-  }
-
-  async function inspectImageInBrowser(url) {
-    if (!url) return { suitable: false, reason: 'No photo supplied -> Text-First mode' };
-    try {
-      const img = await new Promise(resolve => {
-        const i = new Image();
-        let settled = false;
-        const done = val => {
-          if (settled) return;
-          settled = true;
-          resolve(val);
-        };
-        const timer = setTimeout(() => done(null), 4500);
-        i.crossOrigin = 'anonymous';
-        i.onload = () => { clearTimeout(timer); done(i); };
-        i.onerror = () => { clearTimeout(timer); done(null); };
-        i.src = url;
       });
-      if (!img) return { suitable: true, reason: 'Cross-origin or slow host — pixel probe skipped (CLI inspect verifies bytes)' };
-      const probe = document.createElement('canvas');
-      probe.width = 64;
-      probe.height = 64;
-      const pctx = probe.getContext('2d');
-      pctx.drawImage(img, 0, 0, 64, 64);
-      const { data } = pctx.getImageData(0, 0, 64, 64);
-      let white = 0;
-      for (let k = 0; k < data.length; k += 4) {
-        const r = data[k], g = data[k + 1], b = data[k + 2];
-        if (r >= 232 && g >= 232 && b >= 232 && Math.max(r, g, b) - Math.min(r, g, b) < 20) white += 1;
-      }
-      const whiteRatio = white / (64 * 64);
-      if (whiteRatio >= 0.46) {
-        return { suitable: false, reason: `Rejected (${Math.round(whiteRatio * 100)}% white graphic/document)` };
-      }
-      return { suitable: true, reason: `Photo suitable (${img.naturalWidth}x${img.naturalHeight})` };
-    } catch (_) {
-      return { suitable: true, reason: 'Image accepted for preview' };
+      if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+      applyToggleVisual(wantOn, wantOn ? 'AUTOMATION ON' : 'AUTOMATION OFF');
+      setMsg(`TS & AP automation is now ${wantOn ? 'ON' : 'OFF'} on GitHub.`);
+    } catch (err) {
+      applyToggleVisual(!wantOn, !wantOn ? 'AUTOMATION ON' : 'AUTOMATION OFF');
+      setMsg(`Could not update GitHub (${err.message}). Verify PAT Actions permission or open GitHub Actions directly.`, true);
     }
   }
 
-  async function runSimulator() {
-    const channelId = document.getElementById('sim-channel')?.value || 'ts-ap';
-    const publisher = document.getElementById('sim-publisher')?.value.trim() || 'News Desk';
-    const rawImg = document.getElementById('sim-image')?.value.trim() || '';
-    const title = document.getElementById('sim-title')?.value.trim() || '';
-    const body = document.getElementById('sim-body')?.value.trim() || '';
-    const verdictEl = document.getElementById('sim-verdict');
-    const previewEl = document.getElementById('sim-slides-preview');
-    if (!previewEl || !verdictEl) return;
-
-    const ch = channelMap[channelId] || { id: channelId, brandSuffix: `${channelId === 'ts-ap' ? 'telugu' : channelId}.news`, brandBadge: `ENROOTONE.${channelId.toUpperCase()}.NEWS`, postingBrand: `enrootone.${channelId}.news` };
-    const paras = body.split(/\n{2,}/).map(s => s.trim()).filter(Boolean);
-    const story = {
-      id: 'sim_preview',
-      title,
-      publisher,
-      publishedAt: new Date().toISOString(),
-      snippet: paras[0] || body,
-      rssParagraphs: paras,
-      regionHint: channelId === 'ts-ap' ? 'telangana' : channelId
-    };
-
-    const imgCheck = await inspectImageInBrowser(rawImg);
-    const media = { imageUrl: imgCheck.suitable && rawImg ? rawImg : '', credit: `Photo: ${publisher}` };
-    const match = MATCHER.explainPresetMatch(story, TEMPLATES, Boolean(media.imageUrl), ch);
-    const cardData = MATCHER.buildCardDataForStory(story, media, ch);
-
-    const slideChars = cardData.slides.map(s => s.body.length);
-    const totalChars = slideChars.reduce((a, b) => a + b, 0);
-    const passesDensity = cardData.headline.length >= 15
-      && cardData.summary.length >= 45
-      && slideChars.every(n => n >= 300)
-      && totalChars >= 420;
-
-    verdictEl.innerHTML = `<b class="${passesDensity ? 'ok' : 'warn'}">${passesDensity ? 'GATE PASS' : 'BLOCKED (<300/slide or <420 total)'}</b> · Matched <code>${escHtml(match.preset.id)}</code> (<code>${escHtml(match.reason)}</code>) · Image: ${escHtml(imgCheck.reason)} · Slides: [${slideChars.join(', ')}] chars`;
-
-    const total = 1 + cardData.slides.length;
-    previewEl.innerHTML = '';
-    for (let i = 0; i < total; i++) {
-      const wrap = document.createElement('div');
-      wrap.className = 'admin-sim-slide';
-      const head = document.createElement('div');
-      head.className = 'admin-sim-slide-head';
-      head.textContent = i === 0 ? `01 / ${String(total).padStart(2, '0')} · Cover` : `${String(i + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')} · ${cardData.slides[i - 1].body.length} chars`;
-      const canvas = document.createElement('canvas');
-      canvas.width = 1080;
-      canvas.height = 1920;
-      wrap.append(head, canvas);
-      previewEl.appendChild(wrap);
-      const slideObj = i === 0 ? null : cardData.slides[i - 1];
-      await ENGINE.renderToCanvas(canvas, match.preset, cardData, i, total, slideObj);
+  async function handleRunNow() {
+    const token = getStoredToken();
+    if (!token) {
+      window.open(WORKFLOW_URL, '_blank', 'noopener,noreferrer');
+      setMsg('Opened GitHub Actions in a new tab—click "Run workflow" for ts-ap, or save a PAT below for 1-click triggering.');
+      return;
+    }
+    setMsg('Triggering TS & AP workflow run on GitHub…');
+    try {
+      const res = await fetch(`${WORKFLOW_API}/dispatches`, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          ref: 'main',
+          inputs: { channel: 'ts-ap', dry_run: 'false' }
+        })
+      });
+      if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+      setMsg('Triggered live TS & AP run on GitHub Actions!');
+    } catch (err) {
+      setMsg(`Trigger failed (${err.message}). Check token permissions or run directly on GitHub Actions.`, true);
     }
   }
 
-  function wireSimulatorSamples() {
-    const titleEl = document.getElementById('sim-title');
-    const bodyEl = document.getElementById('sim-body');
-    const pubEl = document.getElementById('sim-publisher');
-    const imgEl = document.getElementById('sim-image');
-
-    document.getElementById('sim-sample-rich')?.addEventListener('click', () => {
-      if (pubEl) pubEl.value = 'CNBC';
-      if (imgEl) imgEl.value = '';
-      if (titleEl) titleEl.value = 'Federal Reserve signals steady rate outlook as US manufacturing rebounds';
-      if (bodyEl) bodyEl.value = 'Federal Reserve policymakers indicated on Tuesday that incoming labor and industrial output figures support a measured approach before adjusting benchmark borrowing rates. Market strategists across Wall Street welcomed the clearer guidance after recent volatility in Treasury yields.\n\nManufacturing surveys released alongside the commentary showed stronger factory orders across Midwest logistics and semiconductor suppliers, signaling resilient domestic capital spending heading into next quarter.';
-      runSimulator();
+  function wireEvents() {
+    lockForm?.addEventListener('submit', async e => {
+      e.preventDefault();
+      const entered = String(passcodeInput?.value || '').trim();
+      const digest = await sha256Hex(entered);
+      const ok = digest ? digest === PASSCODE_HASH : entered === 'enroot2026';
+      if (ok) {
+        if (lockError) lockError.hidden = true;
+        if (passcodeInput) passcodeInput.value = '';
+        try { sessionStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
+        showUnlockedState(true);
+      } else {
+        if (lockError) {
+          lockError.textContent = 'Incorrect passcode. Please try again.';
+          lockError.hidden = false;
+        }
+        passcodeInput?.focus();
+      }
     });
 
-    document.getElementById('sim-sample-sparse')?.addEventListener('click', () => {
-      if (pubEl) pubEl.value = 'Wire Desk';
-      if (imgEl) imgEl.value = '';
-      if (titleEl) titleEl.value = 'Brief press alert on summit talks';
-      if (bodyEl) bodyEl.value = 'Officials met today for brief discussions on regional infrastructure plans.';
-      runSimulator();
+    lockBtn?.addEventListener('click', () => {
+      try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+      showUnlockedState(false);
     });
 
-    document.getElementById('sim-sample-nophoto')?.addEventListener('click', () => {
-      if (pubEl) pubEl.value = 'The Hindu';
-      if (imgEl) imgEl.value = '';
-      if (titleEl) titleEl.value = 'Telangana unveils Green Data Centres Policy 2027-31 with power & land incentives';
-      if (bodyEl) bodyEl.value = 'The Telangana government has rolled out its Green Data Centres Policy (2027–2031) offering ₹0.50 to ₹1 per unit power incentives, faster environmental clearances, and dedicated green energy corridors to attract hyperscale cloud investments.\n\nIndustry officials stated the framework introduces structured capital subsidies, single-window land allotment near emerging IT clusters, and strict renewable energy sourcing targets over the next five years.';
-      runSimulator();
+    toggleInput?.addEventListener('change', handleToggleChange);
+    runNowBtn?.addEventListener('click', handleRunNow);
+
+    tokenSaveBtn?.addEventListener('click', () => {
+      const val = String(tokenInput?.value || '').trim();
+      if (!val || val.startsWith('••••')) return;
+      try {
+        localStorage.setItem(TOKEN_KEY, val);
+        setMsg('Saved GitHub token in this browser. Syncing workflow state…');
+        loadWorkflowState();
+      } catch (_) {}
     });
 
-    document.getElementById('sim-run')?.addEventListener('click', runSimulator);
-    document.getElementById('admin-refresh')?.addEventListener('click', loadDashboardData);
+    tokenClearBtn?.addEventListener('click', () => {
+      try { localStorage.removeItem(TOKEN_KEY); } catch (_) {}
+      if (tokenInput) tokenInput.value = '';
+      setMsg('Cleared stored GitHub token.');
+      loadWorkflowState();
+    });
   }
 
-  async function init() {
-    if (document.fonts?.ready) await document.fonts.ready;
-    wireSimulatorSamples();
-    renderTemplatesMatrix();
-    await loadDashboardData();
-    await runSimulator();
-  }
-
-  init();
+  wireEvents();
+  const alreadyUnlocked = (() => {
+    try { return sessionStorage.getItem(SESSION_KEY) === '1'; } catch (_) { return false; }
+  })();
+  showUnlockedState(alreadyUnlocked);
 })();

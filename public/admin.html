@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2f1ed">
-  <meta name="description" content="EnrootOne Channel Operations — monitor automated publishing ledgers, story quality checks, and live channel feeds across TS & AP, India, USA, and World.">
-  <title>Channel Operations | EnrootOne</title>
+  <meta name="description" content="EnrootOne Admin — passcode-protected Telugu (TS & AP) automation switch and edition status.">
+  <title>Admin | EnrootOne</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161614'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23f7f7f5'%3EE%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles/site.css">
   <link rel="stylesheet" href="styles/studio.css">
@@ -16,149 +16,112 @@
 <body class="gallery-page">
   <header class="header">
     <a class="brand" href="index.html"><span class="mark">E</span><span class="brand-word">EnrootOne</span></a>
-    <nav class="header-links">
-      <a class="header-note" href="desk.html">NEWS DESK</a>
-      <a class="header-note" href="templates.html">TEMPLATES</a>
-      <a class="header-note" href="index.html">HOME</a>
+    <nav class="header-links" aria-label="Primary Editions">
+      <a class="header-note active" href="admin.html">ADMIN</a>
+      <a class="header-note" href="desk.html">TELUGU</a>
+      <a class="header-note" href="india.html">INDIA</a>
+      <a class="header-note" href="usa.html">USA</a>
+      <a class="header-note" href="world.html">WORLD</a>
     </nav>
   </header>
 
   <main class="gallery-main">
-    <section class="gallery-intro">
-      <div>
-        <span class="eyebrow"><i></i> ACTIVE PIPELINE · ENROOTONE.TELUGU.NEWS</span>
-        <h1>TS &amp; AP Operations &amp;<br><em>Quality Monitor.</em></h1>
-        <p>Finish and verify <code>enrootone.telugu.news</code> first—feeds, density gates, and holding queues—before activating India, USA, and World. <a href="desk.html" class="solo-link">Open TS &amp; AP News Desk ↗</a></p>
-      </div>
-      <aside class="format-note">
-        <b>QUALITY GATE</b>
-        <span>&ge; 300 chars / slide</span>
-        <small>Auto-rejects white-PDF/thin stubs</small>
-      </aside>
+    <section id="admin-lock" class="admin-lock-wrap" aria-label="Admin Passcode Lock">
+      <form id="admin-lock-form" class="admin-lock-card">
+        <span class="eyebrow"><i></i> RESTRICTED ACCESS</span>
+        <h1>Admin Passcode</h1>
+        <p>Enter your passcode to manage Telugu (TS &amp; AP) automation.</p>
+        <div class="admin-lock-row">
+          <input id="admin-passcode-input" type="password" autocomplete="current-password" placeholder="Enter passcode" required>
+          <button type="submit" id="admin-unlock-btn" class="download-button">Unlock</button>
+        </div>
+        <p id="admin-lock-error" class="admin-lock-error" role="alert" hidden></p>
+      </form>
     </section>
 
-    <section class="admin-section" aria-label="Active Channel Automation Overview">
-      <div class="admin-sec-head">
+    <div id="admin-app" hidden>
+      <section class="gallery-intro">
         <div>
-          <h2>Active Channel Status</h2>
-          <p id="admin-ledger-note">Loading live channel config and ledgers…</p>
+          <span class="eyebrow"><i></i> ADMIN · TELUGU AUTOMATION FOCUS</span>
+          <h1>Telugu Automation.<br><em>TS &amp; AP Control.</em></h1>
+          <p>Turn automated Instagram &amp; Facebook runs for <code>enrootone.telugu.news</code> on or off. India, USA, and World stay paused until Telugu testing is finished.</p>
         </div>
-        <button type="button" id="admin-refresh" class="ghost-button">Refresh Data</button>
-      </div>
-      <div id="admin-channels-grid" class="admin-channels-grid"></div>
-    </section>
+        <aside class="format-note">
+          <b>ACTIVE FOCUS</b>
+          <span>Telugu (TS &amp; AP)</span>
+          <button type="button" id="admin-lock-btn" class="ghost-button admin-lock-pill">Lock Admin</button>
+        </aside>
+      </section>
 
-    <section class="admin-section" aria-label="Story Quality & Layout Tester">
-      <div class="admin-sec-head">
-        <div>
-          <h2>Story Quality &amp; Slide Preview</h2>
-          <p>Verify photo suitability, automatic layout selection, and <code>&ge; 300 chars / slide</code> quality checks on any article.</p>
-        </div>
-        <div class="admin-sim-presets">
-          <button type="button" id="sim-sample-rich" class="ghost-button">Sample Article</button>
-          <button type="button" id="sim-sample-sparse" class="ghost-button">Short Stub Test</button>
-          <button type="button" id="sim-sample-nophoto" class="ghost-button">Text-First Test</button>
-        </div>
-      </div>
+      <section class="admin-section" aria-label="Telugu Automation Switch">
+        <article class="admin-channel-card admin-control-hero">
+          <div class="admin-ch-top">
+            <div>
+              <span class="admin-dot" style="background:#ad342b"></span>
+              <strong>enrootone.telugu.news</strong>
+              <span class="desk-pill">TELANGANA &amp; ANDHRA PRADESH</span>
+            </div>
+            <span id="tsap-status-badge" class="desk-pill subtle">Checking GitHub status…</span>
+          </div>
 
-      <div class="admin-sim-box">
-        <div class="admin-sim-form">
-          <div class="admin-form-row">
-            <label>Channel
-              <select id="sim-channel" class="slide-type-select">
-                <option value="ts-ap">ts-ap (enrootone.telugu.news)</option>
-                <option value="india">india (enrootone.india.news)</option>
-                <option value="usa">usa (enrootone.usa.news)</option>
-                <option value="world">world (enrootone.world.news)</option>
-              </select>
-            </label>
-            <label>Publisher Source
-              <input id="sim-publisher" type="text" value="The Hindu">
-            </label>
-            <label>Cover Image URL (leave blank for Text-First)
-              <input id="sim-image" type="url" placeholder="https://... (optional)">
+          <div class="admin-toggle-row">
+            <div>
+              <b class="admin-toggle-title">Automated 2-Hour Schedule</b>
+              <p id="tsap-toggle-desc" class="admin-toggle-sub">Controls scheduled GitHub Actions publishing workflow for TS &amp; AP.</p>
+            </div>
+            <label class="admin-switch" aria-label="Toggle TS and AP automation">
+              <input type="checkbox" id="tsap-auto-toggle">
+              <span class="admin-switch-slider"></span>
+              <span id="tsap-switch-label" class="admin-switch-text">OFF</span>
             </label>
           </div>
-          <label>Story Headline
-            <input id="sim-title" type="text" value="Centre approves ₹4,200 Cr metro & semi-high-speed rail corridor expansion across southern states">
-          </label>
-          <label>Full Article Paragraphs (used to fill reading slides &ge; 300 chars each)
-            <textarea id="sim-body" rows="5">The Union Cabinet on Monday cleared a landmark ₹4,200 Crore transit expansion linking major technology hubs and industrial corridors across Telangana and southern manufacturing clusters. Officials confirmed the corridor will add 38 elevated stations and cut peak commuter travel time by nearly 40 minutes once operational.
 
-Planning authorities noted that multi-modal feeder buses and unified digital ticketing will integrate directly with existing state metro networks. Initial civil works and land handovers are scheduled to begin next quarter under joint state-central supervision with strict quarterly audit milestones.</textarea>
-          </label>
-          <div class="admin-sim-actions">
-            <button type="button" id="sim-run" class="download-button">Run Matcher &amp; Render Slides</button>
-            <span id="sim-verdict" class="admin-verdict"></span>
+          <p id="tsap-action-msg" class="admin-action-msg" role="status"></p>
+
+          <div class="admin-action-bar">
+            <button type="button" id="tsap-run-now" class="download-button">Run TS &amp; AP Workflow Now</button>
+            <a class="secondary-btn" href="desk.html">Open Telugu News Desk ↗</a>
+            <a class="ghost-button" href="https://github.com/EggadiRanjith/enrootone/actions/workflows/autopost.yml" target="_blank" rel="noopener noreferrer">Open on GitHub Actions ↗</a>
+          </div>
+
+          <details class="admin-token-box">
+            <summary>GitHub Token (Required only for 1-click ON/OFF toggle from this browser)</summary>
+            <div class="relay-row">
+              <input id="gh-token-input" type="password" placeholder="Paste fine-grained GitHub PAT with Actions: write (stored only in this browser)">
+              <button type="button" id="gh-token-save" class="mini-btn">Save Token</button>
+              <button type="button" id="gh-token-clear" class="mini-btn danger">Clear</button>
+            </div>
+          </details>
+        </article>
+      </section>
+
+      <section class="admin-section" aria-label="Staged Editions">
+        <div class="admin-staged-row">
+          <div class="admin-staged-card">
+            <b>India</b>
+            <span>Not active yet — queued after TS &amp; AP</span>
+            <a href="india.html" class="solo-link">View page ↗</a>
+          </div>
+          <div class="admin-staged-card">
+            <b>USA</b>
+            <span>Not active yet — queued after TS &amp; AP</span>
+            <a href="usa.html" class="solo-link">View page ↗</a>
+          </div>
+          <div class="admin-staged-card">
+            <b>World</b>
+            <span>Not active yet — queued after TS &amp; AP</span>
+            <a href="world.html" class="solo-link">View page ↗</a>
           </div>
         </div>
-        <div id="sim-slides-preview" class="admin-sim-preview"></div>
-      </div>
-    </section>
-
-    <details class="admin-collapse">
-      <summary>Editorial Layout Reference (18 Presets)</summary>
-      <div class="admin-collapse-body">
-        <p class="admin-collapse-note"><code>Text-First Safe</code> layouts activate automatically when a story has no suitable photograph (blocking white-background PDF posters).</p>
-        <div id="admin-templates-grid" class="admin-templates-grid"></div>
-      </div>
-    </details>
-
-    <details class="admin-collapse">
-      <summary>Developer CLI &amp; Local Audit Commands</summary>
-      <div class="admin-collapse-body">
-        <div class="admin-cmd-grid">
-          <div class="admin-cmd-card">
-            <b>Full 4-Channel Diagnostic (with Image &amp; Density Audit)</b>
-            <code>npm run inspect -- --live --save</code>
-            <small>Fetches top unseen feeds per channel, checks photo suitability, logs slide char counts, and saves <code>out/inspect-report.json</code> for local review.</small>
-          </div>
-          <div class="admin-cmd-card">
-            <b>Dry-Run Single Vertical</b>
-            <code>npm run dry-run -- --channel=usa</code>
-            <small>Swap <code>usa</code> for <code>ts-ap</code>, <code>india</code>, or <code>world</code> to render real PNG slides + <code>caption.txt</code> locally.</small>
-          </div>
-          <div class="admin-cmd-card">
-            <b>Release Pending Gatekeeper Hold</b>
-            <code>npm run post -- --channel=ts-ap --approve=&lt;story_id&gt;</code>
-            <small>Publishes a story held in <code>data/pending/&lt;channel&gt;.json</code> after manual review.</small>
-          </div>
-          <div class="admin-cmd-card">
-            <b>Run Unit &amp; Canvas Verification Suites</b>
-            <code>npm test</code>
-            <small>Validates RSS HTML cleanup, multi-channel isolation, future niche blueprints, boilerplate filter, and strict &ge;300-char content gate.</small>
-          </div>
-        </div>
-      </div>
-    </details>
+      </section>
+    </div>
 
     <footer>
-      <span>ENROOTONE · CHANNEL OPERATIONS</span>
-      <span><a href="desk.html" class="solo-link">Open News Desk ↗</a></span>
+      <span>ENROOTONE · ADMIN</span>
+      <span>Telugu (TS &amp; AP) testing first · No ledger clutter</span>
     </footer>
   </main>
 
-  <script src="../src/engine/renderer.js" defer></script>
-  <script src="../src/engine/registry.js" defer></script>
-  <script src="../src/engine/matcher.js" defer></script>
-  <script src="../src/engine/presets/post-001.js" defer></script>
-  <script src="../src/engine/presets/post-002.js" defer></script>
-  <script src="../src/engine/presets/post-003.js" defer></script>
-  <script src="../src/engine/presets/post-004.js" defer></script>
-  <script src="../src/engine/presets/post-005.js" defer></script>
-  <script src="../src/engine/presets/post-006.js" defer></script>
-  <script src="../src/engine/presets/post-007.js" defer></script>
-  <script src="../src/engine/presets/post-008.js" defer></script>
-  <script src="../src/engine/presets/post-009.js" defer></script>
-  <script src="../src/engine/presets/post-010.js" defer></script>
-  <script src="../src/engine/presets/post-011.js" defer></script>
-  <script src="../src/engine/presets/post-012.js" defer></script>
-  <script src="../src/engine/presets/post-013.js" defer></script>
-  <script src="../src/engine/presets/post-014.js" defer></script>
-  <script src="../src/engine/presets/post-015.js" defer></script>
-  <script src="../src/engine/presets/post-016.js" defer></script>
-  <script src="../src/engine/presets/post-017.js" defer></script>
-  <script src="../src/engine/presets/post-018.js" defer></script>
   <script src="../src/studio/admin.js" defer></script>
 </body>
 </html>

@@ -14,8 +14,12 @@
   } catch (_) {}
 
   const DEFAULT_RETENTION_HOURS = 24;
-  const MAX_SEEN_ITEMS = 250;
-  const MAX_QUEUE_ITEMS = 30;
+  const MAX_SEEN_ITEMS = 320;
+  const MAX_QUEUE_ITEMS = 48;
+  const ROOT_PREFIX = (typeof document !== 'undefined' && typeof document.querySelector === 'function'
+    ? (document.querySelector('script[src*="src/"]')?.getAttribute('src') || '')
+    : '').startsWith('../') ? '../' : '';
+  let cachedChannelsPromise = null;
 
   // Direct full-text Telangana & Andhra Pradesh RSS feeds (include full paragraphs + real news images)
   const FEEDS = [
@@ -396,82 +400,146 @@
     });
   }
 
-  async function collectLatestNews({ perRegionLimit = 3 } = {}) {
+  async function loadChannelConfigs() {
+    if (cachedChannelsPromise) return cachedChannelsPromise;
+    cachedChannelsPromise = (async () => {
+      const fallback = {
+        'ts-ap': {
+          id: 'ts-ap',
+          postingBrand: 'enrootone.telugu.news',
+          brandSuffix: 'telugu.news',
+          brandBadge: 'ENROOTONE.TELUGU.NEWS',
+          brandHandle: '@enrootone.telugu.news',
+          accentHex: '#ad342b',
+          defaultRegion: { code: 'telangana', label: 'TELANGANA' },
+          balancedRegions: true,
+          feeds: FEEDS
+        }
+      };
+      if (window.location.protocol === 'file:') return fallback;
+      try {
+        const regRes = await fetch(`${ROOT_PREFIX}config/channels/registry.json?t=${Date.now()}`);
+        if (!regRes.ok) return fallback;
+        const reg = await regRes.json();
+        const ids = Array.isArray(reg?.activeChannels) && reg.activeChannels.length
+          ? reg.activeChannels
+          : ['ts-ap', 'india', 'usa', 'world'];
+        const loaded = {};
+        await Promise.all(ids.map(async id => {
+          try {
+            const res = await fetch(`${ROOT_PREFIX}config/channels/${id}.json?t=${Date.now()}`);
+            if (res.ok) loaded[id] = await res.json();
+          } catch (_) {}
+        }));
+        return Object.keys(loaded).length ? loaded : fallback;
+      } catch (_) {
+        return fallback;
+      }
+    })();
+    return cachedChannelsPromise;
+  }
+
+  async function collectLatestNews({ channelId = 'ts-ap', channelConfigs = null, perRegionLimit = 3 } = {}) {
     cleanupExpired();
     const relayUrl = getRelayUrl();
     const seen = readJson(STORAGE_KEYS.seen, {});
     const existingQueue = readJson(STORAGE_KEYS.queue, []);
     const warnings = [];
-    const candidates = [];
+    const registry = window.PRESSROOM_TEMPLATES || [];
+    const matcher = window.ENROOTONE_MATCHER || window.TERVIQ_MATCHER;
+    const mediaApi = window.ENROOTONE_MEDIA || window.TERVIQ_MEDIA;
+    const allConfigs = channelConfigs || await loadChannelConfigs();
 
-    const activeFeeds = FEEDS.filter(f => !f.optionalEnglish || getIncludeEnglish());
-    await Promise.all(activeFeeds.map(async feed => {
-      try {
-        const stories = await fetchSingleFeed(feed, relayUrl);
-        candidates.push(...stories);
-      } catch (err) {
-        warnings.push(`${feed.label}: ${err.message}`);
+    const targetConfigs = channelId === 'all'
+      ? Object.values(allConfigs)
+      : [allConfigs[channelId] || allConfigs['ts-ap'] || Object.values(allConfigs)[0]].filter(Boolean);
+
+    const pickedByChannel = [];
+    const existingTitles = existingQueue.map(q => q.story?.title || '');
+
+    await Promise.all(targetConfigs.map(async chCfg => {
+      const chFeeds = Array.isArray(chCfg.feeds) && chCfg.feeds.length ? chCfg.feeds : FEEDS;
+      const includeEn = chCfg.id === 'ts-ap' ? getIncludeEnglish() : true;
+      const activeFeeds = chFeeds.filter(f => !f.optionalEnglish || includeEn);
+      const rawCandidates = [];
+
+      await Promise.all(activeFeeds.map(async feed => {
+        try {
+          const stories = await fetchSingleFeed(feed, relayUrl);
+          rawCandidates.push(...stories);
+        } catch (err) {
+          warnings.push(`[${chCfg.id}] ${feed.label || feed.publisher || feed.id}: ${err.message}`);
+        }
+      }));
+
+      rawCandidates.sort(comparePublishedDesc);
+
+      const accepted = [];
+      const tsPicked = [];
+      const apPicked = [];
+      const perChannelMax = channelId === 'all' ? Math.max(2, Math.min(perRegionLimit, 3)) : perRegionLimit * 2;
+
+      for (const story of rawCandidates) {
+        if (seen[story.id]) continue;
+        if (existingTitles.some(t => isSimilarTitle(t, story.title))) continue;
+
+        const matched = accepted.find(s => isSimilarTitle(s.title, story.title));
+        if (matched) {
+          if (Array.isArray(story.rssParagraphs)) {
+            for (const p of story.rssParagraphs) {
+              if (!matched.rssParagraphs.includes(p) && matched.rssParagraphs.length < 10) {
+                matched.rssParagraphs.push(p);
+              }
+            }
+          }
+          if (!matched.secondaryImageUrl && story.imageUrl && story.imageUrl !== matched.imageUrl) {
+            matched.secondaryImageUrl = story.imageUrl;
+          }
+          continue;
+        }
+
+        const region = matcher.detectRegion(story, chCfg);
+        if (chCfg.id === 'ts-ap') {
+          if (region.code === 'andhra-pradesh') {
+            if (apPicked.length >= perRegionLimit) continue;
+            apPicked.push(story);
+          } else {
+            if (tsPicked.length >= perRegionLimit) continue;
+            tsPicked.push(story);
+          }
+        } else if (accepted.length >= perChannelMax) {
+          continue;
+        }
+        accepted.push(story);
+      }
+
+      const channelPicked = chCfg.id === 'ts-ap'
+        ? [...tsPicked, ...apPicked].sort(comparePublishedDesc)
+        : accepted.sort(comparePublishedDesc);
+
+      for (const story of channelPicked) {
+        pickedByChannel.push({ story, chCfg });
       }
     }));
 
-    candidates.sort(comparePublishedDesc);
-
-    const tsPicked = [];
-    const apPicked = [];
-    const acceptedStories = [];
-    const existingTitles = existingQueue.map(q => q.story.title);
-
-    for (const story of candidates) {
-      if (seen[story.id]) continue;
-      if (existingTitles.some(t => isSimilarTitle(t, story.title))) continue;
-
-      const matched = acceptedStories.find(s => isSimilarTitle(s.title, story.title));
-      if (matched) {
-        // Multi-source enrichment: merge extra unique paragraphs or a distinct photo if another outlet covers the same event
-        if (Array.isArray(story.rssParagraphs)) {
-          for (const p of story.rssParagraphs) {
-            if (!matched.rssParagraphs.includes(p) && matched.rssParagraphs.length < 10) {
-              matched.rssParagraphs.push(p);
-            }
-          }
-        }
-        if (!matched.secondaryImageUrl && story.imageUrl && story.imageUrl !== matched.imageUrl) {
-          matched.secondaryImageUrl = story.imageUrl;
-        }
-        continue;
-      }
-
-      const matcher = window.ENROOTONE_MATCHER || window.TERVIQ_MATCHER;
-      const region = matcher.detectRegion(story);
-      if (region.code === 'andhra-pradesh') {
-        if (apPicked.length >= perRegionLimit) continue;
-        apPicked.push(story);
-      } else {
-        if (tsPicked.length >= perRegionLimit) continue;
-        tsPicked.push(story);
-      }
-      acceptedStories.push(story);
-    }
-
-    const freshStories = [...tsPicked, ...apPicked].sort(comparePublishedDesc);
-    const registry = window.PRESSROOM_TEMPLATES || [];
     const now = Date.now();
     const enriched = [];
     const CONCURRENCY = 3;
 
-    for (let i = 0; i < freshStories.length; i += CONCURRENCY) {
-      const batch = freshStories.slice(i, i + CONCURRENCY);
-      const results = await Promise.all(batch.map(async story => {
-        const mediaApi = window.ENROOTONE_MEDIA || window.TERVIQ_MEDIA;
-        const matcher = window.ENROOTONE_MATCHER || window.TERVIQ_MATCHER;
+    for (let i = 0; i < pickedByChannel.length; i += CONCURRENCY) {
+      const batch = pickedByChannel.slice(i, i + CONCURRENCY);
+      const results = await Promise.all(batch.map(async ({ story, chCfg }) => {
         const media = await mediaApi.resolveStoryImage(story, relayUrl);
-        const preset = matcher.pickPreset(story, registry, Boolean(media.imageUrl));
-        const cardData = matcher.buildCardDataForStory(story, media);
+        const preset = matcher.pickPreset(story, registry, Boolean(media.imageUrl), chCfg);
+        const cardData = matcher.buildCardDataForStory(story, media, chCfg);
         seen[story.id] = now;
         return {
           id: story.id,
+          channelId: chCfg.id,
+          postingBrand: chCfg.postingBrand || `enrootone.${chCfg.id}.news`,
+          accentHex: chCfg.accentHex || '#ad342b',
           collectedAt: now,
-          region: matcher.detectRegion(story),
+          region: matcher.detectRegion(story, chCfg),
           story,
           media,
           presetId: preset.id,
@@ -513,6 +581,7 @@
   }
 
   window.ENROOTONE_NEWS = {
+    loadChannelConfigs,
     collectLatestNews,
     getCachedQueue,
     removeQueueItem,

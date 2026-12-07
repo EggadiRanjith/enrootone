@@ -16,9 +16,85 @@
   const saveRelayBtn = document.getElementById('save-relay');
   const studioEl = document.getElementById('carousel-studio');
 
+  const channelTabsEl = document.getElementById('channel-tabs');
+  const includeEnglishWrap = document.getElementById('include-english-wrap');
+
+  const CHANNEL_META = [
+    { id: 'all', label: 'All Editions' },
+    { id: 'ts-ap', label: 'TS & AP' },
+    { id: 'india', label: 'India' },
+    { id: 'usa', label: 'USA' },
+    { id: 'world', label: 'World' }
+  ];
+
+  const urlChannel = new URLSearchParams(window.location.search).get('channel') || 'all';
+  let activeChannelId = CHANNEL_META.some(c => c.id === urlChannel) ? urlChannel : 'all';
+  let channelConfigs = {};
   let autoTimerId = 0;
   let activeDeskContext = null;
   let deskObserver = null;
+
+  function activeChannelLabel(chId = activeChannelId) {
+    return CHANNEL_META.find(c => c.id === chId)?.label || chId.toUpperCase();
+  }
+
+  function renderChannelTabs() {
+    if (!channelTabsEl) return;
+    const queue = NEWS.getCachedQueue();
+    const counts = { all: queue.length };
+    for (const item of queue) {
+      const cid = item.channelId || 'ts-ap';
+      counts[cid] = (counts[cid] || 0) + 1;
+    }
+
+    channelTabsEl.innerHTML = '';
+    for (const meta of CHANNEL_META) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.role = 'tab';
+      btn.className = `desk-tab ${activeChannelId === meta.id ? 'active' : ''}`;
+      btn.setAttribute('aria-selected', activeChannelId === meta.id ? 'true' : 'false');
+      const countSpan = document.createElement('span');
+      countSpan.textContent = counts[meta.id] || 0;
+      btn.append(document.createTextNode(`${meta.label} `), countSpan);
+      btn.addEventListener('click', () => {
+        activeChannelId = meta.id;
+        syncChannelUI();
+        renderQueue();
+      });
+      channelTabsEl.append(btn);
+    }
+  }
+
+  function syncChannelUI() {
+    renderChannelTabs();
+    if (fetchBtn) {
+      fetchBtn.textContent = activeChannelId === 'all'
+        ? 'Fetch All 4 Editions'
+        : `Fetch Latest ${activeChannelLabel()} News`;
+    }
+    if (includeEnglishWrap) {
+      includeEnglishWrap.hidden = activeChannelId !== 'all' && activeChannelId !== 'ts-ap';
+    }
+    if (regionFilterEl) {
+      const cfg = channelConfigs[activeChannelId];
+      const prev = regionFilterEl.value;
+      const options = [{ value: 'all', label: activeChannelId === 'all' ? 'All Regions' : `All ${activeChannelLabel()}` }];
+      if (activeChannelId === 'ts-ap') {
+        options.push({ value: 'telangana', label: 'Telangana' }, { value: 'andhra-pradesh', label: 'Andhra Pradesh' });
+      } else if (cfg && Array.isArray(cfg.regionRules)) {
+        for (const r of cfg.regionRules) options.push({ value: r.code, label: r.label });
+      }
+      regionFilterEl.innerHTML = '';
+      for (const o of options) {
+        const opt = document.createElement('option');
+        opt.value = o.value;
+        opt.textContent = o.label;
+        regionFilterEl.append(opt);
+      }
+      if (options.some(o => o.value === prev)) regionFilterEl.value = prev;
+    }
+  }
 
   const carousel = ENGINE.createCarouselController({
     studioEl,
@@ -64,16 +140,19 @@
     const queue = NEWS.getCachedQueue();
     const regionFilter = regionFilterEl ? regionFilterEl.value : 'all';
     const filtered = queue.filter(item => {
+      const cid = item.channelId || 'ts-ap';
+      if (activeChannelId !== 'all' && cid !== activeChannelId) return false;
       if (regionFilter === 'all') return true;
-      if (item.region?.code === 'ts-ap') return true;
       return item.region?.code === regionFilter;
     });
 
+    renderChannelTabs();
     gridEl.innerHTML = '';
     refreshStorageBadge();
 
     if (!filtered.length) {
-      gridEl.innerHTML = '<div class="empty-desk">No cached TS or AP stories right now. Click <strong>Fetch Latest TS &amp; AP News</strong> above.</div>';
+      const ctaText = activeChannelId === 'all' ? 'Fetch All 4 Editions' : `Fetch Latest ${activeChannelLabel()} News`;
+      gridEl.innerHTML = `<div class="empty-desk">No cached ${activeChannelLabel()} stories right now. Click <strong>${ctaText}</strong> above.</div>`;
       return;
     }
 
@@ -84,8 +163,9 @@
     for (const item of filtered) {
       // Upgrade older cached queue items that predate the Full Story carousel structure
       const matcher = window.ENROOTONE_MATCHER || window.TERVIQ_MATCHER;
+      const itemChannelCfg = channelConfigs[item.channelId || 'ts-ap'] || null;
       if (!item.cardData?.slides?.some(s => s.type === 'full-story') && matcher) {
-        item.cardData = matcher.buildCardDataForStory(item.story, item.media || {});
+        item.cardData = matcher.buildCardDataForStory(item.story, item.media || {}, itemChannelCfg);
         NEWS.updateQueueItem(item);
       }
       let tpl = registry.find(p => p.id === item.presetId) || registry[0];
@@ -99,13 +179,17 @@
 
       const metaRow = document.createElement('div');
       metaRow.className = 'desk-badges';
+      const brandPill = document.createElement('span');
+      brandPill.className = 'desk-pill';
+      brandPill.style.background = item.accentHex || channelConfigs[item.channelId || 'ts-ap']?.accentHex || '#232722';
+      brandPill.textContent = (item.channelId || 'ts-ap').toUpperCase();
       const regBadge = document.createElement('span');
-      regBadge.className = 'desk-pill';
-      regBadge.textContent = item.region?.label || 'TELANGANA';
+      regBadge.className = 'desk-pill subtle';
+      regBadge.textContent = item.region?.label || 'NEWS';
       const imgBadge = document.createElement('span');
       imgBadge.className = 'desk-pill subtle';
       imgBadge.textContent = mediaBadgeLabel(item.media?.sourceKind);
-      metaRow.append(regBadge, imgBadge);
+      metaRow.append(brandPill, regBadge, imgBadge);
 
       const info = document.createElement('div');
       info.className = 'template-card-info';
@@ -235,11 +319,12 @@
   async function runFetch() {
     if (!fetchBtn) return;
     fetchBtn.disabled = true;
-    setStatus('Fetching latest Telangana & Andhra Pradesh news and resolving internet images…');
+    const scopeText = activeChannelId === 'all' ? 'all 4 editions (TS & AP, India, USA, World)' : activeChannelLabel();
+    setStatus(`Fetching latest ${scopeText} news and resolving internet images…`);
     try {
-      const res = await NEWS.collectLatestNews({ perRegionLimit: 3 });
+      const res = await NEWS.collectLatestNews({ channelId: activeChannelId, channelConfigs, perRegionLimit: 3 });
       await renderQueue();
-      const warnText = res.warnings.length ? ` Warnings: ${res.warnings.join(' | ')}` : '';
+      const warnText = res.warnings.length ? ` Warnings: ${res.warnings.slice(0, 3).join(' | ')}` : '';
       setStatus(`Added ${res.addedCount} new story card(s). Total in desk: ${res.queue.length}.${warnText}`, res.warnings.length > 0 && res.addedCount === 0);
     } catch (err) {
       setStatus(`Fetch error: ${err.message}`, true);
@@ -327,7 +412,9 @@
         document.fonts.load('600 48px "Noto Sans Telugu"')
       ]);
     }
+    channelConfigs = await NEWS.loadChannelConfigs();
     bindControls();
+    syncChannelUI();
     await renderQueue();
   }
 

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { decodeHtmlEntities, extractArticleFromHtml, extractHtmlTextAndMedia, filterFreshCandidates, getImageDimensions, isSimilarTitle, loadChannelConfig, loadChannelRegistry, parseFeedTimestamp, parseRssXmlString, pickBalancedBatch, rankStoriesByImportance } from '../src/automation/collect.mjs';
+import { decodeHtmlEntities, extractArticleFromHtml, extractHtmlTextAndMedia, filterFreshCandidates, getImageDimensions, isSimilarTitle, isTsApRelevantStory, loadChannelConfig, loadChannelRegistry, parseFeedTimestamp, parseRssXmlString, pickBalancedBatch, rankStoriesByImportance } from '../src/automation/collect.mjs';
 import { buildLeanPolishPrompt, classifyTonePolicy, loadBrowserMatcherContext, parseStrictOrFencedJson, polishStoryWithSafeAI, selectAiProviders, validatePolishedCandidate } from '../src/automation/ai_polish.mjs';
 import { runQualityGate, shouldHoldForHumanApproval } from '../src/automation/gatekeeper.mjs';
 import { verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
@@ -197,9 +197,10 @@ assert.equal(
   'Must never merge unrelated English and Telugu headlines sharing only year token'
 );
 
-// 6. Verify channels registry + all 4 EnrootOne channels load and localize badges/tags without TS/AP leak
+// 6. Verify channels registry focuses on TS & AP first while staged channels & niche blueprints load cleanly
 const registry = await loadChannelRegistry(REPO_ROOT);
-assert.deepEqual(registry.activeChannels, ['ts-ap', 'india', 'usa', 'world']);
+assert.deepEqual(registry.activeChannels, ['ts-ap']);
+assert.deepEqual(registry.stagedChannels, ['india', 'usa', 'world']);
 assert.ok(registry.futureNiches.includes('finance') && registry.futureNiches.includes('health'));
 
 const [tsapCfg, indiaCfg, usaCfg, worldCfg, financeBlueprint, healthBlueprint] = await Promise.all([
@@ -272,13 +273,28 @@ const extractedArticle = extractArticleFromHtml(mockHtml);
 assert.equal(extractedArticle.ogImage, 'https://cdn.news.example/hero-wide.jpg');
 assert.equal(extractedArticle.paragraphs.length, 2, 'Must exclude nav, cookie, and video-player boilerplate');
 
-// Regression: initials like "MLA G. Jagadish Reddy" must not cut mid-name in cover summary
+// Regression: initials like "MLA G. Jagadish Reddy" must not cut mid-name, and TS/AP filters drop off-topic US wire news
+assert.equal(isTsApRelevantStory({ title: 'US to halt religious worker visas', snippet: 'Washington: State Department stops EB-4 visas.' }), false);
+assert.equal(isTsApRelevantStory({ title: 'Lokesh speaks in Assembly', snippet: 'Amaravati: Andhra Pradesh Assembly discussed delimitation.' }), true);
+
 const initialCard = (await loadBrowserMatcherContext(REPO_ROOT)).MATCHER.buildCardDataForStory({
   title: 'Leaders debate Telangana river water allocation',
   publisher: 'Telangana Today',
   rssParagraphs: ['Hyderabad: Former Minister and Suryapet MLA G. Jagadish Reddy stated on Monday that regional irrigation projects require strict legal protection across every basin.']
 }, {}, tsapCfg);
 assert.ok(initialCard.summary.includes('Jagadish Reddy'), 'Initial "G." must not truncate summary mid-name');
+
+const lokeshApCard = (await loadBrowserMatcherContext(REPO_ROOT)).MATCHER.buildCardDataForStory({
+  title: 'Lokesh pans Congress double standards on delimitation',
+  publisher: 'The Hans India',
+  regionHint: 'andhra-pradesh',
+  rssParagraphs: [
+    'IT and HRD Minister Nara Lokesh with women legislators in the Assembly on Monday',
+    'Amaravati: Minister for IT and HRD Nara Lokesh on Monday accused the Congress party of creating political divisions over the Delimitation Bills.'
+  ]
+}, {}, tsapCfg);
+assert.equal(lokeshApCard.kicker, 'ANDHRA PRADESH', 'AP feed story should keep ANDHRA PRADESH kicker');
+assert.ok(lokeshApCard.summary.startsWith('Amaravati:'), `Should skip photo caption for summary, got: ${lokeshApCard.summary}`);
 
 // 6d. When no suitable photo exists (hasPhoto=false), matcher MUST choose text-first layout even for sports/weather/launch stories
 const { MATCHER: M, TEMPLATES: T } = await loadBrowserMatcherContext(REPO_ROOT);

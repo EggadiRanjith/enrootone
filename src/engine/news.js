@@ -72,7 +72,7 @@
       publisher: 'Telangana Today',
       optionalEnglish: true,
       label: 'Telangana Today (English)',
-      rssUrl: 'https://telanganatoday.com/feed'
+      rssUrl: 'https://telanganatoday.com/telangana/feed'
     },
     {
       id: 'hans-ap',
@@ -466,7 +466,10 @@
       await Promise.all(activeFeeds.map(async feed => {
         try {
           const stories = await fetchSingleFeed(feed, relayUrl);
-          rawCandidates.push(...stories);
+          const relevant = feed.optionalEnglish
+            ? stories.filter(s => /\b(?:telangana|hyderabad|warangal|karimnagar|nizamabad|khammam|nalgonda|mahabubnagar|adilabad|secunderabad|siddipet|kaleshwaram|andhra|amaravati|vijayawada|visakhapatnam|vizag|tirupati|kurnool|guntur|rajahmundry|kakinada|nellore|polavaram|revanth|chandrababu|lokesh|kcr|ktr|jagan|pawan|tsrtc|apsrtc|ghmc|ttd)\b|[\u0C00-\u0C7F]/i.test(`${s.title} ${s.snippet}`))
+            : stories;
+          rawCandidates.push(...relevant);
         } catch (err) {
           warnings.push(`[${chCfg.id}] ${feed.label || feed.publisher || feed.id}: ${err.message}`);
         }

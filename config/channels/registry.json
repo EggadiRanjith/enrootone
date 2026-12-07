@@ -1,6 +1,8 @@
 {
   "activeChannels": [
-    "ts-ap",
+    "ts-ap"
+  ],
+  "stagedChannels": [
     "india",
     "usa",
     "world"
@@ -9,5 +11,5 @@
     "finance",
     "health"
   ],
-  "notes": "Add channel id to activeChannels and create config/channels/<id>.json using config/channels/niches/finance.template.json to onboard Finance, Health, Tech, or new regions automatically."
+  "notes": "Focus on ts-ap (enrootone.telugu.news) first. Move india, usa, world from stagedChannels into activeChannels when ready, or onboard finance/health from config/channels/niches/."
 }

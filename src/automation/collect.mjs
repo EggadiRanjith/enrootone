@@ -8,7 +8,7 @@ export const FEEDS = [
   { id: 'abp-ap', regionHint: 'andhra-pradesh', publisher: 'ABP Desam', rssUrl: 'https://telugu.abplive.com/news/andhra-pradesh/feed' },
   { id: '10tv-ap', regionHint: 'andhra-pradesh', publisher: '10TV Telugu', rssUrl: 'https://10tv.in/andhra-pradesh/feed' },
   { id: 'telangana-official', regionHint: 'telangana', publisher: 'Government of Telangana', sourceType: 'official_government_release', rssUrl: 'https://www.telangana.gov.in/category/press-releases/feed/' },
-  { id: 'tt-en', regionHint: 'telangana', publisher: 'Telangana Today', optionalEnglish: true, rssUrl: 'https://telanganatoday.com/feed' },
+  { id: 'tt-en', regionHint: 'telangana', publisher: 'Telangana Today', optionalEnglish: true, rssUrl: 'https://telanganatoday.com/telangana/feed' },
   { id: 'hans-ap', regionHint: 'andhra-pradesh', publisher: 'The Hans India', optionalEnglish: true, rssUrl: 'https://www.thehansindia.com/andhra-pradesh/feed' },
   { id: 'hans-ts', regionHint: 'telangana', publisher: 'The Hans India', optionalEnglish: true, rssUrl: 'https://www.thehansindia.com/telangana/feed' }
 ];
@@ -446,6 +446,12 @@ export async function loadChannelConfig(repoRoot, channelId = 'ts-ap') {
   }
 }
 
+const TSAP_RELEVANCE_RE = /\b(?:telangana|hyderabad|warangal|karimnagar|nizamabad|khammam|nalgonda|mahabubnagar|adilabad|secunderabad|siddipet|kaleshwaram|andhra|amaravati|vijayawada|visakhapatnam|vizag|tirupati|kurnool|guntur|rajahmundry|kakinada|nellore|polavaram|revanth|chandrababu|lokesh|kcr|ktr|jagan|pawan|tsrtc|apsrtc|tspdcl|hmws|ghmc|ttd)\b|[\u0C00-\u0C7F]/i;
+
+export function isTsApRelevantStory(story) {
+  return TSAP_RELEVANCE_RE.test(`${story?.title || ''} ${story?.snippet || ''} ${(story?.rssParagraphs || []).slice(0, 2).join(' ')}`);
+}
+
 export async function collectUnseenStories(opts = {}) {
   const includeEnglish = opts.includeEnglish ?? true;
   const sourceFeeds = Array.isArray(opts.feeds) && opts.feeds.length ? opts.feeds : FEEDS;
@@ -458,7 +464,8 @@ export async function collectUnseenStories(opts = {}) {
       const res = await fetch(feed.rssUrl, { headers: FETCH_HEADERS, signal: AbortSignal.timeout(14000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const xml = await res.text();
-      rawItems.push(...parseRssXmlString(xml, feed));
+      const parsed = parseRssXmlString(xml, feed);
+      rawItems.push(...(feed.optionalEnglish ? parsed.filter(isTsApRelevantStory) : parsed));
     } catch (err) {
       warnings.push(`${feed.id}: ${err.message}`);
     }

@@ -59,15 +59,18 @@
     }
 
     if (ledgerNote) {
+      const stagedNote = Array.isArray(reg?.stagedChannels) && reg.stagedChannels.length
+        ? ` · Staged next: ${reg.stagedChannels.join(', ')}`
+        : '';
       const nichesNote = Array.isArray(reg?.futureNiches) && reg.futureNiches.length
-        ? ` · Planned niches ready: ${reg.futureNiches.join(', ')}`
+        ? ` · Planned niches: ${reg.futureNiches.join(', ')}`
         : '';
       if (window.location.protocol === 'file:') {
         ledgerNote.textContent = 'Opened via file:// — run "python -m http.server 8080" or "npx serve ." to load live JSON ledgers and inspect reports.';
       } else {
         ledgerNote.textContent = inspectReport
-          ? `Loaded live ledgers + CLI inspect snapshot (${formatRelTime(Date.parse(inspectReport.generatedAt))})${nichesNote}.`
-          : `Loaded channel configs & ledgers${nichesNote}. Run "npm run inspect -- --live --save" locally to attach live feed findings.`;
+          ? `Loaded active channel ledgers + CLI snapshot (${formatRelTime(Date.parse(inspectReport.generatedAt))})${stagedNote}${nichesNote}.`
+          : `Active pipeline healthy${stagedNote}${nichesNote}. Run "npm run inspect -- --live --save" locally to attach live feed diagnostics.`;
       }
     }
 

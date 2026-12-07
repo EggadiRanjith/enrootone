@@ -112,9 +112,11 @@
       }
       return channel.defaultRegion || { code: channel.id, label: String(channel.id).toUpperCase() };
     }
-    const isTS = TELANGANA_TERMS.some(t => hasTopicTerm(text, t)) || story.regionHint === 'telangana';
-    const isAP = AP_TERMS.some(t => hasTopicTerm(text, t)) || story.regionHint === 'andhra-pradesh';
+    const leadText = `${story.title || ''} ${String(story.snippet || '').slice(0, 260)}`.toLowerCase();
+    const isTS = TELANGANA_TERMS.some(t => hasTopicTerm(leadText, t)) || story.regionHint === 'telangana';
+    const isAP = AP_TERMS.some(t => hasTopicTerm(leadText, t)) || story.regionHint === 'andhra-pradesh';
     if (isTS && isAP) return { code: 'ts-ap', label: 'TELANGANA · AP' };
+    if (story.regionHint === 'andhra-pradesh' && isAP) return { code: 'andhra-pradesh', label: 'ANDHRA PRADESH' };
     if (isAP) return { code: 'andhra-pradesh', label: 'ANDHRA PRADESH' };
     return { code: 'telangana', label: 'TELANGANA' };
   }
@@ -372,9 +374,13 @@
 
     const paragraphs = [];
     const seenSentences = [headline];
-    for (const p of rawParagraphs) {
-      const cleanP = String(p || '').replace(/\s+/g, ' ').trim();
+    for (let idx = 0; idx < rawParagraphs.length; idx++) {
+      const cleanP = String(rawParagraphs[idx] || '').replace(/\s+/g, ' ').trim();
       if (cleanP.length < 25) continue;
+      // Skip leading wire image captions (e.g. "Minister X with legislators on Monday") when article body follows
+      if (idx === 0 && rawParagraphs.length > 1 && cleanP.length < 120 && !/[.?!।]$/.test(cleanP)) {
+        continue;
+      }
       const dedupedP = dedupeRepeatedSentences(cleanP, seenSentences);
       if (dedupedP.length >= 25) paragraphs.push(dedupedP);
     }

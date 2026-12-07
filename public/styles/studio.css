@@ -530,6 +530,10 @@ body.gallery-page main.gallery-main > footer {
   border-bottom: 1px solid #ecebe5;
 }
 
+.desk-tabs[hidden] {
+  display: none;
+}
+
 .desk-tab {
   display: inline-flex;
   align-items: center;
@@ -709,6 +713,10 @@ body.gallery-page main.gallery-main > footer {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+}
+
+.admin-channels-grid:has(> :only-child) {
+  grid-template-columns: 1fr;
 }
 
 .admin-channel-card,

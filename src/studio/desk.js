@@ -19,27 +19,34 @@
   const channelTabsEl = document.getElementById('channel-tabs');
   const includeEnglishWrap = document.getElementById('include-english-wrap');
 
-  const CHANNEL_META = [
-    { id: 'all', label: 'All Editions' },
-    { id: 'ts-ap', label: 'TS & AP' },
-    { id: 'india', label: 'India' },
-    { id: 'usa', label: 'USA' },
-    { id: 'world', label: 'World' }
-  ];
+  const KNOWN_LABELS = {
+    all: 'All Editions',
+    'ts-ap': 'TS & AP',
+    india: 'India',
+    usa: 'USA',
+    world: 'World',
+    finance: 'Finance',
+    health: 'Health'
+  };
 
-  const urlChannel = new URLSearchParams(window.location.search).get('channel') || 'all';
-  let activeChannelId = CHANNEL_META.some(c => c.id === urlChannel) ? urlChannel : 'all';
+  let CHANNEL_META = [{ id: 'ts-ap', label: 'TS & AP' }];
+  const urlChannel = new URLSearchParams(window.location.search).get('channel') || '';
+  let activeChannelId = 'ts-ap';
   let channelConfigs = {};
   let autoTimerId = 0;
   let activeDeskContext = null;
   let deskObserver = null;
 
   function activeChannelLabel(chId = activeChannelId) {
-    return CHANNEL_META.find(c => c.id === chId)?.label || chId.toUpperCase();
+    return CHANNEL_META.find(c => c.id === chId)?.label || KNOWN_LABELS[chId] || chId.toUpperCase();
   }
 
   function renderChannelTabs() {
     if (!channelTabsEl) return;
+    const isSingleChannel = Object.keys(channelConfigs).length <= 1;
+    channelTabsEl.hidden = isSingleChannel;
+    if (isSingleChannel) return;
+
     const queue = NEWS.getCachedQueue();
     const counts = { all: queue.length };
     for (const item of queue) {
@@ -413,6 +420,15 @@
       ]);
     }
     channelConfigs = await NEWS.loadChannelConfigs();
+    const activeIds = Object.keys(channelConfigs);
+    CHANNEL_META = activeIds.length > 1
+      ? [{ id: 'all', label: 'All Editions' }, ...activeIds.map(id => ({ id, label: KNOWN_LABELS[id] || id.toUpperCase() }))]
+      : activeIds.map(id => ({ id, label: KNOWN_LABELS[id] || id.toUpperCase() }));
+    if (CHANNEL_META.some(c => c.id === urlChannel)) {
+      activeChannelId = urlChannel;
+    } else {
+      activeChannelId = activeIds.length > 1 ? 'all' : (activeIds[0] || 'ts-ap');
+    }
     bindControls();
     syncChannelUI();
     await renderQueue();

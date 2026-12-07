@@ -1,1 +1,110 @@
-[]
+[
+  {
+    "id": "s_4a0dd3b9",
+    "channelId": "india",
+    "queuedAt": 1796669211256,
+    "holdReason": "REQUIRE_APPROVAL=true (manual gate enabled)",
+    "story": {
+      "id": "s_4a0dd3b9",
+      "title": "Bill to regulate use of government premises, proposal on reversing anti-conversion Act likely to be brought before Congress Legislature Party",
+      "link": "https://www.thehindu.com/news/national/karnataka/bill-to-regulate-use-of-government-premises-proposal-on-reversing-anti-conversion-act-likely-to-be-brought-before-congress-legislature-party/article71788762.ece",
+      "publisher": "The Hindu",
+      "publishedAt": "2026-12-07T18:32:47.000Z",
+      "snippet": "There was discussion on the proposed Karnataka Regulation of Use of Government Premises and Public Property Bill and the proposal to reverse the Karnataka Protection of Right to Freedom of Religion Act, 2022 Published - December 08, 2026 12:02 am IST - Belagavi Home Minister Priyank Kharge had strongly criticised the RSS for use of public properties, especially during the centenary celebrations of the sangh. | Photo Credit: File photo There was intense discussion in the Cabinet meeting on Monday (December 7) on the proposed Karnataka Regulation of Use of Government Premises and Public Property Bill and the proposal to reverse the Karnataka Protection of Right to Freedom of Religion Act, 2022 (called anti-conversion Act). But having failed to arrive at a consensus, it is expected to be brought before the Congress Legislature Party (CLP), scheduled to meet on Tuesday (December 8), said sources. The Karnataka Regulation of Use of Government Premises and Public Property Bill makes it mandatory for private individuals, associations and organisations to seek permission from competent authorities before using government land, buildings, playgrounds, parks and roads. The proposal, moved before the Cabinet by the Home Department, had turned controversial as the Opposition BJP had accused the State government of coming up with the Bill in a bid to curb the activities of the Rashtriya Swayamsevak Sangh (RSS), which uses several government facilities, including playgrounds and school/college premises, for its activities. However, the government has defended its move, saying that it was not aimed at any individual or organisation. Home Minister Priyank Kharge had strongly criticised the RSS for use of public properties, especially during the centenary celebrations of the sangh. Meanwhile, the Karnataka Prevention of Slaughter and Preservation of Cattle (Amendment) Bill, 2026, which seeks to modify the prohibition imposed on slaughter of cattle, will be discussed further in light of certain technical issues that need to be sorted out, according to sources. There has been pressure on the Congress by minority communities to change provisions of the anti-cow slaughter law and reverse the anti-conversion legislation. A joint session of the Karnataka legislature will be called to discuss the Delimitation Bill passed by both the Houses of the Parliament, said Chief Minister D.K",
+      "rssParagraphs": [
+        "There was discussion on the proposed Karnataka Regulation of Use of Government Premises and Public Property Bill and the proposal to reverse the Karnataka Protection of Right to Freedom of Religion Act, 2022",
+        "Published - December 08, 2026 12:02 am IST - Belagavi",
+        "Home Minister Priyank Kharge had strongly criticised the RSS for use of public properties, especially during the centenary celebrations of the sangh. | Photo Credit: File photo",
+        "There was intense discussion in the Cabinet meeting on Monday (December 7) on the proposed Karnataka Regulation of Use of Government Premises and Public Property Bill and the proposal to reverse the Karnataka Protection of Right to Freedom of Religion Act, 2022 (called anti-conversion Act). But having failed to arrive at a consensus, it is expected to be brought before the Congress Legislature Party (CLP), scheduled to meet on Tuesday (December 8), said sources.",
+        "The Karnataka Regulation of Use of Government Premises and Public Property Bill makes it mandatory for private individuals, associations and organisations to seek permission from competent authorities before using government land, buildings, playgrounds, parks and roads.",
+        "The proposal, moved before the Cabinet by the Home Department, had turned controversial as the Opposition BJP had accused the State government of coming up with the Bill in a bid to curb the activities of the Rashtriya Swayamsevak Sangh (RSS), which uses several government facilities, including playgrounds and school/college premises, for its activities. However, the government has defended its move, saying that it was not aimed at any individual or organisation. Home Minister Priyank Kharge had strongly criticised the RSS for use of public properties, especially during the centenary celebrations of the sangh.",
+        "Meanwhile, the Karnataka Prevention of Slaughter and Preservation of Cattle (Amendment) Bill, 2026, which seeks to modify the prohibition imposed on slaughter of cattle, will be discussed further in light of certain technical issues that need to be sorted out, according to sources.",
+        "There has been pressure on the Congress by minority communities to change provisions of the anti-cow slaughter law and reverse the anti-conversion legislation.",
+        "A joint session of the Karnataka legislature will be called to discuss the Delimitation Bill passed by both the Houses of the Parliament, said Chief Minister D.K. Shivakumar, ruling out the possibility of bringing it before the ongoing session.",
+        "With Parliament having passed the Constitution (132nd Amendment) Bill, 2026, the next step is for State legislatures to ratify it, with some BJP-ruled States having already done it.",
+        "Comments have to be in English, and in full sentences. They cannot be abusive or personal. Please abide by our community guidelines for posting your comments.",
+        "We have migrated to a new commenting platform. If you are already a registered user of The Hindu and logged in, you may continue to engage with our articles. If you do not have an account please register and login to post comments. Users can access their older comments by logging into their accounts on Vuukle."
+      ],
+      "imageUrl": "https://th-i.thgim.com/public/incoming/86p7dc/article71788806.ece/alternates/LANDSCAPE_1200/DSC_9630.JPG",
+      "secondaryImageUrl": "",
+      "regionHint": "india",
+      "sourceType": "news_rss",
+      "sourceCount": 1,
+      "importanceScore": 53.65
+    },
+    "preset": {
+      "id": "post-015",
+      "number": "015",
+      "name": "Citizen Service Advisory",
+      "useFor": "Public health, exams, or welfare notice",
+      "posture": "public-service-card",
+      "postureLabel": "Public-service information card",
+      "variant": 2,
+      "photoPalette": [
+        "#122136",
+        "#1e3d6b",
+        "#2563eb"
+      ],
+      "style": {
+        "bg": "#f3f6fa",
+        "surface": "#ffffff",
+        "ink": "#111b2b",
+        "muted": "#54657d",
+        "accent": "#1d4ed8",
+        "accentInk": "#ffffff",
+        "line": "#d3deee",
+        "dark": false,
+        "font": "sans",
+        "badge": "pill",
+        "border": "hairline",
+        "radius": 10
+      }
+    },
+    "cardData": {
+      "brandBadge": "ENROOTONE.INDIA.NEWS",
+      "brandSuffix": "india.news",
+      "imageUrl": "https://th-i.thgim.com/public/incoming/86p7dc/article71788806.ece/alternates/LANDSCAPE_1200/DSC_9630.JPG",
+      "imageCredit": "Photo: The Hindu",
+      "kicker": "NEW DELHI",
+      "headline": "Bill to regulate use of government premises",
+      "summary": "There was discussion on the proposed Karnataka Regulation of Use of Government Premises and Public Property Bill and the proposal to reverse the Karnataka Protection of Right to…",
+      "source": "The Hindu",
+      "meta": "8 Dec, 12:02 am · NEW DELHI",
+      "cta": "SWIPE FOR MORE →",
+      "score": "LIVE SCORE",
+      "statValue": "KEY",
+      "statLabel": "NEW DELHI",
+      "slides": [
+        {
+          "type": "point",
+          "title": "Story Report",
+          "body": "Published - December 08, 2026 12:02 am IST - Belagavi Home Minister Priyank Kharge had strongly criticised the RSS for use of public properties, especially during the centenary celebrations of the sangh. | Photo Credit: File photo There was intense discussion in the Cabinet meeting on Monday (December 7) on the proposed Karnataka Regulation of Use of Government Premises and Public Property Bill and the proposal to reverse the Karnataka Protection of Right to Freedom of Religion Act, 2022 (called anti-conversion Act). But having failed to arrive at a consensus, it is expected to be brought before the Congress Legislature Party (CLP), scheduled to meet on Tuesday (December 8), said sources.",
+          "metric": "",
+          "caption": "",
+          "imageUrl": "",
+          "textOnly": true
+        },
+        {
+          "type": "point",
+          "title": "Continued",
+          "body": "The Karnataka Regulation of Use of Government Premises and Public Property Bill makes it mandatory for private individuals, associations and organisations to seek permission from competent authorities before using government land, buildings, playgrounds, parks and roads. The proposal, moved before the Cabinet by the Home Department, had turned controversial as the Opposition BJP had accused the State government of coming up with the Bill in a bid to curb the activities of the Rashtriya Swayamsevak Sangh (RSS), which uses several government facilities, including playgrounds and school/college premises, for its activities. However, the government has defended its move, saying that it was not aimed at any individual or organisation.",
+          "metric": "",
+          "caption": "",
+          "imageUrl": "",
+          "textOnly": true
+        },
+        {
+          "type": "full-story",
+          "title": "Story Digest",
+          "body": "Meanwhile, the Karnataka Prevention of Slaughter and Preservation of Cattle (Amendment) Bill, 2026, which seeks to modify the prohibition imposed on slaughter of cattle, will be discussed further in light of certain technical issues that need to be sorted out, according to sources.\n\nThere has been pressure on the Congress by minority communities to change provisions of the anti-cow slaughter law and reverse the anti-conversion legislation.\n\nA joint session of the Karnataka legislature will be called to discuss the Delimitation Bill passed by both the Houses of the Parliament, said Chief Minister D.K. Shivakumar, ruling out the possibility of bringing it before the ongoing session.",
+          "metric": "",
+          "caption": "Credits · Source: The Hindu · Photo: The Hindu",
+          "imageUrl": "",
+          "textOnly": true
+        }
+      ]
+    },
+    "socialCaption": "Bill to regulate use of government premises\n\nThere was discussion on the proposed Karnataka Regulation of Use of Government Premises and Public Property Bill and the proposal to reverse the Karnataka Protection of Right to…\n\nCredits: Source The Hindu | Photo: The Hindu\n#India #IndiaNews #EnrootOne #IndiaPolicy",
+    "aiUsed": false
+  }
+]

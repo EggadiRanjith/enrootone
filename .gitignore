@@ -1,0 +1,6 @@
+.env
+automation/.env
+automation/node_modules/
+automation/out/
+*.log
+.DS_Store

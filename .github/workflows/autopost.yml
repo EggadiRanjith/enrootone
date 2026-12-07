@@ -1,0 +1,137 @@
+name: EnrootOne Auto-Post to Instagram & Facebook
+
+on:
+  schedule:
+    # Runs every 2 hours across configured verticals
+    - cron: "0 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Channel to run (ts-ap, india, usa, world, or all)"
+        required: true
+        type: choice
+        default: "all"
+        options:
+          - all
+          - ts-ap
+          - india
+          - usa
+          - world
+      dry_run:
+        description: "Test fetch + AI Polish + PNG render + Gatekeeper without publishing"
+        required: false
+        default: "false"
+      approve_id:
+        description: "Story ID from pending/<channel>.json to approve & publish now (optional)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: enrootone-autopost
+  cancel-in-progress: false
+
+jobs:
+  autopost:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        channel: ["ts-ap", "india", "usa", "world"]
+    steps:
+      - name: Check if selected channel applies
+        id: filter
+        run: |
+          SELECTED="${{ github.event.inputs.channel || 'all' }}"
+          if [ "$SELECTED" = "all" ] || [ "$SELECTED" = "${{ matrix.channel }}" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.filter.outputs.run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        if: steps.filter.outputs.run == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install automation dependencies
+        if: steps.filter.outputs.run == 'true'
+        working-directory: automation
+        run: npm install --no-audit --no-fund
+
+      - name: Install Playwright Chromium & Telugu fonts
+        if: steps.filter.outputs.run == 'true'
+        working-directory: automation
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-core
+          npx playwright install chromium
+
+      - name: Run EnrootOne Auto-Publisher (${{ matrix.channel }})
+        if: steps.filter.outputs.run == 'true'
+        working-directory: automation
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: "gpt-4o-mini"
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          AI_PROVIDER: "auto"
+          AI_SKIP_SENSITIVE: "false"
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_FB_PAGE_ID: ${{ secrets.META_FB_PAGE_ID }}
+          META_PAGE_ACCESS_TOKEN_TSAP: ${{ secrets.META_PAGE_ACCESS_TOKEN_TSAP }}
+          META_IG_USER_ID_TSAP: ${{ secrets.META_IG_USER_ID_TSAP }}
+          META_FB_PAGE_ID_TSAP: ${{ secrets.META_FB_PAGE_ID_TSAP }}
+          META_PAGE_ACCESS_TOKEN_INDIA: ${{ secrets.META_PAGE_ACCESS_TOKEN_INDIA }}
+          META_IG_USER_ID_INDIA: ${{ secrets.META_IG_USER_ID_INDIA }}
+          META_FB_PAGE_ID_INDIA: ${{ secrets.META_FB_PAGE_ID_INDIA }}
+          META_PAGE_ACCESS_TOKEN_USA: ${{ secrets.META_PAGE_ACCESS_TOKEN_USA }}
+          META_IG_USER_ID_USA: ${{ secrets.META_IG_USER_ID_USA }}
+          META_FB_PAGE_ID_USA: ${{ secrets.META_FB_PAGE_ID_USA }}
+          META_PAGE_ACCESS_TOKEN_WORLD: ${{ secrets.META_PAGE_ACCESS_TOKEN_WORLD }}
+          META_IG_USER_ID_WORLD: ${{ secrets.META_IG_USER_ID_WORLD }}
+          META_FB_PAGE_ID_WORLD: ${{ secrets.META_FB_PAGE_ID_WORLD }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SKIP_IF_UNCONFIGURED: "true"
+          INCLUDE_ENGLISH: "true"
+          MAX_POSTS_PER_RUN: "1"
+          MAX_STORY_AGE_HOURS: "36"
+          MAX_STORY_RETRIES: "2"
+          RETENTION_HOURS: "48"
+          # Safe Live-Testing Mode: runs RSS + AI + Chromium PNG render + Gatekeeper live & logs into pending/<channel>.json without posting to IG/FB.
+          # Switch REQUIRE_APPROVAL to "false" when ready for automatic IG & FB publishing.
+          REQUIRE_APPROVAL: "true"
+          HOLD_SENSITIVE: "false"
+          GATE_BLOCK_WORDS: ""
+          KEEP_LOCAL_PNGS: "false"
+          APPROVE_ID: ${{ github.event.inputs.approve_id }}
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            node autopost.mjs --channel=${{ matrix.channel }} --dry-run
+          else
+            node autopost.mjs --channel=${{ matrix.channel }}
+          fi
+
+      - name: Commit ledger and pending queue (${{ matrix.channel }})
+        if: always() && steps.filter.outputs.run == 'true' && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "enrootone-autopost-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add automation/state automation/pending
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(automation): update ${{ matrix.channel }} ledger [skip ci]"
+            git pull --rebase --autostash
+            git push
+          fi

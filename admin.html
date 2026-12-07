@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f1ed">
+  <meta name="description" content="EnrootOne Admin — inspect 4-channel newsroom automation ledgers, template matching rules, photo suitability checks, and slide density.">
+  <title>Admin Inspector | EnrootOne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="templates.css">
+</head>
+<body class="gallery-page">
+  <header class="header">
+    <a class="brand" href="index.html"><span class="mark">E</span><span class="brand-word">EnrootOne</span></a>
+    <nav class="header-links">
+      <a class="header-note" href="templates.html">18 TEMPLATES</a>
+      <a class="header-note" href="desk.html">TS &amp; AP DESK</a>
+      <a class="header-note" href="index.html">HOME</a>
+    </nav>
+  </header>
+
+  <main class="gallery-main">
+    <section class="gallery-intro">
+      <div>
+        <span class="eyebrow"><i></i> INTERNAL OPS · HIDDEN ADMIN CONSOLE</span>
+        <h1>Automation &amp; Template<br><em>Control Room.</em></h1>
+        <p>Inspect all 4 posting verticals (<code>enrootone.telugu.news</code>, <code>india.news</code>, <code>usa.news</code>, <code>world.news</code>), review why templates or images were selected/rejected, simulate stories live, and inspect CLI audit reports.</p>
+      </div>
+      <aside class="format-note">
+        <b>QUALITY GATE</b>
+        <span>&ge; 300 chars / slide</span>
+        <small>Auto-rejects white-PDF/thin stubs</small>
+      </aside>
+    </section>
+
+    <section class="admin-section" aria-label="4-Channel Automation Overview">
+      <div class="admin-sec-head">
+        <div>
+          <h2>4-Channel Automation Status</h2>
+          <p id="admin-ledger-note">Loading live channel configs, state ledgers, and optional CLI inspect report…</p>
+        </div>
+        <button type="button" id="admin-refresh" class="ghost-button">Refresh Data</button>
+      </div>
+      <div id="admin-channels-grid" class="admin-channels-grid"></div>
+    </section>
+
+    <section class="admin-section" aria-label="Live Pipeline & Template Simulator">
+      <div class="admin-sec-head">
+        <div>
+          <h2>Pipeline &amp; Template Simulator</h2>
+          <p>Test how the matcher selects templates (<code>Photo-Led</code> vs <code>Text-First</code>), checks image suitability, and enforces minimum slide density before posting.</p>
+        </div>
+        <div class="admin-sim-presets">
+          <button type="button" id="sim-sample-rich" class="ghost-button">Load Rich Sample</button>
+          <button type="button" id="sim-sample-sparse" class="ghost-button">Load Sparse Stub</button>
+          <button type="button" id="sim-sample-nophoto" class="ghost-button">Load Text-First Sample</button>
+        </div>
+      </div>
+
+      <div class="admin-sim-box">
+        <div class="admin-sim-form">
+          <div class="admin-form-row">
+            <label>Channel
+              <select id="sim-channel" class="slide-type-select">
+                <option value="ts-ap">ts-ap (enrootone.telugu.news)</option>
+                <option value="india">india (enrootone.india.news)</option>
+                <option value="usa">usa (enrootone.usa.news)</option>
+                <option value="world">world (enrootone.world.news)</option>
+              </select>
+            </label>
+            <label>Publisher Source
+              <input id="sim-publisher" type="text" value="The Hindu">
+            </label>
+            <label>Cover Image URL (leave blank for Text-First)
+              <input id="sim-image" type="url" placeholder="https://... (optional)">
+            </label>
+          </div>
+          <label>Story Headline
+            <input id="sim-title" type="text" value="Centre approves ₹4,200 Cr metro & semi-high-speed rail corridor expansion across southern states">
+          </label>
+          <label>Full Article Paragraphs (used to fill reading slides &ge; 300 chars each)
+            <textarea id="sim-body" rows="5">The Union Cabinet on Monday cleared a landmark ₹4,200 Crore transit expansion linking major technology hubs and industrial corridors across Telangana and southern manufacturing clusters. Officials confirmed the corridor will add 38 elevated stations and cut peak commuter travel time by nearly 40 minutes once operational.
+
+Planning authorities noted that multi-modal feeder buses and unified digital ticketing will integrate directly with existing state metro networks. Initial civil works and land handovers are scheduled to begin next quarter under joint state-central supervision with strict quarterly audit milestones.</textarea>
+          </label>
+          <div class="admin-sim-actions">
+            <button type="button" id="sim-run" class="download-button">Run Matcher &amp; Render Slides</button>
+            <span id="sim-verdict" class="admin-verdict"></span>
+          </div>
+        </div>
+        <div id="sim-slides-preview" class="admin-sim-preview"></div>
+      </div>
+    </section>
+
+    <section class="admin-section" aria-label="18 Templates Matrix">
+      <div class="admin-sec-head">
+        <div>
+          <h2>18 Curated Templates Matrix</h2>
+          <p><code>Text-First Capable</code> templates automatically activate when a story has no suitable real photograph (preventing white PDF/poster graphics).</p>
+        </div>
+      </div>
+      <div id="admin-templates-grid" class="admin-templates-grid"></div>
+    </section>
+
+    <section class="admin-section" aria-label="CLI Audit & Run Commands">
+      <div class="admin-sec-head">
+        <div>
+          <h2>CLI Scripts &amp; Inspection Commands</h2>
+          <p>Run inside <code>automation/</code> on your PC before pushing, or inspect channel activity live.</p>
+        </div>
+      </div>
+      <div class="admin-cmd-grid">
+        <div class="admin-cmd-card">
+          <b>Full 4-Channel Diagnostic (with Image &amp; Density Audit)</b>
+          <code>npm --prefix automation run inspect -- --live --save</code>
+          <small>Fetches top unseen feeds per channel, checks photo suitability, logs slide char counts, and saves <code>automation/out/inspect-report.json</code> for this dashboard.</small>
+        </div>
+        <div class="admin-cmd-card">
+          <b>Dry-Run Single Vertical</b>
+          <code>node automation/autopost.mjs --channel=usa --dry-run</code>
+          <small>Swap <code>usa</code> for <code>ts-ap</code>, <code>india</code>, or <code>world</code> to render real PNG slides + <code>caption.txt</code> locally.</small>
+        </div>
+        <div class="admin-cmd-card">
+          <b>Release Pending Gatekeeper Hold</b>
+          <code>node automation/autopost.mjs --channel=ts-ap --approve=&lt;story_id&gt;</code>
+          <small>Publishes a story held in <code>automation/pending/&lt;channel&gt;.json</code> after manual review.</small>
+        </div>
+        <div class="admin-cmd-card">
+          <b>Run Unit &amp; Canvas Verification Suites</b>
+          <code>node automation/test_automation.mjs</code>
+          <small>Validates RSS HTML cleanup, multi-channel isolation, English/Telugu non-merge, boilerplate filter, and strict &ge;300-char content gate.</small>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>ENROOTONE · INTERNAL ADMIN</span>
+      <span>Hidden from home · Not linked publicly</span>
+    </footer>
+  </main>
+
+  <script src="templates/core/engine.js" defer></script>
+  <script src="templates/registry.js" defer></script>
+  <script src="templates/core/matcher.js" defer></script>
+  <script src="templates/presets/post-001.js" defer></script>
+  <script src="templates/presets/post-002.js" defer></script>
+  <script src="templates/presets/post-003.js" defer></script>
+  <script src="templates/presets/post-004.js" defer></script>
+  <script src="templates/presets/post-005.js" defer></script>
+  <script src="templates/presets/post-006.js" defer></script>
+  <script src="templates/presets/post-007.js" defer></script>
+  <script src="templates/presets/post-008.js" defer></script>
+  <script src="templates/presets/post-009.js" defer></script>
+  <script src="templates/presets/post-010.js" defer></script>
+  <script src="templates/presets/post-011.js" defer></script>
+  <script src="templates/presets/post-012.js" defer></script>
+  <script src="templates/presets/post-013.js" defer></script>
+  <script src="templates/presets/post-014.js" defer></script>
+  <script src="templates/presets/post-015.js" defer></script>
+  <script src="templates/presets/post-016.js" defer></script>
+  <script src="templates/presets/post-017.js" defer></script>
+  <script src="templates/presets/post-018.js" defer></script>
+  <script src="templates/admin.js" defer></script>
+</body>
+</html>

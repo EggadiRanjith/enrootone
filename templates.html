@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f1ed">
+  <meta name="description" content="18 curated editorial social templates with 11 distinct layouts, Telugu-safe limits, and carousel PNG export.">
+  <title>18 Editorial Postures | EnrootOne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="templates.css">
+</head>
+<body class="gallery-page">
+  <header class="header">
+    <a class="brand" href="index.html"><span class="mark">E</span><span class="brand-word">EnrootOne</span></a>
+    <nav class="header-links">
+      <a class="header-note" href="desk.html">TS &amp; AP DESK ↗</a>
+      <a class="header-note" href="index.html">← BACK TO HOME</a>
+    </nav>
+  </header>
+
+  <main class="gallery-main">
+    <section class="gallery-intro">
+      <div>
+        <span class="eyebrow"><i></i> 18 EDITORIAL POSTURES · MODULAR TEMPLATES</span>
+        <h1>18 flagship editions.<br><em>Pick one or use alone.</em></h1>
+        <p>Pass your image URL and card copy via URL query parameters or <code>window.ENROOTONE_INPUT</code>. Each template enforces strict character limits, lives in its own file under <code>templates/presets/</code>, and expands into a downloadable carousel when selected.</p>
+      </div>
+      <aside class="format-note">
+        <b>STORY &amp; CAROUSEL</b>
+        <span>1080 × 1920</span>
+        <small>11 postures · 18 curated presets</small>
+      </aside>
+    </section>
+
+    <section id="carousel-studio" class="carousel-studio" aria-label="Selected template carousel" hidden>
+      <div class="studio-head">
+        <div>
+          <span class="eyebrow"><i></i> SELECTED POSTURE · CAROUSEL READY</span>
+          <h2 id="studio-title">Edition</h2>
+          <p id="studio-meta" class="studio-meta"></p>
+        </div>
+        <div class="studio-actions">
+          <button type="button" id="prev-template" class="secondary-btn">← Prev</button>
+          <button type="button" id="next-template" class="secondary-btn">Next →</button>
+          <a id="open-solo-link" class="secondary-btn" href="card.html?id=post-001">Open standalone ↗</a>
+          <button type="button" id="download-all" class="download-button">Download All (ZIP)</button>
+          <button type="button" id="close-studio" class="secondary-btn">Close</button>
+        </div>
+      </div>
+
+      <p id="studio-status" class="render-status" role="status"></p>
+      <div id="slides-track" class="slides-track" aria-live="polite"></div>
+
+      <div class="extend-bar">
+        <span>Extend carousel:</span>
+        <button type="button" class="mini-btn" data-add-slide="point">+ Key Point</button>
+        <button type="button" class="mini-btn" data-add-slide="quote">+ Quote</button>
+        <button type="button" class="mini-btn" data-add-slide="stat">+ Stat</button>
+        <button type="button" class="mini-btn" data-add-slide="photo">+ Photo</button>
+        <button type="button" class="mini-btn" data-add-slide="full-story">+ Full Story</button>
+        <button type="button" class="mini-btn" data-add-slide="cta">+ CTA</button>
+      </div>
+
+      <div id="slide-editors" class="slide-editors"></div>
+    </section>
+
+    <section class="gallery-toolbar">
+      <div>
+        <p class="kicker">BROWSE BY EDITORIAL POSTURE</p>
+        <h2>Curated template gallery <small id="visible-count"></small></h2>
+      </div>
+      <div id="filters" class="filters" role="group" aria-label="Filter by posture"></div>
+    </section>
+
+    <section id="template-grid" class="template-grid" aria-live="polite"></section>
+
+    <footer>
+      <span>ENROOTONE · 100 MODULAR POSTURES</span>
+      <span>1080 × 1920 PNG · Strict length bounds</span>
+    </footer>
+  </main>
+
+  <script src="templates/core/engine.js" defer></script>
+  <script src="templates/registry.js" defer></script>
+  <script src="templates/gallery.js" defer></script>
+</body>
+</html>

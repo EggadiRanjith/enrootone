@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f1ed">
+  <meta name="description" content="EnrootOne News Desk — fetch latest Telangana & Andhra Pradesh news, match best editorial postures, and download 1080x1920 PNGs.">
+  <title>TS & AP News Desk | EnrootOne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="templates.css">
+</head>
+<body class="gallery-page">
+  <header class="header">
+    <a class="brand" href="index.html"><span class="mark">E</span><span class="brand-word">EnrootOne</span></a>
+    <nav class="header-links">
+      <a class="header-note" href="templates.html">18 TEMPLATES</a>
+      <a class="header-note" href="index.html">HOME</a>
+    </nav>
+  </header>
+
+  <main class="gallery-main">
+    <section class="gallery-intro">
+      <div>
+        <span class="eyebrow"><i></i> TELANGANA &amp; ANDHRA PRADESH · AUTO-MATCHED POSTURES</span>
+        <h1>Live TS &amp; AP Desk.<br><em>Matched &amp; ready as PNGs.</em></h1>
+        <p>Fetches latest regional headlines, finds CORS-safe news or similar internet photos, selects the best layout from <code>post-001</code>–<code>post-018</code>, and auto-cleans old processed records to keep storage free.</p>
+      </div>
+      <aside class="format-note">
+        <b>STORAGE RETENTION</b>
+        <span id="storage-stats">0 cached</span>
+        <small>Auto-purges expired items</small>
+      </aside>
+    </section>
+
+    <section class="desk-controls" aria-label="News collector and storage controls">
+      <div class="desk-controls-row">
+        <div class="desk-btn-group">
+          <button type="button" id="fetch-news" class="download-button">Fetch Latest TS &amp; AP News</button>
+          <select id="auto-interval" class="slide-type-select" aria-label="Auto refresh interval">
+            <option value="0">Auto-fetch: Off</option>
+            <option value="15">Auto-fetch: 15 min</option>
+            <option value="30">Auto-fetch: 30 min</option>
+          </select>
+          <select id="region-filter" class="slide-type-select" aria-label="Filter by state">
+            <option value="all">All TS &amp; AP</option>
+            <option value="telangana">Telangana</option>
+            <option value="andhra-pradesh">Andhra Pradesh</option>
+          </select>
+          <label class="retention-label">
+            <input type="checkbox" id="include-english">
+            <span>Include English RSS</span>
+          </label>
+        </div>
+
+        <div class="desk-btn-group">
+          <label class="retention-label">
+            <span>Auto-delete after:</span>
+            <select id="retention-hours" class="slide-type-select">
+              <option value="6">6 hours</option>
+              <option value="12">12 hours</option>
+              <option value="24" selected>24 hours</option>
+              <option value="48">48 hours</option>
+            </select>
+          </label>
+          <button type="button" id="purge-space" class="secondary-btn">Free space now</button>
+        </div>
+      </div>
+
+      <details class="relay-box">
+        <summary>Optional: Free Google Apps Script Relay URL (for unlimited RSS &amp; article og:image proxy)</summary>
+        <div class="relay-row">
+          <input id="relay-url" type="url" placeholder="https://script.google.com/macros/s/.../exec (leave blank to use built-in free fallback)">
+          <button type="button" id="save-relay" class="mini-btn">Save Relay</button>
+        </div>
+      </details>
+
+      <p id="desk-status" class="render-status" role="status">Click “Fetch Latest TS &amp; AP News” to pull stories and match templates.</p>
+    </section>
+
+    <section id="carousel-studio" class="carousel-studio" aria-label="Selected story carousel" hidden>
+      <div class="studio-head">
+        <div>
+          <span class="eyebrow"><i></i> MATCHED STORY · CAROUSEL &amp; PNG EXPORT</span>
+          <h2 id="studio-title">Story</h2>
+          <p id="studio-meta" class="studio-meta"></p>
+        </div>
+        <div class="studio-actions">
+          <button type="button" id="download-all" class="download-button">Download All (ZIP)</button>
+          <button type="button" id="close-studio" class="secondary-btn">Close</button>
+        </div>
+      </div>
+
+      <p id="studio-status" class="render-status" role="status"></p>
+      <div id="slides-track" class="slides-track" aria-live="polite"></div>
+
+      <div class="extend-bar">
+        <span>Extend carousel:</span>
+        <button type="button" class="mini-btn" data-add-slide="point">+ Key Point</button>
+        <button type="button" class="mini-btn" data-add-slide="quote">+ Quote</button>
+        <button type="button" class="mini-btn" data-add-slide="stat">+ Stat</button>
+        <button type="button" class="mini-btn" data-add-slide="photo">+ Photo</button>
+        <button type="button" class="mini-btn" data-add-slide="full-story">+ Full Story</button>
+        <button type="button" class="mini-btn" data-add-slide="cta">+ CTA</button>
+      </div>
+
+      <div id="slide-editors" class="slide-editors"></div>
+    </section>
+
+    <section id="desk-grid" class="template-grid" aria-live="polite"></section>
+
+    <footer>
+      <span>ENROOTONE · TS &amp; AP NEWS DESK</span>
+      <span>Static Google Studio app · Auto-retention enabled</span>
+    </footer>
+  </main>
+
+  <script src="templates/core/engine.js" defer></script>
+  <script src="templates/registry.js" defer></script>
+  <script src="templates/core/matcher.js" defer></script>
+  <script src="templates/core/media.js" defer></script>
+  <script src="templates/core/news.js" defer></script>
+  <script src="templates/desk.js" defer></script>
+</body>
+</html>

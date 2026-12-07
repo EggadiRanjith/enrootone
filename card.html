@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f1ed">
+  <meta name="description" content="Standalone single-template carousel studio and PNG exporter.">
+  <title>Single Template | EnrootOne</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="templates.css">
+</head>
+<body class="gallery-page">
+  <header class="header">
+    <a class="brand" href="index.html"><span class="mark">E</span><span class="brand-word">EnrootOne</span></a>
+    <a class="header-note" href="templates.html">← ALL 18 TEMPLATES</a>
+  </header>
+
+  <main class="gallery-main">
+    <section class="solo-banner">
+      <div>
+        <span class="eyebrow"><i></i> STANDALONE SINGLE TEMPLATE</span>
+        <p class="solo-note">Loaded independently from <code id="preset-path">templates/presets/post-001.js</code>. Pass <code>?id=post-001</code> plus <code>&amp;imageUrl=...&amp;headline=...</code> or set <code>window.ENROOTONE_INPUT</code>.</p>
+      </div>
+    </section>
+
+    <section id="carousel-studio" class="carousel-studio" aria-label="Single template carousel">
+      <div class="studio-head">
+        <div>
+          <span class="eyebrow"><i></i> CAROUSEL READY · 1080 × 1920 PNG</span>
+          <h2 id="studio-title">Loading template…</h2>
+          <p id="studio-meta" class="studio-meta"></p>
+        </div>
+        <div class="studio-actions">
+          <button type="button" id="download-all" class="download-button">Download All (ZIP)</button>
+        </div>
+      </div>
+
+      <p id="studio-status" class="render-status" role="status"></p>
+      <div id="slides-track" class="slides-track" aria-live="polite"></div>
+
+      <div class="extend-bar">
+        <span>Extend carousel:</span>
+        <button type="button" class="mini-btn" data-add-slide="point">+ Key Point</button>
+        <button type="button" class="mini-btn" data-add-slide="quote">+ Quote</button>
+        <button type="button" class="mini-btn" data-add-slide="stat">+ Stat</button>
+        <button type="button" class="mini-btn" data-add-slide="photo">+ Photo</button>
+        <button type="button" class="mini-btn" data-add-slide="full-story">+ Full Story</button>
+        <button type="button" class="mini-btn" data-add-slide="cta">+ CTA</button>
+      </div>
+
+      <div id="slide-editors" class="slide-editors"></div>
+    </section>
+
+    <footer>
+      <span>ENROOTONE · SINGLE TEMPLATE MODE</span>
+      <span>1080 × 1920 PNG · Strict length bounds</span>
+    </footer>
+  </main>
+
+  <script src="templates/core/engine.js" defer></script>
+  <script src="templates/single.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "id": "world",
+  "envPrefix": "WORLD",
+  "postingBrand": "enrootone.world.news",
+  "brandSuffix": "world.news",
+  "brandName": "enrootone.world.news",
+  "brandBadge": "ENROOTONE.WORLD.NEWS",
+  "brandHandle": "@enrootone.world.news",
+  "sourceFallback": "ENROOTONE.WORLD.NEWS",
+  "accentHex": "#0f766e",
+  "defaultRegion": { "code": "world", "label": "WORLD BRIEF" },
+  "regionRules": [
+    { "code": "europe", "label": "EUROPE", "terms": ["europe", "european union", "brussels", "eu", "uk", "britain", "london", "france", "germany", "ukraine", "nato"] },
+    { "code": "asia", "label": "ASIA-PACIFIC", "terms": ["china", "japan", "korea", "taiwan", "singapore", "australia", "asean", "indo-pacific"] },
+    { "code": "mideast", "label": "MIDDLE EAST", "terms": ["middle east", "gaza", "israel", "iran", "saudi", "uae", "dubai", "red sea"] },
+    { "code": "climate-global", "label": "GLOBAL ECONOMY", "terms": ["imf", "world bank", "opec", "oil", "climate", "cop", "un ", "united nations", "g20", "brics"] }
+  ],
+  "balancedRegions": false,
+  "includeEnglish": true,
+  "baseHashtags": ["#WorldNews", "#GlobalNews", "#EnrootOne"],
+  "topicTags": [
+    { "pattern": "\\b(?:europe|uk|france|germany|ukraine|nato|eu)\\b", "tag": "#Europe" },
+    { "pattern": "\\b(?:china|japan|korea|indo-pacific|australia)\\b", "tag": "#AsiaPacific" },
+    { "pattern": "\\b(?:un|united nations|g20|brics|imf|summit)\\b", "tag": "#Geopolitics" },
+    { "pattern": "\\b(?:climate|oil|opec|trade|energy|ai)\\b", "tag": "#GlobalEconomy" }
+  ],
+  "feeds": [
+    { "id": "bbc-world", "regionHint": "world", "publisher": "BBC News", "rssUrl": "https://feeds.bbci.co.uk/news/world/rss.xml" },
+    { "id": "aljazeera-world", "regionHint": "world", "publisher": "Al Jazeera", "rssUrl": "https://www.aljazeera.com/xml/rss/all.xml" },
+    { "id": "dw-world", "regionHint": "world", "publisher": "DW News", "rssUrl": "https://rss.dw.com/xml/rss-en-world" },
+    { "id": "un-news", "regionHint": "world", "publisher": "UN News", "sourceType": "official_government_release", "rssUrl": "https://news.un.org/feed/subscribe/en/news/all/rss.xml" },
+    { "id": "france24-world", "regionHint": "world", "publisher": "France 24", "rssUrl": "https://www.france24.com/en/rss" }
+  ]
+}

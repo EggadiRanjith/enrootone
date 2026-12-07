@@ -1,0 +1,83 @@
+import crypto from 'node:crypto';
+
+function signCloudinary(params, apiSecret) {
+  const sorted = Object.keys(params)
+    .filter(k => params[k] !== undefined && params[k] !== '')
+    .sort()
+    .map(k => `${k}=${params[k]}`)
+    .join('&');
+  return crypto.createHash('sha1').update(`${sorted}${apiSecret}`).digest('hex');
+}
+
+export function isCloudinaryConfigured() {
+  return Boolean(
+    process.env.CLOUDINARY_CLOUD_NAME?.trim()
+    && process.env.CLOUDINARY_API_KEY?.trim()
+    && process.env.CLOUDINARY_API_SECRET?.trim()
+  );
+}
+
+export async function uploadTempPngsToCloudinary(files, folderTag = 'enrootone_temp') {
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME.trim();
+  const apiKey = process.env.CLOUDINARY_API_KEY.trim();
+  const apiSecret = process.env.CLOUDINARY_API_SECRET.trim();
+  const uploaded = [];
+
+  for (const file of files) {
+    const timestamp = Math.floor(Date.now() / 1000);
+    const paramsToSign = { folder: folderTag, timestamp };
+    const signature = signCloudinary(paramsToSign, apiSecret);
+
+    const form = new FormData();
+    form.append('file', new Blob([file.buffer], { type: 'image/png' }), file.fileName);
+    form.append('api_key', apiKey);
+    form.append('timestamp', String(timestamp));
+    form.append('folder', folderTag);
+    form.append('signature', signature);
+
+    const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`, {
+      method: 'POST',
+      body: form,
+      signal: AbortSignal.timeout(25000)
+    });
+    const data = await res.json();
+    if (!res.ok || !data.secure_url) {
+      throw new Error(`Cloudinary upload failed: ${data?.error?.message || res.status}`);
+    }
+    uploaded.push({
+      url: data.secure_url,
+      publicId: data.public_id,
+      fileName: file.fileName
+    });
+  }
+  return uploaded;
+}
+
+export async function destroyCloudinaryAssets(uploaded) {
+  if (!Array.isArray(uploaded) || !uploaded.length || !isCloudinaryConfigured()) return 0;
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME.trim();
+  const apiKey = process.env.CLOUDINARY_API_KEY.trim();
+  const apiSecret = process.env.CLOUDINARY_API_SECRET.trim();
+  let deleted = 0;
+
+  for (const item of uploaded) {
+    if (!item?.publicId) continue;
+    try {
+      const timestamp = Math.floor(Date.now() / 1000);
+      const signature = signCloudinary({ public_id: item.publicId, timestamp }, apiSecret);
+      const form = new FormData();
+      form.append('public_id', item.publicId);
+      form.append('api_key', apiKey);
+      form.append('timestamp', String(timestamp));
+      form.append('signature', signature);
+
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/destroy`, {
+        method: 'POST',
+        body: form,
+        signal: AbortSignal.timeout(15000)
+      });
+      if (res.ok) deleted += 1;
+    } catch (_) {}
+  }
+  return deleted;
+}

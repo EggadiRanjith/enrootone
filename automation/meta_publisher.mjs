@@ -1,0 +1,130 @@
+const GRAPH_BASE = 'https://graph.facebook.com/v21.0';
+
+function isTransientMetaStatus(status, payload) {
+  if (status >= 500 || status === 429) return true;
+  const code = payload?.error?.code;
+  return code === 1 || code === 2 || payload?.error?.is_transient === true;
+}
+
+export async function verifyMetaAccessToken(accessToken) {
+  const token = String(accessToken || '').trim();
+  if (!token) throw new Error('Failure check: META_PAGE_ACCESS_TOKEN is empty.');
+  const res = await fetch(`${GRAPH_BASE}/me?fields=id,name&access_token=${encodeURIComponent(token)}`, {
+    signal: AbortSignal.timeout(12000)
+  });
+  const payload = await res.json().catch(() => ({}));
+  if (!res.ok || payload.error || !payload.id) {
+    throw new Error(`Meta token pre-check failed: ${payload?.error?.message || `HTTP ${res.status}`}`);
+  }
+  return payload;
+}
+
+async function graphPost(endpoint, paramsOrForm, isForm = false, retries = 1) {
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch(`${GRAPH_BASE}${endpoint}`, {
+        method: 'POST',
+        headers: isForm ? undefined : { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: isForm ? paramsOrForm : new URLSearchParams(paramsOrForm),
+        signal: AbortSignal.timeout(30000)
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (res.ok && !payload.error) return payload;
+
+      const msg = `Meta Graph API error on ${endpoint}: ${payload?.error?.message || res.status}`;
+      if (attempt < retries && isTransientMetaStatus(res.status, payload)) {
+        await new Promise(r => setTimeout(r, 4000));
+        continue;
+      }
+      throw new Error(msg);
+    } catch (err) {
+      if (attempt < retries && (err.name === 'TimeoutError' || err.name === 'AbortError' || err.cause?.code)) {
+        await new Promise(r => setTimeout(r, 4000));
+        continue;
+      }
+      throw err;
+    }
+  }
+}
+
+async function waitForIgContainer(containerId, token, maxWaitMs = 60000) {
+  const started = Date.now();
+  while (Date.now() - started < maxWaitMs) {
+    try {
+      const res = await fetch(`${GRAPH_BASE}/${encodeURIComponent(containerId)}?fields=status_code,status&access_token=${encodeURIComponent(token)}`, {
+        signal: AbortSignal.timeout(15000)
+      });
+      const info = await res.json().catch(() => ({}));
+      if (info.status_code === 'FINISHED') return true;
+      if (info.status_code === 'ERROR' || info.status_code === 'EXPIRED') {
+        throw new Error(`IG container ${containerId} failed: ${info.status || info.status_code}`);
+      }
+    } catch (err) {
+      // Fail immediately on explicit IG container rejection; tolerate transient poll/network errors until timeout
+      if (err.message.includes('IG container ')) throw err;
+    }
+    await new Promise(r => setTimeout(r, 2500));
+  }
+  throw new Error(`Timed out waiting for IG container ${containerId}`);
+}
+
+export async function publishInstagramCarousel({ igUserId, accessToken, imageUrls, caption }) {
+  if (!Array.isArray(imageUrls) || imageUrls.length < 2) {
+    throw new Error('Instagram carousel requires at least 2 public HTTPS image URLs.');
+  }
+
+  const children = await Promise.all(imageUrls.map(async imgUrl => {
+    const child = await graphPost(`/${encodeURIComponent(igUserId)}/media`, {
+      image_url: imgUrl,
+      is_carousel_item: 'true',
+      access_token: accessToken
+    });
+    await waitForIgContainer(child.id, accessToken);
+    return child.id;
+  }));
+
+  const carousel = await graphPost(`/${encodeURIComponent(igUserId)}/media`, {
+    media_type: 'CAROUSEL',
+    children: children.join(','),
+    caption,
+    access_token: accessToken
+  });
+  await waitForIgContainer(carousel.id, accessToken);
+
+  const published = await graphPost(`/${encodeURIComponent(igUserId)}/media_publish`, {
+    creation_id: carousel.id,
+    access_token: accessToken
+  });
+  return { id: published.id };
+}
+
+export async function publishFacebookCarousel({ fbPageId, accessToken, files, publicImageUrls, caption }) {
+  const mediaIds = await Promise.all(files.map(async (file, i) => {
+    const url = publicImageUrls?.[i];
+    if (url) {
+      const res = await graphPost(`/${encodeURIComponent(fbPageId)}/photos`, {
+        url,
+        published: 'false',
+        access_token: accessToken
+      });
+      return res.id;
+    }
+    const form = new FormData();
+    form.append('source', new Blob([file.buffer], { type: 'image/png' }), file.fileName);
+    form.append('published', 'false');
+    form.append('access_token', accessToken);
+    const res = await graphPost(`/${encodeURIComponent(fbPageId)}/photos`, form, true);
+    return res.id;
+  }));
+
+  const feedParams = {
+    message: caption,
+    access_token: accessToken
+  };
+  mediaIds.forEach((id, idx) => {
+    feedParams[`attached_media[${idx}]`] = JSON.stringify({ media_fbid: id });
+  });
+
+  const post = await graphPost(`/${encodeURIComponent(fbPageId)}/feed`, feedParams);
+  return { id: post.id };
+}

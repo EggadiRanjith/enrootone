@@ -1,0 +1,33 @@
+{
+  "id": "usa",
+  "envPrefix": "USA",
+  "postingBrand": "enrootone.usa.news",
+  "brandSuffix": "usa.news",
+  "brandName": "enrootone.usa.news",
+  "brandBadge": "ENROOTONE.USA.NEWS",
+  "brandHandle": "@enrootone.usa.news",
+  "sourceFallback": "ENROOTONE.USA.NEWS",
+  "accentHex": "#1e40af",
+  "defaultRegion": { "code": "usa", "label": "UNITED STATES" },
+  "regionRules": [
+    { "code": "us-economy", "label": "US ECONOMY", "terms": ["fed", "federal reserve", "wall street", "nasdaq", "s&p 500", "dow", "inflation", "jobs report", "tariff", "treasury"] },
+    { "code": "us-tech", "label": "US TECH & AI", "terms": ["silicon valley", "openai", "nvidia", "apple", "google", "microsoft", "meta", "tesla", "ai", "semiconductor"] },
+    { "code": "us-policy", "label": "WASHINGTON", "terms": ["white house", "congress", "senate", "pentagon", "supreme court", "visa", "h-1b", "uscis", "immigration"] }
+  ],
+  "balancedRegions": false,
+  "includeEnglish": true,
+  "baseHashtags": ["#USA", "#USNews", "#EnrootOne"],
+  "topicTags": [
+    { "pattern": "\\b(?:fed|inflation|wall street|nasdaq|jobs|economy|tariff|rate cut)\\b", "tag": "#USEconomy" },
+    { "pattern": "\\b(?:ai|openai|nvidia|apple|microsoft|google|tesla|tech)\\b", "tag": "#USTech" },
+    { "pattern": "\\b(?:white house|congress|senate|policy|visa|h-1b|immigration)\\b", "tag": "#USPolitics" },
+    { "pattern": "\\b(?:nasa|space|spacex|rocket)\\b", "tag": "#Space" }
+  ],
+  "feeds": [
+    { "id": "npr-national", "regionHint": "usa", "publisher": "NPR", "rssUrl": "https://feeds.npr.org/1003/rss.xml" },
+    { "id": "cnbc-us", "regionHint": "usa", "publisher": "CNBC", "rssUrl": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=15837362" },
+    { "id": "pbs-nation", "regionHint": "usa", "publisher": "PBS News", "rssUrl": "https://www.pbs.org/newshour/feeds/rss/nation" },
+    { "id": "cbs-us", "regionHint": "usa", "publisher": "CBS News", "rssUrl": "https://www.cbsnews.com/latest/rss/us" },
+    { "id": "bbc-us", "regionHint": "usa", "publisher": "BBC News", "rssUrl": "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml" }
+  ]
+}

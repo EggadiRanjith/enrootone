@@ -1,0 +1,371 @@
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { decodeHtmlEntities, extractArticleFromHtml, extractHtmlTextAndMedia, filterFreshCandidates, getImageDimensions, isSimilarTitle, loadChannelConfig, parseFeedTimestamp, parseRssXmlString, pickBalancedBatch, rankStoriesByImportance } from './collect.mjs';
+import { buildLeanPolishPrompt, classifyTonePolicy, loadBrowserMatcherContext, parseStrictOrFencedJson, polishStoryWithSafeAI, selectAiProviders, validatePolishedCandidate } from './ai_polish.mjs';
+import { runQualityGate, shouldHoldForHumanApproval } from './gatekeeper.mjs';
+import { verifyMetaAccessToken } from './meta_publisher.mjs';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, '..');
+
+// 1. Test double-escaped ABP Desam HTML unwrapping & image exclusion
+const sampleXml = `
+<rss><channel><item>
+  <title>Potti Sriramulu Coin Release</title>
+  <link>https://telugu.abplive.com/news/test-coin</link>
+  <pubDate>Sun, 06 Dec 2026 14:30:00 +0530</pubDate>
+  <description>&lt;p dir="ltr"&gt;అమరజీవి పొట్టి శ్రీరాములు గారి 125వ జయంతి సందర్భంగా కేంద్రం రూ.125 వెండి నాణెం గెజిట్ విడుదల చేసింది. &lt;a href="https://telugu.abplive.com/topic/ap"&gt;జనసేన&lt;/a&gt; హర్షం వ్యక్తం చేసింది.&lt;/p&gt;&lt;p&gt;ఈ నాణెం దేశవ్యాప్తంగా గౌరవ చిహ్నంగా నిలుస్తుందని పవన్ కళ్యాణ్ పేర్కొన్నారు. తెలుగు ప్రజల ఆత్మగౌరవానికి ప్రతీకగా ఈ స్మారక నాణెం చరిత్రలో నిలిచిపోతుందని పలువురు ప్రముఖులు అభిప్రాయపడ్డారు. రాష్ట్రవ్యాప్తంగా ప్రత్యేక కార్యక్రమాలు నిర్వహించేందుకు ప్రభుత్వం అన్ని ఏర్పాట్లు పూర్తి చేసింది. యువతకు పొట్టి శ్రీరాములు త్యాగనిరతి స్ఫూర్తిదాయకంగా నిలుస్తుందని ముఖ్య నాయకులు వెల్లడించారు.&lt;/p&gt;</description>
+  <media:content url="https://feeds.abplive.com/favicon.png" />
+  <media:content url="https://feeds.abplive.com/real-photo.jpg" />
+</item></channel></rss>`;
+
+const items = parseRssXmlString(sampleXml, { publisher: 'ABP Desam', regionHint: 'andhra-pradesh' });
+assert.equal(items.length, 1);
+assert.equal(items[0].imageUrl, 'https://feeds.abplive.com/real-photo.jpg');
+assert.ok(!items[0].rssParagraphs[0].includes('<p') && !items[0].rssParagraphs[0].includes('href='), 'HTML tags leaked into paragraph');
+assert.ok(items[0].publishedAt.startsWith('2026-12-06T09:00:00'), 'Timestamp offset failed');
+
+// 2. Test timestamp rejection for empty/bogus future dates
+assert.equal(parseFeedTimestamp(''), '');
+assert.equal(parseFeedTimestamp('not-a-date'), '');
+assert.equal(parseFeedTimestamp('2099-01-01T00:00:00Z'), '');
+
+// 3. Test beat-aware tone gating
+assert.equal(classifyTonePolicy({ title: 'Road accident leaves 3 injured on NH-65' }).mode, 'STRICT_FACTUAL');
+assert.equal(classifyTonePolicy({ title: 'New Metro corridor launched for Hyderabad commuters' }).mode, 'ENGAGING_HUMAN');
+
+// 4. Test AI fact-number validator rejects hallucinated statistics
+const { ENGINE, TEMPLATES } = await loadBrowserMatcherContext(REPO_ROOT);
+const validPresetIds = TEMPLATES.map(t => t.id);
+const medakStory = {
+  title: 'Cabinet clears ₹2,400 Cr metro expansion',
+  snippet: 'State government sanctioned ₹2,400 Crore for 45 km metro lines across Hyderabad corridors to ease daily commuter congestion.',
+  rssParagraphs: [
+    'State government sanctioned ₹2,400 Crore for 45 km metro lines across Hyderabad corridors to transform urban transit.',
+    'Officials stated that new stations will connect IT hubs with airport corridors, cutting travel time by over 45 minutes daily while serving lakhs of office commuters across the metropolitan region.'
+  ]
+};
+const badAi = {
+  presetId: 'post-004',
+  headline: 'Metro gets ₹9,999 Cr boost',
+  summary: 'Sanctioned 45 km lines.',
+  slides: [{ type: 'point', title: 'Story Report', body: 'Cabinet sanctioned ₹9,999 Crore across corridors.' }]
+};
+const rej = validatePolishedCandidate(medakStory, badAi, validPresetIds, ENGINE);
+assert.equal(rej.ok, false, 'Must reject hallucinated ₹9,999 number');
+
+const goodAi = {
+  presetId: 'post-004',
+  headline: 'Hyderabad Metro Gets ₹2,400 Cr Green Signal',
+  summary: 'Cabinet clears 45 km metro corridor expansion.',
+  slides: [{ type: 'full-story', title: 'Full Story', body: 'State government sanctioned ₹2,400 Crore for 45 km metro lines across Hyderabad corridors.' }]
+};
+const okCheck = validatePolishedCandidate(medakStory, goodAi, validPresetIds, ENGINE);
+assert.equal(okCheck.ok, true);
+
+// 5. Verify graceful fallback when both OPENAI_API_KEY and GEMINI_API_KEY are unset
+delete process.env.OPENAI_API_KEY;
+delete process.env.GEMINI_API_KEY;
+delete process.env.AI_PROVIDER;
+delete process.env.AI_SKIP_SENSITIVE;
+const polishedFallback = await polishStoryWithSafeAI(items[0], { imageUrl: '', sourceKind: 'backdrop_only', credit: '' }, REPO_ROOT);
+assert.equal(polishedFallback.aiUsed, false);
+assert.equal(1 + polishedFallback.cardData.slides.length, 2);
+assert.ok(polishedFallback.socialCaption.includes('Credits: Source ABP Desam'));
+
+// 5b. Test lean OpenAI mode (minimal tokens, preserves full verified RSS slides) + provider fallback order
+process.env.OPENAI_API_KEY = 'sk-test-lean';
+process.env.GEMINI_API_KEY = 'gm-test-key';
+assert.deepEqual(selectAiProviders().map(p => p.name), ['openai', 'gemini']);
+process.env.AI_PROVIDER = 'gemini';
+assert.deepEqual(selectAiProviders().map(p => p.name), ['gemini', 'openai']);
+process.env.AI_PROVIDER = 'auto';
+
+const leanPrompt = buildLeanPolishPrompt({
+  story: medakStory,
+  region: { label: 'Telangana' },
+  tone: classifyTonePolicy(medakStory)
+});
+assert.ok(leanPrompt.length < 2600, 'Lean prompt must stay concise to save tokens');
+assert.ok(!leanPrompt.includes('post-018'), 'Lean prompt must not waste tokens on preset catalog');
+
+const origFetch = globalThis.fetch;
+let capturedOpenAiBody = null;
+globalThis.fetch = async (url, init) => {
+  assert.ok(String(url).includes('/chat/completions'));
+  capturedOpenAiBody = JSON.parse(init.body);
+  return {
+    ok: true,
+    status: 200,
+    async json() {
+      return {
+        usage: { total_tokens: 410 },
+        choices: [{
+          message: {
+            content: JSON.stringify({
+              kicker: 'HYDERABAD METRO',
+              headline: 'Hyderabad Metro Gets ₹2,400 Cr Cabinet Approval',
+              summary: 'State sanctions ₹2,400 Crore for 45 km new metro corridors.',
+              socialCaption: 'Big boost for daily Hyderabad commuters.\nCabinet approves 45 km metro corridors worth ₹2,400 Crore.'
+            })
+          }
+        }]
+      };
+    }
+  };
+};
+try {
+  const aiPolished = await polishStoryWithSafeAI(medakStory, { imageUrl: '', sourceKind: 'backdrop_only', credit: '' }, REPO_ROOT);
+  assert.equal(aiPolished.aiUsed, true);
+  assert.equal(aiPolished.provider, 'openai:gpt-4o-mini');
+  assert.equal(aiPolished.totalTokens, 410);
+  assert.equal(capturedOpenAiBody.max_tokens, 680);
+  assert.equal(aiPolished.cardData.kicker, 'HYDERABAD METRO');
+  assert.equal(aiPolished.cardData.headline, 'Hyderabad Metro Gets ₹2,400 Cr Cabinet Approval');
+  assert.ok(aiPolished.cardData.slides[0].body.includes('45 km'), 'Must preserve full verified matcher.js slide body');
+  assert.ok(aiPolished.socialCaption.includes('#EnrootOne'));
+  assert.ok(aiPolished.socialCaption.includes('#Hyderabad') || aiPolished.socialCaption.includes('#Telangana'));
+
+  // Test AI_SKIP_SENSITIVE skips AI call on breaking/accident story
+  process.env.AI_SKIP_SENSITIVE = 'true';
+  let calledOnSensitive = false;
+  globalThis.fetch = async () => { calledOnSensitive = true; throw new Error('Should not call AI'); };
+  const skippedSensitive = await polishStoryWithSafeAI(
+    { title: 'Road accident leaves 3 injured on NH-65', snippet: 'Police rushed to the highway spot.', rssParagraphs: ['Police rushed to the highway spot and shifted injured commuters.'] },
+    { imageUrl: '', sourceKind: 'backdrop_only', credit: '' },
+    REPO_ROOT
+  );
+  assert.equal(calledOnSensitive, false);
+  assert.equal(skippedSensitive.aiUsed, false);
+} finally {
+  globalThis.fetch = origFetch;
+  delete process.env.OPENAI_API_KEY;
+  delete process.env.GEMINI_API_KEY;
+  delete process.env.AI_PROVIDER;
+  delete process.env.AI_SKIP_SENSITIVE;
+}
+
+// 5c. Test cross-run dedup, retry skip set, staleness cutoff, and PNG dimension check
+const nowMs = Date.now();
+const freshIso = new Date(nowMs - 2 * 3600 * 1000).toISOString();
+const staleIso = new Date(nowMs - 72 * 3600 * 1000).toISOString();
+const rawCandidates = [
+  { id: 'fresh-ok', title: 'Hyderabad opens new IT corridor flyover', publishedAt: freshIso, rssParagraphs: ['New flyover opens for commuters.'] },
+  { id: 'dup-pub', title: 'Cabinet clears Rs 2400 Cr metro expansion', publishedAt: freshIso, rssParagraphs: ['Duplicate of published.'] },
+  { id: 'dup-pend', title: 'Telangana announces paddy procurement bonus', publishedAt: freshIso, rssParagraphs: ['Duplicate of pending.'] },
+  { id: 'retry-skip', title: 'Old broken item keeps failing', publishedAt: freshIso, rssParagraphs: ['Skip me.'] },
+  { id: 'too-old', title: 'Stale press release from three days ago', publishedAt: staleIso, rssParagraphs: ['Too old.'] }
+];
+const filteredFresh = filterFreshCandidates(rawCandidates, {
+  seen: {},
+  recentPublished: [{ title: 'Cabinet clears Rs 2400 Cr metro expansion today' }],
+  pendingItems: [{ story: { title: 'Telangana announces paddy procurement bonus scheme' } }],
+  skipIds: new Set(['retry-skip']),
+  maxAgeHours: 36
+});
+assert.deepEqual(filteredFresh.map(s => s.id), ['fresh-ok']);
+
+// PNG header with 800x600 IHDR check
+const pngHeaderBuf = Buffer.alloc(24);
+Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(pngHeaderBuf, 0);
+pngHeaderBuf.writeUInt32BE(800, 16);
+pngHeaderBuf.writeUInt32BE(600, 20);
+assert.deepEqual(getImageDimensions(pngHeaderBuf), { width: 800, height: 600 });
+
+// 5d. Test multi-source consensus count + story importance ranking
+const mergeTest = filterFreshCandidates([
+  { id: 'm1', publisher: 'ABP Desam', title: 'Telangana launches new Rythu Bharosa payout schedule', publishedAt: freshIso, imageUrl: 'https://cdn.example/pic.jpg', rssParagraphs: ['Para 1.', 'Para 2.', 'Para 3.'] },
+  { id: 'm2', publisher: '10TV Telugu', title: 'Telangana launches new Rythu Bharosa payout schedule today', publishedAt: freshIso, rssParagraphs: ['Extra detail from 10TV.'] },
+  { id: 'minor1', publisher: 'Desk', title: 'Local ward inaugurates park bench', publishedAt: new Date(nowMs - 60000).toISOString(), rssParagraphs: ['Short note.'] }
+], { maxAgeHours: 36 });
+assert.equal(mergeTest.length, 2);
+const ranked = rankStoriesByImportance(mergeTest, nowMs);
+assert.equal(ranked[0].id, 'm1', 'Multi-source illustrated story must rank above minor newer story');
+assert.equal(ranked[0].sourceCount, 2);
+
+// 5e. Test empty Meta token rejected immediately + fenced JSON unwrapping + Telugu non-merge regression
+await assert.rejects(() => verifyMetaAccessToken(''), /META_PAGE_ACCESS_TOKEN is empty/);
+const parsedFenced = parseStrictOrFencedJson('```json\n{"headline":"Telangana cabinet clears budget","summary":"Details here"}\n```');
+assert.equal(parsedFenced.headline, 'Telangana cabinet clears budget');
+assert.equal(
+  isSimilarTitle(
+    'Rajnath Singh and Revanth Reddy Set to Open Raksha Expo 2026 at Bharat Future City',
+    'మునుగోడు నియోజకవర్గ అభివృద్ధికి రూ.31 కోట్ల నిధులు 2026'
+  ),
+  false,
+  'Must never merge unrelated English and Telugu headlines sharing only year token'
+);
+
+// 6. Verify all 4 EnrootOne channels load and localize badges/tags without TS/AP leak
+const [tsapCfg, indiaCfg, usaCfg, worldCfg] = await Promise.all([
+  loadChannelConfig(path.join(REPO_ROOT, 'automation'), 'ts-ap'),
+  loadChannelConfig(path.join(REPO_ROOT, 'automation'), 'india'),
+  loadChannelConfig(path.join(REPO_ROOT, 'automation'), 'usa'),
+  loadChannelConfig(path.join(REPO_ROOT, 'automation'), 'world')
+]);
+assert.ok(tsapCfg.feeds.length >= 6 && indiaCfg.feeds.length >= 4 && usaCfg.feeds.length >= 4 && worldCfg.feeds.length >= 4);
+
+const usaPolished = await polishStoryWithSafeAI(
+  {
+    id: 'usa-fed-1',
+    title: 'Federal Reserve signals rate pause as Nvidia leads Wall Street rally',
+    publisher: 'CNBC',
+    publishedAt: freshIso,
+    regionHint: 'usa',
+    snippet: 'Wall Street stocks climbed after the Federal Reserve signaled steady rates.',
+    rssParagraphs: ['Wall Street stocks climbed after the Federal Reserve signaled steady rates across US markets.', 'Technology stocks led by Nvidia boosted the Nasdaq index.']
+  },
+  { imageUrl: '', sourceKind: 'backdrop_only', credit: '' },
+  REPO_ROOT,
+  usaCfg
+);
+assert.equal(usaPolished.cardData.brandBadge, 'ENROOTONE.USA.NEWS');
+assert.equal(usaPolished.cardData.brandSuffix, 'usa.news');
+assert.notEqual(usaPolished.cardData.kicker, 'TELANGANA');
+assert.ok(usaPolished.socialCaption.includes('#USA') && usaPolished.socialCaption.includes('#USEconomy'));
+
+const worldPolished = await polishStoryWithSafeAI(
+  {
+    id: 'world-eu-1',
+    title: 'European Union agrees new clean energy trade pact at summit',
+    publisher: 'BBC News',
+    publishedAt: freshIso,
+    regionHint: 'world',
+    snippet: 'European Union leaders finalized a clean energy agreement during the Brussels summit.',
+    rssParagraphs: ['European Union leaders finalized a clean energy agreement during the Brussels summit.', 'The accord outlines renewable grid investments across Europe.']
+  },
+  { imageUrl: '', sourceKind: 'backdrop_only', credit: '' },
+  REPO_ROOT,
+  worldCfg
+);
+assert.equal(worldPolished.cardData.brandBadge, 'ENROOTONE.WORLD.NEWS');
+assert.equal(worldPolished.cardData.brandSuffix, 'world.news');
+assert.equal(worldPolished.cardData.kicker, 'EUROPE');
+assert.ok(worldPolished.socialCaption.includes('#WorldNews'));
+assert.equal(tsapCfg.postingBrand, 'enrootone.telugu.news');
+assert.equal(indiaCfg.postingBrand, 'enrootone.india.news');
+
+// 6b. Test full-article HTML extraction strips boilerplate & preserves rich body + og:image
+const mockHtml = `
+<html><head><meta property="og:image" content="https://cdn.news.example/hero-wide.jpg"></head>
+<body>
+  <nav><p>Subscribe now for unlimited access and breaking alerts across all regions.</p></nav>
+  <article>
+    <p>Lawmakers voted overwhelmingly on Monday to approve the infrastructure modernization package covering bridges and rail corridors.</p>
+    <p>According to transport officials, construction crews will begin upgrades across 14 key transit hubs starting next quarter with strict safety audits.</p>
+    <p>Cookie settings and privacy policy notices should never enter the editorial feed because they distract readers.</p>
+    <p>One of your browser extensions seems to be blocking the video player from loading on this site.</p>
+  </article>
+</body></html>`;
+const extractedArticle = extractArticleFromHtml(mockHtml);
+assert.equal(extractedArticle.ogImage, 'https://cdn.news.example/hero-wide.jpg');
+assert.equal(extractedArticle.paragraphs.length, 2, 'Must exclude nav, cookie, and video-player boilerplate');
+
+// Regression: initials like "MLA G. Jagadish Reddy" must not cut mid-name in cover summary
+const initialCard = (await loadBrowserMatcherContext(REPO_ROOT)).MATCHER.buildCardDataForStory({
+  title: 'Leaders debate Telangana river water allocation',
+  publisher: 'Telangana Today',
+  rssParagraphs: ['Hyderabad: Former Minister and Suryapet MLA G. Jagadish Reddy stated on Monday that regional irrigation projects require strict legal protection across every basin.']
+}, {}, tsapCfg);
+assert.ok(initialCard.summary.includes('Jagadish Reddy'), 'Initial "G." must not truncate summary mid-name');
+
+// 6d. When no suitable photo exists (hasPhoto=false), matcher MUST choose text-first layout even for sports/weather/launch stories
+const { MATCHER: M, TEMPLATES: T } = await loadBrowserMatcherContext(REPO_ROOT);
+for (const sample of [
+  { title: 'IPL cricket match schedule released', snippet: 'Cricket t20 tournament begins soon.' },
+  { title: 'Heavy monsoon rain flood alert issued', snippet: 'IMD issued heavy rain warning.' },
+  { title: 'Chief minister inaugurates highway corridor', sourceType: 'official_government_release', snippet: 'Official launch.' }
+]) {
+  const matchNoPhoto = M.explainPresetMatch(sample, T, false);
+  assert.ok(M.TEXT_FIRST_PRESET_IDS.includes(matchNoPhoto.preset.id), `Expected text-first preset when hasPhoto=false, got ${matchNoPhoto.preset.id} (${matchNoPhoto.preset.posture})`);
+}
+
+// 6e. Clause-clean headline (no mid-phrase ellipsis) & non-repeating Slide 2 continuation
+const cleanLongCard = M.buildCardDataForStory({
+  title: 'Telangana unveils Green Data Centres Policy 2027-31 with incentives ranging from Rs 0.50 paise to Rs 1 per unit',
+  publisher: 'The Hindu',
+  rssParagraphs: [
+    'The Telangana government unveiled a comprehensive Green Data Centres Policy covering fiscal subsidies and fast-track power approvals.',
+    'Industry officials stated that multiple hyperscale data campus developers have already committed multi-year capital expenditure across Hyderabad IT zones. New single-window land allocations will prioritize renewable grid balancing and clean water recycling commitments.',
+    'Authorities added that quarterly compliance audits will oversee tariff benefits across participating server parks over the five-year policy horizon while creating skilled engineering employment.'
+  ]
+}, {}, indiaCfg);
+assert.ok(!cleanLongCard.headline.endsWith('…'), `Headline should trim at clause cleanly, got: ${cleanLongCard.headline}`);
+assert.ok(!cleanLongCard.slides[0].body.startsWith(cleanLongCard.summary), 'Slide 2 should continue story rather than repeating Cover summary');
+
+// 6c. Test Gatekeeper blocks sparse slides (<300 chars) so empty-space cards are never posted
+const sparseGate = runQualityGate({
+  story: { title: 'Short wire item' },
+  cardData: {
+    headline: 'Short wire item reported by outlet today',
+    summary: 'Only one brief line was provided in the feed with no full article context available.',
+    slides: [
+      { type: 'full-story', title: 'Full Story', body: 'This single short sentence is under 300 chars.', caption: 'Credits · Source: BBC News' }
+    ]
+  },
+  socialCaption: 'Short wire item reported today.\n\nCredits: Source BBC News\n#USA #EnrootOne',
+  skipRender: true
+});
+assert.equal(sparseGate.passed, false);
+assert.ok(sparseGate.reasons.some(r => r.includes('content insufficient')));
+
+// 6. Test TS / AP alternating balanced multi-news selection
+const mixedStories = [
+  { id: 't1', regionHint: 'telangana', title: 'TS 1' },
+  { id: 't2', regionHint: 'telangana', title: 'TS 2' },
+  { id: 'a1', regionHint: 'andhra-pradesh', title: 'AP 1' },
+  { id: 'a2', regionHint: 'andhra-pradesh', title: 'AP 2' }
+];
+const picked = pickBalancedBatch(mixedStories, 3, { published: [{ regionHint: 'telangana' }] });
+assert.deepEqual(picked.map(s => s.id), ['a1', 't1', 'a2']);
+
+// 7. Test Pre-Publish Gatekeeper catches HTML leaks, duplicate cover image, numbered slides, and corrupt PNGs
+const badGate = runQualityGate({
+  story: { title: 'Test' },
+  cardData: {
+    imageUrl: 'https://x.com/a.jpg',
+    headline: 'Short',
+    summary: 'Short',
+    slides: [
+      { type: 'point', title: '01 · Numbered', body: '<p dir="ltr">Raw html leak</p>', imageUrl: 'https://x.com/a.jpg', caption: 'wrong' },
+      { type: 'full-story', title: 'Full Story', body: 'Missing credits line on final slide.' }
+    ]
+  },
+  socialCaption: 'Too short',
+  files: [
+    { fileName: 'slide-01.png', buffer: Buffer.from('tiny') },
+    { fileName: 'slide-02.png', buffer: Buffer.alloc(17000, 65) }
+  ],
+  skipRender: false
+});
+assert.equal(badGate.passed, false);
+assert.ok(badGate.reasons.some(r => r.includes('HTML tag')));
+assert.ok(badGate.reasons.some(r => r.includes('numbered prefix')));
+assert.ok(badGate.reasons.some(r => r.includes('duplicates Cover photo')));
+assert.ok(badGate.reasons.some(r => r.includes('valid PNG signature')));
+
+// Clean payload with valid PNG header >=15KB passes gatekeeper
+const validPngBuf = Buffer.concat([
+  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
+  Buffer.alloc(16000, 1)
+]);
+const goodGate = runQualityGate({
+  story: items[0],
+  cardData: polishedFallback.cardData,
+  socialCaption: polishedFallback.socialCaption,
+  files: [
+    { fileName: 'slide-01.png', buffer: validPngBuf },
+    { fileName: 'slide-02.png', buffer: validPngBuf }
+  ],
+  skipRender: false
+});
+assert.equal(goodGate.passed, true, 'Valid payload must pass quality gate: ' + goodGate.reasons.join('; '));
+
+// Test HOLD_SENSITIVE & REQUIRE_APPROVAL holds
+process.env.HOLD_SENSITIVE = 'true';
+assert.equal(shouldHoldForHumanApproval({ toneMode: 'STRICT_FACTUAL' }).hold, true);
+assert.equal(shouldHoldForHumanApproval({ toneMode: 'ENGAGING_HUMAN' }).hold, false);
+delete process.env.HOLD_SENSITIVE;
+
+console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, and non-AI fallback tests passed.');

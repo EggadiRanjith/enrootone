@@ -1,0 +1,34 @@
+{
+  "id": "india",
+  "envPrefix": "INDIA",
+  "postingBrand": "enrootone.india.news",
+  "brandSuffix": "india.news",
+  "brandName": "enrootone.india.news",
+  "brandBadge": "ENROOTONE.INDIA.NEWS",
+  "brandHandle": "@enrootone.india.news",
+  "sourceFallback": "ENROOTONE.INDIA.NEWS",
+  "accentHex": "#d95d24",
+  "defaultRegion": { "code": "india", "label": "INDIA" },
+  "regionRules": [
+    { "code": "delhi", "label": "NEW DELHI", "terms": ["new delhi", "parliament", "lok sabha", "rajya sabha", "supreme court", "rbi", "union cabinet"] },
+    { "code": "business", "label": "INDIA ECONOMY", "terms": ["sensex", "nifty", "rupee", "rbi", "gdp", "inflation", "gst", "upi", "sebi"] },
+    { "code": "tech", "label": "INDIA TECH", "terms": ["isro", "ai", "semiconductor", "startup", "digital india", "5g", "telecom"] }
+  ],
+  "balancedRegions": false,
+  "includeEnglish": true,
+  "baseHashtags": ["#India", "#IndiaNews", "#EnrootOne"],
+  "topicTags": [
+    { "pattern": "\\b(?:parliament|cabinet|supreme court|pm modi|government)\\b", "tag": "#IndiaPolicy" },
+    { "pattern": "\\b(?:rbi|sensex|nifty|economy|gst|upi|budget|tax)\\b", "tag": "#IndianEconomy" },
+    { "pattern": "\\b(?:isro|space|missile|defence|navy|army|iaf)\\b", "tag": "#DefenceIndia" },
+    { "pattern": "\\b(?:railway|vande bharat|metro|highway|airport)\\b", "tag": "#Infrastructure" },
+    { "pattern": "\\b(?:cricket|bcci|ipl|olympics)\\b", "tag": "#IndianSports" }
+  ],
+  "feeds": [
+    { "id": "hindu-national", "regionHint": "india", "publisher": "The Hindu", "rssUrl": "https://www.thehindu.com/news/national/feeder/default.rss" },
+    { "id": "ie-india", "regionHint": "india", "publisher": "The Indian Express", "rssUrl": "https://indianexpress.com/section/india/feed/" },
+    { "id": "livemint-news", "regionHint": "india", "publisher": "Mint", "rssUrl": "https://www.livemint.com/rss/news" },
+    { "id": "bs-economy", "regionHint": "india", "publisher": "Business Standard", "rssUrl": "https://www.business-standard.com/rss/economy-policy-102.rss" },
+    { "id": "pib-india", "regionHint": "india", "publisher": "PIB India", "sourceType": "official_government_release", "rssUrl": "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3" }
+  ]
+}

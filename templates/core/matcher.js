@@ -1,0 +1,471 @@
+(() => {
+  const ENGINE = window.PRESSROOM_ENGINE;
+  const LIMITS = ENGINE.LIMITS;
+
+  const TELANGANA_TERMS = [
+    'telangana', 'hyderabad', 'warangal', 'karimnagar', 'nizamabad', 'khammam',
+    'nalgonda', 'mahabubnagar', 'adilabad', 'secunderabad', 'siddipet', 'kaleshwaram',
+    'తెలంగాణ', 'హైదరాబాద్', 'వరంగల్', 'కరీంనగర్', 'నిజామాబాద్', 'ఖమ్మం',
+    'నల్గొండ', 'మహబూబ్', 'ఆదిలాబాద్', 'సికింద్రాబాద్', 'కాళేశ్వరం', 'రేవంత్'
+  ];
+
+  const AP_TERMS = [
+    'andhra', 'amaravati', 'vijayawada', 'visakhapatnam', 'vizag', 'tirupati',
+    'kurnool', 'guntur', 'rajahmundry', 'kakinada', 'nellore', 'polavaram',
+    'ఆంధ్ర', 'అమరావతి', 'విజయవాడ', 'విశాఖ', 'తిరుపతి', 'కర్నూలు',
+    'గుంటూరు', 'రాజమండ్రి', 'కాకినాడ', 'నెల్లూరు', 'పోలవరం', 'చంద్రబాబు'
+  ];
+
+  const RULES = [
+    {
+      id: 'sports-score',
+      presetId: 'post-018',
+      altIds: ['post-002', 'post-001'],
+      terms: ['cricket', 'ipl', 'srh', 'bcci', 't20', 'test match', 'wickets', 'scored runs', 'century', 'badminton', 'tennis', 'kabaddi', 'stadium', 'football', 'hockey', 'olympics', 'క్రికెట్', 'మ్యాచ్', 'వికెట్లు', 'పరుగులు', 'గోల్', 'ట్రోఫీ', 'బ్యాడ్మింటన్', 'కబడ్డీ', 'పతకం']
+    },
+    {
+      id: 'weather-flood',
+      presetId: 'post-003',
+      altIds: ['post-012', 'post-001'],
+      terms: ['rain', 'flood', 'cyclone', 'imd', 'monsoon', 'musi', 'heavy rain', 'వర్షం', 'వర్షాలు', 'వరద', 'తుపాను', 'వాతావరణ', 'మూసీ', 'అల్పపీడనం']
+    },
+    {
+      id: 'official-go',
+      presetId: 'post-009',
+      altIds: ['post-005', 'post-015'],
+      terms: ['cabinet', 'assembly', 'bill', 'g.o.', 'govt order', 'press release', 'scheme', 'welfare', 'cm ', 'chief minister', 'కేబినెట్', 'అసెంబ్లీ', 'జీవో', 'ప్రభుత్వం', 'ఉత్తర్వులు', 'పథకం', 'ముఖ్యమంత్రి', 'మంత్రివర్గ']
+    },
+    {
+      id: 'breaking-wire',
+      presetId: 'post-011',
+      altIds: ['post-012', 'post-002'],
+      terms: ['breaking', 'traffic', 'diversion', 'power cut', 'water supply', 'outage', 'accident', 'fire', 'curfew', 'alert', 'ట్రాఫిక్', 'ప్రమాదం', 'అగ్ని', 'విద్యుత్', 'బంద్', 'కలకలం', 'హెచ్చరిక']
+    },
+    {
+      id: 'data-metrics',
+      presetId: 'post-016',
+      altIds: ['post-008', 'post-010'],
+      terms: ['budget', 'crore', 'percent', '%', 'inflation', 'gdp', 'aqi', 'reservoir', 'vacancies', 'recruitment', 'బడ్జెట్', 'కోట్లు', 'శాతం', 'ఉద్యోగాలు', 'నోటిఫికేషన్', 'రిజర్వాయర్', 'నీటిమట్టం']
+    },
+    {
+      id: 'public-service',
+      presetId: 'post-015',
+      altIds: ['post-012', 'post-004'],
+      terms: ['advisory', 'helpline', 'dengue', 'exam', 'hall ticket', 'metro', 'train', 'cyber', 'scam', 'scholarship', 'పరీక్ష', 'హాల్ టికెట్', 'మెట్రో', 'రైలు', 'సైబర్', 'మోసం', 'హెల్ప్', 'వ్యాధి', 'డెంగ్యూ']
+    },
+    {
+      id: 'health-civic',
+      presetId: 'post-004',
+      altIds: ['post-007', 'post-008', 'post-005'],
+      terms: ['organ', 'jeevandan', 'hospital', 'doctor', 'medical', 'health', 'surgery', 'patients', 'ఆసుపత్రి', 'వైద్య', 'అవయవ', 'ఆరోగ్య']
+    },
+    {
+      id: 'heritage-culture',
+      presetId: 'post-017',
+      altIds: ['post-003', 'post-006'],
+      terms: ['festival', 'bonalu', 'bathukamma', 'temple', 'heritage', 'charminar', 'cinema', 'film', 'food', 'బోనాలు', 'బతుకమ్మ', 'జాతర', 'ఆలయం', 'చార్మినార్', 'సినిమా', 'పండుగ']
+    },
+    {
+      id: 'profile-interview',
+      presetId: 'post-014',
+      altIds: ['post-007', 'post-002'],
+      terms: ['interview', 'appointed', 'profile', 'founder', 'tribute', 'ఇంటర్వ్యూ', 'నియామకం', 'ప్రొఫైల్', 'నివాళి']
+    },
+    {
+      id: 'court-report',
+      presetId: 'post-009',
+      altIds: ['post-013', 'post-008'],
+      terms: ['high court', 'supreme court', 'verdict', 'bail', 'petition', 'హైకోర్టు', 'సుప్రీంకోర్టు', 'తీర్పు', 'బెయిల్', 'పిటిషన్']
+    }
+  ];
+
+  function cleanHeadline(rawTitle, publisher) {
+    let text = String(rawTitle || '').replace(/\s+/g, ' ').trim();
+    const pub = String(publisher || '').trim();
+    if (pub) {
+      const esc = pub.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      text = text.replace(new RegExp(`(?:\\s+(?:[-–—|])\\s+${esc})+$`, 'i'), '').trim();
+    }
+    text = text.replace(
+      /\s+(?:[-–—|])\s+(?:Telangana Today|The Hans India|Hans India|ABP Desam|10TV|Namasthe Telangana|Eenadu|Sakshi|Andhrajyothy|TV9 Telugu|NTV Telugu|V6 News|Greatandhra|Gulte|Siasat|Deccan Chronicle|The Hindu|Indian Express|NewsMeter|TNews)$/i,
+      ''
+    ).trim();
+    return text.replace(/\s+\|\s+[^|]{2,35}$/, '').trim() || rawTitle;
+  }
+
+  function hasTopicTerm(text, term) {
+    if (!term) return false;
+    if (/^[a-z0-9].*[a-z0-9]$/i.test(term)) {
+      const esc = term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return new RegExp(`(?:^|[^a-z0-9])${esc}(?:$|[^a-z0-9])`, 'i').test(text);
+    }
+    return text.includes(term);
+  }
+
+  function detectRegion(story, channel = null) {
+    const text = `${story.title || ''} ${story.snippet || ''} ${story.regionHint || ''}`.toLowerCase();
+    if (channel && channel.id && channel.id !== 'ts-ap') {
+      for (const rule of channel.regionRules || []) {
+        if ((rule.terms || []).some(t => hasTopicTerm(text, t))) {
+          return { code: rule.code, label: rule.label };
+        }
+      }
+      return channel.defaultRegion || { code: channel.id, label: String(channel.id).toUpperCase() };
+    }
+    const isTS = TELANGANA_TERMS.some(t => hasTopicTerm(text, t)) || story.regionHint === 'telangana';
+    const isAP = AP_TERMS.some(t => hasTopicTerm(text, t)) || story.regionHint === 'andhra-pradesh';
+    if (isTS && isAP) return { code: 'ts-ap', label: 'TELANGANA · AP' };
+    if (isAP) return { code: 'andhra-pradesh', label: 'ANDHRA PRADESH' };
+    return { code: 'telangana', label: 'TELANGANA' };
+  }
+
+  function formatIstDate(isoString, channel = null) {
+    if (!isoString) return 'RECENT EDITION';
+    const d = new Date(isoString);
+    if (Number.isNaN(d.getTime())) return 'RECENT EDITION';
+    const chId = channel?.id || 'ts-ap';
+    const tz = chId === 'usa' ? 'America/New_York' : (chId === 'world' ? 'UTC' : 'Asia/Kolkata');
+    const suffix = chId === 'usa' ? ' ET' : (chId === 'world' ? ' UTC' : '');
+    return d.toLocaleString('en-IN', {
+      timeZone: tz,
+      day: 'numeric',
+      month: 'short',
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true
+    }) + suffix;
+  }
+
+  function extractMetric(text) {
+    const m = String(text || '').match(/(?:₹\s?[\d,.]+\s?(?:Cr|Crore|Lakh|కోట్లు)?|\d+(?:\.\d+)?\s?%|\d+(?:,\d+)+\s?(?:posts|vacancies|mm|MW))/i);
+    return m ? ENGINE.clampText(m[0], LIMITS.statValue) : '';
+  }
+
+  function extractScore(text) {
+    const m = String(text || '').match(/\b\d{1,3}\/\d{1,2}\b|\b\d{1,2}-\d{1,2}\b/);
+    return m ? ENGINE.clampText(m[0], LIMITS.score) : '';
+  }
+
+  const TEXT_FIRST_PRESET_IDS = ['post-008', 'post-009', 'post-010', 'post-013'];
+
+  function pickHashIndex(seedStr, len) {
+    let h = 0;
+    const s = String(seedStr || '');
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return len > 0 ? h % len : 0;
+  }
+
+  function explainPresetMatch(story, registry, hasPhoto) {
+    const haystack = `${story.title || ''} ${story.snippet || ''}`.toLowerCase();
+    const textOnlyPool = TEXT_FIRST_PRESET_IDS.map(id => registry.find(p => p.id === id)).filter(Boolean);
+    const seed = story.title || story.link || '';
+
+    const pickFrom = (ids, matchedRule) => {
+      const pool = ids.map(id => registry.find(p => p.id === id)).filter(Boolean);
+      const validPool = hasPhoto ? pool : pool.filter(p => TEXT_FIRST_PRESET_IDS.includes(p.id));
+      const chosenPool = validPool.length ? validPool : (hasPhoto ? pool : textOnlyPool);
+      const preset = chosenPool[pickHashIndex(seed, chosenPool.length)] || registry[0];
+      return {
+        preset,
+        reason: hasPhoto ? matchedRule : `${matchedRule} -> text-first (${preset.id})`
+      };
+    };
+
+    if (story.sourceType === 'official_government_release') {
+      if (!hasPhoto) return pickFrom(['post-009', 'post-008', 'post-010'], 'official_government_release');
+      if (/inaugurat|foundation stone|launch|metro|highway|bridge/.test(haystack)) {
+        return pickFrom(['post-005'], 'official:launch');
+      }
+      if (/summit|conclave|meeting|conference|delegation|mou/.test(haystack)) {
+        return pickFrom(['post-004'], 'official:summit');
+      }
+      if (/cabinet|కేబినెట్|మంత్రివర్గ/.test(haystack)) {
+        return pickFrom(['post-009'], 'official:cabinet');
+      }
+      if (/welfare|scholarship|indiram|saree|pension|పథక/.test(haystack)) {
+        return pickFrom(['post-015'], 'official:welfare');
+      }
+      return pickFrom(['post-008'], 'official:briefing');
+    }
+
+    for (const rule of RULES) {
+      if (rule.terms.some(term => hasTopicTerm(haystack, term))) {
+        return pickFrom([rule.presetId, ...(rule.altIds || [])], `rule:${rule.id}`);
+      }
+    }
+
+    if (hasPhoto) {
+      const preset = registry.find(p => p.id === 'post-004') || registry[0];
+      return { preset, reason: 'default:photo-briefing' };
+    }
+    const preset = textOnlyPool[pickHashIndex(seed, textOnlyPool.length)] || registry.find(p => p.id === 'post-008') || registry[0];
+    return { preset, reason: 'default:text-first' };
+  }
+
+  function pickPreset(story, registry, hasPhoto) {
+    return explainPresetMatch(story, registry, hasPhoto).preset;
+  }
+
+  function splitIntoSentences(text) {
+    const cleaned = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!cleaned) return [];
+    const MARK = '\uE000';
+    const shielded = cleaned
+      .replace(/\b(Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|Rs|No|Sq|Km|Cr|vs)\./gi, `$1${MARK}`)
+      .replace(/(^|[\s(])([A-Z])\.(?=\s+[A-Z])/g, `$1$2${MARK}`);
+    return shielded
+      .split(/(?<=[.!?।])\s+/)
+      .map(s => s.replace(new RegExp(MARK, 'g'), '.').trim())
+      .filter(Boolean);
+  }
+
+  function splitSentences(text) {
+    return splitIntoSentences(text).filter(s => s.length >= 20);
+  }
+
+  function normCompare(str) {
+    return String(str || '')
+      .toLowerCase()
+      .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
+      .trim();
+  }
+
+  function isSameOrSubsumed(a, b) {
+    const na = normCompare(a);
+    const nb = normCompare(b);
+    if (!na || !nb) return false;
+    return na === nb || (na.length > 20 && nb.includes(na)) || (nb.length > 20 && na.includes(nb));
+  }
+
+  function fitCompleteSentences(text, maxChars) {
+    const clean = String(text || '').replace(/\s+/g, ' ').trim();
+    if (!clean || clean.length <= maxChars) return clean;
+    const sents = splitIntoSentences(clean);
+    let acc = '';
+    for (const s of sents) {
+      const next = acc ? `${acc} ${s}` : s;
+      if (next.length > maxChars) break;
+      acc = next;
+    }
+    if (acc.length >= Math.min(45, clean.length * 0.45)) return acc;
+    return ENGINE.clampText(clean, maxChars);
+  }
+
+  function splitTextIntoBalancedPair(text) {
+    const sents = splitIntoSentences(text);
+    if (sents.length < 2) return [text];
+    const target = text.length / 2;
+    let bestIdx = 1;
+    let bestDiff = Infinity;
+    let accLen = 0;
+    for (let i = 0; i < sents.length - 1; i++) {
+      accLen += (i ? 1 : 0) + sents[i].length;
+      const diff = Math.abs(accLen - target);
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        bestIdx = i + 1;
+      }
+    }
+    return [sents.slice(0, bestIdx).join(' '), sents.slice(bestIdx).join(' ')];
+  }
+
+  function paginateParagraphs(paragraphs, pageCap = 760, maxPages = 3) {
+    const units = [];
+    for (const p of paragraphs) {
+      if (p.length <= pageCap) {
+        units.push(p);
+      } else {
+        // Split very long paragraph cleanly on sentence boundaries
+        const sents = splitIntoSentences(p);
+        let cur = '';
+        for (const s of sents) {
+          const test = cur ? `${cur} ${s}` : s;
+          if (test.length > pageCap && cur) {
+            units.push(cur);
+            cur = s;
+          } else {
+            cur = test;
+          }
+        }
+        if (cur) units.push(cur);
+      }
+    }
+
+    const pages = [];
+    let current = [];
+    let curLen = 0;
+
+    for (const unit of units) {
+      const addedLen = (current.length ? 2 : 0) + unit.length;
+      if (current.length && (curLen + addedLen > pageCap || current.length >= 6)) {
+        pages.push(current.join('\n\n'));
+        if (pages.length >= maxPages) break;
+        current = [unit];
+        curLen = unit.length;
+      } else {
+        current.push(unit);
+        curLen += addedLen;
+      }
+    }
+    if (current.length && pages.length < maxPages) {
+      pages.push(current.join('\n\n'));
+    }
+
+    // Rebalance thin last slide (< 340 chars) so no slide looks empty
+    if (pages.length >= 2 && pages[pages.length - 1].length < 340) {
+      const combined = `${pages[pages.length - 2]}\n\n${pages[pages.length - 1]}`;
+      if (combined.length <= 860) {
+        pages.splice(pages.length - 2, 2, combined);
+      } else {
+        const balanced = splitTextIntoBalancedPair(combined);
+        if (balanced.length === 2 && balanced[0].length >= 300 && balanced[1].length >= 300) {
+          pages.splice(pages.length - 2, 2, balanced[0], balanced[1]);
+        }
+      }
+    }
+    return pages;
+  }
+
+  function dedupeRepeatedSentences(text, seenList) {
+    const sents = splitIntoSentences(text);
+    const kept = [];
+    for (const s of sents) {
+      if (seenList.some(prev => isSameOrSubsumed(prev, s))) continue;
+      seenList.push(s);
+      kept.push(s);
+    }
+    return kept.join(' ');
+  }
+
+  function fitCleanHeadline(rawHeadline, maxChars = LIMITS.headline) {
+    const clean = String(rawHeadline || '').replace(/\s+/g, ' ').trim();
+    if (!clean || clean.length <= maxChars) return clean;
+    const slice = clean.slice(0, maxChars + 1);
+    const clauseBreak = slice.match(/^([\s\S]{42,}?)(?:[,;–—-]|\s+:\s+|\s+(?:with|amid|after|over|as|following)\b)/i);
+    if (clauseBreak && clauseBreak[1].trim().length >= 42) {
+      return clauseBreak[1].trim();
+    }
+    const wordBound = slice.slice(0, maxChars).replace(/\s+\S*$/, '').trim();
+    return wordBound.length >= 42 ? wordBound : ENGINE.clampText(clean, maxChars);
+  }
+
+  function buildCardDataForStory(story, mediaResult = {}, channel = null) {
+    const region = detectRegion(story, channel);
+    const headline = fitCleanHeadline(cleanHeadline(story.title, story.publisher), LIMITS.headline);
+    const rawSnippet = cleanHeadline(story.snippet || '', story.publisher);
+    const distinctSnippet = rawSnippet && !isSameOrSubsumed(rawSnippet, headline) ? rawSnippet : '';
+
+    const rawParagraphs = Array.isArray(mediaResult.articleParagraphs) && mediaResult.articleParagraphs.length
+      ? mediaResult.articleParagraphs
+      : (Array.isArray(story.rssParagraphs) && story.rssParagraphs.length
+        ? story.rssParagraphs
+        : splitSentences(distinctSnippet));
+
+    const paragraphs = [];
+    const seenSentences = [headline];
+    for (const p of rawParagraphs) {
+      const cleanP = String(p || '').replace(/\s+/g, ' ').trim();
+      if (cleanP.length < 25) continue;
+      const dedupedP = dedupeRepeatedSentences(cleanP, seenSentences);
+      if (dedupedP.length >= 25) paragraphs.push(dedupedP);
+    }
+
+    const istTime = formatIstDate(story.publishedAt, channel);
+    const firstPara = paragraphs[0] || distinctSnippet || `${region.label} update via ${story.publisher || 'news desk'} (${istTime}).`;
+    const coverSummary = fitCompleteSentences(firstPara, LIMITS.summary);
+
+    // Avoid repeating Cover's exact lead sentence on Slide 2 when remaining article prose is already rich (>= 450 chars)
+    let continuationParas = paragraphs;
+    if (paragraphs.length) {
+      const restFirst = paragraphs[0].startsWith(coverSummary)
+        ? paragraphs[0].slice(coverSummary.length).trim()
+        : '';
+      const trimmedUnits = [
+        ...(restFirst.length >= 30 ? [restFirst] : []),
+        ...paragraphs.slice(1)
+      ];
+      if (trimmedUnits.join('\n\n').length >= 450) {
+        continuationParas = trimmedUnits;
+      }
+    }
+
+    const allText = `${headline} ${paragraphs.join(' ')} ${distinctSnippet}`;
+    const metric = extractMetric(allText);
+    const score = extractScore(allText);
+    const imageUrl = mediaResult.imageUrl || '';
+    const secondaryImageUrl = (mediaResult.secondaryImageUrl && mediaResult.secondaryImageUrl !== imageUrl)
+      ? mediaResult.secondaryImageUrl
+      : '';
+
+    let imageCredit = '';
+    if (imageUrl) {
+      if (mediaResult.sourceKind === 'wikipedia_similar' || mediaResult.sourceKind === 'commons_similar') {
+        imageCredit = `Illustrative photo: ${mediaResult.credit || 'Wikimedia'}`;
+      } else {
+        imageCredit = `Photo: ${story.publisher || 'News feed'}`;
+      }
+    }
+
+    // Fill each slide to full capacity (~760 chars); add more slides ONLY when content exceeds one slide's space
+    const sourceUnits = continuationParas.length
+      ? continuationParas
+      : [distinctSnippet || `${headline}. Reported by ${story.publisher || 'regional news desk'} (${istTime}).`];
+    const pages = paginateParagraphs(sourceUnits, 760, 3);
+    const isCompleteStory = paragraphs.length >= 2 && pages.join('').length >= sourceUnits.join('').length * 0.85;
+
+    const pubLabel = story.publisher || channel?.brandName || 'EnrootOne';
+    const lastCredits = imageUrl
+      ? `Credits · Source: ${pubLabel} · ${imageCredit}`
+      : `Credits · Source: ${pubLabel} · ${region.label}`;
+
+    const slides = pages.map((pageBody, idx) => {
+      const isLast = idx === pages.length - 1;
+      const useSecondary = idx === 0 && Boolean(secondaryImageUrl) && pageBody.length <= 460;
+      const slideType = isLast ? 'full-story' : 'point';
+      let title = 'Story Report';
+      if (isLast) {
+        title = isCompleteStory ? 'Full Story' : 'Story Digest';
+      } else if (idx > 0) {
+        title = 'Continued';
+      }
+      return {
+        type: slideType,
+        title,
+        body: pageBody,
+        caption: isLast ? lastCredits : '',
+        imageUrl: useSecondary ? secondaryImageUrl : '',
+        textOnly: !useSecondary
+      };
+    });
+
+    return ENGINE.normalizeData({
+      brandBadge: channel?.brandBadge || 'ENROOTONE',
+      brandSuffix: channel?.brandSuffix || '',
+      imageUrl,
+      imageCredit,
+      kicker: region.label,
+      headline,
+      summary: coverSummary,
+      source: story.publisher || channel?.sourceFallback || 'ENROOTONE DESK',
+      meta: `${istTime} · ${region.label}`,
+      cta: 'SWIPE FOR MORE →',
+      score: score || 'LIVE SCORE',
+      statValue: metric || 'KEY',
+      statLabel: region.label,
+      slides
+    });
+  }
+
+  window.TERVIQ_MATCHER = {
+    cleanHeadline,
+    fitCleanHeadline,
+    fitCompleteSentences,
+    detectRegion,
+    formatIstDate,
+    pickPreset,
+    explainPresetMatch,
+    TEXT_FIRST_PRESET_IDS,
+    hasTopicTerm,
+    buildCardDataForStory
+  };
+})();

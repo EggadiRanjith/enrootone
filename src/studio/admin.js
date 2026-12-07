@@ -37,8 +37,9 @@
       activeChannels = reg.activeChannels;
     }
 
+    const hasLocalRepoOut = ROOT_PREFIX === '../';
     const [inspectReport, ...perChannel] = await Promise.all([
-      fetchJsonSafe(`${ROOT_PREFIX}out/inspect-report.json`, null),
+      hasLocalRepoOut ? fetchJsonSafe(`${ROOT_PREFIX}out/inspect-report.json`, null) : Promise.resolve(null),
       ...activeChannels.map(async id => {
         const [cfg, state, pending] = await Promise.all([
           fetchJsonSafe(`${ROOT_PREFIX}config/channels/${id}.json`, { id, postingBrand: `enrootone.${id}.news`, feeds: [] }),
@@ -169,17 +170,16 @@
         </article>`;
     }).join('');
 
-    const io = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        const canvas = entry.target;
-        io.unobserve(canvas);
+    const previewData = ENGINE.normalizeData({});
+    const canvases = [...grid.querySelectorAll('canvas')];
+    (async () => {
+      for (const canvas of canvases) {
         const tpl = TEMPLATES.find(t => t.id === canvas.dataset.tpl);
-        if (tpl) ENGINE.renderPreviewToCanvas(canvas, tpl);
+        if (tpl) {
+          await ENGINE.renderToCanvas(canvas, tpl, previewData, 0, 1 + previewData.slides.length, null);
+        }
       }
-    }, { rootMargin: '120px' });
-
-    grid.querySelectorAll('canvas').forEach(c => io.observe(c));
+    })();
   }
 
   async function inspectImageInBrowser(url) {

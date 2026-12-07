@@ -137,7 +137,7 @@
           if (item) paintCardIfVisible(item);
           observer.unobserve(entry.target);
         }
-      }, { rootMargin: '360px 0px' });
+      }, { rootMargin: '650px 0px' });
     }
 
     applyVisibility();

@@ -1827,7 +1827,7 @@
 
         const maxBodyLen = slide.type === 'full-story' ? LIMITS.fullStoryBody : LIMITS.slideBody;
         const bodyInput = document.createElement('textarea');
-        bodyInput.rows = slide.type === 'full-story' ? 4 : 2;
+        bodyInput.rows = slide.type === 'full-story' ? 6 : 4;
         bodyInput.maxLength = maxBodyLen;
         bodyInput.value = slide.body;
         bodyInput.placeholder = `Body text (max ${maxBodyLen} chars)`;

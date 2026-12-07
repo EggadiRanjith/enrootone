@@ -7,57 +7,57 @@
   },
   {
     "id": "full-photo-cover",
-    "label": "Full-photo cover with headline at the bottom",
+    "label": "Full Photo Cover",
     "count": 3
   },
   {
     "id": "photo-above-panel",
-    "label": "Photo above a clean text panel",
+    "label": "Photo + Panel",
     "count": 2
   },
   {
     "id": "dark-masthead-photo",
-    "label": "Dark newsroom masthead above the photo",
+    "label": "Dark Masthead",
     "count": 2
   },
   {
     "id": "type-first-image-below",
-    "label": "Typography-first, with the image below",
+    "label": "Typography First",
     "count": 3
   },
   {
     "id": "ticker-band",
-    "label": "Breaking-news ticker band",
+    "label": "Breaking Ticker",
     "count": 2
   },
   {
     "id": "side-accent-report",
-    "label": "Editorial report layout with a side accent",
+    "label": "Side Accent Report",
     "count": 1
   },
   {
     "id": "split-photo-left",
-    "label": "Split layout with photo on the left",
+    "label": "Split Photo Left",
     "count": 1
   },
   {
     "id": "public-service-card",
-    "label": "Public-service information card",
+    "label": "Public Service",
     "count": 1
   },
   {
     "id": "data-explainer-blocks",
-    "label": "Data/explainer layout with information blocks",
+    "label": "Data & Explainer",
     "count": 1
   },
   {
     "id": "framed-photo-panel",
-    "label": "Framed photo with a separate story panel",
+    "label": "Framed Photo",
     "count": 1
   },
   {
     "id": "sports-score-cover",
-    "label": "Full-photo sports score treatment",
+    "label": "Sports Score",
     "count": 1
   }
 ];

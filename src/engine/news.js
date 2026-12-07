@@ -354,31 +354,38 @@
     return common >= 3 && (common / Math.min(sa.size, sb.size) >= 0.78);
   }
 
+  async function fetchWithTimeout(url, timeoutMs = 9000) {
+    const opts = typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function'
+      ? { signal: AbortSignal.timeout(timeoutMs) }
+      : {};
+    return fetch(url, opts);
+  }
+
   async function fetchSingleFeed(feedMeta, relayUrl) {
     if (relayUrl) {
-      const res = await fetch(`${relayUrl}?action=rss&url=${encodeURIComponent(feedMeta.rssUrl)}`);
+      const res = await fetchWithTimeout(`${relayUrl}?action=rss&url=${encodeURIComponent(feedMeta.rssUrl)}`, 11000);
       if (!res.ok) throw new Error(`Relay HTTP ${res.status}`);
       const text = await res.text();
       return parseRssXml(text, feedMeta);
     }
 
-    // Public CORS raw XML relays (preserve full <content:encoded> and media tags!)
+    // Race fast raw CORS proxies cleanly so slow hosts never hang the Desk UI
     const rawProxies = [
       `https://api.allorigins.win/raw?url=${encodeURIComponent(feedMeta.rssUrl)}`,
       `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(feedMeta.rssUrl)}`
     ];
-    for (const proxyUrl of rawProxies) {
-      try {
-        const res = await fetch(proxyUrl);
-        if (res.ok) {
-          const xmlText = await res.text();
-          if (xmlText.includes('<item')) return parseRssXml(xmlText, feedMeta);
-        }
-      } catch (_) {}
-    }
+    try {
+      return await Promise.any(rawProxies.map(async proxyUrl => {
+        const res = await fetchWithTimeout(proxyUrl, 8500);
+        if (!res.ok) throw new Error(`Proxy HTTP ${res.status}`);
+        const xmlText = await res.text();
+        if (!xmlText.includes('<item')) throw new Error('Empty RSS XML');
+        return parseRssXml(xmlText, feedMeta);
+      }));
+    } catch (_) {}
 
     // JSON RSS fallback
-    const jsonRes = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedMeta.rssUrl)}`);
+    const jsonRes = await fetchWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedMeta.rssUrl)}`, 8500);
     if (!jsonRes.ok) throw new Error(`Feed fetch failed (${jsonRes.status})`);
     const payload = await jsonRes.json();
     if (payload.status !== 'ok') throw new Error(payload.message || 'RSS relay error');
@@ -533,8 +540,10 @@
     for (let i = 0; i < pickedByChannel.length; i += CONCURRENCY) {
       const batch = pickedByChannel.slice(i, i + CONCURRENCY);
       const results = await Promise.all(batch.map(async ({ story, chCfg }) => {
-        const media = await mediaApi.resolveStoryImage(story, relayUrl);
-        const preset = matcher.pickPreset(story, registry, Boolean(media.imageUrl), chCfg);
+        const media = await mediaApi.resolveStoryImage(story, relayUrl, { rejectWhitePoster: chCfg?.constraints?.rejectWhitePoster !== false });
+        const match = typeof matcher.explainPresetMatch === 'function'
+          ? matcher.explainPresetMatch(story, registry, Boolean(media.imageUrl), chCfg)
+          : { preset: matcher.pickPreset(story, registry, Boolean(media.imageUrl), chCfg), reason: 'matched' };
         const cardData = matcher.buildCardDataForStory(story, media, chCfg);
         seen[story.id] = now;
         return {
@@ -546,7 +555,8 @@
           region: matcher.detectRegion(story, chCfg),
           story,
           media,
-          presetId: preset.id,
+          presetId: match.preset.id,
+          matchReason: match.reason,
           cardData
         };
       }));

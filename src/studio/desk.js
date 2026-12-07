@@ -207,14 +207,24 @@
       const imgBadge = document.createElement('span');
       imgBadge.className = 'desk-pill subtle';
       imgBadge.textContent = mediaBadgeLabel(item.media?.sourceKind);
-      metaRow.append(brandPill, regBadge, imgBadge);
+
+      const minSlide = Number(itemChannelCfg?.constraints?.minSlideChars) || 300;
+      const slideLens = (item.cardData?.slides || []).map(s => String(s.body || '').trim().length);
+      const avgChars = slideLens.length ? Math.round(slideLens.reduce((a, b) => a + b, 0) / slideLens.length) : 0;
+      const passesDensity = slideLens.length >= 1 && slideLens.every(n => n >= minSlide);
+      const gateBadge = document.createElement('span');
+      gateBadge.className = `desk-pill ${passesDensity ? 'ok-pill' : 'warn-pill'}`;
+      gateBadge.textContent = passesDensity ? `PASS · ${avgChars}ch` : `THIN · ${avgChars}ch`;
+
+      metaRow.append(brandPill, regBadge, imgBadge, gateBadge);
 
       const info = document.createElement('div');
       info.className = 'template-card-info';
       const title = document.createElement('strong');
       title.textContent = item.cardData.headline;
       const pub = document.createElement('span');
-      pub.textContent = `${item.story.publisher || 'Desk'} · Matched: ${tpl.number} ${tpl.name}`;
+      const reasonTag = item.matchReason ? ` (${item.matchReason})` : '';
+      pub.textContent = `${item.story.publisher || 'Desk'} · ${tpl.number} ${tpl.name}${reasonTag}`;
       info.append(title, pub);
 
       const presetSelect = document.createElement('select');
@@ -327,7 +337,7 @@
           if (paint) paint();
           deskObserver.unobserve(entry.target);
         }
-      }, { rootMargin: '320px 0px' });
+      }, { rootMargin: '650px 0px' });
       for (const card of pendingPaint.keys()) deskObserver.observe(card);
     } else {
       for (const paint of pendingPaint.values()) paint();

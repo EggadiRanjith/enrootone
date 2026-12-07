@@ -1260,7 +1260,7 @@
           const restText = paras.slice(1).join('\n\n');
           const leadBoxW = innerW - 56;
           const totalCharLen = bodyText.length;
-          const baseSize = totalCharLen <= 520 ? 43 : (totalCharLen <= 720 ? 38 : 34);
+          const baseSize = totalCharLen <= 520 ? 44 : (totalCharLen <= 720 ? 39 : 35);
 
           const leadL = measureTextBlock(ctx, leadText, leadBoxW, {
             size: Math.min(42, baseSize + 2), min: 25, maxLines: 12, maxHeight: Math.round(maxBodyH * 0.50), font: s.font, weight: 600, lineHeight: 1.44
@@ -1289,14 +1289,14 @@
         } else {
           // Single-block editorial prose with subtle accent guide rail
           const bL = measureTextBlock(ctx, bodyText, innerW - 34, {
-            size: 46, min: 28, maxLines: 28, maxHeight: maxBodyH, font: s.font, weight: 400, lineHeight: 1.48, paraGapRatio: 0.48
+            size: 48, min: 28, maxLines: 28, maxHeight: maxBodyH, font: s.font, weight: 400, lineHeight: 1.48, paraGapRatio: 0.48
           });
           const extraRoom = Math.max(0, maxBodyH - bL.height);
-          const bodyY = contentStartY + (extraRoom > 160 ? Math.round(extraRoom * 0.22) : 0);
+          const bodyY = contentStartY + (extraRoom > 180 ? Math.round(extraRoom * 0.28) : 0);
           ctx.fillStyle = hexToRgba(s.accent, 0.35);
-          ctx.fillRect(innerX, bodyY - Math.round(bL.size * 0.72), 5, Math.min(bL.height, 260));
+          ctx.fillRect(innerX, bodyY - Math.round(bL.size * 0.72), 5, Math.min(bL.height, 280));
           drawTextBlock(ctx, bodyText, innerX + 30, bodyY, innerW - 34, {
-            size: 46, min: 28, maxLines: 28, maxHeight: maxBodyH, color: s.ink, font: s.font, weight: 400, lineHeight: 1.48, paraGapRatio: 0.48
+            size: 48, min: 28, maxLines: 28, maxHeight: maxBodyH, color: s.ink, font: s.font, weight: 400, lineHeight: 1.48, paraGapRatio: 0.48
           });
         }
 

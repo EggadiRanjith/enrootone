@@ -119,7 +119,9 @@
     });
     const hits = [];
     try {
-      const res = await fetch(`https://en.wikipedia.org/w/api.php?${params.toString()}`);
+      const res = await fetch(`https://en.wikipedia.org/w/api.php?${params.toString()}`, {
+        signal: typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(7000) : undefined
+      });
       if (!res.ok) return hits;
       const json = await res.json();
       const pages = (json?.query?.pages || []).slice().sort((a, b) => (a.index || 0) - (b.index || 0));
@@ -180,13 +182,37 @@
     return hits;
   }
 
-  async function canLoadCorsImage(url) {
-    if (!url) return false;
-    const { img, corsBlocked } = await window.PRESSROOM_ENGINE.loadImage(url);
-    return Boolean(img) && !corsBlocked && img.width >= 260 && img.height >= 180;
+  function isWhitePosterGraphic(img) {
+    try {
+      const c = document.createElement('canvas');
+      c.width = 64;
+      c.height = 64;
+      const ctx = c.getContext('2d');
+      ctx.drawImage(img, 0, 0, 64, 64);
+      const { data } = ctx.getImageData(0, 0, 64, 64);
+      let white = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        const r = data[i], g = data[i + 1], b = data[i + 2];
+        if (r >= 232 && g >= 232 && b >= 232 && Math.max(r, g, b) - Math.min(r, g, b) < 20) {
+          white += 1;
+        }
+      }
+      return white / (64 * 64) >= 0.46;
+    } catch (_) {
+      return false;
+    }
   }
 
-  async function resolveStoryImage(story, relayUrl = '') {
+  async function canLoadCorsImage(url, rejectWhitePoster = true) {
+    if (!url) return false;
+    const { img, corsBlocked } = await window.PRESSROOM_ENGINE.loadImage(url);
+    if (!img || corsBlocked || img.width < 340 || img.height < 200) return false;
+    if (rejectWhitePoster && isWhitePosterGraphic(img)) return false;
+    return true;
+  }
+
+  async function resolveStoryImage(story, relayUrl = '', opts = {}) {
+    const rejectWhitePoster = opts.rejectWhitePoster !== false;
     const candidates = [];
     const seenUrls = new Set();
     let articleParagraphs = [];
@@ -194,7 +220,7 @@
     async function tryPush(cand) {
       if (!cand?.imageUrl || seenUrls.has(cand.imageUrl) || candidates.length >= 5) return false;
       seenUrls.add(cand.imageUrl);
-      if (cand.imageUrl.startsWith('data:image/') || await canLoadCorsImage(cand.imageUrl)) {
+      if (cand.imageUrl.startsWith('data:image/') || await canLoadCorsImage(cand.imageUrl, rejectWhitePoster)) {
         candidates.push(cand);
         return true;
       }

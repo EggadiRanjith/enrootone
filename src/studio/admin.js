@@ -1,6 +1,8 @@
 (() => {
   const PASSCODE_HASH = '4dd53ff274e6dcc3fe6a19e6ffd679a68584ca250aee1e710c4fb8aa9ad4ecb1';
   const SESSION_KEY = 'enrootone_admin_unlocked_v1';
+  const SESSION_TS_KEY = 'enrootone_admin_unlocked_at';
+  const SESSION_TTL_MS = 30 * 60 * 1000;
   const TOKEN_KEY = 'enrootone_gh_actions_pat';
   const REPO_OWNER = 'EggadiRanjith';
   const REPO_NAME = 'enrootone';
@@ -75,11 +77,22 @@
     return new TextDecoder().decode(bytes);
   }
 
+  function touchSession() {
+    try {
+      if (sessionStorage.getItem(SESSION_KEY) === '1') {
+        sessionStorage.setItem(SESSION_TS_KEY, String(Date.now()));
+      }
+    } catch (_) {}
+  }
+
   function showUnlockedState(unlocked) {
     if (lockSection) lockSection.hidden = unlocked;
     if (appSection) appSection.hidden = !unlocked;
     if (lockBtn) lockBtn.hidden = !unlocked;
-    if (unlocked) loadHub();
+    if (unlocked) {
+      touchSession();
+      loadHub();
+    }
   }
 
   async function loadMasterWorkflow() {
@@ -88,9 +101,14 @@
     try {
       const headers = { Accept: 'application/vnd.github+json' };
       if (token) headers.Authorization = `Bearer ${token}`;
-      const res = await fetch(WORKFLOW_API, { headers });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const wf = await res.json();
+      const [wfRes, runsRes] = await Promise.all([
+        fetch(WORKFLOW_API, { headers }),
+        fetch(`${WORKFLOW_API}/runs?per_page=1`, { headers })
+      ]);
+      if (!wfRes.ok) throw new Error(`HTTP ${wfRes.status}`);
+      const wf = await wfRes.json();
+      const runsData = runsRes.ok ? await runsRes.json() : null;
+      const lastRun = runsData?.workflow_runs?.[0];
       const active = wf.state === 'active';
       if (globalToggle) globalToggle.checked = active;
       if (globalLabel) globalLabel.textContent = active ? 'ON' : 'OFF';
@@ -99,9 +117,12 @@
         globalBadge.className = `desk-pill ${active ? '' : 'subtle'}`;
       }
       if (globalDesc) {
-        globalDesc.textContent = active
+        const runNote = lastRun
+          ? ` Last run: ${lastRun.conclusion || lastRun.status} (${new Date(lastRun.updated_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}).`
+          : '';
+        globalDesc.textContent = (active
           ? 'Master 2-hour runner is ON. Only channels with Automation ON below run on schedule.'
-          : 'Master runner is PAUSED cleanly on GitHub.';
+          : 'Master runner is PAUSED cleanly on GitHub.') + runNote;
       }
     } catch (_) {
       if (globalBadge) globalBadge.textContent = 'GITHUB STATUS UNAVAILABLE';
@@ -219,24 +240,41 @@
       msgEl.className = `admin-action-msg ch-status-msg ${isWarn ? 'warn' : ''}`;
     };
 
+    const markDirty = () => {
+      card.classList.add('is-dirty');
+      if (saveBtn) saveBtn.textContent = `Save Changes (${metaTitle(id)})`;
+      showCardMsg('Unsaved edits — click Save to apply on GitHub.');
+    };
+
+    const metaTitle = chId => CHANNEL_PAGES[chId]?.title || chId.toUpperCase();
+
     autoChk?.addEventListener('change', () => {
       autoChk.parentElement.querySelector('.admin-switch-text').textContent = autoChk.checked ? 'ON' : 'OFF';
+      markDirty();
     });
     postChk?.addEventListener('change', () => {
       postChk.parentElement.querySelector('.admin-switch-text').textContent = postChk.checked ? 'ON' : 'OFF';
       const sub = postChk.closest('.admin-toggle-row')?.querySelector('.admin-toggle-sub');
       if (sub) sub.textContent = postChk.checked ? 'Publishes directly when checks pass' : 'Safe Hold Mode (does not publish yet)';
+      markDirty();
+    });
+    card.querySelectorAll('.admin-constraints-grid input, .admin-checks-row input').forEach(inp => {
+      inp.addEventListener('change', markDirty);
     });
 
     saveBtn?.addEventListener('click', async () => {
+      const minSlide = Math.max(200, Math.min(600, Number(card.querySelector('.ch-c-minchars')?.value) || 300));
+      const maxAge = Math.max(4, Math.min(168, Number(card.querySelector('.ch-c-maxage')?.value) || 36));
+      const maxPosts = Math.max(1, Math.min(5, Number(card.querySelector('.ch-c-maxposts')?.value) || 1));
+
       const cfg = { ...channelConfigs[id] };
       cfg.automationEnabled = Boolean(autoChk?.checked);
       cfg.autoPostEnabled = Boolean(postChk?.checked);
       cfg.constraints = {
-        minSlideChars: Math.max(150, Number(card.querySelector('.ch-c-minchars')?.value) || 300),
-        minTotalChars: Math.max(300, (Number(card.querySelector('.ch-c-minchars')?.value) || 300) + 120),
-        maxStoryAgeHours: Math.max(4, Number(card.querySelector('.ch-c-maxage')?.value) || 36),
-        maxPostsPerRun: Math.max(1, Math.min(5, Number(card.querySelector('.ch-c-maxposts')?.value) || 1)),
+        minSlideChars: minSlide,
+        minTotalChars: Math.max(360, minSlide + 120),
+        maxStoryAgeHours: maxAge,
+        maxPostsPerRun: maxPosts,
         rejectWhitePoster: Boolean(card.querySelector('.ch-c-white')?.checked),
         holdSensitive: Boolean(card.querySelector('.ch-c-sensitive')?.checked),
         includeEnglish: Boolean(card.querySelector('.ch-c-english')?.checked)
@@ -244,19 +282,19 @@
 
       const token = getToken();
       if (!token) {
-        showCardMsg('Connect your GitHub Token above to push this update to config/channels/' + id + '.json on GitHub.', true);
+        showCardMsg(`Connect your GitHub Token above to push this update to config/channels/${id}.json on GitHub.`, true);
         return;
       }
 
       saveBtn.disabled = true;
       showCardMsg(`Saving ${id}.json to GitHub…`);
-      try {
-        const apiPath = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/config/channels/${id}.json`;
+      const apiPath = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/config/channels/${id}.json`;
+      const pushPut = async () => {
         if (!channelShas[id]) {
           const cur = await fetch(apiPath, { headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` } });
           if (cur.ok) channelShas[id] = (await cur.json()).sha;
         }
-        const putRes = await fetch(apiPath, {
+        return fetch(apiPath, {
           method: 'PUT',
           headers: {
             Accept: 'application/vnd.github+json',
@@ -269,10 +307,21 @@
             sha: channelShas[id]
           })
         });
+      };
+
+      try {
+        let putRes = await pushPut();
+        if (putRes.status === 409) {
+          // Retry once with refreshed file SHA in case automated ledger commits updated main
+          delete channelShas[id];
+          putRes = await pushPut();
+        }
         if (!putRes.ok) throw new Error(`GitHub API ${putRes.status}`);
         const saved = await putRes.json();
         channelShas[id] = saved.content?.sha || channelShas[id];
         channelConfigs[id] = cfg;
+        card.classList.remove('is-dirty');
+        saveBtn.textContent = `Save ${metaTitle(id)} Settings`;
         showCardMsg(`Saved ${id} settings cleanly to GitHub!`);
       } catch (err) {
         showCardMsg(`Save failed (${err.message}). Verify PAT has Contents: write permission.`, true);
@@ -391,7 +440,27 @@
   });
 
   const alreadyUnlocked = (() => {
-    try { return sessionStorage.getItem(SESSION_KEY) === '1'; } catch (_) { return false; }
+    try {
+      const ok = sessionStorage.getItem(SESSION_KEY) === '1';
+      const ts = Number(sessionStorage.getItem(SESSION_TS_KEY) || 0);
+      if (ok && (!ts || Date.now() - ts < SESSION_TTL_MS)) return true;
+      sessionStorage.removeItem(SESSION_KEY);
+      return false;
+    } catch (_) {
+      return false;
+    }
   })();
+  ['click', 'keydown'].forEach(evt => document.addEventListener(evt, touchSession, { passive: true }));
+  setInterval(() => {
+    try {
+      if (sessionStorage.getItem(SESSION_KEY) === '1') {
+        const ts = Number(sessionStorage.getItem(SESSION_TS_KEY) || 0);
+        if (ts && Date.now() - ts >= SESSION_TTL_MS) {
+          sessionStorage.removeItem(SESSION_KEY);
+          showUnlockedState(false);
+        }
+      }
+    } catch (_) {}
+  }, 60 * 1000);
   showUnlockedState(alreadyUnlocked);
 })();

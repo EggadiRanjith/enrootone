@@ -12,7 +12,7 @@
     "code": "telangana",
     "label": "TELANGANA"
   },
-  "automationEnabled": true,
+  "automationEnabled": false,
   "autoPostEnabled": false,
   "constraints": {
     "minSlideChars": 300,
@@ -25,13 +25,48 @@
   },
   "balancedRegions": false,
   "includeEnglish": false,
-  "baseHashtags": ["#Telangana", "#AndhraPradesh", "#EnrootOne"],
+  "baseHashtags": [
+    "#Telangana",
+    "#AndhraPradesh",
+    "#EnrootOne"
+  ],
   "feeds": [
-    { "id": "abp-ts", "regionHint": "telangana", "publisher": "ABP Desam", "rssUrl": "https://telugu.abplive.com/news/telangana/feed" },
-    { "id": "10tv-ts", "regionHint": "telangana", "publisher": "10TV Telugu", "rssUrl": "https://10tv.in/telangana/feed" },
-    { "id": "ntnews-ts", "regionHint": "telangana", "publisher": "Namasthe Telangana", "rssUrl": "https://www.ntnews.com/feed" },
-    { "id": "abp-ap", "regionHint": "andhra-pradesh", "publisher": "ABP Desam", "rssUrl": "https://telugu.abplive.com/news/andhra-pradesh/feed" },
-    { "id": "10tv-ap", "regionHint": "andhra-pradesh", "publisher": "10TV Telugu", "rssUrl": "https://10tv.in/andhra-pradesh/feed" },
-    { "id": "telangana-official", "regionHint": "telangana", "publisher": "Government of Telangana", "sourceType": "official_government_release", "rssUrl": "https://www.telangana.gov.in/category/press-releases/feed/" }
+    {
+      "id": "abp-ts",
+      "regionHint": "telangana",
+      "publisher": "ABP Desam",
+      "rssUrl": "https://telugu.abplive.com/news/telangana/feed"
+    },
+    {
+      "id": "10tv-ts",
+      "regionHint": "telangana",
+      "publisher": "10TV Telugu",
+      "rssUrl": "https://10tv.in/telangana/feed"
+    },
+    {
+      "id": "ntnews-ts",
+      "regionHint": "telangana",
+      "publisher": "Namasthe Telangana",
+      "rssUrl": "https://www.ntnews.com/feed"
+    },
+    {
+      "id": "abp-ap",
+      "regionHint": "andhra-pradesh",
+      "publisher": "ABP Desam",
+      "rssUrl": "https://telugu.abplive.com/news/andhra-pradesh/feed"
+    },
+    {
+      "id": "10tv-ap",
+      "regionHint": "andhra-pradesh",
+      "publisher": "10TV Telugu",
+      "rssUrl": "https://10tv.in/andhra-pradesh/feed"
+    },
+    {
+      "id": "telangana-official",
+      "regionHint": "telangana",
+      "publisher": "Government of Telangana",
+      "sourceType": "official_government_release",
+      "rssUrl": "https://www.telangana.gov.in/category/press-releases/feed/"
+    }
   ]
 }

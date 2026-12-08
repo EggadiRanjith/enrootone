@@ -12,8 +12,8 @@
     "code": "telangana",
     "label": "TELANGANA"
   },
-  "automationEnabled": false,
-  "autoPostEnabled": false,
+  "automationEnabled": true,
+  "autoPostEnabled": true,
   "constraints": {
     "minSlideChars": 300,
     "minTotalChars": 420,

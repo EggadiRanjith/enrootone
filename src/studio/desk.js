@@ -89,7 +89,7 @@
         const autoOn = cfg.automationEnabled === true;
         const postOn = cfg.autoPostEnabled === true;
         autoBadgeEl.textContent = autoOn
-          ? (postOn ? 'AUTOMATION ON · AUTO-POST LIVE' : 'AUTOMATION ON · SAFE HOLD MODE')
+          ? (postOn ? 'FULL AUTO · ZERO-TOUCH ON' : 'AUTOMATION ON · SAFE HOLD MODE')
           : 'AUTOMATION OFF · LIVE TEST PAGE';
         autoBadgeEl.className = `desk-pill ${autoOn ? '' : 'subtle'}`;
       }

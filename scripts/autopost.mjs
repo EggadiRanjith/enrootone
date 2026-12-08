@@ -230,13 +230,15 @@ async function run() {
 
   const { accessToken, igUserId, fbPageId } = resolveChannelCredentials(channel);
 
+  const credsMissingCompletely = !accessToken && !igUserId && !fbPageId;
+
   if (allowLivePublish) {
-    if (process.env.SKIP_IF_UNCONFIGURED === 'true' && channel.id !== 'ts-ap' && (!accessToken || (!igUserId && !fbPageId))) {
-      console.log(`Channel [${channel.id}] (${channel.brandName}) skipped: META_*_${channel.envPrefix} secrets not configured yet.`);
-      return;
+    if (process.env.SKIP_IF_UNCONFIGURED === 'true' && credsMissingCompletely) {
+      console.log(`Channel [${channel.id}] (${channel.postingBrand}): META_*_${channel.envPrefix} secrets not added yet — running live RSS/render/gatekeeper verification without posting.`);
+    } else {
+      validatePublishConfig({ accessToken, igUserId, fbPageId }, channel);
+      await verifyMetaAccessToken(accessToken);
     }
-    validatePublishConfig({ accessToken, igUserId, fbPageId }, channel);
-    await verifyMetaAccessToken(accessToken);
   }
 
   // Approval release flow: publish an item previously held in pending queue
@@ -450,6 +452,12 @@ async function run() {
             socialCaption: polished.socialCaption,
             holdReason: `[${channel.postingBrand || channel.id}] ${holdCheck.reason}`
           });
+          succeededCount += 1;
+          continue;
+        }
+
+        if (process.env.SKIP_IF_UNCONFIGURED === 'true' && credsMissingCompletely) {
+          console.log(`  [READY] Passed Gatekeeper (${files.length} PNGs) — add META_*_${channel.envPrefix} & CLOUDINARY_* secrets in GitHub Settings to go 100% auto-live.`);
           succeededCount += 1;
           continue;
         }

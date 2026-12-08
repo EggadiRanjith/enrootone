@@ -5,9 +5,25 @@
     "s_ceb7c05": 1796728786107,
     "s_9c554fc4": 1796728788471,
     "s_8374e5df": 1796728809117,
-    "s_493d86d6": 1796728833292
+    "s_493d86d6": 1796728833292,
+    "s_39bad5ab": 1796753949209,
+    "s_3ce663ab": 1796753950253,
+    "s_4dcd1a7c": 1796753973572
   },
   "published": [
+    {
+      "id": "s_4dcd1a7c",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "మహాలక్ష్మి పథకానికి మూడేళ్లు.. ఆర్టీసీ ప్రయాణికులకు మరో గుడ్‌న్యూస్.. అదేంటో తెలుసా?",
+      "link": "https://www.10tv.in/telugu-news/telangana/mahalakshmi-scheme-completes-three-years-big-boost-for-women-sh-1167759.html",
+      "presetId": "post-009",
+      "slides": 4,
+      "aiUsed": false,
+      "facebookId": "1340993485760400_122125107681489140",
+      "instagramId": "18002014113046321",
+      "at": 1796753973572
+    },
     {
       "id": "s_493d86d6",
       "channelId": "ts-ap",
@@ -162,6 +178,22 @@
     }
   ],
   "blocked": [
+    {
+      "id": "s_3ce663ab",
+      "title": "PMAY Urban 2.0 : పేద, మధ్యతరగతి కుటుంబాలకు అదిరిపోయే శుభవార్త.. ఇంటి కోసం ఇలా అప్లయ్ చేయండి!",
+      "reasons": [
+        "Cover summary too short (<110 chars)"
+      ],
+      "at": 1796753950253
+    },
+    {
+      "id": "s_39bad5ab",
+      "title": "Telangana Global Summit : ఫ్యూచర్ సిటీతో తెలంగాణకు కొత్త జోష్.. రెండు రోజుల్లో రూ.5.75 లక్షల కోట్ల పెట్టుబడుల వెల్లువ!",
+      "reasons": [
+        "Cover summary too short (<110 chars)"
+      ],
+      "at": 1796753949209
+    },
     {
       "id": "s_9c554fc4",
       "title": "Rahul Gandhi: ఎంపీ వంశీకృష్ణకు రాహుల్ గాంధీ లేఖ.. గర్వంగా ఉంది అంటూ ప్రశంసలు.. తెలంగాణ రాజీకీయాల్లో తీవ్ర చర్చ",

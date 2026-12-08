@@ -189,7 +189,10 @@ async function publishItemWithChecks({
         at: Date.now()
       });
       await saveState(statePath, state);
-      throw new Error(`Partial/Full platform failure: ${platformErrors.join(' | ')}`);
+      const err = new Error(`Partial/Full platform failure: ${platformErrors.join(' | ')}`);
+      err.partialSuccess = anySucceeded;
+      err.alreadyLoggedFailure = true;
+      throw err;
     }
 
     await saveState(statePath, state);
@@ -499,8 +502,11 @@ async function run() {
         }
       } catch (err) {
         failureCount += 1;
+        // If one platform (e.g. IG) already published live, count this post toward
+        // maxPosts so a single-platform failure does not spam the other platform.
+        if (err.partialSuccess) succeededCount += 1;
         console.error(`  Story [${rawStory.id}] FAILED:`, err.message);
-        if (!flags.dryRun) {
+        if (!flags.dryRun && !err.alreadyLoggedFailure) {
           state.failed.unshift({
             id: rawStory.id,
             title: rawStory.title,

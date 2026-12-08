@@ -98,28 +98,45 @@ export async function publishInstagramCarousel({ igUserId, accessToken, imageUrl
   return { id: published.id };
 }
 
+export async function resolvePageAccessToken(fbPageId, accessToken) {
+  const token = String(accessToken || '').trim();
+  const pageId = String(fbPageId || '').trim();
+  if (!token || !pageId) return token;
+  try {
+    const res = await fetch(`${GRAPH_BASE}/${encodeURIComponent(pageId)}?fields=access_token&access_token=${encodeURIComponent(token)}`, {
+      signal: AbortSignal.timeout(12000)
+    });
+    const payload = await res.json().catch(() => ({}));
+    if (res.ok && payload?.access_token) return String(payload.access_token).trim();
+  } catch (_) {}
+  return token;
+}
+
 export async function publishFacebookCarousel({ fbPageId, accessToken, files, publicImageUrls, caption }) {
+  // Exchange a System User or User token for the Page's own token so Meta does not
+  // reject unpublished photo uploads with "(#200) must be posted as the page itself".
+  const pageToken = await resolvePageAccessToken(fbPageId, accessToken);
   const mediaIds = await Promise.all(files.map(async (file, i) => {
     const url = publicImageUrls?.[i];
     if (url) {
       const res = await graphPost(`/${encodeURIComponent(fbPageId)}/photos`, {
         url,
         published: 'false',
-        access_token: accessToken
+        access_token: pageToken
       });
       return res.id;
     }
     const form = new FormData();
     form.append('source', new Blob([file.buffer], { type: 'image/png' }), file.fileName);
     form.append('published', 'false');
-    form.append('access_token', accessToken);
+    form.append('access_token', pageToken);
     const res = await graphPost(`/${encodeURIComponent(fbPageId)}/photos`, form, true);
     return res.id;
   }));
 
   const feedParams = {
     message: caption,
-    access_token: accessToken
+    access_token: pageToken
   };
   mediaIds.forEach((id, idx) => {
     feedParams[`attached_media[${idx}]`] = JSON.stringify({ media_fbid: id });

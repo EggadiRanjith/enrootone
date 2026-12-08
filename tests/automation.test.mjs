@@ -473,4 +473,22 @@ for (const relScript of [
 const fallbackPageToken = await resolvePageAccessToken('', 'sys_tok_123');
 assert.equal(fallbackPageToken, 'sys_tok_123');
 
+// 9. Strip English SEO prefixes on Telugu headlines, preserve English headlines, canonicalize UTM URLs, and filter junk promos
+assert.equal(
+  M.cleanHeadline('CM Revanth Reddy: సర్కారీ బడుల నుంచే భవిష్యత్ సీఈఓలు: రేవంత్ రెడ్డి', 'ABP Desam'),
+  'సర్కారీ బడుల నుంచే భవిష్యత్ సీఈఓలు: రేవంత్ రెడ్డి'
+);
+assert.equal(
+  M.cleanHeadline('India Economy: RBI keeps repo rate steady amid growth', 'Mint'),
+  'India Economy: RBI keeps repo rate steady amid growth'
+);
+const utmParsed = parseRssXmlString(`
+<rss><channel>
+  <item><title>Hyderabad metro phase two update approved</title><link>https://news.example/metro?utm_source=rss&amp;fbclid=abc</link></item>
+  <item><title>Today Rasi Phalalu horoscope prediction for all signs</title><link>https://news.example/rasi</link></item>
+</channel></rss>`, { publisher: 'Test', regionHint: 'telangana' });
+assert.equal(utmParsed[0].link, 'https://news.example/metro');
+const junkFiltered = filterFreshCandidates(utmParsed, {});
+assert.equal(junkFiltered.length, 1);
+
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, and non-AI fallback tests passed.');

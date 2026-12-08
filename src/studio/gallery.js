@@ -312,7 +312,6 @@
     carousel.setData(nextInput);
     await refreshGalleryCanvases();
   };
-  window.TERVIQ_SET_DATA = window.ENROOTONE_SET_DATA;
   window.PRESSROOM_SET_DATA = window.ENROOTONE_SET_DATA;
 
   async function init() {

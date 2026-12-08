@@ -54,11 +54,6 @@
       <div class="desk-controls-row">
         <div class="desk-btn-group">
           <button type="button" id="fetch-news" class="download-button">Fetch Latest TS &amp; AP News</button>
-          <select id="auto-interval" class="slide-type-select" aria-label="Auto refresh interval">
-            <option value="0">Auto-fetch: Off</option>
-            <option value="15">Auto-fetch: 15 min</option>
-            <option value="30">Auto-fetch: 30 min</option>
-          </select>
           <select id="region-filter" class="slide-type-select" aria-label="Filter by region">
             <option value="all">All Regions</option>
           </select>
@@ -68,8 +63,16 @@
             <option value="thin">Thin / Edit</option>
           </select>
         </div>
+      </div>
 
-        <div class="desk-btn-group">
+      <details class="relay-box">
+        <summary>Desk Maintenance &amp; Relay Settings (Auto-fetch, Cache cleanup, Proxy URL)</summary>
+        <div class="desk-tools-row">
+          <select id="auto-interval" class="slide-type-select" aria-label="Auto refresh interval">
+            <option value="0">Auto-fetch: Off</option>
+            <option value="15">Auto-fetch: 15 min</option>
+            <option value="30">Auto-fetch: 30 min</option>
+          </select>
           <label class="retention-label">
             <span>Auto-delete after:</span>
             <select id="retention-hours" class="slide-type-select">
@@ -81,12 +84,8 @@
           </label>
           <button type="button" id="purge-space" class="secondary-btn">Free space now</button>
         </div>
-      </div>
-
-      <details class="relay-box">
-        <summary>Optional: Free Google Apps Script Relay URL (for unlimited RSS &amp; article og:image proxy)</summary>
         <div class="relay-row">
-          <input id="relay-url" type="url" placeholder="https://script.google.com/macros/s/.../exec (leave blank to use built-in free fallback)">
+          <input id="relay-url" type="url" placeholder="https://script.google.com/macros/s/.../exec (optional Google Apps Script proxy)">
           <button type="button" id="save-relay" class="mini-btn">Save Relay</button>
         </div>
       </details>

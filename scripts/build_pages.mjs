@@ -19,6 +19,7 @@ async function buildPagesBundle() {
   await fs.cp(path.join(REPO_ROOT, 'config'), path.join(SITE_DIR, 'config'), { recursive: true });
   await fs.cp(path.join(REPO_ROOT, 'data'), path.join(SITE_DIR, 'data'), { recursive: true });
 
+  const buildVersion = Date.now().toString(36);
   const entries = await fs.readdir(SITE_DIR, { withFileTypes: true });
   for (const entry of entries) {
     if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
@@ -27,7 +28,8 @@ async function buildPagesBundle() {
     const rewritten = raw
       .replace(/(["'])\.\.\/src\//g, '$1src/')
       .replace(/(["'])\.\.\/config\//g, '$1config/')
-      .replace(/(["'])\.\.\/data\//g, '$1data/');
+      .replace(/(["'])\.\.\/data\//g, '$1data/')
+      .replace(/\?v=[^"']+/g, `?v=${buildVersion}`);
     await fs.writeFile(htmlPath, rewritten, 'utf8');
   }
 

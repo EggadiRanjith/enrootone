@@ -139,7 +139,7 @@
   }
 
   function normalizeData(raw = {}) {
-    const merged = { ...DEFAULT_DATA, ...(window.PRESSROOM_INPUT || {}), ...(window.TERVIQ_INPUT || {}), ...(window.ENROOTONE_INPUT || {}), ...raw };
+    const merged = { ...DEFAULT_DATA, ...(window.PRESSROOM_INPUT || {}), ...(window.ENROOTONE_INPUT || {}), ...raw };
     const slidesRaw = Array.isArray(merged.slides) && merged.slides.length ? merged.slides : DEFAULT_DATA.slides;
     return {
       brandBadge: clampText(merged.brandBadge || 'ENROOTONE', 28),

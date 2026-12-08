@@ -16,6 +16,22 @@ const FETCH_HEADERS = {
   Accept: 'application/rss+xml, application/xml, text/xml, */*'
 };
 
+export function canonicalizeStoryUrl(rawUrl) {
+  const trimmed = String(rawUrl || '').split('#')[0].trim();
+  if (!trimmed) return '';
+  try {
+    const u = new URL(trimmed);
+    for (const k of [...u.searchParams.keys()]) {
+      if (/^(?:utm_|fbclid|gclid|igshid|mc_cid|mc_eid|ref|ref_src)/i.test(k)) {
+        u.searchParams.delete(k);
+      }
+    }
+    return u.toString();
+  } catch (_) {
+    return trimmed;
+  }
+}
+
 export function hashString(str) {
   let h = 2166136261;
   for (let i = 0; i < str.length; i++) {
@@ -127,8 +143,8 @@ export function parseRssXmlString(xmlText, feedMeta) {
   for (const match of itemBlocks) {
     const block = match[1];
     const title = decodeHtmlEntities(extractTagValue(block, ['title'])).replace(/\s+/g, ' ').trim();
-    const linkRaw = extractTagValue(block, ['link']).replace(/\s+/g, '').trim();
-    const link = linkRaw.split('#')[0];
+    const linkRaw = decodeHtmlEntities(extractTagValue(block, ['link'])).replace(/\s+/g, '').trim();
+    const link = canonicalizeStoryUrl(linkRaw);
     if (!title || !link) continue;
 
     const pubDate = extractTagValue(block, ['pubDate', 'dc:date', 'published']);
@@ -352,12 +368,13 @@ export async function loadState(statePath, retentionHours = 48) {
     const raw = await fs.readFile(statePath, 'utf8');
     const parsed = JSON.parse(raw);
     const cutoff = Date.now() - retentionHours * 3600 * 1000;
+    const publishedCutoff = Date.now() - Math.max(retentionHours, 72) * 3600 * 1000;
     const keptSeen = {};
     for (const [k, ts] of Object.entries(parsed.seen || {})) {
       if ((ts || 0) >= cutoff && Object.keys(keptSeen).length < 300) keptSeen[k] = ts;
     }
     const keptPublished = Array.isArray(parsed.published)
-      ? parsed.published.filter(p => (p.at || 0) >= cutoff).slice(0, 120)
+      ? parsed.published.filter(p => (p.at || 0) >= publishedCutoff).slice(0, 120)
       : [];
     const keptFailed = Array.isArray(parsed.failed)
       ? parsed.failed.filter(f => (f.at || 0) >= cutoff).slice(0, 60)
@@ -375,6 +392,8 @@ export async function saveState(statePath, state) {
   await fs.mkdir(path.dirname(statePath), { recursive: true });
   await fs.writeFile(statePath, JSON.stringify(state, null, 2) + '\n', 'utf8');
 }
+
+const PROMO_JUNK_RE = /\b(?:horoscope|rashiphalalu|rasi phalalu|bigg boss|amazon deal|flipkart deal|sponsored|advertorial|promo code|zodiac)\b|రాశి\s*ఫలాలు|బిగ్\s*బాస్/i;
 
 export function filterFreshCandidates(rawItems, {
   seen = {},
@@ -394,6 +413,7 @@ export function filterFreshCandidates(rawItems, {
     const unique = [];
     for (const item of sorted) {
       if (seen[item.id] || skipIds.has(item.id)) continue;
+      if (PROMO_JUNK_RE.test(item.title || '')) continue;
       if (ageCutoff && item.publishedAt) {
         const pubMs = Date.parse(item.publishedAt);
         if (Number.isFinite(pubMs) && pubMs < ageCutoff) continue;
@@ -462,7 +482,11 @@ export async function collectUnseenStories(opts = {}) {
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const xml = await res.text();
       const parsed = parseRssXmlString(xml, feed);
-      rawItems.push(...(feed.optionalEnglish ? parsed.filter(isTsApRelevantStory) : parsed));
+      const filtered = parsed.filter(item => {
+        if (!includeEnglish && !/[\u0C00-\u0C7F]/.test(`${item.title} ${item.snippet}`)) return false;
+        return !feed.optionalEnglish || isTsApRelevantStory(item);
+      });
+      rawItems.push(...filtered);
     } catch (err) {
       warnings.push(`${feed.id}: ${err.message}`);
     }

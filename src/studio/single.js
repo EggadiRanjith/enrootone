@@ -32,7 +32,6 @@
   if (dlAll) dlAll.addEventListener('click', () => carousel.downloadAll());
 
   window.ENROOTONE_SET_DATA = nextInput => carousel.setData(nextInput);
-  window.TERVIQ_SET_DATA = window.ENROOTONE_SET_DATA;
   window.PRESSROOM_SET_DATA = window.ENROOTONE_SET_DATA;
 
   async function init() {

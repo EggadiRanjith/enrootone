@@ -312,5 +312,4 @@
     buildSearchQueries,
     resolveStoryImage
   };
-  window.TERVIQ_MEDIA = window.ENROOTONE_MEDIA;
 })();

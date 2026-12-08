@@ -1,6 +1,6 @@
 (() => {
   const ENGINE = window.ENROOTONE_ENGINE || window.PRESSROOM_ENGINE;
-  const NEWS = window.ENROOTONE_NEWS || window.TERVIQ_NEWS;
+  const NEWS = window.ENROOTONE_NEWS;
   const registry = window.PRESSROOM_TEMPLATES || [];
 
   const gridEl = document.getElementById('desk-grid');
@@ -169,7 +169,7 @@
 
   async function renderQueue() {
     const queue = NEWS.getCachedQueue();
-    const deskMatcher = window.ENROOTONE_MATCHER || window.TERVIQ_MATCHER;
+    const deskMatcher = window.ENROOTONE_MATCHER;
     const regionFilter = regionFilterEl ? regionFilterEl.value : 'all';
     const qualityFilter = qualityFilterEl ? qualityFilterEl.value : 'all';
     const channelQueue = queue.filter(item => {
@@ -202,7 +202,7 @@
 
     for (const item of filtered) {
       // Upgrade older cached queue items that predate the Full Story carousel structure
-      const matcher = window.ENROOTONE_MATCHER || window.TERVIQ_MATCHER;
+      const matcher = window.ENROOTONE_MATCHER;
       const itemChannelCfg = channelConfigs[item.channelId || 'ts-ap'] || null;
       if (!item.cardData?.slides?.some(s => s.type === 'full-story') && matcher) {
         item.cardData = matcher.buildCardDataForStory(item.story, item.media || {}, itemChannelCfg);

@@ -7,12 +7,6 @@
     includeEnglish: 'enrootone_include_en'
   };
 
-  // Clear legacy cache versions once so old cards rebuild with spacious capacity pagination
-  try {
-    ['terviq_seen_v1', 'terviq_queue_v1', 'terviq_seen_v2', 'terviq_queue_v2', 'terviq_seen_v3', 'terviq_queue_v3', 'terviq_seen_v4', 'terviq_queue_v4', 'terviq_seen_v5', 'terviq_queue_v5']
-      .forEach(k => localStorage.removeItem(k));
-  } catch (_) {}
-
   const DEFAULT_RETENTION_HOURS = 24;
   const MAX_SEEN_ITEMS = 320;
   const MAX_QUEUE_ITEMS = 48;
@@ -430,8 +424,8 @@
     const existingQueue = readJson(STORAGE_KEYS.queue, []);
     const warnings = [];
     const registry = window.PRESSROOM_TEMPLATES || [];
-    const matcher = window.ENROOTONE_MATCHER || window.TERVIQ_MATCHER;
-    const mediaApi = window.ENROOTONE_MEDIA || window.TERVIQ_MEDIA;
+    const matcher = window.ENROOTONE_MATCHER;
+    const mediaApi = window.ENROOTONE_MEDIA;
     const allConfigs = channelConfigs || await loadChannelConfigs();
 
     const targetConfigs = channelId === 'all'
@@ -594,5 +588,4 @@
     setRelayUrl,
     getStorageStats
   };
-  window.TERVIQ_NEWS = window.ENROOTONE_NEWS;
 })();

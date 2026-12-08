@@ -96,7 +96,13 @@
       /\s+(?:[-–—|])\s+(?:Telangana Today|The Hans India|Hans India|ABP Desam|10TV|Namasthe Telangana|Eenadu|Sakshi|Andhrajyothy|TV9 Telugu|NTV Telugu|V6 News|Greatandhra|Gulte|Siasat|Deccan Chronicle|The Hindu|Indian Express|NewsMeter|TNews)$/i,
       ''
     ).trim();
-    return text.replace(/\s+\|\s+[^|]{2,35}$/, '').trim() || rawTitle;
+    text = text.replace(/\s+\|\s+[^|]{2,35}$/, '').trim();
+    // Strip ASCII/English SEO prefix tags (e.g. "Telangana Global Summit: పర్యాటక...") when pure Telugu follows
+    const teluguPrefixed = text.match(/^[A-Za-z0-9\s.'"&/,()-]{3,48}:\s+(.+)$/);
+    if (teluguPrefixed && /[\u0C00-\u0C7F]/.test(teluguPrefixed[1]) && teluguPrefixed[1].trim().length >= 20) {
+      text = teluguPrefixed[1].trim();
+    }
+    return text || rawTitle;
   }
 
   function hasTopicTerm(text, term) {
@@ -527,5 +533,4 @@
     hasTopicTerm,
     buildCardDataForStory
   };
-  window.TERVIQ_MATCHER = window.ENROOTONE_MATCHER;
 })();

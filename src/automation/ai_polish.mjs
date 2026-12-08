@@ -53,7 +53,7 @@ export async function loadBrowserMatcherContext(repoRoot) {
   }
   return {
     ENGINE: ctx.window.ENROOTONE_ENGINE || ctx.window.PRESSROOM_ENGINE,
-    MATCHER: ctx.window.ENROOTONE_MATCHER || ctx.window.TERVIQ_MATCHER,
+    MATCHER: ctx.window.ENROOTONE_MATCHER,
     TEMPLATES: ctx.window.PRESSROOM_TEMPLATES
   };
 }
@@ -253,6 +253,8 @@ async function callGeminiJson(prompt, apiKey) {
   };
 }
 
+const blockedAuthKeys = new Set();
+
 export function selectAiProviders() {
   const pref = (process.env.AI_PROVIDER || 'auto').trim().toLowerCase();
   const openaiKey = process.env.OPENAI_API_KEY?.trim();
@@ -260,14 +262,26 @@ export function selectAiProviders() {
   const list = [];
 
   if (pref === 'openai') {
-    if (openaiKey) list.push({ name: 'openai', call: p => callOpenAIJson(p, openaiKey) });
-    if (geminiKey) list.push({ name: 'gemini', call: p => callGeminiJson(p, geminiKey) });
+    if (openaiKey && !blockedAuthKeys.has(`openai:${openaiKey.slice(0, 12)}`)) {
+      list.push({ name: 'openai', keyId: `openai:${openaiKey.slice(0, 12)}`, call: p => callOpenAIJson(p, openaiKey) });
+    }
+    if (geminiKey && !blockedAuthKeys.has(`gemini:${geminiKey.slice(0, 12)}`)) {
+      list.push({ name: 'gemini', keyId: `gemini:${geminiKey.slice(0, 12)}`, call: p => callGeminiJson(p, geminiKey) });
+    }
   } else if (pref === 'gemini') {
-    if (geminiKey) list.push({ name: 'gemini', call: p => callGeminiJson(p, geminiKey) });
-    if (openaiKey) list.push({ name: 'openai', call: p => callOpenAIJson(p, openaiKey) });
+    if (geminiKey && !blockedAuthKeys.has(`gemini:${geminiKey.slice(0, 12)}`)) {
+      list.push({ name: 'gemini', keyId: `gemini:${geminiKey.slice(0, 12)}`, call: p => callGeminiJson(p, geminiKey) });
+    }
+    if (openaiKey && !blockedAuthKeys.has(`openai:${openaiKey.slice(0, 12)}`)) {
+      list.push({ name: 'openai', keyId: `openai:${openaiKey.slice(0, 12)}`, call: p => callOpenAIJson(p, openaiKey) });
+    }
   } else if (pref !== 'none' && pref !== 'off') {
-    if (openaiKey) list.push({ name: 'openai', call: p => callOpenAIJson(p, openaiKey) });
-    if (geminiKey) list.push({ name: 'gemini', call: p => callGeminiJson(p, geminiKey) });
+    if (openaiKey && !blockedAuthKeys.has(`openai:${openaiKey.slice(0, 12)}`)) {
+      list.push({ name: 'openai', keyId: `openai:${openaiKey.slice(0, 12)}`, call: p => callOpenAIJson(p, openaiKey) });
+    }
+    if (geminiKey && !blockedAuthKeys.has(`gemini:${geminiKey.slice(0, 12)}`)) {
+      list.push({ name: 'gemini', keyId: `gemini:${geminiKey.slice(0, 12)}`, call: p => callGeminiJson(p, geminiKey) });
+    }
   }
   return list;
 }
@@ -368,6 +382,9 @@ export async function polishStoryWithSafeAI(story, media, repoRoot, channel = nu
         toneMode: tone.mode
       };
     } catch (err) {
+      if (/\bHTTP (?:401|403)\b/.test(err.message) && provider.keyId) {
+        blockedAuthKeys.add(provider.keyId);
+      }
       providerErrors.push(`${provider.name}: ${err.message}`);
     }
   }

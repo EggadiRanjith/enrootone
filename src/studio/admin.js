@@ -171,65 +171,63 @@
     }
   }
 
-  async function fetchChannelConfig(id) {
+  async function fetchRepoJson(relPath, shaStore, id, fallbackValue, required = false) {
     const token = getToken();
     if (token) {
       try {
-        const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/config/channels/${id}.json`, {
+        const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${relPath}`, {
           headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` }
         });
         if (res.ok) {
           const payload = await res.json();
-          channelShas[id] = payload.sha;
-          return JSON.parse(decodeBase64Utf8(payload.content));
-        }
-      } catch (_) {}
-    }
-    const localRes = await fetch(`${ROOT_PREFIX}config/channels/${id}.json?t=${Date.now()}`);
-    if (!localRes.ok) throw new Error(`Failed loading ${id}`);
-    return localRes.json();
-  }
-
-  async function fetchChannelPending(id) {
-    const token = getToken();
-    if (token) {
-      try {
-        const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/data/pending/${id}.json`, {
-          headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` }
-        });
-        if (res.ok) {
-          const payload = await res.json();
-          pendingShas[id] = payload.sha;
+          if (shaStore) shaStore[id] = payload.sha;
           return JSON.parse(decodeBase64Utf8(payload.content));
         }
       } catch (_) {}
     }
     try {
-      const localRes = await fetch(`${ROOT_PREFIX}data/pending/${id}.json?t=${Date.now()}`);
+      const localRes = await fetch(`${ROOT_PREFIX}${relPath}?t=${Date.now()}`);
       if (localRes.ok) return await localRes.json();
     } catch (_) {}
-    return [];
+    if (required) throw new Error(`Failed loading ${id}`);
+    return fallbackValue;
   }
 
-  async function fetchChannelState(id) {
-    const token = getToken();
-    if (token) {
-      try {
-        const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/data/state/${id}.json`, {
-          headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` }
-        });
-        if (res.ok) {
-          const payload = await res.json();
-          return JSON.parse(decodeBase64Utf8(payload.content));
-        }
-      } catch (_) {}
+  async function putRepoJson(relPath, shaStore, id, data, commitMsg, token) {
+    const apiPath = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${relPath}`;
+    const sendPut = async () => {
+      if (!shaStore[id]) {
+        const cur = await fetch(apiPath, { headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` } });
+        if (cur.ok) shaStore[id] = (await cur.json()).sha;
+      }
+      return fetch(apiPath, {
+        method: 'PUT',
+        headers: {
+          Accept: 'application/vnd.github+json',
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          message: commitMsg,
+          content: encodeBase64Utf8(JSON.stringify(data, null, 2) + '\n'),
+          sha: shaStore[id]
+        })
+      });
+    };
+    let putRes = await sendPut();
+    if (putRes.status === 409) {
+      delete shaStore[id];
+      putRes = await sendPut();
     }
-    try {
-      const localRes = await fetch(`${ROOT_PREFIX}data/state/${id}.json?t=${Date.now()}`);
-      if (localRes.ok) return await localRes.json();
-    } catch (_) {}
-    return { published: [], blocked: [], seen: {} };
+    if (!putRes.ok) throw new Error(`GitHub API ${putRes.status}`);
+    const saved = await putRes.json();
+    shaStore[id] = saved.content?.sha || shaStore[id];
+    return saved;
   }
+
+  const fetchChannelConfig = id => fetchRepoJson(`config/channels/${id}.json`, channelShas, id, null, true);
+  const fetchChannelPending = id => fetchRepoJson(`data/pending/${id}.json`, pendingShas, id, []);
+  const fetchChannelState = id => fetchRepoJson(`data/state/${id}.json`, null, id, { published: [], blocked: [], seen: {} });
 
   function renderChannelCards(ids) {
     if (!hubEl) return;
@@ -408,37 +406,15 @@
 
       saveBtn.disabled = true;
       showCardMsg(`Saving ${id}.json to GitHub…`);
-      const apiPath = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/config/channels/${id}.json`;
-      const pushPut = async () => {
-        if (!channelShas[id]) {
-          const cur = await fetch(apiPath, { headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` } });
-          if (cur.ok) channelShas[id] = (await cur.json()).sha;
-        }
-        return fetch(apiPath, {
-          method: 'PUT',
-          headers: {
-            Accept: 'application/vnd.github+json',
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`
-          },
-          body: JSON.stringify({
-            message: `chore(admin): update ${id} automation=${cfg.automationEnabled} autoPost=${cfg.autoPostEnabled}`,
-            content: encodeBase64Utf8(JSON.stringify(cfg, null, 2) + '\n'),
-            sha: channelShas[id]
-          })
-        });
-      };
-
       try {
-        let putRes = await pushPut();
-        if (putRes.status === 409) {
-          // Retry once with refreshed file SHA in case automated ledger commits updated main
-          delete channelShas[id];
-          putRes = await pushPut();
-        }
-        if (!putRes.ok) throw new Error(`GitHub API ${putRes.status}`);
-        const saved = await putRes.json();
-        channelShas[id] = saved.content?.sha || channelShas[id];
+        await putRepoJson(
+          `config/channels/${id}.json`,
+          channelShas,
+          id,
+          cfg,
+          `chore(admin): update ${id} automation=${cfg.automationEnabled} autoPost=${cfg.autoPostEnabled}`,
+          token
+        );
         channelConfigs[id] = cfg;
         card.classList.remove('is-dirty');
         saveBtn.textContent = `Save ${metaTitle(id)} Settings`;
@@ -533,30 +509,7 @@
         showCardMsg(`Connect your GitHub Token above to update data/pending/${id}.json.`, true);
         return false;
       }
-      const apiPath = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/data/pending/${id}.json`;
-      const putPending = async () => {
-        if (!pendingShas[id]) {
-          const cur = await fetch(apiPath, { headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` } });
-          if (cur.ok) pendingShas[id] = (await cur.json()).sha;
-        }
-        return fetch(apiPath, {
-          method: 'PUT',
-          headers: { Accept: 'application/vnd.github+json', 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-          body: JSON.stringify({
-            message: commitMsg,
-            content: encodeBase64Utf8(JSON.stringify(nextList, null, 2) + '\n'),
-            sha: pendingShas[id]
-          })
-        });
-      };
-      let putRes = await putPending();
-      if (putRes.status === 409) {
-        delete pendingShas[id];
-        putRes = await putPending();
-      }
-      if (!putRes.ok) throw new Error(`GitHub API ${putRes.status}`);
-      const saved = await putRes.json();
-      pendingShas[id] = saved.content?.sha || pendingShas[id];
+      await putRepoJson(`data/pending/${id}.json`, pendingShas, id, nextList, commitMsg, token);
       channelPending[id] = nextList;
       renderChannelCards(['ts-ap', 'india', 'usa', 'world']);
       return true;

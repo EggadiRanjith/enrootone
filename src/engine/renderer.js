@@ -1,9 +1,9 @@
 (() => {
   const W = 1080;
-  const H = 1920;
-  const HEADER_H = 138;
-  const FOOTER_Y = 1796;
-  const STAGE_H = FOOTER_Y - HEADER_H; // 1658px
+  const H = 1350;
+  const HEADER_H = 62;
+  const FOOTER_Y = 1300;
+  const STAGE_H = FOOTER_Y - HEADER_H; // 1238px (4:5 mobile IG & FB feed size)
 
   const FIXED_CHROME = {
     bg: '#f7f5ef',
@@ -493,75 +493,48 @@
     return tw + 24;
   }
 
-  // FIXED HEADER (y: 0..138) — never changes across templates or slides
+  // THIN WATERMARK HEADER (y: 0..62) — subtle brand mark + slide counter only
   function drawFixedHeader(ctx, tpl, data, slideBadge) {
     ctx.fillStyle = FIXED_CHROME.bg;
     ctx.fillRect(0, 0, W, HEADER_H);
 
-    ctx.font = '700 38px "Newsreader", Georgia, serif';
+    const pad = 48;
+    ctx.font = '700 22px "Newsreader", Georgia, serif';
     ctx.fillStyle = FIXED_CHROME.ink;
-    ctx.fillText('EnrootOne', 64, 80);
-    const wordW = ctx.measureText('EnrootOne').width;
+    ctx.fillText('enrootone', pad, 40);
+    const wordW = ctx.measureText('enrootone').width;
 
-    let brandEnd = 64 + wordW + 2;
     if (data.brandSuffix) {
-      ctx.font = '700 38px "Newsreader", Georgia, serif';
       ctx.fillStyle = FIXED_CHROME.accent;
-      ctx.fillText('.', 64 + wordW + 1, 80);
+      ctx.fillText('.', pad + wordW + 1, 40);
       const dotW = ctx.measureText('.').width;
-
-      ctx.font = '700 21px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.font = '600 18px "Plus Jakarta Sans", Arial, sans-serif';
       ctx.fillStyle = FIXED_CHROME.muted;
-      ctx.fillText(data.brandSuffix, 64 + wordW + dotW + 2, 79);
-      const suffixW = ctx.measureText(data.brandSuffix).width;
-      brandEnd = 64 + wordW + dotW + suffixW + 2;
+      ctx.fillText(data.brandSuffix, pad + wordW + dotW + 2, 40);
     }
-    ctx.fillStyle = FIXED_CHROME.rule;
-    ctx.fillRect(brandEnd + 18, 50, 2, 34);
-
-    const sourceX = brandEnd + 34;
-    const rightColReserve = 330;
-    ctx.fillStyle = FIXED_CHROME.muted;
-    ctx.font = '600 16px "Plus Jakarta Sans", Arial, sans-serif';
-    ctx.fillText(data.source.toUpperCase(), sourceX, 74, Math.max(140, W - 64 - sourceX - rightColReserve));
 
     ctx.textAlign = 'right';
-    ctx.fillStyle = FIXED_CHROME.ink;
+    ctx.fillStyle = FIXED_CHROME.muted;
     ctx.font = '700 17px "Plus Jakarta Sans", Arial, sans-serif';
-    ctx.fillText(slideBadge || `#${tpl.number}`, W - 64, 68, 280);
-    ctx.fillStyle = FIXED_CHROME.subtle;
-    ctx.font = '600 13px "Plus Jakarta Sans", Arial, sans-serif';
-    ctx.fillText(tpl.name.toUpperCase(), W - 64, 94, 320);
+    const kickerLabel = data.kicker ? `${data.kicker.toUpperCase()}  ·  ` : '';
+    ctx.fillText(`${kickerLabel}${slideBadge || `#${tpl.number}`}`, W - pad, 40, 420);
     ctx.textAlign = 'left';
 
     ctx.fillStyle = FIXED_CHROME.rule;
-    ctx.fillRect(0, HEADER_H - 2, W, 2);
+    ctx.fillRect(pad, HEADER_H - 1.5, W - pad * 2, 1.5);
   }
 
-  // FIXED FOOTER (y: 1796..1920) — never changes across templates or slides
-  function drawFixedFooter(ctx, data, rightText, isLastSlide = false) {
+  // THIN BOTTOM SOURCE MARGIN (y: 1300..1350) — zero dots, zero swipe prompts, Source only
+  function drawFixedFooter(ctx, data, _rightText, isLastSlide = false) {
     ctx.fillStyle = FIXED_CHROME.bg;
     ctx.fillRect(0, FOOTER_Y, W, H - FOOTER_Y);
 
-    ctx.fillStyle = FIXED_CHROME.rule;
-    ctx.fillRect(0, FOOTER_Y, W, 2);
-
-    ctx.fillStyle = FIXED_CHROME.ink;
-    ctx.font = '600 18px "Plus Jakarta Sans", Arial, sans-serif';
-    ctx.fillText(data.meta, 64, FOOTER_Y + 56, W - 460);
-
-    ctx.fillStyle = FIXED_CHROME.subtle;
-    ctx.font = '700 12px "Plus Jakarta Sans", Arial, sans-serif';
-    const brandPrefix = (data.brandBadge || 'ENROOTONE').toUpperCase();
-    const subFooter = (isLastSlide && data.imageCredit)
-      ? `${brandPrefix}  ·  ${data.imageCredit.toUpperCase()}`
-      : `${brandPrefix}  ·  EDITORIAL EDITION`;
-    ctx.fillText(subFooter, 64, FOOTER_Y + 86, W - 460);
-
+    const src = String(data.source || '').trim();
+    if (!src) return;
     ctx.textAlign = 'right';
-    ctx.fillStyle = FIXED_CHROME.accent;
-    ctx.font = '700 18px "Plus Jakarta Sans", Arial, sans-serif';
-    ctx.fillText(rightText || data.cta, W - 64, FOOTER_Y + 66);
+    ctx.fillStyle = isLastSlide ? FIXED_CHROME.muted : FIXED_CHROME.subtle;
+    ctx.font = '600 17px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.fillText(`Source: ${src}`, W - 48, FOOTER_Y + 28, W - 96);
     ctx.textAlign = 'left';
   }
 
@@ -604,38 +577,38 @@
     }
   }
 
-  // 11 Editorial Stage Engines (all strictly bounded inside y: 138 .. 1796)
+  // 11 Editorial Stage Engines (all strictly bounded inside y: 62 .. 1300)
   const POSTURES = {
     'full-photo-cover'(ctx, tpl, data, img) {
       const s = tpl.style;
       const v = tpl.variant || 0;
       const centered = v % 3 === 2;
-      const xPos = centered ? W / 2 : 64;
+      const xPos = centered ? W / 2 : 52;
       const align = centered ? 'center' : 'left';
 
-      const headL = measureTextBlock(ctx, data.headline, 936, { size: 68, min: 44, maxLines: 4, font: s.font });
-      const sumL = measureTextBlock(ctx, data.summary, 900, { size: 30, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
+      const headL = measureTextBlock(ctx, data.headline, 976, { size: 60, min: 40, maxLines: 4, font: s.font });
+      const sumL = measureTextBlock(ctx, data.summary, 940, { size: 28, min: 21, maxLines: 3, weight: 400, lineHeight: 1.42 });
 
-      const bottomAnchor = FOOTER_Y - 102;
+      const bottomAnchor = FOOTER_Y - 42;
       const sumY = bottomAnchor - sumL.height + sumL.size * 0.85;
-      const headY = sumY - 34 - headL.height + headL.size * 0.85;
-      const kickerY = headY - 68;
+      const headY = sumY - 26 - headL.height + headL.size * 0.85;
+      const kickerY = headY - 58;
 
       drawImageSlot(ctx, img, 0, HEADER_H, W, STAGE_H, tpl, 0);
-      const gradTopRatio = Math.max(0.28, (kickerY - 180 - HEADER_H) / STAGE_H);
+      const gradTopRatio = Math.max(0.24, (kickerY - 140 - HEADER_H) / STAGE_H);
       drawGradient(ctx, 0, HEADER_H, W, STAGE_H, [
-        [0, 'rgba(8,10,14,0.12)'],
+        [0, 'rgba(8,10,14,0.10)'],
         [gradTopRatio, 'rgba(8,10,14,0.18)'],
-        [Math.min(0.82, gradTopRatio + 0.24), 'rgba(8,10,14,0.84)'],
-        [1, 'rgba(8,10,14,0.96)']
+        [Math.min(0.84, gradTopRatio + 0.26), 'rgba(8,10,14,0.86)'],
+        [1, 'rgba(8,10,14,0.97)']
       ]);
 
       if (v % 2 === 1 && !centered) {
         ctx.fillStyle = s.accent;
-        ctx.fillRect(64, kickerY - 46, 88, 6);
+        ctx.fillRect(52, kickerY - 40, 80, 5);
       }
       if (!centered) {
-        drawKickerBadge(ctx, data.kicker, 64, kickerY, tpl, true);
+        drawKickerBadge(ctx, data.kicker, 52, kickerY, tpl, true);
       } else {
         ctx.fillStyle = s.accent;
         ctx.font = '700 18px "Plus Jakarta Sans", Arial, sans-serif';
@@ -643,14 +616,14 @@
         ctx.fillText(data.kicker.toUpperCase(), W / 2, kickerY - 6);
         ctx.textAlign = 'left';
       }
-      drawTextBlock(ctx, data.headline, xPos, headY, 936, { size: 68, min: 44, maxLines: 4, color: '#ffffff', font: s.font, align, shadow: true });
-      drawTextBlock(ctx, data.summary, xPos, sumY, 900, { size: 30, min: 22, maxLines: 3, color: 'rgba(255,255,255,0.9)', weight: 400, lineHeight: 1.42, align, shadow: true });
+      drawTextBlock(ctx, data.headline, xPos, headY, 976, { size: 60, min: 40, maxLines: 4, color: '#ffffff', font: s.font, align, shadow: true });
+      drawTextBlock(ctx, data.summary, xPos, sumY, 940, { size: 28, min: 21, maxLines: 3, color: 'rgba(255,255,255,0.9)', weight: 400, lineHeight: 1.42, align, shadow: true });
     },
 
     'photo-above-panel'(ctx, tpl, data, img) {
       const s = tpl.style;
       const v = tpl.variant || 0;
-      const photoH = v % 2 === 0 ? 840 : 760;
+      const photoH = v % 2 === 0 ? 600 : 540;
       const photoY = HEADER_H;
       const panelY = photoY + photoH;
       ctx.fillStyle = s.bg;
@@ -658,18 +631,18 @@
       drawImageSlot(ctx, img, 0, photoY, W, photoH, tpl, 0);
 
       if (v % 3 === 1) {
-        drawElevatedCard(ctx, 48, panelY - 56, W - 96, FOOTER_Y - panelY + 24, s.radius + 8, s, 'top');
+        drawElevatedCard(ctx, 36, panelY - 42, W - 72, FOOTER_Y - panelY + 24, s.radius + 8, s, 'top');
       } else {
         ctx.fillStyle = s.surface;
         ctx.fillRect(0, panelY, W, FOOTER_Y - panelY);
         ctx.fillStyle = s.accent;
-        ctx.fillRect(0, panelY, W, 8);
+        ctx.fillRect(0, panelY, W, 7);
       }
-      const padX = v % 3 === 1 ? 88 : 68;
-      const textY = panelY + (v % 3 === 1 ? 26 : 86);
+      const padX = v % 3 === 1 ? 68 : 52;
+      const textY = panelY + (v % 3 === 1 ? 26 : 64);
       drawKickerBadge(ctx, data.kicker, padX, textY, tpl);
-      const h = drawTextBlock(ctx, data.headline, padX, textY + 82, W - padX * 2, { size: 60, min: 38, maxLines: 4, color: s.ink, font: s.font });
-      drawTextBlock(ctx, data.summary, padX, textY + 114 + h.height, W - padX * 2, { size: 29, min: 22, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.45 });
+      const h = drawTextBlock(ctx, data.headline, padX, textY + 72, W - padX * 2, { size: 54, min: 36, maxLines: 4, color: s.ink, font: s.font });
+      drawTextBlock(ctx, data.summary, padX, textY + 98 + h.height, W - padX * 2, { size: 27, min: 20, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.44 });
     },
 
     'dark-masthead-photo'(ctx, tpl, data, img) {
@@ -678,23 +651,23 @@
       ctx.fillStyle = s.bg;
       ctx.fillRect(0, HEADER_H, W, STAGE_H);
 
-      const bandH = 148;
+      const bandH = 104;
       const bandBg = v % 2 === 0 ? '#121519' : s.accent;
       const bandFg = v % 2 === 0 ? '#ffffff' : s.accentInk;
       ctx.fillStyle = bandBg;
       ctx.fillRect(0, HEADER_H, W, bandH);
       ctx.fillStyle = v % 2 === 0 ? s.accent : '#121519';
-      ctx.fillRect(0, HEADER_H + bandH, W, 8);
+      ctx.fillRect(0, HEADER_H + bandH, W, 6);
 
       ctx.fillStyle = bandFg;
-      ctx.font = fontStack('serif', 400, 46);
-      ctx.fillText(tpl.name, 64, HEADER_H + 86);
-      ctx.font = '700 14px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText(data.kicker.toUpperCase(), 64, HEADER_H + 120);
+      ctx.font = fontStack('serif', 400, 38);
+      ctx.fillText(tpl.name, 52, HEADER_H + 58);
+      ctx.font = '700 13px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(data.kicker.toUpperCase(), 52, HEADER_H + 88);
 
-      drawImageSlot(ctx, img, 64, HEADER_H + bandH + 40, W - 128, 650, tpl, s.radius + 4);
-      const h = drawTextBlock(ctx, data.headline, 64, HEADER_H + bandH + 762, 952, { size: 60, min: 40, maxLines: 4, color: s.ink, font: s.font });
-      drawTextBlock(ctx, data.summary, 64, HEADER_H + bandH + 796 + h.height, 930, { size: 29, min: 22, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.45 });
+      drawImageSlot(ctx, img, 48, HEADER_H + bandH + 24, W - 96, 460, tpl, s.radius + 4);
+      const h = drawTextBlock(ctx, data.headline, 48, HEADER_H + bandH + 544, W - 96, { size: 54, min: 36, maxLines: 4, color: s.ink, font: s.font });
+      drawTextBlock(ctx, data.summary, 48, HEADER_H + bandH + 572 + h.height, W - 96, { size: 27, min: 20, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.44 });
     },
 
     'type-first-image-below'(ctx, tpl, data, img) {
@@ -704,27 +677,24 @@
       ctx.fillRect(0, HEADER_H, W, STAGE_H);
       drawStageBorder(ctx, s, true);
       ctx.fillStyle = s.accent;
-      ctx.fillRect(68, HEADER_H + 54, v % 2 === 0 ? 116 : W - 136, 6);
-      drawKickerBadge(ctx, data.kicker, 68, HEADER_H + 132, tpl);
-      const h = drawTextBlock(ctx, data.headline, 68, HEADER_H + 228, W - 136, { size: 70, min: 42, maxLines: 4, color: s.ink, font: s.font, lineHeight: 1.15 });
-      const sumY = HEADER_H + 266 + h.height;
-      const sum = drawTextBlock(ctx, data.summary, 68, sumY, W - 156, { size: 30, min: 22, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.45 });
-      const imgTop = Math.min(HEADER_H + 900, Math.max(HEADER_H + 540, sumY + sum.height + 44));
-      const imgH = (FOOTER_Y - 72) - imgTop;
+      ctx.fillRect(52, HEADER_H + 34, v % 2 === 0 ? 104 : W - 104, 6);
+      drawKickerBadge(ctx, data.kicker, 52, HEADER_H + 92, tpl);
+      const h = drawTextBlock(ctx, data.headline, 52, HEADER_H + 170, W - 104, { size: 60, min: 38, maxLines: 4, color: s.ink, font: s.font, lineHeight: 1.16 });
+      const sumY = HEADER_H + 198 + h.height;
+      const sum = drawTextBlock(ctx, data.summary, 52, sumY, W - 104, { size: 27, min: 20, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.44 });
+      const imgTop = Math.min(HEADER_H + 650, Math.max(HEADER_H + 410, sumY + sum.height + 30));
+      const imgH = (FOOTER_Y - 24) - imgTop;
       if (img) {
-        drawImageSlot(ctx, img, 68, imgTop, W - 136, imgH, tpl, s.radius + 6);
+        drawImageSlot(ctx, img, 52, imgTop, W - 104, imgH, tpl, s.radius + 6);
       } else {
-        drawElevatedCard(ctx, 68, imgTop, W - 136, imgH, s.radius + 8, s, 'left');
+        drawElevatedCard(ctx, 52, imgTop, W - 104, imgH, s.radius + 8, s, 'left');
         ctx.fillStyle = s.accent;
-        ctx.font = '700 16px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText('IN THIS BRIEFING', 112, imgTop + 58);
+        ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText('IN THIS BRIEFING', 88, imgTop + 48);
         const leadPreview = data.slides[0]?.body || data.summary;
-        drawTextBlock(ctx, leadPreview, 112, imgTop + 124, W - 224, {
-          size: 32, min: 24, maxLines: Math.max(4, Math.floor((imgH - 220) / 50)), color: s.ink, font: s.font, weight: 400, lineHeight: 1.5
+        drawTextBlock(ctx, leadPreview, 88, imgTop + 104, W - 176, {
+          size: 32, min: 24, maxLines: Math.max(4, Math.floor((imgH - 150) / 48)), color: s.ink, font: s.font, weight: 400, lineHeight: 1.48
         });
-        ctx.fillStyle = s.muted;
-        ctx.font = '600 16px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText(`${data.source.toUpperCase()}  ·  READ FULL REPORT ON NEXT SLIDE →`, 112, imgTop + imgH - 42, W - 224);
       }
     },
 
@@ -733,29 +703,29 @@
       const v = tpl.variant || 0;
       ctx.fillStyle = s.bg;
       ctx.fillRect(0, HEADER_H, W, STAGE_H);
-      drawImageSlot(ctx, img, 0, HEADER_H, W, 800, tpl, 0);
+      drawImageSlot(ctx, img, 0, HEADER_H, W, 560, tpl, 0);
 
-      const bandY = HEADER_H + 770;
+      const bandY = HEADER_H + 540;
       ctx.fillStyle = s.accent;
-      ctx.fillRect(0, bandY, W, 100);
+      ctx.fillRect(0, bandY, W, 80);
       ctx.fillStyle = s.accentInk;
       ctx.beginPath();
-      ctx.arc(80, bandY + 50, 9, 0, Math.PI * 2);
+      ctx.arc(68, bandY + 40, 8, 0, Math.PI * 2);
       ctx.fill();
-      ctx.font = '700 24px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText(`${data.kicker.toUpperCase()}  ·  DEVELOPING WIRE`, 108, bandY + 58);
+      ctx.font = '700 22px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(`${data.kicker.toUpperCase()}  ·  DEVELOPING WIRE`, 94, bandY + 48);
 
       if (v % 2 === 1) {
         ctx.fillStyle = s.dark ? '#0f1215' : '#1b1f23';
-        ctx.fillRect(0, bandY + 100, W, 48);
+        ctx.fillRect(0, bandY + 80, W, 40);
         ctx.fillStyle = '#ffffff';
-        ctx.font = '600 15px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText(`${data.source.toUpperCase()}  •  ${data.meta.toUpperCase()}  •  VERIFIED DESK`, 64, bandY + 130);
+        ctx.font = '600 14px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText(`${data.source.toUpperCase()}  •  ${data.meta.toUpperCase()}`, 52, bandY + 106);
       }
 
-      const bodyY = bandY + (v % 2 === 1 ? 225 : 185);
-      const h = drawTextBlock(ctx, data.headline, 64, bodyY, 952, { size: 62, min: 40, maxLines: 4, color: s.ink, font: s.font });
-      drawTextBlock(ctx, data.summary, 64, bodyY + 32 + h.height, 920, { size: 29, min: 22, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.45 });
+      const bodyY = bandY + (v % 2 === 1 ? 182 : 148);
+      const h = drawTextBlock(ctx, data.headline, 52, bodyY, 976, { size: 56, min: 38, maxLines: 4, color: s.ink, font: s.font });
+      drawTextBlock(ctx, data.summary, 52, bodyY + 26 + h.height, 960, { size: 27, min: 20, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.44 });
     },
 
     'side-accent-report'(ctx, tpl, data, img) {
@@ -765,22 +735,25 @@
       ctx.fillStyle = s.bg;
       ctx.fillRect(0, HEADER_H, W, STAGE_H);
       ctx.fillStyle = s.accent;
-      ctx.fillRect(rightSide ? W - 26 : 0, HEADER_H, 26, STAGE_H);
+      ctx.fillRect(rightSide ? W - 20 : 0, HEADER_H, 20, STAGE_H);
 
-      const x = rightSide ? 64 : 84;
-      drawKickerBadge(ctx, data.kicker, x, HEADER_H + 92, tpl);
-      const h = drawTextBlock(ctx, data.headline, x, HEADER_H + 188, 916, { size: 64, min: 40, maxLines: 4, color: s.ink, font: s.font });
-      drawTextBlock(ctx, data.summary, x, HEADER_H + 224 + h.height, 880, { size: 29, min: 22, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.45 });
+      const x = rightSide ? 48 : 64;
+      const w = 968;
+      drawKickerBadge(ctx, data.kicker, x, HEADER_H + 66, tpl);
+      const h = drawTextBlock(ctx, data.headline, x, HEADER_H + 144, w, { size: 56, min: 38, maxLines: 4, color: s.ink, font: s.font });
+      const sumY = HEADER_H + 172 + h.height;
+      const sum = drawTextBlock(ctx, data.summary, x, sumY, w, { size: 27, min: 20, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.44 });
+      const cardY = Math.min(HEADER_H + 630, Math.max(HEADER_H + 420, sumY + sum.height + 28));
+      const cardH = (FOOTER_Y - 24) - cardY;
       if (img) {
-        drawImageSlot(ctx, img, x, HEADER_H + 885, 916, 710, tpl, s.radius);
+        drawImageSlot(ctx, img, x, cardY, w, cardH, tpl, s.radius);
       } else {
-        const cardY = HEADER_H + 885;
-        drawElevatedCard(ctx, x, cardY, 916, 710, s.radius + 8, s, 'top');
+        drawElevatedCard(ctx, x, cardY, w, cardH, s.radius + 8, s, 'top');
         ctx.fillStyle = s.accent;
-        ctx.font = '700 16px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText('DISPATCH SUMMARY', x + 44, cardY + 62);
-        drawTextBlock(ctx, data.slides[0]?.body || data.summary, x + 44, cardY + 132, 828, {
-          size: 32, min: 24, maxLines: 8, color: s.ink, font: s.font, weight: 400, lineHeight: 1.5
+        ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText('DISPATCH SUMMARY', x + 36, cardY + 50);
+        drawTextBlock(ctx, data.slides[0]?.body || data.summary, x + 36, cardY + 106, w - 72, {
+          size: 32, min: 24, maxLines: Math.max(4, Math.floor((cardH - 140) / 48)), color: s.ink, font: s.font, weight: 400, lineHeight: 1.48
         });
       }
     },
@@ -788,25 +761,26 @@
     'split-photo-left'(ctx, tpl, data, img) {
       const s = tpl.style;
       const v = tpl.variant || 0;
-      const splitW = v % 2 === 0 ? 450 : 490;
+      const splitW = v % 2 === 0 ? 410 : 440;
       ctx.fillStyle = s.bg;
       ctx.fillRect(0, HEADER_H, W, STAGE_H);
       drawImageSlot(ctx, img, 0, HEADER_H, splitW, STAGE_H, tpl, 0);
       ctx.fillStyle = s.accent;
-      ctx.fillRect(splitW, HEADER_H, 10, STAGE_H);
+      ctx.fillRect(splitW, HEADER_H, 8, STAGE_H);
 
-      const rightX = splitW + 52;
-      const rightW = W - rightX - 52;
-      drawKickerBadge(ctx, data.kicker, rightX, HEADER_H + 130, tpl);
-      const h = drawTextBlock(ctx, data.headline, rightX, HEADER_H + 225, rightW, { size: 54, min: 34, maxLines: 6, color: s.ink, font: s.font, lineHeight: 1.2 });
-      drawTextBlock(ctx, data.summary, rightX, HEADER_H + 270 + h.height, rightW, { size: 28, min: 21, maxLines: 5, color: s.muted, weight: 400, lineHeight: 1.48 });
+      const rightX = splitW + 40;
+      const rightW = W - rightX - 40;
+      drawKickerBadge(ctx, data.kicker, rightX, HEADER_H + 78, tpl);
+      const h = drawTextBlock(ctx, data.headline, rightX, HEADER_H + 158, rightW, { size: 48, min: 32, maxLines: 5, color: s.ink, font: s.font, lineHeight: 1.2 });
+      drawTextBlock(ctx, data.summary, rightX, HEADER_H + 190 + h.height, rightW, { size: 26, min: 20, maxLines: 4, color: s.muted, weight: 400, lineHeight: 1.44 });
 
       const coverCallout = (data.slides[0]?.body || '').split(/\n+/)[1] || data.slides[1]?.body || data.slides[0]?.body || data.meta;
-      drawElevatedCard(ctx, rightX, HEADER_H + 1320, rightW, 220, s.radius + 6, s, 'left');
+      const calloutY = FOOTER_Y - 236;
+      drawElevatedCard(ctx, rightX, calloutY, rightW, 212, s.radius + 6, s, 'left');
       ctx.fillStyle = s.accent;
-      ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText('KEY HIGHLIGHT', rightX + 32, HEADER_H + 1368);
-      drawTextBlock(ctx, coverCallout, rightX + 32, HEADER_H + 1412, rightW - 60, { size: 23, min: 18, maxLines: 3, color: s.ink, weight: 500, lineHeight: 1.36 });
+      ctx.font = '700 14px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText('KEY HIGHLIGHT', rightX + 28, calloutY + 44);
+      drawTextBlock(ctx, coverCallout, rightX + 28, calloutY + 86, rightW - 52, { size: 22, min: 18, maxLines: 3, color: s.ink, weight: 500, lineHeight: 1.38 });
     },
 
     'public-service-card'(ctx, tpl, data, img) {
@@ -817,51 +791,52 @@
       drawStageBorder(ctx, s, true);
 
       if (v % 3 === 1) {
-        drawImageSlot(ctx, img, 68, HEADER_H + 46, 944, 540, tpl, s.radius + 4);
-        drawKickerBadge(ctx, data.kicker, 68, HEADER_H + 660, tpl);
-        const h = drawTextBlock(ctx, data.headline, 68, HEADER_H + 740, 944, { size: 56, min: 36, maxLines: 3, color: s.ink, font: s.font });
-        drawTextBlock(ctx, data.summary, 68, HEADER_H + 772 + h.height, 920, { size: 28, min: 21, maxLines: 2, color: s.muted, weight: 400, lineHeight: 1.42 });
+        drawImageSlot(ctx, img, 52, HEADER_H + 28, 976, 390, tpl, s.radius + 4);
+        drawKickerBadge(ctx, data.kicker, 52, HEADER_H + 480, tpl);
+        const h = drawTextBlock(ctx, data.headline, 52, HEADER_H + 552, 976, { size: 52, min: 34, maxLines: 3, color: s.ink, font: s.font });
+        drawTextBlock(ctx, data.summary, 52, HEADER_H + 578 + h.height, 960, { size: 26, min: 20, maxLines: 2, color: s.muted, weight: 400, lineHeight: 1.42 });
 
-        const cardY = HEADER_H + 1220;
-        drawElevatedCard(ctx, 68, cardY, 456, 336, s.radius + 6, s, 'top');
+        const cardY = HEADER_H + 920;
+        const cardH = (FOOTER_Y - 24) - cardY;
+        drawElevatedCard(ctx, 52, cardY, 474, cardH, s.radius + 6, s, 'top');
         ctx.fillStyle = s.accent;
-        ctx.font = '700 16px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText('KEY HIGHLIGHT', 98, cardY + 56);
-        drawTextBlock(ctx, data.slides[0]?.body || data.summary, 98, cardY + 108, 396, { size: 25, min: 19, maxLines: 5, color: s.ink, weight: 500, lineHeight: 1.38 });
-
-        drawElevatedCard(ctx, 556, cardY, 456, 336, s.radius + 6, s, 'top');
-        ctx.fillStyle = s.accent;
-        ctx.font = '700 16px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText('REPORTED BY', 586, cardY + 56);
-        drawTextBlock(ctx, `${data.source} · ${data.meta}`, 586, cardY + 108, 396, { size: 26, min: 20, maxLines: 4, color: s.ink, weight: 600, lineHeight: 1.4 });
-      } else if (v % 3 === 2) {
-        roundedRect(ctx, 68, HEADER_H + 48, 944, 112, s.radius + 4, s.accent);
-        ctx.fillStyle = s.accentInk;
         ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText('PUBLIC BRIEFING', 100, HEADER_H + 90);
-        ctx.font = '600 22px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText(`${data.kicker.toUpperCase()}  ·  ${data.source}`, 100, HEADER_H + 128, 880);
+        ctx.fillText('KEY HIGHLIGHT', 80, cardY + 48);
+        drawTextBlock(ctx, data.slides[0]?.body || data.summary, 80, cardY + 94, 418, { size: 24, min: 18, maxLines: 5, color: s.ink, weight: 500, lineHeight: 1.38 });
 
-        const h = drawTextBlock(ctx, data.headline, 68, HEADER_H + 240, 944, { size: 58, min: 38, maxLines: 3, color: s.ink, font: s.font });
-        const sumY = HEADER_H + 272 + h.height;
-        const sum = drawTextBlock(ctx, data.summary, 68, sumY, 920, { size: 28, min: 21, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.44 });
-        const imgTop = Math.min(HEADER_H + 800, Math.max(HEADER_H + 620, sumY + sum.height + 44));
-        drawImageSlot(ctx, img, 68, imgTop, 944, (FOOTER_Y - 72) - imgTop, tpl, s.radius + 6);
-      } else {
-        drawKickerBadge(ctx, data.kicker, 68, HEADER_H + 92, tpl);
-        const h = drawTextBlock(ctx, data.headline, 68, HEADER_H + 184, 944, { size: 58, min: 38, maxLines: 3, color: s.ink, font: s.font });
-        drawTextBlock(ctx, data.summary, 68, HEADER_H + 216 + h.height, 920, { size: 28, min: 21, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.45 });
-
-        const stripY = HEADER_H + 690;
-        drawElevatedCard(ctx, 68, stripY, 944, 146, s.radius + 4, s, 'left');
+        drawElevatedCard(ctx, 554, cardY, 474, cardH, s.radius + 6, s, 'top');
         ctx.fillStyle = s.accent;
-        ctx.font = '700 16px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText('KEY TAKEAWAY', 106, stripY + 46);
-        drawTextBlock(ctx, data.slides[0]?.body || data.summary, 106, stripY + 86, 872, {
-          size: 24, min: 19, maxLines: 2, color: s.ink, weight: 600, lineHeight: 1.28
+        ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText('REPORTED BY', 582, cardY + 48);
+        drawTextBlock(ctx, `${data.source} · ${data.meta}`, 582, cardY + 94, 418, { size: 25, min: 19, maxLines: 4, color: s.ink, weight: 600, lineHeight: 1.4 });
+      } else if (v % 3 === 2) {
+        roundedRect(ctx, 52, HEADER_H + 28, 976, 92, s.radius + 4, s.accent);
+        ctx.fillStyle = s.accentInk;
+        ctx.font = '700 14px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText('PUBLIC BRIEFING', 82, HEADER_H + 64);
+        ctx.font = '600 20px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText(`${data.kicker.toUpperCase()}  ·  ${data.source}`, 82, HEADER_H + 98, 916);
+
+        const h = drawTextBlock(ctx, data.headline, 52, HEADER_H + 188, 976, { size: 54, min: 36, maxLines: 3, color: s.ink, font: s.font });
+        const sumY = HEADER_H + 216 + h.height;
+        const sum = drawTextBlock(ctx, data.summary, 52, sumY, 960, { size: 26, min: 20, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.44 });
+        const imgTop = Math.min(HEADER_H + 560, Math.max(HEADER_H + 430, sumY + sum.height + 28));
+        drawImageSlot(ctx, img, 52, imgTop, 976, (FOOTER_Y - 24) - imgTop, tpl, s.radius + 6);
+      } else {
+        drawKickerBadge(ctx, data.kicker, 52, HEADER_H + 66, tpl);
+        const h = drawTextBlock(ctx, data.headline, 52, HEADER_H + 142, 976, { size: 54, min: 36, maxLines: 3, color: s.ink, font: s.font });
+        drawTextBlock(ctx, data.summary, 52, HEADER_H + 170 + h.height, 960, { size: 26, min: 20, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.44 });
+
+        const stripY = HEADER_H + 476;
+        drawElevatedCard(ctx, 52, stripY, 976, 130, s.radius + 4, s, 'left');
+        ctx.fillStyle = s.accent;
+        ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText('KEY TAKEAWAY', 88, stripY + 42);
+        drawTextBlock(ctx, data.slides[0]?.body || data.summary, 88, stripY + 78, 904, {
+          size: 23, min: 18, maxLines: 2, color: s.ink, weight: 600, lineHeight: 1.28
         });
 
-        drawImageSlot(ctx, img, 68, stripY + 186, 944, (FOOTER_Y - 72) - (stripY + 186), tpl, s.radius + 4);
+        drawImageSlot(ctx, img, 52, stripY + 154, 976, (FOOTER_Y - 24) - (stripY + 154), tpl, s.radius + 4);
       }
     },
 
@@ -873,51 +848,52 @@
       drawStageBorder(ctx, s, true);
 
       if (v % 3 === 2) {
-        drawKickerBadge(ctx, data.kicker, 68, HEADER_H + 92, tpl);
-        const h = drawTextBlock(ctx, data.headline, 68, HEADER_H + 180, 944, { size: 58, min: 38, maxLines: 3, color: s.ink, font: s.font });
-        drawTextBlock(ctx, data.summary, 68, HEADER_H + 212 + h.height, 920, { size: 28, min: 21, maxLines: 2, color: s.muted, weight: 400, lineHeight: 1.42 });
+        drawKickerBadge(ctx, data.kicker, 52, HEADER_H + 66, tpl);
+        const h = drawTextBlock(ctx, data.headline, 52, HEADER_H + 140, 976, { size: 54, min: 36, maxLines: 3, color: s.ink, font: s.font });
+        drawTextBlock(ctx, data.summary, 52, HEADER_H + 168 + h.height, 960, { size: 26, min: 20, maxLines: 2, color: s.muted, weight: 400, lineHeight: 1.42 });
 
-        const kpiY = HEADER_H + 605;
-        roundedRect(ctx, 68, kpiY, 944, 256, s.radius + 6, s.accent);
+        const kpiY = HEADER_H + 444;
+        roundedRect(ctx, 52, kpiY, 976, 214, s.radius + 6, s.accent);
         ctx.fillStyle = s.accentInk;
-        ctx.font = '700 17px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText(data.statLabel, 102, kpiY + 56, 356);
-        drawFittedMetric(ctx, data.statValue, 102, kpiY + 192, 356, {
-          maxSize: 118, minSize: 52, font: s.font, weight: 700, color: s.accentInk
+        ctx.font = '700 16px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText(data.statLabel, 84, kpiY + 48, 360);
+        drawFittedMetric(ctx, data.statValue, 84, kpiY + 164, 360, {
+          maxSize: 108, minSize: 48, font: s.font, weight: 700, color: s.accentInk
         });
         ctx.fillStyle = 'rgba(255,255,255,0.22)';
-        ctx.fillRect(480, kpiY + 38, 2, 180);
-        drawTextBlock(ctx, data.slides[0]?.body || data.summary, 514, kpiY + 72, 464, {
-          size: 27, min: 20, maxLines: 4, color: s.accentInk, weight: 500, lineHeight: 1.4
+        ctx.fillRect(468, kpiY + 30, 2, 154);
+        drawTextBlock(ctx, data.slides[0]?.body || data.summary, 500, kpiY + 60, 496, {
+          size: 25, min: 19, maxLines: 4, color: s.accentInk, weight: 500, lineHeight: 1.38
         });
 
-        drawImageSlot(ctx, img, 68, kpiY + 292, 944, (FOOTER_Y - 72) - (kpiY + 292), tpl, s.radius + 4);
+        drawImageSlot(ctx, img, 52, kpiY + 242, 976, (FOOTER_Y - 24) - (kpiY + 242), tpl, s.radius + 4);
       } else {
-        drawImageSlot(ctx, img, 68, HEADER_H + 46, 944, 480, tpl, s.radius + 4);
-        drawKickerBadge(ctx, data.kicker, 68, HEADER_H + 600, tpl);
-        const h = drawTextBlock(ctx, data.headline, 68, HEADER_H + 680, 944, { size: 58, min: 38, maxLines: 3, color: s.ink, font: s.font });
-        drawTextBlock(ctx, data.summary, 68, HEADER_H + 712 + h.height, 920, { size: 28, min: 21, maxLines: 2, color: s.muted, weight: 400, lineHeight: 1.42 });
+        drawImageSlot(ctx, img, 52, HEADER_H + 28, 976, 360, tpl, s.radius + 4);
+        drawKickerBadge(ctx, data.kicker, 52, HEADER_H + 448, tpl);
+        const h = drawTextBlock(ctx, data.headline, 52, HEADER_H + 518, 976, { size: 54, min: 36, maxLines: 3, color: s.ink, font: s.font });
+        drawTextBlock(ctx, data.summary, 52, HEADER_H + 544 + h.height, 960, { size: 26, min: 20, maxLines: 2, color: s.muted, weight: 400, lineHeight: 1.42 });
 
-        const boxY = HEADER_H + 1155;
-        const kpiX = v % 3 === 1 ? 556 : 68;
-        const expX = v % 3 === 1 ? 68 : 556;
+        const boxY = HEADER_H + 850;
+        const boxH = (FOOTER_Y - 24) - boxY;
+        const kpiX = v % 3 === 1 ? 554 : 52;
+        const expX = v % 3 === 1 ? 52 : 554;
 
-        roundedRect(ctx, kpiX, boxY, 456, 415, s.radius + 6, s.accent);
+        roundedRect(ctx, kpiX, boxY, 474, boxH, s.radius + 6, s.accent);
         ctx.fillStyle = s.accentInk;
-        ctx.font = '700 17px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText(data.statLabel, kpiX + 32, boxY + 58, 392);
-        drawFittedMetric(ctx, data.statValue, kpiX + 32, boxY + 228, 392, {
-          maxSize: 124, minSize: 52, font: s.font, weight: 700, color: s.accentInk
+        ctx.font = '700 16px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText(data.statLabel, kpiX + 30, boxY + 52, 414);
+        drawFittedMetric(ctx, data.statValue, kpiX + 30, boxY + 206, 414, {
+          maxSize: 112, minSize: 48, font: s.font, weight: 700, color: s.accentInk
         });
         ctx.fillStyle = s.accentInk;
-        ctx.font = '500 20px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText(data.meta, kpiX + 32, boxY + 356, 392);
+        ctx.font = '500 18px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText(data.meta, kpiX + 30, boxY + boxH - 42, 414);
 
-        drawElevatedCard(ctx, expX, boxY, 456, 415, s.radius + 6, s, 'top');
+        drawElevatedCard(ctx, expX, boxY, 474, boxH, s.radius + 6, s, 'top');
         ctx.fillStyle = s.accent;
-        ctx.font = '700 17px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText('KEY EXPLAINER', expX + 32, boxY + 58);
-        drawTextBlock(ctx, data.slides[0]?.body || data.summary, expX + 32, boxY + 118, 392, { size: 28, min: 20, maxLines: 5, color: s.ink, weight: 500, lineHeight: 1.42 });
+        ctx.font = '700 16px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText('KEY EXPLAINER', expX + 30, boxY + 52);
+        drawTextBlock(ctx, data.slides[0]?.body || data.summary, expX + 30, boxY + 106, 414, { size: 26, min: 19, maxLines: 5, color: s.ink, weight: 500, lineHeight: 1.4 });
       }
     },
 
@@ -926,42 +902,44 @@
       const v = tpl.variant || 0;
       ctx.fillStyle = v % 2 === 0 ? s.accent : (s.dark ? '#111418' : '#222522');
       ctx.fillRect(0, HEADER_H, W, STAGE_H);
-      roundedRect(ctx, 44, HEADER_H + 34, W - 88, STAGE_H - 68, s.radius + 8, s.surface);
-      drawImageSlot(ctx, img, 80, HEADER_H + 70, W - 160, 720, tpl, s.radius + 2);
-      roundedRect(ctx, 80, HEADER_H + 820, W - 160, 745, s.radius + 2, s.bg, s.line, 1.5);
-      drawKickerBadge(ctx, data.kicker, 116, HEADER_H + 912, tpl);
-      const h = drawTextBlock(ctx, data.headline, 116, HEADER_H + 998, W - 232, { size: 58, min: 38, maxLines: 4, color: s.ink, font: s.font });
-      drawTextBlock(ctx, data.summary, 116, HEADER_H + 1034 + h.height, W - 232, { size: 28, min: 21, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.44 });
+      roundedRect(ctx, 32, HEADER_H + 22, W - 64, STAGE_H - 44, s.radius + 8, s.surface);
+      drawImageSlot(ctx, img, 56, HEADER_H + 46, W - 112, 520, tpl, s.radius + 2);
+      const panelTop = HEADER_H + 590;
+      const panelH = (FOOTER_Y - 46) - panelTop;
+      roundedRect(ctx, 56, panelTop, W - 112, panelH, s.radius + 2, s.bg, s.line, 1.5);
+      drawKickerBadge(ctx, data.kicker, 88, panelTop + 70, tpl);
+      const h = drawTextBlock(ctx, data.headline, 88, panelTop + 148, W - 176, { size: 52, min: 34, maxLines: 4, color: s.ink, font: s.font });
+      drawTextBlock(ctx, data.summary, 88, panelTop + 178 + h.height, W - 176, { size: 26, min: 20, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.44 });
     },
 
     'sports-score-cover'(ctx, tpl, data, img) {
       const s = tpl.style;
       const v = tpl.variant || 0;
-      const headL = measureTextBlock(ctx, data.headline, 952, { size: 64, min: 42, maxLines: 3, font: s.font });
-      const sumL = measureTextBlock(ctx, data.summary, 910, { size: 30, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
-      const sumY = (FOOTER_Y - 102) - sumL.height + sumL.size * 0.85;
-      const headY = sumY - 34 - headL.height + headL.size * 0.85;
-      const kickerY = headY - 68;
+      const headL = measureTextBlock(ctx, data.headline, 976, { size: 58, min: 40, maxLines: 3, font: s.font });
+      const sumL = measureTextBlock(ctx, data.summary, 940, { size: 28, min: 21, maxLines: 3, weight: 400, lineHeight: 1.42 });
+      const sumY = (FOOTER_Y - 42) - sumL.height + sumL.size * 0.85;
+      const headY = sumY - 26 - headL.height + headL.size * 0.85;
+      const kickerY = headY - 58;
 
       drawImageSlot(ctx, img, 0, HEADER_H, W, STAGE_H, tpl, 0);
-      const gradTopRatio = Math.max(0.28, (kickerY - 180 - HEADER_H) / STAGE_H);
+      const gradTopRatio = Math.max(0.24, (kickerY - 140 - HEADER_H) / STAGE_H);
       drawGradient(ctx, 0, HEADER_H, W, STAGE_H, [
-        [0, 'rgba(6,16,12,0.16)'],
-        [gradTopRatio, 'rgba(6,16,12,0.14)'],
-        [Math.min(0.82, gradTopRatio + 0.24), 'rgba(6,16,12,0.86)'],
+        [0, 'rgba(6,16,12,0.14)'],
+        [gradTopRatio, 'rgba(6,16,12,0.16)'],
+        [Math.min(0.84, gradTopRatio + 0.26), 'rgba(6,16,12,0.86)'],
         [1, 'rgba(6,16,12,0.97)']
       ]);
 
-      const scoreY = v % 2 === 0 ? kickerY - 122 : HEADER_H + 56;
-      ctx.font = '700 24px "Plus Jakarta Sans", Arial, sans-serif';
-      const scorePillW = Math.max(260, Math.min(952, ctx.measureText(data.score).width + 58));
-      roundedRect(ctx, 64, scoreY, scorePillW, 74, 8, s.accent);
+      const scoreY = v % 2 === 0 ? kickerY - 108 : HEADER_H + 34;
+      ctx.font = '700 22px "Plus Jakarta Sans", Arial, sans-serif';
+      const scorePillW = Math.max(240, Math.min(976, ctx.measureText(data.score).width + 52));
+      roundedRect(ctx, 52, scoreY, scorePillW, 64, 8, s.accent);
       ctx.fillStyle = s.accentInk;
-      ctx.fillText(data.score, 92, scoreY + 46, scorePillW - 56);
+      ctx.fillText(data.score, 78, scoreY + 41, scorePillW - 50);
 
-      drawKickerBadge(ctx, data.kicker, 64, kickerY, tpl, true);
-      drawTextBlock(ctx, data.headline, 64, headY, 952, { size: 64, min: 42, maxLines: 3, color: '#ffffff', font: s.font, shadow: true });
-      drawTextBlock(ctx, data.summary, 64, sumY, 910, { size: 30, min: 22, maxLines: 3, color: 'rgba(255,255,255,0.9)', weight: 400, lineHeight: 1.42, shadow: true });
+      drawKickerBadge(ctx, data.kicker, 52, kickerY, tpl, true);
+      drawTextBlock(ctx, data.headline, 52, headY, 976, { size: 58, min: 40, maxLines: 3, color: '#ffffff', font: s.font, shadow: true });
+      drawTextBlock(ctx, data.summary, 52, sumY, 940, { size: 28, min: 21, maxLines: 3, color: 'rgba(255,255,255,0.9)', weight: 400, lineHeight: 1.42, shadow: true });
     }
   };
 
@@ -992,360 +970,190 @@
         drawStageBorder(ctx, s, false);
       }
 
-      const padX = tpl.posture === 'framed-photo-panel' ? 84 : 64;
+      const padX = tpl.posture === 'framed-photo-panel' ? 60 : 52;
       const cw = W - padX * 2;
       const hasSlideImage = Boolean(slideImg) && !slide.textOnly;
       const isLastSlide = slideIdx === totalSlides - 1;
-      const sectionTitle = stripSlidePrefix(slide.title) || (slide.type === 'full-story' ? 'Full Story' : 'Story Report');
 
-      // Subtle modern architectural ambient depth behind slide sheets
-      const ambTop = ctx.createRadialGradient(W * 0.88, HEADER_H + 160, 20, W * 0.88, HEADER_H + 160, 760);
-      ambTop.addColorStop(0, hexToRgba(s.accent, s.dark ? 0.14 : 0.075));
-      ambTop.addColorStop(1, hexToRgba(s.accent, 0));
-      ctx.fillStyle = ambTop;
-      ctx.fillRect(0, HEADER_H, W, STAGE_H);
-
-      const ambBot = ctx.createRadialGradient(W * 0.14, FOOTER_Y - 180, 20, W * 0.14, FOOTER_Y - 180, 680);
-      ambBot.addColorStop(0, hexToRgba(s.accent, s.dark ? 0.08 : 0.045));
-      ambBot.addColorStop(1, hexToRgba(s.accent, 0));
-      ctx.fillStyle = ambBot;
-      ctx.fillRect(0, HEADER_H, W, STAGE_H);
-
-      // Top section eyebrow + sleek visual reading progress capsule
-      drawKickerBadge(ctx, sectionTitle, padX, HEADER_H + 64, tpl);
-      const progW = 112;
-      const progX = W - padX - progW;
-      const progY = HEADER_H + 46;
-      roundedRect(ctx, progX, progY, progW, 8, 4, s.line);
-      roundedRect(ctx, progX, progY, Math.max(18, Math.round(progW * ((slideIdx + 1) / Math.max(1, totalSlides)))), 8, 4, s.accent);
-
-      ctx.textAlign = 'right';
-      ctx.fillStyle = s.muted;
-      ctx.font = '700 14px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText(data.kicker.toUpperCase(), progX - 18, HEADER_H + 55, cw * 0.42);
-      ctx.textAlign = 'left';
-      ctx.fillStyle = s.line;
-      ctx.fillRect(padX, HEADER_H + 92, cw, 1.5);
-
-      const availTop = HEADER_H + 116;
-      const availBottom = FOOTER_Y - 76;
-      const availH = availBottom - availTop; // ~1466px generous reading stage
-
-      const drawCreditsBar = (cardX, cardW, barY) => {
-        const creditLine = slide.caption
-          || (`CREDITS · SOURCE: ${data.source.toUpperCase()}` + (data.imageCredit ? ` · ${data.imageCredit.toUpperCase()}` : ''));
-        roundedRect(ctx, cardX, barY, cardW, 64, s.radius + 6, hexToRgba(s.accent, s.dark ? 0.16 : 0.075), hexToRgba(s.accent, 0.25), 1.5);
-        ctx.fillStyle = s.ink;
-        ctx.font = '700 16px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText(creditLine, cardX + 26, barY + 38, cardW - 52);
-      };
-
-      const drawSwipeChip = (cardX, cardW, barY) => {
-        const chipW = 246;
-        const chipX = cardX + cardW - chipW;
-        roundedRect(ctx, chipX, barY + 6, chipW, 50, 25, hexToRgba(s.accent, s.dark ? 0.18 : 0.09), hexToRgba(s.accent, 0.28), 1.5);
-        ctx.fillStyle = s.accent;
-        ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('KEEP READING →', chipX + chipW / 2, barY + 36);
-        ctx.textAlign = 'left';
-      };
+      const availTop = HEADER_H + 26;
+      const availBottom = FOOTER_Y - 18;
+      const availH = availBottom - availTop; // ~1194px full-width mobile reading stage
 
       if (slide.type === 'quote') {
-        const sheetY = availTop + 8;
-        const sheetH = availH - 16;
-        const innerX = padX + 56;
-        const innerW = cw - 112;
         const qText = slide.body || 'Quote text goes here.';
         const capText = slide.caption || data.source;
+        const innerX = padX + 32;
+        const innerW = cw - 64;
 
         if (hasSlideImage) {
-          const photoH = 480;
-          drawImageSlot(ctx, slideImg, padX, sheetY, cw, photoH, tpl, s.radius + 6);
-          const cardY = sheetY + photoH + 28;
-          const cardH = sheetH - photoH - 28;
+          const photoH = 380;
+          drawImageSlot(ctx, slideImg, padX, availTop, cw, photoH, tpl, s.radius + 6);
+          const cardY = availTop + photoH + 24;
+          const cardH = availH - photoH - 24;
           drawElevatedCard(ctx, padX, cardY, cw, cardH, s.radius + 8, s, 'left');
 
-          const qL = measureTextBlock(ctx, qText, innerW, { size: 52, min: 32, maxLines: 8, maxHeight: cardH - 260, font: 'serif', lineHeight: 1.36 });
-          ctx.fillStyle = hexToRgba(s.accent, 0.14);
-          ctx.font = '700 220px Georgia, serif';
-          ctx.fillText('“', innerX - 18, cardY + 190);
-          const textY = cardY + Math.max(176, Math.round((cardH - qL.height - 96) * 0.48));
-          drawTextBlock(ctx, qText, innerX, textY, innerW, { size: 52, min: 32, maxLines: 8, maxHeight: cardH - 260, color: s.ink, font: 'serif', lineHeight: 1.36 });
+          const qL = measureTextBlock(ctx, qText, innerW, { size: 46, min: 30, maxLines: 8, maxHeight: cardH - 180, font: 'serif', lineHeight: 1.38 });
+          const textY = cardY + Math.max(96, Math.round((cardH - qL.height - 96) * 0.48)) + Math.round(qL.size * 0.72);
+          drawTextBlock(ctx, qText, innerX, textY, innerW, { size: 46, min: 30, maxLines: 8, maxHeight: cardH - 180, color: s.ink, font: 'serif', lineHeight: 1.38 });
           ctx.fillStyle = s.accent;
-          ctx.fillRect(innerX, textY + qL.height + 24, 92, 5);
+          ctx.fillRect(innerX, textY + qL.height + 20, 84, 5);
           ctx.font = '700 20px "Plus Jakarta Sans", Arial, sans-serif';
-          roundedRect(ctx, innerX, textY + qL.height + 54, Math.min(innerW, Math.max(200, ctx.measureText(capText).width + 64)), 52, 26, s.bg, s.line, 1.5);
-          ctx.fillStyle = s.ink;
-          ctx.fillText(capText, innerX + 28, textY + qL.height + 87, innerW - 56);
+          ctx.fillStyle = s.muted;
+          ctx.fillText(capText, innerX, textY + qL.height + 64, innerW);
         } else {
-          drawElevatedCard(ctx, padX, sheetY, cw, sheetH, s.radius + 8, s, 'left');
-          const bodyZoneTop = sheetY + 56;
-          const bodyZoneH = (sheetY + sheetH - 130) - bodyZoneTop;
-          const qL = measureTextBlock(ctx, qText, innerW, { size: 62, min: 36, maxLines: 10, maxHeight: bodyZoneH - 210, font: 'serif', lineHeight: 1.36 });
-          // Sculptural watermark glyph
-          ctx.fillStyle = hexToRgba(s.accent, 0.10);
-          ctx.font = '700 320px Georgia, serif';
-          ctx.fillText('“', innerX - 24, bodyZoneTop + 210);
-
-          const blockTotalH = 70 + qL.height + 96;
-          const qStartY = bodyZoneTop + Math.max(84, Math.round((bodyZoneH - blockTotalH) * 0.44)) + 44;
-          drawTextBlock(ctx, qText, innerX, qStartY, innerW, { size: 62, min: 36, maxLines: 10, maxHeight: bodyZoneH - 210, color: s.ink, font: 'serif', lineHeight: 1.36 });
+          drawElevatedCard(ctx, padX, availTop, cw, availH, s.radius + 8, s, 'left');
+          const qL = measureTextBlock(ctx, qText, innerW, { size: 54, min: 34, maxLines: 10, maxHeight: availH - 210, font: 'serif', lineHeight: 1.38 });
+          const qStartY = availTop + Math.max(110, Math.round((availH - qL.height - 120) * 0.44)) + Math.round(qL.size * 0.72);
+          drawTextBlock(ctx, qText, innerX, qStartY, innerW, { size: 54, min: 34, maxLines: 10, maxHeight: availH - 210, color: s.ink, font: 'serif', lineHeight: 1.38 });
           ctx.fillStyle = s.accent;
-          ctx.fillRect(innerX, qStartY + qL.height + 28, 96, 5);
-
-          ctx.font = '700 22px "Plus Jakarta Sans", Arial, sans-serif';
-          const pillW = Math.min(innerW, Math.max(240, ctx.measureText(capText).width + 72));
-          roundedRect(ctx, innerX, qStartY + qL.height + 64, pillW, 56, 28, s.bg, s.line, 1.5);
-          ctx.fillStyle = s.accent;
-          ctx.beginPath();
-          ctx.arc(innerX + 26, qStartY + qL.height + 92, 6, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = s.ink;
-          ctx.fillText(capText, innerX + 46, qStartY + qL.height + 99, pillW - 64);
-
-          if (isLastSlide) drawCreditsBar(innerX, innerW, sheetY + sheetH - 102);
-          else drawSwipeChip(innerX, innerW, sheetY + sheetH - 96);
+          ctx.fillRect(innerX, qStartY + qL.height + 24, 88, 5);
+          ctx.font = '700 21px "Plus Jakarta Sans", Arial, sans-serif';
+          ctx.fillStyle = s.muted;
+          ctx.fillText(capText, innerX, qStartY + qL.height + 70, innerW);
         }
       } else if (slide.type === 'stat') {
-        const sheetY = availTop + 8;
-        const sheetH = availH - 16;
-        const innerX = padX + 56;
-        const innerW = cw - 112;
+        const innerX = padX + 36;
+        const innerW = cw - 72;
         const bodyText = slide.body || 'Context explaining this number.';
 
-        const topStart = sheetY + 20;
-        const remH = sheetY + sheetH - topStart;
-
-        const photoH = hasSlideImage ? 350 : 0;
-        const heroH = hasSlideImage ? 370 : 510;
-        const descH = remH - heroH - 28 - (hasSlideImage ? photoH + 28 : 0);
-        let curY = topStart + 12;
+        const photoH = hasSlideImage ? 300 : 0;
+        const heroH = hasSlideImage ? 310 : 410;
+        const descH = availH - heroH - 22 - (hasSlideImage ? photoH + 22 : 0);
+        let curY = availTop;
 
         if (hasSlideImage) {
           drawImageSlot(ctx, slideImg, padX, curY, cw, photoH, tpl, s.radius + 6);
-          curY += photoH + 28;
+          curY += photoH + 22;
         }
         roundedRect(ctx, padX, curY, cw, heroH, s.radius + 10, s.accent);
-        // Concentric geometric depth rings inside hero KPI block
-        ctx.save();
-        ctx.beginPath();
-        if (typeof ctx.roundRect === 'function') ctx.roundRect(padX, curY, cw, heroH, s.radius + 10);
-        else ctx.rect(padX, curY, cw, heroH);
-        ctx.clip();
-        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.arc(padX + cw * 0.85, curY + heroH * 0.25, 220, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.beginPath();
-        ctx.arc(padX + cw * 0.85, curY + heroH * 0.25, 340, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
-
         ctx.fillStyle = s.accentInk;
         ctx.font = '700 17px "Plus Jakarta Sans", Arial, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(`KEY METRIC  ·  ${data.kicker.toUpperCase()}`, W / 2, curY + Math.round(heroH * 0.23));
+        ctx.fillText(`KEY METRIC  ·  ${data.kicker.toUpperCase()}`, W / 2, curY + Math.round(heroH * 0.25));
         ctx.textAlign = 'left';
-        drawFittedMetric(ctx, slide.metric || '00%', W / 2, curY + Math.round(heroH * 0.68), cw - 96, {
-          maxSize: 196, minSize: 72, font: s.font, weight: 700, color: s.accentInk, align: 'center'
+        drawFittedMetric(ctx, slide.metric || '00%', W / 2, curY + Math.round(heroH * 0.70), cw - 80, {
+          maxSize: 168, minSize: 64, font: s.font, weight: 700, color: s.accentInk, align: 'center'
         });
 
-        const descY = curY + heroH + 28;
+        const descY = curY + heroH + 22;
         drawElevatedCard(ctx, padX, descY, cw, descH, s.radius + 8, s, 'left');
         ctx.fillStyle = s.accent;
         ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText('WHAT IT MEANS', innerX, descY + 62);
-        const textSpaceH = descH - 210;
-        const bL = measureTextBlock(ctx, bodyText, innerW, { size: 46, min: 30, maxLines: 10, maxHeight: textSpaceH, font: s.font, lineHeight: 1.44 });
-        const textStartY = descY + 96 + Math.max(12, Math.round((textSpaceH - bL.height) * 0.35)) + Math.round(bL.size * 0.72);
-        drawTextBlock(ctx, bodyText, innerX, textStartY, innerW, { size: 46, min: 30, maxLines: 10, maxHeight: textSpaceH, color: s.ink, font: s.font, lineHeight: 1.44 });
-        if (isLastSlide) drawCreditsBar(innerX, innerW, descY + descH - 96);
-        else drawSwipeChip(innerX, innerW, descY + descH - 88);
+        ctx.fillText('WHAT IT MEANS', innerX, descY + 50);
+        const textSpaceH = descH - 110;
+        const bL = measureTextBlock(ctx, bodyText, innerW, { size: 42, min: 28, maxLines: 10, maxHeight: textSpaceH, font: s.font, lineHeight: 1.46 });
+        const textStartY = descY + 78 + Math.max(8, Math.round((textSpaceH - bL.height) * 0.35)) + Math.round(bL.size * 0.72);
+        drawTextBlock(ctx, bodyText, innerX, textStartY, innerW, { size: 42, min: 28, maxLines: 10, maxHeight: textSpaceH, color: s.ink, font: s.font, lineHeight: 1.46 });
       } else if (slide.type === 'photo') {
-        const sheetY = availTop + 8;
-        const sheetH = availH - 16;
-        const innerW = cw - 96;
         const capBody = slide.body || 'Observation for this slide.';
         if (slide.textOnly || !slideImg) {
-          drawElevatedCard(ctx, padX, sheetY, cw, sheetH, s.radius + 8, s, 'top');
-          const bL = measureTextBlock(ctx, capBody, innerW, { size: 52, min: 32, maxLines: 14, maxHeight: sheetH - 240, font: s.font, weight: 500, lineHeight: 1.46 });
-          const textStartY = sheetY + Math.round((sheetH - 120 - bL.height) / 2) + Math.round(bL.size * 0.78);
-          drawTextBlock(ctx, capBody, padX + 48, textStartY, innerW, { size: 52, min: 32, maxLines: 14, maxHeight: sheetH - 240, color: s.ink, font: s.font, weight: 500, lineHeight: 1.46 });
-          if (isLastSlide) drawCreditsBar(padX + 48, innerW, sheetY + sheetH - 102);
-          else drawSwipeChip(padX + 48, innerW, sheetY + sheetH - 94);
+          drawElevatedCard(ctx, padX, availTop, cw, availH, s.radius + 8, s, 'top');
+          const bL = measureTextBlock(ctx, capBody, cw - 72, { size: 48, min: 30, maxLines: 14, maxHeight: availH - 120, font: s.font, weight: 500, lineHeight: 1.48 });
+          const textStartY = availTop + Math.round((availH - bL.height) / 2) + Math.round(bL.size * 0.72);
+          drawTextBlock(ctx, capBody, padX + 36, textStartY, cw - 72, { size: 48, min: 30, maxLines: 14, maxHeight: availH - 120, color: s.ink, font: s.font, weight: 500, lineHeight: 1.48 });
         } else {
-          const photoH = 780;
-          const cardH = sheetH - photoH - 28;
-          drawImageSlot(ctx, slideImg, padX, sheetY, cw, photoH, tpl, s.radius + 6);
-          const cardY = sheetY + photoH + 28;
+          const photoH = 580;
+          const cardH = availH - photoH - 24;
+          drawImageSlot(ctx, slideImg, padX, availTop, cw, photoH, tpl, s.radius + 6);
+          const cardY = availTop + photoH + 24;
           drawElevatedCard(ctx, padX, cardY, cw, cardH, s.radius + 8, s, 'top');
-          const textSpaceH = cardH - 150;
-          const bL = measureTextBlock(ctx, capBody, innerW, { size: 46, min: 28, maxLines: 8, maxHeight: textSpaceH, color: s.ink, weight: 500, lineHeight: 1.44 });
-          const textStartY = cardY + Math.round((textSpaceH - bL.height) / 2) + Math.round(bL.size * 0.78) + 20;
-          drawTextBlock(ctx, capBody, padX + 48, textStartY, innerW, { size: 46, min: 28, maxLines: 8, maxHeight: textSpaceH, color: s.ink, weight: 500, lineHeight: 1.44 });
-          if (isLastSlide) drawCreditsBar(padX + 48, innerW, cardY + cardH - 96);
-          else drawSwipeChip(padX + 48, innerW, cardY + cardH - 88);
+          const textSpaceH = cardH - 64;
+          const bL = measureTextBlock(ctx, capBody, cw - 72, { size: 40, min: 26, maxLines: 8, maxHeight: textSpaceH, color: s.ink, weight: 500, lineHeight: 1.46 });
+          const textStartY = cardY + Math.round((cardH - bL.height) / 2) + Math.round(bL.size * 0.72);
+          drawTextBlock(ctx, capBody, padX + 36, textStartY, cw - 72, { size: 40, min: 26, maxLines: 8, maxHeight: textSpaceH, color: s.ink, weight: 500, lineHeight: 1.46 });
         }
       } else if (slide.type === 'cta') {
-        const sheetY = availTop + 16;
-        const sheetH = availH - 32;
-        const innerW = cw - 128;
+        const innerW = cw - 96;
         const cTitle = stripSlidePrefix(slide.title) || 'Follow For More';
         const cBody = slide.body || 'Save this post or follow for verified updates.';
-        const photoH = hasSlideImage ? 460 : 0;
-        const cardY = sheetY + (hasSlideImage ? photoH + 28 : 0);
-        const cardH = sheetH - (hasSlideImage ? photoH + 28 : 0);
+        const photoH = hasSlideImage ? 360 : 0;
+        const cardY = availTop + (hasSlideImage ? photoH + 22 : 0);
+        const cardH = availH - (hasSlideImage ? photoH + 22 : 0);
 
-        if (hasSlideImage) drawImageSlot(ctx, slideImg, padX, sheetY, cw, photoH, tpl, s.radius + 6);
+        if (hasSlideImage) drawImageSlot(ctx, slideImg, padX, availTop, cw, photoH, tpl, s.radius + 6);
         roundedRect(ctx, padX, cardY, cw, cardH, s.radius + 10, s.accent);
 
-        // Ambient highlight circle inside CTA poster
-        ctx.save();
-        ctx.beginPath();
-        if (typeof ctx.roundRect === 'function') ctx.roundRect(padX, cardY, cw, cardH, s.radius + 10);
-        else ctx.rect(padX, cardY, cw, cardH);
-        ctx.clip();
-        const ctaGlow = ctx.createRadialGradient(padX + cw * 0.8, cardY + cardH * 0.2, 20, padX + cw * 0.8, cardY + cardH * 0.2, 620);
-        ctaGlow.addColorStop(0, 'rgba(255,255,255,0.22)');
-        ctaGlow.addColorStop(1, 'rgba(255,255,255,0)');
-        ctx.fillStyle = ctaGlow;
-        ctx.fillRect(padX, cardY, cw, cardH);
-        ctx.restore();
+        const tL = measureTextBlock(ctx, cTitle, innerW, { size: 64, min: 38, maxLines: 3, font: s.font, lineHeight: 1.2 });
+        const bL = measureTextBlock(ctx, cBody, innerW, { size: 34, min: 24, maxLines: 5, weight: 400, lineHeight: 1.46 });
+        const groupH = 72 + tL.height + 28 + bL.height;
+        const groupTop = cardY + Math.max(64, Math.round((cardH - 150 - groupH) * 0.44));
 
-        const tL = measureTextBlock(ctx, cTitle, innerW, { size: 74, min: 42, maxLines: 3, font: s.font, lineHeight: 1.18 });
-        const bL = measureTextBlock(ctx, cBody, innerW, { size: 38, min: 26, maxLines: 5, weight: 400, lineHeight: 1.46 });
-        const groupH = 88 + tL.height + 36 + bL.height;
-        const groupTop = cardY + Math.max(96, Math.round((cardH - 220 - groupH) * 0.44));
-
-        ctx.fillStyle = 'rgba(255,255,255,0.28)';
-        ctx.fillRect(padX + 64, groupTop - 32, 92, 5);
         ctx.fillStyle = s.accentInk;
-        ctx.font = '700 18px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText(data.kicker.toUpperCase(), padX + 64, groupTop + 8);
-        drawTextBlock(ctx, cTitle, padX + 64, groupTop + 84, innerW, { size: 74, min: 42, maxLines: 3, color: s.accentInk, font: s.font, lineHeight: 1.18 });
-        drawTextBlock(ctx, cBody, padX + 64, groupTop + 120 + tL.height, innerW, { size: 38, min: 26, maxLines: 5, color: s.accentInk, weight: 400, lineHeight: 1.46 });
+        ctx.font = '700 17px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillText(data.kicker.toUpperCase(), padX + 48, groupTop);
+        drawTextBlock(ctx, cTitle, padX + 48, groupTop + 66, innerW, { size: 64, min: 38, maxLines: 3, color: s.accentInk, font: s.font, lineHeight: 1.2 });
+        drawTextBlock(ctx, cBody, padX + 48, groupTop + 98 + tL.height, innerW, { size: 34, min: 24, maxLines: 5, color: s.accentInk, weight: 400, lineHeight: 1.46 });
 
-        const btnY = cardY + cardH - 168;
-        roundedRect(ctx, padX + 64, btnY, innerW, 96, 48, s.surface);
+        const btnY = cardY + cardH - 124;
+        roundedRect(ctx, padX + 48, btnY, innerW, 76, 38, s.surface);
         ctx.fillStyle = s.ink;
-        ctx.font = '700 23px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.font = '700 21px "Plus Jakarta Sans", Arial, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(isLastSlide ? (slide.caption || `CREDITS · ${data.source}`) : (slide.caption || data.source), W / 2, btnY + 57, innerW - 64);
+        ctx.fillText(slide.caption || data.source, W / 2, btnY + 46, innerW - 48);
         ctx.textAlign = 'left';
       } else {
-        // Unified Premium Full-Page Story Reader Sheet (`point` & `full-story`)
-        const sheetY = availTop + 8;
-        const sheetH = availH - 16;
-        const innerX = padX + 56;
-        const innerW = cw - 112;
+        // Sample-2 Mobile-First Editorial Reader Canvas (`point` & `full-story`)
+        // Zero extra subheader pills, zero double card padding, zero swipe/dot clutter
         const bodyText = slide.body || data.summary;
-
-        drawElevatedCard(ctx, padX, sheetY, cw, sheetH, s.radius + 8, s, 'top');
-
-        let contentStartY = sheetY + 84;
+        let contentStartY = availTop + 14;
         if (hasSlideImage) {
-          const photoH = 420;
-          drawImageSlot(ctx, slideImg, innerX, sheetY + 46, innerW, photoH, tpl, s.radius + 6);
-          contentStartY = sheetY + photoH + 98;
+          const photoH = 360;
+          drawImageSlot(ctx, slideImg, padX, availTop, cw, photoH, tpl, s.radius + 6);
+          contentStartY = availTop + photoH + 42;
         }
 
-        const bottomReserve = 136;
-        const maxBodyH = (sheetY + sheetH - bottomReserve) - contentStartY;
+        const maxBodyH = (availBottom - 16) - contentStartY;
         const paras = String(bodyText || '').split(/\n+/).map(p => p.trim()).filter(Boolean);
 
         if (paras.length >= 2 && !hasSlideImage) {
-          // Multi-paragraph visual spotlight: Highlight Paragraph 1 with tinted left-accent box, then clean prose below
           const leadText = paras[0];
           const restText = paras.slice(1).join('\n\n');
-          const leadBoxW = innerW - 56;
+          const leadTextX = padX + 24;
+          const leadTextW = cw - 28;
           const totalCharLen = bodyText.length;
-          const baseSize = totalCharLen <= 520 ? 44 : (totalCharLen <= 720 ? 39 : 35);
+          const baseSize = totalCharLen <= 520 ? 40 : (totalCharLen <= 740 ? 36 : 32);
 
-          const leadL = measureTextBlock(ctx, leadText, leadBoxW, {
-            size: Math.min(42, baseSize + 2), min: 25, maxLines: 12, maxHeight: Math.round(maxBodyH * 0.50), font: s.font, weight: 600, lineHeight: 1.44
+          const leadL = measureTextBlock(ctx, leadText, leadTextW, {
+            size: Math.min(42, baseSize + 2), min: 24, maxLines: 12, maxHeight: Math.round(maxBodyH * 0.50), font: s.font, weight: 700, lineHeight: 1.46
           });
-          const leadBoxH = leadL.height + 44;
-          const restMaxH = Math.max(160, maxBodyH - leadBoxH - 42);
-          const restL = measureTextBlock(ctx, restText, innerW, {
-            size: baseSize, min: 25, maxLines: 22, maxHeight: restMaxH, font: s.font, weight: 400, lineHeight: 1.48, paraGapRatio: 0.48
+          const restMaxH = Math.max(140, maxBodyH - leadL.height - 38);
+          const restL = measureTextBlock(ctx, restText, cw, {
+            size: baseSize, min: 24, maxLines: 22, maxHeight: restMaxH, font: s.font, weight: 400, lineHeight: 1.52, paraGapRatio: 0.44
           });
 
-          const totalContentH = leadBoxH + 40 + restL.height;
+          const totalContentH = leadL.height + 36 + restL.height;
           const extraSpace = Math.max(0, maxBodyH - totalContentH);
-          const leadBoxY = contentStartY + (extraSpace > 160 ? Math.round(extraSpace * 0.16) : 0);
+          const leadY = contentStartY + (extraSpace > 80 ? Math.round(extraSpace * 0.36) : 0) + Math.round(leadL.size * 0.72);
 
-          roundedRect(ctx, innerX, leadBoxY, innerW, leadBoxH, s.radius + 4, hexToRgba(s.accent, s.dark ? 0.13 : 0.05));
           ctx.fillStyle = s.accent;
-          ctx.fillRect(innerX, leadBoxY + 12, 6, Math.max(24, leadBoxH - 24));
-          drawTextBlock(ctx, leadText, innerX + 30, leadBoxY + 28 + Math.round(leadL.size * 0.72), leadBoxW, {
-            size: Math.min(42, baseSize + 2), min: 25, maxLines: 12, maxHeight: Math.round(maxBodyH * 0.50), color: s.ink, font: s.font, weight: 600, lineHeight: 1.44
+          ctx.fillRect(padX, leadY - Math.round(leadL.size * 0.72), 6, Math.max(36, leadL.height));
+          drawTextBlock(ctx, leadText, leadTextX, leadY, leadTextW, {
+            size: Math.min(42, baseSize + 2), min: 24, maxLines: 12, maxHeight: Math.round(maxBodyH * 0.50), color: s.ink, font: s.font, weight: 700, lineHeight: 1.46
           });
 
-          const restStartY = leadBoxY + leadBoxH + 44 + Math.round(restL.size * 0.72);
-          drawTextBlock(ctx, restText, innerX, restStartY, innerW, {
-            size: baseSize, min: 25, maxLines: 22, maxHeight: restMaxH, color: s.ink, font: s.font, weight: 400, lineHeight: 1.48, paraGapRatio: 0.48
+          const restStartY = leadY + leadL.height + 36;
+          drawTextBlock(ctx, restText, padX, restStartY, cw, {
+            size: baseSize, min: 24, maxLines: 22, maxHeight: restMaxH, color: s.ink, font: s.font, weight: 400, lineHeight: 1.52, paraGapRatio: 0.44
           });
         } else {
-          // Single-block editorial prose with subtle accent guide rail
-          const bL = measureTextBlock(ctx, bodyText, innerW - 34, {
-            size: 48, min: 28, maxLines: 28, maxHeight: maxBodyH, font: s.font, weight: 400, lineHeight: 1.48, paraGapRatio: 0.48
+          const totalCharLen = bodyText.length;
+          const startSize = hasSlideImage ? (totalCharLen <= 520 ? 36 : 32) : (totalCharLen <= 520 ? 42 : 36);
+          const bL = measureTextBlock(ctx, bodyText, cw - 28, {
+            size: startSize, min: 24, maxLines: 26, maxHeight: maxBodyH, font: s.font, weight: 400, lineHeight: 1.5, paraGapRatio: 0.44
           });
           const extraRoom = Math.max(0, maxBodyH - bL.height);
-          const bodyY = contentStartY + (extraRoom > 180 ? Math.round(extraRoom * 0.28) : 0);
-          ctx.fillStyle = hexToRgba(s.accent, 0.35);
-          ctx.fillRect(innerX, bodyY - Math.round(bL.size * 0.72), 5, Math.min(bL.height, 280));
-          drawTextBlock(ctx, bodyText, innerX + 30, bodyY, innerW - 34, {
-            size: 48, min: 28, maxLines: 28, maxHeight: maxBodyH, color: s.ink, font: s.font, weight: 400, lineHeight: 1.48, paraGapRatio: 0.48
+          const bodyY = contentStartY + (extraRoom > 80 ? Math.round(extraRoom * 0.35) : 0) + Math.round(bL.size * 0.72);
+          ctx.fillStyle = hexToRgba(s.accent, 0.45);
+          ctx.fillRect(padX, bodyY - Math.round(bL.size * 0.72), 5, Math.min(bL.height, 260));
+          drawTextBlock(ctx, bodyText, padX + 26, bodyY, cw - 28, {
+            size: startSize, min: 24, maxLines: 26, maxHeight: maxBodyH, color: s.ink, font: s.font, weight: 400, lineHeight: 1.5, paraGapRatio: 0.44
           });
         }
-
-        if (isLastSlide) {
-          drawCreditsBar(innerX, innerW, sheetY + sheetH - 102);
-        } else {
-          drawSwipeChip(innerX, innerW, sheetY + sheetH - 96);
-        }
-      }
-    }
-
-    // Minimal carousel progress dots + very subtle swipe arrow on Slide 01
-    if (totalSlides > 1 && totalSlides <= 12) {
-      const darkBackdrop = (slideIdx === 0 && (tpl.posture === 'full-photo-cover' || tpl.posture === 'sports-score-cover'))
-        || (slideIdx > 0 && tpl.posture === 'framed-photo-panel');
-      const dotGap = 20;
-      const startX = W / 2 - ((totalSlides - 1) * dotGap) / 2;
-      const dotY = FOOTER_Y - 24;
-      for (let d = 0; d < totalSlides; d++) {
-        const active = d === slideIdx;
-        ctx.fillStyle = active
-          ? (darkBackdrop ? '#ffffff' : s.accent)
-          : (darkBackdrop ? 'rgba(255,255,255,0.38)' : s.line);
-        ctx.beginPath();
-        ctx.arc(startX + d * dotGap, dotY, active ? 5.5 : 4, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      if (slideIdx === 0) {
-        const ax = W - 82;
-        const ay = FOOTER_Y - 34;
-        ctx.fillStyle = darkBackdrop ? 'rgba(255,255,255,0.22)' : 'rgba(23,25,23,0.08)';
-        ctx.beginPath();
-        ctx.arc(ax, ay, 17, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = darkBackdrop ? '#ffffff' : s.accent;
-        ctx.lineWidth = 2.6;
-        ctx.lineCap = 'round';
-        ctx.lineJoin = 'round';
-        ctx.beginPath();
-        ctx.moveTo(ax - 3, ay - 6);
-        ctx.lineTo(ax + 4, ay);
-        ctx.lineTo(ax - 3, ay + 6);
-        ctx.stroke();
       }
     }
     ctx.restore();
 
-    // Fixed Header & Fixed Footer always painted cleanly on top
+    // Thin Top Watermark & Thin Bottom Source always painted cleanly on top
     drawFixedHeader(ctx, tpl, data, badgeText);
     drawFixedFooter(ctx, data, slideIdx === totalSlides - 1 ? data.source : data.cta, slideIdx === totalSlides - 1);
   }
@@ -1849,7 +1657,7 @@
         const canvas = document.createElement('canvas');
         canvas.className = 'slide-canvas';
         canvas.width = 540;
-        canvas.height = 960;
+        canvas.height = 675;
         card.append(head, canvas);
         trackEl.append(card);
         canvasesToPaint.push({ canvas, idx, slideObj });
@@ -1868,7 +1676,7 @@
       setStatus(
         anyCors
           ? 'Preview rendered. Remote image blocks CORS export — use a CORS-enabled URL for PNG downloads.'
-          : `${total} slides ready at 1080 × 1920.`,
+          : `${total} slides ready at 1080 × 1350.`,
         anyCors
       );
     }

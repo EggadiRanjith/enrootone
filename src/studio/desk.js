@@ -158,12 +158,21 @@
   }
 
   function formatStudioCaption(item) {
+    const matcher = window.ENROOTONE_MATCHER;
+    const cfg = channelConfigs[item?.channelId || 'ts-ap'] || null;
+    if (matcher?.buildSocialCaption) {
+      return matcher.buildSocialCaption({
+        story: item?.story || {},
+        cardData: item?.cardData || {},
+        region: item?.region || {},
+        channel: cfg
+      });
+    }
     const card = item?.cardData || {};
     const parts = [card.headline || item?.story?.title || '', card.summary || ''].filter(Boolean);
     const lastSlide = (card.slides || [])[card.slides.length - 1];
     if (lastSlide?.caption) parts.push(lastSlide.caption);
     else if (item?.story?.publisher) parts.push(`Source: ${item.story.publisher}`);
-    if (item?.story?.link) parts.push(item.story.link);
     return parts.join('\n\n').trim();
   }
 
@@ -235,7 +244,7 @@
       const canvas = document.createElement('canvas');
       canvas.className = 'template-thumb';
       canvas.width = 360;
-      canvas.height = 640;
+      canvas.height = 450;
 
       const metaRow = document.createElement('div');
       metaRow.className = 'desk-badges';

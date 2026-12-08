@@ -101,6 +101,25 @@ function validatePublishConfig({ accessToken, igUserId, fbPageId }, channel) {
   }
 }
 
+function buildCarouselAltTexts(item, slideCount) {
+  const card = item?.cardData || {};
+  const headline = String(card.headline || item?.story?.title || '').trim();
+  const summary = String(card.summary || '').trim();
+  const brand = String(card.brandBadge || channelBrandFallback(item)).trim();
+  const out = [`${headline} — ${summary} | ${brand}`.slice(0, 900)];
+  const slides = Array.isArray(card.slides) ? card.slides : [];
+  for (let i = 1; i < slideCount; i++) {
+    const s = slides[i - 1] || {};
+    const excerpt = String(s.body || '').replace(/\s+/g, ' ').trim().slice(0, 520);
+    out.push(`${headline} | ${excerpt} | ${brand}`.slice(0, 900));
+  }
+  return out;
+}
+
+function channelBrandFallback(item) {
+  return item?.story?.publisher || 'EnrootOne';
+}
+
 async function publishItemWithChecks({
   channelId,
   item,
@@ -125,11 +144,13 @@ async function publishItemWithChecks({
 
     const publishTasks = [];
     if (igUserId) {
+      const altTexts = buildCarouselAltTexts(item, publicUrls.length);
       publishTasks.push(
         publishInstagramCarousel({
           igUserId,
           accessToken,
           imageUrls: publicUrls,
+          altTexts,
           caption: item.socialCaption
         }).then(igRes => {
           publishedResults.instagramId = igRes.id;

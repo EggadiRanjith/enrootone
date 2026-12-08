@@ -115,39 +115,15 @@ export function validatePolishedCandidate(story, candidate, validPresetIds, ENGI
   return { ok: true, presetId, slides: sanitizedSlides, candidate, normalize: ENGINE.normalizeData };
 }
 
-function buildHashtags(regionCode, storyText, channel = null) {
-  if (channel && Array.isArray(channel.baseHashtags) && channel.baseHashtags.length && channel.id !== 'ts-ap') {
-    const base = [...channel.baseHashtags];
-    for (const rule of channel.topicTags || []) {
-      if (new RegExp(rule.pattern, 'i').test(storyText)) base.push(rule.tag);
-    }
-    return [...new Set(base)].slice(0, 5).join(' ');
+export function buildDeterministicCaption(story, cardData, region, channel = null, MATCHER = null, isSensitive = false) {
+  if (MATCHER?.buildSocialCaption) {
+    return MATCHER.buildSocialCaption({ story, cardData, region, channel, isSensitive });
   }
-  const base = regionCode === 'andhra-pradesh'
-    ? ['#AndhraPradesh', '#APNews', '#EnrootOne']
-    : (regionCode === 'ts-ap' ? ['#Telangana', '#AndhraPradesh', '#EnrootOne'] : ['#Telangana', '#Hyderabad', '#EnrootOne']);
-  const topicTags = [
-    [/\b(?:amaravati|crda)\b|అమరావతి/i, '#Amaravati'],
-    [/\bvijayawada\b|విజయవాడ/i, '#Vijayawada'],
-    [/\b(?:visakhapatnam|vizag)\b|విశాఖ/i, '#Visakhapatnam'],
-    [/\b(?:warangal|karimnagar|nizamabad|khammam)\b|వరంగల్/i, '#TelanganaNews'],
-    [/\bmetro\b|మెట్రో/i, '#HyderabadMetro'],
-    [/\b(?:cricket|ipl|srh)\b|క్రికెట్/i, '#Cricket'],
-    [/\b(?:tirumala|tirupati|ttd)\b|తిరుమల/i, '#Tirumala'],
-    [/\b(?:rain|flood|monsoon|cyclone|imd)\b|వర్షం|తుఫాను/i, '#WeatherUpdate'],
-    [/\b(?:job|recruitment|dsc|tgpsc|appsc|exam)\b|ఉద్యోగాలు|పరీక్ష/i, '#TSAPJobs'],
-    [/\b(?:farmer|rythu|paddy|irrigation)\b|రైతు/i, '#Farmers']
-  ];
-  for (const [re, tag] of topicTags) {
-    if (re.test(storyText)) base.push(tag);
-  }
-  return [...new Set(base)].slice(0, 5).join(' ');
-}
-
-export function buildDeterministicCaption(story, cardData, region, channel = null) {
   const creditPart = cardData.imageCredit ? ` | ${cardData.imageCredit}` : '';
-  const tags = buildHashtags(region.code, `${cardData.headline} ${cardData.summary}`, channel);
   const postingBrand = channel?.postingBrand || channel?.brandName || 'enrootone.telugu.news';
+  const tags = Array.isArray(channel?.baseHashtags) && channel.baseHashtags.length
+    ? channel.baseHashtags.slice(0, 6).join(' ')
+    : '#TeluguNews #Telangana #EnrootOne';
   return [
     cardData.headline,
     '',
@@ -166,14 +142,14 @@ export function buildLeanPolishPrompt({ story, region, tone, channel = null }) {
   const editorBrand = channel?.postingBrand || channel?.brandName || 'enrootone.telugu.news';
 
   return [
-    `Role: Senior social news editor for ${editorBrand}.`,
+    `Role: Senior social media growth & news editor for ${editorBrand}.`,
     `Tone [${tone.mode}]: ${tone.guidance}`,
     ...(channel?.extraAiRule ? [`Domain rule: ${channel.extraAiRule}`] : []),
     `Language: ${isTeluguStory ? 'Crisp natural journalistic Telugu' : 'Crisp engaging editorial English'}.`,
-    'Rules: Use ONLY verified facts/numbers below. Zero hallucinated stats or hashtags.',
+    'Rules: Use ONLY verified facts/numbers below. Zero hallucinated stats or hashtags. Write a scroll-stopping factual hook and high-retention narrative.',
     'Write engaging, complete editorial prose for each slide (420-700 chars per slide, NEVER short fragments or empty space). Add slide 2 only if total facts support 2 rich full slides.',
     'Return strict JSON only:',
-    '{"kicker":"<=24 chars 2-word topic badge","headline":"<=92 chars punchy factual hook","summary":"110-175 chars engaging complete reader deck","slides":[{"type":"point","title":"Why It Matters","body":"420-700 chars engaging factual narrative"},{"type":"full-story","title":"Full Context","body":"420-700 chars deeper verified context"}],"socialCaption":"2-3 engaging lines for IG/FB without hashtags or credits"}',
+    '{"kicker":"<=24 chars 2-word topic badge","headline":"<=92 chars punchy factual hook","summary":"110-175 chars engaging complete reader deck","slides":[{"type":"point","title":"Why It Matters","body":"420-700 chars engaging factual narrative"},{"type":"full-story","title":"Full Context","body":"420-700 chars deeper verified context"}],"socialCaption":"2-3 scroll-stopping lines for IG/FB with key facts and reader question (no hashtags or links)"}',
     `REGION:${region.label} | SOURCE:${story.publisher || 'Desk'}`,
     `TITLE:${story.title}`,
     `FACTS:\n${sourceParagraphs}`
@@ -292,8 +268,9 @@ export async function polishStoryWithSafeAI(story, media, repoRoot, channel = nu
   const basePreset = MATCHER.pickPreset(story, TEMPLATES, Boolean(media.imageUrl), channel);
   const baseCardData = MATCHER.buildCardDataForStory(story, media, channel);
   const region = MATCHER.detectRegion(story, channel);
-  const fallbackCaption = buildDeterministicCaption(story, baseCardData, region, channel);
   const tone = classifyTonePolicy(story, channel);
+  const isSensitive = tone.mode === 'STRICT_FACTUAL';
+  const fallbackCaption = buildDeterministicCaption(story, baseCardData, region, channel, MATCHER, isSensitive);
 
   if (process.env.AI_SKIP_SENSITIVE === 'true' && tone.mode === 'STRICT_FACTUAL') {
     return {
@@ -365,11 +342,16 @@ export async function polishStoryWithSafeAI(story, media, repoRoot, channel = nu
       const chosenPreset = check.presetId
         ? (TEMPLATES.find(t => t.id === check.presetId) || basePreset)
         : basePreset;
-      const creditPart = mergedCard.imageCredit ? ` | ${mergedCard.imageCredit}` : '';
-      const tags = buildHashtags(region.code, `${mergedCard.headline} ${mergedCard.summary}`, channel);
       const cleanAiSocial = String(parsed.socialCaption || '').replace(/#\S+/g, '').trim();
       const socialCaption = cleanAiSocial
-        ? `${cleanAiSocial}\n\nCredits: Source ${story.publisher || channel?.brandName || 'EnrootOne'}${creditPart}\n${tags}`
+        ? MATCHER.buildSocialCaption({
+            story,
+            cardData: mergedCard,
+            region,
+            channel,
+            aiLead: cleanAiSocial,
+            isSensitive
+          })
         : fallbackCaption;
 
       return {

@@ -33,7 +33,7 @@ function startStaticServer(repoRoot) {
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 </head>
 <body>
-  <canvas id="c" width="1080" height="1920"></canvas>
+  <canvas id="c" width="1080" height="1350"></canvas>
   <script src="/src/engine/registry.js"></script>
   <script src="/src/engine/renderer.js"></script>
 </body>
@@ -90,7 +90,7 @@ async function launchBrowser() {
 export async function createBatchRenderer(repoRoot) {
   const { server, port } = await startStaticServer(repoRoot);
   const browser = await launchBrowser();
-  const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
+  const page = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
   await page.goto(`http://127.0.0.1:${port}/__render_harness.html`, { waitUntil: 'networkidle', timeout: 25000 });
   await page.evaluate(async () => {
     if (document.fonts?.ready) await document.fonts.ready;

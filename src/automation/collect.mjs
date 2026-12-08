@@ -508,6 +508,11 @@ export function scoreStoryImportance(story, nowMs = Date.now()) {
   // Richer story depth keeps reading slides informative
   score += Math.min(story.rssParagraphs?.length || 0, 4) * 5;
   if (story.sourceType === 'official_government_release') score += 8;
+  // Boost public-utility & high-share stories (schemes, jobs, transport, alerts, metrics)
+  const reachText = `${story.title || ''} ${story.snippet || ''}`;
+  if (/\b(?:jobs?|recruitment|scheme|mahalakshmi|metro|rtc|crore|percent|%|alert|rain|cyclone|cricket|ipl|srh)\b|ఉద్యోగాలు|పథక|మహాలక్ష్మి|మెట్రో|ఆర్టీసీ|కోట్లు|వర్ష|తుఫాను|క్రికెట్/i.test(reachText)) {
+    score += 8;
+  }
   // Smooth recency boost (0..24 points across first 16 hours)
   if (story.publishedAt) {
     const pubMs = Date.parse(story.publishedAt);

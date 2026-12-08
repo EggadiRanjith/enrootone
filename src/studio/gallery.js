@@ -209,7 +209,7 @@
       const canvas = document.createElement('canvas');
       canvas.className = 'template-thumb';
       canvas.width = 360;
-      canvas.height = 640;
+      canvas.height = 450;
       canvas.setAttribute('role', 'img');
       canvas.setAttribute('aria-label', `${tpl.number} ${tpl.name}`);
 

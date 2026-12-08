@@ -491,4 +491,60 @@ assert.equal(utmParsed[0].link, 'https://news.example/metro');
 const junkFiltered = filterFreshCandidates(utmParsed, {});
 assert.equal(junkFiltered.length, 1);
 
-console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, and non-AI fallback tests passed.');
+// 10. Social reach helpers: hashtags, SEO keywords, scroll-stopping hooks, and tone-aware CTAs
+const rtcText = 'హైదరాబాద్ లో మహాలక్ష్మి పథకం ఆర్టీసీ ప్రయాణికులకు గుడ్ న్యూస్: 4,538 కొత్త పోస్టులు విడుదల';
+const tsRegion = { code: 'telangana', label: 'TELANGANA' };
+const rtcTags = M.extractSocialHashtags(tsRegion, rtcText);
+assert.ok(rtcTags.length <= 8, 'Expected at most 8 hashtags');
+assert.ok(rtcTags.includes('#Hyderabad'), 'Expected city hashtag #Hyderabad');
+assert.ok(rtcTags.includes('#TGSRTC') && rtcTags.includes('#MahalakshmiScheme'), 'Expected TS scheme/RTC hashtags');
+assert.ok(rtcTags.includes('#TeluguNews'), 'Expected #TeluguNews regional reach tag');
+
+const rtcKeywords = M.extractSearchKeywords(rtcText, tsRegion);
+assert.ok(rtcKeywords.length >= 2 && rtcKeywords.length <= 6, 'Expected 2-6 SEO search keywords');
+assert.ok(!rtcKeywords.some((k) => k.startsWith('#')), 'Keywords should not contain #');
+
+const tsCaption = M.buildSocialCaption({
+  story: {
+    title: 'మహాలక్ష్మి పథకానికి మూడేళ్లు.. ఆర్టీసీ ప్రయాణికులకు మరో గుడ్‌న్యూస్',
+    snippet: 'తెలంగాణ మహిళలకు ఆర్టీసీ బస్సుల్లో ఉచిత ప్రయాణం అందిస్తున్న మహాలక్ష్మి పథకం కీలక మైలురాయిని చేరుకుంది.',
+    publisher: '10TV Telugu',
+    link: 'https://news.example/rtc-mahalakshmi',
+  },
+  cardData: {
+    kicker: 'TELANGANA',
+    headline: 'మహాలక్ష్మి పథకానికి మూడేళ్లు.. ఆర్టీసీ ప్రయాణికులకు మరో గుడ్‌న్యూస్',
+    summary: 'తెలంగాణ మహిళలకు ఆర్టీసీ బస్సుల్లో ఉచిత ప్రయాణం అందిస్తున్న మహాలక్ష్మి పథకం కీలక మైలురాయిని చేరుకుంది.',
+    imageCredit: 'Photo: 10TV Telugu',
+  },
+  region: tsRegion,
+});
+assert.ok(tsCaption.includes('TELANGANA:'), 'Expected above-the-fold regional hook');
+assert.ok(tsCaption.includes('Keywords:'), 'Expected SEO Keywords line');
+assert.ok(tsCaption.includes('షేర్ & సేవ్'), 'Expected Telugu save/share CTA for public utility post');
+assert.ok(!tsCaption.includes('https://'), 'Social caption must not leak raw outbound URLs');
+
+const sensitiveCaption = M.buildSocialCaption({
+  story: {
+    title: 'నిపా వైరస్ అప్రమత్తత: వైద్య ఆరోగ్య శాఖ హెల్ప్‌లైన్',
+    snippet: 'ప్రజలు అప్రమత్తంగా ఉండాలని అధికారులు సూచించారు.',
+    publisher: 'TV9 Telugu',
+  },
+  cardData: {
+    kicker: 'TELANGANA',
+    headline: 'నిపా వైరస్ అప్రమత్తత: వైద్య ఆరోగ్య శాఖ హెల్ప్‌లైన్',
+    summary: 'ప్రజలు అప్రమత్తంగా ఉండాలని అధికారులు సూచించారు.',
+  },
+  region: tsRegion,
+  isSensitive: true,
+});
+assert.ok(!sensitiveCaption.includes('షేర్ & సేవ్'), 'Sensitive tragedy/health captions must omit casual engagement prompt');
+assert.ok(sensitiveCaption.includes('అధికారిక అప్‌డేట్స్'), 'Expected neutral Telugu CTA for sensitive story');
+
+const rankedUtility = rankStoriesByImportance([
+  { title: 'City cultural festival held in auditorium', summary: 'Local artists participated.', source: 'Generic', pubDate: new Date().toISOString() },
+  { title: 'TGSRTC 4,538 new jobs and Mahalakshmi scheme update', summary: 'Important announcement for Hyderabad passengers and youth.', source: 'Eenadu', pubDate: new Date().toISOString() },
+]);
+assert.ok(rankedUtility[0].title.includes('TGSRTC'), 'High-utility jobs/scheme story should rank first');
+
+console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, and reach tests passed.');

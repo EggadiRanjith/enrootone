@@ -68,17 +68,20 @@ async function waitForIgContainer(containerId, token, maxWaitMs = 60000) {
   throw new Error(`Timed out waiting for IG container ${containerId}`);
 }
 
-export async function publishInstagramCarousel({ igUserId, accessToken, imageUrls, caption }) {
+export async function publishInstagramCarousel({ igUserId, accessToken, imageUrls, altTexts = [], caption }) {
   if (!Array.isArray(imageUrls) || imageUrls.length < 2) {
     throw new Error('Instagram carousel requires at least 2 public HTTPS image URLs.');
   }
 
-  const children = await Promise.all(imageUrls.map(async imgUrl => {
-    const child = await graphPost(`/${encodeURIComponent(igUserId)}/media`, {
+  const children = await Promise.all(imageUrls.map(async (imgUrl, idx) => {
+    const params = {
       image_url: imgUrl,
       is_carousel_item: 'true',
       access_token: accessToken
-    });
+    };
+    const alt = String(altTexts?.[idx] || '').trim().slice(0, 950);
+    if (alt) params.alt_text = alt;
+    const child = await graphPost(`/${encodeURIComponent(igUserId)}/media`, params);
     await waitForIgContainer(child.id, accessToken);
     return child.id;
   }));

@@ -22,6 +22,7 @@
   const lockForm = document.getElementById('admin-lock-form');
   const passcodeInput = document.getElementById('admin-passcode-input');
   const lockError = document.getElementById('admin-lock-error');
+  const unlockBtn = document.getElementById('admin-unlock-btn');
   const lockBtn = document.getElementById('admin-lock-btn');
 
   const globalToggle = document.getElementById('global-wf-toggle');
@@ -68,6 +69,24 @@
     if (!globalMsg) return;
     globalMsg.textContent = msg;
     globalMsg.className = `admin-action-msg ${isWarn ? 'warn' : ''}`;
+  }
+
+  function setButtonBusy(button, label) {
+    if (!button) return;
+    if (!button.dataset.idleLabel) button.dataset.idleLabel = button.textContent;
+    button.disabled = true;
+    button.classList.add('is-loading');
+    button.setAttribute('aria-busy', 'true');
+    if (label) button.textContent = label;
+  }
+
+  function clearButtonBusy(button, label, keepDisabled = false) {
+    if (!button) return;
+    button.textContent = label ?? button.dataset.idleLabel ?? button.textContent;
+    delete button.dataset.idleLabel;
+    button.classList.remove('is-loading');
+    button.removeAttribute('aria-busy');
+    button.disabled = keepDisabled;
   }
 
   function syncPatBadge() {
@@ -404,7 +423,7 @@
         return;
       }
 
-      saveBtn.disabled = true;
+      setButtonBusy(saveBtn, `Saving ${metaTitle(id)}…`);
       showCardMsg(`Saving ${id}.json to GitHub…`);
       try {
         await putRepoJson(
@@ -417,12 +436,13 @@
         );
         channelConfigs[id] = cfg;
         card.classList.remove('is-dirty');
-        saveBtn.textContent = `Save ${metaTitle(id)} Settings`;
+        clearButtonBusy(saveBtn, `Save ${metaTitle(id)} Settings`);
         showCardMsg(`Saved ${id} settings cleanly to GitHub!`);
       } catch (err) {
         showCardMsg(`Save failed (${err.message}). Verify PAT has Contents: write permission.`, true);
+        clearButtonBusy(saveBtn, `Save ${metaTitle(id)} Settings`);
       } finally {
-        saveBtn.disabled = false;
+        if (saveBtn?.classList.contains('is-loading')) clearButtonBusy(saveBtn, `Save ${metaTitle(id)} Settings`);
       }
     });
 
@@ -433,7 +453,7 @@
         showCardMsg(`Opened GitHub Actions—choose "${id}" under Run workflow, or connect PAT above for 1-click runs.`);
         return;
       }
-      runBtn.disabled = true;
+      setButtonBusy(runBtn, `Starting ${metaTitle(id)}…`);
       showCardMsg(`Dispatching ${id} run on GitHub Actions…`);
       try {
         const res = await fetch(`${WORKFLOW_API}/dispatches`, {
@@ -450,7 +470,7 @@
       } catch (err) {
         showCardMsg(`Run dispatch failed (${err.message}).`, true);
       } finally {
-        runBtn.disabled = false;
+        clearButtonBusy(runBtn, `Run ${metaTitle(id)} Now`);
       }
     });
 
@@ -480,7 +500,7 @@
           showCardMsg(`GitHub Token needed for 1-click approval — or trigger approve_id="${approveId}" on GitHub Actions.`, true);
           return;
         }
-        btn.disabled = true;
+        setButtonBusy(btn, 'Publishing…');
         showCardMsg(`Approving & publishing [${approveId}] via GitHub Actions…`);
         try {
           const res = await fetch(`${WORKFLOW_API}/dispatches`, {
@@ -493,11 +513,11 @@
             body: JSON.stringify({ ref: 'main', inputs: { channel: id, dry_run: 'false', approve_id: approveId } })
           });
           if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-          btn.textContent = 'Dispatched ✓';
+          clearButtonBusy(btn, 'Dispatched ✓', true);
           showCardMsg(`Approved [${approveId}] — publishing job started! Refresh in ~30s to confirm removal.`);
         } catch (err) {
           showCardMsg(`Approve failed (${err.message}).`, true);
-          btn.disabled = false;
+          clearButtonBusy(btn);
         }
       });
     });
@@ -517,27 +537,27 @@
 
     card.querySelector('.ch-discard-all-btn')?.addEventListener('click', async btnEvt => {
       const btn = btnEvt.currentTarget;
-      btn.disabled = true;
+      setButtonBusy(btn, 'Clearing…');
       try {
         const ok = await updatePendingList([], `chore(admin): clear pending queue for ${id}`);
-        if (!ok) btn.disabled = false;
+        if (!ok) clearButtonBusy(btn);
       } catch (err) {
         showCardMsg(`Clear queue failed (${err.message}).`, true);
-        btn.disabled = false;
+        clearButtonBusy(btn);
       }
     });
 
     card.querySelectorAll('.ch-discard-btn').forEach(btn => {
       btn.addEventListener('click', async () => {
         const discardId = btn.dataset.discardId;
-        btn.disabled = true;
+        setButtonBusy(btn, 'Removing…');
         const nextList = (channelPending[id] || []).filter(item => item.id !== discardId);
         try {
           const ok = await updatePendingList(nextList, `chore(admin): discard pending story ${discardId} from ${id}`);
-          if (!ok) btn.disabled = false;
+          if (!ok) clearButtonBusy(btn);
         } catch (err) {
           showCardMsg(`Discard failed (${err.message}).`, true);
-          btn.disabled = false;
+          clearButtonBusy(btn);
         }
       });
     });
@@ -563,15 +583,12 @@
   }
 
   refreshBtn?.addEventListener('click', async () => {
-    refreshBtn.disabled = true;
-    const prev = refreshBtn.textContent;
-    refreshBtn.textContent = 'Refreshing…';
+    setButtonBusy(refreshBtn, 'Refreshing…');
     try {
       await loadHub();
       setGlobalMsg('Reloaded live channel configurations, pending queue, and run status.');
     } finally {
-      refreshBtn.textContent = prev;
-      refreshBtn.disabled = false;
+      clearButtonBusy(refreshBtn);
     }
   });
 
@@ -582,6 +599,12 @@
       globalToggle.checked = !wantOn;
       promptTokenConnection('Save your GitHub Token below (Actions: write) to switch the master workflow ON/OFF from here.');
       return;
+    }
+    globalToggle.disabled = true;
+    globalToggle.setAttribute('aria-busy', 'true');
+    if (globalBadge) {
+      globalBadge.textContent = 'UPDATING…';
+      globalBadge.className = 'desk-pill subtle is-loading';
     }
     setGlobalMsg(`${wantOn ? 'Enabling' : 'Pausing'} master workflow on GitHub…`);
     try {
@@ -599,11 +622,19 @@
     } catch (err) {
       globalToggle.checked = !wantOn;
       setGlobalMsg(`Failed updating workflow (${err.message}).`, true);
+      if (globalBadge) {
+        globalBadge.textContent = 'UPDATE FAILED';
+        globalBadge.className = 'desk-pill warn-pill';
+      }
+    } finally {
+      globalToggle.disabled = false;
+      globalToggle.removeAttribute('aria-busy');
     }
   });
 
   lockForm?.addEventListener('submit', async e => {
     e.preventDefault();
+    setButtonBusy(unlockBtn, 'Checking…');
     const entered = String(passcodeInput?.value || '').trim();
     const digest = await sha256Hex(entered);
     const ok = digest ? digest === PASSCODE_HASH : entered === 'enroot2026';
@@ -619,6 +650,7 @@
       }
       passcodeInput?.focus();
     }
+    clearButtonBusy(unlockBtn, 'Unlock');
   });
 
   lockBtn?.addEventListener('click', () => {
@@ -626,23 +658,35 @@
     showUnlockedState(false);
   });
 
-  tokenSaveBtn?.addEventListener('click', () => {
+  tokenSaveBtn?.addEventListener('click', async () => {
     const val = String(tokenInput?.value || '').trim();
     if (!val || val.startsWith('••••')) return;
+    setButtonBusy(tokenSaveBtn, 'Saving…');
     try {
       localStorage.setItem(TOKEN_KEY, val);
       syncPatBadge();
       setGlobalMsg('Saved GitHub token in this browser.');
-      loadHub();
-    } catch (_) {}
+      await loadHub();
+    } catch (err) {
+      setGlobalMsg(`Token save failed (${err.message}).`, true);
+    } finally {
+      clearButtonBusy(tokenSaveBtn, 'Save Token');
+    }
   });
 
-  tokenClearBtn?.addEventListener('click', () => {
+  tokenClearBtn?.addEventListener('click', async () => {
+    setButtonBusy(tokenClearBtn, 'Clearing…');
     try { localStorage.removeItem(TOKEN_KEY); } catch (_) {}
     if (tokenInput) tokenInput.value = '';
     syncPatBadge();
     setGlobalMsg('Cleared stored GitHub token.');
-    loadHub();
+    try {
+      await loadHub();
+    } catch (err) {
+      setGlobalMsg(`Token clear refresh failed (${err.message}).`, true);
+    } finally {
+      clearButtonBusy(tokenClearBtn, 'Clear');
+    }
   });
 
   const alreadyUnlocked = (() => {

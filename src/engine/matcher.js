@@ -520,6 +520,119 @@
     });
   }
 
+  const CITY_TAGS = [
+    [/\b(?:hyderabad|secunderabad|ghmc|hitec|cyberabad)\b|హైదరాబాద్|సికింద్రాబాద్/i, '#Hyderabad'],
+    [/\bwarangal\b|వరంగల్/i, '#Warangal'],
+    [/\b(?:amaravati|crda)\b|అమరావతి/i, '#Amaravati'],
+    [/\bvijayawada\b|విజయవాడ/i, '#Vijayawada'],
+    [/\b(?:visakhapatnam|vizag)\b|విశాఖ/i, '#Visakhapatnam'],
+    [/\b(?:tirupati|tirumala|ttd)\b|తిరుపతి|తిరుమల/i, '#Tirupati'],
+    [/\b(?:tirumala|ttd)\b|తిరుమల/i, '#Tirumala'],
+    [/\bkarimnagar\b|కరీంనగర్/i, '#Karimnagar'],
+    [/\bnizamabad\b|నిజామాబాద్/i, '#Nizamabad'],
+    [/\bkhammam\b|ఖమ్మం/i, '#Khammam'],
+    [/\bguntur\b|గుంటూరు/i, '#Guntur'],
+    [/\bkurnool\b|కర్నూలు/i, '#Kurnool'],
+    [/\bnellore\b|నెల్లూరు/i, '#Nellore'],
+    [/\brajahmundry\b|రాజమండ్రి/i, '#Rajahmundry']
+  ];
+
+  const TSAP_TOPIC_TAGS = [
+    [/\b(?:tgsrtc|tsrtc|apsrtc|rtc|mahalakshmi)\b|ఆర్టీసీ|మహాలక్ష్మి/i, '#TGSRTC'],
+    [/\bmahalakshmi\b|మహాలక్ష్మి/i, '#MahalakshmiScheme'],
+    [/\bmetro\b|మెట్రో/i, '#HyderabadMetro'],
+    [/\b(?:job|recruitment|dsc|tgpsc|appsc|vacancies|notification)\b|ఉద్యోగాలు|నోటిఫికేషన్/i, '#TSAPJobs'],
+    [/\brevanth\b|రేవంత్/i, '#RevanthReddy'],
+    [/\b(?:chandrababu|lokesh)\b|చంద్రబాబు|లోకేష్/i, '#ChandrababuNaidu'],
+    [/\b(?:farmer|rythu|paddy|irrigation)\b|రైతు|వరి|పంట/i, '#Farmers'],
+    [/\b(?:rain|flood|monsoon|cyclone|imd)\b|వర్ష|తుఫాను|వరద/i, '#WeatherUpdate'],
+    [/\b(?:tech|ai|startup|summit|aerospace|defence|mou|investment|crore)\b|టెక్|ఏఐ|డిఫెన్స్|సమ్మిట్|పెట్టుబడులు/i, '#TechAndGrowth'],
+    [/\b(?:cricket|ipl|srh)\b|క్రికెట్/i, '#Cricket'],
+    [/\b(?:health|hospital|virus|medical|doctor)\b|ఆరోగ్య|ఆసుపత్రి|వైరస్/i, '#HealthUpdate'],
+    [/\b(?:exam|school|college|university|hall ticket)\b|విద్య|పరీక్ష|బడి/i, '#EducationNews'],
+    [/\b(?:cinema|tollywood|film|movie)\b|సినిమా|టాలీవుడ్/i, '#Tollywood']
+  ];
+
+  function extractSocialHashtags(region = {}, fullText = '', channel = null) {
+    const text = String(fullText || '');
+    if (channel && Array.isArray(channel.baseHashtags) && channel.baseHashtags.length && channel.id !== 'ts-ap') {
+      const base = [...channel.baseHashtags];
+      for (const rule of channel.topicTags || []) {
+        try {
+          if (new RegExp(rule.pattern, 'i').test(text)) base.push(rule.tag);
+        } catch (_) {}
+      }
+      return [...new Set(base)].slice(0, 8);
+    }
+
+    const tags = region.code === 'andhra-pradesh'
+      ? ['#AndhraPradesh', '#APNews', '#TeluguNews']
+      : (region.code === 'ts-ap' ? ['#Telangana', '#AndhraPradesh', '#TeluguNews'] : ['#Telangana', '#TelanganaNews', '#TeluguNews']);
+
+    for (const [re, tag] of CITY_TAGS) {
+      if (re.test(text)) tags.push(tag);
+    }
+    for (const [re, tag] of TSAP_TOPIC_TAGS) {
+      if (re.test(text)) tags.push(tag);
+    }
+    tags.push('#EnrootOne');
+    return [...new Set(tags)].slice(0, 8);
+  }
+
+  function extractSearchKeywords(fullText = '', region = {}, channel = null) {
+    const tags = extractSocialHashtags(region, fullText, channel);
+    const cleanWords = tags
+      .map(t => t.replace(/^#/, '').replace(/([a-z])([A-Z])/g, '$1 $2').trim())
+      .filter(w => w && !/^Enroot\s*One$/i.test(w));
+    if (region.label && !cleanWords.some(w => w.toLowerCase() === region.label.toLowerCase())) {
+      cleanWords.unshift(region.label);
+    }
+    return [...new Set(cleanWords)].slice(0, 6);
+  }
+
+  function buildSocialCaption({ story = {}, cardData = {}, region = {}, channel = null, aiLead = '', isSensitive = false } = {}) {
+    const bodyText = (cardData.slides || []).map(s => s.body || '').join(' ');
+    const fullText = `${cardData.headline || ''} ${cardData.summary || ''} ${bodyText} ${story.snippet || ''}`;
+    const tags = extractSocialHashtags(region, fullText, channel);
+    const keywords = extractSearchKeywords(fullText, region, channel);
+    const handle = channel?.brandHandle || `@${channel?.postingBrand || channel?.brandName || 'enrootone.telugu.news'}`;
+    const publisher = story.publisher || cardData.source || channel?.brandName || 'EnrootOne';
+    const creditPart = cardData.imageCredit ? ` | ${cardData.imageCredit}` : '';
+    const isTelugu = /[\u0C00-\u0C7F]/.test(fullText) || channel?.id === 'ts-ap';
+
+    const hookPrefix = isSensitive
+      ? '📌'
+      : (/\b(?:alert|warning|heavy rain|cyclone)\b|హెచ్చరిక|అలర్ట్|తుఫాను/i.test(fullText)
+        ? '🚨'
+        : (/\b(?:crore|percent|%|jobs|budget|investment|metric)\b|కోట్లు|ఉద్యోగాలు|పెట్టుబడులు/i.test(fullText) ? '📊' : '📍'));
+    const regionBadge = String(cardData.kicker || region.label || 'NEWS').toUpperCase();
+    const hookLine = `${hookPrefix} ${regionBadge}: ${cardData.headline || story.title || ''}`.trim();
+
+    const mainNarrative = String(aiLead || '').trim() || String(cardData.summary || '').trim();
+    let engagementLine = '';
+    if (isTelugu) {
+      if (isSensitive) {
+        engagementLine = `అధికారిక అప్‌డేట్స్ కోసం ${handle} ఫాలో అవ్వండి.`;
+      } else if (/\b(?:job|scheme|metro|rtc|rain|exam|farmer|health)\b|ఉద్యోగ|పథక|మెట్రో|ఆర్టీసీ|వర్ష|రైతు|విద్య/i.test(fullText)) {
+        engagementLine = `📌 ఈ సమాచారం అవసరమైన వారికి షేర్ & సేవ్ చేయండి | ${handle} ఫాలో అవ్వండి.`;
+      } else {
+        engagementLine = `💬 దీనిపై మీ అభిప్రాయం కామెంట్ చేయండి | ${handle} ఫాలో అవ్వండి.`;
+      }
+    } else if (isSensitive) {
+      engagementLine = `Follow ${handle} for verified updates.`;
+    } else {
+      engagementLine = `📌 Save & share this update — what's your view? Follow ${handle} for daily news.`;
+    }
+
+    const lines = [hookLine];
+    if (mainNarrative) lines.push('', mainNarrative);
+    if (engagementLine) lines.push('', engagementLine);
+    lines.push('', `Credits: Source ${publisher}${creditPart}`);
+    if (keywords.length) lines.push(`Keywords: ${keywords.join(', ')}`);
+    if (tags.length) lines.push(tags.join(' '));
+    return lines.join('\n').trim();
+  }
+
   window.ENROOTONE_MATCHER = {
     cleanHeadline,
     fitCleanHeadline,
@@ -531,6 +644,9 @@
     explainPresetMatch,
     TEXT_FIRST_PRESET_IDS,
     hasTopicTerm,
+    extractSocialHashtags,
+    extractSearchKeywords,
+    buildSocialCaption,
     buildCardDataForStory
   };
 })();

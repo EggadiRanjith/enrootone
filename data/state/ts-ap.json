@@ -9,9 +9,23 @@
     "s_39bad5ab": 1796753949209,
     "s_3ce663ab": 1796753950253,
     "s_4dcd1a7c": 1796753973572,
-    "s_a0785c69": 1796757940075
+    "s_a0785c69": 1796757940075,
+    "s_d842dba6": 1796758577528
   },
   "published": [
+    {
+      "id": "s_d842dba6",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "101 ఏళ్ల రోశయ్య: ప్రజల కోసమే జీవితం",
+      "link": "https://www.10tv.in/telugu-news/telangana/telangana-freedom-fighter-ramisetti-rosaiah-passes-away-at-101-sh-1167753.html",
+      "presetId": "post-015",
+      "slides": 3,
+      "aiUsed": true,
+      "facebookId": "1340993485760400_122125120971489140",
+      "instagramId": "18158500513539892",
+      "at": 1796758577528
+    },
     {
       "id": "s_a0785c69",
       "channelId": "ts-ap",

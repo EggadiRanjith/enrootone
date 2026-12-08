@@ -407,7 +407,7 @@ assert.equal(goodGate.passed, true, 'Valid payload must pass quality gate: ' + g
 
 // Test HOLD_SENSITIVE, channel.autoPostEnabled & per-channel constraints
 assert.equal(tsapCfg.automationEnabled, true);
-assert.equal(tsapCfg.autoPostEnabled, true);
+assert.equal(tsapCfg.autoPostEnabled, false);
 assert.equal(indiaCfg.automationEnabled, false);
 assert.equal(usaCfg.automationEnabled, false);
 assert.equal(worldCfg.automationEnabled, false);

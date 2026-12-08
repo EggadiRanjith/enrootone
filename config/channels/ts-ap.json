@@ -13,7 +13,7 @@
     "label": "TELANGANA"
   },
   "automationEnabled": true,
-  "autoPostEnabled": true,
+  "autoPostEnabled": false,
   "constraints": {
     "minSlideChars": 300,
     "minTotalChars": 420,

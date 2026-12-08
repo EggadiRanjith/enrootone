@@ -35,7 +35,9 @@
   const hubEl = document.getElementById('admin-channels-hub');
 
   const channelConfigs = {};
+  const channelPending = {};
   const channelShas = {};
+  const pendingShas = {};
 
   function escHtml(s) {
     return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -148,14 +150,53 @@
     return localRes.json();
   }
 
+  async function fetchChannelPending(id) {
+    const token = getToken();
+    if (token) {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/data/pending/${id}.json`, {
+          headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` }
+        });
+        if (res.ok) {
+          const payload = await res.json();
+          pendingShas[id] = payload.sha;
+          return JSON.parse(decodeBase64Utf8(payload.content));
+        }
+      } catch (_) {}
+    }
+    try {
+      const localRes = await fetch(`${ROOT_PREFIX}data/pending/${id}.json?t=${Date.now()}`);
+      if (localRes.ok) return await localRes.json();
+    } catch (_) {}
+    return [];
+  }
+
   function renderChannelCards(ids) {
     if (!hubEl) return;
     hubEl.innerHTML = ids.map(id => {
       const cfg = channelConfigs[id];
+      const pendingList = Array.isArray(channelPending[id]) ? channelPending[id] : [];
       const meta = CHANNEL_PAGES[id] || { title: id.toUpperCase(), page: 'desk.html' };
       const c = cfg.constraints || {};
       const autoOn = cfg.automationEnabled === true;
       const postOn = cfg.autoPostEnabled === true;
+
+      const pendingHtml = pendingList.length
+        ? `<div class="admin-pending-box">
+            <strong>Waiting for Admin Approval (${pendingList.length})</strong>
+            ${pendingList.slice(0, 4).map(item => `
+              <div class="admin-pending-row">
+                <div>
+                  <b>${escHtml(item.preset?.number || '')} · ${escHtml((item.cardData?.headline || item.story?.title || item.id).slice(0, 68))}</b>
+                  <small>${escHtml(item.holdReason || 'Queued by Admin gate')} · ${(item.cardData?.slides || []).length + 1} slides</small>
+                </div>
+                <div class="admin-pending-actions">
+                  <button type="button" class="mini-btn ch-approve-btn" data-approve-id="${escHtml(item.id)}">Approve &amp; Post</button>
+                  <button type="button" class="mini-btn danger ch-discard-btn" data-discard-id="${escHtml(item.id)}">Discard</button>
+                </div>
+              </div>`).join('')}
+          </div>`
+        : '';
 
       return `
         <article class="admin-channel-card" data-channel="${escHtml(id)}">
@@ -213,6 +254,8 @@
             <label class="retention-label"><input type="checkbox" class="ch-c-sensitive" ${c.holdSensitive === true ? 'checked' : ''}><span>Hold Sensitive Beats</span></label>
             <label class="retention-label"><input type="checkbox" class="ch-c-english" ${c.includeEnglish !== false ? 'checked' : ''}><span>Include English RSS</span></label>
           </div>
+
+          ${pendingHtml}
 
           <p class="admin-action-msg ch-status-msg" role="status"></p>
 
@@ -357,6 +400,81 @@
         runBtn.disabled = false;
       }
     });
+
+    card.querySelectorAll('.ch-approve-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const approveId = btn.dataset.approveId;
+        const token = getToken();
+        if (!token) {
+          window.open(WORKFLOW_URL, '_blank', 'noopener,noreferrer');
+          showCardMsg(`Opened GitHub Actions — select channel "${id}" and approve_id="${approveId}", or save PAT above for 1-click approve.`);
+          return;
+        }
+        btn.disabled = true;
+        showCardMsg(`Approving & publishing [${approveId}] via GitHub Actions…`);
+        try {
+          const res = await fetch(`${WORKFLOW_API}/dispatches`, {
+            method: 'POST',
+            headers: {
+              Accept: 'application/vnd.github+json',
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({ ref: 'main', inputs: { channel: id, dry_run: 'false', approve_id: approveId } })
+          });
+          if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+          showCardMsg(`Approved [${approveId}] — publishing job started!`);
+        } catch (err) {
+          showCardMsg(`Approve failed (${err.message}).`, true);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
+
+    card.querySelectorAll('.ch-discard-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const discardId = btn.dataset.discardId;
+        const token = getToken();
+        if (!token) {
+          showCardMsg('Connect your GitHub Token above to discard held stories from data/pending/' + id + '.json.', true);
+          return;
+        }
+        btn.disabled = true;
+        const nextList = (channelPending[id] || []).filter(item => item.id !== discardId);
+        const apiPath = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/data/pending/${id}.json`;
+        const putDiscard = async () => {
+          if (!pendingShas[id]) {
+            const cur = await fetch(apiPath, { headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` } });
+            if (cur.ok) pendingShas[id] = (await cur.json()).sha;
+          }
+          return fetch(apiPath, {
+            method: 'PUT',
+            headers: { Accept: 'application/vnd.github+json', 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+            body: JSON.stringify({
+              message: `chore(admin): discard pending story ${discardId} from ${id}`,
+              content: encodeBase64Utf8(JSON.stringify(nextList, null, 2) + '\n'),
+              sha: pendingShas[id]
+            })
+          });
+        };
+        try {
+          let putRes = await putDiscard();
+          if (putRes.status === 409) {
+            delete pendingShas[id];
+            putRes = await putDiscard();
+          }
+          if (!putRes.ok) throw new Error(`GitHub API ${putRes.status}`);
+          const saved = await putRes.json();
+          pendingShas[id] = saved.content?.sha || pendingShas[id];
+          channelPending[id] = nextList;
+          renderChannelCards(['ts-ap', 'india', 'usa', 'world']);
+        } catch (err) {
+          showCardMsg(`Discard failed (${err.message}).`, true);
+          btn.disabled = false;
+        }
+      });
+    });
   }
 
   async function loadHub() {
@@ -364,7 +482,9 @@
     await Promise.all([
       loadMasterWorkflow(),
       Promise.all(ids.map(async id => {
-        channelConfigs[id] = await fetchChannelConfig(id);
+        const [cfg, pending] = await Promise.all([fetchChannelConfig(id), fetchChannelPending(id)]);
+        channelConfigs[id] = cfg;
+        channelPending[id] = pending;
       })).then(() => renderChannelCards(ids)).catch(err => {
         if (hubEl) hubEl.innerHTML = `<div class="empty-desk">Unable to load channel configurations: ${escHtml(err.message)}</div>`;
       })

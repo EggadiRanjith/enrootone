@@ -523,8 +523,11 @@ async function run() {
     await saveState(statePath, state);
     await savePendingQueue(pendingPath, pendingQueue);
   }
-  if (failureCount > 0) {
+  if (failureCount > 0 && succeededCount === 0) {
     throw new Error(`[${channel.id}] Completed with ${failureCount} failed/blocked story check(s).`);
+  }
+  if (failureCount > 0) {
+    console.warn(`[${channel.id}] Succeeded ${succeededCount} post(s), with ${failureCount} earlier candidate error(s) logged in state.failed.`);
   }
 }
 

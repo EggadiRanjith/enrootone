@@ -163,7 +163,7 @@
           ? ` Last run: ${lastRun.conclusion || lastRun.status} (${new Date(lastRun.updated_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}).`
           : '';
         globalDesc.textContent = (active
-          ? 'Master 2-hour runner is ON. Only channels with Automation ON below run on schedule.'
+          ? 'Master 1-hour runner is ON. Only channels with Automation ON below run on schedule.'
           : 'Master runner is PAUSED cleanly on GitHub.') + runNote;
       }
     } catch (_) {

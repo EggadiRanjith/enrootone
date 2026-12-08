@@ -8,9 +8,23 @@
     "s_493d86d6": 1796728833292,
     "s_39bad5ab": 1796753949209,
     "s_3ce663ab": 1796753950253,
-    "s_4dcd1a7c": 1796753973572
+    "s_4dcd1a7c": 1796753973572,
+    "s_a0785c69": 1796757940075
   },
   "published": [
+    {
+      "id": "s_a0785c69",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణ గ్లోబల్ సమ్మిట్‌కు భారీ స్పందన.. 2 రోజుల్లో రూ.5.75 లక్షల కోట్ల పెట్టుబడులు",
+      "link": "https://telugu.abplive.com/telangana/hyderabad/invest-telangana-global-summit-attracts-5-75-lakh-crore-in-investments-within-two-days-265283",
+      "presetId": "post-009",
+      "slides": 4,
+      "aiUsed": false,
+      "facebookId": "1340993485760400_122125118847489140",
+      "instagramId": "18112770139948454",
+      "at": 1796757940075
+    },
     {
       "id": "s_4dcd1a7c",
       "channelId": "ts-ap",

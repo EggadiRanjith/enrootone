@@ -8,6 +8,28 @@ const PLACEHOLDER_RE = /\b(?:undefined|null|NaN|Key appointment or person in new
 export const MIN_SUMMARY_CHARS = 45;
 export const MIN_SLIDE_BODY_CHARS = 300;
 export const MIN_TOTAL_STORY_CHARS = 420;
+export const MIN_COVER_HEADLINE_CHARS = 24;
+export const MIN_COVER_SUMMARY_CHARS = 110;
+export const MIN_COVER_INFO_CHARS = 130;
+
+export function assessCoverInfo(cardData = {}) {
+  const headline = String(cardData.headline || '').trim();
+  const summary = String(cardData.summary || '').trim();
+  const reasons = [];
+  if (headline.length < MIN_COVER_HEADLINE_CHARS) {
+    reasons.push(`Cover headline too short (<${MIN_COVER_HEADLINE_CHARS} chars)`);
+  }
+  if (summary.length < MIN_COVER_SUMMARY_CHARS) {
+    reasons.push(`Cover summary too short (<${MIN_COVER_SUMMARY_CHARS} chars)`);
+  }
+  if (headline.length + summary.length < MIN_COVER_INFO_CHARS) {
+    reasons.push(`Cover slide information insufficient (<${MIN_COVER_INFO_CHARS} headline + summary chars)`);
+  }
+  if (summary && !/[.!?।॥]$/.test(summary)) {
+    reasons.push('Cover summary must end with a complete sentence');
+  }
+  return { passed: reasons.length === 0, reasons };
+}
 
 export function runQualityGate({ story, cardData, socialCaption, files = [], skipRender = false, constraints = null }) {
   const reasons = [];
@@ -19,6 +41,8 @@ export function runQualityGate({ story, cardData, socialCaption, files = [], ski
   } else {
     const headline = String(cardData.headline || '').trim();
     const summary = String(cardData.summary || '').trim();
+
+    reasons.push(...assessCoverInfo(cardData).reasons);
 
     if (headline.length < 15) reasons.push('Headline too short (<15 chars)');
     if (summary.length < MIN_SUMMARY_CHARS) reasons.push(`Summary too short (<${MIN_SUMMARY_CHARS} chars)`);
@@ -53,7 +77,7 @@ export function runQualityGate({ story, cardData, socialCaption, files = [], ski
       if (/^\d{1,2}\s*[·•:\-]/.test(String(s.title || ''))) {
         reasons.push(`Slide ${i + 2} contains numbered prefix in title`);
       }
-      if (cardData.imageUrl && s.imageUrl && s.imageUrl === cardData.imageUrl) {
+      if (cardData.imageUrl && s.imageUrl && s.imageUrl === cardData.imageUrl && s.imageTreatment !== 'continuity') {
         reasons.push(`Slide ${i + 2} duplicates Cover photo`);
       }
       if (i < slides.length - 1 && String(s.caption || '').trim() !== '') {

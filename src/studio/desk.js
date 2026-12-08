@@ -9,7 +9,7 @@
   const fetchBtn = document.getElementById('fetch-news');
   const autoIntervalEl = document.getElementById('auto-interval');
   const regionFilterEl = document.getElementById('region-filter');
-  const includeEnglishEl = document.getElementById('include-english');
+  const qualityFilterEl = document.getElementById('quality-filter');
   const retentionEl = document.getElementById('retention-hours');
   const purgeBtn = document.getElementById('purge-space');
   const relayInputEl = document.getElementById('relay-url');
@@ -17,7 +17,6 @@
   const studioEl = document.getElementById('carousel-studio');
 
   const channelTabsEl = document.getElementById('channel-tabs');
-  const includeEnglishWrap = document.getElementById('include-english-wrap');
   const autoBadgeEl = document.getElementById('desk-automation-badge');
 
   const KNOWN_LABELS = {
@@ -80,9 +79,6 @@
         ? 'Fetch All 4 Editions'
         : `Fetch Latest ${activeChannelLabel()} News`;
     }
-    if (includeEnglishWrap) {
-      includeEnglishWrap.hidden = activeChannelId !== 'all' && activeChannelId !== 'ts-ap';
-    }
     if (autoBadgeEl) {
       const cfg = channelConfigs[activeChannelId];
       if (cfg) {
@@ -90,7 +86,7 @@
         const postOn = cfg.autoPostEnabled === true;
         autoBadgeEl.textContent = autoOn
           ? (postOn ? 'FULL AUTO · ZERO-TOUCH ON' : 'AUTOMATION ON · SAFE HOLD MODE')
-          : 'AUTOMATION OFF · LIVE TEST PAGE';
+          : 'AUTOMATION OFF · LIVE DESK';
         autoBadgeEl.className = `desk-pill ${autoOn ? '' : 'subtle'}`;
       }
     }
@@ -154,14 +150,38 @@
     return 'COLOR BACKDROP';
   }
 
+  function isItemReady(item) {
+    const cfg = channelConfigs[item?.channelId || 'ts-ap'];
+    const minSlide = Number(cfg?.constraints?.minSlideChars) || 300;
+    const lens = (item?.cardData?.slides || []).map(s => String(s.body || '').trim().length);
+    return lens.length >= 1 && lens.every(n => n >= minSlide);
+  }
+
+  function formatStudioCaption(item) {
+    const card = item?.cardData || {};
+    const parts = [card.headline || item?.story?.title || '', card.summary || ''].filter(Boolean);
+    const lastSlide = (card.slides || [])[card.slides.length - 1];
+    if (lastSlide?.caption) parts.push(lastSlide.caption);
+    else if (item?.story?.publisher) parts.push(`Source: ${item.story.publisher}`);
+    if (item?.story?.link) parts.push(item.story.link);
+    return parts.join('\n\n').trim();
+  }
+
   async function renderQueue() {
     const queue = NEWS.getCachedQueue();
+    const deskMatcher = window.ENROOTONE_MATCHER || window.TERVIQ_MATCHER;
     const regionFilter = regionFilterEl ? regionFilterEl.value : 'all';
-    const filtered = queue.filter(item => {
+    const qualityFilter = qualityFilterEl ? qualityFilterEl.value : 'all';
+    const channelQueue = queue.filter(item => {
+      if (deskMatcher?.assessCoverInfo && !deskMatcher.assessCoverInfo(item.cardData).passed) return false;
       const cid = item.channelId || 'ts-ap';
-      if (activeChannelId !== 'all' && cid !== activeChannelId) return false;
-      if (regionFilter === 'all') return true;
-      return item.region?.code === regionFilter;
+      return activeChannelId === 'all' || cid === activeChannelId;
+    });
+    const filtered = channelQueue.filter(item => {
+      if (regionFilter !== 'all' && item.region?.code !== regionFilter) return false;
+      if (qualityFilter === 'pass' && !isItemReady(item)) return false;
+      if (qualityFilter === 'thin' && isItemReady(item)) return false;
+      return true;
     });
 
     renderChannelTabs();
@@ -170,7 +190,9 @@
 
     if (!filtered.length) {
       const ctaText = activeChannelId === 'all' ? 'Fetch All 4 Editions' : `Fetch Latest ${activeChannelLabel()} News`;
-      gridEl.innerHTML = `<div class="empty-desk">No cached ${activeChannelLabel()} stories right now. Click <strong>${ctaText}</strong> above.</div>`;
+      gridEl.innerHTML = channelQueue.length
+        ? `<div class="empty-desk">No cached ${activeChannelLabel()} stories match your active filter.</div>`
+        : `<div class="empty-desk">No cached ${activeChannelLabel()} stories right now. Click <strong>${ctaText}</strong> above.</div>`;
       return;
     }
 
@@ -184,6 +206,26 @@
       const itemChannelCfg = channelConfigs[item.channelId || 'ts-ap'] || null;
       if (!item.cardData?.slides?.some(s => s.type === 'full-story') && matcher) {
         item.cardData = matcher.buildCardDataForStory(item.story, item.media || {}, itemChannelCfg);
+        NEWS.updateQueueItem(item);
+      }
+      // Migrate cards saved before visual continuity existed. Only touch the
+      // unmistakable legacy shape (every slide was text-only and unmarked), so
+      // an editor's deliberate per-slide hide-image choice remains respected.
+      const legacySlides = item.cardData?.slides;
+      const legacyVisualCard = item.cardData?.imageUrl
+        && Array.isArray(legacySlides)
+        && legacySlides.length
+        && legacySlides.every(s => !s.imageTreatment && s.textOnly !== false);
+      if (legacyVisualCard) {
+        item.cardData = {
+          ...item.cardData,
+          slides: legacySlides.map(slide => ({
+            ...slide,
+            imageUrl: item.cardData.imageUrl,
+            imageTreatment: 'continuity',
+            textOnly: false
+          }))
+        };
         NEWS.updateQueueItem(item);
       }
       let tpl = registry.find(p => p.id === item.presetId) || registry[0];
@@ -274,7 +316,14 @@
           const chosenCredit = (chosen.sourceKind === 'wikipedia_similar' || chosen.sourceKind === 'commons_similar')
             ? `Illustrative photo: ${chosen.credit || 'Wikimedia'}`
             : `Photo: ${item.story?.publisher || 'News feed'}`;
-          item.cardData = { ...item.cardData, imageUrl: chosen.imageUrl, imageCredit: chosenCredit };
+          item.cardData = {
+            ...item.cardData,
+            imageUrl: chosen.imageUrl,
+            imageCredit: chosenCredit,
+            slides: (item.cardData.slides || []).map(slide => slide.imageTreatment === 'continuity'
+              ? { ...slide, imageUrl: chosen.imageUrl }
+              : slide)
+          };
           imgBadge.textContent = mediaBadgeLabel(chosen.sourceKind);
           nextPhotoBtn.textContent = labelForIndex(nextIdx);
           NEWS.updateQueueItem(item);
@@ -364,14 +413,7 @@
   function bindControls() {
     if (fetchBtn) fetchBtn.addEventListener('click', runFetch);
     if (regionFilterEl) regionFilterEl.addEventListener('change', renderQueue);
-
-    if (includeEnglishEl) {
-      includeEnglishEl.checked = NEWS.getIncludeEnglish();
-      includeEnglishEl.addEventListener('change', () => {
-        NEWS.setIncludeEnglish(includeEnglishEl.checked);
-        setStatus(includeEnglishEl.checked ? 'English TS & AP RSS enabled for next fetch.' : 'Telugu-only TS & AP RSS enabled.');
-      });
-    }
+    if (qualityFilterEl) qualityFilterEl.addEventListener('change', renderQueue);
 
     if (retentionEl) {
       retentionEl.value = String(NEWS.getRetentionHours());
@@ -416,6 +458,20 @@
     document.querySelectorAll('[data-add-slide]').forEach(btn => {
       btn.addEventListener('click', () => carousel.addSlide(btn.dataset.addSlide));
     });
+    const copyCapBtn = document.getElementById('copy-caption');
+    if (copyCapBtn) {
+      copyCapBtn.addEventListener('click', async () => {
+        if (!activeDeskContext?.item) return;
+        try {
+          await navigator.clipboard.writeText(formatStudioCaption(activeDeskContext.item));
+          const prev = copyCapBtn.textContent;
+          copyCapBtn.textContent = 'Copied ✓';
+          setTimeout(() => { copyCapBtn.textContent = prev; }, 1600);
+        } catch (err) {
+          setStatus(`Clipboard copy failed: ${err.message}`, true);
+        }
+      });
+    }
     const dlAll = document.getElementById('download-all');
     if (dlAll) dlAll.addEventListener('click', () => carousel.downloadAll());
     const closeBtn = document.getElementById('close-studio');
@@ -425,6 +481,12 @@
         activeDeskContext = null;
       });
     }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && studioEl && !studioEl.hidden) {
+        studioEl.hidden = true;
+        activeDeskContext = null;
+      }
+    });
 
     setInterval(() => {
       const { removedSeen, removedQueue } = NEWS.cleanupExpired();

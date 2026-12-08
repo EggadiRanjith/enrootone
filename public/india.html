@@ -4,16 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2f1ed">
-  <meta name="description" content="EnrootOne India Newsroom Test Page — inspect live India RSS feeds, template selection, and continuous carousel PNG previews.">
-  <title>India Edition | EnrootOne</title>
+  <meta name="description" content="EnrootOne India Newsroom Desk — follow live India RSS feeds, review matched layouts, and export continuous carousel PNGs.">
+  <title>India News Desk | EnrootOne</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161614'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23f7f7f5'%3EE%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles/site.css">
-  <link rel="stylesheet" href="styles/studio.css">
+  <link rel="stylesheet" href="styles/site.css?v=ui-polish-20261208">
+  <link rel="stylesheet" href="styles/studio.css?v=ui-polish-20261208">
 </head>
-<body class="gallery-page" data-desk-channel="india">
+<body class="gallery-page edition-page edition-india" data-desk-channel="india">
   <header class="header">
     <a class="brand" href="index.html"><span class="mark">E</span><span class="brand-word">EnrootOne</span></a>
     <nav class="header-links" aria-label="Primary Editions">
@@ -28,18 +28,25 @@
   <main class="gallery-main">
     <section class="gallery-intro">
       <div>
-        <span class="eyebrow"><i></i> ENROOTONE.INDIA.NEWS · LIVE TEST DESK</span>
-        <h1>India News Desk.<br><em>Template &amp; Flow Test.</em></h1>
-        <p>Test how live India feeds (The Hindu, Indian Express, Mint, PIB) match editorial layouts and flow across slides. Toggle automation independently in <a href="admin.html" class="solo-link">Admin</a>.</p>
+        <span class="eyebrow"><i></i> ENROOTONE.INDIA.NEWS · NATIONAL DESK</span>
+        <div class="edition-identity"><span class="edition-flag">INDIA</span><span class="edition-type">NATIONAL EDITION</span><span class="edition-sources">5 configured feeds</span></div>
+        <h1>India News Desk.<br><em>National, clear, ready.</em></h1>
+        <p>Follow national policy, economy, technology, and public-service stories through a consistent editorial lens. Choose a beat, review the match, and shape the carousel from <a href="admin.html" class="solo-link">Admin</a>.</p>
       </div>
       <aside class="format-note">
         <b>PIPELINE STATUS</b>
         <span id="storage-stats">0 cached</span>
         <span id="desk-automation-badge" class="desk-pill subtle">Loading…</span>
+        <small class="edition-note">National policy · economy · technology<br>English editorial coverage</small>
       </aside>
     </section>
 
-    <section class="desk-controls" aria-label="India collector and test controls">
+    <section class="edition-focus" aria-label="India editorial focus">
+      <div class="edition-focus-lede"><span>DESK FOCUS · NATIONAL REPORTING</span><h2>One national desk.<br><em>Four clear beats.</em></h2></div>
+      <div class="edition-beats"><div><b>01</b><span>National policy</span><small>Parliament · cabinet · courts</small></div><div><b>02</b><span>India economy</span><small>RBI · markets · public money</small></div><div><b>03</b><span>India technology</span><small>ISRO · AI · digital India</small></div><div><b>04</b><span>Public service</span><small>Infrastructure · schemes · access</small></div></div>
+    </section>
+
+    <section class="desk-controls" aria-label="India collector and edition controls">
       <div id="channel-tabs" class="desk-tabs" role="tablist" aria-label="News Editions" hidden></div>
       <div class="desk-controls-row">
         <div class="desk-btn-group">
@@ -52,10 +59,11 @@
           <select id="region-filter" class="slide-type-select" aria-label="Filter by beat">
             <option value="all">All India</option>
           </select>
-          <label id="include-english-wrap" class="retention-label" hidden>
-            <input type="checkbox" id="include-english">
-            <span>Include English RSS</span>
-          </label>
+          <select id="quality-filter" class="slide-type-select" aria-label="Filter by gate status">
+            <option value="all">Quality: All</option>
+            <option value="pass">Ready (Pass)</option>
+            <option value="thin">Thin / Edit</option>
+          </select>
         </div>
 
         <div class="desk-btn-group">
@@ -80,7 +88,7 @@
         </div>
       </details>
 
-      <p id="desk-status" class="render-status" role="status">Click “Fetch Latest India News” to test live stories and matched templates.</p>
+      <p id="desk-status" class="render-status" role="status">Click “Fetch Latest India News” to load current stories and matched layouts.</p>
     </section>
 
     <section id="carousel-studio" class="carousel-studio" aria-label="Selected story carousel" hidden>
@@ -91,6 +99,7 @@
           <p id="studio-meta" class="studio-meta"></p>
         </div>
         <div class="studio-actions">
+          <button type="button" id="copy-caption" class="secondary-btn">Copy Caption</button>
           <button type="button" id="download-all" class="download-button">Download All (ZIP)</button>
           <button type="button" id="close-studio" class="secondary-btn">Close</button>
         </div>
@@ -115,16 +124,16 @@
     <section id="desk-grid" class="template-grid" aria-live="polite"></section>
 
     <footer>
-      <span>ENROOTONE · INDIA TEST DESK</span>
-      <span>enrootone.india.news · Template &amp; feed preview</span>
+      <span>ENROOTONE · INDIA NEWS DESK</span>
+      <span>enrootone.india.news · Live feed &amp; layout desk</span>
     </footer>
   </main>
 
-  <script src="../src/engine/renderer.js" defer></script>
-  <script src="../src/engine/registry.js" defer></script>
-  <script src="../src/engine/matcher.js" defer></script>
-  <script src="../src/engine/media.js" defer></script>
-  <script src="../src/engine/news.js" defer></script>
-  <script src="../src/studio/desk.js" defer></script>
+  <script src="../src/engine/renderer.js?v=ui-polish-20261208" defer></script>
+  <script src="../src/engine/registry.js?v=ui-polish-20261208" defer></script>
+  <script src="../src/engine/matcher.js?v=ui-polish-20261208" defer></script>
+  <script src="../src/engine/media.js?v=ui-polish-20261208" defer></script>
+  <script src="../src/engine/news.js?v=ui-polish-20261208" defer></script>
+  <script src="../src/studio/desk.js?v=ui-polish-20261208" defer></script>
 </body>
 </html>

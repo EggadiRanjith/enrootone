@@ -173,7 +173,7 @@ export function buildLeanPolishPrompt({ story, region, tone, channel = null }) {
     'Rules: Use ONLY verified facts/numbers below. Zero hallucinated stats or hashtags.',
     'Write engaging, complete editorial prose for each slide (420-700 chars per slide, NEVER short fragments or empty space). Add slide 2 only if total facts support 2 rich full slides.',
     'Return strict JSON only:',
-    '{"kicker":"<=24 chars 2-word topic badge","headline":"<=92 chars punchy factual hook","summary":"80-175 chars engaging reader deck","slides":[{"type":"point","title":"Why It Matters","body":"420-700 chars engaging factual narrative"},{"type":"full-story","title":"Full Context","body":"420-700 chars deeper verified context"}],"socialCaption":"2-3 engaging lines for IG/FB without hashtags or credits"}',
+    '{"kicker":"<=24 chars 2-word topic badge","headline":"<=92 chars punchy factual hook","summary":"110-175 chars engaging complete reader deck","slides":[{"type":"point","title":"Why It Matters","body":"420-700 chars engaging factual narrative"},{"type":"full-story","title":"Full Context","body":"420-700 chars deeper verified context"}],"socialCaption":"2-3 engaging lines for IG/FB without hashtags or credits"}',
     `REGION:${region.label} | SOURCE:${story.publisher || 'Desk'}`,
     `TITLE:${story.title}`,
     `FACTS:\n${sourceParagraphs}`
@@ -319,7 +319,14 @@ export async function polishStoryWithSafeAI(story, media, repoRoot, channel = nu
       // Use engaging AI slides ONLY if every AI slide meets dense length (>=300 chars); else preserve dense matcher.js slides
       let slides = baseCardData.slides;
       if (Array.isArray(check.slides) && check.slides.length && check.slides.every(s => s.body.length >= 300)) {
-        slides = check.slides;
+        // AI may rewrite the prose, but the verified newsroom visual should
+        // continue through the carousel rather than disappearing on slide two.
+        slides = check.slides.map(slide => ({
+          ...slide,
+          imageUrl: baseCardData.imageUrl || '',
+          imageTreatment: baseCardData.imageUrl ? 'continuity' : '',
+          textOnly: !baseCardData.imageUrl
+        }));
         const lastIdx = slides.length - 1;
         slides[lastIdx].type = 'full-story';
         slides[lastIdx].caption = baseCardData.slides[baseCardData.slides.length - 1]?.caption

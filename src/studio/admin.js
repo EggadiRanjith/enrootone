@@ -27,6 +27,9 @@
   const globalToggle = document.getElementById('global-wf-toggle');
   const globalLabel = document.getElementById('global-wf-label');
   const globalBadge = document.getElementById('global-wf-badge');
+  const patBadge = document.getElementById('pat-status-badge');
+  const refreshBtn = document.getElementById('admin-refresh-btn');
+  const tokenBox = document.getElementById('admin-token-box');
   const globalDesc = document.getElementById('global-wf-desc');
   const globalMsg = document.getElementById('admin-global-msg');
   const tokenInput = document.getElementById('gh-token-input');
@@ -36,6 +39,7 @@
 
   const channelConfigs = {};
   const channelPending = {};
+  const channelStates = {};
   const channelShas = {};
   const pendingShas = {};
 
@@ -64,6 +68,41 @@
     if (!globalMsg) return;
     globalMsg.textContent = msg;
     globalMsg.className = `admin-action-msg ${isWarn ? 'warn' : ''}`;
+  }
+
+  function syncPatBadge() {
+    if (!patBadge) return;
+    const hasPat = Boolean(getToken());
+    patBadge.textContent = hasPat ? 'PAT CONNECTED' : 'PAT NEEDED FOR SAVES';
+    patBadge.className = `desk-pill ${hasPat ? 'ok-pill' : 'warn-pill'}`;
+  }
+
+  function promptTokenConnection(reasonMsg) {
+    if (tokenBox) {
+      tokenBox.open = true;
+      tokenBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+    setGlobalMsg(reasonMsg || 'Paste your fine-grained GitHub PAT below to enable saving changes from this browser.', true);
+    tokenInput?.focus();
+  }
+
+  function buildPendingCaption(item) {
+    if (item?.socialCaption) return String(item.socialCaption).trim();
+    const card = item?.cardData || {};
+    const parts = [card.headline || item?.story?.title || '', card.summary || ''].filter(Boolean);
+    const link = item?.story?.link || '';
+    if (link) parts.push(`Read more: ${link}`);
+    return parts.join('\n\n').trim();
+  }
+
+  function formatRelativeTime(ts) {
+    const ms = Date.now() - Number(ts || 0);
+    if (!ts || Number.isNaN(ms) || ms < 0) return '';
+    const mins = Math.round(ms / 60000);
+    if (mins < 60) return `${Math.max(1, mins)}m ago`;
+    const hrs = Math.round(mins / 60);
+    if (hrs < 48) return `${hrs}h ago`;
+    return `${Math.round(hrs / 24)}d ago`;
   }
 
   function encodeBase64Utf8(str) {
@@ -99,6 +138,7 @@
 
   async function loadMasterWorkflow() {
     const token = getToken();
+    syncPatBadge();
     if (tokenInput && token) tokenInput.value = '••••••••••••';
     try {
       const headers = { Accept: 'application/vnd.github+json' };
@@ -171,11 +211,34 @@
     return [];
   }
 
+  async function fetchChannelState(id) {
+    const token = getToken();
+    if (token) {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/data/state/${id}.json`, {
+          headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` }
+        });
+        if (res.ok) {
+          const payload = await res.json();
+          return JSON.parse(decodeBase64Utf8(payload.content));
+        }
+      } catch (_) {}
+    }
+    try {
+      const localRes = await fetch(`${ROOT_PREFIX}data/state/${id}.json?t=${Date.now()}`);
+      if (localRes.ok) return await localRes.json();
+    } catch (_) {}
+    return { published: [], blocked: [], seen: {} };
+  }
+
   function renderChannelCards(ids) {
     if (!hubEl) return;
     hubEl.innerHTML = ids.map(id => {
       const cfg = channelConfigs[id];
       const pendingList = Array.isArray(channelPending[id]) ? channelPending[id] : [];
+      const st = channelStates[id] || {};
+      const pubCount = Array.isArray(st.published) ? st.published.length : 0;
+      const blockedCount = Array.isArray(st.blocked) ? st.blocked.length : 0;
       const meta = CHANNEL_PAGES[id] || { title: id.toUpperCase(), page: 'desk.html' };
       const c = cfg.constraints || {};
       const autoOn = cfg.automationEnabled === true;
@@ -183,18 +246,26 @@
 
       const pendingHtml = pendingList.length
         ? `<div class="admin-pending-box">
-            <strong>Waiting for Admin Approval (${pendingList.length})</strong>
-            ${pendingList.slice(0, 4).map(item => `
-              <div class="admin-pending-row">
-                <div>
-                  <b>${escHtml(item.preset?.number || '')} · ${escHtml((item.cardData?.headline || item.story?.title || item.id).slice(0, 68))}</b>
-                  <small>${escHtml(item.holdReason || 'Queued by Admin gate')} · ${(item.cardData?.slides || []).length + 1} slides</small>
+            <div class="admin-pending-head">
+              <strong>Waiting for Admin Approval (${pendingList.length})</strong>
+              <button type="button" class="mini-btn danger ch-discard-all-btn">Discard All</button>
+            </div>
+            <div class="admin-pending-list">
+            ${pendingList.map(item => `
+              <div class="admin-pending-row" data-item-id="${escHtml(item.id)}">
+                <div class="admin-pending-info">
+                  <b>${escHtml(item.preset?.number || '')} · ${escHtml(item.cardData?.headline || item.story?.title || item.id)}</b>
+                  ${item.cardData?.summary ? `<p class="admin-pending-summary">${escHtml(item.cardData.summary)}</p>` : ''}
+                  <small>${escHtml(item.holdReason || 'Queued by Admin gate')} · ${(item.cardData?.slides || []).length + 1} slides${item.queuedAt ? ` · ${escHtml(formatRelativeTime(item.queuedAt))}` : ''}</small>
                 </div>
                 <div class="admin-pending-actions">
+                  ${item.story?.link ? `<a class="mini-btn" href="${escHtml(item.story.link)}" target="_blank" rel="noopener noreferrer">Story ↗</a>` : ''}
+                  <button type="button" class="mini-btn ch-copy-cap-btn" data-cap-id="${escHtml(item.id)}">Copy Caption</button>
                   <button type="button" class="mini-btn ch-approve-btn" data-approve-id="${escHtml(item.id)}">Approve &amp; Post</button>
                   <button type="button" class="mini-btn danger ch-discard-btn" data-discard-id="${escHtml(item.id)}">Discard</button>
                 </div>
               </div>`).join('')}
+            </div>
           </div>`
         : '';
 
@@ -208,7 +279,13 @@
                 <div class="admin-brand-sub">${escHtml(cfg.postingBrand || id)} · ${cfg.feeds?.length || 0} feeds</div>
               </div>
             </div>
-            <a class="ghost-button admin-open-test" href="${escHtml(meta.page)}">Test Page ↗</a>
+            <a class="ghost-button admin-open-test" href="${escHtml(meta.page)}">Open Desk ↗</a>
+          </div>
+
+          <div class="admin-kpis admin-kpis-3" aria-label="${escHtml(meta.title)} queue metrics">
+            <div><b>${pubCount}</b><span>Published</span></div>
+            <div><b>${pendingList.length}</b><span>Pending</span></div>
+            <div><b>${blockedCount}</b><span>Skipped</span></div>
           </div>
 
           <div class="admin-switches-pair">
@@ -252,7 +329,6 @@
           <div class="admin-checks-row">
             <label class="retention-label"><input type="checkbox" class="ch-c-white" ${c.rejectWhitePoster !== false ? 'checked' : ''}><span>Reject White Posters</span></label>
             <label class="retention-label"><input type="checkbox" class="ch-c-sensitive" ${c.holdSensitive === true ? 'checked' : ''}><span>Hold Sensitive Beats</span></label>
-            <label class="retention-label"><input type="checkbox" class="ch-c-english" ${c.includeEnglish !== false ? 'checked' : ''}><span>Include English RSS</span></label>
           </div>
 
           ${pendingHtml}
@@ -320,12 +396,13 @@
         maxPostsPerRun: maxPosts,
         rejectWhitePoster: Boolean(card.querySelector('.ch-c-white')?.checked),
         holdSensitive: Boolean(card.querySelector('.ch-c-sensitive')?.checked),
-        includeEnglish: Boolean(card.querySelector('.ch-c-english')?.checked)
+        includeEnglish: id === 'ts-ap' ? false : true
       };
 
       const token = getToken();
       if (!token) {
-        showCardMsg(`Connect your GitHub Token above to push this update to config/channels/${id}.json on GitHub.`, true);
+        promptTokenConnection(`Connect your GitHub Token above to push updates to config/channels/${id}.json on GitHub.`);
+        showCardMsg(`GitHub Token required — paste PAT in the open box above to save ${id}.json.`, true);
         return;
       }
 
@@ -401,13 +478,30 @@
       }
     });
 
+    card.querySelectorAll('.ch-copy-cap-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const capId = btn.dataset.capId;
+        const found = (channelPending[id] || []).find(it => it.id === capId);
+        const txt = buildPendingCaption(found);
+        if (!txt) return;
+        try {
+          await navigator.clipboard.writeText(txt);
+          const prev = btn.textContent;
+          btn.textContent = 'Copied ✓';
+          setTimeout(() => { btn.textContent = prev; }, 1600);
+        } catch (_) {
+          showCardMsg('Clipboard permission denied in this browser.', true);
+        }
+      });
+    });
+
     card.querySelectorAll('.ch-approve-btn').forEach(btn => {
       btn.addEventListener('click', async () => {
         const approveId = btn.dataset.approveId;
         const token = getToken();
         if (!token) {
-          window.open(WORKFLOW_URL, '_blank', 'noopener,noreferrer');
-          showCardMsg(`Opened GitHub Actions — select channel "${id}" and approve_id="${approveId}", or save PAT above for 1-click approve.`);
+          promptTokenConnection(`Save your GitHub PAT above for 1-click approve, or open GitHub Actions to run approve_id="${approveId}".`);
+          showCardMsg(`GitHub Token needed for 1-click approval — or trigger approve_id="${approveId}" on GitHub Actions.`, true);
           return;
         }
         btn.disabled = true;
@@ -423,52 +517,71 @@
             body: JSON.stringify({ ref: 'main', inputs: { channel: id, dry_run: 'false', approve_id: approveId } })
           });
           if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-          showCardMsg(`Approved [${approveId}] — publishing job started!`);
+          btn.textContent = 'Dispatched ✓';
+          showCardMsg(`Approved [${approveId}] — publishing job started! Refresh in ~30s to confirm removal.`);
         } catch (err) {
           showCardMsg(`Approve failed (${err.message}).`, true);
-        } finally {
           btn.disabled = false;
         }
       });
     });
 
+    async function updatePendingList(nextList, commitMsg) {
+      const token = getToken();
+      if (!token) {
+        promptTokenConnection(`Connect your GitHub Token above to update data/pending/${id}.json on GitHub.`);
+        showCardMsg(`Connect your GitHub Token above to update data/pending/${id}.json.`, true);
+        return false;
+      }
+      const apiPath = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/data/pending/${id}.json`;
+      const putPending = async () => {
+        if (!pendingShas[id]) {
+          const cur = await fetch(apiPath, { headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` } });
+          if (cur.ok) pendingShas[id] = (await cur.json()).sha;
+        }
+        return fetch(apiPath, {
+          method: 'PUT',
+          headers: { Accept: 'application/vnd.github+json', 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: JSON.stringify({
+            message: commitMsg,
+            content: encodeBase64Utf8(JSON.stringify(nextList, null, 2) + '\n'),
+            sha: pendingShas[id]
+          })
+        });
+      };
+      let putRes = await putPending();
+      if (putRes.status === 409) {
+        delete pendingShas[id];
+        putRes = await putPending();
+      }
+      if (!putRes.ok) throw new Error(`GitHub API ${putRes.status}`);
+      const saved = await putRes.json();
+      pendingShas[id] = saved.content?.sha || pendingShas[id];
+      channelPending[id] = nextList;
+      renderChannelCards(['ts-ap', 'india', 'usa', 'world']);
+      return true;
+    }
+
+    card.querySelector('.ch-discard-all-btn')?.addEventListener('click', async btnEvt => {
+      const btn = btnEvt.currentTarget;
+      btn.disabled = true;
+      try {
+        const ok = await updatePendingList([], `chore(admin): clear pending queue for ${id}`);
+        if (!ok) btn.disabled = false;
+      } catch (err) {
+        showCardMsg(`Clear queue failed (${err.message}).`, true);
+        btn.disabled = false;
+      }
+    });
+
     card.querySelectorAll('.ch-discard-btn').forEach(btn => {
       btn.addEventListener('click', async () => {
         const discardId = btn.dataset.discardId;
-        const token = getToken();
-        if (!token) {
-          showCardMsg('Connect your GitHub Token above to discard held stories from data/pending/' + id + '.json.', true);
-          return;
-        }
         btn.disabled = true;
         const nextList = (channelPending[id] || []).filter(item => item.id !== discardId);
-        const apiPath = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/data/pending/${id}.json`;
-        const putDiscard = async () => {
-          if (!pendingShas[id]) {
-            const cur = await fetch(apiPath, { headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` } });
-            if (cur.ok) pendingShas[id] = (await cur.json()).sha;
-          }
-          return fetch(apiPath, {
-            method: 'PUT',
-            headers: { Accept: 'application/vnd.github+json', 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-            body: JSON.stringify({
-              message: `chore(admin): discard pending story ${discardId} from ${id}`,
-              content: encodeBase64Utf8(JSON.stringify(nextList, null, 2) + '\n'),
-              sha: pendingShas[id]
-            })
-          });
-        };
         try {
-          let putRes = await putDiscard();
-          if (putRes.status === 409) {
-            delete pendingShas[id];
-            putRes = await putDiscard();
-          }
-          if (!putRes.ok) throw new Error(`GitHub API ${putRes.status}`);
-          const saved = await putRes.json();
-          pendingShas[id] = saved.content?.sha || pendingShas[id];
-          channelPending[id] = nextList;
-          renderChannelCards(['ts-ap', 'india', 'usa', 'world']);
+          const ok = await updatePendingList(nextList, `chore(admin): discard pending story ${discardId} from ${id}`);
+          if (!ok) btn.disabled = false;
         } catch (err) {
           showCardMsg(`Discard failed (${err.message}).`, true);
           btn.disabled = false;
@@ -482,21 +595,39 @@
     await Promise.all([
       loadMasterWorkflow(),
       Promise.all(ids.map(async id => {
-        const [cfg, pending] = await Promise.all([fetchChannelConfig(id), fetchChannelPending(id)]);
+        const [cfg, pending, st] = await Promise.all([
+          fetchChannelConfig(id),
+          fetchChannelPending(id),
+          fetchChannelState(id)
+        ]);
         channelConfigs[id] = cfg;
         channelPending[id] = pending;
+        channelStates[id] = st;
       })).then(() => renderChannelCards(ids)).catch(err => {
         if (hubEl) hubEl.innerHTML = `<div class="empty-desk">Unable to load channel configurations: ${escHtml(err.message)}</div>`;
       })
     ]);
   }
 
+  refreshBtn?.addEventListener('click', async () => {
+    refreshBtn.disabled = true;
+    const prev = refreshBtn.textContent;
+    refreshBtn.textContent = 'Refreshing…';
+    try {
+      await loadHub();
+      setGlobalMsg('Reloaded live channel configurations, pending queue, and run status.');
+    } finally {
+      refreshBtn.textContent = prev;
+      refreshBtn.disabled = false;
+    }
+  });
+
   globalToggle?.addEventListener('change', async () => {
     const wantOn = Boolean(globalToggle.checked);
     const token = getToken();
     if (!token) {
       globalToggle.checked = !wantOn;
-      setGlobalMsg('Save your GitHub Token below (Actions: write) to switch the master workflow ON/OFF from here.', true);
+      promptTokenConnection('Save your GitHub Token below (Actions: write) to switch the master workflow ON/OFF from here.');
       return;
     }
     setGlobalMsg(`${wantOn ? 'Enabling' : 'Pausing'} master workflow on GitHub…`);
@@ -547,6 +678,7 @@
     if (!val || val.startsWith('••••')) return;
     try {
       localStorage.setItem(TOKEN_KEY, val);
+      syncPatBadge();
       setGlobalMsg('Saved GitHub token in this browser.');
       loadHub();
     } catch (_) {}
@@ -555,6 +687,7 @@
   tokenClearBtn?.addEventListener('click', () => {
     try { localStorage.removeItem(TOKEN_KEY); } catch (_) {}
     if (tokenInput) tokenInput.value = '';
+    syncPatBadge();
     setGlobalMsg('Cleared stored GitHub token.');
     loadHub();
   });

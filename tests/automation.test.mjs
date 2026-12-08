@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
+import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { decodeHtmlEntities, extractArticleFromHtml, extractHtmlTextAndMedia, filterFreshCandidates, getImageDimensions, isSimilarTitle, isTsApRelevantStory, loadChannelConfig, loadChannelRegistry, parseFeedTimestamp, parseRssXmlString, pickBalancedBatch, rankStoriesByImportance } from '../src/automation/collect.mjs';
 import { buildLeanPolishPrompt, classifyTonePolicy, loadBrowserMatcherContext, parseStrictOrFencedJson, polishStoryWithSafeAI, selectAiProviders, validatePolishedCandidate } from '../src/automation/ai_polish.mjs';
-import { runQualityGate, shouldHoldForHumanApproval } from '../src/automation/gatekeeper.mjs';
+import { assessCoverInfo, runQualityGate, shouldHoldForHumanApproval } from '../src/automation/gatekeeper.mjs';
 import { verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -319,6 +321,35 @@ const cleanLongCard = M.buildCardDataForStory({
 }, {}, indiaCfg);
 assert.ok(!cleanLongCard.headline.endsWith('…'), `Headline should trim at clause cleanly, got: ${cleanLongCard.headline}`);
 assert.ok(!cleanLongCard.slides[0].body.startsWith(cleanLongCard.summary), 'Slide 2 should continue story rather than repeating Cover summary');
+assert.equal(M.assessCoverInfo(cleanLongCard).passed, true, 'A complete story should satisfy the cover information minimum');
+
+// 6e-shortlead. Two short lead paragraphs should combine cleanly for Cover summary
+const shortLeadCombinedCard = M.buildCardDataForStory({
+  title: 'Andhra Pradesh launches coastal logistics upgrade programme',
+  publisher: 'The Hindu',
+  rssParagraphs: [
+    'Officials announced a new coastal corridor upgrade today.',
+    'The first phase funds port access roads and cold-storage terminals for regional exporters.',
+    'Additional multi-year contracts will be reviewed quarterly through the state infrastructure portal with district milestones, port traffic benchmarks, and public transport schedules.'
+  ]
+}, {}, indiaCfg);
+assert.equal(M.assessCoverInfo(shortLeadCombinedCard).passed, true, 'Combined short lead paragraphs should satisfy cover summary minimum');
+assert.ok(!shortLeadCombinedCard.slides[0].body.startsWith(shortLeadCombinedCard.summary), 'Slide 2 should continue story after combined cover summary');
+
+// 6e. Image-led carousels must keep a verified visual thread on every content slide
+const visualContinuityCard = M.buildCardDataForStory({
+  title: 'Hyderabad innovation corridor attracts new technology investment',
+  publisher: 'The Hindu',
+  rssParagraphs: [
+    'Hyderabad: The state government announced a new innovation corridor with shared labs, startup funding and public research facilities for emerging technology companies.',
+    'Officials said the first phase will connect universities, incubators and industrial parks while creating new training opportunities for students and engineers across the region.',
+    'The programme will be reviewed quarterly, with infrastructure milestones and grant approvals published through the department portal.'
+  ]
+}, { imageUrl: 'https://cdn.example.test/hyderabad-innovation.jpg', sourceKind: 'news_image' }, indiaCfg);
+assert.ok(visualContinuityCard.slides.length >= 1, 'Image-led story should have content slides');
+assert.ok(visualContinuityCard.slides.every(slide => slide.imageUrl), 'Every content slide should carry a visual image URL');
+assert.ok(visualContinuityCard.slides.every(slide => slide.imageTreatment === 'continuity'), 'Inherited story imagery should be marked as continuity');
+assert.ok(visualContinuityCard.slides.every(slide => slide.textOnly === false), 'Image-led content slides should not be text-only');
 
 // 6f. Future Niche Blueprint check: finance prefers data/editorial templates & forwards custom extraAiRule into prompt
 const finPrompt = buildLeanPolishPrompt({
@@ -352,6 +383,8 @@ const sparseGate = runQualityGate({
 });
 assert.equal(sparseGate.passed, false);
 assert.ok(sparseGate.reasons.some(r => r.includes('content insufficient')));
+assert.ok(sparseGate.reasons.some(r => r.includes('Cover summary too short')));
+assert.equal(assessCoverInfo({ headline: 'A sufficiently long headline for a real story', summary: 'This is a complete cover summary with enough verified context for the reader to understand what happened and why it matters.' }).passed, true);
 
 // 6. Test TS / AP alternating balanced multi-news selection
 const mixedStories = [
@@ -419,5 +452,21 @@ process.env.HOLD_SENSITIVE = 'true';
 assert.equal(shouldHoldForHumanApproval({ toneMode: 'STRICT_FACTUAL' }).hold, true);
 assert.equal(shouldHoldForHumanApproval({ toneMode: 'ENGAGING_HUMAN' }).hold, false);
 delete process.env.HOLD_SENSITIVE;
+
+// 7. Parse all browser scripts cleanly so syntax regressions (e.g. illegal continue) fail fast
+for (const relScript of [
+  'src/engine/renderer.js',
+  'src/engine/registry.js',
+  'src/engine/matcher.js',
+  'src/engine/media.js',
+  'src/engine/news.js',
+  'src/studio/admin.js',
+  'src/studio/desk.js',
+  'src/studio/gallery.js',
+  'src/studio/single.js'
+]) {
+  const code = fs.readFileSync(path.join(REPO_ROOT, relScript), 'utf8');
+  assert.doesNotThrow(() => new vm.Script(code, { filename: relScript }), `Browser script should parse cleanly: ${relScript}`);
+}
 
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, and non-AI fallback tests passed.');

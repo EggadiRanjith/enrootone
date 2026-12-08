@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2f1ed">
-  <meta name="description" content="18 curated editorial social templates with 11 distinct layouts, Telugu-safe limits, and carousel PNG export.">
-  <title>18 Editorial Postures | EnrootOne</title>
+  <meta name="description" content="18 curated editorial templates across 11 layout families, with regional preview modes and carousel PNG export.">
+  <title>Editorial Template Library | EnrootOne</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161614'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23f7f7f5'%3EE%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles/site.css">
-  <link rel="stylesheet" href="styles/studio.css">
+  <link rel="stylesheet" href="styles/site.css?v=ui-polish-20261208">
+  <link rel="stylesheet" href="styles/studio.css?v=ui-polish-20261208">
 </head>
 <body class="gallery-page">
   <header class="header">
@@ -26,14 +26,24 @@
   <main class="gallery-main">
     <section class="gallery-intro">
       <div>
-        <span class="eyebrow"><i></i> 18 EDITORIAL POSTURES · MODULAR TEMPLATES</span>
-        <h1>18 flagship editions.<br><em>Pick one or use alone.</em></h1>
-        <p>Pass your image URL and card copy via URL query parameters or <code>window.ENROOTONE_INPUT</code>. Each template enforces strict character limits, lives in its own file under <code>src/engine/presets/</code>, and expands into a downloadable carousel when selected.</p>
+        <span class="eyebrow"><i></i> 18 EDITORIAL TEMPLATES · 11 LAYOUT FAMILIES</span>
+        <h1>18 editorial templates.<br><em>Built for every desk.</em></h1>
+        <p>Compare the layout families, preview regional copy, and open any template in Card Studio. Every preset enforces strict character limits and expands into a downloadable 1080 × 1920 carousel.</p>
+        <div class="desk-metrics" aria-label="Template library facts">
+          <span><b>18</b> curated templates</span><span><b>11</b> layout families</span><span><b>1080 × 1920</b> output</span>
+        </div>
+        <div class="preview-context" aria-label="Regional preview copy">
+          <div>
+            <span class="kicker">PREVIEW CONTEXT</span>
+            <small>Use these modes to check language, density, and edition identity.</small>
+          </div>
+          <div id="preview-modes" class="preview-modes" role="group" aria-label="Preview context"></div>
+        </div>
       </div>
       <aside class="format-note">
-        <b>STORY &amp; CAROUSEL</b>
+        <b>TEMPLATE LIBRARY</b>
         <span>1080 × 1920</span>
-        <small>11 postures · 18 curated presets</small>
+        <small>11 families · 18 curated templates</small>
       </aside>
     </section>
 
@@ -71,22 +81,22 @@
 
     <section class="gallery-toolbar">
       <div>
-        <p class="kicker">BROWSE BY EDITORIAL POSTURE</p>
+        <p class="kicker">BROWSE BY LAYOUT FAMILY</p>
         <h2>Curated template gallery <small id="visible-count"></small></h2>
       </div>
-      <div id="filters" class="filters" role="group" aria-label="Filter by posture"></div>
+      <div id="filters" class="filters" role="group" aria-label="Filter by layout family"></div>
     </section>
 
     <section id="template-grid" class="template-grid" aria-live="polite"></section>
 
     <footer>
-      <span>ENROOTONE · 18 EDITORIAL POSTURES</span>
+      <span>ENROOTONE · 18 EDITORIAL TEMPLATES</span>
       <span>1080 × 1920 PNG · Strict length bounds</span>
     </footer>
   </main>
 
-  <script src="../src/engine/renderer.js" defer></script>
-  <script src="../src/engine/registry.js" defer></script>
-  <script src="../src/studio/gallery.js" defer></script>
+  <script src="../src/engine/renderer.js?v=ui-polish-20261208" defer></script>
+  <script src="../src/engine/registry.js?v=ui-polish-20261208" defer></script>
+  <script src="../src/studio/gallery.js?v=ui-polish-20261208" defer></script>
 </body>
 </html>

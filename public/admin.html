@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161614'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23f7f7f5'%3EE%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles/site.css">
-  <link rel="stylesheet" href="styles/studio.css">
+  <link rel="stylesheet" href="styles/site.css?v=ui-polish-20261208">
+  <link rel="stylesheet" href="styles/studio.css?v=ui-polish-20261208">
 </head>
 <body class="gallery-page">
   <header class="header">
@@ -22,6 +22,7 @@
       <a class="header-note" href="india.html">INDIA</a>
       <a class="header-note" href="usa.html">USA</a>
       <a class="header-note" href="world.html">WORLD</a>
+      <a class="header-note" href="templates.html">TEMPLATES</a>
       <button type="button" id="admin-lock-btn" class="header-lock-btn" hidden>Lock</button>
     </nav>
   </header>
@@ -58,19 +59,24 @@
             </div>
             <div class="admin-global-controls">
               <span id="global-wf-badge" class="desk-pill subtle">Checking…</span>
+              <span id="pat-status-badge" class="desk-pill subtle">PAT NOT CONNECTED</span>
               <label class="admin-switch" aria-label="Toggle master workflow">
                 <input type="checkbox" id="global-wf-toggle">
                 <span class="admin-switch-slider"></span>
                 <span id="global-wf-label" class="admin-switch-text">OFF</span>
               </label>
+              <button type="button" id="admin-refresh-btn" class="mini-btn" title="Reload channel statuses and pending queue">Refresh</button>
               <a class="ghost-button" href="https://github.com/EggadiRanjith/enrootone/actions/workflows/autopost.yml" target="_blank" rel="noopener noreferrer">GitHub Actions ↗</a>
             </div>
           </div>
 
-          <details class="admin-token-box">
-            <summary>Connect GitHub Token (enables saving channel switches &amp; constraints directly from Admin)</summary>
+          <details id="admin-token-box" class="admin-token-box">
+            <summary>Connect GitHub Token (required for saving switches, approving &amp; running from browser)</summary>
+            <p class="admin-token-help">
+              Create a <a href="https://github.com/settings/tokens?type=beta" target="_blank" rel="noopener noreferrer" class="solo-link">Fine-Grained GitHub PAT ↗</a> scoped to <code>EggadiRanjith/enrootone</code> with <strong>Contents: Read &amp; write</strong> and <strong>Actions: Read &amp; write</strong>. Stored only in this browser.
+            </p>
             <div class="relay-row">
-              <input id="gh-token-input" type="password" placeholder="Paste fine-grained GitHub PAT (Contents: write + Actions: write; stored only in this browser)">
+              <input id="gh-token-input" type="password" placeholder="Paste fine-grained GitHub PAT (github_pat_...)">
               <button type="button" id="gh-token-save" class="mini-btn">Save Token</button>
               <button type="button" id="gh-token-clear" class="mini-btn danger">Clear</button>
             </div>
@@ -90,6 +96,6 @@
     </footer>
   </main>
 
-  <script src="../src/studio/admin.js" defer></script>
+  <script src="../src/studio/admin.js?v=ui-polish-20261208" defer></script>
 </body>
 </html>

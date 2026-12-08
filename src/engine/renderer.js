@@ -37,7 +37,7 @@
     imageCredit: '',
     kicker: 'SPECIAL REPORT',
     headline: 'Clear Editorial Headline Framed Within Strict Bounds',
-    summary: 'Concise supporting context designed to keep every card posture balanced, legible, and ready to publish.',
+    summary: 'Concise supporting context designed to keep every editorial card layout balanced, informative, legible, and ready to publish cleanly.',
     source: 'ENROOTONE DESK',
     meta: 'HYDERABAD · EDITION 01',
     cta: 'SWIPE FOR MORE →',
@@ -166,6 +166,7 @@
           metric: clampText(s.metric || '', LIMITS.slideMetric),
           caption: clampText(s.caption || '', LIMITS.slideCaption),
           imageUrl: String(s.imageUrl || '').trim(),
+          imageTreatment: String(s.imageTreatment || '').trim(),
           textOnly: Boolean(s.textOnly)
         };
       })
@@ -1358,7 +1359,7 @@
     ctx.clearRect(0, 0, W, H);
     const targetUrl = slideIdx === 0
       ? data.imageUrl
-      : (slideObj?.textOnly ? '' : (slideObj?.imageUrl && slideObj.imageUrl !== data.imageUrl ? slideObj.imageUrl : ''));
+      : (slideObj?.textOnly ? '' : (slideObj?.imageUrl || (slideObj?.imageTreatment === 'continuity' ? data.imageUrl : '')));
     if (!targetUrl) {
       renderCarouselSlide(ctx, tpl, data, slideObj, slideIdx, totalSlides, null);
       return { corsBlocked: false };
@@ -1889,14 +1890,16 @@
       };
       const entry = presets[type] || presets.point;
       const maxBody = entry.type === 'full-story' ? LIMITS.fullStoryBody : LIMITS.slideBody;
+      const inheritedImage = String(data.imageUrl || '').trim();
       data.slides.push({
         type: entry.type,
         title: clampText(entry.title, LIMITS.slideTitle),
         body: clampText(entry.body, maxBody, entry.type === 'full-story'),
         metric: clampText(entry.metric || '', LIMITS.slideMetric),
         caption: clampText(entry.caption || '', LIMITS.slideCaption),
-        imageUrl: '',
-        textOnly: entry.type !== 'photo'
+        imageUrl: inheritedImage,
+        imageTreatment: inheritedImage ? 'continuity' : '',
+        textOnly: inheritedImage ? false : entry.type !== 'photo'
       });
       renderStudio();
       notifyChange();

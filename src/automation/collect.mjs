@@ -7,10 +7,7 @@ export const FEEDS = [
   { id: 'ntnews-ts', regionHint: 'telangana', publisher: 'Namasthe Telangana', rssUrl: 'https://www.ntnews.com/feed' },
   { id: 'abp-ap', regionHint: 'andhra-pradesh', publisher: 'ABP Desam', rssUrl: 'https://telugu.abplive.com/news/andhra-pradesh/feed' },
   { id: '10tv-ap', regionHint: 'andhra-pradesh', publisher: '10TV Telugu', rssUrl: 'https://10tv.in/andhra-pradesh/feed' },
-  { id: 'telangana-official', regionHint: 'telangana', publisher: 'Government of Telangana', sourceType: 'official_government_release', rssUrl: 'https://www.telangana.gov.in/category/press-releases/feed/' },
-  { id: 'tt-en', regionHint: 'telangana', publisher: 'Telangana Today', optionalEnglish: true, rssUrl: 'https://telanganatoday.com/telangana/feed' },
-  { id: 'hans-ap', regionHint: 'andhra-pradesh', publisher: 'The Hans India', optionalEnglish: true, rssUrl: 'https://www.thehansindia.com/andhra-pradesh/feed' },
-  { id: 'hans-ts', regionHint: 'telangana', publisher: 'The Hans India', optionalEnglish: true, rssUrl: 'https://www.thehansindia.com/telangana/feed' }
+  { id: 'telangana-official', regionHint: 'telangana', publisher: 'Government of Telangana', sourceType: 'official_government_release', rssUrl: 'https://www.telangana.gov.in/category/press-releases/feed/' }
 ];
 
 const BAD_IMAGE_RE = /(?:favicon|logo|avatar|icon|placeholder|sprite|pixel|1x1|default[-_]?thumb|default[-_]?image|no[-_]?image|blank\.|social[-_]?card|share[-_]?img|promo|banner|newsletter|watermark|fallback|\.(?:svg|gif)(?:\?|$))/i;

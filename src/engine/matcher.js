@@ -2,6 +2,12 @@
   const ENGINE = window.PRESSROOM_ENGINE;
   const LIMITS = ENGINE.LIMITS;
 
+  // A cover is the first editorial promise. Do not create a publishable card
+  // from a headline plus a thin one-line summary.
+  const COVER_MIN_HEADLINE_CHARS = 24;
+  const COVER_MIN_SUMMARY_CHARS = 110;
+  const COVER_MIN_INFO_CHARS = 130;
+
   const TELANGANA_TERMS = [
     'telangana', 'hyderabad', 'warangal', 'karimnagar', 'nizamabad', 'khammam',
     'nalgonda', 'mahabubnagar', 'adilabad', 'secunderabad', 'siddipet', 'kaleshwaram',
@@ -262,6 +268,25 @@
     return ENGINE.clampText(clean, maxChars);
   }
 
+  function assessCoverInfo(cardData = {}) {
+    const headline = String(cardData.headline || '').trim();
+    const summary = String(cardData.summary || '').trim();
+    const reasons = [];
+    if (headline.length < COVER_MIN_HEADLINE_CHARS) {
+      reasons.push(`Cover headline too short (<${COVER_MIN_HEADLINE_CHARS} chars)`);
+    }
+    if (summary.length < COVER_MIN_SUMMARY_CHARS) {
+      reasons.push(`Cover summary too short (<${COVER_MIN_SUMMARY_CHARS} chars)`);
+    }
+    if (headline.length + summary.length < COVER_MIN_INFO_CHARS) {
+      reasons.push(`Cover slide information insufficient (<${COVER_MIN_INFO_CHARS} headline + summary chars)`);
+    }
+    if (summary && !/[.!?।॥]$/.test(summary)) {
+      reasons.push('Cover summary must end with a complete sentence');
+    }
+    return { passed: reasons.length === 0, reasons };
+  }
+
   function splitTextIntoBalancedPair(text) {
     const sents = splitIntoSentences(text);
     if (sents.length < 2) return [text];
@@ -387,18 +412,31 @@
 
     const istTime = formatIstDate(story.publishedAt, channel);
     const firstPara = paragraphs[0] || distinctSnippet || `${region.label} update via ${story.publisher || 'news desk'} (${istTime}).`;
-    const coverSummary = fitCompleteSentences(firstPara, LIMITS.summary);
+    const initialCover = fitCompleteSentences(firstPara, LIMITS.summary);
+    const coverLeadSource = (initialCover.length < COVER_MIN_SUMMARY_CHARS && paragraphs.length > 1)
+      ? paragraphs.slice(0, 2).join(' ')
+      : firstPara;
+    const coverSummary = fitCompleteSentences(coverLeadSource, LIMITS.summary);
 
-    // Avoid repeating Cover's exact lead sentence on Slide 2 when remaining article prose is already rich (>= 450 chars)
+    // Avoid repeating Cover's exact lead sentence(s) on Slide 2 when remaining article prose is already rich (>= 450 chars)
     let continuationParas = paragraphs;
     if (paragraphs.length) {
-      const restFirst = paragraphs[0].startsWith(coverSummary)
-        ? paragraphs[0].slice(coverSummary.length).trim()
-        : '';
-      const trimmedUnits = [
-        ...(restFirst.length >= 30 ? [restFirst] : []),
-        ...paragraphs.slice(1)
-      ];
+      let leftToStrip = coverSummary.trim();
+      const trimmedUnits = [];
+      for (const p of paragraphs) {
+        if (!leftToStrip) {
+          trimmedUnits.push(p);
+        } else if (leftToStrip.startsWith(p)) {
+          leftToStrip = leftToStrip.slice(p.length).trim();
+        } else if (p.startsWith(leftToStrip)) {
+          const rest = p.slice(leftToStrip.length).trim();
+          leftToStrip = '';
+          if (rest.length >= 30) trimmedUnits.push(rest);
+        } else {
+          leftToStrip = '';
+          trimmedUnits.push(p);
+        }
+      }
       if (trimmedUnits.join('\n\n').length >= 450) {
         continuationParas = trimmedUnits;
       }
@@ -436,6 +474,10 @@
     const slides = pages.map((pageBody, idx) => {
       const isLast = idx === pages.length - 1;
       const useSecondary = idx === 0 && Boolean(secondaryImageUrl) && pageBody.length <= 460;
+      // Keep the visual thread alive across the carousel. The cover image is the
+      // story's verified visual anchor, so content slides inherit it unless a
+      // deliberately different secondary image is available for slide one.
+      const slideImage = useSecondary ? secondaryImageUrl : imageUrl;
       const slideType = isLast ? 'full-story' : 'point';
       let title = 'Story Report';
       if (isLast) {
@@ -448,8 +490,9 @@
         title,
         body: pageBody,
         caption: isLast ? lastCredits : '',
-        imageUrl: useSecondary ? secondaryImageUrl : '',
-        textOnly: !useSecondary
+        imageUrl: slideImage,
+        imageTreatment: slideImage ? 'continuity' : '',
+        textOnly: !slideImage
       };
     });
 
@@ -475,6 +518,7 @@
     cleanHeadline,
     fitCleanHeadline,
     fitCompleteSentences,
+    assessCoverInfo,
     detectRegion,
     formatIstDate,
     pickPreset,

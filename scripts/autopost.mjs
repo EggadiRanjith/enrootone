@@ -18,6 +18,7 @@ import { publishFacebookCarousel, publishInstagramCarousel, verifyMetaAccessToke
 import {
   loadPendingQueue,
   notifyTelegramApproval,
+  assessCoverInfo,
   runQualityGate,
   savePendingQueue,
   shouldHoldForHumanApproval
@@ -382,6 +383,23 @@ async function run() {
           : polished.reason;
         console.log(`  Template: ${polished.preset.id} (${polished.preset.name}) | AI: ${aiTag}`);
 
+        // Reject thin covers before rendering PNGs or attempting publication.
+        const coverGate = assessCoverInfo(polished.cardData);
+        if (!coverGate.passed) {
+          console.error(`  GATEKEEPER SKIPPED [${story.id}]: ${coverGate.reasons.join(' | ')}`);
+          state.blocked.unshift({
+            id: story.id,
+            title: story.title,
+            reasons: coverGate.reasons,
+            at: Date.now()
+          });
+          if (!flags.dryRun) {
+            state.seen[story.id] = Date.now();
+            await saveState(statePath, state);
+          }
+          continue;
+        }
+
         const files = batchRenderer
           ? await batchRenderer.renderOne({ presetId: polished.preset.id, cardData: polished.cardData, outDir: storyDir })
           : [];
@@ -396,7 +414,7 @@ async function run() {
           constraints: c
         });
         if (!gate.passed) {
-          const isSparseOnly = gate.reasons.every(r => r.includes('content insufficient'));
+          const isSparseOnly = gate.reasons.every(r => r.includes('content insufficient') || r.startsWith('Cover '));
           console.error(`  GATEKEEPER ${isSparseOnly ? 'SKIPPED' : 'BLOCKED'} [${story.id}]: ${gate.reasons.join(' | ')}`);
           state.blocked.unshift({
             id: story.id,

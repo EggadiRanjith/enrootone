@@ -2,7 +2,7 @@
   window.PRESSROOM_POSTURES = [
   {
     "id": "all",
-    "label": "All Postures",
+    "label": "All Families",
     "count": 18
   },
   {

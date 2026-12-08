@@ -65,30 +65,6 @@
       sourceType: 'official_government_release',
       label: 'Government of Telangana Press Releases',
       rssUrl: 'https://www.telangana.gov.in/category/press-releases/feed/'
-    },
-    {
-      id: 'tt-en',
-      regionHint: 'telangana',
-      publisher: 'Telangana Today',
-      optionalEnglish: true,
-      label: 'Telangana Today (English)',
-      rssUrl: 'https://telanganatoday.com/telangana/feed'
-    },
-    {
-      id: 'hans-ap',
-      regionHint: 'andhra-pradesh',
-      publisher: 'The Hans India',
-      optionalEnglish: true,
-      label: 'Hans India Andhra Pradesh (English)',
-      rssUrl: 'https://www.thehansindia.com/andhra-pradesh/feed'
-    },
-    {
-      id: 'hans-ts',
-      regionHint: 'telangana',
-      publisher: 'The Hans India',
-      optionalEnglish: true,
-      label: 'Hans India Telangana (English)',
-      rssUrl: 'https://www.thehansindia.com/telangana/feed'
     }
   ];
 
@@ -467,7 +443,7 @@
 
     await Promise.all(targetConfigs.map(async chCfg => {
       const chFeeds = Array.isArray(chCfg.feeds) && chCfg.feeds.length ? chCfg.feeds : FEEDS;
-      const includeEn = chCfg.id === 'ts-ap' ? getIncludeEnglish() : true;
+      const includeEn = chCfg.id === 'ts-ap' ? false : true;
       const activeFeeds = chFeeds.filter(f => !f.optionalEnglish || includeEn);
       const rawCandidates = [];
 
@@ -545,6 +521,14 @@
           ? matcher.explainPresetMatch(story, registry, Boolean(media.imageUrl), chCfg)
           : { preset: matcher.pickPreset(story, registry, Boolean(media.imageUrl), chCfg), reason: 'matched' };
         const cardData = matcher.buildCardDataForStory(story, media, chCfg);
+        const coverCheck = typeof matcher.assessCoverInfo === 'function'
+          ? matcher.assessCoverInfo(cardData)
+          : { passed: true, reasons: [] };
+        if (!coverCheck.passed) {
+          seen[story.id] = now;
+          warnings.push(`[${chCfg.id}] Skipped "${story.title}" — ${coverCheck.reasons.join('; ')}`);
+          return null;
+        }
         seen[story.id] = now;
         return {
           id: story.id,
@@ -560,7 +544,7 @@
           cardData
         };
       }));
-      enriched.push(...results);
+      enriched.push(...results.filter(Boolean));
     }
 
     const updatedQueue = [...enriched, ...existingQueue].slice(0, MAX_QUEUE_ITEMS);

@@ -10,9 +10,24 @@
     "s_3ce663ab": 1796753950253,
     "s_4dcd1a7c": 1796753973572,
     "s_a0785c69": 1796757940075,
-    "s_d842dba6": 1796758577528
+    "s_d842dba6": 1796758577528,
+    "s_6a3c33fc": 1796759291085,
+    "s_e51dcb41": 1796759319072
   },
   "published": [
+    {
+      "id": "s_e51dcb41",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ విద్యార్థులకు ఉచిత స్కూల్ కిట్లు: 32 లక్షల మందికి సాయం!",
+      "link": "https://www.10tv.in/telugu-news/andhra-pradesh/ap-students-good-news-whats-inside-vidyarthi-mitra-school-kit-sh-1167730.html",
+      "presetId": "post-009",
+      "slides": 3,
+      "aiUsed": true,
+      "facebookId": "1340993485760400_122125123275489140",
+      "instagramId": "17918221056591902",
+      "at": 1796759319072
+    },
     {
       "id": "s_d842dba6",
       "channelId": "ts-ap",
@@ -206,6 +221,14 @@
     }
   ],
   "blocked": [
+    {
+      "id": "s_6a3c33fc",
+      "title": "సర్వేలన్నీ కేసీఆర్‌ వైపే!",
+      "reasons": [
+        "Cover summary too short (<110 chars)"
+      ],
+      "at": 1796759291085
+    },
     {
       "id": "s_3ce663ab",
       "title": "PMAY Urban 2.0 : పేద, మధ్యతరగతి కుటుంబాలకు అదిరిపోయే శుభవార్త.. ఇంటి కోసం ఇలా అప్లయ్ చేయండి!",

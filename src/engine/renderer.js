@@ -953,8 +953,40 @@
     ctx.clip();
 
     if (slideIdx === 0) {
+      ctx.fillStyle = FIXED_CHROME.bg;
+      ctx.fillRect(0, HEADER_H, W, STAGE_H);
+
+      const coverPadLeft = 74;
+      const coverPadRight = 54;
+      const coverScale = (W - coverPadLeft - coverPadRight) / W;
+      const frameW = W * coverScale;
+      const frameH = STAGE_H * coverScale;
+      const frameX = coverPadLeft;
+      const frameY = HEADER_H + (STAGE_H - frameH) / 2;
+      const frameRadius = 16;
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(20, 24, 20, 0.08)';
+      ctx.shadowBlur = 20;
+      ctx.shadowOffsetY = 6;
+      roundedRect(ctx, frameX, frameY, frameW, frameH, frameRadius, FIXED_CHROME.bg);
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath();
+      if (typeof ctx.roundRect === 'function') {
+        ctx.roundRect(frameX, frameY, frameW, frameH, frameRadius);
+      } else {
+        ctx.rect(frameX, frameY, frameW, frameH);
+      }
+      ctx.clip();
+      ctx.translate(frameX, frameY - HEADER_H * coverScale);
+      ctx.scale(coverScale, coverScale);
       const engine = POSTURES[tpl.posture] || POSTURES['photo-above-panel'];
       engine(ctx, tpl, data, slideImg);
+      ctx.restore();
+
+      roundedRect(ctx, frameX, frameY, frameW, frameH, frameRadius, null, FIXED_CHROME.rule, 1.5);
     } else {
       ctx.fillStyle = s.bg;
       ctx.fillRect(0, HEADER_H, W, STAGE_H);

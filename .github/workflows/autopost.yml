@@ -2,8 +2,8 @@ name: EnrootOne Auto-Post to Instagram & Facebook
 
 on:
   schedule:
-    # Runs every 1 hour across configured verticals
-    - cron: "0 * * * *"
+    # Runs every 1 hour at :23 past the hour (avoids GitHub's :00 global queue spike)
+    - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       channel:

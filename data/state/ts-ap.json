@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 25,
+  "lastSheetRow": 29,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -42,9 +42,37 @@
     "s_b16c463c": 1796829391986,
     "s_f15685eb": 1796829431331,
     "s_7fc39706": 1796829465719,
-    "s_8159e477": 1796829500105
+    "s_8159e477": 1796829500105,
+    "s_6575f220": 1796832995020,
+    "s_336f4278": 1796833032695
   },
   "published": [
+    {
+      "id": "s_336f4278",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "నెల్లూరులో రూ.269 కోట్లతో భారీ డిఫెన్స్ ప్లాంట్: 250 ఎకరాలు కేటాయించిన ఏపీ ప్రభుత్వం",
+      "link": "https://telugu.abplive.com/andhra-pradesh/nellore/munish-defence-solutions-to-set-up-rs-269-crore-integrated-defence-and-explosives-plant-in-nellore-265315",
+      "presetId": "post-015",
+      "slides": 2,
+      "aiUsed": false,
+      "facebookId": "1340993485760400_122125298997489140",
+      "instagramId": "18084210131384022",
+      "at": 1796833032695
+    },
+    {
+      "id": "s_6575f220",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "దేశంలోనే తొలిసారి హైదరాబాద్ చెరువులకు 'లిఫ్ట్' ప్రయోగం: మార్చి నాటికి నీటితో కళకళ",
+      "link": "https://www.eenadu.net/telugu-news/districts/hyderabad-news/529/126224083",
+      "presetId": "post-004",
+      "slides": 2,
+      "aiUsed": false,
+      "facebookId": "1340993485760400_122125298631489140",
+      "instagramId": "18062243189574190",
+      "at": 1796832995020
+    },
     {
       "id": "s_8159e477",
       "channelId": "ts-ap",

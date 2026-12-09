@@ -303,7 +303,10 @@ async function publishItemWithChecks({
         presetId: item.preset.id,
         mode,
         slides: files.length,
-        aiUsed: item.aiUsed,
+        aiUsed: item.media?.sourceKind === 'ai_openai' || Boolean(item.aiUsed),
+        mediaSource: item.media?.sourceKind || (item.cardData?.imageUrl ? 'news_image' : 'backdrop_only'),
+        mediaCredit: item.cardData?.imageCredit || '',
+        mediaAudit: Array.isArray(item.media?.verificationLog) ? item.media.verificationLog.slice(0, 2) : [],
         ...publishedResults,
         at: Date.now()
       });
@@ -641,7 +644,7 @@ async function run() {
         validatePublishConfig({ accessToken, igUserId, fbPageId }, channel, postMode);
         await publishItemWithChecks({
           channelId: channel.id,
-          item: { story, ...polished },
+          item: { story, media, ...polished },
           files,
           mode: postMode,
           accessToken,

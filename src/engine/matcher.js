@@ -469,8 +469,10 @@
 
     let imageCredit = '';
     if (imageUrl) {
-      if (mediaResult.sourceKind === 'wikipedia_similar' || mediaResult.sourceKind === 'commons_similar') {
-        imageCredit = `Illustrative photo: ${mediaResult.credit || 'Wikimedia'}`;
+      if (mediaResult.sourceKind === 'ai_openai') {
+        imageCredit = mediaResult.credit || 'Visual: AI Editorial (OpenAI)';
+      } else if (mediaResult.sourceKind === 'stock_pexels' || mediaResult.sourceKind === 'stock_wikipedia' || mediaResult.sourceKind === 'wikipedia_similar' || mediaResult.sourceKind === 'commons_similar') {
+        imageCredit = mediaResult.credit || 'Illustrative photo: Wikimedia';
       } else {
         imageCredit = `Photo: ${story.publisher || 'News feed'}`;
       }

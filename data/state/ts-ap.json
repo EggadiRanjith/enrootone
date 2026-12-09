@@ -16,9 +16,23 @@
     "s_7df85c34": 1796792076303,
     "s_3212d6f": 1796799125655,
     "s_e7629a83": 1796799131369,
-    "s_e92fb381": 1796799156165
+    "s_e92fb381": 1796799156165,
+    "s_2ad136a4": 1796799751670
   },
   "published": [
+    {
+      "id": "s_2ad136a4",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "ఎవడి బిక్ష కాదు తెలంగాణ, ఢిల్లీ మెడలు వంచి కేసీఆర్ సాధించారు: కేటీఆర్, హరీష్ రావు",
+      "link": "https://telugu.abplive.com/telangana/hyderabad/december-9-is-telangana-vijay-diwas-first-step-toward-statehood-ktr-and-harish-rao-praises-kcr-265320",
+      "presetId": "post-004",
+      "slides": 4,
+      "aiUsed": false,
+      "facebookId": "1340993485760400_122125190151489140",
+      "instagramId": "17913559590605678",
+      "at": 1796799751670
+    },
     {
       "id": "s_e92fb381",
       "channelId": "ts-ap",

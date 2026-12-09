@@ -19,9 +19,23 @@
     "s_e92fb381": 1796799156165,
     "s_2ad136a4": 1796799751670,
     "s_18caf08e": 1796803325308,
-    "s_517003cc": 1796803351193
+    "s_517003cc": 1796803351193,
+    "s_e56505c4": 1796806929187
   },
   "published": [
+    {
+      "id": "s_e56505c4",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "నారా లోకేశ్: జవాన్ విజ్ఞప్తికి వెంటనే స్పందన",
+      "link": "https://www.10tv.in/telugu-news/andhra-pradesh/nara-lokesh-responds-to-paramilitary-soldier-instagram-appeal-arranges-tirumala-srivari-darshan-for-his-parents-hn-1167901.html",
+      "presetId": "post-005",
+      "slides": 3,
+      "aiUsed": true,
+      "facebookId": "1340993485760400_122125203477489140",
+      "instagramId": "17997624519119723",
+      "at": 1796806929187
+    },
     {
       "id": "s_517003cc",
       "channelId": "ts-ap",

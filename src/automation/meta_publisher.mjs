@@ -148,3 +148,41 @@ export async function publishFacebookCarousel({ fbPageId, accessToken, files, pu
   const post = await graphPost(`/${encodeURIComponent(fbPageId)}/feed`, feedParams);
   return { id: post.id };
 }
+
+export async function publishInstagramReel({ igUserId, accessToken, videoUrl, caption }) {
+  if (!videoUrl || !/^https:\/\//i.test(videoUrl)) {
+    throw new Error('Instagram Reel requires a public HTTPS video URL.');
+  }
+  const container = await graphPost(`/${encodeURIComponent(igUserId)}/media`, {
+    media_type: 'REELS',
+    video_url: videoUrl,
+    share_to_feed: 'true',
+    caption,
+    access_token: accessToken
+  });
+  await waitForIgContainer(container.id, accessToken, 120000);
+
+  const published = await graphPost(`/${encodeURIComponent(igUserId)}/media_publish`, {
+    creation_id: container.id,
+    access_token: accessToken
+  });
+  return { id: published.id };
+}
+
+export async function publishFacebookVideo({ fbPageId, accessToken, videoUrl, file, caption }) {
+  const pageToken = await resolvePageAccessToken(fbPageId, accessToken);
+  if (videoUrl && /^https:\/\//i.test(videoUrl)) {
+    const res = await graphPost(`/${encodeURIComponent(fbPageId)}/videos`, {
+      file_url: videoUrl,
+      description: caption,
+      access_token: pageToken
+    });
+    return { id: res.id };
+  }
+  const form = new FormData();
+  form.append('source', new Blob([file.buffer], { type: 'video/mp4' }), file.fileName || 'clip.mp4');
+  form.append('description', caption);
+  form.append('access_token', pageToken);
+  const res = await graphPost(`/${encodeURIComponent(fbPageId)}/videos`, form, true);
+  return { id: res.id };
+}

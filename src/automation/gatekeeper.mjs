@@ -51,7 +51,7 @@ export function assessCoverInfo(cardData = {}) {
   return { passed: reasons.length === 0, reasons };
 }
 
-export function runQualityGate({ story, cardData, socialCaption, files = [], skipRender = false, constraints = null }) {
+export function runQualityGate({ story, cardData, socialCaption, files = [], skipRender = false, constraints = null, mode = 'carousel' }) {
   const reasons = [];
   const minSlideChars = Number(constraints?.minSlideChars) || MIN_SLIDE_BODY_CHARS;
   const minTotalChars = Number(constraints?.minTotalChars) || MIN_TOTAL_STORY_CHARS;
@@ -159,7 +159,24 @@ export function runQualityGate({ story, cardData, socialCaption, files = [], ski
   }
 
   if (!skipRender) {
-    if (!Array.isArray(files) || files.length < 2) {
+    if (mode === 'video') {
+      if (!Array.isArray(files) || files.length !== 1) {
+        reasons.push(`Expected 1 rendered MP4 video clip, got ${files?.length || 0}`);
+      } else {
+        const f = files[0];
+        const ftyp = Buffer.isBuffer(f?.buffer) && f.buffer.length >= 12
+          ? f.buffer.subarray(4, 8).toString('ascii')
+          : '';
+        if (!Buffer.isBuffer(f?.buffer) || f.buffer.length < 30000) {
+          reasons.push(`${f?.fileName || 'clip.mp4'} is corrupt or too small (<30 KB)`);
+        } else if (ftyp !== 'ftyp') {
+          reasons.push(`${f?.fileName || 'clip.mp4'} does not have a valid MP4 (ftyp) container header`);
+        }
+        if (typeof f?.durationSeconds === 'number' && f.durationSeconds < 3.0) {
+          reasons.push(`Video clip shorter than Meta 3.0s minimum (${f.durationSeconds}s)`);
+        }
+      }
+    } else if (!Array.isArray(files) || files.length < 2) {
       reasons.push(`Expected >= 2 rendered PNG files, got ${files?.length || 0}`);
     } else {
       for (const f of files) {

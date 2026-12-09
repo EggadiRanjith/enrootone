@@ -13,8 +13,9 @@ import {
 } from '../src/automation/collect.mjs';
 import { classifyTonePolicy, polishStoryWithSafeAI } from '../src/automation/ai_polish.mjs';
 import { createBatchRenderer, removeDirSafe } from '../src/automation/render_carousel.mjs';
-import { destroyCloudinaryAssets, isCloudinaryConfigured, uploadTempPngsToCloudinary } from '../src/automation/storage_host.mjs';
-import { publishFacebookCarousel, publishInstagramCarousel, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
+import { CLIP_DURATION_FRAMES, createVideoRenderer } from '../src/automation/render_video.mjs';
+import { destroyCloudinaryAssets, isCloudinaryConfigured, uploadTempPngsToCloudinary, uploadTempVideoToCloudinary } from '../src/automation/storage_host.mjs';
+import { publishFacebookCarousel, publishFacebookVideo, publishInstagramCarousel, publishInstagramReel, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 import {
   loadPendingQueue,
   notifyTelegramApproval,
@@ -51,6 +52,7 @@ function parseFlags(argv) {
     channelId: process.env.CHANNEL_ID?.trim() || 'ts-ap',
     dryRun: argv.includes('--dry-run'),
     skipRender: argv.includes('--skip-render'),
+    carouselOnly: argv.includes('--carousel'),
     maxPosts: null,
     approveId: process.env.APPROVE_ID?.trim() || ''
   };
@@ -162,6 +164,7 @@ async function publishItemWithChecks({
   channelId,
   item,
   files,
+  mode = 'carousel',
   accessToken,
   igUserId,
   fbPageId,
@@ -175,49 +178,88 @@ async function publishItemWithChecks({
   try {
     let publicUrls = [];
     if (igUserId || isCloudinaryConfigured()) {
-      cloudUploads = await uploadTempPngsToCloudinary(files, `enrootone/${channelId}/${item.story.id}`);
+      cloudUploads = mode === 'video'
+        ? await uploadTempVideoToCloudinary(files[0], `enrootone/${channelId}/${item.story.id}`)
+        : await uploadTempPngsToCloudinary(files, `enrootone/${channelId}/${item.story.id}`);
       publicUrls = cloudUploads.map(u => u.url);
-      console.log(`  Uploaded ${publicUrls.length} temporary PNGs to Cloudinary.`);
+      console.log(`  Uploaded ${publicUrls.length} temporary ${mode === 'video' ? 'MP4 video' : 'PNGs'} to Cloudinary.`);
     }
 
     const publishTasks = [];
     if (igUserId) {
-      const altTexts = buildCarouselAltTexts(item, publicUrls.length);
-      publishTasks.push(
-        publishInstagramCarousel({
-          igUserId,
-          accessToken,
-          imageUrls: publicUrls,
-          altTexts,
-          caption: item.socialCaption
-        }).then(igRes => {
-          publishedResults.instagramId = igRes.id;
-          console.log(`  Published Instagram Carousel ID: ${igRes.id}`);
-        }).catch(err => {
-          publishedResults.instagramError = err.message;
-          platformErrors.push(`Instagram: ${err.message}`);
-          console.error(`  Instagram publish FAILED: ${err.message}`);
-        })
-      );
+      if (mode === 'video') {
+        publishTasks.push(
+          publishInstagramReel({
+            igUserId,
+            accessToken,
+            videoUrl: publicUrls[0],
+            caption: item.socialCaption
+          }).then(igRes => {
+            publishedResults.instagramId = igRes.id;
+            console.log(`  Published Instagram Reel ID: ${igRes.id}`);
+          }).catch(err => {
+            publishedResults.instagramError = err.message;
+            platformErrors.push(`Instagram: ${err.message}`);
+            console.error(`  Instagram Reel publish FAILED: ${err.message}`);
+          })
+        );
+      } else {
+        const altTexts = buildCarouselAltTexts(item, publicUrls.length);
+        publishTasks.push(
+          publishInstagramCarousel({
+            igUserId,
+            accessToken,
+            imageUrls: publicUrls,
+            altTexts,
+            caption: item.socialCaption
+          }).then(igRes => {
+            publishedResults.instagramId = igRes.id;
+            console.log(`  Published Instagram Carousel ID: ${igRes.id}`);
+          }).catch(err => {
+            publishedResults.instagramError = err.message;
+            platformErrors.push(`Instagram: ${err.message}`);
+            console.error(`  Instagram publish FAILED: ${err.message}`);
+          })
+        );
+      }
     }
 
     if (fbPageId) {
-      publishTasks.push(
-        publishFacebookCarousel({
-          fbPageId,
-          accessToken,
-          files,
-          publicImageUrls: publicUrls,
-          caption: item.socialCaption
-        }).then(fbRes => {
-          publishedResults.facebookId = fbRes.id;
-          console.log(`  Published Facebook Post ID: ${fbRes.id}`);
-        }).catch(err => {
-          publishedResults.facebookError = err.message;
-          platformErrors.push(`Facebook: ${err.message}`);
-          console.error(`  Facebook publish FAILED: ${err.message}`);
-        })
-      );
+      if (mode === 'video') {
+        publishTasks.push(
+          publishFacebookVideo({
+            fbPageId,
+            accessToken,
+            videoUrl: publicUrls[0],
+            file: files[0],
+            caption: item.socialCaption
+          }).then(fbRes => {
+            publishedResults.facebookId = fbRes.id;
+            console.log(`  Published Facebook Video ID: ${fbRes.id}`);
+          }).catch(err => {
+            publishedResults.facebookError = err.message;
+            platformErrors.push(`Facebook: ${err.message}`);
+            console.error(`  Facebook Video publish FAILED: ${err.message}`);
+          })
+        );
+      } else {
+        publishTasks.push(
+          publishFacebookCarousel({
+            fbPageId,
+            accessToken,
+            files,
+            publicImageUrls: publicUrls,
+            caption: item.socialCaption
+          }).then(fbRes => {
+            publishedResults.facebookId = fbRes.id;
+            console.log(`  Published Facebook Post ID: ${fbRes.id}`);
+          }).catch(err => {
+            publishedResults.facebookError = err.message;
+            platformErrors.push(`Facebook: ${err.message}`);
+            console.error(`  Facebook publish FAILED: ${err.message}`);
+          })
+        );
+      }
     }
 
     await Promise.all(publishTasks);
@@ -232,6 +274,7 @@ async function publishItemWithChecks({
         title: item.cardData.headline,
         link: item.story.link,
         presetId: item.preset.id,
+        mode,
         slides: files.length,
         aiUsed: item.aiUsed,
         ...publishedResults,
@@ -259,7 +302,7 @@ async function publishItemWithChecks({
   } finally {
     if (cloudUploads.length) {
       const cleaned = await destroyCloudinaryAssets(cloudUploads);
-      console.log(`  Auto-deleted ${cleaned}/${cloudUploads.length} temporary Cloudinary images.`);
+      console.log(`  Auto-deleted ${cleaned}/${cloudUploads.length} temporary Cloudinary asset(s).`);
     }
   }
 }
@@ -280,6 +323,8 @@ async function run() {
 
   const retentionHours = Number(process.env.RETENTION_HOURS) || 72;
   const maxPosts = flags.maxPosts || Number(process.env.MAX_POSTS_PER_RUN) || Number(c.maxPostsPerRun) || 10;
+  const postMode = flags.carouselOnly ? 'carousel' : (channel.postMode || process.env.POST_MODE || 'video');
+  const videoFrames = Math.max(93, Math.round((Number(channel.videoDurationSeconds) || 3.1) * 30));
   const postDelayMs = flags.dryRun ? 0 : (Number(process.env.POST_DELAY_SECONDS ?? channel.postCooldownSeconds ?? 15) * 1000);
   const keepLocal = flags.dryRun || process.env.KEEP_LOCAL_PNGS === 'true';
   const useBalanced = process.env.BALANCED_REGIONS === 'true' || Boolean(channel.balancedRegions);
@@ -391,9 +436,10 @@ async function run() {
   const candidatePool = useBalanced
     ? pickBalancedBatch(rankedPool, rankedPool.length, state)
     : rankedPool;
-  console.log(`[${channel.id}] (${channel.postingBrand || channel.brandName}) Draining up to ${targetCount} READY stories (${freshPool.length} queued, dryRun=${flags.dryRun}, sinceRow=${state.lastSheetRow || 1}).`);
+  console.log(`[${channel.id}] (${channel.postingBrand || channel.brandName}) Draining up to ${targetCount} READY stories (${freshPool.length} queued, mode=${postMode}, dryRun=${flags.dryRun}).`);
 
   const batchRenderer = flags.skipRender ? null : await createBatchRenderer(REPO_ROOT);
+  const videoRenderer = (!flags.skipRender && postMode === 'video') ? await createVideoRenderer(REPO_ROOT) : null;
   let failureCount = 0;
   let succeededCount = 0;
 
@@ -457,10 +503,21 @@ async function run() {
           continue;
         }
 
-        const files = batchRenderer
-          ? await batchRenderer.renderOne({ presetId: polished.preset.id, cardData: polished.cardData, outDir: storyDir })
-          : [];
-        if (batchRenderer) console.log(`  Rendered ${files.length} PNG slides -> ${storyDir}`);
+        let files = [];
+        if (!flags.skipRender) {
+          if (postMode === 'video' && videoRenderer) {
+            files = await videoRenderer.renderVideoOne({
+              presetId: polished.preset.id,
+              cardData: polished.cardData,
+              outDir: storyDir,
+              durationFrames: videoFrames
+            });
+            console.log(`  Rendered ${files[0]?.durationSeconds || 3.1}s MP4 video -> ${files[0]?.filePath}`);
+          } else if (batchRenderer) {
+            files = await batchRenderer.renderOne({ presetId: polished.preset.id, cardData: polished.cardData, outDir: storyDir });
+            console.log(`  Rendered ${files.length} PNG slides -> ${storyDir}`);
+          }
+        }
 
         const gate = runQualityGate({
           story,
@@ -468,7 +525,8 @@ async function run() {
           socialCaption: polished.socialCaption,
           files,
           skipRender: flags.skipRender,
-          constraints: c
+          constraints: c,
+          mode: postMode
         });
         if (!gate.passed) {
           const isSparseOnly = gate.reasons.every(r => r.includes('content insufficient') || r.startsWith('Cover '));
@@ -544,6 +602,7 @@ async function run() {
           channelId: channel.id,
           item: { story, ...polished },
           files,
+          mode: postMode,
           accessToken,
           igUserId,
           fbPageId,
@@ -588,6 +647,7 @@ async function run() {
     }
   } finally {
     if (batchRenderer) await batchRenderer.close();
+    if (videoRenderer) await videoRenderer.close();
   }
 
   if (!flags.dryRun) {

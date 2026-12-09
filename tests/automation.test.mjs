@@ -592,4 +592,30 @@ try {
   globalThis.fetch = origResolveFetch;
 }
 
+// 14. Video Reel mode configuration & MP4 Gatekeeper assertions
+assert.equal(tsapCfg.postMode, 'video');
+assert.equal(tsapCfg.videoDurationSeconds, 3.1);
+const badMp4 = Buffer.alloc(40000, 0);
+const shortVideoGate = runQualityGate({
+  story: items[0],
+  cardData: polishedFallback.cardData,
+  socialCaption: polishedFallback.socialCaption,
+  files: [{ fileName: 'clip.mp4', buffer: badMp4, durationSeconds: 2.9 }],
+  mode: 'video'
+});
+assert.equal(shortVideoGate.passed, false);
+assert.ok(shortVideoGate.reasons.some(r => r.includes('ftyp')));
+assert.ok(shortVideoGate.reasons.some(r => r.includes('3.0s minimum')));
+
+const validMp4 = Buffer.alloc(40000, 0);
+validMp4.write('ftyp', 4, 'ascii');
+const goodVideoGate = runQualityGate({
+  story: items[0],
+  cardData: polishedFallback.cardData,
+  socialCaption: polishedFallback.socialCaption,
+  files: [{ fileName: 'clip.mp4', buffer: validMp4, durationSeconds: 3.1 }],
+  mode: 'video'
+});
+assert.equal(goodVideoGate.passed, true, 'Valid 3.1s MP4 must pass video gatekeeper: ' + goodVideoGate.reasons.join('; '));
+
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, sheet, and reach tests passed.');

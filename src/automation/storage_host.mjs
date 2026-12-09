@@ -47,10 +47,44 @@ export async function uploadTempPngsToCloudinary(files, folderTag = 'enrootone_t
     uploaded.push({
       url: data.secure_url,
       publicId: data.public_id,
-      fileName: file.fileName
+      fileName: file.fileName,
+      resourceType: 'image'
     });
   }
   return uploaded;
+}
+
+export async function uploadTempVideoToCloudinary(file, folderTag = 'enrootone_temp') {
+  const cloudName = process.env.CLOUDINARY_CLOUD_NAME.trim();
+  const apiKey = process.env.CLOUDINARY_API_KEY.trim();
+  const apiSecret = process.env.CLOUDINARY_API_SECRET.trim();
+
+  const timestamp = Math.floor(Date.now() / 1000);
+  const paramsToSign = { folder: folderTag, timestamp };
+  const signature = signCloudinary(paramsToSign, apiSecret);
+
+  const form = new FormData();
+  form.append('file', new Blob([file.buffer], { type: file.mimeType || 'video/mp4' }), file.fileName || 'clip.mp4');
+  form.append('api_key', apiKey);
+  form.append('timestamp', String(timestamp));
+  form.append('folder', folderTag);
+  form.append('signature', signature);
+
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/video/upload`, {
+    method: 'POST',
+    body: form,
+    signal: AbortSignal.timeout(45000)
+  });
+  const data = await res.json();
+  if (!res.ok || !data.secure_url) {
+    throw new Error(`Cloudinary video upload failed: ${data?.error?.message || res.status}`);
+  }
+  return [{
+    url: data.secure_url,
+    publicId: data.public_id,
+    fileName: file.fileName || 'clip.mp4',
+    resourceType: 'video'
+  }];
 }
 
 export async function destroyCloudinaryAssets(uploaded) {
@@ -62,6 +96,7 @@ export async function destroyCloudinaryAssets(uploaded) {
 
   for (const item of uploaded) {
     if (!item?.publicId) continue;
+    const resType = item.resourceType === 'video' ? 'video' : 'image';
     try {
       const timestamp = Math.floor(Date.now() / 1000);
       const signature = signCloudinary({ public_id: item.publicId, timestamp }, apiSecret);
@@ -71,7 +106,7 @@ export async function destroyCloudinaryAssets(uploaded) {
       form.append('timestamp', String(timestamp));
       form.append('signature', signature);
 
-      const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/destroy`, {
+      const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/${resType}/destroy`, {
         method: 'POST',
         body: form,
         signal: AbortSignal.timeout(15000)

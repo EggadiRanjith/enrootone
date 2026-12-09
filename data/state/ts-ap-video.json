@@ -1,11 +1,33 @@
 {
-  "lastSheetRow": 39,
+  "lastSheetRow": 40,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
-    "s_aef9c31d": 1796848190434
+    "s_aef9c31d": 1796848190434,
+    "s_232b6b95": 1796851653260
   },
   "published": [
+    {
+      "id": "s_232b6b95",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణలో ఖేలో ఇండియా సంబరం: డిసెంబర్ 11 నుంచి 6 నగరాల్లో 5,914 మంది అథ్లెట్ల పోరు!",
+      "link": "https://telugu.abplive.com/sports/national-sports-event-telangana-ready-to-host-khelo-india-youth-games-from-december-11-265321",
+      "presetId": "post-003",
+      "mode": "video",
+      "slides": 1,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "youtubeId": "qWyIgKGjtto",
+      "youtubeUrl": "https://youtube.com/shorts/qWyIgKGjtto",
+      "facebookId": "1158814339869379",
+      "instagramId": "17983474146159369",
+      "at": 1796851653260
+    },
     {
       "id": "s_aef9c31d",
       "channelId": "ts-ap",

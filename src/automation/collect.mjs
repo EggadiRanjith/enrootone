@@ -527,17 +527,148 @@ async function verifyMediaCandidate(url, { credit, sourceKind, verifyVisualFn = 
   return { ok: true, dataUrl, credit, sourceKind, visual: { suitable: true } };
 }
 
+const STRICT_VISUAL_BEAT_RE = /\b(?:accident|crash|dead|death|killed|murder|suicide|arrest|raid|court|verdict|bail|crime)\b|ప్రమాదం|మృతి|మరణ|హత్య|ఆత్మహత్య|అరెస్ట్|కోర్టు|తీర్పు/i;
+
+export function buildOpenAiImagePrompt(story) {
+  const headline = String(story?.title || '').replace(/\s+/g, ' ').trim();
+  const lead = String(story?.snippet || (story?.rssParagraphs || [])[0] || '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 260);
+  const region = story?.regionHint === 'andhra-pradesh' ? 'Andhra Pradesh, India' : 'Telangana, India';
+  const combined = `${headline} ${lead}`;
+  const isSensitiveOrPolitical = STRICT_VISUAL_BEAT_RE.test(combined) || POLITICAL_SPEECH_RE.test(headline);
+
+  const sceneDirection = isSensitiveOrPolitical
+    ? 'Create a respectful, symbolic documentary news photograph focusing on the real-world civic setting, public building, transport infrastructure, courthouse, hospital exterior, or landscape context related to this story. Do NOT depict injuries, violence, gore, corpses, or recognizable real political leaders faces.'
+    : 'Create an authentic, realistic editorial newsroom photograph capturing the central activity, public infrastructure, civic atmosphere, community, or environment of this story.';
+
+  return [
+    `Subject news report from ${region}:`,
+    `Headline: ${headline}`,
+    lead ? `Context: ${lead}` : '',
+    sceneDirection,
+    'Style: authentic South Indian setting, natural daylight, sharp photojournalism framing, rich real colors.',
+    'STRICT RULE: NO text, NO words, NO Telugu letters, NO English letters, NO newspaper headers, NO banners, NO UI overlays, NO watermarks, NO logos.'
+  ].filter(Boolean).join('\n');
+}
+
+export async function generateOpenAiImage(story, opts = {}) {
+  if (typeof opts.generateAiImageFn === 'function') {
+    return opts.generateAiImageFn(story, opts);
+  }
+  const apiKey = String(opts.openaiApiKey || process.env.OPENAI_API_KEY || '').trim();
+  if (!apiKey) {
+    return { ok: false, reason: 'OPENAI_API_KEY not configured' };
+  }
+
+  const model = String(opts.aiImageModel || process.env.OPENAI_IMAGE_MODEL || 'gpt-image-2.5-flare').trim();
+  const size = String(opts.aiImageSize || process.env.OPENAI_IMAGE_SIZE || '1024x1024').trim();
+  const quality = String(opts.aiImageQuality || process.env.OPENAI_IMAGE_QUALITY || 'low').trim();
+  const prompt = buildOpenAiImagePrompt(story);
+
+  try {
+    const res = await fetch('https://api.openai.com/v1/images/generations', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${apiKey}`
+      },
+      body: JSON.stringify({
+        model,
+        prompt,
+        size,
+        quality,
+        output_format: 'jpeg',
+        output_compression: 85
+      }),
+      signal: AbortSignal.timeout(45000)
+    });
+
+    const rawText = await res.text();
+    let payload = null;
+    try { payload = JSON.parse(rawText); } catch (_) {}
+
+    if (!res.ok) {
+      const apiMsg = payload?.error?.message || rawText.slice(0, 140) || `HTTP ${res.status}`;
+      return { ok: false, reason: `${model} HTTP ${res.status}: ${apiMsg}` };
+    }
+
+    const b64 = payload?.data?.[0]?.b64_json;
+    const remoteUrl = payload?.data?.[0]?.url;
+    let dataUrl = '';
+    let buf = null;
+
+    if (b64) {
+      buf = Buffer.from(b64, 'base64');
+      dataUrl = `data:image/jpeg;base64,${b64}`;
+    } else if (remoteUrl && /^https?:\/\//i.test(remoteUrl)) {
+      dataUrl = await fetchImageAsDataUrl(remoteUrl, { minBytes: 12000, minWidth: 512, minHeight: 512 });
+    }
+
+    if (buf) {
+      if (buf.length < 12000) {
+        return { ok: false, reason: `${model} returned too small image (${buf.length} bytes)` };
+      }
+      const dims = getImageDimensions(buf);
+      if (dims && (dims.width < 512 || dims.height < 512)) {
+        return { ok: false, reason: `${model} returned low-res (${dims.width}x${dims.height})` };
+      }
+    }
+
+    if (!dataUrl) {
+      return { ok: false, reason: `${model} response contained no usable image payload` };
+    }
+
+    return {
+      ok: true,
+      dataUrl,
+      credit: `Visual: AI Editorial (${model})`,
+      sourceKind: 'ai_openai',
+      model
+    };
+  } catch (err) {
+    return { ok: false, reason: `${model} error: ${err?.message || String(err)}` };
+  }
+}
+
 export async function resolveStoryMediaNode(story, opts = {}) {
   const verifyVisualFn = typeof opts.verifyVisualFn === 'function' ? opts.verifyVisualFn : null;
   const allowStockFallback = Boolean(opts.allowStockFallback);
+  const allowAiImage = opts.allowAiImage !== false;
   const verificationLog = [];
+
+  // Stage 1 (Top Priority): Script-driven OpenAI image generation (when OPENAI_API_KEY or generateAiImageFn is active)
+  if (allowAiImage && (typeof opts.generateAiImageFn === 'function' || String(opts.openaiApiKey || process.env.OPENAI_API_KEY || '').trim())) {
+    const aiRes = await generateOpenAiImage(story, opts);
+    if (aiRes?.ok && aiRes.dataUrl) {
+      let visual = { suitable: true };
+      if (verifyVisualFn) {
+        visual = await verifyVisualFn(aiRes.dataUrl, { strictOwnFallback: false });
+      }
+      if (visual?.suitable) {
+        verificationLog.push(`OpenAI AI image OK (${aiRes.model || 'gpt-image'}): ${visual?.width || '?'}x${visual?.height || '?'}`);
+        return {
+          imageUrl: aiRes.dataUrl,
+          secondaryImageUrl: '',
+          sourceKind: aiRes.sourceKind || 'ai_openai',
+          credit: aiRes.credit || 'Visual: AI Editorial',
+          verificationLog
+        };
+      }
+      verificationLog.push(`OpenAI AI image REJECTED by gatekeeper (${visual?.reason || 'unsuitable'}) — falling back to Excel/Stock`);
+    } else if (aiRes?.reason) {
+      verificationLog.push(`OpenAI AI image FAILED (${aiRes.reason}) — falling back to Excel/Stock`);
+    }
+  }
+
   const geminiUrls = [...new Set([
     ...(Array.isArray(story.imageCandidates) ? story.imageCandidates : []),
     story.imageUrl,
     story.secondaryImageUrl
   ].filter(u => isValidArticleImage(u)))];
 
-  // Stage 1: Re-check & verify every Gemini-provided image URL strictly
+  // Stage 2: Re-check & verify every Excel / Sheet-provided image URL strictly
   const verifiedGemini = [];
   for (const url of geminiUrls) {
     const res = await verifyMediaCandidate(url, {

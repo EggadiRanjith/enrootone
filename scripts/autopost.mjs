@@ -487,7 +487,14 @@ async function run() {
         const verifyVisualFn = batchRenderer && c.rejectWhitePoster !== false
           ? (url, vOpts) => batchRenderer.inspectImageSuitability(url, vOpts)
           : null;
-        const media = await resolveStoryMediaNode(story, { allowStockFallback, verifyVisualFn });
+        const media = await resolveStoryMediaNode(story, {
+          allowAiImage: c.aiImagePrimary !== false,
+          aiImageModel: c.aiImageModel || 'gpt-image-2.5-flare',
+          aiImageQuality: c.aiImageQuality || 'low',
+          aiImageSize: c.aiImageSize || '1024x1024',
+          allowStockFallback,
+          verifyVisualFn
+        });
         for (const auditLine of media.verificationLog || []) {
           console.log(`  Media Gate: ${auditLine}`);
         }

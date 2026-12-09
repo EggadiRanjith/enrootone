@@ -19,6 +19,10 @@
   "videoStatusColumn": "video_status",
   "postMode": "carousel",
   "videoDurationSeconds": 3.1,
+  "aiImagePrimary": true,
+  "aiImageModel": "gpt-image-2.5-flare",
+  "aiImageQuality": "low",
+  "aiImageSize": "1024x1024",
   "drainAllReady": true,
   "postCooldownSeconds": 15,
   "constraints": {

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { buildCloudStockQuery, canonicalizeStoryUrl, decodeHtmlEntities, extractArticleFromHtml, filterFreshCandidates, getImageDimensions, isSimilarTitle, isTsApRelevantStory, loadChannelConfig, parseCsvRows, parseFeedTimestamp, parseHashtagList, pickBalancedBatch, rankStoriesByImportance, resolveStoryMediaNode, sheetRowsToStories } from '../src/automation/collect.mjs';
+import { buildCloudStockQuery, buildOpenAiImagePrompt, canonicalizeStoryUrl, decodeHtmlEntities, extractArticleFromHtml, filterFreshCandidates, getImageDimensions, isSimilarTitle, isTsApRelevantStory, loadChannelConfig, parseCsvRows, parseFeedTimestamp, parseHashtagList, pickBalancedBatch, rankStoriesByImportance, resolveStoryMediaNode, sheetRowsToStories } from '../src/automation/collect.mjs';
 import { classifyTonePolicy, loadBrowserMatcherContext, polishStoryWithSafeAI } from '../src/automation/ai_polish.mjs';
 import { assessCoverInfo, runQualityGate, shouldHoldForHumanApproval } from '../src/automation/gatekeeper.mjs';
 import { resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
@@ -635,5 +635,153 @@ const goodVideoGate = runQualityGate({
   mode: 'video'
 });
 assert.equal(goodVideoGate.passed, true, 'Valid 3.1s MP4 must pass video gatekeeper: ' + goodVideoGate.reasons.join('; '));
+
+// 15. OpenAI gpt-image-2.5-flare ONLY (Low quality) priority & Excel/Stock fallback verification
+assert.equal(tsapCfg.aiImagePrimary, true);
+assert.equal(tsapCfg.aiImageModel, 'gpt-image-2.5-flare');
+assert.equal(tsapCfg.aiImageQuality, 'low');
+assert.equal(tsapCfg.aiImageSize, '1024x1024');
+
+const sensitivePrompt = buildOpenAiImagePrompt({
+  title: 'CM Revanth Reddy slams opposition remarks',
+  snippet: 'Political rally in Telangana.',
+  regionHint: 'telangana'
+});
+assert.ok(sensitivePrompt.includes('recognizable real political leaders'));
+
+const mockJpgHdr = Buffer.from([0xff, 0xd8, 0xff, 0xc0, 0x00, 0x11, 0x08, 0x04, 0x00, 0x04, 0x00, 0x03, 0x01, 0x11, 0x00]); // SOF0 1024x1024
+const fakeAiJpgB64 = Buffer.concat([mockJpgHdr, Buffer.alloc(16000, 9)]).toString('base64');
+let capturedOpenAiReq = null;
+const origAiFetch = globalThis.fetch;
+try {
+  // 15a: When OpenAI succeeds, it wins OVER Excel imageUrl & Stock
+  globalThis.fetch = async (url, init = {}) => {
+    const sUrl = String(url);
+    if (sUrl.includes('api.openai.com/v1/images/generations')) {
+      capturedOpenAiReq = JSON.parse(init.body || '{}');
+      return {
+        ok: true,
+        status: 200,
+        async text() {
+          return JSON.stringify({ data: [{ b64_json: fakeAiJpgB64 }] });
+        }
+      };
+    }
+    throw new Error('Unexpected fetch during OpenAI primary test: ' + sUrl);
+  };
+  const aiPrimaryRes = await resolveStoryMediaNode(
+    {
+      title: 'Hyderabad Metro Phase 2 expansion approved',
+      snippet: 'New corridor links airport cleanly.',
+      imageUrl: 'https://feeds.abplive.com/metro.jpg',
+      regionHint: 'telangana'
+    },
+    {
+      openaiApiKey: 'test-sk-key',
+      aiImageModel: tsapCfg.aiImageModel,
+      aiImageQuality: tsapCfg.aiImageQuality,
+      aiImageSize: tsapCfg.aiImageSize,
+      allowStockFallback: true,
+      verifyVisualFn: async () => ({ suitable: true, width: 1024, height: 1024, colorBuckets: 80, stdLum: 40 })
+    }
+  );
+  assert.equal(aiPrimaryRes.sourceKind, 'ai_openai');
+  assert.ok(aiPrimaryRes.imageUrl.startsWith('data:image/jpeg;base64,'));
+  assert.equal(capturedOpenAiReq?.model, 'gpt-image-2.5-flare');
+  assert.equal(capturedOpenAiReq?.quality, 'low');
+  assert.equal(capturedOpenAiReq?.size, '1024x1024');
+  assert.equal(capturedOpenAiReq?.output_format, 'jpeg');
+
+  // 15b: Strict single-model rule — on HTTP 404 model_not_found, does NOT try gpt-image-2.6-flare or gpt-image-2; falls back straight to Excel
+  let aiAttemptCount = 0;
+  globalThis.fetch = async (url) => {
+    const sUrl = String(url);
+    if (sUrl.includes('api.openai.com/v1/images/generations')) {
+      aiAttemptCount += 1;
+      return {
+        ok: false,
+        status: 404,
+        async text() { return JSON.stringify({ error: { message: 'Model not enabled' } }); }
+      };
+    }
+    return {
+      ok: true,
+      status: 200,
+      headers: { get: (k) => (k.toLowerCase() === 'content-type' ? 'image/png' : null) },
+      async arrayBuffer() { return pngFakeBytes; }
+    };
+  };
+  const excelFallbackRes = await resolveStoryMediaNode(
+    {
+      title: 'Hyderabad Metro new coaches arrive',
+      snippet: 'Coaches unloaded at Uppal depot.',
+      imageUrl: 'https://cdn.example.test/excel-photo.png',
+      regionHint: 'telangana'
+    },
+    {
+      openaiApiKey: 'test-sk-key',
+      allowStockFallback: true,
+      verifyVisualFn: async () => ({ suitable: true, width: 1200, height: 800, colorBuckets: 75, stdLum: 35 })
+    }
+  );
+  assert.equal(aiAttemptCount, 1);
+  assert.equal(excelFallbackRes.sourceKind, 'news_image');
+  assert.ok(excelFallbackRes.verificationLog.some(l => l.includes('OpenAI AI image FAILED')));
+
+  // 15c: When OpenAI AND Excel fail, falls back cleanly to Net Stock (Wikipedia/Pexels)
+  globalThis.fetch = async (url) => {
+    const sUrl = String(url);
+    if (sUrl.includes('api.openai.com/v1/images/generations')) {
+      return {
+        ok: false,
+        status: 503,
+        async text() { return JSON.stringify({ error: { message: 'Temporary error' } }); }
+      };
+    }
+    if (sUrl.includes('cdn.example.test/broken-excel.jpg') || sUrl.includes('wsrv.nl')) {
+      return { ok: false, status: 404, headers: { get: () => null }, async arrayBuffer() { return Buffer.alloc(0); } };
+    }
+    if (sUrl.includes('en.wikipedia.org')) {
+      return {
+        ok: true,
+        status: 200,
+        async json() {
+          return {
+            query: {
+              pages: {
+                1: {
+                  pageimage: 'Hyderabad_Metro_train.jpg',
+                  thumbnail: { source: 'https://upload.wikimedia.org/hyderabad-metro-stock.jpg', width: 1200, height: 800 }
+                }
+              }
+            }
+          };
+        }
+      };
+    }
+    return {
+      ok: true,
+      status: 200,
+      headers: { get: (k) => (k.toLowerCase() === 'content-type' ? 'image/png' : null) },
+      async arrayBuffer() { return pngFakeBytes; }
+    };
+  };
+  const stockFallbackRes = await resolveStoryMediaNode(
+    {
+      title: 'Hyderabad Metro adds express peak trains',
+      snippet: 'More frequency on Miyapur-LB Nagar route.',
+      imageUrl: 'https://cdn.example.test/broken-excel.jpg',
+      regionHint: 'telangana'
+    },
+    {
+      openaiApiKey: 'test-sk-key',
+      allowStockFallback: true,
+      verifyVisualFn: async () => ({ suitable: true, width: 1200, height: 800, colorBuckets: 80, stdLum: 42 })
+    }
+  );
+  assert.equal(stockFallbackRes.sourceKind, 'stock_wikipedia');
+} finally {
+  globalThis.fetch = origAiFetch;
+}
 
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, sheet, and reach tests passed.');

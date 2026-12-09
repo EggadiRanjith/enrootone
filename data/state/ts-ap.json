@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 33,
+  "lastSheetRow": 37,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -48,9 +48,69 @@
     "s_7ade23a3": 1796840199931,
     "s_7870b958": 1796840243238,
     "s_db7788b2": 1796840282804,
-    "s_517526a2": 1796840323052
+    "s_517526a2": 1796840323052,
+    "s_3326bb16": 1796843827257,
+    "s_8d5c6258": 1796843867533,
+    "s_a9ce8e1": 1796843908720,
+    "s_16a8857d": 1796843947669
   },
   "published": [
+    {
+      "id": "s_16a8857d",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "విశాఖ జనావాసాల్లో 10 రోజుల్లో 27 పాముల రెస్క్యూ: కంబాలకొండ అడవుల్లో సురక్షితంగా విడుదల",
+      "link": "https://tv9telugu.com/andhra-pradesh/visakhapatnam-snake-rescue-27-snakes-including-6-cobras-and-5-pythons-rescued-watch-video-1976494.html",
+      "presetId": "post-004",
+      "mode": "carousel",
+      "slides": 2,
+      "aiUsed": false,
+      "facebookId": "1340993485760400_122125329345489140",
+      "instagramId": "18421569979082037",
+      "at": 1796843947669
+    },
+    {
+      "id": "s_a9ce8e1",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "సుదీర్ఘ నిరీక్షణకు తెర: విజయవాడలో డిసెంబర్ 14 నుంచి మూడు రోజులు నంది అవార్డుల వేడుక",
+      "link": "https://www.10tv.in/telugu-news/movies/minister-kandula-durgesh-key-announcement-that-nandi-awards-ceremony-will-be-held-in-vijayawada-sn-1168063.html",
+      "presetId": "post-005",
+      "mode": "carousel",
+      "slides": 2,
+      "aiUsed": false,
+      "facebookId": "1340993485760400_122125328745489140",
+      "instagramId": "17916303618561608",
+      "at": 1796843908720
+    },
+    {
+      "id": "s_8d5c6258",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హనుమకొండ వాటర్ ట్యాంక్ వద్ద వేలాది గబ్బిలాలు: నిపా నేపథ్యంలో వైద్యశాఖ కీలక సూచనలు ఇవే",
+      "link": "https://tv9telugu.com/telangana/nipah-virus-fear-grips-warangal-as-thousands-of-bats-crowd-public-gardens-1976477.html",
+      "presetId": "post-002",
+      "mode": "carousel",
+      "slides": 2,
+      "aiUsed": false,
+      "facebookId": "1340993485760400_122125328337489140",
+      "instagramId": "18103753076078019",
+      "at": 1796843867533
+    },
+    {
+      "id": "s_3326bb16",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "ఎల్‌నినో హెచ్చరిక: భూగర్భ జలాలు అడుగంటే ముప్పు.. ఆరుతడి పంటల వైపు మళ్లాలని రైతులకు సూచన",
+      "link": "https://www.eenadu.net/telugu-news/districts/nizamabad-news/535/126224403",
+      "presetId": "post-012",
+      "mode": "carousel",
+      "slides": 2,
+      "aiUsed": false,
+      "facebookId": "1340993485760400_122125327923489140",
+      "instagramId": "18094093601265649",
+      "at": 1796843827257
+    },
     {
       "id": "s_517526a2",
       "channelId": "ts-ap",

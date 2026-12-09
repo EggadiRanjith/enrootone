@@ -13,9 +13,25 @@
     "s_d842dba6": 1796758577528,
     "s_6a3c33fc": 1796759291085,
     "s_e51dcb41": 1796759319072,
-    "s_7df85c34": 1796792076303
+    "s_7df85c34": 1796792076303,
+    "s_3212d6f": 1796799125655,
+    "s_e7629a83": 1796799131369,
+    "s_e92fb381": 1796799156165
   },
   "published": [
+    {
+      "id": "s_e92fb381",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీకి తుపాను ముప్పు లేదు, వాతావరణం పొడిగా ఉంటుందని స్పష్టం",
+      "link": "https://www.10tv.in/telugu-news/andhra-pradesh/meteorological-department-key-information-on-andhra-pradesh-and-telangana-rains-hn-1167769.html",
+      "presetId": "post-001",
+      "slides": 3,
+      "aiUsed": true,
+      "facebookId": "1340993485760400_122125188681489140",
+      "instagramId": "17972947443198438",
+      "at": 1796799156165
+    },
     {
       "id": "s_7df85c34",
       "channelId": "ts-ap",
@@ -235,6 +251,22 @@
     }
   ],
   "blocked": [
+    {
+      "id": "s_e7629a83",
+      "title": "Sonia Gandhi Birthday: తెలంగాణ ఇచ్చిన తల్లి సోనియా... ఆమె పట్టుదలతోనే రాష్ట్రం ఏర్పాటు- మంత్రి పొన్నం ప్రభాకర్",
+      "reasons": [
+        "Cover summary too short (<110 chars)"
+      ],
+      "at": 1796799131369
+    },
+    {
+      "id": "s_3212d6f",
+      "title": "Red Chilli : మిర్చి రైతులకు శుభవార్త.. తెలుగు రాష్ట్రాల్లో పెరుగుతున్న ఎర్రబంగారం ధరలు.. కారణాలివే.. లేటెస్ట్ రేట్లు ఇవే..",
+      "reasons": [
+        "Cover summary too short (<110 chars)"
+      ],
+      "at": 1796799125655
+    },
     {
       "id": "s_6a3c33fc",
       "title": "సర్వేలన్నీ కేసీఆర్‌ వైపే!",

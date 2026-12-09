@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 37,
+  "lastSheetRow": 38,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -52,9 +52,24 @@
     "s_3326bb16": 1796843827257,
     "s_8d5c6258": 1796843867533,
     "s_a9ce8e1": 1796843908720,
-    "s_16a8857d": 1796843947669
+    "s_16a8857d": 1796843947669,
+    "s_aef9c31d": 1796847401092
   },
   "published": [
+    {
+      "id": "s_aef9c31d",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణ ఎస్సై ప్రిలిమ్స్ కీ విడుదల: డిసెంబర్ 12లోగా అభ్యంతరాలకు అవకాశం!",
+      "link": "https://telugu.abplive.com/jobs/hyderabad-si-preliminary-exam-answer-key-released-on-tgprb-objections-from-december-10-to-12-265358",
+      "presetId": "post-016",
+      "mode": "carousel",
+      "slides": 3,
+      "aiUsed": false,
+      "facebookId": "1340993485760400_122125336899489140",
+      "instagramId": "18006023663816456",
+      "at": 1796847401092
+    },
     {
       "id": "s_16a8857d",
       "channelId": "ts-ap",

@@ -1,12 +1,34 @@
 {
-  "lastSheetRow": 40,
+  "lastSheetRow": 41,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
     "s_aef9c31d": 1796848190434,
-    "s_232b6b95": 1796851653260
+    "s_232b6b95": 1796851653260,
+    "s_727ed634": 1796855240505
   },
   "published": [
+    {
+      "id": "s_727ed634",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "ఆధార్ అప్‌డేట్ కోసం ఇక క్యూలైన్లకు చెక్! పోస్టాఫీసుల్లో త్వరలో అపాయింట్‌మెంట్ సదుపాయం",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/appointment-facility-for-aadhaar-services-at-post-offices-soon/1701/126224434",
+      "presetId": "post-004",
+      "mode": "video",
+      "slides": 1,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "youtubeId": "0GtFbRPTYkk",
+      "youtubeUrl": "https://youtube.com/shorts/0GtFbRPTYkk",
+      "facebookId": "1191306996671203",
+      "instagramId": "18443844394182910",
+      "at": 1796855240505
+    },
     {
       "id": "s_232b6b95",
       "channelId": "ts-ap",

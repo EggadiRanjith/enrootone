@@ -7,6 +7,7 @@ import { buildCloudStockQuery, buildOpenAiImagePrompt, canonicalizeStoryUrl, dec
 import { classifyTonePolicy, loadBrowserMatcherContext, polishStoryWithSafeAI } from '../src/automation/ai_polish.mjs';
 import { assessCoverInfo, runQualityGate, shouldHoldForHumanApproval } from '../src/automation/gatekeeper.mjs';
 import { resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
+import { buildYoutubeShortTitle, isYoutubeConfigured, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -782,6 +783,68 @@ try {
   assert.equal(stockFallbackRes.sourceKind, 'stock_wikipedia');
 } finally {
   globalThis.fetch = origAiFetch;
+}
+
+// 16. YouTube Shorts publisher (OAuth token refresh + resumable MP4 upload + title sanitization)
+assert.equal(isYoutubeConfigured({}), false);
+assert.equal(
+  isYoutubeConfigured({ YOUTUBE_CLIENT_ID: 'cid', YOUTUBE_CLIENT_SECRET: 'csec', YOUTUBE_REFRESH_TOKEN: 'rtok' }),
+  true
+);
+const longUnsafeTitle = 'Breaking <News> ' + 'తెలంగాణలో కొత్త ప్రాజెక్టుల ప్రారంభోత్సవం '.repeat(4);
+const ytTitle = buildYoutubeShortTitle(longUnsafeTitle);
+assert.ok(ytTitle.length <= 100, `YouTube title too long: ${ytTitle.length}`);
+assert.ok(ytTitle.endsWith('#Shorts'));
+assert.ok(!ytTitle.includes('<') && !ytTitle.includes('>'));
+
+const origYtFetch = globalThis.fetch;
+let ytInitBody = null;
+let ytUploadedBytes = 0;
+try {
+  globalThis.fetch = async (url, init = {}) => {
+    const sUrl = String(url);
+    if (sUrl.includes('oauth2.googleapis.com/token')) {
+      return {
+        ok: true,
+        status: 200,
+        async text() { return JSON.stringify({ access_token: 'yt_access_tok' }); }
+      };
+    }
+    if (sUrl.includes('upload/youtube/v3/videos')) {
+      ytInitBody = JSON.parse(init.body || '{}');
+      return {
+        ok: true,
+        status: 200,
+        headers: { get: (k) => (k.toLowerCase() === 'location' ? 'https://upload.youtube.test/session123' : null) },
+        async text() { return ''; }
+      };
+    }
+    if (sUrl === 'https://upload.youtube.test/session123') {
+      ytUploadedBytes = init.body?.length || 0;
+      return {
+        ok: true,
+        status: 200,
+        async text() { return JSON.stringify({ id: 'yt_short_abc123' }); }
+      };
+    }
+    throw new Error('Unexpected fetch during YouTube test: ' + sUrl);
+  };
+  const ytRes = await publishYoutubeShort({
+    file: { fileName: 'clip.mp4', buffer: validMp4 },
+    title: 'Hyderabad Metro Phase 2 <Update>',
+    description: 'Full Telugu story summary\n\n#Telangana #Hyderabad',
+    hashtags: ['#Telangana', '#Hyderabad', '#Metro'],
+    clientId: 'cid',
+    clientSecret: 'csec',
+    refreshToken: 'rtok'
+  });
+  assert.equal(ytRes.id, 'yt_short_abc123');
+  assert.equal(ytRes.url, 'https://youtube.com/shorts/yt_short_abc123');
+  assert.equal(ytInitBody?.snippet?.categoryId, '25');
+  assert.equal(ytInitBody?.status?.privacyStatus, 'public');
+  assert.equal(ytUploadedBytes, validMp4.length);
+} finally {
+  globalThis.fetch = origYtFetch;
 }
 
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, sheet, and reach tests passed.');

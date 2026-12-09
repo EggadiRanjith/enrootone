@@ -16,6 +16,7 @@ import { createBatchRenderer, removeDirSafe } from '../src/automation/render_car
 import { CLIP_DURATION_FRAMES, createVideoRenderer } from '../src/automation/render_video.mjs';
 import { destroyCloudinaryAssets, isCloudinaryConfigured, uploadTempPngsToCloudinary, uploadTempVideoToCloudinary } from '../src/automation/storage_host.mjs';
 import { publishFacebookCarousel, publishFacebookVideo, publishInstagramCarousel, publishInstagramReel, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
+import { isYoutubeConfigured, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
 import {
   loadPendingQueue,
   notifyTelegramApproval,
@@ -95,8 +96,10 @@ function buildRetrySkipSet(failedList, maxRetries = 2) {
   return skip;
 }
 
-function validatePublishConfig({ accessToken, igUserId, fbPageId }, channel) {
+function validatePublishConfig({ accessToken, igUserId, fbPageId }, channel, mode = 'carousel') {
   const prefix = channel?.envPrefix || 'TSAP';
+  const ytOnlyReady = mode === 'video' && isYoutubeConfigured() && !accessToken && !igUserId && !fbPageId;
+  if (ytOnlyReady) return;
   if (!accessToken || (!igUserId && !fbPageId)) {
     throw new Error(`Failure check [${channel?.id || 'ts-ap'}]: Missing META_PAGE_ACCESS_TOKEN_${prefix} or target IG/FB ID.`);
   }
@@ -181,7 +184,8 @@ async function publishItemWithChecks({
 
   try {
     let publicUrls = [];
-    if (igUserId || isCloudinaryConfigured()) {
+    const needCloudMedia = Boolean(igUserId) || (Boolean(fbPageId) && isCloudinaryConfigured());
+    if (needCloudMedia) {
       cloudUploads = mode === 'video'
         ? await uploadTempVideoToCloudinary(files[0], `enrootone/${channelId}/${item.story.id}`)
         : await uploadTempPngsToCloudinary(files, `enrootone/${channelId}/${item.story.id}`);
@@ -266,9 +270,28 @@ async function publishItemWithChecks({
       }
     }
 
+    if (mode === 'video' && isYoutubeConfigured()) {
+      publishTasks.push(
+        publishYoutubeShort({
+          file: files[0],
+          title: item.cardData.headline || item.story.title,
+          description: item.socialCaption,
+          hashtags: item.story.customHashtags
+        }).then(ytRes => {
+          publishedResults.youtubeId = ytRes.id;
+          publishedResults.youtubeUrl = ytRes.url;
+          console.log(`  Published YouTube Short ID: ${ytRes.id} (${ytRes.url})`);
+        }).catch(err => {
+          publishedResults.youtubeError = err.message;
+          platformErrors.push(`YouTube: ${err.message}`);
+          console.error(`  YouTube Short publish FAILED: ${err.message}`);
+        })
+      );
+    }
+
     await Promise.all(publishTasks);
 
-    const anySucceeded = Boolean(publishedResults.instagramId || publishedResults.facebookId);
+    const anySucceeded = Boolean(publishedResults.instagramId || publishedResults.facebookId || publishedResults.youtubeId);
     if (anySucceeded) {
       state.seen[item.story.id] = Date.now();
       state.published.unshift({
@@ -346,15 +369,15 @@ async function run() {
   let pendingQueue = await loadPendingQueue(pendingPath, retentionHours);
 
   const { accessToken, igUserId, fbPageId } = resolveChannelCredentials(channel);
-
-  const credsMissingCompletely = !accessToken && !igUserId && !fbPageId;
+  const ytReady = postMode === 'video' && isYoutubeConfigured();
+  const credsMissingCompletely = !accessToken && !igUserId && !fbPageId && !ytReady;
 
   if (allowLivePublish) {
     if (process.env.SKIP_IF_UNCONFIGURED === 'true' && credsMissingCompletely) {
       console.log(`Channel [${channel.id}] (${channel.postingBrand}): META_*_${channel.envPrefix} secrets not added yet — running live RSS/render/gatekeeper verification without posting.`);
     } else {
-      validatePublishConfig({ accessToken, igUserId, fbPageId }, channel);
-      await verifyMetaAccessToken(accessToken);
+      validatePublishConfig({ accessToken, igUserId, fbPageId }, channel, postMode);
+      if (accessToken) await verifyMetaAccessToken(accessToken);
     }
   }
 
@@ -615,7 +638,7 @@ async function run() {
           continue;
         }
 
-        validatePublishConfig({ accessToken, igUserId, fbPageId }, channel);
+        validatePublishConfig({ accessToken, igUserId, fbPageId }, channel, postMode);
         await publishItemWithChecks({
           channelId: channel.id,
           item: { story, ...polished },

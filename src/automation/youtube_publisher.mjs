@@ -1,0 +1,165 @@
+const OAUTH_TOKEN_URL = 'https://oauth2.googleapis.com/token';
+const YOUTUBE_RESUMABLE_UPLOAD_URL = 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status';
+
+export function resolveYoutubeCredentials(env = process.env) {
+  return {
+    clientId: String(env.YOUTUBE_CLIENT_ID || '').trim(),
+    clientSecret: String(env.YOUTUBE_CLIENT_SECRET || '').trim(),
+    refreshToken: String(env.YOUTUBE_REFRESH_TOKEN || '').trim(),
+    privacyStatus: String(env.YOUTUBE_PRIVACY_STATUS || 'public').trim().toLowerCase() || 'public'
+  };
+}
+
+export function isYoutubeConfigured(env = process.env) {
+  const { clientId, clientSecret, refreshToken } = resolveYoutubeCredentials(env);
+  return Boolean(clientId && clientSecret && refreshToken);
+}
+
+// YouTube rejects titles > 100 chars or containing '<' / '>'
+export function buildYoutubeShortTitle(headline = '') {
+  const clean = String(headline || '')
+    .replace(/[<>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const suffix = ' #Shorts';
+  const base = clean || 'Telugu News Update';
+  if ((base + suffix).length <= 100) {
+    return /#shorts\b/i.test(base) ? base : `${base}${suffix}`;
+  }
+  const maxBase = 100 - suffix.length - 1;
+  return `${base.slice(0, maxBase).trimEnd()}…${suffix}`;
+}
+
+function buildYoutubeTags(hashtags = []) {
+  const seen = new Set();
+  const tags = [];
+  let totalChars = 0;
+  for (const raw of hashtags) {
+    const clean = String(raw || '').replace(/^#+/, '').replace(/[<>,"]/g, '').trim();
+    if (!clean) continue;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) continue;
+    if (totalChars + clean.length + 2 > 420) break;
+    seen.add(key);
+    tags.push(clean);
+    totalChars += clean.length + 2;
+  }
+  if (!seen.has('shorts')) tags.push('Shorts');
+  return tags;
+}
+
+export async function refreshYoutubeAccessToken({ clientId, clientSecret, refreshToken }) {
+  if (!clientId || !clientSecret || !refreshToken) {
+    throw new Error('Missing YouTube OAuth credentials (YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN).');
+  }
+  const body = new URLSearchParams({
+    client_id: clientId,
+    client_secret: clientSecret,
+    refresh_token: refreshToken,
+    grant_type: 'refresh_token'
+  });
+  const res = await fetch(OAUTH_TOKEN_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: body.toString(),
+    signal: AbortSignal.timeout(15000)
+  });
+  const text = await res.text();
+  let json = null;
+  try { json = JSON.parse(text); } catch (_) {}
+  if (!res.ok || !json?.access_token) {
+    const msg = json?.error_description || json?.error || text.slice(0, 160) || `HTTP ${res.status}`;
+    throw new Error(`YouTube OAuth refresh failed: ${msg}`);
+  }
+  return json.access_token;
+}
+
+export async function publishYoutubeShort({
+  file,
+  title,
+  description = '',
+  hashtags = [],
+  categoryId = '25',
+  privacyStatus,
+  clientId,
+  clientSecret,
+  refreshToken
+}) {
+  if (!file?.buffer || !Buffer.isBuffer(file.buffer) || file.buffer.length < 10000) {
+    throw new Error('YouTube Short requires a rendered MP4 buffer.');
+  }
+
+  const creds = resolveYoutubeCredentials();
+  const cId = clientId || creds.clientId;
+  const cSecret = clientSecret || creds.clientSecret;
+  const rToken = refreshToken || creds.refreshToken;
+  const statusMode = ['public', 'unlisted', 'private'].includes(String(privacyStatus || creds.privacyStatus))
+    ? String(privacyStatus || creds.privacyStatus)
+    : 'public';
+
+  const accessToken = await refreshYoutubeAccessToken({
+    clientId: cId,
+    clientSecret: cSecret,
+    refreshToken: rToken
+  });
+
+  const safeTitle = buildYoutubeShortTitle(title);
+  const safeDesc = String(description || '').replace(/[<>]/g, '').trim().slice(0, 4800);
+  const tags = buildYoutubeTags(hashtags);
+
+  // Step 1: Initiate resumable upload session
+  const initRes = await fetch(YOUTUBE_RESUMABLE_UPLOAD_URL, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json; charset=UTF-8',
+      'X-Upload-Content-Length': String(file.buffer.length),
+      'X-Upload-Content-Type': 'video/mp4'
+    },
+    body: JSON.stringify({
+      snippet: {
+        title: safeTitle,
+        description: safeDesc,
+        tags,
+        categoryId: String(categoryId || '25')
+      },
+      status: {
+        privacyStatus: statusMode,
+        selfDeclaredMadeForKids: false
+      }
+    }),
+    signal: AbortSignal.timeout(20000)
+  });
+
+  const initText = await initRes.text();
+  let initJson = null;
+  try { initJson = JSON.parse(initText); } catch (_) {}
+  const uploadUrl = initRes.headers?.get?.('location') || '';
+  if (!initRes.ok || !uploadUrl) {
+    const errMsg = initJson?.error?.message || initText.slice(0, 180) || `HTTP ${initRes.status}`;
+    throw new Error(`YouTube resumable init failed: ${errMsg}`);
+  }
+
+  // Step 2: Upload MP4 bytes
+  const putRes = await fetch(uploadUrl, {
+    method: 'PUT',
+    headers: {
+      'Content-Type': 'video/mp4',
+      'Content-Length': String(file.buffer.length)
+    },
+    body: file.buffer,
+    signal: AbortSignal.timeout(90000)
+  });
+  const putText = await putRes.text();
+  let putJson = null;
+  try { putJson = JSON.parse(putText); } catch (_) {}
+  if (!putRes.ok || !putJson?.id) {
+    const errMsg = putJson?.error?.message || putText.slice(0, 180) || `HTTP ${putRes.status}`;
+    throw new Error(`YouTube video upload failed: ${errMsg}`);
+  }
+
+  return {
+    id: putJson.id,
+    url: `https://youtube.com/shorts/${putJson.id}`
+  };
+}

@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 9,
+  "lastSheetRow": 12,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -29,9 +29,37 @@
     "s_214d966c": 1796815103116,
     "s_ed74d4b1": 1796815140895,
     "s_c3c65b9": 1796815176304,
-    "s_5fd2c7b1": 1796815212840
+    "s_5fd2c7b1": 1796815212840,
+    "s_325b80b0": 1796818595041,
+    "s_e6e57ae0": 1796818635718
   },
   "published": [
+    {
+      "id": "s_e6e57ae0",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "క్రిస్మస్, సంక్రాంతి ప్రయాణికులకు గుడ్‌న్యూస్! తెలుగు రాష్ట్రాల మధ్య అదనపు రైళ్లు",
+      "link": "https://www.sakshi.com/telugu-news/andhra-pradesh/additional-trains-christmas-and-sankranti-2982400",
+      "presetId": "post-004",
+      "slides": 2,
+      "aiUsed": false,
+      "facebookId": "1340993485760400_122125242135489140",
+      "instagramId": "18121001432109624",
+      "at": 1796818635718
+    },
+    {
+      "id": "s_325b80b0",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "రెండ్రోజుల్లోనే శంకుస్థాపన! జహీరాబాద్‌లో రూ.8,250 కోట్ల హ్యుండాయ్ మెగా సెంటర్",
+      "link": "https://www.sakshi.com/telugu-news/telangana/invest-telangana-global-summit-2026-live-updates-december-9-2982720",
+      "presetId": "post-005",
+      "slides": 2,
+      "aiUsed": false,
+      "facebookId": "1340993485760400_122125241805489140",
+      "instagramId": "18379352137245500",
+      "at": 1796818595041
+    },
     {
       "id": "s_5fd2c7b1",
       "channelId": "ts-ap",

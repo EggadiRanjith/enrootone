@@ -11,7 +11,7 @@ import {
   resolveStoryMediaNode,
   saveState
 } from '../src/automation/collect.mjs';
-import { polishStoryWithSafeAI } from '../src/automation/ai_polish.mjs';
+import { classifyTonePolicy, polishStoryWithSafeAI } from '../src/automation/ai_polish.mjs';
 import { createBatchRenderer, removeDirSafe } from '../src/automation/render_carousel.mjs';
 import { destroyCloudinaryAssets, isCloudinaryConfigured, uploadTempPngsToCloudinary } from '../src/automation/storage_host.mjs';
 import { publishFacebookCarousel, publishInstagramCarousel, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
@@ -114,6 +114,44 @@ function buildCarouselAltTexts(item, slideCount) {
     out.push(`${headline} | ${excerpt} | ${brand}`.slice(0, 900));
   }
   return out;
+}
+
+async function notifySheetStatus(story, status) {
+  const hook = String(process.env.SHEET_WEBHOOK_URL || '').trim();
+  if (!hook || story?.sourceType !== 'sheet_curator') return;
+  try {
+    const res = await fetch(hook, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: AbortSignal.timeout(10000),
+      body: JSON.stringify({
+        action: 'markStatus',
+        rowNumber: story.sheetRow || null,
+        articleUrl: story.link,
+        headline: story.title,
+        status
+      })
+    });
+    if (!res.ok) {
+      console.warn(`  Sheet status sync warning (${status}): HTTP ${res.status}`);
+      return;
+    }
+    const text = await res.text();
+    try {
+      const parsed = JSON.parse(text);
+      if (parsed && parsed.ok === false) {
+        console.warn(`  Sheet status sync warning (${status}): ${parsed.error || 'Apps Script returned ok=false'}`);
+      }
+    } catch (_) {}
+  } catch (err) {
+    console.warn(`  Sheet status sync warning (${status}): ${err.message}`);
+  }
+}
+
+function advanceSheetCursor(state, story) {
+  if (story?.hasExactRowNumber && Number(story.sheetRow) > (state.lastSheetRow || 1)) {
+    state.lastSheetRow = Number(story.sheetRow);
+  }
 }
 
 function channelBrandFallback(item) {
@@ -240,10 +278,9 @@ async function run() {
     return;
   }
 
-  const includeEnglish = process.env.INCLUDE_ENGLISH !== undefined ? process.env.INCLUDE_ENGLISH !== 'false' : (c.includeEnglish ?? channel.includeEnglish ?? true);
-  const retentionHours = Number(process.env.RETENTION_HOURS) || 48;
-  const maxPosts = flags.maxPosts || Number(process.env.MAX_POSTS_PER_RUN) || Number(c.maxPostsPerRun) || 1;
-  const postDelayMs = flags.dryRun ? 0 : (Number(process.env.POST_DELAY_SECONDS ?? 45) * 1000);
+  const retentionHours = Number(process.env.RETENTION_HOURS) || 72;
+  const maxPosts = flags.maxPosts || Number(process.env.MAX_POSTS_PER_RUN) || Number(c.maxPostsPerRun) || 10;
+  const postDelayMs = flags.dryRun ? 0 : (Number(process.env.POST_DELAY_SECONDS ?? channel.postCooldownSeconds ?? 15) * 1000);
   const keepLocal = flags.dryRun || process.env.KEEP_LOCAL_PNGS === 'true';
   const useBalanced = process.env.BALANCED_REGIONS === 'true' || Boolean(channel.balancedRegions);
   const allowLivePublish = !flags.dryRun && process.env.REQUIRE_APPROVAL !== 'true' && channel.autoPostEnabled !== false;
@@ -314,13 +351,14 @@ async function run() {
     return;
   }
 
-  const maxAgeHours = Number(process.env.MAX_STORY_AGE_HOURS ?? c.maxStoryAgeHours ?? 36);
+  const maxAgeHours = Number(process.env.MAX_STORY_AGE_HOURS ?? c.maxStoryAgeHours ?? 72);
   const maxRetries = Math.max(1, Number(process.env.MAX_STORY_RETRIES ?? 2));
   const retrySkipIds = buildRetrySkipSet(state.failed, maxRetries);
 
-  const { stories, warnings, feedCount } = await collectUnseenStories({
-    feeds: channel.feeds,
-    includeEnglish,
+  const { stories, warnings, sourceOk, scannedLastRow } = await collectUnseenStories({
+    sheetId: channel.sheetId,
+    webhookUrl: process.env.SHEET_WEBHOOK_URL,
+    sinceRow: 1,
     seen: state.seen,
     recentPublished: state.published,
     pendingItems: pendingQueue,
@@ -328,41 +366,47 @@ async function run() {
     maxAgeHours
   });
   if (warnings.length) {
-    console.warn(`[${channel.id}] Feed warnings:`, warnings.join(' | '));
+    console.warn(`[${channel.id}] Sheet warnings:`, warnings.join(' | '));
   }
-  if (!stories.length && feedCount > 0 && warnings.length >= feedCount && !flags.dryRun) {
-    throw new Error(`[${channel.id}] All ${feedCount} RSS feeds failed: ${warnings.join(' | ')}`);
+  if (!sourceOk && warnings.length && !flags.dryRun) {
+    throw new Error(`[${channel.id}] Google Sheet read failed: ${warnings.join(' | ')}`);
   }
 
   const pendingIds = new Set(pendingQueue.map(p => p.id));
   const freshPool = stories.filter(s => !pendingIds.has(s.id));
 
   if (!freshPool.length) {
-    console.log(`[${channel.id}] No fresh unseen stories available.`);
-    await saveState(statePath, state);
-    await savePendingQueue(pendingPath, pendingQueue);
+    if (scannedLastRow > (state.lastSheetRow || 1)) state.lastSheetRow = scannedLastRow;
+    console.log(`[${channel.id}] No READY stories remaining in Google Sheet — done cleanly.`);
+    if (!flags.dryRun) {
+      await saveState(statePath, state);
+      await savePendingQueue(pendingPath, pendingQueue);
+    }
     return;
   }
 
+  const targetCount = Math.min(freshPool.length, maxPosts);
   const useChronologicalOnly = process.env.CHRONOLOGICAL_ONLY === 'true';
   const rankedPool = useChronologicalOnly ? freshPool : rankStoriesByImportance(freshPool);
   const candidatePool = useBalanced
-    ? pickBalancedBatch(rankedPool, Math.min(rankedPool.length, maxPosts * 6), state)
-    : rankedPool.slice(0, Math.min(rankedPool.length, maxPosts * 6));
-  console.log(`[${channel.id}] (${channel.postingBrand || channel.brandName}) Target=${maxPosts} from ${freshPool.length} unseen (dryRun=${flags.dryRun}, ranked=${!useChronologicalOnly}).`);
+    ? pickBalancedBatch(rankedPool, rankedPool.length, state)
+    : rankedPool;
+  console.log(`[${channel.id}] (${channel.postingBrand || channel.brandName}) Draining up to ${targetCount} READY stories (${freshPool.length} queued, dryRun=${flags.dryRun}, sinceRow=${state.lastSheetRow || 1}).`);
 
   const batchRenderer = flags.skipRender ? null : await createBatchRenderer(REPO_ROOT);
   let failureCount = 0;
   let succeededCount = 0;
 
   try {
-    for (let idx = 0; idx < candidatePool.length && succeededCount < maxPosts; idx++) {
+    for (let idx = 0; idx < candidatePool.length && succeededCount < targetCount; idx++) {
       const rawStory = candidatePool[idx];
       const storyDir = path.join(outChannelRoot, rawStory.id);
 
       try {
         console.log(`\n[${channel.id} cand ${idx + 1}/${candidatePool.length}] Checking [${rawStory.id}] ${rawStory.title}`);
-        const story = await enrichStoryFromArticlePage(rawStory);
+        const preChars = (rawStory.rssParagraphs || []).join(' ').trim().length || (rawStory.snippet || '').trim().length;
+        const needTextEnrich = rawStory.sourceType !== 'sheet_curator' || preChars < 420;
+        const story = needTextEnrich ? await enrichStoryFromArticlePage(rawStory) : rawStory;
         const rawSourceChars = (story.rssParagraphs || []).join(' ').trim().length || (story.snippet || '').trim().length;
         if (rawSourceChars < 420) {
           console.log(`  SKIPPED [${story.id}]: Insufficient full-article content (${rawSourceChars} chars < 420 min). Trying next story.`);
@@ -374,38 +418,25 @@ async function run() {
           });
           if (!flags.dryRun) {
             state.seen[story.id] = Date.now();
+            advanceSheetCursor(state, story);
             await saveState(statePath, state);
+            await notifySheetStatus(story, 'SKIPPED');
           }
           continue;
         }
 
-        const media = await resolveStoryMediaNode(story);
-        let secondaryAudit = null;
-        if (batchRenderer && media.secondaryImageUrl) {
-          secondaryAudit = await batchRenderer.inspectImageSuitability(media.secondaryImageUrl);
-          if (!secondaryAudit.suitable) media.secondaryImageUrl = '';
-        }
-        if (batchRenderer && c.rejectWhitePoster !== false && media.imageUrl) {
-          const imgAudit = await batchRenderer.inspectImageSuitability(media.imageUrl);
-          if (!imgAudit.suitable) {
-            if (media.secondaryImageUrl && secondaryAudit?.suitable) {
-              console.log(`  Primary photo rejected (${imgAudit.reason}) -> promoted suitable secondary photo.`);
-              media.imageUrl = media.secondaryImageUrl;
-              media.secondaryImageUrl = '';
-            } else {
-              console.log(`  Photo rejected (${imgAudit.reason}) -> switching cleanly to text-first layout.`);
-              media.imageUrl = '';
-              media.sourceKind = 'backdrop_only';
-              media.credit = '';
-            }
-          }
+        const toneMode = classifyTonePolicy(story, channel).mode;
+        const allowStockFallback = toneMode !== 'STRICT_FACTUAL';
+        const verifyVisualFn = batchRenderer && c.rejectWhitePoster !== false
+          ? (url, vOpts) => batchRenderer.inspectImageSuitability(url, vOpts)
+          : null;
+        const media = await resolveStoryMediaNode(story, { allowStockFallback, verifyVisualFn });
+        for (const auditLine of media.verificationLog || []) {
+          console.log(`  Media Gate: ${auditLine}`);
         }
 
         const polished = await polishStoryWithSafeAI(story, media, REPO_ROOT, channel);
-        const aiTag = polished.aiUsed
-          ? `${polished.provider} | ${polished.toneMode} | ${polished.totalTokens || 0} tokens`
-          : polished.reason;
-        console.log(`  Template: ${polished.preset.id} (${polished.preset.name}) | AI: ${aiTag}`);
+        console.log(`  Template: ${polished.preset.id} (${polished.preset.name}) | Tone: ${polished.toneMode} | Mode: Direct Sheet (0 API calls)`);
 
         // Reject thin covers before rendering PNGs or attempting publication.
         const coverGate = assessCoverInfo(polished.cardData);
@@ -419,7 +450,9 @@ async function run() {
           });
           if (!flags.dryRun) {
             state.seen[story.id] = Date.now();
+            advanceSheetCursor(state, story);
             await saveState(statePath, state);
+            await notifySheetStatus(story, 'SKIPPED');
           }
           continue;
         }
@@ -448,7 +481,9 @@ async function run() {
           });
           if (!flags.dryRun) {
             state.seen[story.id] = Date.now();
+            advanceSheetCursor(state, story);
             await saveState(statePath, state);
+            await notifySheetStatus(story, 'SKIPPED');
           }
           if (!isSparseOnly) failureCount += 1;
           continue;
@@ -515,17 +550,26 @@ async function run() {
           state,
           statePath
         });
+        advanceSheetCursor(state, story);
+        await saveState(statePath, state);
+        await notifySheetStatus(story, 'POSTED');
         succeededCount += 1;
 
-        if (succeededCount < maxPosts && idx < candidatePool.length - 1 && postDelayMs > 0) {
+        if (succeededCount < targetCount && idx < candidatePool.length - 1 && postDelayMs > 0) {
           console.log(`  Cooling down ${Math.round(postDelayMs / 1000)}s before next upload...`);
           await new Promise(r => setTimeout(r, postDelayMs));
         }
       } catch (err) {
         failureCount += 1;
         // If one platform (e.g. IG) already published live, count this post toward
-        // maxPosts so a single-platform failure does not spam the other platform.
-        if (err.partialSuccess) succeededCount += 1;
+        // maxPosts and mark Sheet POSTED so a single-platform failure does not re-queue it.
+        if (err.partialSuccess) {
+          succeededCount += 1;
+          if (!flags.dryRun) {
+            advanceSheetCursor(state, rawStory);
+            await notifySheetStatus(rawStory, 'POSTED');
+          }
+        }
         console.error(`  Story [${rawStory.id}] FAILED:`, err.message);
         if (!flags.dryRun && !err.alreadyLoggedFailure) {
           state.failed.unshift({

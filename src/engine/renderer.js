@@ -1,9 +1,12 @@
 (() => {
   const W = 1080;
   const H = 1350;
-  const HEADER_H = 62;
-  const FOOTER_Y = 1300;
-  const STAGE_H = FOOTER_Y - HEADER_H; // 1238px (4:5 mobile IG & FB feed size)
+  const HEADER_H = 84;
+  const FOOTER_Y = 1280;
+  const STAGE_H = FOOTER_Y - HEADER_H; // 1196px (full-bleed 4:5 mobile IG & FB feed size)
+  const SAFE_L = 76; // Extra left safe margin so headlines never clip on IG grid crops
+  const SAFE_R = 60;
+  const SAFE_W = W - SAFE_L - SAFE_R; // 944px
 
   const FIXED_CHROME = {
     bg: '#f7f5ef',
@@ -17,12 +20,12 @@
   const LIMITS = {
     kicker: 24,
     headline: 96,
-    summary: 185,
+    summary: 210,
     source: 26,
     meta: 40,
     cta: 22,
     score: 18,
-    statValue: 10,
+    statValue: 16,
     statLabel: 22,
     slideTitle: 34,
     slideBody: 900,
@@ -162,7 +165,7 @@
         return {
           type,
           title: clampText(cleanTitle, LIMITS.slideTitle),
-          body: clampText(s.body || '', maxBody, type === 'full-story'),
+          body: clampText(s.body || '', maxBody, type === 'point' || type === 'full-story'),
           metric: clampText(s.metric || '', LIMITS.slideMetric),
           caption: clampText(s.caption || '', LIMITS.slideCaption),
           imageUrl: String(s.imageUrl || '').trim(),
@@ -236,30 +239,87 @@
   }
 
   function drawColoredPhotoSlot(ctx, x, y, w, h, tpl) {
-    const p = tpl.photoPalette || ['#1f3a4d', '#33657a', '#d97742'];
+    const s = tpl.style || {};
+    const accent = s.accent || '#b3342a';
+    const pal = Array.isArray(tpl.photoPalette) && tpl.photoPalette.length >= 2
+      ? tpl.photoPalette
+      : ['#0f172a', '#1e293b', accent];
+
     const grad = ctx.createLinearGradient(x, y, x + w, y + h);
-    grad.addColorStop(0, p[0]);
-    grad.addColorStop(0.55, p[1]);
-    grad.addColorStop(1, p[2]);
+    grad.addColorStop(0, pal[0]);
+    grad.addColorStop(0.56, pal[1]);
+    grad.addColorStop(1, '#090b10');
     ctx.fillStyle = grad;
     ctx.fillRect(x, y, w, h);
 
-    const rad = ctx.createRadialGradient(x + w * 0.72, y + h * 0.3, w * 0.04, x + w * 0.72, y + h * 0.3, Math.max(w, h) * 0.65);
-    rad.addColorStop(0, 'rgba(255,255,255,0.28)');
-    rad.addColorStop(0.52, 'rgba(255,255,255,0.06)');
-    rad.addColorStop(1, 'rgba(0,0,0,0.2)');
-    ctx.fillStyle = rad;
+    // Dual ambient color blooms from template palette
+    const radTop = ctx.createRadialGradient(x + w * 0.85, y + h * 0.16, 12, x + w * 0.85, y + h * 0.16, Math.max(w, h) * 0.68);
+    radTop.addColorStop(0, hexToRgba(accent, 0.34));
+    radTop.addColorStop(0.55, hexToRgba(accent, 0.08));
+    radTop.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = radTop;
     ctx.fillRect(x, y, w, h);
 
-    ctx.fillStyle = 'rgba(0,0,0,0.16)';
+    const radBot = ctx.createRadialGradient(x + w * 0.15, y + h * 0.86, 8, x + w * 0.15, y + h * 0.86, Math.max(w, h) * 0.56);
+    radBot.addColorStop(0, hexToRgba(pal[2] || accent, 0.2));
+    radBot.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = radBot;
+    ctx.fillRect(x, y, w, h);
+
+    ctx.save();
+    // Fine Swiss grid + subtle diagonal geometric rays
+    ctx.strokeStyle = 'rgba(255,255,255,0.045)';
+    ctx.lineWidth = 1;
+    const step = 72;
+    for (let gx = x + step; gx < x + w; gx += step) {
+      ctx.beginPath(); ctx.moveTo(gx, y); ctx.lineTo(gx, y + h); ctx.stroke();
+    }
+    for (let gy = y + step; gy < y + h; gy += step) {
+      ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x + w, gy); ctx.stroke();
+    }
+    ctx.strokeStyle = 'rgba(255,255,255,0.05)';
     ctx.beginPath();
-    ctx.moveTo(x, y + h);
-    ctx.lineTo(x, y + h * 0.72);
-    ctx.quadraticCurveTo(x + w * 0.36, y + h * 0.56, x + w * 0.68, y + h * 0.68);
-    ctx.quadraticCurveTo(x + w * 0.86, y + h * 0.74, x + w, y + h * 0.62);
-    ctx.lineTo(x + w, y + h);
-    ctx.closePath();
-    ctx.fill();
+    ctx.moveTo(x, y + h * 0.72); ctx.lineTo(x + w * 0.75, y);
+    ctx.moveTo(x + w * 0.25, y + h); ctx.lineTo(x + w, y + h * 0.25);
+    ctx.stroke();
+
+    // Art-directed framing marks + studio monogram emblem when no photo is loaded
+    if (w >= 480 && h >= 300) {
+      const cx = x + w * 0.5;
+      const cy = y + Math.max(h * 0.45, HEADER_H + (h - HEADER_H) * 0.44);
+      const pad = 76;
+      const mLen = 30;
+      ctx.strokeStyle = hexToRgba(accent, 0.55);
+      ctx.lineWidth = 2.2;
+      const topY = y + HEADER_H + 30;
+      const botY = y + h - 38;
+      const leftX = x + pad;
+      const rightX = x + w - 60;
+      ctx.beginPath();
+      ctx.moveTo(leftX, topY + mLen); ctx.lineTo(leftX, topY); ctx.lineTo(leftX + mLen, topY);
+      ctx.moveTo(rightX - mLen, topY); ctx.lineTo(rightX, topY); ctx.lineTo(rightX, topY + mLen);
+      ctx.moveTo(leftX, botY - mLen); ctx.lineTo(leftX, botY); ctx.lineTo(leftX + mLen, botY);
+      ctx.moveTo(rightX - mLen, botY); ctx.lineTo(rightX, botY); ctx.lineTo(rightX, botY - mLen);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 94, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.fillStyle = 'rgba(255,255,255,0.28)';
+      ctx.font = '700 20px "Newsreader", Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('ENROOTONE', cx, cy - 10);
+      ctx.fillStyle = hexToRgba(accent, 0.9);
+      ctx.font = '700 13px "JetBrains Mono", "Plus Jakarta Sans", monospace';
+      ctx.fillText('EDITORIAL FRAME', cx, cy + 16);
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+    }
+    ctx.restore();
   }
 
   function drawImageSlot(ctx, img, x, y, w, h, tpl, radius = 0) {
@@ -460,734 +520,794 @@
     ctx.textAlign = 'left';
   }
 
-  function drawKickerBadge(ctx, textVal, x, y, tpl, invert = false) {
+  // Top-anchored block drawing guarantees Telugu top vowel marks & bottom descenders never overlap neighboring blocks
+  function drawBlockTop(ctx, value, x, topY, width, opts = {}) {
+    const layout = computeTextLayout(ctx, value, width, opts);
+    const firstBaseline = topY + Math.round(layout.size * 0.96);
+    drawTextBlock(ctx, value, x, firstBaseline, width, opts);
+    const padBottom = Math.round(layout.size * 0.14);
+    return { size: layout.size, lines: layout.lines, height: layout.height, bottomY: topY + layout.height + padBottom };
+  }
+
+  function measureBlockTop(ctx, value, width, opts = {}) {
+    const layout = computeTextLayout(ctx, value, width, opts);
+    return { ...layout, totalHeight: layout.height + Math.round(layout.size * 0.14) };
+  }
+
+  // Draws kicker badge cleanly inside [topY, topY + 40] regardless of style ('pill', 'box', 'bar', 'dot')
+  function drawKickerBadgeTop(ctx, textVal, x, topY, tpl, invert = false) {
     const s = tpl.style;
     const label = clampText(textVal || 'BRIEF', LIMITS.kicker).toUpperCase();
+    ctx.save();
     ctx.font = '700 18px "Plus Jakarta Sans", Arial, sans-serif';
     const tw = ctx.measureText(label).width;
     const fg = invert ? '#ffffff' : s.accent;
+    const boxH = 40;
 
     if (s.badge === 'pill') {
-      roundedRect(ctx, x, y - 28, tw + 34, 40, 20, s.accent);
+      roundedRect(ctx, x, topY, tw + 34, boxH, 20, s.accent);
       ctx.fillStyle = s.accentInk;
-      ctx.fillText(label, x + 17, y - 2);
-      return tw + 34;
+      ctx.fillText(label, x + 17, topY + 26);
+      ctx.restore();
+      return { width: tw + 34, height: boxH, bottomY: topY + boxH };
     }
     if (s.badge === 'box') {
-      roundedRect(ctx, x, y - 28, tw + 28, 38, 4, s.accent);
+      roundedRect(ctx, x, topY + 1, tw + 28, boxH - 2, 6, s.accent);
       ctx.fillStyle = s.accentInk;
-      ctx.fillText(label, x + 14, y - 3);
-      return tw + 28;
+      ctx.fillText(label, x + 14, topY + 26);
+      ctx.restore();
+      return { width: tw + 28, height: boxH, bottomY: topY + boxH };
     }
     if (s.badge === 'bar') {
       ctx.fillStyle = fg;
-      ctx.fillRect(x, y - 22, 30, 5);
-      ctx.fillText(label, x + 42, y - 13);
-      return tw + 42;
+      ctx.fillRect(x, topY + 18, 32, 5);
+      ctx.fillText(label, x + 44, topY + 26);
+      ctx.restore();
+      return { width: tw + 44, height: boxH, bottomY: topY + boxH };
     }
     ctx.fillStyle = fg;
     ctx.beginPath();
-    ctx.arc(x + 7, y - 10, 7, 0, Math.PI * 2);
+    ctx.arc(x + 8, topY + 20, 7, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillText(label, x + 24, y - 4);
-    return tw + 24;
+    ctx.fillText(label, x + 25, topY + 26);
+    ctx.restore();
+    return { width: tw + 25, height: boxH, bottomY: topY + boxH };
   }
 
-  // THIN WATERMARK HEADER (y: 0..62) — subtle brand mark + slide counter only
-  function drawFixedHeader(ctx, tpl, data, slideBadge) {
-    ctx.fillStyle = FIXED_CHROME.bg;
-    ctx.fillRect(0, 0, W, HEADER_H);
+  function drawKickerBadge(ctx, textVal, x, y, tpl, invert = false) {
+    return drawKickerBadgeTop(ctx, textVal, x, y - 28, tpl, invert).width;
+  }
 
-    const pad = 48;
+  // Integrated studio brand header + bottom source credit (adapts cleanly to dark/photo/light zones)
+  function drawIntegratedChrome(ctx, tpl, data, slideBadge, opts = {}) {
+    const darkSurface = Boolean(opts.darkSurface);
+    const subtleGrid = Boolean(opts.subtleGrid);
+    const leftTopDark = opts.darkHeaderLeft !== undefined ? opts.darkHeaderLeft : darkSurface;
+    const rightTopDark = darkSurface;
+    const leftBotDark = opts.darkHeaderLeft !== undefined ? opts.darkHeaderLeft : (opts.darkFooter !== undefined ? !opts.darkFooter : darkSurface);
+    const rightBotDark = opts.darkFooter !== undefined ? !opts.darkFooter : darkSurface;
+
+    const accent = tpl.style?.accent || FIXED_CHROME.accent;
+    const topFg = leftTopDark ? 'rgba(255,255,255,0.92)' : FIXED_CHROME.ink;
+    const topMuted = leftTopDark ? 'rgba(255,255,255,0.68)' : FIXED_CHROME.muted;
+    const pillFg = rightTopDark ? 'rgba(255,255,255,0.92)' : FIXED_CHROME.ink;
+    const pillBg = rightTopDark ? 'rgba(255,255,255,0.14)' : 'rgba(20,24,20,0.06)';
+    const botLeftMuted = leftBotDark ? 'rgba(255,255,255,0.72)' : FIXED_CHROME.muted;
+    const botRightMuted = rightBotDark ? 'rgba(255,255,255,0.72)' : FIXED_CHROME.muted;
+
+    ctx.save();
+    if (subtleGrid) {
+      ctx.fillStyle = accent;
+      ctx.fillRect(0, 0, W, 6);
+    }
+
+    // Left watermark: enrootone.telugu.news
     ctx.font = '700 22px "Newsreader", Georgia, serif';
-    ctx.fillStyle = FIXED_CHROME.ink;
-    ctx.fillText('enrootone', pad, 40);
+    ctx.fillStyle = topFg;
+    ctx.fillText('enrootone', SAFE_L, 52);
     const wordW = ctx.measureText('enrootone').width;
-
     if (data.brandSuffix) {
-      ctx.fillStyle = FIXED_CHROME.accent;
-      ctx.fillText('.', pad + wordW + 1, 40);
+      ctx.fillStyle = accent;
+      ctx.fillText('.', SAFE_L + wordW + 1, 52);
       const dotW = ctx.measureText('.').width;
       ctx.font = '600 18px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillStyle = FIXED_CHROME.muted;
-      ctx.fillText(data.brandSuffix, pad + wordW + dotW + 2, 40);
+      ctx.fillStyle = topMuted;
+      ctx.fillText(data.brandSuffix, SAFE_L + wordW + dotW + 2, 52);
     }
 
-    ctx.textAlign = 'right';
-    ctx.fillStyle = FIXED_CHROME.muted;
-    ctx.font = '700 17px "Plus Jakarta Sans", Arial, sans-serif';
-    const kickerLabel = data.kicker ? `${data.kicker.toUpperCase()}  ·  ` : '';
-    ctx.fillText(`${kickerLabel}${slideBadge || `#${tpl.number}`}`, W - pad, 40, 420);
+    // Right slide badge pill
+    const badgeStr = slideBadge || `#${tpl.number}`;
+    ctx.font = '700 16px "Plus Jakarta Sans", Arial, sans-serif';
+    const bw = ctx.measureText(badgeStr).width + 28;
+    roundedRect(ctx, W - SAFE_R - bw, 27, bw, 34, 17, pillBg);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = pillFg;
+    ctx.fillText(badgeStr, W - SAFE_R - bw / 2, 50);
     ctx.textAlign = 'left';
 
-    ctx.fillStyle = FIXED_CHROME.rule;
-    ctx.fillRect(pad, HEADER_H - 1.5, W - pad * 2, 1.5);
-  }
+    // Bottom left edition tag + subtle accent bar
+    ctx.fillStyle = accent;
+    ctx.fillRect(SAFE_L, H - 50, 36, 4);
+    ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.fillStyle = botLeftMuted;
+    ctx.fillText(String(data.kicker || 'TELUGU NEWS').toUpperCase(), SAFE_L + 48, H - 43, 460);
 
-  // THIN BOTTOM SOURCE MARGIN (y: 1300..1350) — zero dots, zero swipe prompts, Source only
-  function drawFixedFooter(ctx, data, _rightText, isLastSlide = false) {
-    ctx.fillStyle = FIXED_CHROME.bg;
-    ctx.fillRect(0, FOOTER_Y, W, H - FOOTER_Y);
-
+    // Bottom right source credit
     const src = String(data.source || '').trim();
-    if (!src) return;
-    ctx.textAlign = 'right';
-    ctx.fillStyle = isLastSlide ? FIXED_CHROME.muted : FIXED_CHROME.subtle;
-    ctx.font = '600 17px "Plus Jakarta Sans", Arial, sans-serif';
-    ctx.fillText(`Source: ${src}`, W - 48, FOOTER_Y + 28, W - 96);
-    ctx.textAlign = 'left';
-  }
-
-  function drawStageBorder(ctx, s, allowFullPerimeter = true) {
-    if (s.border === 'accent-top') {
-      ctx.fillStyle = s.accent;
-      ctx.fillRect(0, HEADER_H, W, 8);
-      return;
+    if (src) {
+      ctx.textAlign = 'right';
+      ctx.font = '600 16px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillStyle = botRightMuted;
+      ctx.fillText(`Source: ${src}`, W - SAFE_R, H - 43, 420);
+      ctx.textAlign = 'left';
     }
-    if (!allowFullPerimeter) return;
-    if (s.border === 'hairline' || s.border === 'double') {
-      ctx.save();
-      ctx.strokeStyle = s.line;
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(26, HEADER_H + 24, W - 52, STAGE_H - 48);
-      ctx.restore();
-    }
-  }
-
-  function drawElevatedCard(ctx, x, y, w, h, r, s, accentMode = 'top') {
-    ctx.save();
-    ctx.shadowColor = s.dark ? 'rgba(0,0,0,0.34)' : 'rgba(20,24,20,0.07)';
-    ctx.shadowBlur = 28;
-    ctx.shadowOffsetY = 8;
-    roundedRect(ctx, x, y, w, h, r, s.surface);
     ctx.restore();
-
-    roundedRect(ctx, x, y, w, h, r, null, s.line, 1.5);
-
-    if (accentMode === 'top' || accentMode === 'left') {
-      ctx.save();
-      ctx.beginPath();
-      if (typeof ctx.roundRect === 'function') ctx.roundRect(x, y, w, h, Math.max(0, r));
-      else ctx.rect(x, y, w, h);
-      ctx.clip();
-      ctx.fillStyle = s.accent;
-      if (accentMode === 'top') ctx.fillRect(x, y, w, 8);
-      else ctx.fillRect(x, y, 8, h);
-      ctx.restore();
-    }
   }
 
-  // 11 Editorial Stage Engines (all strictly bounded inside y: 62 .. 1300)
+  function drawPaperGridBackdrop(ctx, s, darkMode = false) {
+    const accent = s.accent || '#b3342a';
+    const baseBg = (Boolean(s.dark) === Boolean(darkMode) && s.bg)
+      ? s.bg
+      : (darkMode ? '#0d1017' : '#f7f4ec');
+    ctx.fillStyle = baseBg;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.save();
+    // Soft ambient artist color blooms in opposing corners
+    const topGlow = ctx.createRadialGradient(W * 0.9, H * 0.08, 12, W * 0.9, H * 0.08, W * 0.72);
+    topGlow.addColorStop(0, hexToRgba(accent, darkMode ? 0.16 : 0.09));
+    topGlow.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = topGlow;
+    ctx.fillRect(0, 0, W, H);
+
+    const botGlow = ctx.createRadialGradient(W * 0.12, H * 0.92, 10, W * 0.12, H * 0.92, W * 0.6);
+    botGlow.addColorStop(0, hexToRgba(accent, darkMode ? 0.11 : 0.06));
+    botGlow.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = botGlow;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = darkMode ? 'rgba(255,255,255,0.04)' : 'rgba(20,24,20,0.04)';
+    ctx.lineWidth = 1;
+    for (let x = SAFE_L; x < W; x += 96) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 96; y < H; y += 96) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  // Fills remaining vertical stage cleanly with an art-directed editorial insight card + max auto-scaled text
+  function drawFullEditorialCard(ctx, x, y, w, h, labelText, bodyText, tpl, data, darkMode, ink, muted) {
+    const s = tpl.style;
+    const cardSurface = darkMode ? (s.surface || 'rgba(255,255,255,0.06)') : (s.surface || '#ffffff');
+    const cardBorder = darkMode ? (s.line || 'rgba(255,255,255,0.14)') : (s.line || '#e2ddd1');
+
+    roundedRect(ctx, x, y, w, h, 16, cardSurface, cardBorder, 1.5);
+    ctx.save();
+    // Vibrant top & left accent bars inside card
+    ctx.fillStyle = s.accent;
+    ctx.fillRect(x, y + 26, 7, Math.max(40, h - 52));
+    ctx.fillRect(x + 36, y + 28, 42, 4);
+
+    // Subtle decorative quotation glyph in top-right of card
+    ctx.font = fontStack('serif', 700, 128);
+    ctx.fillStyle = hexToRgba(s.accent, darkMode ? 0.16 : 0.09);
+    ctx.textAlign = 'right';
+    ctx.fillText('”', x + w - 28, y + 104);
+    ctx.textAlign = 'left';
+
+    ctx.fillStyle = s.accent;
+    ctx.font = '800 15px "Plus Jakarta Sans", Arial, sans-serif';
+    ctx.fillText(labelText, x + 90, y + 36);
+
+    const innerPadX = w >= 700 ? 38 : 26;
+    const textTop = y + 66;
+    const footerStripH = h >= 220 ? 48 : 16;
+    const availTextH = Math.max(80, h - 66 - footerStripH);
+    const maxStartSize = w >= 700 ? 48 : 34;
+
+    const fitted = measureBlockTop(ctx, bodyText, w - innerPadX * 2, {
+      size: maxStartSize, min: 20, maxLines: 10, maxHeight: availTextH, font: s.font, weight: 500, lineHeight: 1.44
+    });
+    const slack = Math.max(0, availTextH - fitted.totalHeight);
+    const drawY = textTop + (slack > 24 ? Math.round(slack * 0.35) : 0);
+
+    drawBlockTop(ctx, bodyText, x + innerPadX, drawY, w - innerPadX * 2, {
+      size: fitted.size, min: 20, maxLines: 10, maxHeight: availTextH, color: ink, font: s.font, weight: 500, lineHeight: 1.44
+    });
+
+    if (h >= 220) {
+      const divY = y + h - 48;
+      ctx.fillStyle = darkMode ? 'rgba(255,255,255,0.1)' : 'rgba(20,24,20,0.08)';
+      ctx.fillRect(x + innerPadX, divY, w - innerPadX * 2, 1);
+      ctx.fillStyle = muted;
+      ctx.font = '700 14px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(String(data.cta || 'SWIPE FOR MORE →').toUpperCase(), x + innerPadX, y + h - 20);
+      if (data.source) {
+        ctx.textAlign = 'right';
+        ctx.fillText(String(data.source), x + w - innerPadX, y + h - 20, Math.round(w * 0.45));
+        ctx.textAlign = 'left';
+      }
+    }
+    ctx.restore();
+  }
+
+  // Studio-Grade Full-Bleed Stage Engines (safe text margins: SAFE_L=76, SAFE_R=60, SAFE_W=944)
   const POSTURES = {
     'full-photo-cover'(ctx, tpl, data, img) {
       const s = tpl.style;
       const v = tpl.variant || 0;
       const centered = v % 3 === 2;
-      const xPos = centered ? W / 2 : 52;
+      const xPos = centered ? W / 2 : SAFE_L;
       const align = centered ? 'center' : 'left';
 
-      const headL = measureTextBlock(ctx, data.headline, 976, { size: 60, min: 40, maxLines: 4, font: s.font });
-      const sumL = measureTextBlock(ctx, data.summary, 940, { size: 28, min: 21, maxLines: 3, weight: 400, lineHeight: 1.42 });
+      const headM = measureBlockTop(ctx, data.headline, SAFE_W, { size: 78, min: 42, maxLines: 4, font: s.font, lineHeight: 1.16 });
+      const sumM = measureBlockTop(ctx, data.summary, SAFE_W - 16, { size: 33, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
 
-      const bottomAnchor = FOOTER_Y - 42;
-      const sumY = bottomAnchor - sumL.height + sumL.size * 0.85;
-      const headY = sumY - 26 - headL.height + headL.size * 0.85;
-      const kickerY = headY - 58;
+      const sumTop = (FOOTER_Y - 26) - sumM.totalHeight;
+      const headTop = sumTop - 22 - headM.totalHeight;
+      const kickerTop = headTop - 58; // Guaranteed 18px clean gap below kicker box [kickerTop..kickerTop+40]
 
-      drawImageSlot(ctx, img, 0, HEADER_H, W, STAGE_H, tpl, 0);
-      const gradTopRatio = Math.max(0.24, (kickerY - 140 - HEADER_H) / STAGE_H);
-      drawGradient(ctx, 0, HEADER_H, W, STAGE_H, [
-        [0, 'rgba(8,10,14,0.10)'],
-        [gradTopRatio, 'rgba(8,10,14,0.18)'],
-        [Math.min(0.84, gradTopRatio + 0.26), 'rgba(8,10,14,0.86)'],
-        [1, 'rgba(8,10,14,0.97)']
+      drawImageSlot(ctx, img, 0, 0, W, H, tpl, 0);
+      const gradTopRatio = Math.max(0.24, (kickerTop - 190) / H);
+      drawGradient(ctx, 0, 0, W, H, [
+        [0, 'rgba(8,10,14,0.58)'],
+        [0.14, 'rgba(8,10,14,0.12)'],
+        [gradTopRatio, 'rgba(8,10,14,0.22)'],
+        [Math.min(0.75, gradTopRatio + 0.24), 'rgba(8,10,14,0.9)'],
+        [1, 'rgba(8,10,14,0.98)']
       ]);
 
-      if (v % 2 === 1 && !centered) {
-        ctx.fillStyle = s.accent;
-        ctx.fillRect(52, kickerY - 40, 80, 5);
-      }
       if (!centered) {
-        drawKickerBadge(ctx, data.kicker, 52, kickerY, tpl, true);
+        ctx.fillStyle = s.accent;
+        ctx.fillRect(SAFE_L, kickerTop - 16, 78, 5);
+        drawKickerBadgeTop(ctx, data.kicker, SAFE_L, kickerTop, tpl, true);
       } else {
         ctx.fillStyle = s.accent;
-        ctx.font = '700 18px "Plus Jakarta Sans", Arial, sans-serif';
+        ctx.fillRect(W / 2 - 42, kickerTop - 14, 84, 5);
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 19px "Plus Jakarta Sans", Arial, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(data.kicker.toUpperCase(), W / 2, kickerY - 6);
+        ctx.fillText(clampText(data.kicker, LIMITS.kicker).toUpperCase(), W / 2, kickerTop + 26);
         ctx.textAlign = 'left';
       }
-      drawTextBlock(ctx, data.headline, xPos, headY, 976, { size: 60, min: 40, maxLines: 4, color: '#ffffff', font: s.font, align, shadow: true });
-      drawTextBlock(ctx, data.summary, xPos, sumY, 940, { size: 28, min: 21, maxLines: 3, color: 'rgba(255,255,255,0.9)', weight: 400, lineHeight: 1.42, align, shadow: true });
+
+      drawBlockTop(ctx, data.headline, xPos, headTop, SAFE_W, {
+        size: headM.size, min: 42, maxLines: 4, color: '#ffffff', font: s.font, align, shadow: true, lineHeight: 1.16
+      });
+      drawBlockTop(ctx, data.summary, xPos, sumTop, SAFE_W - 16, {
+        size: sumM.size, min: 22, maxLines: 3, color: 'rgba(255,255,255,0.9)', weight: 400, lineHeight: 1.42, align, shadow: true
+      });
+      return { darkSurface: true };
     },
 
     'photo-above-panel'(ctx, tpl, data, img) {
       const s = tpl.style;
-      const v = tpl.variant || 0;
-      const photoH = v % 2 === 0 ? 600 : 540;
-      const photoY = HEADER_H;
-      const panelY = photoY + photoH;
-      ctx.fillStyle = s.bg;
-      ctx.fillRect(0, HEADER_H, W, STAGE_H);
-      drawImageSlot(ctx, img, 0, photoY, W, photoH, tpl, 0);
+      const darkPanel = Boolean(s.dark);
+      const panelInk = darkPanel ? '#ffffff' : s.ink;
+      const panelMuted = darkPanel ? 'rgba(255,255,255,0.82)' : s.muted;
 
-      if (v % 3 === 1) {
-        drawElevatedCard(ctx, 36, panelY - 42, W - 72, FOOTER_Y - panelY + 24, s.radius + 8, s, 'top');
-      } else {
-        ctx.fillStyle = s.surface;
-        ctx.fillRect(0, panelY, W, FOOTER_Y - panelY);
-        ctx.fillStyle = s.accent;
-        ctx.fillRect(0, panelY, W, 7);
-      }
-      const padX = v % 3 === 1 ? 68 : 52;
-      const textY = panelY + (v % 3 === 1 ? 26 : 64);
-      drawKickerBadge(ctx, data.kicker, padX, textY, tpl);
-      const h = drawTextBlock(ctx, data.headline, padX, textY + 72, W - padX * 2, { size: 54, min: 36, maxLines: 4, color: s.ink, font: s.font });
-      drawTextBlock(ctx, data.summary, padX, textY + 98 + h.height, W - padX * 2, { size: 27, min: 20, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.44 });
+      // Measure MAX typography bottom-up so image + text fill 100% cleanly without clipping or blank margins
+      const headM = measureBlockTop(ctx, data.headline, SAFE_W, { size: 70, min: 38, maxLines: 3, font: s.font, lineHeight: 1.16 });
+      const sumM = measureBlockTop(ctx, data.summary, SAFE_W - 8, { size: 32, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
+      const textSectionH = 26 + 40 + 20 + headM.totalHeight + 18 + sumM.totalHeight + 24;
+      const photoH = Math.max(460, Math.min(780, FOOTER_Y - textSectionH));
+
+      drawPaperGridBackdrop(ctx, s, darkPanel);
+      drawImageSlot(ctx, img, 0, 0, W, photoH, tpl, 0);
+      const panelBg = darkPanel ? (s.bg || '#0d1424') : (s.bg || '#fbf4ea');
+      drawGradient(ctx, 0, 0, W, photoH, [
+        [0, 'rgba(8,10,14,0.58)'],
+        [0.18, 'rgba(8,10,14,0.06)'],
+        [0.72, 'rgba(8,10,14,0.04)'],
+        [1, panelBg]
+      ]);
+
+      ctx.fillStyle = s.accent;
+      ctx.fillRect(SAFE_L, photoH + 10, 82, 5);
+      const kickerR = drawKickerBadgeTop(ctx, data.kicker, SAFE_L, photoH + 26, tpl, darkPanel);
+      const headR = drawBlockTop(ctx, data.headline, SAFE_L, kickerR.bottomY + 20, SAFE_W, {
+        size: headM.size, min: 38, maxLines: 3, color: panelInk, font: s.font, lineHeight: 1.16
+      });
+      drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 18, SAFE_W - 8, {
+        size: sumM.size, min: 22, maxLines: 3, color: panelMuted, weight: 400, lineHeight: 1.42
+      });
+      return { darkSurface: true, darkFooter: !darkPanel };
     },
 
     'dark-masthead-photo'(ctx, tpl, data, img) {
       const s = tpl.style;
-      const v = tpl.variant || 0;
-      ctx.fillStyle = s.bg;
-      ctx.fillRect(0, HEADER_H, W, STAGE_H);
+      const darkMode = Boolean(s.dark);
+      drawPaperGridBackdrop(ctx, s, darkMode);
+      const ink = darkMode ? '#ffffff' : s.ink;
+      const muted = darkMode ? 'rgba(255,255,255,0.82)' : s.muted;
+      const borderCol = darkMode ? hexToRgba(s.accent, 0.35) : 'rgba(20,24,20,0.14)';
 
-      const bandH = 104;
-      const bandBg = v % 2 === 0 ? '#121519' : s.accent;
-      const bandFg = v % 2 === 0 ? '#ffffff' : s.accentInk;
-      ctx.fillStyle = bandBg;
-      ctx.fillRect(0, HEADER_H, W, bandH);
-      ctx.fillStyle = v % 2 === 0 ? s.accent : '#121519';
-      ctx.fillRect(0, HEADER_H + bandH, W, 6);
+      const headM = measureBlockTop(ctx, data.headline, SAFE_W, { size: 70, min: 38, maxLines: 3, font: s.font, lineHeight: 1.16 });
+      const sumM = measureBlockTop(ctx, data.summary, SAFE_W - 10, { size: 32, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
+      const textNeed = 26 + 40 + 20 + headM.totalHeight + 18 + sumM.totalHeight + 24;
+      const photoY = HEADER_H + 22;
+      const photoH = Math.max(420, FOOTER_Y - photoY - textNeed);
 
-      ctx.fillStyle = bandFg;
-      ctx.font = fontStack('serif', 400, 38);
-      ctx.fillText(tpl.name, 52, HEADER_H + 58);
-      ctx.font = '700 13px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText(data.kicker.toUpperCase(), 52, HEADER_H + 88);
+      drawImageSlot(ctx, img, SAFE_L, photoY, SAFE_W, photoH, tpl, 16);
+      roundedRect(ctx, SAFE_L, photoY, SAFE_W, photoH, 16, null, borderCol, 2);
 
-      drawImageSlot(ctx, img, 48, HEADER_H + bandH + 24, W - 96, 460, tpl, s.radius + 4);
-      const h = drawTextBlock(ctx, data.headline, 48, HEADER_H + bandH + 544, W - 96, { size: 54, min: 36, maxLines: 4, color: s.ink, font: s.font });
-      drawTextBlock(ctx, data.summary, 48, HEADER_H + bandH + 572 + h.height, W - 96, { size: 27, min: 20, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.44 });
+      const kickerR = drawKickerBadgeTop(ctx, data.kicker, SAFE_L, photoY + photoH + 26, tpl, darkMode);
+      const headR = drawBlockTop(ctx, data.headline, SAFE_L, kickerR.bottomY + 20, SAFE_W, {
+        size: headM.size, min: 38, maxLines: 3, color: ink, font: s.font, lineHeight: 1.16
+      });
+      drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 18, SAFE_W - 10, {
+        size: sumM.size, min: 22, maxLines: 3, color: muted, weight: 400, lineHeight: 1.42
+      });
+      return { darkSurface: darkMode, subtleGrid: true };
     },
 
     'type-first-image-below'(ctx, tpl, data, img) {
       const s = tpl.style;
-      const v = tpl.variant || 0;
-      ctx.fillStyle = s.bg;
-      ctx.fillRect(0, HEADER_H, W, STAGE_H);
-      drawStageBorder(ctx, s, true);
+      const darkMode = Boolean(s.dark);
+      drawPaperGridBackdrop(ctx, s, darkMode);
+
+      const ink = darkMode ? '#ffffff' : s.ink;
+      const muted = darkMode ? 'rgba(255,255,255,0.8)' : s.muted;
+      const cardBorder = darkMode ? (s.line || 'rgba(255,255,255,0.14)') : (s.line || '#e2ddd1');
+
       ctx.fillStyle = s.accent;
-      ctx.fillRect(52, HEADER_H + 34, v % 2 === 0 ? 104 : W - 104, 6);
-      drawKickerBadge(ctx, data.kicker, 52, HEADER_H + 92, tpl);
-      const h = drawTextBlock(ctx, data.headline, 52, HEADER_H + 170, W - 104, { size: 60, min: 38, maxLines: 4, color: s.ink, font: s.font, lineHeight: 1.16 });
-      const sumY = HEADER_H + 198 + h.height;
-      const sum = drawTextBlock(ctx, data.summary, 52, sumY, W - 104, { size: 27, min: 20, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.44 });
-      const imgTop = Math.min(HEADER_H + 650, Math.max(HEADER_H + 410, sumY + sum.height + 30));
-      const imgH = (FOOTER_Y - 24) - imgTop;
-      if (img) {
-        drawImageSlot(ctx, img, 52, imgTop, W - 104, imgH, tpl, s.radius + 6);
-      } else {
-        drawElevatedCard(ctx, 52, imgTop, W - 104, imgH, s.radius + 8, s, 'left');
-        ctx.fillStyle = s.accent;
-        ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText('IN THIS BRIEFING', 88, imgTop + 48);
-        const leadPreview = data.slides[0]?.body || data.summary;
-        drawTextBlock(ctx, leadPreview, 88, imgTop + 104, W - 176, {
-          size: 32, min: 24, maxLines: Math.max(4, Math.floor((imgH - 150) / 48)), color: s.ink, font: s.font, weight: 400, lineHeight: 1.48
-        });
+      ctx.fillRect(SAFE_L, HEADER_H + 20, 92, 6);
+      const kickerR = drawKickerBadgeTop(ctx, data.kicker, SAFE_L, HEADER_H + 38, tpl, darkMode);
+      const headR = drawBlockTop(ctx, data.headline, SAFE_L, kickerR.bottomY + 20, SAFE_W, {
+        size: 78, min: 42, maxLines: 4, color: ink, font: s.font, lineHeight: 1.15
+      });
+      const sumR = drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 20, SAFE_W - 10, {
+        size: 34, min: 22, maxLines: 4, color: muted, weight: 400, lineHeight: 1.44
+      });
+
+      const areaTop = sumR.bottomY + 26;
+      const areaH = (FOOTER_Y - 22) - areaTop;
+      if (img && areaH >= 240) {
+        drawImageSlot(ctx, img, SAFE_L, areaTop, SAFE_W, areaH, tpl, 16);
+        roundedRect(ctx, SAFE_L, areaTop, SAFE_W, areaH, 16, null, cardBorder, 1.5);
+      } else if (areaH >= 150) {
+        const leadPreview = (data.slides[0]?.body || data.summary || '').split(/\n+/)[0].trim();
+        drawFullEditorialCard(ctx, SAFE_L, areaTop, SAFE_W, areaH, 'KEY HIGHLIGHT', leadPreview, tpl, data, darkMode, ink, muted);
       }
+      return { darkSurface: darkMode, subtleGrid: true };
     },
 
     'ticker-band'(ctx, tpl, data, img) {
       const s = tpl.style;
-      const v = tpl.variant || 0;
-      ctx.fillStyle = s.bg;
-      ctx.fillRect(0, HEADER_H, W, STAGE_H);
-      drawImageSlot(ctx, img, 0, HEADER_H, W, 560, tpl, 0);
+      const darkMode = Boolean(s.dark);
+      drawPaperGridBackdrop(ctx, s, darkMode);
+      const ink = darkMode ? '#ffffff' : s.ink;
+      const muted = darkMode ? 'rgba(255,255,255,0.82)' : s.muted;
 
-      const bandY = HEADER_H + 540;
+      const headM = measureBlockTop(ctx, data.headline, SAFE_W, { size: 70, min: 38, maxLines: 3, font: s.font, lineHeight: 1.16 });
+      const sumM = measureBlockTop(ctx, data.summary, SAFE_W - 10, { size: 32, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
+      const bandH = 66;
+      const textNeed = bandH + 26 + headM.totalHeight + 18 + sumM.totalHeight + 24;
+      const photoH = Math.max(440, FOOTER_Y - textNeed);
+
+      drawImageSlot(ctx, img, 0, 0, W, photoH, tpl, 0);
+      drawGradient(ctx, 0, 0, W, photoH, [
+        [0, 'rgba(8,10,14,0.58)'],
+        [0.22, 'rgba(8,10,14,0.08)'],
+        [1, 'rgba(8,10,14,0.32)']
+      ]);
+
+      const bandY = photoH;
       ctx.fillStyle = s.accent;
-      ctx.fillRect(0, bandY, W, 80);
+      ctx.fillRect(0, bandY, W, bandH);
       ctx.fillStyle = s.accentInk;
-      ctx.beginPath();
-      ctx.arc(68, bandY + 40, 8, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.font = '700 22px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText(`${data.kicker.toUpperCase()}  ·  DEVELOPING WIRE`, 94, bandY + 48);
+      ctx.font = '800 20px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(`${clampText(data.kicker, LIMITS.kicker).toUpperCase()}  ·  LIVE NEWSROOM WIRE`, SAFE_L, bandY + 41);
 
-      if (v % 2 === 1) {
-        ctx.fillStyle = s.dark ? '#0f1215' : '#1b1f23';
-        ctx.fillRect(0, bandY + 80, W, 40);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '600 14px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText(`${data.source.toUpperCase()}  •  ${data.meta.toUpperCase()}`, 52, bandY + 106);
-      }
-
-      const bodyY = bandY + (v % 2 === 1 ? 182 : 148);
-      const h = drawTextBlock(ctx, data.headline, 52, bodyY, 976, { size: 56, min: 38, maxLines: 4, color: s.ink, font: s.font });
-      drawTextBlock(ctx, data.summary, 52, bodyY + 26 + h.height, 960, { size: 27, min: 20, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.44 });
+      const headR = drawBlockTop(ctx, data.headline, SAFE_L, bandY + bandH + 24, SAFE_W, {
+        size: headM.size, min: 38, maxLines: 3, color: ink, font: s.font, lineHeight: 1.16
+      });
+      drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 18, SAFE_W - 10, {
+        size: sumM.size, min: 22, maxLines: 3, color: muted, weight: 400, lineHeight: 1.42
+      });
+      return { darkSurface: true, darkFooter: !darkMode };
     },
 
     'side-accent-report'(ctx, tpl, data, img) {
       const s = tpl.style;
-      const v = tpl.variant || 0;
-      const rightSide = v % 2 === 1;
-      ctx.fillStyle = s.bg;
-      ctx.fillRect(0, HEADER_H, W, STAGE_H);
-      ctx.fillStyle = s.accent;
-      ctx.fillRect(rightSide ? W - 20 : 0, HEADER_H, 20, STAGE_H);
+      const darkMode = Boolean(s.dark);
+      drawPaperGridBackdrop(ctx, s, darkMode);
+      const ink = darkMode ? '#ffffff' : s.ink;
+      const muted = darkMode ? 'rgba(255,255,255,0.82)' : s.muted;
 
-      const x = rightSide ? 48 : 64;
-      const w = 968;
-      drawKickerBadge(ctx, data.kicker, x, HEADER_H + 66, tpl);
-      const h = drawTextBlock(ctx, data.headline, x, HEADER_H + 144, w, { size: 56, min: 38, maxLines: 4, color: s.ink, font: s.font });
-      const sumY = HEADER_H + 172 + h.height;
-      const sum = drawTextBlock(ctx, data.summary, x, sumY, w, { size: 27, min: 20, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.44 });
-      const cardY = Math.min(HEADER_H + 630, Math.max(HEADER_H + 420, sumY + sum.height + 28));
-      const cardH = (FOOTER_Y - 24) - cardY;
-      if (img) {
-        drawImageSlot(ctx, img, x, cardY, w, cardH, tpl, s.radius);
-      } else {
-        drawElevatedCard(ctx, x, cardY, w, cardH, s.radius + 8, s, 'top');
-        ctx.fillStyle = s.accent;
-        ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText('DISPATCH SUMMARY', x + 36, cardY + 50);
-        drawTextBlock(ctx, data.slides[0]?.body || data.summary, x + 36, cardY + 106, w - 72, {
-          size: 32, min: 24, maxLines: Math.max(4, Math.floor((cardH - 140) / 48)), color: s.ink, font: s.font, weight: 400, lineHeight: 1.48
-        });
+      ctx.fillStyle = s.accent;
+      ctx.fillRect(0, 0, 16, H);
+
+      const kickerR = drawKickerBadgeTop(ctx, data.kicker, SAFE_L, HEADER_H + 34, tpl, darkMode);
+      const headR = drawBlockTop(ctx, data.headline, SAFE_L, kickerR.bottomY + 22, SAFE_W, {
+        size: 74, min: 40, maxLines: 4, color: ink, font: s.font, lineHeight: 1.15
+      });
+      const sumR = drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 20, SAFE_W - 10, {
+        size: 32, min: 22, maxLines: 3, color: muted, weight: 400, lineHeight: 1.42
+      });
+
+      const areaTop = sumR.bottomY + 26;
+      const areaH = (FOOTER_Y - 22) - areaTop;
+      if (img && areaH >= 240) {
+        drawImageSlot(ctx, img, SAFE_L, areaTop, SAFE_W, areaH, tpl, 16);
+      } else if (areaH >= 150) {
+        const excerpt = (data.slides[0]?.body || data.summary).split(/\n+/)[0].trim();
+        drawFullEditorialCard(ctx, SAFE_L, areaTop, SAFE_W, areaH, 'DISPATCH BRIEF', excerpt, tpl, data, darkMode, ink, muted);
       }
+      return { darkSurface: darkMode, subtleGrid: true };
     },
 
     'split-photo-left'(ctx, tpl, data, img) {
       const s = tpl.style;
-      const v = tpl.variant || 0;
-      const splitW = v % 2 === 0 ? 410 : 440;
-      ctx.fillStyle = s.bg;
-      ctx.fillRect(0, HEADER_H, W, STAGE_H);
-      drawImageSlot(ctx, img, 0, HEADER_H, splitW, STAGE_H, tpl, 0);
-      ctx.fillStyle = s.accent;
-      ctx.fillRect(splitW, HEADER_H, 8, STAGE_H);
+      const darkMode = Boolean(s.dark);
+      const splitW = 410;
+      drawPaperGridBackdrop(ctx, s, darkMode);
 
-      const rightX = splitW + 40;
-      const rightW = W - rightX - 40;
-      drawKickerBadge(ctx, data.kicker, rightX, HEADER_H + 78, tpl);
-      const h = drawTextBlock(ctx, data.headline, rightX, HEADER_H + 158, rightW, { size: 48, min: 32, maxLines: 5, color: s.ink, font: s.font, lineHeight: 1.2 });
-      drawTextBlock(ctx, data.summary, rightX, HEADER_H + 190 + h.height, rightW, { size: 26, min: 20, maxLines: 4, color: s.muted, weight: 400, lineHeight: 1.44 });
-
-      const coverCallout = (data.slides[0]?.body || '').split(/\n+/)[1] || data.slides[1]?.body || data.slides[0]?.body || data.meta;
-      const calloutY = FOOTER_Y - 236;
-      drawElevatedCard(ctx, rightX, calloutY, rightW, 212, s.radius + 6, s, 'left');
+      drawImageSlot(ctx, img, 0, 0, splitW, H, tpl, 0);
+      drawGradient(ctx, 0, 0, splitW, H, [
+        [0, 'rgba(8,10,14,0.56)'],
+        [0.2, 'rgba(8,10,14,0.08)'],
+        [0.8, 'rgba(8,10,14,0.08)'],
+        [1, 'rgba(8,10,14,0.6)']
+      ]);
       ctx.fillStyle = s.accent;
-      ctx.font = '700 14px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText('KEY HIGHLIGHT', rightX + 28, calloutY + 44);
-      drawTextBlock(ctx, coverCallout, rightX + 28, calloutY + 86, rightW - 52, { size: 22, min: 18, maxLines: 3, color: s.ink, weight: 500, lineHeight: 1.38 });
+      ctx.fillRect(splitW, 0, 8, H);
+
+      const rightX = splitW + 44;
+      const rightW = W - rightX - SAFE_R;
+      const ink = darkMode ? '#ffffff' : s.ink;
+      const muted = darkMode ? 'rgba(255,255,255,0.82)' : s.muted;
+
+      const kickerR = drawKickerBadgeTop(ctx, data.kicker, rightX, HEADER_H + 34, tpl, darkMode);
+      const headR = drawBlockTop(ctx, data.headline, rightX, kickerR.bottomY + 22, rightW, {
+        size: 62, min: 34, maxLines: 5, color: ink, font: s.font, lineHeight: 1.18
+      });
+      const sumR = drawBlockTop(ctx, data.summary, rightX, headR.bottomY + 20, rightW, {
+        size: 29, min: 21, maxLines: 4, color: muted, weight: 400, lineHeight: 1.42
+      });
+
+      const areaTop = sumR.bottomY + 26;
+      const areaH = (FOOTER_Y - 22) - areaTop;
+      const coverCallout = (data.slides[0]?.body || '').split(/\n+/)[1] || data.slides[0]?.body || data.summary;
+      if (coverCallout && areaH >= 150) {
+        drawFullEditorialCard(ctx, rightX, areaTop, rightW, areaH, 'KEY TAKEAWAY', coverCallout, tpl, data, darkMode, ink, muted);
+      }
+      return { darkSurface: darkMode, darkHeaderLeft: true, darkFooter: !darkMode };
     },
 
     'public-service-card'(ctx, tpl, data, img) {
       const s = tpl.style;
-      const v = tpl.variant || 0;
-      ctx.fillStyle = s.bg;
-      ctx.fillRect(0, HEADER_H, W, STAGE_H);
-      drawStageBorder(ctx, s, true);
+      const darkMode = Boolean(s.dark);
+      drawPaperGridBackdrop(ctx, s, darkMode);
+      const ink = darkMode ? '#ffffff' : s.ink;
+      const muted = darkMode ? 'rgba(255,255,255,0.8)' : s.muted;
 
-      if (v % 3 === 1) {
-        drawImageSlot(ctx, img, 52, HEADER_H + 28, 976, 390, tpl, s.radius + 4);
-        drawKickerBadge(ctx, data.kicker, 52, HEADER_H + 480, tpl);
-        const h = drawTextBlock(ctx, data.headline, 52, HEADER_H + 552, 976, { size: 52, min: 34, maxLines: 3, color: s.ink, font: s.font });
-        drawTextBlock(ctx, data.summary, 52, HEADER_H + 578 + h.height, 960, { size: 26, min: 20, maxLines: 2, color: s.muted, weight: 400, lineHeight: 1.42 });
+      const banY = HEADER_H + 22;
+      roundedRect(ctx, SAFE_L, banY, SAFE_W, 84, 14, s.accent);
+      ctx.fillStyle = s.accentInk;
+      ctx.font = '800 14px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText('PUBLIC UTILITY BRIEFING', SAFE_L + 28, banY + 32);
+      ctx.font = '700 20px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(`${clampText(data.kicker, LIMITS.kicker).toUpperCase()}  ·  ${data.source}`, SAFE_L + 28, banY + 64, SAFE_W - 56);
 
-        const cardY = HEADER_H + 920;
-        const cardH = (FOOTER_Y - 24) - cardY;
-        drawElevatedCard(ctx, 52, cardY, 474, cardH, s.radius + 6, s, 'top');
-        ctx.fillStyle = s.accent;
-        ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText('KEY HIGHLIGHT', 80, cardY + 48);
-        drawTextBlock(ctx, data.slides[0]?.body || data.summary, 80, cardY + 94, 418, { size: 24, min: 18, maxLines: 5, color: s.ink, weight: 500, lineHeight: 1.38 });
+      const headR = drawBlockTop(ctx, data.headline, SAFE_L, banY + 106, SAFE_W, {
+        size: 70, min: 38, maxLines: 3, color: ink, font: s.font, lineHeight: 1.15
+      });
+      const sumR = drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 18, SAFE_W - 10, {
+        size: 31, min: 21, maxLines: 3, color: muted, weight: 400, lineHeight: 1.42
+      });
 
-        drawElevatedCard(ctx, 554, cardY, 474, cardH, s.radius + 6, s, 'top');
-        ctx.fillStyle = s.accent;
-        ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText('REPORTED BY', 582, cardY + 48);
-        drawTextBlock(ctx, `${data.source} · ${data.meta}`, 582, cardY + 94, 418, { size: 25, min: 19, maxLines: 4, color: s.ink, weight: 600, lineHeight: 1.4 });
-      } else if (v % 3 === 2) {
-        roundedRect(ctx, 52, HEADER_H + 28, 976, 92, s.radius + 4, s.accent);
-        ctx.fillStyle = s.accentInk;
-        ctx.font = '700 14px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText('PUBLIC BRIEFING', 82, HEADER_H + 64);
-        ctx.font = '600 20px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText(`${data.kicker.toUpperCase()}  ·  ${data.source}`, 82, HEADER_H + 98, 916);
-
-        const h = drawTextBlock(ctx, data.headline, 52, HEADER_H + 188, 976, { size: 54, min: 36, maxLines: 3, color: s.ink, font: s.font });
-        const sumY = HEADER_H + 216 + h.height;
-        const sum = drawTextBlock(ctx, data.summary, 52, sumY, 960, { size: 26, min: 20, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.44 });
-        const imgTop = Math.min(HEADER_H + 560, Math.max(HEADER_H + 430, sumY + sum.height + 28));
-        drawImageSlot(ctx, img, 52, imgTop, 976, (FOOTER_Y - 24) - imgTop, tpl, s.radius + 6);
-      } else {
-        drawKickerBadge(ctx, data.kicker, 52, HEADER_H + 66, tpl);
-        const h = drawTextBlock(ctx, data.headline, 52, HEADER_H + 142, 976, { size: 54, min: 36, maxLines: 3, color: s.ink, font: s.font });
-        drawTextBlock(ctx, data.summary, 52, HEADER_H + 170 + h.height, 960, { size: 26, min: 20, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.44 });
-
-        const stripY = HEADER_H + 476;
-        drawElevatedCard(ctx, 52, stripY, 976, 130, s.radius + 4, s, 'left');
-        ctx.fillStyle = s.accent;
-        ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText('KEY TAKEAWAY', 88, stripY + 42);
-        drawTextBlock(ctx, data.slides[0]?.body || data.summary, 88, stripY + 78, 904, {
-          size: 23, min: 18, maxLines: 2, color: s.ink, weight: 600, lineHeight: 1.28
-        });
-
-        drawImageSlot(ctx, img, 52, stripY + 154, 976, (FOOTER_Y - 24) - (stripY + 154), tpl, s.radius + 4);
+      const areaTop = sumR.bottomY + 24;
+      const areaH = (FOOTER_Y - 22) - areaTop;
+      if (img && areaH >= 240) {
+        drawImageSlot(ctx, img, SAFE_L, areaTop, SAFE_W, areaH, tpl, 16);
+      } else if (areaH >= 150) {
+        const keyBody = (data.slides[0]?.body || data.summary).split(/\n+/)[0].trim();
+        drawFullEditorialCard(ctx, SAFE_L, areaTop, SAFE_W, areaH, 'CITIZEN SUMMARY', keyBody, tpl, data, darkMode, ink, muted);
       }
+      return { darkSurface: darkMode, subtleGrid: true };
     },
 
     'data-explainer-blocks'(ctx, tpl, data, img) {
       const s = tpl.style;
-      const v = tpl.variant || 0;
-      ctx.fillStyle = s.bg;
-      ctx.fillRect(0, HEADER_H, W, STAGE_H);
-      drawStageBorder(ctx, s, true);
+      const darkMode = s.dark !== false;
+      drawPaperGridBackdrop(ctx, s, darkMode);
+      const ink = darkMode ? '#ffffff' : s.ink;
+      const muted = darkMode ? 'rgba(255,255,255,0.82)' : s.muted;
 
-      if (v % 3 === 2) {
-        drawKickerBadge(ctx, data.kicker, 52, HEADER_H + 66, tpl);
-        const h = drawTextBlock(ctx, data.headline, 52, HEADER_H + 140, 976, { size: 54, min: 36, maxLines: 3, color: s.ink, font: s.font });
-        drawTextBlock(ctx, data.summary, 52, HEADER_H + 168 + h.height, 960, { size: 26, min: 20, maxLines: 2, color: s.muted, weight: 400, lineHeight: 1.42 });
+      const kickerR = drawKickerBadgeTop(ctx, data.kicker, SAFE_L, HEADER_H + 28, tpl, darkMode);
+      const headR = drawBlockTop(ctx, data.headline, SAFE_L, kickerR.bottomY + 18, SAFE_W, {
+        size: 66, min: 38, maxLines: 3, color: ink, font: s.font, lineHeight: 1.15
+      });
+      const sumR = drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 16, SAFE_W - 10, {
+        size: 30, min: 21, maxLines: 2, color: muted, weight: 400, lineHeight: 1.4
+      });
 
-        const kpiY = HEADER_H + 444;
-        roundedRect(ctx, 52, kpiY, 976, 214, s.radius + 6, s.accent);
-        ctx.fillStyle = s.accentInk;
-        ctx.font = '700 16px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText(data.statLabel, 84, kpiY + 48, 360);
-        drawFittedMetric(ctx, data.statValue, 84, kpiY + 164, 360, {
-          maxSize: 108, minSize: 48, font: s.font, weight: 700, color: s.accentInk
-        });
-        ctx.fillStyle = 'rgba(255,255,255,0.22)';
-        ctx.fillRect(468, kpiY + 30, 2, 154);
-        drawTextBlock(ctx, data.slides[0]?.body || data.summary, 500, kpiY + 60, 496, {
-          size: 25, min: 19, maxLines: 4, color: s.accentInk, weight: 500, lineHeight: 1.38
-        });
+      const kpiY = sumR.bottomY + 24;
+      const kpiH = 208;
+      roundedRect(ctx, SAFE_L, kpiY, SAFE_W, kpiH, 16, s.accent);
+      ctx.fillStyle = s.accentInk;
+      ctx.font = '800 15px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(data.statLabel, SAFE_L + 32, kpiY + 46, 330);
+      drawFittedMetric(ctx, data.statValue, SAFE_L + 32, kpiY + 158, 330, {
+        maxSize: 108, minSize: 50, font: s.font, weight: 700, color: s.accentInk
+      });
+      ctx.fillStyle = hexToRgba(s.accentInk, 0.25);
+      ctx.fillRect(SAFE_L + 390, kpiY + 28, 2, 152);
+      drawBlockTop(ctx, (data.slides[0]?.body || data.summary).split(/\n+/)[0], SAFE_L + 422, kpiY + 34, SAFE_W - 454, {
+        size: 27, min: 19, maxLines: 4, maxHeight: kpiH - 52, color: s.accentInk, weight: 500, lineHeight: 1.38
+      });
 
-        drawImageSlot(ctx, img, 52, kpiY + 242, 976, (FOOTER_Y - 24) - (kpiY + 242), tpl, s.radius + 4);
-      } else {
-        drawImageSlot(ctx, img, 52, HEADER_H + 28, 976, 360, tpl, s.radius + 4);
-        drawKickerBadge(ctx, data.kicker, 52, HEADER_H + 448, tpl);
-        const h = drawTextBlock(ctx, data.headline, 52, HEADER_H + 518, 976, { size: 54, min: 36, maxLines: 3, color: s.ink, font: s.font });
-        drawTextBlock(ctx, data.summary, 52, HEADER_H + 544 + h.height, 960, { size: 26, min: 20, maxLines: 2, color: s.muted, weight: 400, lineHeight: 1.42 });
-
-        const boxY = HEADER_H + 850;
-        const boxH = (FOOTER_Y - 24) - boxY;
-        const kpiX = v % 3 === 1 ? 554 : 52;
-        const expX = v % 3 === 1 ? 52 : 554;
-
-        roundedRect(ctx, kpiX, boxY, 474, boxH, s.radius + 6, s.accent);
-        ctx.fillStyle = s.accentInk;
-        ctx.font = '700 16px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText(data.statLabel, kpiX + 30, boxY + 52, 414);
-        drawFittedMetric(ctx, data.statValue, kpiX + 30, boxY + 206, 414, {
-          maxSize: 112, minSize: 48, font: s.font, weight: 700, color: s.accentInk
-        });
-        ctx.fillStyle = s.accentInk;
-        ctx.font = '500 18px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText(data.meta, kpiX + 30, boxY + boxH - 42, 414);
-
-        drawElevatedCard(ctx, expX, boxY, 474, boxH, s.radius + 6, s, 'top');
-        ctx.fillStyle = s.accent;
-        ctx.font = '700 16px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText('KEY EXPLAINER', expX + 30, boxY + 52);
-        drawTextBlock(ctx, data.slides[0]?.body || data.summary, expX + 30, boxY + 106, 414, { size: 26, min: 19, maxLines: 5, color: s.ink, weight: 500, lineHeight: 1.4 });
+      const areaTop = kpiY + kpiH + 22;
+      const areaH = (FOOTER_Y - 22) - areaTop;
+      if (img && areaH >= 180) {
+        drawImageSlot(ctx, img, SAFE_L, areaTop, SAFE_W, areaH, tpl, 16);
+      } else if (areaH >= 140) {
+        const secondaryText = (data.slides[1]?.body || data.slides[0]?.body || data.summary).trim();
+        drawFullEditorialCard(ctx, SAFE_L, areaTop, SAFE_W, areaH, 'DATA BREAKDOWN', secondaryText, tpl, data, darkMode, ink, muted);
       }
+      return { darkSurface: darkMode, subtleGrid: true };
     },
 
     'framed-photo-panel'(ctx, tpl, data, img) {
       const s = tpl.style;
-      const v = tpl.variant || 0;
-      ctx.fillStyle = v % 2 === 0 ? s.accent : (s.dark ? '#111418' : '#222522');
-      ctx.fillRect(0, HEADER_H, W, STAGE_H);
-      roundedRect(ctx, 32, HEADER_H + 22, W - 64, STAGE_H - 44, s.radius + 8, s.surface);
-      drawImageSlot(ctx, img, 56, HEADER_H + 46, W - 112, 520, tpl, s.radius + 2);
-      const panelTop = HEADER_H + 590;
-      const panelH = (FOOTER_Y - 46) - panelTop;
-      roundedRect(ctx, 56, panelTop, W - 112, panelH, s.radius + 2, s.bg, s.line, 1.5);
-      drawKickerBadge(ctx, data.kicker, 88, panelTop + 70, tpl);
-      const h = drawTextBlock(ctx, data.headline, 88, panelTop + 148, W - 176, { size: 52, min: 34, maxLines: 4, color: s.ink, font: s.font });
-      drawTextBlock(ctx, data.summary, 88, panelTop + 178 + h.height, W - 176, { size: 26, min: 20, maxLines: 3, color: s.muted, weight: 400, lineHeight: 1.44 });
+      const darkMode = s.dark !== false;
+      drawPaperGridBackdrop(ctx, s, darkMode);
+      const ink = darkMode ? '#ffffff' : s.ink;
+      const muted = darkMode ? 'rgba(255,255,255,0.82)' : s.muted;
+
+      const headM = measureBlockTop(ctx, data.headline, SAFE_W, { size: 68, min: 38, maxLines: 3, font: s.font, lineHeight: 1.16 });
+      const sumM = measureBlockTop(ctx, data.summary, SAFE_W - 10, { size: 32, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
+      const textNeed = 26 + 40 + 20 + headM.totalHeight + 18 + sumM.totalHeight + 24;
+      const photoY = HEADER_H + 22;
+      const photoH = Math.max(440, FOOTER_Y - photoY - textNeed);
+
+      drawImageSlot(ctx, img, SAFE_L, photoY, SAFE_W, photoH, tpl, 16);
+      roundedRect(ctx, SAFE_L, photoY, SAFE_W, photoH, 16, null, hexToRgba(s.accent, 0.45), 2);
+
+      const panelTop = photoY + photoH + 22;
+      ctx.fillStyle = s.accent;
+      ctx.fillRect(SAFE_L, panelTop, 74, 5);
+      const kickerR = drawKickerBadgeTop(ctx, data.kicker, SAFE_L, panelTop + 14, tpl, darkMode);
+      const headR = drawBlockTop(ctx, data.headline, SAFE_L, kickerR.bottomY + 18, SAFE_W, {
+        size: headM.size, min: 38, maxLines: 3, color: ink, font: s.font, lineHeight: 1.16
+      });
+      drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 18, SAFE_W - 10, {
+        size: sumM.size, min: 22, maxLines: 3, color: muted, weight: 400, lineHeight: 1.42
+      });
+      return { darkSurface: darkMode, subtleGrid: true };
     },
 
     'sports-score-cover'(ctx, tpl, data, img) {
       const s = tpl.style;
-      const v = tpl.variant || 0;
-      const headL = measureTextBlock(ctx, data.headline, 976, { size: 58, min: 40, maxLines: 3, font: s.font });
-      const sumL = measureTextBlock(ctx, data.summary, 940, { size: 28, min: 21, maxLines: 3, weight: 400, lineHeight: 1.42 });
-      const sumY = (FOOTER_Y - 42) - sumL.height + sumL.size * 0.85;
-      const headY = sumY - 26 - headL.height + headL.size * 0.85;
-      const kickerY = headY - 58;
+      const headM = measureBlockTop(ctx, data.headline, SAFE_W, { size: 72, min: 40, maxLines: 3, font: s.font, lineHeight: 1.16 });
+      const sumM = measureBlockTop(ctx, data.summary, SAFE_W - 16, { size: 32, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
 
-      drawImageSlot(ctx, img, 0, HEADER_H, W, STAGE_H, tpl, 0);
-      const gradTopRatio = Math.max(0.24, (kickerY - 140 - HEADER_H) / STAGE_H);
-      drawGradient(ctx, 0, HEADER_H, W, STAGE_H, [
-        [0, 'rgba(6,16,12,0.14)'],
-        [gradTopRatio, 'rgba(6,16,12,0.16)'],
-        [Math.min(0.84, gradTopRatio + 0.26), 'rgba(6,16,12,0.86)'],
-        [1, 'rgba(6,16,12,0.97)']
+      const sumTop = (FOOTER_Y - 26) - sumM.totalHeight;
+      const headTop = sumTop - 22 - headM.totalHeight;
+      const kickerTop = headTop - 58;
+      const scoreY = kickerTop - 78;
+
+      drawImageSlot(ctx, img, 0, 0, W, H, tpl, 0);
+      const gradTopRatio = Math.max(0.24, (scoreY - 170) / H);
+      drawGradient(ctx, 0, 0, W, H, [
+        [0, 'rgba(6,16,12,0.58)'],
+        [0.16, 'rgba(6,16,12,0.12)'],
+        [gradTopRatio, 'rgba(6,16,12,0.24)'],
+        [Math.min(0.78, gradTopRatio + 0.25), 'rgba(6,16,12,0.9)'],
+        [1, 'rgba(6,16,12,0.98)']
       ]);
 
-      const scoreY = v % 2 === 0 ? kickerY - 108 : HEADER_H + 34;
-      ctx.font = '700 22px "Plus Jakarta Sans", Arial, sans-serif';
-      const scorePillW = Math.max(240, Math.min(976, ctx.measureText(data.score).width + 52));
-      roundedRect(ctx, 52, scoreY, scorePillW, 64, 8, s.accent);
+      ctx.font = '800 22px "Plus Jakarta Sans", Arial, sans-serif';
+      const scorePillW = Math.max(250, Math.min(SAFE_W, ctx.measureText(data.score).width + 54));
+      roundedRect(ctx, SAFE_L, scoreY, scorePillW, 60, 10, s.accent);
       ctx.fillStyle = s.accentInk;
-      ctx.fillText(data.score, 78, scoreY + 41, scorePillW - 50);
+      ctx.fillText(data.score, SAFE_L + 27, scoreY + 39, scorePillW - 54);
 
-      drawKickerBadge(ctx, data.kicker, 52, kickerY, tpl, true);
-      drawTextBlock(ctx, data.headline, 52, headY, 976, { size: 58, min: 40, maxLines: 3, color: '#ffffff', font: s.font, shadow: true });
-      drawTextBlock(ctx, data.summary, 52, sumY, 940, { size: 28, min: 21, maxLines: 3, color: 'rgba(255,255,255,0.9)', weight: 400, lineHeight: 1.42, shadow: true });
+      const kickerR = drawKickerBadgeTop(ctx, data.kicker, SAFE_L, kickerTop, tpl, true);
+      const headR = drawBlockTop(ctx, data.headline, SAFE_L, Math.max(headTop, kickerR.bottomY + 18), SAFE_W, {
+        size: headM.size, min: 40, maxLines: 3, color: '#ffffff', font: s.font, shadow: true, lineHeight: 1.16
+      });
+      drawBlockTop(ctx, data.summary, SAFE_L, Math.max(sumTop, headR.bottomY + 18), SAFE_W - 16, {
+        size: sumM.size, min: 22, maxLines: 3, color: 'rgba(255,255,255,0.92)', weight: 400, lineHeight: 1.42, shadow: true
+      });
+      return { darkSurface: true };
     }
   };
 
   function renderCarouselSlide(ctx, tpl, data, slide, slideIdx, totalSlides, slideImg) {
     const s = tpl.style;
     const badgeText = `${String(slideIdx + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
-
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(0, HEADER_H, W, STAGE_H);
-    ctx.clip();
+    let chromeOpts = { darkSurface: Boolean(s.dark), subtleGrid: true };
 
     if (slideIdx === 0) {
-      ctx.fillStyle = FIXED_CHROME.bg;
-      ctx.fillRect(0, HEADER_H, W, STAGE_H);
-
-      const coverPadLeft = 74;
-      const coverPadRight = 54;
-      const coverScale = (W - coverPadLeft - coverPadRight) / W;
-      const frameW = W * coverScale;
-      const frameH = STAGE_H * coverScale;
-      const frameX = coverPadLeft;
-      const frameY = HEADER_H + (STAGE_H - frameH) / 2;
-      const frameRadius = 16;
-
-      ctx.save();
-      ctx.shadowColor = 'rgba(20, 24, 20, 0.08)';
-      ctx.shadowBlur = 20;
-      ctx.shadowOffsetY = 6;
-      roundedRect(ctx, frameX, frameY, frameW, frameH, frameRadius, FIXED_CHROME.bg);
-      ctx.restore();
-
-      ctx.save();
-      ctx.beginPath();
-      if (typeof ctx.roundRect === 'function') {
-        ctx.roundRect(frameX, frameY, frameW, frameH, frameRadius);
-      } else {
-        ctx.rect(frameX, frameY, frameW, frameH);
-      }
-      ctx.clip();
-      ctx.translate(frameX, frameY - HEADER_H * coverScale);
-      ctx.scale(coverScale, coverScale);
       const engine = POSTURES[tpl.posture] || POSTURES['photo-above-panel'];
-      engine(ctx, tpl, data, slideImg);
-      ctx.restore();
-
-      roundedRect(ctx, frameX, frameY, frameW, frameH, frameRadius, null, FIXED_CHROME.rule, 1.5);
-    } else {
-      ctx.fillStyle = s.bg;
-      ctx.fillRect(0, HEADER_H, W, STAGE_H);
-      if (tpl.posture === 'side-accent-report') {
-        const rightSide = (tpl.variant || 0) % 2 === 1;
-        ctx.fillStyle = s.accent;
-        ctx.fillRect(rightSide ? W - 18 : 0, HEADER_H, 18, STAGE_H);
-      } else if (tpl.posture === 'framed-photo-panel') {
-        ctx.fillStyle = s.accent;
-        ctx.fillRect(0, HEADER_H, W, STAGE_H);
-        roundedRect(ctx, 44, HEADER_H + 34, W - 88, STAGE_H - 68, s.radius + 8, s.bg);
-      } else {
-        drawStageBorder(ctx, s, false);
-      }
-
-      const padX = tpl.posture === 'framed-photo-panel' ? 60 : 52;
-      const cw = W - padX * 2;
-      const hasSlideImage = Boolean(slideImg) && !slide.textOnly;
-      const isLastSlide = slideIdx === totalSlides - 1;
-
-      const availTop = HEADER_H + 26;
-      const availBottom = FOOTER_Y - 18;
-      const availH = availBottom - availTop; // ~1194px full-width mobile reading stage
-
-      if (slide.type === 'quote') {
-        const qText = slide.body || 'Quote text goes here.';
-        const capText = slide.caption || data.source;
-        const innerX = padX + 32;
-        const innerW = cw - 64;
-
-        if (hasSlideImage) {
-          const photoH = 380;
-          drawImageSlot(ctx, slideImg, padX, availTop, cw, photoH, tpl, s.radius + 6);
-          const cardY = availTop + photoH + 24;
-          const cardH = availH - photoH - 24;
-          drawElevatedCard(ctx, padX, cardY, cw, cardH, s.radius + 8, s, 'left');
-
-          const qL = measureTextBlock(ctx, qText, innerW, { size: 46, min: 30, maxLines: 8, maxHeight: cardH - 180, font: 'serif', lineHeight: 1.38 });
-          const textY = cardY + Math.max(96, Math.round((cardH - qL.height - 96) * 0.48)) + Math.round(qL.size * 0.72);
-          drawTextBlock(ctx, qText, innerX, textY, innerW, { size: 46, min: 30, maxLines: 8, maxHeight: cardH - 180, color: s.ink, font: 'serif', lineHeight: 1.38 });
-          ctx.fillStyle = s.accent;
-          ctx.fillRect(innerX, textY + qL.height + 20, 84, 5);
-          ctx.font = '700 20px "Plus Jakarta Sans", Arial, sans-serif';
-          ctx.fillStyle = s.muted;
-          ctx.fillText(capText, innerX, textY + qL.height + 64, innerW);
-        } else {
-          drawElevatedCard(ctx, padX, availTop, cw, availH, s.radius + 8, s, 'left');
-          const qL = measureTextBlock(ctx, qText, innerW, { size: 54, min: 34, maxLines: 10, maxHeight: availH - 210, font: 'serif', lineHeight: 1.38 });
-          const qStartY = availTop + Math.max(110, Math.round((availH - qL.height - 120) * 0.44)) + Math.round(qL.size * 0.72);
-          drawTextBlock(ctx, qText, innerX, qStartY, innerW, { size: 54, min: 34, maxLines: 10, maxHeight: availH - 210, color: s.ink, font: 'serif', lineHeight: 1.38 });
-          ctx.fillStyle = s.accent;
-          ctx.fillRect(innerX, qStartY + qL.height + 24, 88, 5);
-          ctx.font = '700 21px "Plus Jakarta Sans", Arial, sans-serif';
-          ctx.fillStyle = s.muted;
-          ctx.fillText(capText, innerX, qStartY + qL.height + 70, innerW);
-        }
-      } else if (slide.type === 'stat') {
-        const innerX = padX + 36;
-        const innerW = cw - 72;
-        const bodyText = slide.body || 'Context explaining this number.';
-
-        const photoH = hasSlideImage ? 300 : 0;
-        const heroH = hasSlideImage ? 310 : 410;
-        const descH = availH - heroH - 22 - (hasSlideImage ? photoH + 22 : 0);
-        let curY = availTop;
-
-        if (hasSlideImage) {
-          drawImageSlot(ctx, slideImg, padX, curY, cw, photoH, tpl, s.radius + 6);
-          curY += photoH + 22;
-        }
-        roundedRect(ctx, padX, curY, cw, heroH, s.radius + 10, s.accent);
-        ctx.fillStyle = s.accentInk;
-        ctx.font = '700 17px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(`KEY METRIC  ·  ${data.kicker.toUpperCase()}`, W / 2, curY + Math.round(heroH * 0.25));
-        ctx.textAlign = 'left';
-        drawFittedMetric(ctx, slide.metric || '00%', W / 2, curY + Math.round(heroH * 0.70), cw - 80, {
-          maxSize: 168, minSize: 64, font: s.font, weight: 700, color: s.accentInk, align: 'center'
-        });
-
-        const descY = curY + heroH + 22;
-        drawElevatedCard(ctx, padX, descY, cw, descH, s.radius + 8, s, 'left');
-        ctx.fillStyle = s.accent;
-        ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText('WHAT IT MEANS', innerX, descY + 50);
-        const textSpaceH = descH - 110;
-        const bL = measureTextBlock(ctx, bodyText, innerW, { size: 42, min: 28, maxLines: 10, maxHeight: textSpaceH, font: s.font, lineHeight: 1.46 });
-        const textStartY = descY + 78 + Math.max(8, Math.round((textSpaceH - bL.height) * 0.35)) + Math.round(bL.size * 0.72);
-        drawTextBlock(ctx, bodyText, innerX, textStartY, innerW, { size: 42, min: 28, maxLines: 10, maxHeight: textSpaceH, color: s.ink, font: s.font, lineHeight: 1.46 });
-      } else if (slide.type === 'photo') {
-        const capBody = slide.body || 'Observation for this slide.';
-        if (slide.textOnly || !slideImg) {
-          drawElevatedCard(ctx, padX, availTop, cw, availH, s.radius + 8, s, 'top');
-          const bL = measureTextBlock(ctx, capBody, cw - 72, { size: 48, min: 30, maxLines: 14, maxHeight: availH - 120, font: s.font, weight: 500, lineHeight: 1.48 });
-          const textStartY = availTop + Math.round((availH - bL.height) / 2) + Math.round(bL.size * 0.72);
-          drawTextBlock(ctx, capBody, padX + 36, textStartY, cw - 72, { size: 48, min: 30, maxLines: 14, maxHeight: availH - 120, color: s.ink, font: s.font, weight: 500, lineHeight: 1.48 });
-        } else {
-          const photoH = 580;
-          const cardH = availH - photoH - 24;
-          drawImageSlot(ctx, slideImg, padX, availTop, cw, photoH, tpl, s.radius + 6);
-          const cardY = availTop + photoH + 24;
-          drawElevatedCard(ctx, padX, cardY, cw, cardH, s.radius + 8, s, 'top');
-          const textSpaceH = cardH - 64;
-          const bL = measureTextBlock(ctx, capBody, cw - 72, { size: 40, min: 26, maxLines: 8, maxHeight: textSpaceH, color: s.ink, weight: 500, lineHeight: 1.46 });
-          const textStartY = cardY + Math.round((cardH - bL.height) / 2) + Math.round(bL.size * 0.72);
-          drawTextBlock(ctx, capBody, padX + 36, textStartY, cw - 72, { size: 40, min: 26, maxLines: 8, maxHeight: textSpaceH, color: s.ink, weight: 500, lineHeight: 1.46 });
-        }
-      } else if (slide.type === 'cta') {
-        const innerW = cw - 96;
-        const cTitle = stripSlidePrefix(slide.title) || 'Follow For More';
-        const cBody = slide.body || 'Save this post or follow for verified updates.';
-        const photoH = hasSlideImage ? 360 : 0;
-        const cardY = availTop + (hasSlideImage ? photoH + 22 : 0);
-        const cardH = availH - (hasSlideImage ? photoH + 22 : 0);
-
-        if (hasSlideImage) drawImageSlot(ctx, slideImg, padX, availTop, cw, photoH, tpl, s.radius + 6);
-        roundedRect(ctx, padX, cardY, cw, cardH, s.radius + 10, s.accent);
-
-        const tL = measureTextBlock(ctx, cTitle, innerW, { size: 64, min: 38, maxLines: 3, font: s.font, lineHeight: 1.2 });
-        const bL = measureTextBlock(ctx, cBody, innerW, { size: 34, min: 24, maxLines: 5, weight: 400, lineHeight: 1.46 });
-        const groupH = 72 + tL.height + 28 + bL.height;
-        const groupTop = cardY + Math.max(64, Math.round((cardH - 150 - groupH) * 0.44));
-
-        ctx.fillStyle = s.accentInk;
-        ctx.font = '700 17px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.fillText(data.kicker.toUpperCase(), padX + 48, groupTop);
-        drawTextBlock(ctx, cTitle, padX + 48, groupTop + 66, innerW, { size: 64, min: 38, maxLines: 3, color: s.accentInk, font: s.font, lineHeight: 1.2 });
-        drawTextBlock(ctx, cBody, padX + 48, groupTop + 98 + tL.height, innerW, { size: 34, min: 24, maxLines: 5, color: s.accentInk, weight: 400, lineHeight: 1.46 });
-
-        const btnY = cardY + cardH - 124;
-        roundedRect(ctx, padX + 48, btnY, innerW, 76, 38, s.surface);
-        ctx.fillStyle = s.ink;
-        ctx.font = '700 21px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(slide.caption || data.source, W / 2, btnY + 46, innerW - 48);
-        ctx.textAlign = 'left';
-      } else {
-        // Sample-2 Mobile-First Editorial Reader Canvas (`point` & `full-story`)
-        // Zero extra subheader pills, zero double card padding, zero swipe/dot clutter
-        const bodyText = slide.body || data.summary;
-        let contentStartY = availTop + 14;
-        if (hasSlideImage) {
-          const photoH = 360;
-          drawImageSlot(ctx, slideImg, padX, availTop, cw, photoH, tpl, s.radius + 6);
-          contentStartY = availTop + photoH + 42;
-        }
-
-        const maxBodyH = (availBottom - 16) - contentStartY;
-        const paras = String(bodyText || '').split(/\n+/).map(p => p.trim()).filter(Boolean);
-
-        if (paras.length >= 2 && !hasSlideImage) {
-          const leadText = paras[0];
-          const restText = paras.slice(1).join('\n\n');
-          const leadTextX = padX + 24;
-          const leadTextW = cw - 28;
-          const totalCharLen = bodyText.length;
-          const baseSize = totalCharLen <= 520 ? 40 : (totalCharLen <= 740 ? 36 : 32);
-
-          const leadL = measureTextBlock(ctx, leadText, leadTextW, {
-            size: Math.min(42, baseSize + 2), min: 24, maxLines: 12, maxHeight: Math.round(maxBodyH * 0.50), font: s.font, weight: 700, lineHeight: 1.46
-          });
-          const restMaxH = Math.max(140, maxBodyH - leadL.height - 38);
-          const restL = measureTextBlock(ctx, restText, cw, {
-            size: baseSize, min: 24, maxLines: 22, maxHeight: restMaxH, font: s.font, weight: 400, lineHeight: 1.52, paraGapRatio: 0.44
-          });
-
-          const totalContentH = leadL.height + 36 + restL.height;
-          const extraSpace = Math.max(0, maxBodyH - totalContentH);
-          const leadY = contentStartY + (extraSpace > 80 ? Math.round(extraSpace * 0.36) : 0) + Math.round(leadL.size * 0.72);
-
-          ctx.fillStyle = s.accent;
-          ctx.fillRect(padX, leadY - Math.round(leadL.size * 0.72), 6, Math.max(36, leadL.height));
-          drawTextBlock(ctx, leadText, leadTextX, leadY, leadTextW, {
-            size: Math.min(42, baseSize + 2), min: 24, maxLines: 12, maxHeight: Math.round(maxBodyH * 0.50), color: s.ink, font: s.font, weight: 700, lineHeight: 1.46
-          });
-
-          const restStartY = leadY + leadL.height + 36;
-          drawTextBlock(ctx, restText, padX, restStartY, cw, {
-            size: baseSize, min: 24, maxLines: 22, maxHeight: restMaxH, color: s.ink, font: s.font, weight: 400, lineHeight: 1.52, paraGapRatio: 0.44
-          });
-        } else {
-          const totalCharLen = bodyText.length;
-          const startSize = hasSlideImage ? (totalCharLen <= 520 ? 36 : 32) : (totalCharLen <= 520 ? 42 : 36);
-          const bL = measureTextBlock(ctx, bodyText, cw - 28, {
-            size: startSize, min: 24, maxLines: 26, maxHeight: maxBodyH, font: s.font, weight: 400, lineHeight: 1.5, paraGapRatio: 0.44
-          });
-          const extraRoom = Math.max(0, maxBodyH - bL.height);
-          const bodyY = contentStartY + (extraRoom > 80 ? Math.round(extraRoom * 0.35) : 0) + Math.round(bL.size * 0.72);
-          ctx.fillStyle = hexToRgba(s.accent, 0.45);
-          ctx.fillRect(padX, bodyY - Math.round(bL.size * 0.72), 5, Math.min(bL.height, 260));
-          drawTextBlock(ctx, bodyText, padX + 26, bodyY, cw - 28, {
-            size: startSize, min: 24, maxLines: 26, maxHeight: maxBodyH, color: s.ink, font: s.font, weight: 400, lineHeight: 1.5, paraGapRatio: 0.44
-          });
-        }
-      }
+      chromeOpts = engine(ctx, tpl, data, slideImg) || chromeOpts;
+      drawIntegratedChrome(ctx, tpl, data, badgeText, chromeOpts);
+      return;
     }
+
+    // Magazine-Grade Reading Slides (Slide 2+) — auto-maximized typography filling stage cleanly
+    const darkReading = Boolean(s.dark || ['dark-masthead-photo', 'framed-photo-panel', 'data-explainer-blocks'].includes(tpl.posture) || (tpl.variant || 0) % 2 === 1);
+    drawPaperGridBackdrop(ctx, s, darkReading);
+
+    const ink = darkReading ? '#ffffff' : (s.ink || '#161816');
+    const muted = darkReading ? 'rgba(255,255,255,0.78)' : (s.muted || '#5a5e57');
+    const cardSurface = darkReading ? (s.surface || 'rgba(255,255,255,0.06)') : (s.surface || '#ffffff');
+    const cardBorder = darkReading ? (s.line || 'rgba(255,255,255,0.14)') : (s.line || '#e2ddd1');
+
+    // Oversized subtle slide numeral watermark (top right editorial texture)
+    ctx.save();
+    ctx.font = fontStack('serif', 700, 220);
+    ctx.fillStyle = darkReading ? 'rgba(255,255,255,0.045)' : 'rgba(20,24,20,0.045)';
+    ctx.textAlign = 'right';
+    ctx.fillText(String(slideIdx + 1).padStart(2, '0'), W - SAFE_R + 10, 254);
     ctx.restore();
 
-    // Thin Top Watermark & Thin Bottom Source always painted cleanly on top
-    drawFixedHeader(ctx, tpl, data, badgeText);
-    drawFixedFooter(ctx, data, slideIdx === totalSlides - 1 ? data.source : data.cta, slideIdx === totalSlides - 1);
+    const hasSlideImage = Boolean(slideImg) && !slide.textOnly;
+    const availTop = HEADER_H + 30;
+    const availBottom = FOOTER_Y - 22;
+    const availH = availBottom - availTop;
+
+    if (slide.type === 'quote') {
+      const qText = slide.body || 'Quote text goes here.';
+      const capText = slide.caption || data.source;
+      const qMaxW = SAFE_W - 68;
+      let startY = availTop + 16;
+      if (hasSlideImage) {
+        drawImageSlot(ctx, slideImg, SAFE_L, availTop, SAFE_W, 400, tpl, 16);
+        startY = availTop + 428;
+      }
+      const spaceH = availBottom - startY;
+      const qL = measureBlockTop(ctx, qText, qMaxW, { size: 58, min: 32, maxLines: 10, maxHeight: spaceH - 160, font: 'serif', lineHeight: 1.38 });
+      const cardH = spaceH;
+
+      roundedRect(ctx, SAFE_L, startY, SAFE_W, cardH, 16, cardSurface, cardBorder, 1.5);
+      ctx.fillStyle = s.accent;
+      ctx.fillRect(SAFE_L, startY + 28, 7, cardH - 56);
+      ctx.font = fontStack('serif', 700, 88);
+      ctx.fillText('“', SAFE_L + 36, startY + 86);
+
+      const qSlack = Math.max(0, (cardH - 170) - qL.totalHeight);
+      const qTop = startY + 98 + Math.round(qSlack * 0.42);
+      drawBlockTop(ctx, qText, SAFE_L + 36, qTop, qMaxW, {
+        size: qL.size, min: 32, maxLines: 10, maxHeight: spaceH - 160, color: ink, font: 'serif', lineHeight: 1.38
+      });
+      ctx.fillStyle = muted;
+      ctx.font = '700 20px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(`— ${capText}`, SAFE_L + 36, startY + cardH - 36, qMaxW);
+    } else if (slide.type === 'stat') {
+      const bodyText = slide.body || 'Context explaining this number.';
+      const photoH = hasSlideImage ? 320 : 0;
+      let curY = availTop;
+      if (hasSlideImage) {
+        drawImageSlot(ctx, slideImg, SAFE_L, curY, SAFE_W, photoH, tpl, 16);
+        curY += photoH + 26;
+      }
+      const heroH = hasSlideImage ? 320 : 410;
+      roundedRect(ctx, SAFE_L, curY, SAFE_W, heroH, 16, s.accent);
+      ctx.fillStyle = s.accentInk;
+      ctx.font = '800 18px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`KEY METRIC  ·  ${data.kicker.toUpperCase()}`, W / 2, curY + Math.round(heroH * 0.24));
+      ctx.textAlign = 'left';
+      drawFittedMetric(ctx, slide.metric || '00%', W / 2, curY + Math.round(heroH * 0.72), SAFE_W - 80, {
+        maxSize: 176, minSize: 68, font: s.font, weight: 700, color: s.accentInk, align: 'center'
+      });
+
+      const descY = curY + heroH + 24;
+      const descH = availBottom - descY;
+      drawFullEditorialCard(ctx, SAFE_L, descY, SAFE_W, descH, 'WHAT IT MEANS', bodyText, tpl, data, darkReading, ink, muted);
+    } else if (slide.type === 'cta') {
+      const innerW = SAFE_W - 96;
+      const cTitle = stripSlidePrefix(slide.title) || 'Follow For More';
+      const cBody = slide.body || 'Save this post or follow for verified updates.';
+      const cardH = availH;
+      const cardY = availTop;
+      roundedRect(ctx, SAFE_L, cardY, SAFE_W, cardH, 18, s.accent);
+
+      const tM = measureBlockTop(ctx, cTitle, innerW, { size: 74, min: 40, maxLines: 4, font: s.font, lineHeight: 1.18 });
+      const bM = measureBlockTop(ctx, cBody, innerW, { size: 38, min: 26, maxLines: 6, weight: 400, lineHeight: 1.44 });
+      const groupH = 38 + tM.totalHeight + 28 + bM.totalHeight;
+      const groupTop = cardY + Math.max(72, Math.round(((cardH - 140) - groupH) * 0.45));
+
+      ctx.fillStyle = s.accentInk;
+      ctx.font = '800 17px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(data.kicker.toUpperCase(), SAFE_L + 48, groupTop);
+      const tR = drawBlockTop(ctx, cTitle, SAFE_L + 48, groupTop + 26, innerW, {
+        size: tM.size, min: 40, maxLines: 4, color: s.accentInk, font: s.font, lineHeight: 1.18
+      });
+      drawBlockTop(ctx, cBody, SAFE_L + 48, tR.bottomY + 26, innerW, {
+        size: bM.size, min: 26, maxLines: 6, color: s.accentInk, weight: 400, lineHeight: 1.44
+      });
+
+      const btnY = cardY + cardH - 124;
+      roundedRect(ctx, SAFE_L + 48, btnY, innerW, 76, 38, '#ffffff');
+      ctx.fillStyle = '#151817';
+      ctx.font = '800 22px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(slide.caption || data.source, W / 2, btnY + 46, innerW - 48);
+      ctx.textAlign = 'left';
+    } else {
+      // Studio Reading Canvas (`point` & `full-story`) — maximizes font size cleanly to fill frame!
+      const bodyText = slide.body || data.summary;
+      const secLabel = (slide.title || (slideIdx === totalSlides - 1 ? 'FULL STORY' : 'KEY CONTEXT')).toUpperCase();
+      let contentStartY = availTop + 10;
+
+      if (hasSlideImage) {
+        const photoH = 400;
+        drawImageSlot(ctx, slideImg, SAFE_L, availTop, SAFE_W, photoH, tpl, 16);
+        roundedRect(ctx, SAFE_L, availTop, SAFE_W, photoH, 16, null, cardBorder, 1.5);
+        contentStartY = availTop + photoH + 34;
+      }
+
+      ctx.fillStyle = s.accent;
+      ctx.fillRect(SAFE_L, contentStartY, 48, 5);
+      ctx.font = '800 16px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillText(secLabel, SAFE_L + 62, contentStartY + 8);
+      contentStartY += 48;
+
+      const maxBodyH = (availBottom - 16) - contentStartY;
+      const paras = String(bodyText || '').split(/\n+/).map(p => p.trim()).filter(Boolean);
+
+      if (paras.length >= 2 && !hasSlideImage) {
+        const leadText = paras[0];
+        const restText = paras.slice(1).join('\n\n');
+        let bestSize = 26;
+        let bestLead = null;
+        let bestRest = null;
+        const divGap = 52;
+
+        // Dynamically search downward from 54px -> 26px to fill stage maximally with zero bottom overflow
+        for (let trySize = 54; trySize >= 26; trySize -= 2) {
+          const leadM = measureBlockTop(ctx, leadText, SAFE_W - 30, {
+            size: Math.min(58, trySize + 4), min: trySize, maxLines: 12, font: s.font, weight: 700, lineHeight: 1.42
+          });
+          const restM = measureBlockTop(ctx, restText, SAFE_W, {
+            size: trySize, min: trySize, maxLines: 22, font: s.font, weight: 400, lineHeight: 1.48, paraGapRatio: 0.42
+          });
+          bestSize = trySize;
+          bestLead = leadM;
+          bestRest = restM;
+          if (leadM.totalHeight + divGap + restM.totalHeight <= maxBodyH) break;
+        }
+
+        const totalContentH = bestLead.totalHeight + divGap + bestRest.totalHeight;
+        const extraSpace = Math.max(0, maxBodyH - totalContentH);
+        const leadTopY = contentStartY + (extraSpace > 40 ? Math.round(extraSpace * 0.25) : 0);
+
+        ctx.fillStyle = s.accent;
+        ctx.fillRect(SAFE_L, leadTopY + 4, 7, Math.max(44, bestLead.totalHeight - 8));
+        const leadR = drawBlockTop(ctx, leadText, SAFE_L + 28, leadTopY, SAFE_W - 30, {
+          size: Math.min(58, bestSize + 4), min: bestSize, maxLines: 12, maxHeight: bestLead.height + 16, color: ink, font: s.font, weight: 700, lineHeight: 1.42
+        });
+
+        const divY = leadR.bottomY + 18;
+        ctx.fillStyle = darkReading ? 'rgba(255,255,255,0.14)' : 'rgba(20,24,20,0.12)';
+        ctx.fillRect(SAFE_L, divY, SAFE_W, 2);
+
+        const restTopY = divY + 28;
+        const remH = Math.max(120, availBottom - restTopY);
+        drawBlockTop(ctx, restText, SAFE_L, restTopY, SAFE_W, {
+          size: bestSize, min: 24, maxLines: 22, maxHeight: remH, color: darkReading ? 'rgba(255,255,255,0.9)' : '#252824', font: s.font, weight: 400, lineHeight: 1.48, paraGapRatio: 0.42
+        });
+      } else {
+        const bM = measureBlockTop(ctx, bodyText, SAFE_W - 30, {
+          size: hasSlideImage ? 48 : 58, min: 26, maxLines: 24, maxHeight: maxBodyH, font: s.font, weight: 400, lineHeight: 1.48, paraGapRatio: 0.44
+        });
+        const extraRoom = Math.max(0, maxBodyH - bM.totalHeight);
+        const bodyTopY = contentStartY + (extraRoom > 40 ? Math.round(extraRoom * 0.28) : 0);
+        ctx.fillStyle = s.accent;
+        ctx.fillRect(SAFE_L, bodyTopY + 4, 7, Math.min(bM.totalHeight - 8, 320));
+        drawBlockTop(ctx, bodyText, SAFE_L + 28, bodyTopY, SAFE_W - 30, {
+          size: bM.size, min: 26, maxLines: 24, maxHeight: maxBodyH, color: ink, font: s.font, weight: 400, lineHeight: 1.48, paraGapRatio: 0.44
+        });
+      }
+    }
+
+    drawIntegratedChrome(ctx, tpl, data, badgeText, { darkSurface: darkReading, subtleGrid: true });
   }
 
   async function renderToCanvas(canvas, tpl, data, slideIdx, totalSlides, slideObj) {

@@ -56,7 +56,7 @@ async function main() {
   const { MATCHER, TEMPLATES } = await loadBrowserMatcherContext(REPO_ROOT);
 
   console.log('=== EnrootOne Automation & Template Diagnostic ===');
-  console.log(`AI Keys: OpenAI=${process.env.OPENAI_API_KEY ? 'SET' : 'unset'} | Gemini=${process.env.GEMINI_API_KEY ? 'SET' : 'unset'} | Cloudinary=${process.env.CLOUDINARY_CLOUD_NAME ? 'SET' : 'unset'}`);
+  console.log(`Media/Sync: Sheet=${process.env.SHEET_WEBHOOK_URL ? 'WEBHOOK' : 'CSV'} | Cloudinary=${process.env.CLOUDINARY_CLOUD_NAME ? 'SET' : 'unset'} | Pexels=${process.env.PEXELS_API_KEY ? 'SET' : 'unset'}`);
   console.log(`Templates loaded: ${TEMPLATES.length} (${TEMPLATES.map(t => t.id).join(', ')})`);
 
   const report = { generatedAt: new Date().toISOString(), channels: {} };
@@ -78,8 +78,8 @@ async function main() {
       }
 
       console.log(`\n--- Channel: ${ch.id} (${ch.postingBrand}) ---`);
-      console.log(`  Feeds: ${ch.feeds.length} | Creds: Token=${creds.accessToken ? 'SET' : 'MISSING'}, IG=${creds.igUserId ? 'SET' : 'MISSING'}, FB=${creds.fbPageId ? 'SET' : 'MISSING'}`);
-      console.log(`  Ledger: published=${state.published.length}, seen=${Object.keys(state.seen).length}, pending=${pending.length}, blocked=${state.blocked.length}, failed=${state.failed.length}`);
+      console.log(`  Sheet ID: ${ch.sheetId || 'unset'} | Creds: Token=${creds.accessToken ? 'SET' : 'MISSING'}, IG=${creds.igUserId ? 'SET' : 'MISSING'}, FB=${creds.fbPageId ? 'SET' : 'MISSING'}`);
+      console.log(`  Ledger: lastSheetRow=${state.lastSheetRow || 1}, published=${state.published.length}, seen=${Object.keys(state.seen).length}, pending=${pending.length}, blocked=${state.blocked.length}, failed=${state.failed.length}`);
       if (Object.keys(tplUsage).length) {
         console.log(`  Template usage: ${Object.entries(tplUsage).map(([k, v]) => `${k}:${v}`).join(', ')}`);
       }
@@ -90,34 +90,27 @@ async function main() {
       const liveFindings = [];
       if (opts.live) {
         const { stories, warnings } = await collectUnseenStories({
-          feeds: ch.feeds,
-          includeEnglish: true,
+          sheetId: ch.sheetId,
+          webhookUrl: process.env.SHEET_WEBHOOK_URL,
+          sinceRow: state.lastSheetRow || 1,
           seen: state.seen,
           recentPublished: state.published
         });
         const ranked = rankStoriesByImportance(stories).slice(0, opts.limit);
-        console.log(`  Live RSS pool: ${stories.length} unseen (inspecting top ${ranked.length})${warnings.length ? ` | warnings: ${warnings.length}` : ''}`);
+        console.log(`  Live Sheet READY pool: ${stories.length} unseen (inspecting top ${ranked.length})${warnings.length ? ` | warnings: ${warnings.length}` : ''}`);
 
         for (const rawStory of ranked) {
-          const story = await enrichStoryFromArticlePage(rawStory);
-          const media = await resolveStoryMediaNode(story);
-          let imgNote = media.imageUrl ? 'ok' : 'none';
-          if (renderer && media.imageUrl) {
-            const audit = await renderer.inspectImageSuitability(media.imageUrl);
-            if (!audit.suitable) {
-              imgNote = `REJECTED (${audit.reason})`;
-              media.imageUrl = '';
-            } else {
-              imgNote = `SUITABLE (${audit.width}x${audit.height})`;
-            }
-          }
+          const story = rawStory.sourceType === 'sheet_curator' ? rawStory : await enrichStoryFromArticlePage(rawStory);
+          const verifyVisualFn = renderer ? (url, vOpts) => renderer.inspectImageSuitability(url, vOpts) : null;
+          const media = await resolveStoryMediaNode(story, { allowStockFallback: true, verifyVisualFn });
+          const imgNote = media.imageUrl ? `VERIFIED (${media.sourceKind})` : 'backdrop/text-first';
           const match = MATCHER.explainPresetMatch(story, TEMPLATES, Boolean(media.imageUrl));
           const cardData = MATCHER.buildCardDataForStory(story, media, ch);
           const slideLengths = cardData.slides.map(s => s.body.length);
           const gate = runQualityGate({
             story,
             cardData,
-            socialCaption: `${cardData.headline}\n\n${cardData.summary}\n\nCredits: Source ${story.publisher}\n#${ch.id}`,
+            socialCaption: `${cardData.headline}\n\n${cardData.summary}\n\nCredits: Source ${story.publisher}\n#${ch.id} #TeluguNews #EnrootOne`,
             skipRender: true
           });
           console.log(`    [${story.id}] ${match.preset.id} (${match.reason}) | Img: ${imgNote} | Slides: [${slideLengths.join(', ')}] chars | Gate: ${gate.passed ? 'PASS' : 'SKIP: ' + gate.reasons[0]}`);
@@ -139,7 +132,7 @@ async function main() {
 
       report.channels[ch.id] = {
         postingBrand: ch.postingBrand,
-        feeds: ch.feeds.length,
+        sheetId: ch.sheetId || '',
         credentialsConfigured: Boolean(creds.accessToken && (creds.igUserId || creds.fbPageId)),
         counts: {
           published: state.published.length,

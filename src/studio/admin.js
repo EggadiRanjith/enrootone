@@ -11,7 +11,7 @@
   const ROOT_PREFIX = (document.querySelector('script[src*="src/studio/"]')?.getAttribute('src') || '').startsWith('../') ? '../' : '';
 
   const CHANNEL_PAGES = {
-    'ts-ap': { title: 'Telugu (TS & AP)', page: 'desk.html' }
+    'ts-ap': { title: 'Telugu (TS & AP)', page: 'templates.html' }
   };
 
   const lockSection = document.getElementById('admin-lock');
@@ -253,7 +253,12 @@
       const st = channelStates[id] || {};
       const pubCount = Array.isArray(st.published) ? st.published.length : 0;
       const blockedCount = Array.isArray(st.blocked) ? st.blocked.length : 0;
-      const meta = CHANNEL_PAGES[id] || { title: id.toUpperCase(), page: 'desk.html' };
+      const failedList = Array.isArray(st.failed) ? st.failed : [];
+      const failedBanner = failedList.length
+        ? `<p class="admin-action-msg warn" role="status">${failedList.length} recent failure(s): ${escHtml(failedList[0]?.errors?.[0] || failedList[0]?.title || 'Check Actions log')}</p>`
+        : '';
+      const meta = CHANNEL_PAGES[id] || { title: id.toUpperCase(), page: 'templates.html' };
+      const sheetHref = cfg.sheetId ? `https://docs.google.com/spreadsheets/d/${encodeURIComponent(cfg.sheetId)}/edit` : '';
       const c = cfg.constraints || {};
       const autoOn = cfg.automationEnabled === true;
       const postOn = cfg.autoPostEnabled === true;
@@ -290,10 +295,10 @@
               <span class="admin-dot" style="background:${escHtml(cfg.accentHex || '#ad342b')}"></span>
               <div>
                 <strong>${escHtml(meta.title)}</strong>
-                <div class="admin-brand-sub">${escHtml(cfg.postingBrand || id)} · ${cfg.feeds?.length || 0} feeds</div>
+                <div class="admin-brand-sub">${escHtml(cfg.postingBrand || id)} · Google Sheet Curator</div>
               </div>
             </div>
-            <a class="ghost-button admin-open-test" href="${escHtml(meta.page)}">Open Desk ↗</a>
+            ${sheetHref ? `<a class="ghost-button admin-open-test" href="${escHtml(sheetHref)}" target="_blank" rel="noopener noreferrer">Open Sheet ↗</a>` : `<a class="ghost-button admin-open-test" href="${escHtml(meta.page)}">Templates ↗</a>`}
           </div>
 
           <div class="admin-kpis admin-kpis-3" aria-label="${escHtml(meta.title)} queue metrics">
@@ -306,7 +311,7 @@
             <div class="admin-toggle-row compact">
               <div>
                 <b class="admin-toggle-title">Automation Pipeline</b>
-                <p class="admin-toggle-sub">Fetch RSS, render slides &amp; audit</p>
+                <p class="admin-toggle-sub">Read Google Sheet READY rows, render slides &amp; audit</p>
               </div>
               <label class="admin-switch">
                 <input type="checkbox" class="ch-auto-toggle" ${autoOn ? 'checked' : ''}>
@@ -333,10 +338,10 @@
               <input type="number" class="ch-c-minchars" min="150" max="600" value="${Number(c.minSlideChars) || 300}">
             </label>
             <label>Max Story Age (hrs)
-              <input type="number" class="ch-c-maxage" min="4" max="168" value="${Number(c.maxStoryAgeHours) || 36}">
+              <input type="number" class="ch-c-maxage" min="4" max="168" value="${Number(c.maxStoryAgeHours) || 72}">
             </label>
-            <label>Posts / Run
-              <input type="number" class="ch-c-maxposts" min="1" max="5" value="${Number(c.maxPostsPerRun) || 1}">
+            <label>Max Posts / Run
+              <input type="number" class="ch-c-maxposts" min="1" max="20" value="${Number(c.maxPostsPerRun) || 10}">
             </label>
           </div>
 
@@ -346,6 +351,7 @@
           </div>
 
           ${pendingHtml}
+          ${failedBanner}
 
           <p class="admin-action-msg ch-status-msg" role="status"></p>
 
@@ -397,20 +403,20 @@
 
     saveBtn?.addEventListener('click', async () => {
       const minSlide = Math.max(200, Math.min(600, Number(card.querySelector('.ch-c-minchars')?.value) || 300));
-      const maxAge = Math.max(4, Math.min(168, Number(card.querySelector('.ch-c-maxage')?.value) || 36));
-      const maxPosts = Math.max(1, Math.min(5, Number(card.querySelector('.ch-c-maxposts')?.value) || 1));
+      const maxAge = Math.max(4, Math.min(168, Number(card.querySelector('.ch-c-maxage')?.value) || 72));
+      const maxPosts = Math.max(1, Math.min(20, Number(card.querySelector('.ch-c-maxposts')?.value) || 10));
 
       const cfg = { ...channelConfigs[id] };
       cfg.automationEnabled = Boolean(autoChk?.checked);
       cfg.autoPostEnabled = Boolean(postChk?.checked);
       cfg.constraints = {
+        ...cfg.constraints,
         minSlideChars: minSlide,
         minTotalChars: Math.max(360, minSlide + 120),
         maxStoryAgeHours: maxAge,
         maxPostsPerRun: maxPosts,
         rejectWhitePoster: Boolean(card.querySelector('.ch-c-white')?.checked),
-        holdSensitive: Boolean(card.querySelector('.ch-c-sensitive')?.checked),
-        includeEnglish: id === 'ts-ap' ? false : true
+        holdSensitive: Boolean(card.querySelector('.ch-c-sensitive')?.checked)
       };
 
       const token = getToken();
@@ -460,7 +466,7 @@
             'Content-Type': 'application/json',
             Authorization: `Bearer ${token}`
           },
-          body: JSON.stringify({ ref: 'main', inputs: { channel: id, dry_run: 'false' } })
+          body: JSON.stringify({ ref: 'main', inputs: { channel: id, dry_run: 'false', force_run: 'true' } })
         });
         if (!res.ok) throw new Error(`GitHub API ${res.status}`);
         showCardMsg(`Started ${id} run on GitHub Actions!`);

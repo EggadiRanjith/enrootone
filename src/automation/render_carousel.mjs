@@ -103,11 +103,12 @@ export async function createBatchRenderer(repoRoot) {
     }
   });
 
-  async function inspectImageSuitability(dataUrl) {
+  async function inspectImageSuitability(dataUrl, opts = {}) {
     if (!dataUrl || typeof dataUrl !== 'string') {
       return { suitable: false, reason: 'Empty image URL' };
     }
-    return page.evaluate(async url => {
+    const strictOwnFallback = Boolean(opts?.strictOwnFallback);
+    return page.evaluate(async ({ url, strictFallback }) => {
       const img = await new Promise(resolve => {
         const i = new Image();
         i.onload = () => resolve(i);
@@ -120,15 +121,19 @@ export async function createBatchRenderer(repoRoot) {
       const w = img.naturalWidth;
       const h = img.naturalHeight;
       const ratio = w / h;
-      if (w < 400 || h < 220) {
-        return { suitable: false, reason: `Low resolution (${w}x${h})` };
+      const minW = strictFallback ? 640 : 520;
+      const minH = strictFallback ? 360 : 300;
+      if (w < minW || h < minH) {
+        return { suitable: false, reason: `Low resolution (${w}x${h}, need ${minW}x${minH}+)` };
       }
-      if (ratio > 2.5 || ratio < 0.48) {
-        return { suitable: false, reason: `Extreme banner/strip aspect (${ratio.toFixed(2)})` };
+      const maxRatio = strictFallback ? 2.15 : 2.35;
+      const minRatio = strictFallback ? 0.58 : 0.5;
+      if (ratio > maxRatio || ratio < minRatio) {
+        return { suitable: false, reason: `Unsuitable banner/strip aspect (${ratio.toFixed(2)})` };
       }
 
-      const sampleW = 64;
-      const sampleH = 64;
+      const sampleW = 96;
+      const sampleH = 96;
       const probe = document.createElement('canvas');
       probe.width = sampleW;
       probe.height = sampleH;
@@ -141,6 +146,10 @@ export async function createBatchRenderer(repoRoot) {
       let edgeFlatLight = 0;
       let lumSum = 0;
       let lumSqSum = 0;
+      let topLumSum = 0; let topLumSq = 0; let topCount = 0;
+      let botLumSum = 0; let botLumSq = 0; let botCount = 0;
+      let centerLumSum = 0; let centerCount = 0;
+      const buckets = new Set();
       const total = sampleW * sampleH;
 
       for (let y = 0; y < sampleH; y++) {
@@ -152,14 +161,24 @@ export async function createBatchRenderer(repoRoot) {
           const lum = 0.299 * r + 0.587 * g + 0.114 * b;
           lumSum += lum;
           lumSqSum += lum * lum;
+          // Quantized 4-bit-per-channel color bucket (0..4095)
+          buckets.add(((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4));
+
           const maxC = Math.max(r, g, b);
           const minC = Math.min(r, g, b);
           const isNearWhite = r >= 232 && g >= 232 && b >= 232 && (maxC - minC) < 20;
           if (isNearWhite) whitePixels += 1;
 
-          if (x < 3 || x >= sampleW - 3 || y < 3 || y >= sampleH - 3) {
+          if (x < 5 || x >= sampleW - 5 || y < 5 || y >= sampleH - 5) {
             edgeTotal += 1;
             if (isNearWhite) edgeFlatLight += 1;
+          }
+          if (y < 6) {
+            topLumSum += lum; topLumSq += lum * lum; topCount += 1;
+          } else if (y >= sampleH - 6) {
+            botLumSum += lum; botLumSq += lum * lum; botCount += 1;
+          } else if (y >= 16 && y < sampleH - 16) {
+            centerLumSum += lum; centerCount += 1;
           }
         }
       }
@@ -168,19 +187,44 @@ export async function createBatchRenderer(repoRoot) {
       const edgeWhiteRatio = edgeFlatLight / Math.max(1, edgeTotal);
       const meanLum = lumSum / total;
       const stdLum = Math.sqrt(Math.max(0, (lumSqSum / total) - meanLum * meanLum));
+      const colorBuckets = buckets.size;
 
-      if (whiteRatio >= 0.46) {
+      const topMean = topLumSum / topCount;
+      const topStd = Math.sqrt(Math.max(0, (topLumSq / topCount) - topMean * topMean));
+      const botMean = botLumSum / botCount;
+      const botStd = Math.sqrt(Math.max(0, (botLumSq / botCount) - botMean * botMean));
+      const centerMean = centerLumSum / Math.max(1, centerCount);
+
+      if (whiteRatio >= 0.44) {
         return { suitable: false, reason: `White-background document/poster graphic (${Math.round(whiteRatio * 100)}% white)` };
       }
-      if (edgeWhiteRatio >= 0.72 && whiteRatio >= 0.28) {
+      if (edgeWhiteRatio >= 0.68 && whiteRatio >= 0.24) {
         return { suitable: false, reason: `Framed text/PDF card with white borders (${Math.round(edgeWhiteRatio * 100)}% white edge)` };
       }
-      if (stdLum < 16) {
+      if (meanLum < 16 || meanLum > 238) {
+        return { suitable: false, reason: `Over/underexposed image (brightness ${meanLum.toFixed(1)})` };
+      }
+      if (stdLum < 18) {
         return { suitable: false, reason: `Flat placeholder/solid graphic (contrast ${stdLum.toFixed(1)})` };
       }
+      if (topStd < 5 && botStd < 5 && Math.abs(centerMean - topMean) > 18) {
+        return { suitable: false, reason: 'Letterboxed screenshot or ticker-bordered capture' };
+      }
+      const minBuckets = strictFallback ? 42 : 28;
+      if (colorBuckets < minBuckets) {
+        return { suitable: false, reason: `Synthetic vector/flat graphic (${colorBuckets} color buckets < ${minBuckets})` };
+      }
 
-      return { suitable: true, width: w, height: h, whiteRatio: Number(whiteRatio.toFixed(2)) };
-    }, dataUrl);
+      return {
+        suitable: true,
+        width: w,
+        height: h,
+        ratio: Number(ratio.toFixed(2)),
+        whiteRatio: Number(whiteRatio.toFixed(2)),
+        stdLum: Number(stdLum.toFixed(1)),
+        colorBuckets
+      };
+    }, { url: dataUrl, strictFallback: strictOwnFallback });
   }
 
   async function renderOne({ presetId, cardData, outDir }) {
@@ -211,6 +255,24 @@ export async function createBatchRenderer(repoRoot) {
         const { corsBlocked } = await ENGINE.renderToCanvas(canvas, tpl, normalized, i, total, slideObj);
         if (corsBlocked) {
           throw new Error(`Slide ${i + 1} tainted by CORS image`);
+        }
+        // Quick post-render canvas sanity check: reject flat/blank rendered slides
+        const checkCanvas = document.createElement('canvas');
+        checkCanvas.width = 48;
+        checkCanvas.height = 60;
+        const cctx = checkCanvas.getContext('2d');
+        cctx.drawImage(canvas, 0, 0, 48, 60);
+        const px = cctx.getImageData(0, 0, 48, 60).data;
+        let lSum = 0; let lSq = 0;
+        const nPx = 48 * 60;
+        for (let k = 0; k < px.length; k += 4) {
+          const lum = 0.299 * px[k] + 0.587 * px[k + 1] + 0.114 * px[k + 2];
+          lSum += lum; lSq += lum * lum;
+        }
+        const mLum = lSum / nPx;
+        const sLum = Math.sqrt(Math.max(0, (lSq / nPx) - mLum * mLum));
+        if (sLum < 6) {
+          throw new Error(`Slide ${i + 1} rendered blank/uniform canvas (contrast ${sLum.toFixed(1)})`);
         }
         out.push(canvas.toDataURL('image/png'));
       }

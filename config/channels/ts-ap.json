@@ -14,59 +14,21 @@
   },
   "automationEnabled": true,
   "autoPostEnabled": true,
+  "sheetId": "1O_6JzR7f-BkMT80NniZpk7HKFcncES1OgvK_hKVqEBY",
+  "drainAllReady": true,
+  "postCooldownSeconds": 15,
   "constraints": {
     "minSlideChars": 300,
     "minTotalChars": 420,
-    "maxStoryAgeHours": 36,
-    "maxPostsPerRun": 1,
+    "maxStoryAgeHours": 72,
+    "maxPostsPerRun": 10,
     "rejectWhitePoster": true,
-    "holdSensitive": false,
-    "includeEnglish": false
+    "holdSensitive": false
   },
-  "balancedRegions": false,
-  "includeEnglish": false,
   "baseHashtags": [
     "#Telangana",
     "#AndhraPradesh",
+    "#TeluguNews",
     "#EnrootOne"
-  ],
-  "feeds": [
-    {
-      "id": "abp-ts",
-      "regionHint": "telangana",
-      "publisher": "ABP Desam",
-      "rssUrl": "https://telugu.abplive.com/news/telangana/feed"
-    },
-    {
-      "id": "10tv-ts",
-      "regionHint": "telangana",
-      "publisher": "10TV Telugu",
-      "rssUrl": "https://10tv.in/telangana/feed"
-    },
-    {
-      "id": "ntnews-ts",
-      "regionHint": "telangana",
-      "publisher": "Namasthe Telangana",
-      "rssUrl": "https://www.ntnews.com/feed"
-    },
-    {
-      "id": "abp-ap",
-      "regionHint": "andhra-pradesh",
-      "publisher": "ABP Desam",
-      "rssUrl": "https://telugu.abplive.com/news/andhra-pradesh/feed"
-    },
-    {
-      "id": "10tv-ap",
-      "regionHint": "andhra-pradesh",
-      "publisher": "10TV Telugu",
-      "rssUrl": "https://10tv.in/andhra-pradesh/feed"
-    },
-    {
-      "id": "telangana-official",
-      "regionHint": "telangana",
-      "publisher": "Government of Telangana",
-      "sourceType": "official_government_release",
-      "rssUrl": "https://www.telangana.gov.in/category/press-releases/feed/"
-    }
   ]
 }

@@ -1,19 +1,10 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-export const FEEDS = [
-  { id: 'abp-ts', regionHint: 'telangana', publisher: 'ABP Desam', rssUrl: 'https://telugu.abplive.com/news/telangana/feed' },
-  { id: '10tv-ts', regionHint: 'telangana', publisher: '10TV Telugu', rssUrl: 'https://10tv.in/telangana/feed' },
-  { id: 'ntnews-ts', regionHint: 'telangana', publisher: 'Namasthe Telangana', rssUrl: 'https://www.ntnews.com/feed' },
-  { id: 'abp-ap', regionHint: 'andhra-pradesh', publisher: 'ABP Desam', rssUrl: 'https://telugu.abplive.com/news/andhra-pradesh/feed' },
-  { id: '10tv-ap', regionHint: 'andhra-pradesh', publisher: '10TV Telugu', rssUrl: 'https://10tv.in/andhra-pradesh/feed' },
-  { id: 'telangana-official', regionHint: 'telangana', publisher: 'Government of Telangana', sourceType: 'official_government_release', rssUrl: 'https://www.telangana.gov.in/category/press-releases/feed/' }
-];
-
-const BAD_IMAGE_RE = /(?:favicon|logo|avatar|icon|placeholder|sprite|pixel|1x1|default[-_]?thumb|default[-_]?image|no[-_]?image|blank\.|social[-_]?card|share[-_]?img|promo|banner|newsletter|watermark|fallback|\.(?:svg|gif)(?:\?|$))/i;
+const BAD_IMAGE_RE = /(?:favicon|logo|avatar|icon|placeholder|sprite|pixel|1x1|default[-_]?thumb|default[-_]?image|no[-_]?image|blank\.|social[-_]?card|share[-_]?img|promo|banner|newsletter|watermark|fallback|wp-content\/themes|shutterstock|gettyimages|alamy|istockphoto|dreamstime|depositphotos|123rf|vecteezy|\.(?:svg|gif)(?:\?|$))/i;
 const FETCH_HEADERS = {
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-  Accept: 'application/rss+xml, application/xml, text/xml, */*'
+  Accept: 'text/csv, application/json, text/html, */*'
 };
 
 export function canonicalizeStoryUrl(rawUrl) {
@@ -72,35 +63,6 @@ export function decodeHtmlEntities(str) {
   return out;
 }
 
-export function extractHtmlTextAndMedia(rawMarkup) {
-  if (!rawMarkup) return { text: '', imgs: [], paragraphs: [] };
-  const unwrapped = decodeHtmlEntities(String(rawMarkup).replace(/^<!\[CDATA\[([\s\S]*?)\]\]>$/i, '$1'));
-
-  const imgs = [];
-  for (const m of unwrapped.matchAll(/<img[^>]+(?:src|data-src)=["']([^"']+)["'][^>]*>/gi)) {
-    const candidate = m[1].trim();
-    if (isValidArticleImage(candidate) && !imgs.includes(candidate)) imgs.push(candidate);
-  }
-
-  const pMatches = [...unwrapped.matchAll(/<(?:p|li)\b[^>]*>([\s\S]*?)<\/(?:p|li)>/gi)].map(m => m[1]);
-  const cleanLine = frag => decodeHtmlEntities(frag)
-    .replace(/<\/?[a-z!][^>]*>/gi, ' ')
-    .replace(/\u00a0/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-
-  const rawParas = pMatches.length
-    ? pMatches.map(cleanLine)
-    : cleanLine(unwrapped).split(/\n+/).map(s => s.trim());
-
-  const paragraphs = rawParas
-    .filter(t => t.length >= 35 && !/^the post\b/i.test(t) && !/appeared first on/i.test(t) && !/subscribe|follow us|also read|ఇది కూడా చదవండి/i.test(t))
-    .slice(0, 10);
-
-  const rawText = cleanLine(unwrapped).split('The post ')[0].trim();
-  return { text: rawText, imgs, paragraphs };
-}
-
 export function parseFeedTimestamp(raw) {
   const val = String(raw || '').trim();
   if (!val) return '';
@@ -123,65 +85,6 @@ export function comparePublishedDesc(a, b) {
   if (vb) return 1;
   if (va) return -1;
   return 0;
-}
-
-function extractTagValue(block, tagNames) {
-  for (const name of tagNames) {
-    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const re = new RegExp(`<${escaped}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${escaped}>`, 'i');
-    const m = block.match(re);
-    if (m && m[1]) {
-      return m[1].replace(/^<!\[CDATA\[([\s\S]*?)\]\]>$/i, '$1').trim();
-    }
-  }
-  return '';
-}
-
-export function parseRssXmlString(xmlText, feedMeta) {
-  const out = [];
-  const itemBlocks = [...String(xmlText || '').matchAll(/<item\b[^>]*>([\s\S]*?)<\/item>/gi)].slice(0, 12);
-  for (const match of itemBlocks) {
-    const block = match[1];
-    const title = decodeHtmlEntities(extractTagValue(block, ['title'])).replace(/\s+/g, ' ').trim();
-    const linkRaw = decodeHtmlEntities(extractTagValue(block, ['link'])).replace(/\s+/g, '').trim();
-    const link = canonicalizeStoryUrl(linkRaw);
-    if (!title || !link) continue;
-
-    const pubDate = extractTagValue(block, ['pubDate', 'dc:date', 'published']);
-    const sourceRaw = extractTagValue(block, ['source']);
-    const publisher = feedMeta.publisher || decodeHtmlEntities(sourceRaw).trim();
-
-    const encoded = extractTagValue(block, ['content:encoded']);
-    const desc = extractTagValue(block, ['description']);
-    const preview = extractHtmlTextAndMedia(encoded || desc);
-    const descFallback = encoded ? extractHtmlTextAndMedia(desc) : preview;
-
-    const mediaUrls = [];
-    for (const m of block.matchAll(/<(?:media:content|media:thumbnail|enclosure)\b[^>]+url=["']([^"']+)["']/gi)) {
-      if (isValidArticleImage(m[1])) mediaUrls.push(m[1]);
-    }
-    const allImages = [...mediaUrls, ...preview.imgs, ...descFallback.imgs].filter(isValidArticleImage);
-    const pickedImage = allImages[0] || '';
-    const secondaryImage = allImages.find(u => u !== pickedImage) || '';
-
-    const paras = preview.paragraphs.length ? preview.paragraphs : descFallback.paragraphs;
-    const fullText = preview.text.length >= descFallback.text.length ? preview.text : descFallback.text;
-
-    out.push({
-      id: hashString(link),
-      title,
-      link,
-      publisher,
-      publishedAt: parseFeedTimestamp(pubDate),
-      snippet: fullText.slice(0, 1800),
-      rssParagraphs: paras,
-      imageUrl: pickedImage,
-      secondaryImageUrl: secondaryImage,
-      regionHint: feedMeta.regionHint,
-      sourceType: feedMeta.sourceType || 'news_rss'
-    });
-  }
-  return out;
 }
 
 function tokenSet(text) {
@@ -207,11 +110,20 @@ const ARTICLE_BOILERPLATE_RE = /(?:cookie|subscribe|subscription|sign up|sign in
 
 export function extractArticleFromHtml(htmlText) {
   const raw = String(htmlText || '');
-  if (!raw) return { paragraphs: [], ogImage: '' };
+  if (!raw) return { paragraphs: [], ogImage: '', articleImages: [] };
 
-  const ogMatch = raw.match(/<meta[^>]+(?:property|name)=["'](?:og:image|twitter:image)["'][^>]+content=["']([^"']+)["']/i)
-    || raw.match(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image|twitter:image)["']/i);
-  const ogImage = ogMatch && isValidArticleImage(ogMatch[1]) ? decodeHtmlEntities(ogMatch[1].trim()) : '';
+  const foundImgs = [];
+  const pushImg = (u) => {
+    const clean = decodeHtmlEntities(String(u || '').trim());
+    if (isValidArticleImage(clean) && !foundImgs.includes(clean)) foundImgs.push(clean);
+  };
+
+  for (const m of raw.matchAll(/<meta[^>]+(?:property|name)=["'](?:og:image(?::secure_url)?|twitter:image(?::src)?)["'][^>]+content=["']([^"']+)["']/gi)) {
+    pushImg(m[1]);
+  }
+  for (const m of raw.matchAll(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image(?::secure_url)?|twitter:image(?::src)?)["']/gi)) {
+    pushImg(m[1]);
+  }
 
   const strippedChrome = raw
     .replace(/<(script|style|noscript|svg|nav|header|footer|aside|form)\b[\s\S]*?<\/\1>/gi, ' ');
@@ -219,6 +131,12 @@ export function extractArticleFromHtml(htmlText) {
     || strippedChrome.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
   const scope = articleMatch ? articleMatch[1] : strippedChrome;
 
+  for (const m of scope.matchAll(/<img\b[^>]+(?:data-src|data-lazy-src|src)=["']([^"']+)["']/gi)) {
+    pushImg(m[1]);
+    if (foundImgs.length >= 6) break;
+  }
+
+  const ogImage = foundImgs[0] || '';
   const pMatches = [...scope.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m => m[1]);
   const paragraphs = [];
   for (const frag of pMatches) {
@@ -232,12 +150,13 @@ export function extractArticleFromHtml(htmlText) {
     if (!paragraphs.includes(clean)) paragraphs.push(clean);
     if (paragraphs.length >= 12) break;
   }
-  return { paragraphs, ogImage };
+  return { paragraphs, ogImage, articleImages: foundImgs.slice(0, 6) };
 }
 
-export async function enrichStoryFromArticlePage(story) {
+export async function enrichStoryFromArticlePage(story, opts = {}) {
   const existingChars = (story.rssParagraphs || []).join(' ').length;
-  if (existingChars >= 700 && (story.rssParagraphs || []).length >= 3 && isValidArticleImage(story.imageUrl)) {
+  const forceImageScrape = Boolean(opts?.forceImageScrape);
+  if (!forceImageScrape && existingChars >= 700 && (story.rssParagraphs || []).length >= 3 && isValidArticleImage(story.imageUrl)) {
     return story;
   }
   if (!story?.link || !/^https?:\/\//i.test(story.link)) return story;
@@ -254,7 +173,7 @@ export async function enrichStoryFromArticlePage(story) {
     const ctype = (res.headers.get('content-type') || '').toLowerCase();
     if (!ctype.includes('html')) return story;
     const html = await res.text();
-    const { paragraphs, ogImage } = extractArticleFromHtml(html);
+    const { paragraphs, ogImage, articleImages } = extractArticleFromHtml(html);
 
     const mergedParas = [...(story.rssParagraphs || [])];
     for (const p of paragraphs) {
@@ -267,17 +186,21 @@ export async function enrichStoryFromArticlePage(story) {
     const enrichedSnippet = mergedParas.join(' ').slice(0, 2400) || story.snippet;
     const pickedImg = isValidArticleImage(story.imageUrl) ? story.imageUrl : ogImage;
     const secondaryImg = story.secondaryImageUrl
-      || (ogImage && ogImage !== pickedImg ? ogImage : '');
+      || (articleImages.find(u => u !== pickedImg) || '');
+    const mergedCandidates = [...new Set([...(story.imageCandidates || []), ...(story.imageUrl ? [story.imageUrl] : []), ...articleImages].filter(isValidArticleImage))];
 
     return {
       ...story,
       rssParagraphs: mergedParas,
       snippet: enrichedSnippet,
       imageUrl: pickedImg || '',
-      secondaryImageUrl: secondaryImg || ''
+      secondaryImageUrl: secondaryImg || '',
+      articleImages: articleImages || [],
+      imageCandidates: mergedCandidates,
+      _articleScraped: true
     };
   } catch (_) {
-    return story;
+    return { ...story, _articleScraped: true };
   }
 }
 
@@ -313,8 +236,14 @@ export function getImageDimensions(buf) {
   return null;
 }
 
-async function fetchImageAsDataUrl(url) {
-  if (!url) return '';
+async function fetchImageAsDataUrl(url, opts = {}) {
+  if (!url || !isValidArticleImage(url)) return '';
+  const minBytes = Number(opts.minBytes) || 18000;
+  const minW = Number(opts.minWidth) || 520;
+  const minH = Number(opts.minHeight) || 300;
+  const minRatio = Number(opts.minRatio) || 0.5;
+  const maxRatio = Number(opts.maxRatio) || 2.35;
+
   const candidates = [
     url,
     `https://wsrv.nl/?url=${encodeURIComponent(url)}&w=1200&output=jpg`
@@ -324,14 +253,14 @@ async function fetchImageAsDataUrl(url) {
       const res = await fetch(target, { headers: FETCH_HEADERS, signal: AbortSignal.timeout(12000) });
       if (!res.ok) continue;
       const ctype = (res.headers.get('content-type') || '').toLowerCase();
-      if (!ctype.startsWith('image/')) continue;
+      if (!ctype.startsWith('image/') || ctype.includes('svg') || ctype.includes('gif')) continue;
       const buf = Buffer.from(await res.arrayBuffer());
-      if (buf.length < 12000) continue; // ignore stubs / tiny thumbnails
+      if (buf.length < minBytes) continue; // ignore stubs / blurry tiny thumbnails
       const dims = getImageDimensions(buf);
       if (dims) {
-        if (dims.width < 400 || dims.height < 220) continue;
+        if (dims.width < minW || dims.height < minH) continue;
         const ratio = dims.width / Math.max(1, dims.height);
-        if (ratio > 2.5 || ratio < 0.48) continue;
+        if (ratio > maxRatio || ratio < minRatio) continue;
       }
       return `data:${ctype.split(';')[0]};base64,${buf.toString('base64')}`;
     } catch (_) {}
@@ -339,31 +268,364 @@ async function fetchImageAsDataUrl(url) {
   return '';
 }
 
-export async function resolveStoryMediaNode(story) {
-  if (isValidArticleImage(story.imageUrl)) {
-    const dataUrl = await fetchImageAsDataUrl(story.imageUrl);
-    if (dataUrl) {
-      let secondaryDataUrl = '';
-      if (isValidArticleImage(story.secondaryImageUrl) && story.secondaryImageUrl !== story.imageUrl) {
-        secondaryDataUrl = await fetchImageAsDataUrl(story.secondaryImageUrl);
+const CLOUD_STOCK_TOPICS = [
+  { terms: ['hyderabad', 'హైదరాబాద్', 'secunderabad', 'charminar', 'hydraa'], query: 'Hyderabad skyline Charminar' },
+  { terms: ['metro', 'మెట్రో', 'hmrl'], query: 'Hyderabad Metro train' },
+  { terms: ['warangal', 'వరంగల్', 'hanamkonda'], query: 'Warangal Telangana' },
+  { terms: ['visakhapatnam', 'vizag', 'విశాఖ', 'విశాఖపట్నం'], query: 'Visakhapatnam coast beach' },
+  { terms: ['vijayawada', 'విజయవాడ', 'amaravati', 'అమరావతి', 'krishna'], query: 'Vijayawada Krishna River' },
+  { terms: ['tirupati', 'తిరుపతి', 'ttd', 'తిరుమల', 'tirumala'], query: 'Tirumala Tirupati temple' },
+  { terms: ['rain', 'flood', 'imd', 'monsoon', 'cyclone', 'storm', 'వర్షం', 'తుఫాను'], query: 'Monsoon rain India' },
+  { terms: ['farmer', 'paddy', 'crop', 'rythu', 'irrigation', 'dam', 'kaleshwaram', 'polavaram', 'రైతు', 'వరి'], query: 'Indian farmer paddy field' },
+  { terms: ['school', 'exam', 'dsc', 'tgpsc', 'appsc', 'university', 'college', 'student', 'విద్య', 'పరీక్ష', 'ఉద్యోగాలు'], query: 'Classroom students India' },
+  { terms: ['tgsrtc', 'tsrtc', 'apsrtc', 'rtc', 'bus', 'mahalakshmi', 'ఆర్టీసీ', 'మహాలక్ష్మి'], query: 'Indian public bus transit' },
+  { terms: ['airport', 'flight', 'shamshabad', 'విమానాశ్రయం'], query: 'Hyderabad airport terminal' },
+  { terms: ['train', 'railway', 'vande bharat', 'scr', 'రైల్వే'], query: 'Indian Railways Vande Bharat train' },
+  { terms: ['highway', 'road', 'flyover', 'bridge', 'expressway', 'రోడ్డు'], query: 'Highway flyover India' },
+  { terms: ['power', 'electricity', 'solar', 'grid', 'tgspdcl', 'discom', 'కరెంట్'], query: 'Solar power plant India' },
+  { terms: ['tech', 'ai', 'startup', 'summit', 't-hub', 'hitec', 'టెక్', 'ఏఐ'], query: 'HITEC City Hyderabad' },
+  { terms: ['cricket', 'ipl', 'srh', 'stadium', 'క్రికెట్'], query: 'Cricket stadium India' },
+  { terms: ['hospital', 'health', 'doctor', 'medical', 'ఆసుపత్రి', 'ఆరోగ్య'], query: 'Hospital healthcare India' },
+  { terms: ['secretariat', 'assembly', 'cabinet', 'scheme', 'ప్రభుత్వం', 'కేబినెట్', 'పథకం'], query: 'Telangana Secretariat Hyderabad' }
+];
+
+const BLOCKED_STOCK_RE = /\b(logo|emblem|seal|map|flag|chart|diagram|icon|signature|screenshot|svg|pdf|ogv|webm)\b/i;
+
+function inferRegionHintFromText(text) {
+  const lower = String(text || '').toLowerCase();
+  const isAp = /\b(?:andhra|amaravati|vijayawada|visakhapatnam|vizag|tirupati|kurnool|guntur|nellore|rajahmundry|kakinada|polavaram|chandrababu|lokesh|pawan|jagan|appsc|apsrtc|ttd)\b|ఆంధ్ర|ఏపీ\b|అమరావతి|విజయవాడ|విశాఖ|తిరుపతి|గుంటూరు|కర్నూలు|నెల్లూరు|కాకినాడ|రాజమండ్రి|చంద్రబాబు|లోకేష్|పవన్\s*కళ్యాణ్|జనసేన|జగన్/i.test(lower);
+  const isTs = /\b(?:telangana|hyderabad|warangal|karimnagar|nizamabad|khammam|nalgonda|secunderabad|kaleshwaram|revanth|kcr|ktr|tgsrtc|tsrtc|tgpsc|ghmc)\b|తెలంగాణ|హైదరాబాద్|వరంగల్|కరీంనగర్|నిజామాబాద్|ఖమ్మం|రేవంత్/i.test(lower);
+  if (isAp && !isTs) return 'andhra-pradesh';
+  return 'telangana';
+}
+
+function inferPublisherFromUrl(rawUrl) {
+  try {
+    const host = new URL(rawUrl).hostname.replace(/^www\./, '').toLowerCase();
+    const map = {
+      'eenadu.net': 'Eenadu',
+      'sakshi.com': 'Sakshi',
+      'telugu.abplive.com': 'ABP Desam',
+      '10tv.in': '10TV Telugu',
+      'tv9telugu.com': 'TV9 Telugu',
+      'ntnews.com': 'Namasthe Telangana',
+      'andhrajyothy.com': 'Andhra Jyothy',
+      'ntvtelugu.com': 'NTV Telugu',
+      'v6velugu.com': 'V6 News',
+      'telangana.gov.in': 'Government of Telangana'
+    };
+    return map[host] || host;
+  } catch (_) {
+    return 'EnrootOne Desk';
+  }
+}
+
+export function parseCsvRows(csvText) {
+  const input = String(csvText || '').replace(/^\uFEFF/, '');
+  const records = [];
+  let row = [];
+  let field = '';
+  let inQuotes = false;
+
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i];
+    if (inQuotes) {
+      if (ch === '"') {
+        if (input[i + 1] === '"') {
+          field += '"';
+          i += 1;
+        } else {
+          inQuotes = false;
+        }
+      } else {
+        field += ch;
       }
+      continue;
+    }
+    if (ch === '"') {
+      inQuotes = true;
+    } else if (ch === ',') {
+      row.push(field.trim());
+      field = '';
+    } else if (ch === '\r' || ch === '\n') {
+      if (ch === '\r' && input[i + 1] === '\n') i += 1;
+      row.push(field.trim());
+      if (row.some(cell => cell.length > 0)) records.push(row);
+      row = [];
+      field = '';
+    } else {
+      field += ch;
+    }
+  }
+  if (field.length > 0 || row.length > 0) {
+    row.push(field.trim());
+    if (row.some(cell => cell.length > 0)) records.push(row);
+  }
+  if (records.length < 2) return [];
+
+  const headers = records[0].map(h => h.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, ''));
+  return records.slice(1).map((cells, idx) => {
+    const obj = { _rowNumber: idx + 2 };
+    for (let c = 0; c < headers.length; c++) {
+      if (headers[c]) obj[headers[c]] = (cells[c] ?? '').trim();
+    }
+    return obj;
+  });
+}
+
+export function parseHashtagList(raw) {
+  const matches = String(raw || '').match(/#[A-Za-z0-9_\u0C00-\u0C7F]+/g) || [];
+  return [...new Set(matches)].slice(0, 8);
+}
+
+export function sheetRowsToStories(rows = [], { sinceRow = 1, hasExactRowNumber = false } = {}) {
+  const out = [];
+  for (const row of rows) {
+    const rowNum = Number(row._rowNumber) || null;
+    if (hasExactRowNumber && rowNum && sinceRow > 1 && rowNum <= sinceRow) continue;
+
+    const status = String(row.status || '').trim().toUpperCase();
+    if (status && status !== 'READY') continue;
+
+    const title = decodeHtmlEntities(row.headline || row.title || '').replace(/\s+/g, ' ').trim();
+    const fullArticle = decodeHtmlEntities(row.full_article || row.article || row.body || '').trim();
+    if (!title || fullArticle.length < 120) continue;
+
+    const rawLink = String(row.article_url || row.url || row.link || '').trim();
+    const link = canonicalizeStoryUrl(rawLink);
+    const publisher = decodeHtmlEntities(row.source_name || row.source || '').trim() || inferPublisherFromUrl(link);
+
+    const paragraphs = fullArticle
+      .split(/\n+/)
+      .map(p => p.replace(/[ \t]+/g, ' ').trim())
+      .filter(p => p.length >= 30)
+      .slice(0, 12);
+    if (!paragraphs.length) paragraphs.push(fullArticle);
+
+    const rawImages = String(row.image_url || row.images || '')
+      .split(/[\r\n,]+/)
+      .map(s => s.trim())
+      .filter(u => u && !/^auto$/i.test(u) && isValidArticleImage(u));
+
+    const customCaption = decodeHtmlEntities(row.post_description || row.description || '').replace(/https?:\/\/\S+/gi, '').trim();
+    const customHashtags = parseHashtagList(row.hashtags || '');
+
+    out.push({
+      id: hashString(link || title),
+      title,
+      link: link || `sheet://row-${rowNum || hashString(title)}`,
+      publisher,
+      publishedAt: new Date().toISOString(),
+      snippet: fullArticle.slice(0, 2400),
+      rssParagraphs: paragraphs,
+      imageUrl: rawImages[0] || '',
+      secondaryImageUrl: rawImages[1] || '',
+      imageCandidates: rawImages,
+      customCaption,
+      customHashtags,
+      sheetRow: rowNum,
+      hasExactRowNumber,
+      regionHint: inferRegionHintFromText(`${title} ${fullArticle}`),
+      sourceType: 'sheet_curator'
+    });
+  }
+  return out;
+}
+
+function buildCloudStockQuery(story) {
+  const text = `${story?.title || ''} ${story?.snippet || ''}`.toLowerCase();
+  for (const rule of CLOUD_STOCK_TOPICS) {
+    if (rule.terms.some(t => text.includes(t))) return rule.query;
+  }
+  return inferRegionHintFromText(text) === 'andhra-pradesh' ? 'Andhra Pradesh India landscape' : 'Hyderabad Telangana skyline';
+}
+
+async function searchWikimediaCommonsUrls(query, limit = 5) {
+  const results = [];
+  try {
+    const endpoint = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(`filetype:bitmap ${query}`)}&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1200&format=json&origin=*`;
+    const res = await fetch(endpoint, { headers: { 'User-Agent': 'EnrootOneBot/1.0 (news automation)' }, signal: AbortSignal.timeout(9000) });
+    if (!res.ok) return results;
+    const data = await res.json();
+    const pages = Object.values(data?.query?.pages || {});
+    for (const p of pages) {
+      const info = p?.imageinfo?.[0];
+      const url = info?.thumburl || info?.url || '';
+      if (!url || BLOCKED_STOCK_RE.test(`${p.title || ''} ${url}`) || !isValidArticleImage(url)) continue;
+      if ((info?.width || 0) < 640 || (info?.height || 0) < 360) continue;
+      const ratio = (info.width || 1) / Math.max(1, info.height || 1);
+      if (ratio < 0.58 || ratio > 2.15) continue;
+      const mime = String(info?.mime || '').toLowerCase();
+      if (!mime.startsWith('image/jpeg') && !mime.startsWith('image/png') && !mime.startsWith('image/webp')) continue;
+      const meta = info?.extmetadata || {};
+      const lic = String(meta.LicenseShortName?.value || meta.UsageTerms?.value || '').toLowerCase();
+      if (lic && !/(cc|public domain|pd|gfdl|attribution)/i.test(lic)) continue;
+      const artist = String(meta.Artist?.value || '').replace(/<[^>]+>/g, '').trim();
+      const credit = artist ? `Photo: ${artist.slice(0, 32)} / Wikimedia Commons` : 'Photo: Wikimedia Commons';
+      results.push({ url, credit, sourceKind: 'stock_wikimedia' });
+      if (results.length >= limit) break;
+    }
+  } catch (_) {}
+  return results;
+}
+
+async function searchPexelsStockUrls(query, apiKey, limit = 4) {
+  if (!apiKey) return [];
+  try {
+    const res = await fetch(`https://api.pexels.com/v1/search?query=${encodeURIComponent(query)}&per_page=${Math.max(4, limit)}&orientation=portrait`, {
+      headers: { Authorization: apiKey },
+      signal: AbortSignal.timeout(9000)
+    });
+    if (!res.ok) return [];
+    const data = await res.json();
+    return (data?.photos || [])
+      .filter(p => (p?.width || 0) >= 640 && (p?.height || 0) >= 360 && (p?.src?.large2x || p?.src?.large))
+      .slice(0, limit)
+      .map(photo => ({
+        url: photo.src.large2x || photo.src.large,
+        credit: `Photo: ${photo.photographer || 'Pexels'} / Pexels`,
+        sourceKind: 'stock_pexels'
+      }));
+  } catch (_) {
+    return [];
+  }
+}
+
+async function verifyMediaCandidate(url, { credit, sourceKind, verifyVisualFn = null, strictOwnFallback = false } = {}) {
+  const fetchOpts = strictOwnFallback
+    ? { minBytes: 24000, minWidth: 640, minHeight: 360, minRatio: 0.58, maxRatio: 2.15 }
+    : { minBytes: 18000, minWidth: 520, minHeight: 300, minRatio: 0.5, maxRatio: 2.35 };
+
+  const dataUrl = await fetchImageAsDataUrl(url, fetchOpts);
+  if (!dataUrl) {
+    return { ok: false, reason: 'Failed download, size (<18KB), resolution, or aspect check' };
+  }
+  if (typeof verifyVisualFn === 'function') {
+    const visual = await verifyVisualFn(dataUrl, { strictOwnFallback });
+    if (!visual?.suitable) {
+      return { ok: false, reason: visual?.reason || 'Visual suitability audit rejected image' };
+    }
+    return { ok: true, dataUrl, credit, sourceKind, visual };
+  }
+  return { ok: true, dataUrl, credit, sourceKind, visual: { suitable: true } };
+}
+
+export async function resolveStoryMediaNode(story, opts = {}) {
+  const verifyVisualFn = typeof opts.verifyVisualFn === 'function' ? opts.verifyVisualFn : null;
+  const allowStockFallback = Boolean(opts.allowStockFallback);
+  const verificationLog = [];
+  const geminiUrls = [...new Set([
+    ...(Array.isArray(story.imageCandidates) ? story.imageCandidates : []),
+    story.imageUrl,
+    story.secondaryImageUrl
+  ].filter(u => isValidArticleImage(u)))];
+
+  // Stage 1: Re-check & verify every Gemini-provided image URL strictly
+  const verifiedGemini = [];
+  for (const url of geminiUrls) {
+    const res = await verifyMediaCandidate(url, {
+      credit: `News photo (${story.publisher || 'Publisher'})`,
+      sourceKind: 'news_image',
+      verifyVisualFn,
+      strictOwnFallback: false
+    });
+    if (res.ok) {
+      verifiedGemini.push(res);
+      verificationLog.push(`Gemini image OK: ${url.slice(0, 72)} (${res.visual?.width || '?'}x${res.visual?.height || '?'})`);
+      if (verifiedGemini.length >= 2) break;
+    } else {
+      verificationLog.push(`Gemini image REJECTED (${res.reason}): ${url.slice(0, 72)}`);
+    }
+  }
+  if (verifiedGemini.length) {
+    return {
+      imageUrl: verifiedGemini[0].dataUrl,
+      secondaryImageUrl: verifiedGemini[1]?.dataUrl || '',
+      sourceKind: 'news_image',
+      credit: verifiedGemini[0].credit,
+      verificationLog
+    };
+  }
+
+  // Stage 2: Gemini image missing or failed quality check -> scrape source article HTML for verified publisher photos
+  if (story?.link && /^https?:\/\//i.test(story.link)) {
+    const workingStory = story._articleScraped
+      ? story
+      : await enrichStoryFromArticlePage(story, { forceImageScrape: true });
+    const articleUrls = (workingStory.articleImages || []).filter(u => !geminiUrls.includes(u) && isValidArticleImage(u));
+    const verifiedArticle = [];
+    for (const url of articleUrls.slice(0, 4)) {
+      const res = await verifyMediaCandidate(url, {
+        credit: `News photo (${story.publisher || 'Publisher'})`,
+        sourceKind: 'news_image_scraped',
+        verifyVisualFn,
+        strictOwnFallback: true
+      });
+      if (res.ok) {
+        verifiedArticle.push(res);
+        verificationLog.push(`Own article scrape OK: ${url.slice(0, 72)} (${res.visual?.width || '?'}x${res.visual?.height || '?'})`);
+        if (verifiedArticle.length >= 2) break;
+      } else {
+        verificationLog.push(`Own article scrape REJECTED (${res.reason}): ${url.slice(0, 72)}`);
+      }
+    }
+    if (verifiedArticle.length) {
       return {
-        imageUrl: dataUrl,
-        secondaryImageUrl: secondaryDataUrl,
-        sourceKind: 'news_image',
-        credit: `News photo (${story.publisher || 'Publisher'})`
+        imageUrl: verifiedArticle[0].dataUrl,
+        secondaryImageUrl: verifiedArticle[1]?.dataUrl || '',
+        sourceKind: 'news_image_scraped',
+        credit: verifiedArticle[0].credit,
+        verificationLog
       };
     }
   }
+
+  // Stage 3: Safe stock fallback ONLY on non-sensitive beats with MULTIPLE strict verifications
+  if (allowStockFallback) {
+    const query = buildCloudStockQuery(story);
+    const pexelsKey = (process.env.PEXELS_API_KEY || '').trim();
+    const stockPool = [
+      ...(await searchPexelsStockUrls(query, pexelsKey, 4)),
+      ...(await searchWikimediaCommonsUrls(query, 5))
+    ];
+    for (const candidate of stockPool) {
+      const res = await verifyMediaCandidate(candidate.url, {
+        credit: candidate.credit,
+        sourceKind: candidate.sourceKind,
+        verifyVisualFn,
+        strictOwnFallback: true
+      });
+      if (res.ok) {
+        // Double-check secondary visual criteria before trusting our own fallback photo
+        const extraPass = !verifyVisualFn || (res.visual?.suitable && (res.visual?.colorBuckets ?? 50) >= 42 && (res.visual?.stdLum ?? 20) >= 20);
+        if (extraPass) {
+          verificationLog.push(`Own stock fallback VERIFIED (${candidate.sourceKind}): ${candidate.credit}`);
+          return {
+            imageUrl: res.dataUrl,
+            secondaryImageUrl: '',
+            sourceKind: res.sourceKind,
+            credit: res.credit,
+            verificationLog
+          };
+        }
+        verificationLog.push(`Own stock fallback REJECTED (second contrast/color verification failed): ${candidate.url.slice(0, 60)}`);
+      } else {
+        verificationLog.push(`Own stock fallback REJECTED (${res.reason}): ${candidate.url.slice(0, 60)}`);
+      }
+    }
+  }
+
+  verificationLog.push('Using text-first / studio editorial backdrop (no verified image passed)');
   return {
     imageUrl: '',
     secondaryImageUrl: '',
     sourceKind: 'backdrop_only',
-    credit: 'Editorial colored backdrop'
+    credit: 'Editorial colored backdrop',
+    verificationLog
   };
 }
 
-export async function loadState(statePath, retentionHours = 48) {
+export async function loadState(statePath, retentionHours = 72) {
   try {
     const raw = await fs.readFile(statePath, 'utf8');
     const parsed = JSON.parse(raw);
@@ -371,20 +633,26 @@ export async function loadState(statePath, retentionHours = 48) {
     const publishedCutoff = Date.now() - Math.max(retentionHours, 72) * 3600 * 1000;
     const keptSeen = {};
     for (const [k, ts] of Object.entries(parsed.seen || {})) {
-      if ((ts || 0) >= cutoff && Object.keys(keptSeen).length < 300) keptSeen[k] = ts;
+      if ((ts || 0) >= cutoff && Object.keys(keptSeen).length < 400) keptSeen[k] = ts;
     }
     const keptPublished = Array.isArray(parsed.published)
-      ? parsed.published.filter(p => (p.at || 0) >= publishedCutoff).slice(0, 120)
+      ? parsed.published.filter(p => (p.at || 0) >= publishedCutoff).slice(0, 150)
       : [];
     const keptFailed = Array.isArray(parsed.failed)
-      ? parsed.failed.filter(f => (f.at || 0) >= cutoff).slice(0, 60)
+      ? parsed.failed.filter(f => (f.at || 0) >= cutoff).slice(0, 80)
       : [];
     const keptBlocked = Array.isArray(parsed.blocked)
-      ? parsed.blocked.filter(b => (b.at || 0) >= cutoff).slice(0, 60)
+      ? parsed.blocked.filter(b => (b.at || 0) >= cutoff).slice(0, 80)
       : [];
-    return { seen: keptSeen, published: keptPublished, failed: keptFailed, blocked: keptBlocked };
+    return {
+      lastSheetRow: Math.max(1, Number(parsed.lastSheetRow) || 1),
+      seen: keptSeen,
+      published: keptPublished,
+      failed: keptFailed,
+      blocked: keptBlocked
+    };
   } catch (_) {
-    return { seen: {}, published: [], failed: [], blocked: [] };
+    return { lastSheetRow: 1, seen: {}, published: [], failed: [], blocked: [] };
   }
 }
 
@@ -457,38 +725,75 @@ export function isTsApRelevantStory(story) {
   return TSAP_RELEVANCE_RE.test(`${story?.title || ''} ${story?.snippet || ''} ${(story?.rssParagraphs || []).slice(0, 2).join(' ')}`);
 }
 
-export async function collectUnseenStories(opts = {}) {
-  const includeEnglish = opts.includeEnglish ?? true;
-  const sourceFeeds = Array.isArray(opts.feeds) && opts.feeds.length ? opts.feeds : FEEDS;
-  const activeFeeds = sourceFeeds.filter(f => !f.optionalEnglish || includeEnglish);
+export async function collectSheetStories({ sheetId = '', webhookUrl = '', sinceRow = 1 } = {}) {
   const warnings = [];
-  const rawItems = [];
+  const stories = [];
+  let sourceOk = false;
+  let scannedLastRow = sinceRow;
+  const hook = String(webhookUrl || process.env.SHEET_WEBHOOK_URL || '').trim();
+  const id = String(sheetId || process.env.SHEET_ID || '').trim();
 
-  await Promise.all(activeFeeds.map(async feed => {
+  if (hook) {
     try {
-      const res = await fetch(feed.rssUrl, { headers: FETCH_HEADERS, signal: AbortSignal.timeout(14000) });
+      const sep = hook.includes('?') ? '&' : '?';
+      const url = `${hook}${sep}action=sheet&sinceRow=${encodeURIComponent(Math.max(1, Number(sinceRow) || 1))}`;
+      const res = await fetch(url, { headers: FETCH_HEADERS, signal: AbortSignal.timeout(12000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const xml = await res.text();
-      const parsed = parseRssXmlString(xml, feed);
-      const filtered = parsed.filter(item => {
-        if (!includeEnglish && !/[\u0C00-\u0C7F]/.test(`${item.title} ${item.snippet}`)) return false;
-        return !feed.optionalEnglish || isTsApRelevantStory(item);
-      });
-      rawItems.push(...filtered);
+      const data = await res.json();
+      if (Array.isArray(data?.rows)) {
+        sourceOk = true;
+        if (Number(data.lastRow) > scannedLastRow) scannedLastRow = Number(data.lastRow);
+        stories.push(...sheetRowsToStories(data.rows, { sinceRow: 1, hasExactRowNumber: true }));
+        return { stories, warnings, sourceOk, scannedLastRow, mode: 'webhook' };
+      }
+      if (data?.error) warnings.push(`sheet_webhook: ${data.error}`);
     } catch (err) {
-      warnings.push(`${feed.id}: ${err.message}`);
+      warnings.push(`sheet_webhook: ${err.message}`);
     }
-  }));
+  }
+
+  if (id) {
+    try {
+      // Fetch CSV without assuming fixed column letters (survives column reorders)
+      const plainUrl = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(id)}/gviz/tq?tqx=out:csv`;
+      const res = await fetch(plainUrl, { headers: FETCH_HEADERS, signal: AbortSignal.timeout(12000) });
+      if (!res.ok) {
+        if (res.status === 401 || res.status === 403) {
+          throw new Error('Sheet is private (set Share -> Anyone with link Viewer, or configure SHEET_WEBHOOK_URL)');
+        }
+        throw new Error(`HTTP ${res.status}`);
+      }
+      sourceOk = true;
+      const csvText = await res.text();
+      stories.push(...sheetRowsToStories(parseCsvRows(csvText), { hasExactRowNumber: false }));
+    } catch (err) {
+      warnings.push(`sheet: ${err.message}`);
+    }
+  }
+
+  return { stories, warnings, sourceOk, scannedLastRow, mode: 'csv' };
+}
+
+export async function collectUnseenStories(opts = {}) {
+  const sheetRes = await collectSheetStories({
+    sheetId: opts.sheetId,
+    webhookUrl: opts.webhookUrl,
+    sinceRow: opts.sinceRow ?? 1
+  });
 
   return {
-    stories: filterFreshCandidates(rawItems, opts),
-    warnings,
-    feedCount: activeFeeds.length
+    stories: filterFreshCandidates(sheetRes.stories, opts),
+    rawCount: sheetRes.stories.length,
+    warnings: sheetRes.warnings,
+    sourceOk: sheetRes.sourceOk,
+    scannedLastRow: sheetRes.scannedLastRow
   };
 }
 
 export function scoreStoryImportance(story, nowMs = Date.now()) {
   let score = 0;
+  // Curated Google Sheet stories prepared by Gemini scheduler take highest priority
+  if (story.sourceType === 'sheet_curator') score += 30;
   // Multi-outlet coverage is the strongest breaking/trending signal
   score += Math.min(Math.max(0, (story.sourceCount || 1) - 1), 3) * 35;
   // Real verified photo drives far stronger IG/FB engagement than text-only cover

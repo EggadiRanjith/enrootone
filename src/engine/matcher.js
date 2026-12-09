@@ -231,10 +231,11 @@
     if (!cleaned) return [];
     const MARK = '\uE000';
     const shielded = cleaned
+      .replace(/\.{2,}/g, '. ')
       .replace(/\b(Mr|Mrs|Ms|Dr|Prof|Sr|Jr|St|Rs|No|Sq|Km|Cr|vs)\./gi, `$1${MARK}`)
       .replace(/(^|[\s(])([A-Z])\.(?=\s+[A-Z])/g, `$1$2${MARK}`);
     return shielded
-      .split(/(?<=[.!?।])\s+/)
+      .split(/(?<=[.!?।॥])\s+/)
       .map(s => s.replace(new RegExp(MARK, 'g'), '.').trim())
       .filter(Boolean);
   }
@@ -258,8 +259,14 @@
   }
 
   function fitCompleteSentences(text, maxChars) {
-    const clean = String(text || '').replace(/\s+/g, ' ').trim();
-    if (!clean || clean.length <= maxChars) return clean;
+    const clean = String(text || '').replace(/\s+/g, ' ').replace(/\.{2,}/g, '. ').replace(/\s+/g, ' ').trim();
+    if (!clean) return '';
+    const ensureEnd = (str) => {
+      const s = String(str || '').replace(/[,\s;:\-–—…]+$/g, '').trim();
+      if (!s) return '';
+      return /[.!?।॥]$/.test(s) ? s : `${s}.`;
+    };
+    if (clean.length <= maxChars) return ensureEnd(clean);
     const sents = splitIntoSentences(clean);
     let acc = '';
     for (const s of sents) {
@@ -267,8 +274,15 @@
       if (next.length > maxChars) break;
       acc = next;
     }
-    if (acc.length >= Math.min(45, clean.length * 0.45)) return acc;
-    return ENGINE.clampText(clean, maxChars);
+    if (acc.length >= Math.min(85, clean.length * 0.45)) return ensureEnd(acc);
+    // Single oversized Telugu/English sentence: trim cleanly at clause/word boundary and close sentence
+    const slice = clean.slice(0, maxChars);
+    const clauseBreak = slice.match(/^([\s\S]{85,}?)(?:[,;–—-]|\s+:\s+)/);
+    if (clauseBreak && clauseBreak[1].trim().length >= 85) {
+      return ensureEnd(clauseBreak[1]);
+    }
+    const wordBound = slice.replace(/\s+\S*$/, '').trim();
+    return ensureEnd(wordBound.length >= 60 ? wordBound : ENGINE.clampText(clean, maxChars - 1));
   }
 
   function assessCoverInfo(cardData = {}) {
@@ -590,12 +604,28 @@
   function buildSocialCaption({ story = {}, cardData = {}, region = {}, channel = null, aiLead = '', isSensitive = false } = {}) {
     const bodyText = (cardData.slides || []).map(s => s.body || '').join(' ');
     const fullText = `${cardData.headline || ''} ${cardData.summary || ''} ${bodyText} ${story.snippet || ''}`;
-    const tags = extractSocialHashtags(region, fullText, channel);
+    const autoTags = extractSocialHashtags(region, fullText, channel);
+    const customTags = Array.isArray(story.customHashtags) ? story.customHashtags.filter(t => /^#/.test(t)) : [];
+    const tags = customTags.length
+      ? [...new Set([...customTags, ...(customTags.includes('#EnrootOne') ? [] : ['#EnrootOne'])])].slice(0, 8)
+      : autoTags;
     const keywords = extractSearchKeywords(fullText, region, channel);
     const handle = channel?.brandHandle || `@${channel?.postingBrand || channel?.brandName || 'enrootone.telugu.news'}`;
     const publisher = story.publisher || cardData.source || channel?.brandName || 'EnrootOne';
     const creditPart = cardData.imageCredit ? ` | ${cardData.imageCredit}` : '';
     const isTelugu = /[\u0C00-\u0C7F]/.test(fullText) || channel?.id === 'ts-ap';
+
+    const curatedDesc = String(story.customCaption || '')
+      .replace(/https?:\/\/\S+/gi, '')
+      .replace(/#[A-Za-z0-9_\u0C00-\u0C7F]+/g, '')
+      .replace(/\s+\n/g, '\n')
+      .trim();
+    if (curatedDesc && curatedDesc.length >= 40) {
+      const curatedLines = [curatedDesc, '', `Credits: Source ${publisher}${creditPart}`];
+      if (keywords.length) curatedLines.push(`Keywords: ${keywords.join(', ')}`);
+      if (tags.length) curatedLines.push(tags.join(' '));
+      return curatedLines.join('\n').trim();
+    }
 
     const hookPrefix = isSensitive
       ? '📌'

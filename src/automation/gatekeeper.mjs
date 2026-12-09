@@ -3,7 +3,8 @@ import path from 'node:path';
 
 const PNG_MAGIC = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const LEAKED_HTML_RE = /<\/?(?:p|a|div|span|strong|em|br|img)\b|href=|data-type=|&(?:lt|gt|amp);/i;
-const PLACEHOLDER_RE = /\b(?:undefined|null|NaN|Key appointment or person in news|Smit Machchhar|lorem ipsum)\b/i;
+const PLACEHOLDER_RE = /\b(?:undefined|null|NaN|Key appointment or person in news|Smit Machchhar|lorem ipsum|TBD|TODO)\b|\[INSERT/i;
+const URL_IN_TEXT_RE = /https?:\/\/\S+/i;
 
 export const MIN_SUMMARY_CHARS = 45;
 export const MIN_SLIDE_BODY_CHARS = 300;
@@ -11,6 +12,22 @@ export const MIN_TOTAL_STORY_CHARS = 420;
 export const MIN_COVER_HEADLINE_CHARS = 24;
 export const MIN_COVER_SUMMARY_CHARS = 110;
 export const MIN_COVER_INFO_CHARS = 130;
+
+function readPngIhdrDims(buf) {
+  if (!Buffer.isBuffer(buf) || buf.length < 24) return null;
+  if (!buf.subarray(0, 8).equals(PNG_MAGIC)) return null;
+  if (buf.subarray(12, 16).toString('ascii') !== 'IHDR') return null;
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
+
+function normGateTokens(str) {
+  return String(str || '')
+    .toLowerCase()
+    .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(w => w.length > 2);
+}
 
 export function assessCoverInfo(cardData = {}) {
   const headline = String(cardData.headline || '').trim();
@@ -27,6 +44,9 @@ export function assessCoverInfo(cardData = {}) {
   }
   if (summary && !/[.!?।॥]$/.test(summary)) {
     reasons.push('Cover summary must end with a complete sentence');
+  }
+  if (headline && summary && headline.toLowerCase() === summary.toLowerCase()) {
+    reasons.push('Cover summary duplicates headline');
   }
   return { passed: reasons.length === 0, reasons };
 }
@@ -46,7 +66,14 @@ export function runQualityGate({ story, cardData, socialCaption, files = [], ski
 
     if (headline.length < 15) reasons.push('Headline too short (<15 chars)');
     if (summary.length < MIN_SUMMARY_CHARS) reasons.push(`Summary too short (<${MIN_SUMMARY_CHARS} chars)`);
-    if (headline.toLowerCase() === summary.toLowerCase()) reasons.push('Summary duplicates headline');
+
+    // Script consistency gate: a Telugu source story must not degrade into an English placeholder cover
+    if (/[\u0C00-\u0C7F]/.test(story?.title || '') && !/[\u0C00-\u0C7F]/.test(headline)) {
+      reasons.push('Telugu story must keep Telugu script in cover headline');
+    }
+    if (/[\u0C00-\u0C7F]/.test(story?.snippet || '') && !/[\u0C00-\u0C7F]/.test(summary)) {
+      reasons.push('Telugu story must keep Telugu script in cover summary');
+    }
 
     const textToInspect = [
       headline,
@@ -61,18 +88,30 @@ export function runQualityGate({ story, cardData, socialCaption, files = [], ski
     if (PLACEHOLDER_RE.test(textToInspect)) {
       reasons.push('Placeholder or invalid token detected in text');
     }
+    if (/^\s*AUTO\s*$/i.test(String(cardData.imageUrl || ''))) {
+      reasons.push('Unresolved "AUTO" image placeholder leaked into cardData');
+    }
 
     const slides = Array.isArray(cardData.slides) ? cardData.slides : [];
     if (slides.length < 1) {
       reasons.push('Carousel must have at least 2 total slides (cover + 1+ content slides)');
     }
+    const sumTokens = normGateTokens(summary);
     let totalBodyChars = 0;
     for (let i = 0; i < slides.length; i++) {
       const s = slides[i];
-      const bodyLen = String(s.body || '').trim().length;
+      const bodyStr = String(s.body || '').trim();
+      const bodyLen = bodyStr.length;
       totalBodyChars += bodyLen;
       if (bodyLen < minSlideChars) {
         reasons.push(`Slide ${i + 2} content insufficient (<${minSlideChars} chars, got ${bodyLen})`);
+      }
+      if (i === 0 && sumTokens.length >= 6) {
+        const bodyTokens = new Set(normGateTokens(bodyStr.slice(0, summary.length + 80)));
+        const common = sumTokens.filter(t => bodyTokens.has(t)).length;
+        if (common / sumTokens.length >= 0.9 && bodyLen < 420) {
+          reasons.push('Slide 2 repeats Cover summary without sufficient new context');
+        }
       }
       if (/^\d{1,2}\s*[·•:\-]/.test(String(s.title || ''))) {
         reasons.push(`Slide ${i + 2} contains numbered prefix in title`);
@@ -94,8 +133,20 @@ export function runQualityGate({ story, cardData, socialCaption, files = [], ski
     }
   }
 
-  if (!socialCaption || String(socialCaption).trim().length < 25) {
-    reasons.push('Social caption is missing or too short');
+  const capStr = String(socialCaption || '').trim();
+  if (!capStr || capStr.length < 55) {
+    reasons.push('Social caption is missing or too short (<55 chars)');
+  } else {
+    if (URL_IN_TEXT_RE.test(capStr)) {
+      reasons.push('Social caption contains raw URL (strip links before IG/FB posting)');
+    }
+    if (!/credits\s*:/i.test(capStr)) {
+      reasons.push('Social caption missing Credits attribution line');
+    }
+    const tags = capStr.match(/#[A-Za-z0-9_\u0C00-\u0C7F]{2,}/g) || [];
+    if (tags.length < 2 || tags.length > 10) {
+      reasons.push(`Social caption hashtags out of bounds (got ${tags.length}, expect 2..10)`);
+    }
   }
 
   const blockWordsRaw = String(process.env.GATE_BLOCK_WORDS || '').trim();
@@ -118,6 +169,11 @@ export function runQualityGate({ story, cardData, socialCaption, files = [], ski
         }
         if (!f.buffer.subarray(0, 8).equals(PNG_MAGIC)) {
           reasons.push(`${f.fileName || 'slide.png'} does not have a valid PNG signature`);
+          continue;
+        }
+        const dims = readPngIhdrDims(f.buffer);
+        if (dims && (dims.width !== 1080 || dims.height !== 1350)) {
+          reasons.push(`${f.fileName || 'slide.png'} invalid dimensions (${dims.width}x${dims.height}, expected 1080x1350)`);
         }
       }
     }

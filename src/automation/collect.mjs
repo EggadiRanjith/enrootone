@@ -386,13 +386,14 @@ export function parseHashtagList(raw) {
   return [...new Set(matches)].slice(0, 8);
 }
 
-export function sheetRowsToStories(rows = [], { sinceRow = 1, hasExactRowNumber = false } = {}) {
+export function sheetRowsToStories(rows = [], { sinceRow = 1, hasExactRowNumber = false, statusField = 'status' } = {}) {
+  const statusKey = String(statusField || 'status').trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'status';
   const out = [];
   for (const row of rows) {
     const rowNum = Number(row._rowNumber) || null;
     if (hasExactRowNumber && rowNum && sinceRow > 1 && rowNum <= sinceRow) continue;
 
-    const status = String(row.status || '').trim().toUpperCase();
+    const status = String(row[statusKey] ?? '').trim().toUpperCase();
     if (status && status !== 'READY') continue;
 
     const title = decodeHtmlEntities(row.headline || row.title || '').replace(/\s+/g, ' ').trim();
@@ -433,6 +434,7 @@ export function sheetRowsToStories(rows = [], { sinceRow = 1, hasExactRowNumber 
       customHashtags,
       sheetRow: rowNum,
       hasExactRowNumber,
+      statusField: statusKey,
       regionHint: inferRegionHintFromText(`${title} ${fullArticle}`),
       sourceType: 'sheet_curator'
     });
@@ -743,25 +745,26 @@ export function isTsApRelevantStory(story) {
   return TSAP_RELEVANCE_RE.test(`${story?.title || ''} ${story?.snippet || ''} ${(story?.rssParagraphs || []).slice(0, 2).join(' ')}`);
 }
 
-export async function collectSheetStories({ sheetId = '', webhookUrl = '', sinceRow = 1 } = {}) {
+export async function collectSheetStories({ sheetId = '', webhookUrl = '', sinceRow = 1, statusField = 'status' } = {}) {
   const warnings = [];
   const stories = [];
   let sourceOk = false;
   let scannedLastRow = sinceRow;
   const hook = String(webhookUrl || process.env.SHEET_WEBHOOK_URL || '').trim();
   const id = String(sheetId || process.env.SHEET_ID || '').trim();
+  const colName = String(statusField || 'status').trim() || 'status';
 
   if (hook) {
     try {
       const sep = hook.includes('?') ? '&' : '?';
-      const url = `${hook}${sep}action=sheet&sinceRow=${encodeURIComponent(Math.max(1, Number(sinceRow) || 1))}`;
+      const url = `${hook}${sep}action=sheet&sinceRow=${encodeURIComponent(Math.max(1, Number(sinceRow) || 1))}&statusCol=${encodeURIComponent(colName)}`;
       const res = await fetch(url, { headers: FETCH_HEADERS, signal: AbortSignal.timeout(12000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       if (Array.isArray(data?.rows)) {
         sourceOk = true;
         if (Number(data.lastRow) > scannedLastRow) scannedLastRow = Number(data.lastRow);
-        stories.push(...sheetRowsToStories(data.rows, { sinceRow: 1, hasExactRowNumber: true }));
+        stories.push(...sheetRowsToStories(data.rows, { sinceRow: 1, hasExactRowNumber: true, statusField: colName }));
         return { stories, warnings, sourceOk, scannedLastRow, mode: 'webhook' };
       }
       if (data?.error) warnings.push(`sheet_webhook: ${data.error}`);
@@ -783,7 +786,7 @@ export async function collectSheetStories({ sheetId = '', webhookUrl = '', since
       }
       sourceOk = true;
       const csvText = await res.text();
-      stories.push(...sheetRowsToStories(parseCsvRows(csvText), { hasExactRowNumber: false }));
+      stories.push(...sheetRowsToStories(parseCsvRows(csvText), { hasExactRowNumber: false, statusField: colName }));
     } catch (err) {
       warnings.push(`sheet: ${err.message}`);
     }
@@ -796,7 +799,8 @@ export async function collectUnseenStories(opts = {}) {
   const sheetRes = await collectSheetStories({
     sheetId: opts.sheetId,
     webhookUrl: opts.webhookUrl,
-    sinceRow: opts.sinceRow ?? 1
+    sinceRow: opts.sinceRow ?? 1,
+    statusField: opts.statusField || 'status'
   });
 
   return {

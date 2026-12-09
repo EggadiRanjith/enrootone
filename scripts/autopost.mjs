@@ -53,11 +53,13 @@ function parseFlags(argv) {
     dryRun: argv.includes('--dry-run'),
     skipRender: argv.includes('--skip-render'),
     carouselOnly: argv.includes('--carousel'),
+    mode: process.env.POST_MODE?.trim() || '',
     maxPosts: null,
     approveId: process.env.APPROVE_ID?.trim() || ''
   };
   for (const arg of argv) {
     if (arg.startsWith('--channel=')) flags.channelId = arg.slice(10).trim();
+    if (arg.startsWith('--mode=')) flags.mode = arg.slice(7).trim();
     if (arg.startsWith('--max=')) flags.maxPosts = Math.max(1, Number(arg.slice(6)) || 1);
     if (arg.startsWith('--approve=')) flags.approveId = arg.slice(10).trim();
   }
@@ -118,9 +120,10 @@ function buildCarouselAltTexts(item, slideCount) {
   return out;
 }
 
-async function notifySheetStatus(story, status) {
+async function notifySheetStatus(story, status, statusField = 'status') {
   const hook = String(process.env.SHEET_WEBHOOK_URL || '').trim();
   if (!hook || story?.sourceType !== 'sheet_curator') return;
+  const col = statusField || story.statusField || 'status';
   try {
     const res = await fetch(hook, {
       method: 'POST',
@@ -131,7 +134,8 @@ async function notifySheetStatus(story, status) {
         rowNumber: story.sheetRow || null,
         articleUrl: story.link,
         headline: story.title,
-        status
+        status,
+        statusColumn: col
       })
     });
     if (!res.ok) {
@@ -311,19 +315,25 @@ async function run() {
   await loadLocalEnvIfPresent(path.join(REPO_ROOT, '.env'));
   const flags = parseFlags(process.argv.slice(2));
   const channel = await loadChannelConfig(REPO_ROOT, flags.channelId);
-  const statePath = path.join(REPO_ROOT, 'data', 'state', `${channel.id}.json`);
-  const pendingPath = path.join(REPO_ROOT, 'data', 'pending', `${channel.id}.json`);
-  const outChannelRoot = path.join(OUT_ROOT, channel.id);
-
   const c = channel.constraints || {};
   if (!flags.dryRun && !flags.approveId && !process.argv.includes('--force') && channel.automationEnabled === false) {
     console.log(`Channel [${channel.id}] (${channel.postingBrand}) skipped: automationEnabled=false.`);
     return;
   }
 
+  const postMode = flags.carouselOnly
+    ? 'carousel'
+    : ((flags.mode || process.env.POST_MODE || channel.postMode || 'carousel').toLowerCase() === 'video' ? 'video' : 'carousel');
+  const statusField = postMode === 'video'
+    ? (channel.videoStatusColumn || 'video_status')
+    : (channel.imageStatusColumn || 'status');
+  const stateKey = postMode === 'video' ? `${channel.id}-video` : channel.id;
+  const statePath = path.join(REPO_ROOT, 'data', 'state', `${stateKey}.json`);
+  const pendingPath = path.join(REPO_ROOT, 'data', 'pending', `${stateKey}.json`);
+  const outChannelRoot = path.join(OUT_ROOT, stateKey);
+
   const retentionHours = Number(process.env.RETENTION_HOURS) || 72;
   const maxPosts = flags.maxPosts || Number(process.env.MAX_POSTS_PER_RUN) || Number(c.maxPostsPerRun) || 10;
-  const postMode = flags.carouselOnly ? 'carousel' : (channel.postMode || process.env.POST_MODE || 'video');
   const videoFrames = Math.max(93, Math.round((Number(channel.videoDurationSeconds) || 3.1) * 30));
   const postDelayMs = flags.dryRun ? 0 : (Number(process.env.POST_DELAY_SECONDS ?? channel.postCooldownSeconds ?? 15) * 1000);
   const keepLocal = flags.dryRun || process.env.KEEP_LOCAL_PNGS === 'true';
@@ -404,6 +414,7 @@ async function run() {
     sheetId: channel.sheetId,
     webhookUrl: process.env.SHEET_WEBHOOK_URL,
     sinceRow: 1,
+    statusField,
     seen: state.seen,
     recentPublished: state.published,
     pendingItems: pendingQueue,
@@ -466,7 +477,7 @@ async function run() {
             state.seen[story.id] = Date.now();
             advanceSheetCursor(state, story);
             await saveState(statePath, state);
-            await notifySheetStatus(story, 'SKIPPED');
+            await notifySheetStatus(story, 'SKIPPED', statusField);
           }
           continue;
         }
@@ -498,7 +509,7 @@ async function run() {
             state.seen[story.id] = Date.now();
             advanceSheetCursor(state, story);
             await saveState(statePath, state);
-            await notifySheetStatus(story, 'SKIPPED');
+            await notifySheetStatus(story, 'SKIPPED', statusField);
           }
           continue;
         }
@@ -541,7 +552,7 @@ async function run() {
             state.seen[story.id] = Date.now();
             advanceSheetCursor(state, story);
             await saveState(statePath, state);
-            await notifySheetStatus(story, 'SKIPPED');
+            await notifySheetStatus(story, 'SKIPPED', statusField);
           }
           if (!isSparseOnly) failureCount += 1;
           continue;
@@ -611,7 +622,7 @@ async function run() {
         });
         advanceSheetCursor(state, story);
         await saveState(statePath, state);
-        await notifySheetStatus(story, 'POSTED');
+        await notifySheetStatus(story, 'POSTED', statusField);
         succeededCount += 1;
 
         if (succeededCount < targetCount && idx < candidatePool.length - 1 && postDelayMs > 0) {
@@ -626,7 +637,7 @@ async function run() {
           succeededCount += 1;
           if (!flags.dryRun) {
             advanceSheetCursor(state, rawStory);
-            await notifySheetStatus(rawStory, 'POSTED');
+            await notifySheetStatus(rawStory, 'POSTED', statusField);
           }
         }
         console.error(`  Story [${rawStory.id}] FAILED:`, err.message);

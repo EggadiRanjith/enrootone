@@ -1,18 +1,12 @@
 import React from 'react';
-import {
-  AbsoluteFill,
-  Img,
-  interpolate,
-  spring,
-  useCurrentFrame,
-  useVideoConfig
-} from 'remotion';
+import { AbsoluteFill, Img } from 'remotion';
 
-const SAFE_L = 74;
-const SAFE_R = 58;
+const SAFE_L = 80;
+const SAFE_R = 80;
+const CONTENT_W = 1080 - SAFE_L - SAFE_R; // 920px
 
 function hexToRgba(hex, alpha) {
-  const clean = String(hex || '#b3342a').replace('#', '');
+  const clean = String(hex || '#b91c1c').replace('#', '');
   const full = clean.length === 3
     ? clean.split('').map(c => c + c).join('')
     : clean.padEnd(6, '0').slice(0, 6);
@@ -20,26 +14,115 @@ function hexToRgba(hex, alpha) {
   return `rgba(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}, ${alpha})`;
 }
 
-// Compute adaptive font sizes cleanly based on character density & image presence so full info fits without overflow
-function computeSizes({ headlineLen, bodyLen, hasPhoto }) {
-  if (hasPhoto) {
-    const headSize = headlineLen <= 46 ? 48 : (headlineLen <= 72 ? 42 : 36);
-    let bodySize = 26;
-    if (bodyLen <= 360) bodySize = 31;
-    else if (bodyLen <= 540) bodySize = 27;
-    else if (bodyLen <= 760) bodySize = 24;
-    else if (bodyLen <= 980) bodySize = 22;
-    else bodySize = 20;
-    return { headSize, leadSize: Math.min(33, bodySize + 3), bodySize };
+// Emotion-aware palette system: keeps clean gallery readability while matching story emotion
+export function resolveEmotionPalette(text = '', fallbackStyle = {}) {
+  const src = String(text || '').toLowerCase();
+
+  if (/\b(?:accident|crash|dead|death|killed|murder|suicide|arrest|raid|court|verdict|bail|scam|fraud)\b|ప్రమాదం|మృతి|మరణ|హత్య|ఆత్మహత్య|అరెస్ట్|కోర్టు|తీర్పు|బెయిల్|విషాదం|నేరం/i.test(src)) {
+    return {
+      mood: 'SERIOUS',
+      badgeText: 'VERIFIED REPORT',
+      bg: '#f3f5f8',
+      surface: '#ffffff',
+      ink: '#0f172a',
+      muted: '#475569',
+      accent: '#1e3a8a',
+      accentInk: '#ffffff',
+      line: '#d6dde8',
+      font: 'serif'
+    };
   }
-  const headSize = headlineLen <= 46 ? 60 : (headlineLen <= 72 ? 52 : 44);
-  let bodySize = 30;
-  if (bodyLen <= 360) bodySize = 38;
-  else if (bodyLen <= 540) bodySize = 33;
-  else if (bodyLen <= 760) bodySize = 29;
-  else if (bodyLen <= 980) bodySize = 26;
-  else bodySize = 23;
-  return { headSize, leadSize: Math.min(40, bodySize + 4), bodySize };
+
+  if (/\b(?:alert|warning|heavy rain|monsoon|cyclone|flood|virus|nipah|outbreak|fire|curfew|breaking|traffic|outage)\b|హెచ్చరిక|అలర్ట్|భారీ వర్ష|తుఫాను|వరద|నిపా|అగ్ని|బంద్|అత్యవసర/i.test(src)) {
+    return {
+      mood: 'URGENT',
+      badgeText: 'BREAKING UPDATE',
+      bg: '#fffaf8',
+      surface: '#ffffff',
+      ink: '#18181b',
+      muted: '#52525b',
+      accent: '#dc2626',
+      accentInk: '#ffffff',
+      line: '#f0dada',
+      font: 'sans'
+    };
+  }
+
+  if (/\b(?:scheme|welfare|mahalakshmi|job|recruitment|dsc|tgpsc|appsc|scholarship|inaugurat|launch|startup|innovation|metro|good news|bonus|farmer|paddy)\b|పథకం|మహాలక్ష్మి|ఉద్యోగాలు|నోటిఫికేషన్|గుడ్‌న్యూస్|శుభవార్త|ఆవిష్కరణ|మెట్రో|రైతు|బోనస్|పెట్టుబడులు/i.test(src)) {
+    return {
+      mood: 'POSITIVE',
+      badgeText: 'FULL STORY',
+      bg: '#f7faf8',
+      surface: '#ffffff',
+      ink: '#0d211b',
+      muted: '#476359',
+      accent: '#0f766e',
+      accentInk: '#ffffff',
+      line: '#cfe3dc',
+      font: 'serif'
+    };
+  }
+
+  if (/\b(?:cricket|ipl|srh|match|win|medal|festival|bonalu|bathukamma|temple|tirupati|tirumala|heritage|cinema)\b|క్రికెట్|మ్యాచ్|విజయం|పండుగ|బోనాలు|బతుకమ్మ|ఆలయం|తిరుమల|సినిమా/i.test(src)) {
+    return {
+      mood: 'CELEBRATION',
+      badgeText: 'SPECIAL STORY',
+      bg: '#fcf8f0',
+      surface: '#ffffff',
+      ink: '#1f160d',
+      muted: '#6b5744',
+      accent: '#b45309',
+      accentInk: '#ffffff',
+      line: '#ebdcc7',
+      font: 'serif'
+    };
+  }
+
+  return {
+    mood: 'EDITORIAL',
+    badgeText: 'FULL STORY',
+    bg: '#faf7f0',
+    surface: '#ffffff',
+    ink: '#141619',
+    muted: '#525866',
+    accent: fallbackStyle?.accent || '#b91c1c',
+    accentInk: '#ffffff',
+    line: '#e4ded2',
+    font: fallbackStyle?.font || 'serif'
+  };
+}
+
+// Spacious typography & airy line-height sized for 9:16 mobile reading without congestion
+function computeSizes({ headlineLen, bodyLen, photoMode }) {
+  if (photoMode === 'landscape') {
+    const headSize = headlineLen <= 46 ? 54 : (headlineLen <= 72 ? 46 : 39);
+    let bodySize = 31;
+    if (bodyLen <= 380) bodySize = 36;
+    else if (bodyLen <= 560) bodySize = 33;
+    else if (bodyLen <= 760) bodySize = 30;
+    else if (bodyLen <= 980) bodySize = 27;
+    else bodySize = 24;
+    return { headSize, leadSize: Math.min(39, bodySize + 3), bodySize };
+  }
+  if (photoMode === 'portrait') {
+    const headSize = headlineLen <= 42 ? 44 : (headlineLen <= 68 ? 38 : 34);
+    let bodySize = 33;
+    if (bodyLen <= 380) bodySize = 38;
+    else if (bodyLen <= 560) bodySize = 35;
+    else if (bodyLen <= 760) bodySize = 31;
+    else if (bodyLen <= 980) bodySize = 28;
+    else bodySize = 25;
+    return { headSize, leadSize: Math.min(41, bodySize + 3), bodySize };
+  }
+  // Open text-first editorial canvas: sized to use middle reading band generously without overflowing down
+  const headSize = headlineLen <= 46 ? 70 : (headlineLen <= 72 ? 60 : 50);
+  let bodySize = 39;
+  if (bodyLen <= 380) bodySize = 46;
+  else if (bodyLen <= 560) bodySize = 42;
+  else if (bodyLen <= 760) bodySize = 38;
+  else if (bodyLen <= 980) bodySize = 34;
+  else bodySize = 30;
+  return { headSize, leadSize: Math.min(48, bodySize + 4), bodySize };
 }
 
 export const NewsReelComposition = ({
@@ -50,29 +133,39 @@ export const NewsReelComposition = ({
   fullBody = '',
   source = 'EnrootOne Desk',
   imageUrl = '',
-  style = {},
-  photoPalette = []
+  imageWidth = 0,
+  imageHeight = 0,
+  style = {}
 }) => {
-  const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-
-  const accent = style?.accent || '#dc2626';
-  const accentInk = style?.accentInk || '#ffffff';
-  const dark = Boolean(style?.dark);
-  const bg = style?.bg || (dark ? '#0b0d14' : '#faf7f0');
-  const surface = style?.surface || (dark ? '#161a26' : '#ffffff');
-  const ink = style?.ink || (dark ? '#f8fafc' : '#141619');
-  const muted = style?.muted || (dark ? '#a3adc2' : '#525866');
-  const borderCol = style?.line || (dark ? 'rgba(255,255,255,0.14)' : 'rgba(20,24,20,0.12)');
-  const useSerif = style?.font === 'serif';
+  const emotionTheme = resolveEmotionPalette(`${kicker} ${headline} ${summary} ${fullBody}`, style);
+  const accent = emotionTheme.accent;
+  const accentInk = emotionTheme.accentInk;
+  const bg = emotionTheme.bg;
+  const surface = emotionTheme.surface;
+  const ink = emotionTheme.ink;
+  const muted = emotionTheme.muted;
+  const borderCol = emotionTheme.line;
+  const useSerif = emotionTheme.font === 'serif';
 
   const hasPhoto = Boolean(imageUrl && String(imageUrl).trim());
+  const ratio = (imageWidth > 0 && imageHeight > 0) ? (imageWidth / imageHeight) : 1.5;
+  const isPortraitOrSquare = hasPhoto && ratio < 1.15;
+  const photoMode = !hasPhoto ? 'none' : (isPortraitOrSquare ? 'portrait' : 'landscape');
+
+  // Dynamic photo box sizing based on true image aspect ratio (zero squishing/side-bars/head-cuts!)
+  const landscapeBoxH = hasPhoto && !isPortraitOrSquare
+    ? Math.max(410, Math.min(540, Math.round(CONTENT_W / Math.max(1.25, Math.min(2.25, ratio)))))
+    : 0;
+  const portraitBoxW = isPortraitOrSquare ? (ratio < 0.82 ? 360 : 410) : 0;
+  const portraitBoxH = isPortraitOrSquare
+    ? Math.max(380, Math.min(500, Math.round(portraitBoxW / Math.max(0.62, ratio))))
+    : 0;
+
   const textFont = useSerif
     ? '"Newsreader", "Noto Sans Telugu", "Nirmala UI", Georgia, serif'
     : '"Noto Sans Telugu", "Plus Jakarta Sans", "Nirmala UI", sans-serif';
   const uiFont = '"Plus Jakarta Sans", "Noto Sans Telugu", "Nirmala UI", sans-serif';
 
-  // Split full info cleanly into Bold Lead + Detailed Context without losing paragraphs
   const rawParas = [summary, ...String(fullBody || '').split(/\n+/)]
     .map(p => String(p || '').replace(/\s+/g, ' ').trim())
     .filter(Boolean);
@@ -89,19 +182,57 @@ export const NewsReelComposition = ({
   const { headSize, leadSize, bodySize } = computeSizes({
     headlineLen: headline.length,
     bodyLen: combinedLen,
-    hasPhoto
+    photoMode
   });
 
-  // Smooth kinetic motion over 3.1s (93 frames @ 30fps)
-  const photoScale = interpolate(frame, [0, durationInFrames], [1.0, 1.075], { extrapolateRight: 'clamp' });
-  const headSpring = spring({ frame, fps, config: { damping: 16, stiffness: 130 } });
-  const bodySpring = spring({ frame: Math.max(0, frame - 4), fps, config: { damping: 18, stiffness: 120 } });
-  const progressPct = interpolate(frame, [0, durationInFrames - 1], [0, 100], { extrapolateRight: 'clamp' });
+  const renderReadingBody = (airy = false) => (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: airy ? 28 : 22
+      }}
+    >
+      <div style={{ display: 'flex', gap: 22, alignItems: 'stretch' }}>
+        <div style={{ width: 6, flexShrink: 0, backgroundColor: accent, borderRadius: 4 }} />
+        <p
+          style={{
+            margin: 0,
+            fontFamily: textFont,
+            fontSize: leadSize,
+            lineHeight: 1.48,
+            fontWeight: 700,
+            color: ink
+          }}
+        >
+          {leadPara}
+        </p>
+      </div>
 
-  const headerTextColor = hasPhoto || dark ? 'rgba(255,255,255,0.94)' : '#141619';
-  const headerSubColor = hasPhoto || dark ? 'rgba(255,255,255,0.72)' : '#525866';
-  const badgeBg = hasPhoto || dark ? 'rgba(255,255,255,0.16)' : 'rgba(20,24,20,0.07)';
-  const pal0 = photoPalette?.[0] || accent;
+      {restParas.length ? (
+        <>
+          <div style={{ height: 1.5, width: '100%', backgroundColor: borderCol }} />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: airy ? 24 : 18 }}>
+            {restParas.slice(0, 3).map((para, idx) => (
+              <p
+                key={idx}
+                style={{
+                  margin: 0,
+                  fontFamily: textFont,
+                  fontSize: bodySize,
+                  lineHeight: 1.56,
+                  fontWeight: 500,
+                  color: '#252824'
+                }}
+              >
+                {para}
+              </p>
+            ))}
+          </div>
+        </>
+      ) : null}
+    </div>
+  );
 
   return (
     <AbsoluteFill
@@ -110,100 +241,33 @@ export const NewsReelComposition = ({
         color: ink,
         fontFamily: uiFont,
         overflow: 'hidden',
-        position: 'relative'
+        position: 'relative',
+        display: 'flex',
+        flexDirection: 'column'
       }}
     >
-      {/* Font imports */}
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Newsreader:wght@600;700&family=Noto+Sans+Telugu:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');`}</style>
 
-      {/* Subtle ambient corner radial glow & architectural grid (PNG style continuity) */}
+      {/* Soft static editorial wash & wide architectural grid */}
       <div
         style={{
           position: 'absolute',
           inset: 0,
           backgroundImage: `
-            radial-gradient(circle at 90% 10%, ${hexToRgba(accent, dark ? 0.2 : 0.1)} 0%, transparent 55%),
-            radial-gradient(circle at 12% 92%, ${hexToRgba(pal0, dark ? 0.16 : 0.08)} 0%, transparent 50%),
-            linear-gradient(to right, ${dark ? 'rgba(255,255,255,0.035)' : 'rgba(20,24,20,0.035)'} 1px, transparent 1px),
-            linear-gradient(to bottom, ${dark ? 'rgba(255,255,255,0.035)' : 'rgba(20,24,20,0.035)'} 1px, transparent 1px)
+            radial-gradient(circle at 88% 12%, ${hexToRgba(accent, 0.08)} 0%, transparent 55%),
+            radial-gradient(circle at 12% 88%, ${hexToRgba(accent, 0.05)} 0%, transparent 52%),
+            linear-gradient(to right, rgba(20,24,20,0.03) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(20,24,20,0.03) 1px, transparent 1px)
           `,
           backgroundSize: '100% 100%, 100% 100%, 96px 96px, 96px 96px',
           pointerEvents: 'none'
         }}
       />
 
-      {/* Top 6px accent stripe */}
-      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 6, backgroundColor: accent, zIndex: 20 }} />
+      {/* Top 8px solid brand stripe */}
+      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 8, backgroundColor: accent, zIndex: 20 }} />
 
-      {/* Top Hero Photo Band (if verified image exists) */}
-      {hasPhoto ? (
-        <div
-          style={{
-            position: 'relative',
-            width: '100%',
-            height: 410,
-            overflow: 'hidden',
-            flexShrink: 0
-          }}
-        >
-          <Img
-            src={imageUrl}
-            style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              transform: `scale(${photoScale})`,
-              transformOrigin: 'center center'
-            }}
-          />
-          <div
-            style={{
-              position: 'absolute',
-              inset: 0,
-              background: `linear-gradient(180deg, rgba(8,10,14,0.62) 0%, rgba(8,10,14,0.06) 35%, rgba(8,10,14,0.12) 68%, ${bg} 100%)`
-            }}
-          />
-        </div>
-      ) : null}
-
-      {/* Top Studio Watermark Header */}
-      <div
-        style={{
-          position: 'absolute',
-          top: 24,
-          left: SAFE_L,
-          right: SAFE_R,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          zIndex: 15
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'baseline', fontSize: 21, fontWeight: 700, fontFamily: '"Newsreader", Georgia, serif' }}>
-          <span style={{ color: headerTextColor }}>enrootone</span>
-          {brandSuffix ? (
-            <>
-              <span style={{ color: accent }}>.</span>
-              <span style={{ color: headerSubColor, fontFamily: uiFont, fontSize: 17, fontWeight: 600 }}>{brandSuffix}</span>
-            </>
-          ) : null}
-        </div>
-        <div
-          style={{
-            backgroundColor: badgeBg,
-            color: headerTextColor,
-            padding: '7px 16px',
-            borderRadius: 999,
-            fontSize: 15,
-            fontWeight: 700,
-            letterSpacing: '0.06em'
-          }}
-        >
-          FULL STORY
-        </div>
-      </div>
-
-      {/* Main Editorial Content Canvas (matches PNG safe margins & crisp hierarchy) */}
+      {/* Main Container: keeps photo-led layouts intact while placing text-only cleanly inside the golden center band */}
       <div
         style={{
           position: 'relative',
@@ -211,122 +275,262 @@ export const NewsReelComposition = ({
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
-          paddingTop: hasPhoto ? 6 : 96,
+          paddingTop: 168,
           paddingLeft: SAFE_L,
           paddingRight: SAFE_R,
-          paddingBottom: 86,
+          paddingBottom: hasPhoto ? 196 : 260,
           zIndex: 10
         }}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: hasPhoto ? 14 : 20, height: '100%' }}>
-          {/* Kicker Badge */}
-          <div
-            style={{
-              transform: `translateY(${(1 - headSpring) * 14}px)`,
-              opacity: headSpring,
-              display: 'flex',
-              alignItems: 'center',
-              gap: 12
-            }}
-          >
-            <div style={{ width: 54, height: 5, backgroundColor: accent, borderRadius: 3 }} />
-            <span
-              style={{
-                backgroundColor: accent,
-                color: accentInk,
-                padding: '6px 16px',
-                borderRadius: 999,
-                fontSize: 16,
-                fontWeight: 800,
-                letterSpacing: '0.05em',
-                textTransform: 'uppercase'
-              }}
-            >
-              {kicker}
-            </span>
-          </div>
-
-          {/* Max Bold Headline */}
-          <h1
-            style={{
-              margin: 0,
-              fontFamily: textFont,
-              fontSize: headSize,
-              lineHeight: 1.18,
-              fontWeight: 800,
-              color: ink,
-              transform: `translateY(${(1 - headSpring) * 18}px)`,
-              opacity: headSpring
-            }}
-          >
-            {headline}
-          </h1>
-
-          {/* Full Info Body Card (Lead with left accent bar + hairline + detailed context) */}
-          <div
-            style={{
-              flex: 1,
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-              backgroundColor: hasPhoto ? (dark ? 'rgba(255,255,255,0.045)' : 'rgba(255,255,255,0.78)') : surface,
-              border: `1.5px solid ${borderCol}`,
-              borderRadius: 16,
-              padding: hasPhoto ? '22px 28px' : '30px 34px',
-              gap: hasPhoto ? 14 : 20,
-              transform: `translateY(${(1 - bodySpring) * 14}px)`,
-              opacity: bodySpring,
-              overflow: 'hidden'
-            }}
-          >
-            {/* Bold Lead Summary with Vertical Accent Bar */}
-            <div style={{ display: 'flex', gap: 18, alignItems: 'stretch' }}>
-              <div style={{ width: 6, flexShrink: 0, backgroundColor: accent, borderRadius: 4 }} />
-              <p
+        {photoMode === 'none' ? (
+          <>
+            {/* 1. Studio Watermark Bar fixed at safe top */}
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
+              <div style={{ display: 'flex', alignItems: 'baseline', fontSize: 24, fontWeight: 700, fontFamily: '"Newsreader", Georgia, serif' }}>
+                <span style={{ color: '#141619' }}>enrootone</span>
+                {brandSuffix ? (
+                  <>
+                    <span style={{ color: accent }}>.</span>
+                    <span style={{ color: muted, fontFamily: uiFont, fontSize: 19, fontWeight: 600 }}>{brandSuffix}</span>
+                  </>
+                ) : null}
+              </div>
+              <div
                 style={{
-                  margin: 0,
-                  fontFamily: textFont,
-                  fontSize: leadSize,
-                  lineHeight: 1.38,
+                  backgroundColor: 'rgba(20,24,20,0.065)',
+                  color: '#141619',
+                  padding: '7px 17px',
+                  borderRadius: 999,
+                  fontSize: 14,
                   fontWeight: 700,
-                  color: ink
+                  letterSpacing: '0.06em'
                 }}
               >
-                {leadPara}
-              </p>
+                {emotionTheme.badgeText}
+              </div>
             </div>
 
-            {restParas.length ? (
-              <>
-                <div style={{ height: 1.5, width: '100%', backgroundColor: borderCol }} />
-                <div style={{ display: 'flex', flexDirection: 'column', gap: hasPhoto ? 10 : 14 }}>
-                  {restParas.slice(0, 3).map((para, idx) => (
-                    <p
-                      key={idx}
+            {/* 2. Centered-upper Golden Editorial Band: breathing space from header, stays well above bottom Reels overlay */}
+            <div
+              style={{
+                flex: 1,
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'center',
+                gap: 34,
+                paddingTop: 28,
+                paddingBottom: 24
+              }}
+            >
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                  <div style={{ width: 68, height: 6, backgroundColor: accent, borderRadius: 3 }} />
+                  <span
+                    style={{
+                      backgroundColor: accent,
+                      color: accentInk,
+                      padding: '7px 18px',
+                      borderRadius: 999,
+                      fontSize: 16,
+                      fontWeight: 800,
+                      letterSpacing: '0.05em',
+                      textTransform: 'uppercase'
+                    }}
+                  >
+                    {kicker}
+                  </span>
+                </div>
+
+                <h1
+                  style={{
+                    margin: 0,
+                    fontFamily: textFont,
+                    fontSize: headSize,
+                    lineHeight: 1.22,
+                    fontWeight: 800,
+                    color: ink
+                  }}
+                >
+                  {headline}
+                </h1>
+              </div>
+
+              <div style={{ height: 2, width: 120, backgroundColor: accent, borderRadius: 2 }} />
+
+              {renderReadingBody(true)}
+            </div>
+          </>
+        ) : (
+          <>
+            {/* Top Block: Studio Watermark + Header/Photo (with-photo preserved cleanly) */}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 26, flexShrink: 0 }}>
+              {/* 1. Studio Watermark Bar */}
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                <div style={{ display: 'flex', alignItems: 'baseline', fontSize: 24, fontWeight: 700, fontFamily: '"Newsreader", Georgia, serif' }}>
+                  <span style={{ color: '#141619' }}>enrootone</span>
+                  {brandSuffix ? (
+                    <>
+                      <span style={{ color: accent }}>.</span>
+                      <span style={{ color: muted, fontFamily: uiFont, fontSize: 19, fontWeight: 600 }}>{brandSuffix}</span>
+                    </>
+                  ) : null}
+                </div>
+                <div
+                  style={{
+                    backgroundColor: 'rgba(20,24,20,0.065)',
+                    color: '#141619',
+                    padding: '7px 17px',
+                    borderRadius: 999,
+                    fontSize: 14,
+                    fontWeight: 700,
+                    letterSpacing: '0.06em'
+                  }}
+                >
+                  {emotionTheme.badgeText}
+                </div>
+              </div>
+
+              {/* 2A. PORTRAIT OR SQUARE PHOTO -> Split Editorial Top Block */}
+              {photoMode === 'portrait' ? (
+                <div style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
+                  <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 18 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+                      <div style={{ width: 52, height: 6, backgroundColor: accent, borderRadius: 3 }} />
+                      <span
+                        style={{
+                          backgroundColor: accent,
+                          color: accentInk,
+                          padding: '6px 16px',
+                          borderRadius: 999,
+                          fontSize: 15,
+                          fontWeight: 800,
+                          letterSpacing: '0.05em',
+                          textTransform: 'uppercase'
+                        }}
+                      >
+                        {kicker}
+                      </span>
+                    </div>
+                    <h1
                       style={{
                         margin: 0,
                         fontFamily: textFont,
-                        fontSize: bodySize,
-                        lineHeight: 1.44,
-                        fontWeight: 500,
-                        color: dark ? 'rgba(255,255,255,0.88)' : '#252824'
+                        fontSize: headSize,
+                        lineHeight: 1.24,
+                        fontWeight: 800,
+                        color: ink
                       }}
                     >
-                      {para}
-                    </p>
-                  ))}
+                      {headline}
+                    </h1>
+                  </div>
+
+                  <div
+                    style={{
+                      width: portraitBoxW,
+                      height: portraitBoxH,
+                      borderRadius: 18,
+                      overflow: 'hidden',
+                      border: `1.5px solid ${borderCol}`,
+                      backgroundColor: surface,
+                      flexShrink: 0,
+                      boxShadow: '0 10px 26px rgba(15, 20, 30, 0.08)'
+                    }}
+                  >
+                    <Img
+                      src={imageUrl}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        objectPosition: 'center 20%'
+                      }}
+                    />
+                  </div>
                 </div>
-              </>
-            ) : null}
-          </div>
-        </div>
+              ) : (
+                /* 2B. LANDSCAPE PHOTO -> Open Kicker + Headline + full-aspect photo */
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                    <div style={{ width: 64, height: 6, backgroundColor: accent, borderRadius: 3 }} />
+                    <span
+                      style={{
+                        backgroundColor: accent,
+                        color: accentInk,
+                        padding: '7px 18px',
+                        borderRadius: 999,
+                        fontSize: 16,
+                        fontWeight: 800,
+                        letterSpacing: '0.05em',
+                        textTransform: 'uppercase'
+                      }}
+                    >
+                      {kicker}
+                    </span>
+                  </div>
+
+                  <h1
+                    style={{
+                      margin: 0,
+                      fontFamily: textFont,
+                      fontSize: headSize,
+                      lineHeight: 1.22,
+                      fontWeight: 800,
+                      color: ink
+                    }}
+                  >
+                    {headline}
+                  </h1>
+
+                  <div
+                    style={{
+                      width: '100%',
+                      height: landscapeBoxH,
+                      borderRadius: 18,
+                      overflow: 'hidden',
+                      border: `1.5px solid ${borderCol}`,
+                      backgroundColor: surface,
+                      marginTop: 6,
+                      boxShadow: '0 10px 26px rgba(15, 20, 30, 0.08)'
+                    }}
+                  >
+                    <Img
+                      src={imageUrl}
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        objectPosition: 'center 22%'
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
+            </div>
+
+            {/* 3. Open Full-Story Reading Block */}
+            <div
+              style={{
+                backgroundColor: surface,
+                border: `1.5px solid ${borderCol}`,
+                borderRadius: 20,
+                padding: '32px 36px',
+                boxShadow: '0 8px 24px rgba(15, 20, 30, 0.04)',
+                marginTop: 22,
+                marginBottom: 'auto'
+              }}
+            >
+              {renderReadingBody(false)}
+            </div>
+          </>
+        )}
       </div>
 
-      {/* Bottom Source Chrome + Smooth 3.1s Reading Progress Bar */}
+      {/* Bottom Source Chrome (cleanly above IG/FB Reels bottom caption zone) */}
       <div
         style={{
           position: 'absolute',
-          bottom: 24,
+          bottom: 132,
           left: SAFE_L,
           right: SAFE_R,
           display: 'flex',
@@ -335,21 +539,19 @@ export const NewsReelComposition = ({
           zIndex: 15
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ width: 32, height: 4, backgroundColor: accent }} />
-          <span style={{ fontSize: 15, fontWeight: 700, color: muted, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ width: 38, height: 4, backgroundColor: accent }} />
+          <span style={{ fontSize: 16, fontWeight: 700, color: muted, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
             {kicker}
           </span>
         </div>
         {source ? (
-          <span style={{ fontSize: 15, fontWeight: 600, color: muted }}>Source: {source}</span>
+          <span style={{ fontSize: 16, fontWeight: 600, color: muted }}>Source: {source}</span>
         ) : null}
       </div>
 
-      {/* Bottom Motion Progress Strip */}
-      <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 6, backgroundColor: borderCol, zIndex: 20 }}>
-        <div style={{ height: '100%', width: `${progressPct}%`, backgroundColor: accent }} />
-      </div>
+      {/* Static bottom editorial bar */}
+      <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 8, backgroundColor: accent, zIndex: 20 }} />
     </AbsoluteFill>
   );
 };

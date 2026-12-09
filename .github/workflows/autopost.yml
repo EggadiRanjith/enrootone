@@ -1,4 +1,4 @@
-name: EnrootOne Auto-Post to Instagram & Facebook
+name: EnrootOne Image Carousel Auto-Post (IG & FB)
 
 on:
   schedule:
@@ -28,7 +28,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: enrootone-autopost
+  group: enrootone-autopost-image
   cancel-in-progress: false
 
 jobs:
@@ -70,6 +70,7 @@ jobs:
                 sheetId: cfg.sheetId,
                 webhookUrl: process.env.SHEET_WEBHOOK_URL,
                 sinceRow: 1,
+                statusField: cfg.imageStatusColumn || 'status',
                 seen: state.seen,
                 recentPublished: state.published,
                 pendingItems,
@@ -124,9 +125,9 @@ jobs:
           APPROVE_ID: ${{ github.event.inputs.approve_id }}
         run: |
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            node scripts/autopost.mjs --channel=ts-ap --dry-run
+            node scripts/autopost.mjs --channel=ts-ap --mode=carousel --dry-run
           else
-            node scripts/autopost.mjs --channel=ts-ap
+            node scripts/autopost.mjs --channel=ts-ap --mode=carousel
           fi
 
       - name: Commit ledger and pending queue (ts-ap)

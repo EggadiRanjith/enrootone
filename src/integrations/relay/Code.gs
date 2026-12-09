@@ -3,8 +3,8 @@
  * Deploy inside your Google Sheet: Extensions -> Apps Script -> Deploy -> New deployment -> Web app (Anyone).
  *
  * Endpoints:
- *   GET  ?action=sheet&sinceRow=1   -> Bottom-up scan returning READY rows & exact row numbers
- *   POST { action: "markStatus", rowNumber, articleUrl, headline, status }
+ *   GET  ?action=sheet&sinceRow=1&statusCol=status -> Bottom-up scan returning READY rows & exact row numbers
+ *   POST { action: "markStatus", rowNumber, articleUrl, headline, status, statusColumn }
  *
  * Optional Time-Driven Triggers inside Apps Script:
  *   - archiveOldRows()   -> Run daily to move POSTED/SKIPPED rows > 72h old into "Archive" tab
@@ -24,10 +24,11 @@ function doGet(e) {
     return jsonResponse(archiveOldRows());
   }
   var sinceRow = Math.max(1, Number((e && e.parameter && e.parameter.sinceRow) || 1) || 1);
-  return readReadyRowsBottomUp(sinceRow);
+  var statusColName = normalizeHeader((e && e.parameter && e.parameter.statusCol) || 'status') || 'status';
+  return readReadyRowsBottomUp(sinceRow, statusColName);
 }
 
-function readReadyRowsBottomUp(sinceRow) {
+function readReadyRowsBottomUp(sinceRow, statusColName) {
   try {
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
     var lastRow = sheet.getLastRow();
@@ -37,7 +38,7 @@ function readReadyRowsBottomUp(sinceRow) {
     }
 
     var headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0].map(normalizeHeader);
-    var statusIdx = headers.indexOf('status');
+    var statusIdx = headers.indexOf(statusColName || 'status');
     // Always scan bottom-up across the recent active window by status === 'READY'
     // so archiveOldRows() row shifts or out-of-order ranking never orphan READY rows.
     var startRow = Math.max(2, lastRow - MAX_SCAN_ROWS + 1);
@@ -80,10 +81,11 @@ function doPost(e) {
     if (lastRow < 2 || lastCol < 1) return jsonResponse({ ok: false });
 
     var headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0].map(normalizeHeader);
-    var statusCol = headers.indexOf('status');
+    var targetColName = normalizeHeader(body.statusColumn || 'status') || 'status';
+    var statusCol = headers.indexOf(targetColName);
     var urlCol = headers.indexOf('article_url');
     var headCol = headers.indexOf('headline');
-    if (statusCol < 0) return jsonResponse({ ok: false, error: 'Missing status column' });
+    if (statusCol < 0) return jsonResponse({ ok: false, error: 'Missing column: ' + targetColName });
 
     var nextStatus = String(body.status || 'POSTED').toUpperCase();
     var noteStamp = nextStatus + ' at ' + new Date().toISOString();
@@ -131,6 +133,7 @@ function archiveOldRows() {
 
   var headers = main.getRange(1, 1, 1, lastCol).getValues()[0].map(normalizeHeader);
   var statusIdx = headers.indexOf('status');
+  var videoIdx = headers.indexOf('video_status');
   if (statusIdx < 0) return { moved: 0 };
 
   var archive = ss.getSheetByName('Archive') || ss.insertSheet('Archive');
@@ -139,13 +142,17 @@ function archiveOldRows() {
   }
 
   // Keep the newest 40 rows in Main so Gemini's 72h dedup always sees recent context
+  // Only archive when BOTH image (status) and video (video_status) are finished
   var checkLimit = lastRow - 40;
   var values = main.getRange(2, 1, checkLimit - 1, lastCol).getValues();
   var moved = 0;
 
   for (var i = values.length - 1; i >= 0; i--) {
     var st = String(values[i][statusIdx] || '').trim().toUpperCase();
-    if (st === 'POSTED' || st === 'SKIPPED') {
+    var vst = videoIdx >= 0 ? String(values[i][videoIdx] || '').trim().toUpperCase() : 'POSTED';
+    var imgDone = (st === 'POSTED' || st === 'SKIPPED');
+    var vidDone = (vst === 'POSTED' || vst === 'SKIPPED');
+    if (imgDone && vidDone) {
       archive.appendRow(values[i]);
       main.deleteRow(i + 2);
       moved += 1;

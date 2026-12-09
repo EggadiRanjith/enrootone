@@ -8,6 +8,8 @@
   const REPO_NAME = 'enrootone';
   const WORKFLOW_API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/actions/workflows/autopost.yml`;
   const WORKFLOW_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}/actions/workflows/autopost.yml`;
+  const VIDEO_WORKFLOW_API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/actions/workflows/autopost-video.yml`;
+  const VIDEO_WORKFLOW_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}/actions/workflows/autopost-video.yml`;
   const ROOT_PREFIX = (document.querySelector('script[src*="src/studio/"]')?.getAttribute('src') || '').startsWith('../') ? '../' : '';
 
   const CHANNEL_PAGES = {
@@ -357,7 +359,8 @@
 
           <div class="admin-action-bar">
             <button type="button" class="download-button ch-save-btn">Save ${escHtml(meta.title)} Settings</button>
-            <button type="button" class="secondary-btn ch-run-btn">Run ${escHtml(meta.title)} Now</button>
+            <button type="button" class="secondary-btn ch-run-btn">Run Images Now</button>
+            <button type="button" class="secondary-btn ch-run-video-btn">Run Video Reel Now</button>
           </div>
         </article>`;
     }).join('');
@@ -371,6 +374,7 @@
     const postChk = card.querySelector('.ch-post-toggle');
     const saveBtn = card.querySelector('.ch-save-btn');
     const runBtn = card.querySelector('.ch-run-btn');
+    const runVideoBtn = card.querySelector('.ch-run-video-btn');
     const msgEl = card.querySelector('.ch-status-msg');
 
     const showCardMsg = (txt, isWarn = false) => {
@@ -449,33 +453,38 @@
       }
     });
 
-    runBtn?.addEventListener('click', async () => {
-      const token = getToken();
-      if (!token) {
-        window.open(WORKFLOW_URL, '_blank', 'noopener,noreferrer');
-        showCardMsg(`Opened GitHub Actions—choose "${id}" under Run workflow, or connect PAT above for 1-click runs.`);
-        return;
-      }
-      setButtonBusy(runBtn, `Starting ${metaTitle(id)}…`);
-      showCardMsg(`Dispatching ${id} run on GitHub Actions…`);
-      try {
-        const res = await fetch(`${WORKFLOW_API}/dispatches`, {
-          method: 'POST',
-          headers: {
-            Accept: 'application/vnd.github+json',
-            'Content-Type': 'application/json',
-            Authorization: `Bearer ${token}`
-          },
-          body: JSON.stringify({ ref: 'main', inputs: { channel: id, dry_run: 'false', force_run: 'true' } })
-        });
-        if (!res.ok) throw new Error(`GitHub API ${res.status}`);
-        showCardMsg(`Started ${id} run on GitHub Actions!`);
-      } catch (err) {
-        showCardMsg(`Run dispatch failed (${err.message}).`, true);
-      } finally {
-        clearButtonBusy(runBtn, `Run ${metaTitle(id)} Now`);
-      }
-    });
+    const wireDispatchButton = (btn, apiUrl, webUrl, label, idleLabel) => {
+      btn?.addEventListener('click', async () => {
+        const token = getToken();
+        if (!token) {
+          window.open(webUrl, '_blank', 'noopener,noreferrer');
+          showCardMsg(`Opened GitHub Actions—choose "${id}" under Run workflow, or connect PAT above for 1-click runs.`);
+          return;
+        }
+        setButtonBusy(btn, `Starting ${label}…`);
+        showCardMsg(`Dispatching ${id} ${label} run on GitHub Actions…`);
+        try {
+          const res = await fetch(`${apiUrl}/dispatches`, {
+            method: 'POST',
+            headers: {
+              Accept: 'application/vnd.github+json',
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${token}`
+            },
+            body: JSON.stringify({ ref: 'main', inputs: { channel: id, dry_run: 'false', force_run: 'true' } })
+          });
+          if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+          showCardMsg(`Started ${id} ${label} run on GitHub Actions!`);
+        } catch (err) {
+          showCardMsg(`Run dispatch failed (${err.message}).`, true);
+        } finally {
+          clearButtonBusy(btn, idleLabel);
+        }
+      });
+    };
+
+    wireDispatchButton(runBtn, WORKFLOW_API, WORKFLOW_URL, 'images', 'Run Images Now');
+    wireDispatchButton(runVideoBtn, VIDEO_WORKFLOW_API, VIDEO_WORKFLOW_URL, 'video reel', 'Run Video Reel Now');
 
     card.querySelectorAll('.ch-copy-cap-btn').forEach(btn => {
       btn.addEventListener('click', async () => {

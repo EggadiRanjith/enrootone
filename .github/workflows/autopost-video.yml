@@ -1,0 +1,142 @@
+name: EnrootOne Video Reels Auto-Post (IG & FB)
+
+on:
+  schedule:
+    # Independent Video Reels hourly sweep at :42 (checks video_status === READY in ~4s before heavy install)
+    - cron: "42 * * * *"
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: "Channel ID (ts-ap)"
+        required: false
+        type: string
+        default: "ts-ap"
+      dry_run:
+        description: "Test Sheet fetch + Image Audit + 3.1s MP4 render + Gatekeeper without publishing"
+        required: false
+        default: "false"
+      approve_id:
+        description: "Story ID from data/pending/ts-ap-video.json to approve & publish now (optional)"
+        required: false
+        default: ""
+      force_run:
+        description: "Bypass automationEnabled / fast empty-queue check (used by manual Admin Run button)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: enrootone-autopost-video
+  cancel-in-progress: false
+
+jobs:
+  autopost-video:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check automation switch & Sheet video_status READY queue
+        id: check
+        env:
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          SHEET_WEBHOOK_URL: ${{ secrets.SHEET_WEBHOOK_URL }}
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
+          INPUT_FORCE_RUN: ${{ github.event.inputs.force_run }}
+          INPUT_APPROVE_ID: ${{ github.event.inputs.approve_id }}
+        run: |
+          node --input-type=module -e "
+            import fs from 'node:fs/promises';
+            import { collectUnseenStories, loadState } from './src/automation/collect.mjs';
+            const cfg = JSON.parse(await fs.readFile('config/channels/ts-ap.json', 'utf8'));
+            const isManualBypass = process.env.INPUT_DRY_RUN === 'true'
+              || process.env.INPUT_FORCE_RUN === 'true'
+              || Boolean(String(process.env.INPUT_APPROVE_ID || '').trim());
+            let shouldRun = isManualBypass || cfg.automationEnabled === true;
+            if (!shouldRun) {
+              console.log('Skipped cleanly: automationEnabled=false in config/channels/ts-ap.json.');
+            } else if (!isManualBypass) {
+              const state = await loadState('data/state/ts-ap-video.json', 72);
+              let pendingItems = [];
+              try { pendingItems = JSON.parse(await fs.readFile('data/pending/ts-ap-video.json', 'utf8')); } catch (_) {}
+              const res = await collectUnseenStories({
+                sheetId: cfg.sheetId,
+                webhookUrl: process.env.SHEET_WEBHOOK_URL,
+                sinceRow: 1,
+                statusField: cfg.videoStatusColumn || 'video_status',
+                seen: state.seen,
+                recentPublished: state.published,
+                pendingItems,
+                maxAgeHours: cfg.constraints?.maxStoryAgeHours ?? 72
+              });
+              if (res.sourceOk && res.stories.length === 0) {
+                shouldRun = false;
+                console.log('Fast skip (~4s): 0 unseen video_status=READY rows in Google Sheet.');
+              } else {
+                console.log('Proceeding: found ' + res.stories.length + ' unseen video_status READY row(s) (sourceOk=' + res.sourceOk + ').');
+              }
+            }
+            await fs.appendFile(process.env.GITHUB_OUTPUT, 'run=' + (shouldRun ? 'true' : 'false') + '\n');
+          "
+
+      - name: Install automation dependencies
+        if: steps.check.outputs.run == 'true'
+        run: npm install --no-audit --no-fund
+
+      - name: Install Playwright Chromium & Telugu fonts
+        if: steps.check.outputs.run == 'true'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends fonts-noto-core
+          npx playwright install chromium
+
+      - name: Run EnrootOne Video Reels Publisher (ts-ap)
+        if: steps.check.outputs.run == 'true'
+        env:
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_FB_PAGE_ID: ${{ secrets.META_FB_PAGE_ID }}
+          META_PAGE_ACCESS_TOKEN_TSAP: ${{ secrets.META_PAGE_ACCESS_TOKEN_TSAP }}
+          META_IG_USER_ID_TSAP: ${{ secrets.META_IG_USER_ID_TSAP }}
+          META_FB_PAGE_ID_TSAP: ${{ secrets.META_FB_PAGE_ID_TSAP }}
+          CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
+          CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
+          CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          SHEET_WEBHOOK_URL: ${{ secrets.SHEET_WEBHOOK_URL }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          SKIP_IF_UNCONFIGURED: "true"
+          MAX_STORY_RETRIES: "2"
+          RETENTION_HOURS: "72"
+          REQUIRE_APPROVAL: "auto"
+          HOLD_SENSITIVE: "false"
+          GATE_BLOCK_WORDS: ""
+          KEEP_LOCAL_PNGS: "false"
+          APPROVE_ID: ${{ github.event.inputs.approve_id }}
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            node scripts/autopost.mjs --channel=ts-ap --mode=video --dry-run
+          else
+            node scripts/autopost.mjs --channel=ts-ap --mode=video
+          fi
+
+      - name: Commit video ledger and pending queue (ts-ap-video)
+        if: always() && steps.check.outputs.run == 'true' && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "enrootone-autopost-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/state data/pending
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(automation): update ts-ap-video ledger [skip ci]"
+            git pull --rebase --autostash
+            git push
+          fi

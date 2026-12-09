@@ -10,7 +10,7 @@ export const RemotionRoot = () => {
       durationInFrames={93}
       fps={30}
       width={1080}
-      height={1350}
+      height={1920}
       defaultProps={{
         brandSuffix: 'telugu.news',
         kicker: 'TELANGANA',

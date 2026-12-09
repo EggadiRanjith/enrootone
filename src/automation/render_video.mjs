@@ -4,6 +4,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { bundle } from '@remotion/bundler';
 import { renderMedia, selectComposition } from '@remotion/renderer';
+import { getImageDimensions } from './collect.mjs';
 
 const DEFAULT_FPS = 30;
 // 93 frames @ 30fps = 3.10s (strictly satisfies Meta IG Reels >= 3.0s minimum without rounding failures)
@@ -53,6 +54,18 @@ export async function createVideoRenderer(repoRoot) {
       .filter(Boolean)
       .join('\n\n');
 
+    const rawImg = String(cardData.imageUrl || '').trim();
+    let imageWidth = 0;
+    let imageHeight = 0;
+    const dataMatch = rawImg.match(/^data:image\/[a-z0-9.+-]+;base64,(.+)$/i);
+    if (dataMatch) {
+      const dims = getImageDimensions(Buffer.from(dataMatch[1], 'base64'));
+      if (dims?.width && dims?.height) {
+        imageWidth = dims.width;
+        imageHeight = dims.height;
+      }
+    }
+
     const inputProps = {
       brandSuffix: cardData.brandSuffix || 'telugu.news',
       kicker: cardData.kicker || 'TELANGANA',
@@ -60,7 +73,9 @@ export async function createVideoRenderer(repoRoot) {
       summary: cardData.summary || '',
       fullBody,
       source: cardData.source || 'EnrootOne Desk',
-      imageUrl: cardData.imageUrl || '',
+      imageUrl: rawImg,
+      imageWidth,
+      imageHeight,
       style: tpl.style || {},
       photoPalette: tpl.photoPalette || []
     };

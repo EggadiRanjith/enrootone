@@ -592,9 +592,27 @@ try {
   globalThis.fetch = origResolveFetch;
 }
 
-// 14. Video Reel mode configuration & MP4 Gatekeeper assertions
-assert.equal(tsapCfg.postMode, 'video');
+// 14. Dual-task configuration (Image Carousel vs 3.1s Video Reel) & MP4 Gatekeeper assertions
+assert.equal(tsapCfg.postMode, 'carousel');
+assert.equal(tsapCfg.imageStatusColumn, 'status');
+assert.equal(tsapCfg.videoStatusColumn, 'video_status');
 assert.equal(tsapCfg.videoDurationSeconds, 3.1);
+
+const dualRows = [{
+  _rowNumber: 10,
+  headline: 'Metro Phase-2 Expansion Approved',
+  full_article: 'తెలంగాణలో మెట్రో రైల్ విస్తరణకు సంబంధించి కీలక నిర్ణయం వెలువడింది.\n\nనగరంలో ట్రాఫిక్ రద్దీని తగ్గించేందుకు ప్రభుత్వం ప్రత్యేక ప్రణాళికలను అమలు చేస్తోంది. కొత్త మార్గాలపై అధికారులు నివేదికలు సిద్ధం చేస్తున్నారు. త్వరలో పనులు ప్రారంభం కానున్నాయి.',
+  image_url: 'https://feeds.abplive.com/metro.jpg',
+  source_name: 'ABP Desam',
+  article_url: 'https://telugu.abplive.com/news/metro-dual-test',
+  status: 'POSTED',
+  video_status: 'READY'
+}];
+assert.equal(sheetRowsToStories(dualRows, { statusField: 'status' }).length, 0);
+const videoReadyStories = sheetRowsToStories(dualRows, { statusField: 'video_status' });
+assert.equal(videoReadyStories.length, 1);
+assert.equal(videoReadyStories[0].statusField, 'video_status');
+
 const badMp4 = Buffer.alloc(40000, 0);
 const shortVideoGate = runQualityGate({
   story: items[0],

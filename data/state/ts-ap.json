@@ -12,9 +12,23 @@
     "s_a0785c69": 1796757940075,
     "s_d842dba6": 1796758577528,
     "s_6a3c33fc": 1796759291085,
-    "s_e51dcb41": 1796759319072
+    "s_e51dcb41": 1796759319072,
+    "s_7df85c34": 1796792076303
   },
   "published": [
+    {
+      "id": "s_7df85c34",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "Telangana Global Summit: 31 Meetings Today, Hyundai Project Launch",
+      "link": "https://telugu.abplive.com/telangana/hyderabad/invest-telangana-global-summit-day-3-schedule-cm-revanth-reddy-key-events-keeravani-music-concert-265113",
+      "presetId": "post-003",
+      "slides": 3,
+      "aiUsed": true,
+      "facebookId": "1340993485760400_122125177791489140",
+      "instagramId": "18049631198642855",
+      "at": 1796792076303
+    },
     {
       "id": "s_e51dcb41",
       "channelId": "ts-ap",

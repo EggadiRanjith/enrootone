@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 29,
+  "lastSheetRow": 33,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -44,9 +44,65 @@
     "s_7fc39706": 1796829465719,
     "s_8159e477": 1796829500105,
     "s_6575f220": 1796832995020,
-    "s_336f4278": 1796833032695
+    "s_336f4278": 1796833032695,
+    "s_7ade23a3": 1796840199931,
+    "s_7870b958": 1796840243238,
+    "s_db7788b2": 1796840282804,
+    "s_517526a2": 1796840323052
   },
   "published": [
+    {
+      "id": "s_517526a2",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తిరుమలలో 25 ఏఐ స్మార్ట్ బస్ షెల్టర్లు: 4 భాషల్లో భక్తులకు రియల్‌టైమ్ సమాచారం",
+      "link": "https://www.10tv.in/telugu-news/andhra-pradesh/ttd-board-to-set-up-25-ai-smart-bus-shelters-in-tirumala-sn-1168072.html",
+      "presetId": "post-004",
+      "slides": 2,
+      "aiUsed": false,
+      "facebookId": "1340993485760400_122125317357489140",
+      "instagramId": "17971101942233858",
+      "at": 1796840323052
+    },
+    {
+      "id": "s_db7788b2",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "3 బుల్లెట్ రైళ్లు, ఆర్ఆర్ఆర్, హార్వర్డ్ క్యాంపస్: 'తెలంగాణ రైజింగ్ 2047' విజన్ ఆవిష్కరణ",
+      "link": "https://telugu.abplive.com/telangana/hyderabad/cm-revanth-reddy-outlines-cure-pure-rare-vision-and-1-trillion-dollar-economy-roadmap-at-invest-telangana-global-summit-2026-valedictory-265356",
+      "presetId": "post-015",
+      "slides": 2,
+      "aiUsed": false,
+      "facebookId": "1340993485760400_122125316901489140",
+      "instagramId": "18082903658407487",
+      "at": 1796840282804
+    },
+    {
+      "id": "s_7870b958",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "వరంగల్ మామునూరు ఎయిర్‌పోర్ట్‌కు ముహూర్తం ఫిక్స్: 2028 ఆగస్టు నాటికి విమానాల రాకపోకలు",
+      "link": "https://www.10tv.in/telugu-news/telangana/minister-rammohan-naidu-key-announcement-on-warangal-airport-sn-1168031.html",
+      "presetId": "post-005",
+      "slides": 2,
+      "aiUsed": false,
+      "facebookId": "1340993485760400_122125316499489140",
+      "instagramId": "18141383395641024",
+      "at": 1796840243238
+    },
+    {
+      "id": "s_7ade23a3",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "విశాఖలో క్రికెట్ సందడి షురూ: భారత్‌తో తొలి వన్డే కోసం చేరుకున్న శ్రీలంక జట్టు",
+      "link": "https://www.10tv.in/telugu-news/sports/sri-lanka-team-arrives-vizag-for-one-day-match-against-india-vm-1167828.html",
+      "presetId": "post-002",
+      "slides": 2,
+      "aiUsed": false,
+      "facebookId": "1340993485760400_122125316079489140",
+      "instagramId": "18145816675613773",
+      "at": 1796840199931
+    },
     {
       "id": "s_336f4278",
       "channelId": "ts-ap",

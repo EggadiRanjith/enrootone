@@ -1,9 +1,43 @@
 {
-  "lastSheetRow": 37,
+  "lastSheetRow": 39,
   "seen": {
-    "s_16a8857d": 1796843101171
+    "s_16a8857d": 1796843101171,
+    "s_18caf08e": 1796848121850,
+    "s_aef9c31d": 1796848190434
   },
   "published": [
+    {
+      "id": "s_aef9c31d",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణ ఎస్సై ప్రిలిమ్స్ కీ విడుదల: డిసెంబర్ 12లోగా అభ్యంతరాలకు అవకాశం!",
+      "link": "https://telugu.abplive.com/jobs/hyderabad-si-preliminary-exam-answer-key-released-on-tgprb-objections-from-december-10-to-12-265358",
+      "presetId": "post-016",
+      "mode": "video",
+      "slides": 1,
+      "aiUsed": false,
+      "youtubeId": "ILHn7m1ubKA",
+      "youtubeUrl": "https://youtube.com/shorts/ILHn7m1ubKA",
+      "facebookId": "2379203839584131",
+      "instagramId": "18120819845041278",
+      "at": 1796848190434
+    },
+    {
+      "id": "s_18caf08e",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ యువతకు ఫ్రీ సివిల్స్ కోచింగ్: పీ4 విధానంలో 100 మందికి ఉచిత శిక్షణ ప్రారంభం!",
+      "link": "https://telugu.abplive.com/andhra-pradesh/amravati/p4-policy-andhra-pradesh-minister-savitha-launches-free-civil-services-coaching-at-bc-study-circle-265326",
+      "presetId": "post-004",
+      "mode": "video",
+      "slides": 1,
+      "aiUsed": false,
+      "youtubeId": "f8S0NFKRJ1w",
+      "youtubeUrl": "https://youtube.com/shorts/f8S0NFKRJ1w",
+      "facebookId": "1420350159929903",
+      "instagramId": "18121834961097060",
+      "at": 1796848121850
+    },
     {
       "id": "s_16a8857d",
       "channelId": "ts-ap",

@@ -17,9 +17,24 @@
     "s_3212d6f": 1796799125655,
     "s_e7629a83": 1796799131369,
     "s_e92fb381": 1796799156165,
-    "s_2ad136a4": 1796799751670
+    "s_2ad136a4": 1796799751670,
+    "s_18caf08e": 1796803325308,
+    "s_517003cc": 1796803351193
   },
   "published": [
+    {
+      "id": "s_517003cc",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "KTR: రైతుబంధుకు డబ్బుల్లేవు, మూసీ సుందరీకరణకు వేల కోట్లు!",
+      "link": "https://www.ntnews.com/telangana/ktr-slams-congress-government-over-farmer-issues-unfulfilled-guarantees-and-musi-project-spending-2580367",
+      "presetId": "post-012",
+      "slides": 3,
+      "aiUsed": true,
+      "facebookId": "1340993485760400_122125196433489140",
+      "instagramId": "18122927278997176",
+      "at": 1796803351193
+    },
     {
       "id": "s_2ad136a4",
       "channelId": "ts-ap",
@@ -265,6 +280,14 @@
     }
   ],
   "blocked": [
+    {
+      "id": "s_18caf08e",
+      "title": "Free Civils Coaching: పీ4 విధానంలో మరో కీలక ముందడుగు.. ఉచిత సివిల్స్ కోచింగ్ సెంటర్ ప్రారంభించిన మంత్రి సవిత",
+      "reasons": [
+        "Cover summary too short (<110 chars)"
+      ],
+      "at": 1796803325308
+    },
     {
       "id": "s_e7629a83",
       "title": "Sonia Gandhi Birthday: తెలంగాణ ఇచ్చిన తల్లి సోనియా... ఆమె పట్టుదలతోనే రాష్ట్రం ఏర్పాటు- మంత్రి పొన్నం ప్రభాకర్",

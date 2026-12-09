@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { canonicalizeStoryUrl, decodeHtmlEntities, extractArticleFromHtml, filterFreshCandidates, getImageDimensions, isSimilarTitle, isTsApRelevantStory, loadChannelConfig, parseCsvRows, parseFeedTimestamp, parseHashtagList, pickBalancedBatch, rankStoriesByImportance, resolveStoryMediaNode, sheetRowsToStories } from '../src/automation/collect.mjs';
+import { buildCloudStockQuery, canonicalizeStoryUrl, decodeHtmlEntities, extractArticleFromHtml, filterFreshCandidates, getImageDimensions, isSimilarTitle, isTsApRelevantStory, loadChannelConfig, parseCsvRows, parseFeedTimestamp, parseHashtagList, pickBalancedBatch, rankStoriesByImportance, resolveStoryMediaNode, sheetRowsToStories } from '../src/automation/collect.mjs';
 import { classifyTonePolicy, loadBrowserMatcherContext, polishStoryWithSafeAI } from '../src/automation/ai_polish.mjs';
 import { assessCoverInfo, runQualityGate, shouldHoldForHumanApproval } from '../src/automation/gatekeeper.mjs';
 import { resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
@@ -500,12 +500,28 @@ assert.ok(/[.!?।॥]$/.test(cleanSentenceCover), `Cover summary must terminate
 const statData = ENGINE.normalizeData({ headline: 'Valid long test headline cleanly', statValue: '₹11,536 కోట్లు' });
 assert.equal(statData.statValue, '₹11,536 కోట్లు');
 
-// 13. Multi-stage image resolution: Gemini URL rejected by visual verifier -> falls back to verified stock candidate with double check
+// 13. Multi-stage image resolution & strict topic-first matching (never blind Charminar/Wikimedia guesswork)
+assert.equal(
+  buildCloudStockQuery({ title: 'హైదరాబాద్ నిమ్స్ ఆసుపత్రిలో కొత్త వైద్య సేవలు', snippet: 'రోగులకు మెరుగైన చికిత్స.' })?.query,
+  'Hospital healthcare clinic India',
+  'Hospital in Hyderabad must pick Hospital, never Hyderabad Charminar'
+);
+assert.equal(
+  buildCloudStockQuery({ title: 'హైదరాబాద్‌లో భారీ వర్షం హెచ్చరిక', snippet: 'వాతావరణ శాఖ అలర్ట్.' })?.query,
+  'Monsoon heavy rain clouds India',
+  'Rain in Hyderabad must pick Monsoon Rain, never Hyderabad skyline'
+);
+assert.equal(
+  buildCloudStockQuery({ title: 'ప్రతిపక్షాలపై సీఎం రేవంత్ రెడ్డి తీవ్ర విమర్శలు', snippet: 'రాజకీయ వ్యాఖ్యలు.' }),
+  null,
+  'Political speech without real photo must skip stock photos and use crisp text-first layout'
+);
+
 const pngFakeBytes = Buffer.concat([validPngBuf, Buffer.alloc(12000, 2)]);
 const origResolveFetch = globalThis.fetch;
 globalThis.fetch = async (url) => {
   const sUrl = String(url);
-  if (sUrl.includes('commons.wikimedia.org')) {
+  if (sUrl.includes('en.wikipedia.org')) {
     return {
       ok: true,
       status: 200,
@@ -514,14 +530,12 @@ globalThis.fetch = async (url) => {
           query: {
             pages: {
               1: {
-                title: 'File:Hyderabad_Metro.jpg',
-                imageinfo: [{
-                  thumburl: 'https://upload.wikimedia.org/hyderabad-metro-clean.jpg',
+                pageimage: 'Hyderabad_Metro_train.jpg',
+                thumbnail: {
+                  source: 'https://upload.wikimedia.org/hyderabad-metro-clean.jpg',
                   width: 1200,
-                  height: 800,
-                  mime: 'image/jpeg',
-                  extmetadata: { LicenseShortName: { value: 'CC BY-SA 4.0' }, Artist: { value: 'Photographer' } }
-                }]
+                  height: 800
+                }
               }
             }
           }
@@ -551,15 +565,14 @@ try {
       allowStockFallback: true,
       verifyVisualFn: async (dataUrl, opts) => {
         verifyCalls.push(opts?.strictOwnFallback ? 'strict' : 'gemini');
-        // Reject first attempt (Gemini's poster), approve verified stock photo
         if (verifyCalls.length === 1) return { suitable: false, reason: 'White-background poster graphic' };
         return { suitable: true, width: 1200, height: 800, colorBuckets: 85, stdLum: 42 };
       }
     }
   );
-  assert.equal(resolved.sourceKind, 'stock_wikimedia');
+  assert.equal(resolved.sourceKind, 'stock_wikipedia');
   assert.ok(resolved.verificationLog.some(l => l.includes('Gemini image REJECTED')));
-  assert.ok(resolved.verificationLog.some(l => l.includes('Own stock fallback VERIFIED')));
+  assert.ok(resolved.verificationLog.some(l => l.includes('Own fallback VERIFIED')));
   assert.deepEqual(verifyCalls, ['gemini', 'strict']);
 
   // Strictly block stock fallback on sensitive beats (allowStockFallback: false)

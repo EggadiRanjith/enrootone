@@ -124,17 +124,26 @@ export function extractArticleFromHtml(htmlText) {
   for (const m of raw.matchAll(/<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["'](?:og:image(?::secure_url)?|twitter:image(?::src)?)["']/gi)) {
     pushImg(m[1]);
   }
+  // Extract primary NewsArticle / Article schema image from JSON-LD without touching unrelated sidebar <img> tags
+  for (const m of raw.matchAll(/<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)) {
+    try {
+      const ld = JSON.parse(m[1]);
+      const items = Array.isArray(ld) ? ld : [ld];
+      for (const item of items) {
+        const imgs = Array.isArray(item?.image) ? item.image : [item?.image || item?.thumbnailUrl];
+        for (const entry of imgs) {
+          const u = typeof entry === 'string' ? entry : (entry?.url || '');
+          if (u) pushImg(u);
+        }
+      }
+    } catch (_) {}
+  }
 
   const strippedChrome = raw
     .replace(/<(script|style|noscript|svg|nav|header|footer|aside|form)\b[\s\S]*?<\/\1>/gi, ' ');
   const articleMatch = strippedChrome.match(/<article\b[^>]*>([\s\S]*?)<\/article>/i)
     || strippedChrome.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
   const scope = articleMatch ? articleMatch[1] : strippedChrome;
-
-  for (const m of scope.matchAll(/<img\b[^>]+(?:data-src|data-lazy-src|src)=["']([^"']+)["']/gi)) {
-    pushImg(m[1]);
-    if (foundImgs.length >= 6) break;
-  }
 
   const ogImage = foundImgs[0] || '';
   const pMatches = [...scope.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m => m[1]);
@@ -268,26 +277,25 @@ async function fetchImageAsDataUrl(url, opts = {}) {
   return '';
 }
 
+// Ordered strictly from specific concrete visual subject -> landmark/civic entity (never blind city fallback!)
 const CLOUD_STOCK_TOPICS = [
-  { terms: ['hyderabad', 'హైదరాబాద్', 'secunderabad', 'charminar', 'hydraa'], query: 'Hyderabad skyline Charminar' },
-  { terms: ['metro', 'మెట్రో', 'hmrl'], query: 'Hyderabad Metro train' },
-  { terms: ['warangal', 'వరంగల్', 'hanamkonda'], query: 'Warangal Telangana' },
-  { terms: ['visakhapatnam', 'vizag', 'విశాఖ', 'విశాఖపట్నం'], query: 'Visakhapatnam coast beach' },
-  { terms: ['vijayawada', 'విజయవాడ', 'amaravati', 'అమరావతి', 'krishna'], query: 'Vijayawada Krishna River' },
-  { terms: ['tirupati', 'తిరుపతి', 'ttd', 'తిరుమల', 'tirumala'], query: 'Tirumala Tirupati temple' },
-  { terms: ['rain', 'flood', 'imd', 'monsoon', 'cyclone', 'storm', 'వర్షం', 'తుఫాను'], query: 'Monsoon rain India' },
-  { terms: ['farmer', 'paddy', 'crop', 'rythu', 'irrigation', 'dam', 'kaleshwaram', 'polavaram', 'రైతు', 'వరి'], query: 'Indian farmer paddy field' },
-  { terms: ['school', 'exam', 'dsc', 'tgpsc', 'appsc', 'university', 'college', 'student', 'విద్య', 'పరీక్ష', 'ఉద్యోగాలు'], query: 'Classroom students India' },
-  { terms: ['tgsrtc', 'tsrtc', 'apsrtc', 'rtc', 'bus', 'mahalakshmi', 'ఆర్టీసీ', 'మహాలక్ష్మి'], query: 'Indian public bus transit' },
-  { terms: ['airport', 'flight', 'shamshabad', 'విమానాశ్రయం'], query: 'Hyderabad airport terminal' },
-  { terms: ['train', 'railway', 'vande bharat', 'scr', 'రైల్వే'], query: 'Indian Railways Vande Bharat train' },
-  { terms: ['highway', 'road', 'flyover', 'bridge', 'expressway', 'రోడ్డు'], query: 'Highway flyover India' },
-  { terms: ['power', 'electricity', 'solar', 'grid', 'tgspdcl', 'discom', 'కరెంట్'], query: 'Solar power plant India' },
-  { terms: ['tech', 'ai', 'startup', 'summit', 't-hub', 'hitec', 'టెక్', 'ఏఐ'], query: 'HITEC City Hyderabad' },
-  { terms: ['cricket', 'ipl', 'srh', 'stadium', 'క్రికెట్'], query: 'Cricket stadium India' },
-  { terms: ['hospital', 'health', 'doctor', 'medical', 'ఆసుపత్రి', 'ఆరోగ్య'], query: 'Hospital healthcare India' },
-  { terms: ['secretariat', 'assembly', 'cabinet', 'scheme', 'ప్రభుత్వం', 'కేబినెట్', 'పథకం'], query: 'Telangana Secretariat Hyderabad' }
+  { terms: ['metro', 'hmrl', 'మెట్రో'], query: 'Hyderabad Metro train', wikiTitle: 'Hyderabad Metro' },
+  { terms: ['tgsrtc', 'tsrtc', 'apsrtc', 'rtc bus', 'mahalakshmi', 'ఆర్టీసీ', 'బస్సు'], query: 'Indian public transit bus', wikiTitle: 'Telangana State Road Transport Corporation' },
+  { terms: ['vande bharat', 'railway', 'train', 'scr', 'రైల్వే', 'రైలు', 'వందే భారత్'], query: 'Indian Railways Vande Bharat train', wikiTitle: 'Vande Bharat Express' },
+  { terms: ['airport', 'flight', 'shamshabad', 'rgia', 'విమానాశ్రయం', 'విమాన'], query: 'Modern airport terminal', wikiTitle: 'Rajiv Gandhi International Airport' },
+  { terms: ['heavy rain', 'monsoon', 'cyclone', 'flood', 'imd', 'వర్షం', 'వర్షాలు', 'వరద', 'తుఫాను', 'అల్పపీడనం'], query: 'Monsoon heavy rain clouds India', wikiTitle: '' },
+  { terms: ['paddy', 'farmer', 'rythu', 'harvest', 'kaleshwaram', 'polavaram', 'irrigation', 'వరి', 'రైతు', 'పంట', 'కాళేశ్వరం', 'పోలవరం'], query: 'Indian farmer paddy rice field', wikiTitle: 'Kaleshwaram Lift Irrigation Project' },
+  { terms: ['cricket', 'ipl', 'srh', 'uppal', 'stadium', 'క్రికెట్', 'స్టేడియం'], query: 'Cricket stadium match', wikiTitle: 'Rajiv Gandhi International Cricket Stadium' },
+  { terms: ['tirumala', 'tirupati', 'ttd', 'temple', 'srivari', 'తిరుమల', 'తిరుపతి', 'ఆలయం'], query: 'South Indian temple architecture', wikiTitle: 'Venkateswara Temple, Tirumala' },
+  { terms: ['hospital', 'medical', 'doctor', 'nims', 'osmania', 'ఆసుపత్రి', 'వైద్య', 'నిమ్స్'], query: 'Hospital healthcare clinic India', wikiTitle: '' },
+  { terms: ['solar', 'power plant', 'electricity', 'grid', 'substation', 'సోలార్', 'విద్యుత్'], query: 'Solar panels power station', wikiTitle: '' },
+  { terms: ['school', 'college', 'university', 'classroom', 'exam', 'dsc', 'tgpsc', 'appsc', 'బడి', 'పాఠశాల', 'విద్యార్థు', 'పరీక్ష'], query: 'Students classroom studying', wikiTitle: '' },
+  { terms: ['highway', 'flyover', 'expressway', 'outer ring road', 'orr', 'ఫ్లైఓవర్', 'హైవే'], query: 'Modern highway flyover traffic', wikiTitle: '' },
+  { terms: ['hitec city', 't-hub', 'semiconductor', 'it corridor', 'ai summit', 'టెక్', 'టీ-హబ్'], query: 'HITEC City Hyderabad', wikiTitle: 'HITEC City' },
+  { terms: ['charminar', 'golconda', 'చార్మినార్', 'గోల్కొండ'], query: 'Charminar Hyderabad', wikiTitle: 'Charminar' }
 ];
+
+const POLITICAL_SPEECH_RE = /\b(?:slam(?:s|med)?|criticis|alleg(?:es|ed)|accuses?|speech|remarks|letter|rally|protest|challenge)\b|వ్యాఖ్యలు|విమర్శ|మండిపడ్డ|ఆరోపణ|లేఖ|సవాల్|ప్రతిపక్ష|నిరసన/i;
 
 const BLOCKED_STOCK_RE = /\b(logo|emblem|seal|map|flag|chart|diagram|icon|signature|screenshot|svg|pdf|ogv|webm)\b/i;
 
@@ -432,41 +440,48 @@ export function sheetRowsToStories(rows = [], { sinceRow = 1, hasExactRowNumber 
   return out;
 }
 
-function buildCloudStockQuery(story) {
-  const text = `${story?.title || ''} ${story?.snippet || ''}`.toLowerCase();
-  for (const rule of CLOUD_STOCK_TOPICS) {
-    if (rule.terms.some(t => text.includes(t))) return rule.query;
+export function buildCloudStockQuery(story) {
+  const titleText = String(story?.title || '').toLowerCase();
+  const bodyLead = String(story?.snippet || '').slice(0, 350).toLowerCase();
+  const fullText = `${titleText} ${bodyLead}`;
+  if (POLITICAL_SPEECH_RE.test(titleText)) return null;
+
+  // Match concrete visual subjects in headline first, then opening deck (never unrelated generic city skyline)
+  for (const scope of [titleText, fullText]) {
+    for (const rule of CLOUD_STOCK_TOPICS) {
+      if (rule.terms.some(t => scope.includes(t))) {
+        return { query: rule.query, wikiTitle: rule.wikiTitle || '' };
+      }
+    }
   }
-  return inferRegionHintFromText(text) === 'andhra-pradesh' ? 'Andhra Pradesh India landscape' : 'Hyderabad Telangana skyline';
+  return null;
 }
 
-async function searchWikimediaCommonsUrls(query, limit = 5) {
-  const results = [];
+// Fetch the single curated Wikipedia article primary photo (far more accurate than arbitrary Wikimedia search)
+async function searchWikipediaEntityPhoto(wikiTitle) {
+  if (!wikiTitle) return [];
   try {
-    const endpoint = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(`filetype:bitmap ${query}`)}&gsrnamespace=6&gsrlimit=10&prop=imageinfo&iiprop=url|size|mime|extmetadata&iiurlwidth=1200&format=json&origin=*`;
+    const endpoint = `https://en.wikipedia.org/w/api.php?action=query&titles=${encodeURIComponent(wikiTitle)}&prop=pageimages&piprop=thumbnail|name&pithumbsize=1200&format=json&origin=*`;
     const res = await fetch(endpoint, { headers: { 'User-Agent': 'EnrootOneBot/1.0 (news automation)' }, signal: AbortSignal.timeout(9000) });
-    if (!res.ok) return results;
+    if (!res.ok) return [];
     const data = await res.json();
     const pages = Object.values(data?.query?.pages || {});
+    const out = [];
     for (const p of pages) {
-      const info = p?.imageinfo?.[0];
-      const url = info?.thumburl || info?.url || '';
-      if (!url || BLOCKED_STOCK_RE.test(`${p.title || ''} ${url}`) || !isValidArticleImage(url)) continue;
-      if ((info?.width || 0) < 640 || (info?.height || 0) < 360) continue;
-      const ratio = (info.width || 1) / Math.max(1, info.height || 1);
-      if (ratio < 0.58 || ratio > 2.15) continue;
-      const mime = String(info?.mime || '').toLowerCase();
-      if (!mime.startsWith('image/jpeg') && !mime.startsWith('image/png') && !mime.startsWith('image/webp')) continue;
-      const meta = info?.extmetadata || {};
-      const lic = String(meta.LicenseShortName?.value || meta.UsageTerms?.value || '').toLowerCase();
-      if (lic && !/(cc|public domain|pd|gfdl|attribution)/i.test(lic)) continue;
-      const artist = String(meta.Artist?.value || '').replace(/<[^>]+>/g, '').trim();
-      const credit = artist ? `Photo: ${artist.slice(0, 32)} / Wikimedia Commons` : 'Photo: Wikimedia Commons';
-      results.push({ url, credit, sourceKind: 'stock_wikimedia' });
-      if (results.length >= limit) break;
+      const thumb = p?.thumbnail;
+      const url = thumb?.source || '';
+      if (!url || BLOCKED_STOCK_RE.test(`${p?.pageimage || ''} ${url}`) || !isValidArticleImage(url)) continue;
+      if ((thumb?.width || 0) < 600 || (thumb?.height || 0) < 340) continue;
+      out.push({
+        url,
+        credit: `Photo: ${wikiTitle} / Wikimedia`,
+        sourceKind: 'stock_wikipedia'
+      });
     }
-  } catch (_) {}
-  return results;
+    return out;
+  } catch (_) {
+    return [];
+  }
 }
 
 async function searchPexelsStockUrls(query, apiKey, limit = 4) {
@@ -580,37 +595,40 @@ export async function resolveStoryMediaNode(story, opts = {}) {
     }
   }
 
-  // Stage 3: Safe stock fallback ONLY on non-sensitive beats with MULTIPLE strict verifications
+  // Stage 3: Strict topic-matched fallback ONLY for concrete visual beats (never forced on political speeches or vague topics)
   if (allowStockFallback) {
-    const query = buildCloudStockQuery(story);
-    const pexelsKey = (process.env.PEXELS_API_KEY || '').trim();
-    const stockPool = [
-      ...(await searchPexelsStockUrls(query, pexelsKey, 4)),
-      ...(await searchWikimediaCommonsUrls(query, 5))
-    ];
-    for (const candidate of stockPool) {
-      const res = await verifyMediaCandidate(candidate.url, {
-        credit: candidate.credit,
-        sourceKind: candidate.sourceKind,
-        verifyVisualFn,
-        strictOwnFallback: true
-      });
-      if (res.ok) {
-        // Double-check secondary visual criteria before trusting our own fallback photo
-        const extraPass = !verifyVisualFn || (res.visual?.suitable && (res.visual?.colorBuckets ?? 50) >= 42 && (res.visual?.stdLum ?? 20) >= 20);
-        if (extraPass) {
-          verificationLog.push(`Own stock fallback VERIFIED (${candidate.sourceKind}): ${candidate.credit}`);
-          return {
-            imageUrl: res.dataUrl,
-            secondaryImageUrl: '',
-            sourceKind: res.sourceKind,
-            credit: res.credit,
-            verificationLog
-          };
+    const topicMatch = buildCloudStockQuery(story);
+    if (!topicMatch) {
+      verificationLog.push('Skipped stock fallback: no concrete visual subject (using crisp text-first layout)');
+    } else {
+      const pexelsKey = (process.env.PEXELS_API_KEY || '').trim();
+      const stockPool = [
+        ...(await searchPexelsStockUrls(topicMatch.query, pexelsKey, 4)),
+        ...(await searchWikipediaEntityPhoto(topicMatch.wikiTitle))
+      ];
+      for (const candidate of stockPool) {
+        const res = await verifyMediaCandidate(candidate.url, {
+          credit: candidate.credit,
+          sourceKind: candidate.sourceKind,
+          verifyVisualFn,
+          strictOwnFallback: true
+        });
+        if (res.ok) {
+          const extraPass = !verifyVisualFn || (res.visual?.suitable && (res.visual?.colorBuckets ?? 50) >= 42 && (res.visual?.stdLum ?? 20) >= 20);
+          if (extraPass) {
+            verificationLog.push(`Own fallback VERIFIED (${candidate.sourceKind}): ${candidate.credit}`);
+            return {
+              imageUrl: res.dataUrl,
+              secondaryImageUrl: '',
+              sourceKind: res.sourceKind,
+              credit: res.credit,
+              verificationLog
+            };
+          }
+          verificationLog.push(`Own fallback REJECTED (second contrast/color verification failed): ${candidate.url.slice(0, 60)}`);
+        } else {
+          verificationLog.push(`Own fallback REJECTED (${res.reason}): ${candidate.url.slice(0, 60)}`);
         }
-        verificationLog.push(`Own stock fallback REJECTED (second contrast/color verification failed): ${candidate.url.slice(0, 60)}`);
-      } else {
-        verificationLog.push(`Own stock fallback REJECTED (${res.reason}): ${candidate.url.slice(0, 60)}`);
       }
     }
   }

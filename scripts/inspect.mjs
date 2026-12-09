@@ -5,7 +5,6 @@ import {
   collectUnseenStories,
   enrichStoryFromArticlePage,
   loadChannelConfig,
-  loadChannelRegistry,
   loadState,
   rankStoriesByImportance,
   resolveStoryMediaNode
@@ -53,11 +52,7 @@ function parseArgs(argv) {
 async function main() {
   await loadLocalEnv(path.join(REPO_ROOT, '.env'));
   const opts = parseArgs(process.argv.slice(2));
-  const registry = await loadChannelRegistry(REPO_ROOT);
-  const activeChannels = Array.isArray(registry.activeChannels) && registry.activeChannels.length
-    ? registry.activeChannels
-    : ['ts-ap', 'india', 'usa', 'world'];
-  const targetChannels = opts.channel === 'all' ? activeChannels : [opts.channel];
+  const targetChannels = opts.channel === 'all' ? ['ts-ap'] : [opts.channel];
   const { MATCHER, TEMPLATES } = await loadBrowserMatcherContext(REPO_ROOT);
 
   console.log('=== EnrootOne Automation & Template Diagnostic ===');

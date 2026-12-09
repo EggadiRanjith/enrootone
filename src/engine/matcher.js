@@ -133,21 +133,18 @@
     return { code: 'telangana', label: 'TELANGANA' };
   }
 
-  function formatIstDate(isoString, channel = null) {
+  function formatIstDate(isoString) {
     if (!isoString) return 'RECENT EDITION';
     const d = new Date(isoString);
     if (Number.isNaN(d.getTime())) return 'RECENT EDITION';
-    const chId = channel?.id || 'ts-ap';
-    const tz = chId === 'usa' ? 'America/New_York' : (chId === 'world' ? 'UTC' : 'Asia/Kolkata');
-    const suffix = chId === 'usa' ? ' ET' : (chId === 'world' ? ' UTC' : '');
     return d.toLocaleString('en-IN', {
-      timeZone: tz,
+      timeZone: 'Asia/Kolkata',
       day: 'numeric',
       month: 'short',
       hour: 'numeric',
       minute: '2-digit',
       hour12: true
-    }) + suffix;
+    });
   }
 
   function extractMetric(text) {

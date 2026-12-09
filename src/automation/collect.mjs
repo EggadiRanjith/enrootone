@@ -445,22 +445,10 @@ export function filterFreshCandidates(rawItems, {
     return unique;
 }
 
-export async function loadChannelRegistry(repoRoot) {
-  const regPath = path.join(repoRoot, 'config', 'channels', 'registry.json');
-  const raw = await fs.readFile(regPath, 'utf8');
-  return JSON.parse(raw);
-}
-
 export async function loadChannelConfig(repoRoot, channelId = 'ts-ap') {
   const safeId = String(channelId || 'ts-ap').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '').replace(/\.{2,}/g, '');
   const primary = path.join(repoRoot, 'config', 'channels', `${safeId}.json`);
-  try {
-    return JSON.parse(await fs.readFile(primary, 'utf8'));
-  } catch (err) {
-    if (err.code !== 'ENOENT') throw err;
-    const nichePath = path.join(repoRoot, 'config', 'channels', 'niches', `${safeId}.json`);
-    return JSON.parse(await fs.readFile(nichePath, 'utf8'));
-  }
+  return JSON.parse(await fs.readFile(primary, 'utf8'));
 }
 
 const TSAP_RELEVANCE_RE = /\b(?:telangana|hyderabad|warangal|karimnagar|nizamabad|khammam|nalgonda|mahabubnagar|adilabad|secunderabad|siddipet|kaleshwaram|andhra|amaravati|vijayawada|visakhapatnam|vizag|tirupati|kurnool|guntur|rajahmundry|kakinada|nellore|polavaram|revanth|chandrababu|lokesh|kcr|ktr|jagan|pawan|tsrtc|apsrtc|tspdcl|hmws|ghmc|ttd)\b|[\u0C00-\u0C7F]/i;

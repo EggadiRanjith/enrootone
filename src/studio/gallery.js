@@ -42,54 +42,20 @@
         ]
       }
     },
-    india: {
-      label: 'India',
+    english: {
+      label: 'English',
       data: {
-        kicker: 'INDIA',
-        headline: 'New public infrastructure plan moves into execution',
-        summary: 'The national programme connects state agencies, transport corridors and public services through a phased implementation plan with published milestones and quarterly reviews.',
-        source: 'ENROOTONE INDIA',
-        meta: '8 Dec, 8:00 PM · INDIA',
-        statValue: '42%',
+        kicker: 'TELANGANA',
+        headline: 'New regional transit corridor moves into execution',
+        summary: 'State transport agencies have launched phase-one integration across major urban hubs with published monthly milestones and commuter tracking.',
+        source: 'ENROOTONE DESK',
+        meta: '8 Dec, 8:00 PM · TELANGANA',
+        statValue: '74%',
         statLabel: 'PHASE ONE',
         slides: [
-          { type: 'point', title: 'Why It Matters', body: 'The first phase brings together state agencies, transport authorities and local service teams so that implementation can be measured against clear milestones instead of disconnected announcements.', textOnly: true },
-          { type: 'stat', title: 'By The Numbers', metric: '42%', body: 'Phase-one districts have completed the initial readiness review and moved into public reporting.', textOnly: true },
-          { type: 'full-story', title: 'Full Context', body: 'Officials will publish progress updates each quarter, including delivery timelines, agency responsibilities and the next set of infrastructure decisions.', caption: 'Credits · Source: ENROOTONE INDIA', textOnly: true }
-        ]
-      }
-    },
-    usa: {
-      label: 'USA',
-      data: {
-        kicker: 'USA',
-        headline: 'Cities test a new model for faster public response',
-        summary: 'A group of US cities is combining real-time service data with local response teams to improve public communication, reduce delays, and measure outcomes block by block.',
-        source: 'ENROOTONE USA',
-        meta: '8 Dec, 8:00 PM · USA',
-        statValue: '12',
-        statLabel: 'CITIES TESTING',
-        slides: [
-          { type: 'point', title: 'The Update', body: 'The pilot links city departments with neighbourhood response teams, giving residents a clearer view of what has been reported, who owns the next action, and when the next update is expected.', textOnly: true },
-          { type: 'quote', title: 'The Signal', body: '“Public trust improves when people can see both the decision and the follow-through.”', caption: 'CITY SERVICES REVIEW', textOnly: true },
-          { type: 'full-story', title: 'Full Story', body: 'The programme will be evaluated through response times, resident feedback and the consistency of public updates before wider adoption is considered.', caption: 'Credits · Source: ENROOTONE USA', textOnly: true }
-        ]
-      }
-    },
-    world: {
-      label: 'World',
-      data: {
-        kicker: 'WORLD',
-        headline: 'Global partners agree on a practical next step',
-        summary: 'Delegates from several regions have agreed on a shared implementation framework, moving the discussion from broad commitments toward measurable deadlines and public reporting.',
-        source: 'ENROOTONE WORLD',
-        meta: '8 Dec, 8:00 PM · WORLD',
-        statValue: '18',
-        statLabel: 'PARTNERS',
-        slides: [
-          { type: 'point', title: 'The Decision', body: 'The framework sets out shared reporting standards, responsibilities for participating institutions, and a timetable for reviewing progress as the next stage begins.', textOnly: true },
-          { type: 'stat', title: 'At A Glance', metric: '18', body: 'Partners have joined the first reporting cycle, with a wider review scheduled after the opening implementation period.', textOnly: true },
-          { type: 'full-story', title: 'Full Story', body: 'The agreement will be tested through public milestones and independent progress reviews before the framework is expanded to additional participants.', caption: 'Credits · Source: ENROOTONE WORLD', textOnly: true }
+          { type: 'point', title: 'Why It Matters', body: 'The first phase connects metro stations, bus depots, and district corridors so daily progress can be measured against published timelines.', textOnly: true },
+          { type: 'stat', title: 'By The Numbers', metric: '74%', body: 'District terminals have already completed readiness checks and transitioned to live commuter reporting.', textOnly: true },
+          { type: 'full-story', title: 'Full Story', body: 'Officials will publish service updates each month covering route schedules, agency coordination, and passenger rollout milestones.', caption: 'Credits · Source: ENROOTONE DESK', textOnly: true }
         ]
       }
     }

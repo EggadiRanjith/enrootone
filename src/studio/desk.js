@@ -16,15 +16,10 @@
   const saveRelayBtn = document.getElementById('save-relay');
   const studioEl = document.getElementById('carousel-studio');
 
-  const channelTabsEl = document.getElementById('channel-tabs');
   const autoBadgeEl = document.getElementById('desk-automation-badge');
 
   const KNOWN_LABELS = {
-    all: 'All Editions',
-    'ts-ap': 'Telugu (TS & AP)',
-    india: 'India',
-    usa: 'USA',
-    world: 'World'
+    'ts-ap': 'Telugu (TS & AP)'
   };
 
   const pageDeclaredChannel = document.body?.dataset?.deskChannel || document.querySelector('main')?.dataset?.deskChannel || '';
@@ -40,44 +35,9 @@
     return CHANNEL_META.find(c => c.id === chId)?.label || KNOWN_LABELS[chId] || chId.toUpperCase();
   }
 
-  function renderChannelTabs() {
-    if (!channelTabsEl) return;
-    const hideTabs = Boolean(pageDeclaredChannel) || Object.keys(channelConfigs).length <= 1;
-    channelTabsEl.hidden = hideTabs;
-    if (hideTabs) return;
-
-    const queue = NEWS.getCachedQueue();
-    const counts = { all: queue.length };
-    for (const item of queue) {
-      const cid = item.channelId || 'ts-ap';
-      counts[cid] = (counts[cid] || 0) + 1;
-    }
-
-    channelTabsEl.innerHTML = '';
-    for (const meta of CHANNEL_META) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.role = 'tab';
-      btn.className = `desk-tab ${activeChannelId === meta.id ? 'active' : ''}`;
-      btn.setAttribute('aria-selected', activeChannelId === meta.id ? 'true' : 'false');
-      const countSpan = document.createElement('span');
-      countSpan.textContent = counts[meta.id] || 0;
-      btn.append(document.createTextNode(`${meta.label} `), countSpan);
-      btn.addEventListener('click', () => {
-        activeChannelId = meta.id;
-        syncChannelUI();
-        renderQueue();
-      });
-      channelTabsEl.append(btn);
-    }
-  }
-
   function syncChannelUI() {
-    renderChannelTabs();
     if (fetchBtn) {
-      fetchBtn.textContent = activeChannelId === 'all'
-        ? 'Fetch All 4 Editions'
-        : `Fetch Latest ${activeChannelLabel()} News`;
+      fetchBtn.textContent = `Fetch Latest ${activeChannelLabel()} News`;
     }
     if (autoBadgeEl) {
       const cfg = channelConfigs[activeChannelId];
@@ -193,12 +153,11 @@
       return true;
     });
 
-    renderChannelTabs();
     gridEl.innerHTML = '';
     refreshStorageBadge();
 
     if (!filtered.length) {
-      const ctaText = activeChannelId === 'all' ? 'Fetch All 4 Editions' : `Fetch Latest ${activeChannelLabel()} News`;
+      const ctaText = `Fetch Latest ${activeChannelLabel()} News`;
       gridEl.innerHTML = channelQueue.length
         ? `<div class="empty-desk">No cached ${activeChannelLabel()} stories match your active filter.</div>`
         : `<div class="empty-desk">No cached ${activeChannelLabel()} stories right now. Click <strong>${ctaText}</strong> above.</div>`;
@@ -405,7 +364,7 @@
   async function runFetch() {
     if (!fetchBtn) return;
     fetchBtn.disabled = true;
-    const scopeText = activeChannelId === 'all' ? 'all 4 editions (TS & AP, India, USA, World)' : activeChannelLabel();
+    const scopeText = activeChannelLabel();
     setStatus(`Fetching latest ${scopeText} news and resolving internet images…`);
     try {
       const res = await NEWS.collectLatestNews({ channelId: activeChannelId, channelConfigs, perRegionLimit: 3 });

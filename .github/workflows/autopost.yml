@@ -7,16 +7,16 @@ on:
   workflow_dispatch:
     inputs:
       channel:
-        description: "Channel ID from config/channels/registry.json (e.g. ts-ap, india, usa, world) or all"
-        required: true
+        description: "Channel ID (ts-ap)"
+        required: false
         type: string
-        default: "all"
+        default: "ts-ap"
       dry_run:
         description: "Test fetch + AI Polish + PNG render + Gatekeeper without publishing"
         required: false
         default: "false"
       approve_id:
-        description: "Story ID from data/pending/<channel>.json to approve & publish now (optional)"
+        description: "Story ID from data/pending/ts-ap.json to approve & publish now (optional)"
         required: false
         default: ""
 
@@ -28,60 +28,42 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  prepare:
-    runs-on: ubuntu-latest
-    outputs:
-      channels: ${{ steps.load.outputs.channels }}
-      hasChannels: ${{ steps.load.outputs.hasChannels }}
-    steps:
-      - uses: actions/checkout@v4
-      - id: load
-        run: |
-          node -e "
-            const fs = require('fs');
-            const reg = JSON.parse(fs.readFileSync('config/channels/registry.json', 'utf8'));
-            const req = '${{ github.event.inputs.channel || 'all' }}';
-            const candidates = req === 'all'
-              ? [...new Set([...(reg.activeChannels || []), ...(reg.stagedChannels || [])])]
-              : [req];
-            const enabled = req === 'all'
-              ? candidates.filter(id => {
-                  try { return JSON.parse(fs.readFileSync('config/channels/' + id + '.json', 'utf8')).automationEnabled === true; }
-                  catch { return false; }
-                })
-              : candidates;
-            fs.appendFileSync(process.env.GITHUB_OUTPUT, 'channels=' + JSON.stringify(enabled) + '\n');
-            fs.appendFileSync(process.env.GITHUB_OUTPUT, 'hasChannels=' + (enabled.length > 0 ? 'true' : 'false') + '\n');
-          "
-
   autopost:
-    needs: prepare
-    if: ${{ needs.prepare.outputs.hasChannels == 'true' }}
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      max-parallel: 1
-      matrix:
-        channel: ${{ fromJson(needs.prepare.outputs.channels) }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check automation switch (ts-ap)
+        id: check
+        run: |
+          node -e "
+            const fs = require('fs');
+            const cfg = JSON.parse(fs.readFileSync('config/channels/ts-ap.json', 'utf8'));
+            const isManual = '${{ github.event_name }}' === 'workflow_dispatch';
+            const shouldRun = isManual || cfg.automationEnabled === true;
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, 'run=' + (shouldRun ? 'true' : 'false') + '\n');
+          "
+
       - name: Setup Node.js
+        if: steps.check.outputs.run == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: "22"
 
       - name: Install automation dependencies
+        if: steps.check.outputs.run == 'true'
         run: npm install --no-audit --no-fund
 
       - name: Install Playwright Chromium & Telugu fonts
+        if: steps.check.outputs.run == 'true'
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends fonts-noto-core
           npx playwright install chromium
 
-      - name: Run EnrootOne Auto-Publisher (${{ matrix.channel }})
+      - name: Run EnrootOne Auto-Publisher (ts-ap)
+        if: steps.check.outputs.run == 'true'
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: "gpt-4o-mini"
@@ -94,21 +76,6 @@ jobs:
           META_PAGE_ACCESS_TOKEN_TSAP: ${{ secrets.META_PAGE_ACCESS_TOKEN_TSAP }}
           META_IG_USER_ID_TSAP: ${{ secrets.META_IG_USER_ID_TSAP }}
           META_FB_PAGE_ID_TSAP: ${{ secrets.META_FB_PAGE_ID_TSAP }}
-          META_PAGE_ACCESS_TOKEN_INDIA: ${{ secrets.META_PAGE_ACCESS_TOKEN_INDIA }}
-          META_IG_USER_ID_INDIA: ${{ secrets.META_IG_USER_ID_INDIA }}
-          META_FB_PAGE_ID_INDIA: ${{ secrets.META_FB_PAGE_ID_INDIA }}
-          META_PAGE_ACCESS_TOKEN_USA: ${{ secrets.META_PAGE_ACCESS_TOKEN_USA }}
-          META_IG_USER_ID_USA: ${{ secrets.META_IG_USER_ID_USA }}
-          META_FB_PAGE_ID_USA: ${{ secrets.META_FB_PAGE_ID_USA }}
-          META_PAGE_ACCESS_TOKEN_WORLD: ${{ secrets.META_PAGE_ACCESS_TOKEN_WORLD }}
-          META_IG_USER_ID_WORLD: ${{ secrets.META_IG_USER_ID_WORLD }}
-          META_FB_PAGE_ID_WORLD: ${{ secrets.META_FB_PAGE_ID_WORLD }}
-          META_PAGE_ACCESS_TOKEN_FINANCE: ${{ secrets.META_PAGE_ACCESS_TOKEN_FINANCE }}
-          META_IG_USER_ID_FINANCE: ${{ secrets.META_IG_USER_ID_FINANCE }}
-          META_FB_PAGE_ID_FINANCE: ${{ secrets.META_FB_PAGE_ID_FINANCE }}
-          META_PAGE_ACCESS_TOKEN_HEALTH: ${{ secrets.META_PAGE_ACCESS_TOKEN_HEALTH }}
-          META_IG_USER_ID_HEALTH: ${{ secrets.META_IG_USER_ID_HEALTH }}
-          META_FB_PAGE_ID_HEALTH: ${{ secrets.META_FB_PAGE_ID_HEALTH }}
           CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
           CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
           CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
@@ -117,7 +84,7 @@ jobs:
           SKIP_IF_UNCONFIGURED: "true"
           MAX_STORY_RETRIES: "2"
           RETENTION_HOURS: "48"
-          # Safe Testing Mode: set REQUIRE_APPROVAL to "auto" so per-channel `autoPostEnabled` inside config/channels/<id>.json controls live IG/FB posting.
+          # Safe Testing Mode: set REQUIRE_APPROVAL to "auto" so config/channels/ts-ap.json autoPostEnabled controls live IG/FB posting.
           REQUIRE_APPROVAL: "auto"
           HOLD_SENSITIVE: "false"
           GATE_BLOCK_WORDS: ""
@@ -125,19 +92,19 @@ jobs:
           APPROVE_ID: ${{ github.event.inputs.approve_id }}
         run: |
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            node scripts/autopost.mjs --channel=${{ matrix.channel }} --dry-run
+            node scripts/autopost.mjs --channel=ts-ap --dry-run
           else
-            node scripts/autopost.mjs --channel=${{ matrix.channel }}
+            node scripts/autopost.mjs --channel=ts-ap
           fi
 
-      - name: Commit ledger and pending queue (${{ matrix.channel }})
-        if: always() && github.event.inputs.dry_run != 'true'
+      - name: Commit ledger and pending queue (ts-ap)
+        if: always() && steps.check.outputs.run == 'true' && github.event.inputs.dry_run != 'true'
         run: |
           git config user.name "enrootone-autopost-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/state data/pending
           if ! git diff --cached --quiet; then
-            git commit -m "chore(automation): update ${{ matrix.channel }} ledger [skip ci]"
+            git commit -m "chore(automation): update ts-ap ledger [skip ci]"
             git pull --rebase --autostash
             git push
           fi

@@ -13,16 +13,9 @@
     editorsEl: document.getElementById('slide-editors')
   });
 
-  const ROOT_PREFIX = (document.querySelector('script[src*="src/studio/"]')?.getAttribute('src') || '').startsWith('../') ? '../' : '';
-
+  const templates = window.PRESSROOM_TEMPLATES || [];
   function loadPreset(id) {
-    return new Promise((resolve, reject) => {
-      const s = document.createElement('script');
-      s.src = `${ROOT_PREFIX}src/engine/presets/${id}.js`;
-      s.onload = () => resolve(window.PRESSROOM_ACTIVE_TEMPLATE);
-      s.onerror = () => reject(new Error(`Preset "${id}" not found.`));
-      document.head.appendChild(s);
-    });
+    return templates.find(t => t.id === id) || templates[0] || null;
   }
 
   document.querySelectorAll('[data-add-slide]').forEach(btn => {
@@ -42,19 +35,19 @@
         document.fonts.load('600 48px "Noto Sans Telugu"')
       ]);
     }
-    try {
-      const tpl = await loadPreset(safeId);
-      document.title = `${tpl.number} · ${tpl.name} | EnrootOne`;
-      const scriptTagEl = document.getElementById('preset-path');
-      if (scriptTagEl) scriptTagEl.textContent = `src/engine/presets/${safeId}.js`;
-      carousel.open(tpl);
-    } catch (err) {
+    const tpl = loadPreset(safeId);
+    if (!tpl) {
       const status = document.getElementById('studio-status');
       if (status) {
-        status.textContent = err.message;
+        status.textContent = `Preset "${safeId}" not found.`;
         status.classList.add('error');
       }
+      return;
     }
+    document.title = `${tpl.number} · ${tpl.name} | EnrootOne`;
+    const scriptTagEl = document.getElementById('preset-path');
+    if (scriptTagEl) scriptTagEl.textContent = `src/engine/registry.js (${tpl.id})`;
+    carousel.open(tpl);
   }
 
   init();

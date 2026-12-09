@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { decodeHtmlEntities, extractArticleFromHtml, extractHtmlTextAndMedia, filterFreshCandidates, getImageDimensions, isSimilarTitle, isTsApRelevantStory, loadChannelConfig, loadChannelRegistry, parseFeedTimestamp, parseRssXmlString, pickBalancedBatch, rankStoriesByImportance } from '../src/automation/collect.mjs';
+import { decodeHtmlEntities, extractArticleFromHtml, extractHtmlTextAndMedia, filterFreshCandidates, getImageDimensions, isSimilarTitle, isTsApRelevantStory, loadChannelConfig, parseFeedTimestamp, parseRssXmlString, pickBalancedBatch, rankStoriesByImportance } from '../src/automation/collect.mjs';
 import { buildLeanPolishPrompt, classifyTonePolicy, loadBrowserMatcherContext, parseStrictOrFencedJson, polishStoryWithSafeAI, selectAiProviders, validatePolishedCandidate } from '../src/automation/ai_polish.mjs';
 import { assessCoverInfo, runQualityGate, shouldHoldForHumanApproval } from '../src/automation/gatekeeper.mjs';
 import { resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
@@ -199,65 +199,32 @@ assert.equal(
   'Must never merge unrelated English and Telugu headlines sharing only year token'
 );
 
-// 6. Verify channels registry focuses on TS & AP first while staged channels & niche blueprints load cleanly
-const registry = await loadChannelRegistry(REPO_ROOT);
-assert.deepEqual(registry.activeChannels, ['ts-ap']);
-assert.deepEqual(registry.stagedChannels, ['india', 'usa', 'world']);
-assert.ok(registry.futureNiches.includes('finance') && registry.futureNiches.includes('health'));
-
-const [tsapCfg, indiaCfg, usaCfg, worldCfg, financeBlueprint, healthBlueprint] = await Promise.all([
-  loadChannelConfig(REPO_ROOT, 'ts-ap'),
-  loadChannelConfig(REPO_ROOT, 'india'),
-  loadChannelConfig(REPO_ROOT, 'usa'),
-  loadChannelConfig(REPO_ROOT, 'world'),
-  loadChannelConfig(REPO_ROOT, 'finance.template'),
-  loadChannelConfig(REPO_ROOT, 'health.template')
-]);
-assert.ok(tsapCfg.feeds.length >= 6 && indiaCfg.feeds.length >= 4 && usaCfg.feeds.length >= 4 && worldCfg.feeds.length >= 4);
-assert.equal(financeBlueprint.postingBrand, 'enrootone.finance.news');
-assert.ok(financeBlueprint.extraAiRule.includes('NEVER give personalized'));
-assert.equal(healthBlueprint.postingBrand, 'enrootone.health.news');
-assert.equal(classifyTonePolicy({ title: 'New sleep study released' }, healthBlueprint).mode, 'STRICT_FACTUAL');
-
-const usaPolished = await polishStoryWithSafeAI(
-  {
-    id: 'usa-fed-1',
-    title: 'Federal Reserve signals rate pause as Nvidia leads Wall Street rally',
-    publisher: 'CNBC',
-    publishedAt: freshIso,
-    regionHint: 'usa',
-    snippet: 'Wall Street stocks climbed after the Federal Reserve signaled steady rates.',
-    rssParagraphs: ['Wall Street stocks climbed after the Federal Reserve signaled steady rates across US markets.', 'Technology stocks led by Nvidia boosted the Nasdaq index.']
-  },
-  { imageUrl: '', sourceKind: 'backdrop_only', credit: '' },
-  REPO_ROOT,
-  usaCfg
-);
-assert.equal(usaPolished.cardData.brandBadge, 'ENROOTONE.USA.NEWS');
-assert.equal(usaPolished.cardData.brandSuffix, 'usa.news');
-assert.notEqual(usaPolished.cardData.kicker, 'TELANGANA');
-assert.ok(usaPolished.socialCaption.includes('#USA') && usaPolished.socialCaption.includes('#USEconomy'));
-
-const worldPolished = await polishStoryWithSafeAI(
-  {
-    id: 'world-eu-1',
-    title: 'European Union agrees new clean energy trade pact at summit',
-    publisher: 'BBC News',
-    publishedAt: freshIso,
-    regionHint: 'world',
-    snippet: 'European Union leaders finalized a clean energy agreement during the Brussels summit.',
-    rssParagraphs: ['European Union leaders finalized a clean energy agreement during the Brussels summit.', 'The accord outlines renewable grid investments across Europe.']
-  },
-  { imageUrl: '', sourceKind: 'backdrop_only', credit: '' },
-  REPO_ROOT,
-  worldCfg
-);
-assert.equal(worldPolished.cardData.brandBadge, 'ENROOTONE.WORLD.NEWS');
-assert.equal(worldPolished.cardData.brandSuffix, 'world.news');
-assert.equal(worldPolished.cardData.kicker, 'EUROPE');
-assert.ok(worldPolished.socialCaption.includes('#WorldNews'));
+// 6. Verify TS & AP channel configuration loads cleanly
+const tsapCfg = await loadChannelConfig(REPO_ROOT, 'ts-ap');
+assert.ok(tsapCfg.feeds.length >= 6);
 assert.equal(tsapCfg.postingBrand, 'enrootone.telugu.news');
-assert.equal(indiaCfg.postingBrand, 'enrootone.india.news');
+
+const customPolished = await polishStoryWithSafeAI(
+  {
+    id: 'tsap-metro-1',
+    title: 'హైదరాబాద్ మెట్రో రెండో దశకు గ్రీన్ సిగ్నల్',
+    publisher: 'ABP Desam',
+    publishedAt: freshIso,
+    regionHint: 'telangana',
+    snippet: 'హైదరాబాద్ మెట్రో రెండో దశ విస్తరణకు ప్రభుత్వం ఆమోదం తెలిపింది.',
+    rssParagraphs: [
+      'హైదరాబాద్ మెట్రో రెండో దశ విస్తరణకు ప్రభుత్వం ఆమోదం తెలిపింది.',
+      'కొత్త కారిడార్లతో నగర ప్రయాణికులకు వేగవంతమైన రవాణా సౌకర్యం అందుబాటులోకి రానుంది.'
+    ]
+  },
+  { imageUrl: '', sourceKind: 'backdrop_only', credit: '' },
+  REPO_ROOT,
+  tsapCfg
+);
+assert.equal(customPolished.cardData.brandBadge, 'ENROOTONE.TELUGU.NEWS');
+assert.equal(customPolished.cardData.brandSuffix, 'telugu.news');
+assert.equal(customPolished.cardData.kicker, 'TELANGANA');
+assert.ok(customPolished.socialCaption.includes('#Hyderabad') && customPolished.socialCaption.includes('#HyderabadMetro'));
 
 // 6b. Test full-article HTML extraction strips boilerplate & preserves rich body + og:image
 const mockHtml = `
@@ -318,7 +285,7 @@ const cleanLongCard = M.buildCardDataForStory({
     'Industry officials stated that multiple hyperscale data campus developers have already committed multi-year capital expenditure across Hyderabad IT zones. New single-window land allocations will prioritize renewable grid balancing and clean water recycling commitments.',
     'Authorities added that quarterly compliance audits will oversee tariff benefits across participating server parks over the five-year policy horizon while creating skilled engineering employment.'
   ]
-}, {}, indiaCfg);
+}, {}, tsapCfg);
 assert.ok(!cleanLongCard.headline.endsWith('…'), `Headline should trim at clause cleanly, got: ${cleanLongCard.headline}`);
 assert.ok(!cleanLongCard.slides[0].body.startsWith(cleanLongCard.summary), 'Slide 2 should continue story rather than repeating Cover summary');
 assert.equal(M.assessCoverInfo(cleanLongCard).passed, true, 'A complete story should satisfy the cover information minimum');
@@ -332,7 +299,7 @@ const shortLeadCombinedCard = M.buildCardDataForStory({
     'The first phase funds port access roads and cold-storage terminals for regional exporters.',
     'Additional multi-year contracts will be reviewed quarterly through the state infrastructure portal with district milestones, port traffic benchmarks, and public transport schedules.'
   ]
-}, {}, indiaCfg);
+}, {}, tsapCfg);
 assert.equal(M.assessCoverInfo(shortLeadCombinedCard).passed, true, 'Combined short lead paragraphs should satisfy cover summary minimum');
 assert.ok(!shortLeadCombinedCard.slides[0].body.startsWith(shortLeadCombinedCard.summary), 'Slide 2 should continue story after combined cover summary');
 
@@ -345,28 +312,34 @@ const visualContinuityCard = M.buildCardDataForStory({
     'Officials said the first phase will connect universities, incubators and industrial parks while creating new training opportunities for students and engineers across the region.',
     'The programme will be reviewed quarterly, with infrastructure milestones and grant approvals published through the department portal.'
   ]
-}, { imageUrl: 'https://cdn.example.test/hyderabad-innovation.jpg', sourceKind: 'news_image' }, indiaCfg);
+}, { imageUrl: 'https://cdn.example.test/hyderabad-innovation.jpg', sourceKind: 'news_image' }, tsapCfg);
 assert.ok(visualContinuityCard.slides.length >= 1, 'Image-led story should have content slides');
 assert.ok(visualContinuityCard.slides.every(slide => slide.imageUrl), 'Every content slide should carry a visual image URL');
 assert.ok(visualContinuityCard.slides.every(slide => slide.imageTreatment === 'continuity'), 'Inherited story imagery should be marked as continuity');
 assert.ok(visualContinuityCard.slides.every(slide => slide.textOnly === false), 'Image-led content slides should not be text-only');
 
-// 6f. Future Niche Blueprint check: finance prefers data/editorial templates & forwards custom extraAiRule into prompt
-const finPrompt = buildLeanPolishPrompt({
+// 6f. Channel extraAiRule & template preference support check
+const customChannelStub = {
+  id: 'custom-test',
+  extraAiRule: 'Always keep verified policy numbers intact.',
+  preferredTemplates: ['post-010'],
+  preferredTextFirst: ['post-008']
+};
+const customPrompt = buildLeanPolishPrompt({
   story: {
-    title: 'RBI holds repo rate steady at 6.5 percent amid steady GDP outlook',
-    publisher: 'Mint',
-    rssParagraphs: ['The Reserve Bank of India kept the repo rate unchanged for household EMIs and bank lending.']
+    title: 'Telangana sets new power subsidy rule for rural feeders',
+    publisher: 'Eenadu',
+    rssParagraphs: ['State power utilities updated rural tariff timelines for agricultural feeders.']
   },
-  region: { code: 'banking', label: 'RBI & BANKING' },
+  region: { code: 'telangana', label: 'TELANGANA' },
   tone: { mode: 'CLEAR_EDITORIAL', guidance: 'Clear neutral explanation' },
-  channel: financeBlueprint
+  channel: customChannelStub
 });
-assert.ok(finPrompt.includes('NEVER give personalized buy/sell investment or stock tips'), 'Channel extraAiRule must enter AI prompt');
-const finMatchWithPhoto = M.explainPresetMatch({ title: 'RBI holds repo rate steady', snippet: 'Bank lending rates steady.' }, T, true, financeBlueprint);
-assert.ok(financeBlueprint.preferredTemplates.includes(finMatchWithPhoto.preset.id), `Finance niche should prefer preferredTemplates when photo exists, got ${finMatchWithPhoto.preset.id}`);
-const finMatchNoPhoto = M.explainPresetMatch({ title: 'RBI holds repo rate steady', snippet: 'Bank lending rates steady.' }, T, false, financeBlueprint);
-assert.ok(financeBlueprint.preferredTextFirst.includes(finMatchNoPhoto.preset.id), `Finance niche should prefer preferredTextFirst without photo, got ${finMatchNoPhoto.preset.id}`);
+assert.ok(customPrompt.includes('Always keep verified policy numbers intact'), 'Channel extraAiRule must enter AI prompt');
+const customMatchWithPhoto = M.explainPresetMatch({ title: 'Power subsidy update', snippet: 'Tariff timelines updated.' }, T, true, customChannelStub);
+assert.ok(customChannelStub.preferredTemplates.includes(customMatchWithPhoto.preset.id));
+const customMatchNoPhoto = M.explainPresetMatch({ title: 'Power subsidy update', snippet: 'Tariff timelines updated.' }, T, false, customChannelStub);
+assert.ok(customChannelStub.preferredTextFirst.includes(customMatchNoPhoto.preset.id));
 
 // 6c. Test Gatekeeper blocks sparse slides (<300 chars) so empty-space cards are never posted
 const sparseGate = runQualityGate({
@@ -441,9 +414,6 @@ assert.equal(goodGate.passed, true, 'Valid payload must pass quality gate: ' + g
 // Test HOLD_SENSITIVE, channel.autoPostEnabled & per-channel constraints
 assert.equal(typeof tsapCfg.automationEnabled, 'boolean');
 assert.equal(typeof tsapCfg.autoPostEnabled, 'boolean');
-assert.equal(indiaCfg.automationEnabled, false);
-assert.equal(usaCfg.automationEnabled, false);
-assert.equal(worldCfg.automationEnabled, false);
 assert.equal(shouldHoldForHumanApproval({ toneMode: 'ENGAGING_HUMAN' }, { id: 'ts-ap', autoPostEnabled: false }).hold, true);
 assert.equal(shouldHoldForHumanApproval({ toneMode: 'ENGAGING_HUMAN' }, { id: 'ts-ap', autoPostEnabled: true }).hold, false);
 assert.equal(shouldHoldForHumanApproval({ toneMode: 'STRICT_FACTUAL' }, { id: 'ts-ap', autoPostEnabled: true, constraints: { holdSensitive: true } }).hold, true);

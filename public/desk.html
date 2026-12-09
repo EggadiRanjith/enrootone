@@ -18,10 +18,8 @@
     <a class="brand" href="index.html"><span class="mark">E</span><span class="brand-word">EnrootOne</span></a>
     <nav class="header-links" aria-label="Primary Editions">
       <a class="header-note" href="admin.html">ADMIN</a>
-      <a class="header-note active" href="desk.html">TELUGU</a>
-      <a class="header-note" href="india.html">INDIA</a>
-      <a class="header-note" href="usa.html">USA</a>
-      <a class="header-note" href="world.html">WORLD</a>
+      <a class="header-note active" href="desk.html">DESK</a>
+      <a class="header-note" href="templates.html">TEMPLATES</a>
     </nav>
   </header>
 
@@ -50,7 +48,6 @@
     </section>
 
     <section class="desk-controls" aria-label="News collector and storage controls">
-      <div id="channel-tabs" class="desk-tabs" role="tablist" aria-label="News Editions" hidden></div>
       <div class="desk-controls-row">
         <div class="desk-btn-group">
           <button type="button" id="fetch-news" class="download-button">Fetch Latest TS &amp; AP News</button>
@@ -63,16 +60,7 @@
             <option value="thin">Thin / Edit</option>
           </select>
         </div>
-      </div>
-
-      <details class="relay-box">
-        <summary>Desk Maintenance &amp; Relay Settings (Auto-fetch, Cache cleanup, Proxy URL)</summary>
-        <div class="desk-tools-row">
-          <select id="auto-interval" class="slide-type-select" aria-label="Auto refresh interval">
-            <option value="0">Auto-fetch: Off</option>
-            <option value="15">Auto-fetch: 15 min</option>
-            <option value="30">Auto-fetch: 30 min</option>
-          </select>
+        <div class="desk-btn-group">
           <label class="retention-label">
             <span>Auto-delete after:</span>
             <select id="retention-hours" class="slide-type-select">
@@ -83,6 +71,17 @@
             </select>
           </label>
           <button type="button" id="purge-space" class="secondary-btn">Free space now</button>
+        </div>
+      </div>
+
+      <details class="relay-box">
+        <summary>Optional: Auto-fetch &amp; Google Apps Script Relay URL</summary>
+        <div class="desk-tools-row">
+          <select id="auto-interval" class="slide-type-select" aria-label="Auto refresh interval">
+            <option value="0">Auto-fetch: Off</option>
+            <option value="15">Auto-fetch: 15 min</option>
+            <option value="30">Auto-fetch: 30 min</option>
+          </select>
         </div>
         <div class="relay-row">
           <input id="relay-url" type="url" placeholder="https://script.google.com/macros/s/.../exec (optional Google Apps Script proxy)">

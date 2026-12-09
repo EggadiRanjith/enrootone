@@ -395,21 +395,9 @@
       };
       if (window.location.protocol === 'file:') return fallback;
       try {
-        const regRes = await fetch(`${ROOT_PREFIX}config/channels/registry.json?t=${Date.now()}`);
-        if (!regRes.ok) return fallback;
-        const reg = await regRes.json();
-        const ids = Array.from(new Set([
-          ...(Array.isArray(reg?.activeChannels) ? reg.activeChannels : ['ts-ap']),
-          ...(Array.isArray(reg?.stagedChannels) ? reg.stagedChannels : ['india', 'usa', 'world'])
-        ]));
-        const loaded = {};
-        await Promise.all(ids.map(async id => {
-          try {
-            const res = await fetch(`${ROOT_PREFIX}config/channels/${id}.json?t=${Date.now()}`);
-            if (res.ok) loaded[id] = await res.json();
-          } catch (_) {}
-        }));
-        return Object.keys(loaded).length ? loaded : fallback;
+        const res = await fetch(`${ROOT_PREFIX}config/channels/ts-ap.json?t=${Date.now()}`);
+        if (res.ok) return { 'ts-ap': await res.json() };
+        return fallback;
       } catch (_) {
         return fallback;
       }

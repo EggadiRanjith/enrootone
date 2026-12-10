@@ -1,13 +1,57 @@
 {
-  "lastSheetRow": 41,
+  "lastSheetRow": 43,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
     "s_aef9c31d": 1796848190434,
     "s_232b6b95": 1796851653260,
-    "s_727ed634": 1796855240505
+    "s_727ed634": 1796855240505,
+    "s_ce20319f": 1796862458260,
+    "s_3212d6f": 1796862528406
   },
   "published": [
+    {
+      "id": "s_3212d6f",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "మిర్చి రైతులకు శుభవార్త: వరంగల్, గుంటూరు మార్కెట్లలో పెరిగిన ఎర్ర బంగారం ధరలు",
+      "link": "https://www.10tv.in/telugu-news/telangana/chilli-prices-are-rising-in-andhra-pradesh-and-telangana-states-hn-1167835.html",
+      "presetId": "post-004",
+      "mode": "video",
+      "slides": 1,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "youtubeId": "Z5j1_SVr6Hs",
+      "youtubeUrl": "https://youtube.com/shorts/Z5j1_SVr6Hs",
+      "facebookId": "3413343772203668",
+      "instagramId": "18112454474202774",
+      "at": 1796862528406
+    },
+    {
+      "id": "s_ce20319f",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "దుత్తలూరులో రూ.7,500 కోట్ల డిఫెన్స్ డ్రోన్ యూనిట్: 20 వేల స్థానిక ఉద్యోగాలు",
+      "link": "https://www.10tv.in/telugu-news/andhra-pradesh/udayagiri-duttalur-defense-drone-unit-bhoomi-pooja-done-sn-1168005.html",
+      "presetId": "post-010",
+      "mode": "video",
+      "slides": 1,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "youtubeId": "Phf67FRYOL8",
+      "youtubeUrl": "https://youtube.com/shorts/Phf67FRYOL8",
+      "facebookId": "1509846394438542",
+      "instagramId": "17959435221325718",
+      "at": 1796862458260
+    },
     {
       "id": "s_727ed634",
       "channelId": "ts-ap",

@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 49,
+  "lastSheetRow": 50,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -62,9 +62,29 @@
     "s_74bb79e1": 1796872642057,
     "s_763584a": 1796876204931,
     "s_76ff2fde": 1796879804812,
-    "s_26111d4": 1796883415635
+    "s_26111d4": 1796883415635,
+    "s_ef117230": 1796887008580
   },
   "published": [
+    {
+      "id": "s_ef117230",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్‌లో డ్రోన్ పోలీసింగ్: డయల్ 112 ఫోన్ చేస్తే 5 నిమిషాల్లోనే స్పాట్‌కు డ్రోన్!",
+      "link": "https://www.eenadu.net/telugu-news/telangana/a-system-designed-to-deploy-a-drone-ahead-of-the-police/1899/126224795",
+      "presetId": "post-004",
+      "mode": "carousel",
+      "slides": 2,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125420755489140",
+      "instagramId": "17899196940456705",
+      "at": 1796887008580
+    },
     {
       "id": "s_26111d4",
       "channelId": "ts-ap",

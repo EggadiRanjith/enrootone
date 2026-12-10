@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 53,
+  "lastSheetRow": 56,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -17,9 +17,78 @@
     "s_ef117230": 1796887645971,
     "s_58db4889": 1796891230611,
     "s_bf4589a2": 1796894835109,
-    "s_4aa84f78": 1796898436465
+    "s_4aa84f78": 1796898436465,
+    "s_ec028b20": 1796905639239,
+    "s_e2444038": 1796905710252,
+    "s_8beddf5d": 1796905880406
   },
   "published": [
+    {
+      "id": "s_8beddf5d",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "విశాఖ వన్డేకు ముందు కోహ్లీ క్రేజ్: ఎయిర్‌పోర్టులో 'రాధే రాధే' అంటూ ఫ్యాన్‌కు ఆటోగ్రాఫ్",
+      "link": "sheet://row-56",
+      "presetId": "post-010",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (20290 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796903393/enrootone/"
+      ],
+      "youtubeId": "36kacvlSGSE",
+      "youtubeUrl": "https://youtube.com/shorts/36kacvlSGSE",
+      "facebookId": "2362013984638624",
+      "instagramId": "18038195762856657",
+      "at": 1796905880406
+    },
+    {
+      "id": "s_e2444038",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ క్యాబినెట్ వరాలు: విశాఖలో బే టెక్ సిటీ, హౌసింగ్ లబ్ధిదారులకు రిజిస్ట్రేషన్ మాఫీ",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/ap-cabinet-meeting/1701/126225011",
+      "presetId": "post-005",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "youtubeId": "aqm6jc0g-iQ",
+      "youtubeUrl": "https://youtube.com/shorts/aqm6jc0g-iQ",
+      "facebookId": "1893694204973595",
+      "instagramId": "18049358504830016",
+      "at": 1796905710252
+    },
+    {
+      "id": "s_ec028b20",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ కొత్వాల్‌గూడలో రూ.530 కోట్లతో అంతర్జాతీయ ఔట్‌లెట్ మాల్, అడ్వెంచర్ హబ్",
+      "link": "https://tv9telugu.com/telangana/hyderabad/hyderabad-kothwalguda-rs-530-crore-international-outlet-mall-entertainment-hub-1977383.html",
+      "presetId": "post-018",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "youtubeId": "ZHtYlLuUfXo",
+      "youtubeUrl": "https://youtube.com/shorts/ZHtYlLuUfXo",
+      "facebookId": "1181213394448423",
+      "instagramId": "18374052499301535",
+      "at": 1796905639239
+    },
     {
       "id": "s_4aa84f78",
       "channelId": "ts-ap",

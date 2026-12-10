@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 44,
+  "lastSheetRow": 46,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -57,9 +57,49 @@
     "s_232b6b95": 1796854606286,
     "s_727ed634": 1796858220406,
     "s_ce20319f": 1796861813364,
-    "s_a6b74dee": 1796865429156
+    "s_a6b74dee": 1796865429156,
+    "s_2804adaf": 1796872600448,
+    "s_74bb79e1": 1796872642057
   },
   "published": [
+    {
+      "id": "s_74bb79e1",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ ఐటీ కారిడార్‌లో కాంట్రాఫ్లో బీఆర్టీఎస్: గంట ప్రయాణం 15–20 నిమిషాల్లో",
+      "link": "https://www.10tv.in/telugu-news/telangana/telangana-government-key-decision-contraflow-brts-system-to-be-implemented-to-address-traffic-issues-in-hyderabad-it-corridor-hn-1168138.html",
+      "presetId": "post-012",
+      "mode": "carousel",
+      "slides": 3,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125392291489140",
+      "instagramId": "17914904457657206",
+      "at": 1796872642057
+    },
+    {
+      "id": "s_2804adaf",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "గ్రూప్-2, ఎస్సై, కానిస్టేబుల్ ఉద్యోగాలకు ఏపీలో ఉచిత కోచింగ్ ప్రారంభం",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126224768",
+      "presetId": "post-015",
+      "mode": "carousel",
+      "slides": 3,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125391805489140",
+      "instagramId": "18205004926389387",
+      "at": 1796872600449
+    },
     {
       "id": "s_a6b74dee",
       "channelId": "ts-ap",

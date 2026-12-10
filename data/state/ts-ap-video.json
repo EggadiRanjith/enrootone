@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 56,
+  "lastSheetRow": 57,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -20,9 +20,32 @@
     "s_4aa84f78": 1796898436465,
     "s_ec028b20": 1796905639239,
     "s_e2444038": 1796905710252,
-    "s_8beddf5d": 1796905880406
+    "s_8beddf5d": 1796905880406,
+    "s_4db8324f": 1796909222573
   },
   "published": [
+    {
+      "id": "s_4db8324f",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "మొయినాబాద్‌లో స్కూల్ బస్సు దగ్ధం: డ్రైవర్ శేఖర్ సమయస్ఫూర్తితో విద్యార్థులంతా సేఫ్!",
+      "link": "https://tv9telugu.com/telangana/rangareddy-school-bus-fire-major-accident-averted-as-driver-rescues-students-1977592.html",
+      "presetId": "post-011",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "youtubeId": "WhkfILwj69Q",
+      "youtubeUrl": "https://youtube.com/shorts/WhkfILwj69Q",
+      "facebookId": "2277105526538997",
+      "instagramId": "17958424902322931",
+      "at": 1796909222573
+    },
     {
       "id": "s_8beddf5d",
       "channelId": "ts-ap",

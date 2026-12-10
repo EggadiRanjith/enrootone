@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 77,
+  "lastSheetRow": 79,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -35,9 +35,34 @@
     "s_233c70cf": 1796934812273,
     "s_9726413f": 1796935009715,
     "s_36343b65": 1796938174598,
-    "s_c311a803": 1796941704330
+    "s_c311a803": 1796941704330,
+    "s_3779f1e3": 1796945365634
   },
   "published": [
+    {
+      "id": "s_3779f1e3",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "కేంద్రం నుంచి రావాల్సిన దానికంటే ఎక్కువే నిధులు వస్తున్నాయా? చంద్రబాబు ఆసక్తికర వ్యాఖ్యలు!",
+      "link": "sheet://row-79",
+      "presetId": "post-010",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (19702 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796929469/enrootone/"
+      ],
+      "youtubeId": "esUrZw_100Y",
+      "youtubeUrl": "https://youtube.com/shorts/esUrZw_100Y",
+      "facebookId": "1193758863084453",
+      "instagramId": "18030686339931479",
+      "instagramCommentId": "17966959482251615",
+      "facebookCommentId": "1193758863084453_2317842635729076",
+      "at": 1796945365634
+    },
     {
       "id": "s_c311a803",
       "channelId": "ts-ap",

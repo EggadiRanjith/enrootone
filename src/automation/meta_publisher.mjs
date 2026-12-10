@@ -149,17 +149,21 @@ export async function publishFacebookCarousel({ fbPageId, accessToken, files, pu
   return { id: post.id };
 }
 
-export async function publishInstagramReel({ igUserId, accessToken, videoUrl, caption }) {
+export async function publishInstagramReel({ igUserId, accessToken, videoUrl, caption, thumbOffsetMs = 0 }) {
   if (!videoUrl || !/^https:\/\//i.test(videoUrl)) {
     throw new Error('Instagram Reel requires a public HTTPS video URL.');
   }
-  const container = await graphPost(`/${encodeURIComponent(igUserId)}/media`, {
+  const params = {
     media_type: 'REELS',
     video_url: videoUrl,
     share_to_feed: 'true',
     caption,
     access_token: accessToken
-  });
+  };
+  if (Number.isFinite(thumbOffsetMs) && thumbOffsetMs > 0) {
+    params.thumb_offset = String(Math.round(thumbOffsetMs));
+  }
+  const container = await graphPost(`/${encodeURIComponent(igUserId)}/media`, params);
   await waitForIgContainer(container.id, accessToken, 120000);
 
   const published = await graphPost(`/${encodeURIComponent(igUserId)}/media_publish`, {

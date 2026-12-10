@@ -197,12 +197,15 @@ async function publishItemWithChecks({
     const publishTasks = [];
     if (igUserId) {
       if (mode === 'video') {
+        const durSec = Number(files[0]?.durationSeconds || 3.1);
+        const thumbOffsetMs = durSec > 2.2 ? Math.min(1200, Math.round(durSec * 350)) : 0;
         publishTasks.push(
           publishInstagramReel({
             igUserId,
             accessToken,
             videoUrl: publicUrls[0],
-            caption: item.socialCaption
+            caption: item.socialCaption,
+            thumbOffsetMs
           }).then(igRes => {
             publishedResults.instagramId = igRes.id;
             console.log(`  Published Instagram Reel ID: ${igRes.id}`);

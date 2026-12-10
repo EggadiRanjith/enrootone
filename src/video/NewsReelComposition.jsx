@@ -162,12 +162,12 @@ export const NewsReelComposition = ({
   const isPortraitOrSquare = hasPhoto && ratio < 1.15;
   const photoMode = !hasPhoto ? 'none' : (isPortraitOrSquare ? 'portrait' : 'landscape');
 
-  // Subtle broadcast motion graphics ONLY when incidentVideoUrl plays (static 3.1s reels stay seamless loop)
+  // Subtle broadcast motion graphics ONLY when incidentVideoUrl plays (keep opacity=1 on frame 0 so cover thumbnails never look washed out)
   const enterProgress = hasVideo
     ? spring({ frame, fps, config: { damping: 18, stiffness: 120 } })
     : 1;
-  const cardSlideY = hasVideo ? interpolate(enterProgress, [0, 1], [18, 0]) : 0;
-  const cardOpacity = hasVideo ? interpolate(enterProgress, [0, 1], [0.25, 1]) : 1;
+  const cardSlideY = hasVideo ? interpolate(enterProgress, [0, 1], [10, 0]) : 0;
+  const cardOpacity = 1;
   const livePulse = hasVideo ? (0.4 + 0.6 * (0.5 + 0.5 * Math.sin((frame / Math.max(1, fps)) * Math.PI * 2.5))) : 1;
   const playbackProgressPct = hasVideo
     ? Math.min(100, Math.max(0, (frame / Math.max(1, durationInFrames - 1)) * 100))

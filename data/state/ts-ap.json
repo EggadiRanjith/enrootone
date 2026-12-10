@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 59,
+  "lastSheetRow": 61,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -72,9 +72,31 @@
     "s_8beddf5d": 1796905735596,
     "s_4db8324f": 1796908621827,
     "s_693ad1b7": 1796912223610,
-    "s_9462313f": 1796912241609
+    "s_9462313f": 1796912241609,
+    "s_5fdb9ddf": 1796915805048,
+    "s_f82721c4": 1796915823458
   },
   "published": [
+    {
+      "id": "s_5fdb9ddf",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ ఐటీ ఉద్యోగులకు గుడ్‌న్యూస్: జేఎన్‌టీయూ-రాయదుర్గం ప్రయాణం ఇక 20 నిమిషాల్లోనే!",
+      "link": "https://tv9telugu.com/telangana/hyderabad-brts-trial-run-dedicated-bus-lane-between-jntu-and-raidurg-1977591.html",
+      "presetId": "post-012",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125507113489140",
+      "instagramId": "18445521985176098",
+      "at": 1796915805048
+    },
     {
       "id": "s_693ad1b7",
       "channelId": "ts-ap",

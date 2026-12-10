@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 65,
+  "lastSheetRow": 67,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -29,9 +29,59 @@
     "s_8ee46940": 1796927214063,
     "s_f10bf749": 1796927330723,
     "s_3b2a7a4b": 1796927442306,
-    "s_53556ff1": 1796927631520
+    "s_53556ff1": 1796927631520,
+    "s_7c30fd07": 1796930812482,
+    "s_5c44fe15": 1796930959241
   },
   "published": [
+    {
+      "id": "s_5c44fe15",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "55 నిమిషాల జర్నీ ఇక 20 నిమిషాల్లోనేనా? ఐటీ కారిడార్‌లో బీఆర్టీఎస్ ట్రయల్ సక్సెస్!",
+      "link": "sheet://row-67",
+      "presetId": "post-010",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (5898 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796926323/enrootone/"
+      ],
+      "youtubeId": "CH9emIBHl64",
+      "youtubeUrl": "https://youtube.com/shorts/CH9emIBHl64",
+      "facebookId": "2370491713789621",
+      "instagramId": "17931393933439947",
+      "instagramCommentId": "18090731651336885",
+      "facebookCommentId": "2370491713789621_1913863969578727",
+      "at": 1796930959241
+    },
+    {
+      "id": "s_7c30fd07",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "7,112 కానిస్టేబుల్ పోస్టులకు పరీక్ష ఖరారు: డిసెంబర్ 12 నుంచే హాల్‌టికెట్లు!",
+      "link": "https://www.eenadu.net/telugu-news/telangana/constable-preliminary-written-exam-on-the-20th-of-this-month/1801/126225101",
+      "presetId": "post-012",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "youtubeId": "i43snVE6Dng",
+      "youtubeUrl": "https://youtube.com/shorts/i43snVE6Dng",
+      "facebookId": "1130337506454312",
+      "instagramId": "18120352799167252",
+      "instagramCommentId": "18236073103328222",
+      "facebookCommentId": "1130337506454312_2152801432085159",
+      "at": 1796930812482
+    },
     {
       "id": "s_53556ff1",
       "channelId": "ts-ap",

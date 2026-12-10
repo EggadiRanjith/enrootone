@@ -15,7 +15,7 @@
   "automationEnabled": true,
   "autoPostEnabled": true,
   "carouselEnabled": true,
-  "staticVideoEnabled": true,
+  "staticVideoEnabled": false,
   "incidentVideoEnabled": true,
   "sheetId": "1O_6JzR7f-BkMT80NniZpk7HKFcncES1OgvK_hKVqEBY",
   "imageStatusColumn": "status",

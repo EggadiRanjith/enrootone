@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 75,
+  "lastSheetRow": 77,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -84,9 +84,33 @@
     "s_17cdc620": 1796937415473,
     "s_39d9e3eb": 1796937464065,
     "s_9726413f": 1796937482274,
-    "s_36343b65": 1796937484647
+    "s_36343b65": 1796937484647,
+    "s_66234b10": 1796941028894,
+    "s_c311a803": 1796941047569
   },
   "published": [
+    {
+      "id": "s_66234b10",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "62 ఏళ్ల వయసులో 3,000 కి.మీ సైకిల్ యాత్ర: భీమవరం నుంచి దిల్లీ చేరిన తెలుగింటి మహిళ!",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/a-cycling-expedition-from-bhimavaram-to-delhi-concluded-on-thursday/1701/126225119",
+      "presetId": "post-004",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125576953489140",
+      "instagramId": "18112780034361010",
+      "instagramCommentId": "18102568340556391",
+      "facebookCommentId": "122125576953489140_1667242547854517",
+      "at": 1796941028894
+    },
     {
       "id": "s_39d9e3eb",
       "channelId": "ts-ap",

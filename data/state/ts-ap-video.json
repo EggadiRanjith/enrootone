@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 51,
+  "lastSheetRow": 52,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -15,9 +15,31 @@
     "s_76ff2fde": 1796880425754,
     "s_26111d4": 1796884055852,
     "s_ef117230": 1796887645971,
-    "s_58db4889": 1796891230611
+    "s_58db4889": 1796891230611,
+    "s_bf4589a2": 1796894835109
   },
   "published": [
+    {
+      "id": "s_bf4589a2",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణలో నిపా హైఅలర్ట్: 692 మంది క్వారంటైన్, జగిత్యాలలో వారం రోజులు కల్లుపై నిషేధం",
+      "link": "https://telugu.abplive.com/telangana/telangana-nipah-virus-cases-deaths-jagtial-karimnagar-toddy-alert-265398",
+      "presetId": "post-015",
+      "mode": "video",
+      "slides": 1,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "youtubeId": "9MAWtKeuVLc",
+      "youtubeUrl": "https://youtube.com/shorts/9MAWtKeuVLc",
+      "facebookId": "29830418506643681",
+      "instagramId": "18033581255692968",
+      "at": 1796894835109
+    },
     {
       "id": "s_58db4889",
       "channelId": "ts-ap",

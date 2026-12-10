@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 46,
+  "lastSheetRow": 48,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -60,9 +60,29 @@
     "s_a6b74dee": 1796865429156,
     "s_2804adaf": 1796872600448,
     "s_74bb79e1": 1796872642057,
-    "s_763584a": 1796876204931
+    "s_763584a": 1796876204931,
+    "s_76ff2fde": 1796879804812
   },
   "published": [
+    {
+      "id": "s_76ff2fde",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "రేపటి నుంచే తెలంగాణలో ఖేలో ఇండియా: 6 నగరాల్లో పోటీలు, తొలిసారి కర్ర సాము!",
+      "link": "https://www.sakshi.com/telugu-news/telangana/khelo-india-youth-games-2026-takes-place-telangana-december-11th-22nd-2983562",
+      "presetId": "post-009",
+      "mode": "carousel",
+      "slides": 3,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125405833489140",
+      "instagramId": "18111104837202404",
+      "at": 1796879804812
+    },
     {
       "id": "s_763584a",
       "channelId": "ts-ap",

@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 77,
+  "lastSheetRow": 79,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -86,9 +86,31 @@
     "s_9726413f": 1796937482274,
     "s_36343b65": 1796937484647,
     "s_66234b10": 1796941028894,
-    "s_c311a803": 1796941047569
+    "s_c311a803": 1796941047569,
+    "s_6767f93c": 1796944608587,
+    "s_3779f1e3": 1796944626352
   },
   "published": [
+    {
+      "id": "s_6767f93c",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "మీ భూమి సమస్యకు చట్టపరమైన పరిష్కారం: 100 సమస్యలు.. 100 రోజుల ప్రత్యేక అవగాహన!",
+      "link": "https://www.eenadu.net/telugu-news/telangana/innovative-program-to-solve-land-problems/1801/126225085",
+      "presetId": "post-015",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125585521489140",
+      "instagramId": "18646976185039121",
+      "at": 1796944608587
+    },
     {
       "id": "s_66234b10",
       "channelId": "ts-ap",

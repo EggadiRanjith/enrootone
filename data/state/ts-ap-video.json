@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 45,
+  "lastSheetRow": 46,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -9,9 +9,31 @@
     "s_ce20319f": 1796862458260,
     "s_3212d6f": 1796862528406,
     "s_a6b74dee": 1796866067293,
-    "s_2804adaf": 1796869639865
+    "s_2804adaf": 1796869639865,
+    "s_74bb79e1": 1796873224018
   },
   "published": [
+    {
+      "id": "s_74bb79e1",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ ఐటీ కారిడార్‌లో కాంట్రాఫ్లో బీఆర్టీఎస్: గంట ప్రయాణం 15–20 నిమిషాల్లో",
+      "link": "https://www.10tv.in/telugu-news/telangana/telangana-government-key-decision-contraflow-brts-system-to-be-implemented-to-address-traffic-issues-in-hyderabad-it-corridor-hn-1168138.html",
+      "presetId": "post-012",
+      "mode": "video",
+      "slides": 1,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "youtubeId": "6yWj1gRQ9YQ",
+      "youtubeUrl": "https://youtube.com/shorts/6yWj1gRQ9YQ",
+      "facebookId": "2366717137517100",
+      "instagramId": "18123778252979659",
+      "at": 1796873224018
+    },
     {
       "id": "s_2804adaf",
       "channelId": "ts-ap",

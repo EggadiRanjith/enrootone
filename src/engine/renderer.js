@@ -213,11 +213,24 @@
     imageCache.clear();
   }
 
+  // EnrootOne 3-tier Telugu editorial hierarchy:
+  // Headline (weight >= 700, large) -> Anek Telugu ExtraBold 800
+  // Subhead / Lead (weight 500..700) -> Hind Guntur SemiBold 600
+  // Reading Description (weight <= 400) -> Mandali Regular 400
   function fontStack(fontType, weight, size) {
-    if (fontType === 'serif') {
-      return `${weight} ${size}px "Newsreader", "Noto Sans Telugu", Georgia, serif`;
+    const numW = Number(weight) || 400;
+    if (fontType === 'ui' || fontType === 'metric') {
+      return `${numW} ${size}px "Inter", "Plus Jakarta Sans", "Hind Guntur", sans-serif`;
     }
-    return `${weight} ${size}px "Plus Jakarta Sans", "Noto Sans Telugu", "Nirmala UI", sans-serif`;
+    if (numW >= 800 || (numW >= 700 && Number(size) >= 44)) {
+      const headlineW = numW >= 800 ? 800 : 800;
+      return `${headlineW} ${size}px "Anek Telugu", "Inter", "Hind Guntur", "Noto Sans Telugu", ${fontType === 'serif' ? '"Newsreader", Georgia, serif' : 'sans-serif'}`;
+    }
+    if (numW >= 500) {
+      const subW = numW >= 700 ? 700 : (numW >= 600 ? 600 : 500);
+      return `${subW} ${size}px "Hind Guntur", "Inter", "Noto Sans Telugu", ${fontType === 'serif' ? '"Newsreader", Georgia, serif' : 'sans-serif'}`;
+    }
+    return `400 ${size}px "Mandali", "Hind Guntur", "Noto Sans Telugu", "Nirmala UI", ${fontType === 'serif' ? 'Georgia, serif' : 'sans-serif'}`;
   }
 
   function hexToRgba(hex, alpha) {
@@ -1140,7 +1153,7 @@
 
     // Oversized subtle slide numeral watermark (top right editorial texture)
     ctx.save();
-    ctx.font = fontStack('serif', 700, 220);
+    ctx.font = '700 220px "Newsreader", Georgia, serif';
     ctx.fillStyle = darkReading ? 'rgba(255,255,255,0.045)' : 'rgba(20,24,20,0.045)';
     ctx.textAlign = 'right';
     ctx.fillText(String(slideIdx + 1).padStart(2, '0'), W - SAFE_R + 10, 254);
@@ -1167,7 +1180,7 @@
       roundedRect(ctx, SAFE_L, startY, SAFE_W, cardH, 16, cardSurface, cardBorder, 1.5);
       ctx.fillStyle = s.accent;
       ctx.fillRect(SAFE_L, startY + 28, 7, cardH - 56);
-      ctx.font = fontStack('serif', 700, 88);
+      ctx.font = '700 88px "Newsreader", Georgia, serif';
       ctx.fillText('“', SAFE_L + 36, startY + 86);
 
       const qSlack = Math.max(0, (cardH - 170) - qL.totalHeight);

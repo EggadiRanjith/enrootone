@@ -234,10 +234,11 @@ export const NewsReelComposition = ({
     ? Math.max(380, Math.min(565, Math.round(portraitBoxW / Math.max(0.55, ratio))))
     : 0;
 
-  const textFont = useSerif
-    ? '"Newsreader", "Noto Sans Telugu", "Nirmala UI", Georgia, serif'
-    : '"Noto Sans Telugu", "Plus Jakarta Sans", "Nirmala UI", sans-serif';
-  const uiFont = '"Plus Jakarta Sans", "Noto Sans Telugu", "Nirmala UI", sans-serif';
+  const headFont = '"Anek Telugu", "Inter", "Hind Guntur", "Noto Sans Telugu", sans-serif';
+  const leadFont = '"Hind Guntur", "Inter", "Noto Sans Telugu", "Nirmala UI", sans-serif';
+  const bodyFont = '"Mandali", "Hind Guntur", "Noto Sans Telugu", "Nirmala UI", sans-serif';
+  const textFont = headFont;
+  const uiFont = '"Inter", "Plus Jakarta Sans", "Hind Guntur", "Noto Sans Telugu", sans-serif';
 
   const rawParas = [summary, ...String(fullBody || '').split(/\n+/)]
     .map(p => String(p || '').replace(/\s+/g, ' ').trim())
@@ -304,10 +305,10 @@ export const NewsReelComposition = ({
         <p
           style={{
             margin: 0,
-            fontFamily: textFont,
+            fontFamily: leadFont,
             fontSize: leadSize,
-            lineHeight: 1.48,
-            fontWeight: 700,
+            lineHeight: 1.44,
+            fontWeight: 600,
             color: ink
           }}
         >
@@ -324,10 +325,10 @@ export const NewsReelComposition = ({
                 key={idx}
                 style={{
                   margin: 0,
-                  fontFamily: textFont,
+                  fontFamily: bodyFont,
                   fontSize: bodySize,
-                  lineHeight: 1.56,
-                  fontWeight: 500,
+                  lineHeight: 1.54,
+                  fontWeight: 400,
                   color: '#252824'
                 }}
               >
@@ -352,7 +353,7 @@ export const NewsReelComposition = ({
         flexDirection: 'column'
       }}
     >
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Newsreader:wght@600;700&family=Noto+Sans+Telugu:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');`}</style>
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@600;700;800&family=Hind+Guntur:wght@400;500;600;700&family=Inter:wght@600;700;800&family=Mandali&family=Newsreader:wght@600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');`}</style>
 
       {/* Soft static editorial wash & wide architectural grid */}
       <div
@@ -702,10 +703,10 @@ export const NewsReelComposition = ({
                     <p
                       style={{
                         margin: 0,
-                        fontFamily: textFont,
+                        fontFamily: leadFont,
                         fontSize: 31,
                         lineHeight: 1.42,
-                        fontWeight: 700,
+                        fontWeight: 600,
                         color: ink
                       }}
                     >

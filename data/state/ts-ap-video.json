@@ -10,9 +10,32 @@
     "s_3212d6f": 1796862528406,
     "s_a6b74dee": 1796866067293,
     "s_2804adaf": 1796869639865,
-    "s_74bb79e1": 1796873224018
+    "s_74bb79e1": 1796873224018,
+    "s_763584a": 1796876824598
   },
   "published": [
+    {
+      "id": "s_763584a",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ రైతులకు భారీ ఊరట: 4-5 రోజుల్లో ఖాతాల్లోకి రూ.2 వేల కోట్ల పంట పరిహారం!",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126224811",
+      "presetId": "post-009",
+      "mode": "video",
+      "slides": 1,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "OpenAI AI image FAILED (gpt-image-2.5-flare HTTP 400: Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID req_28543c7eb9984f5a9f3c7a98ded31980. safety_violations=[political].) — falling back to Excel/Stock",
+        "Gemini image OK: https://images.pexels.com/photos/29039798/pexels-photo-29039798/free-pho (2463x3694)"
+      ],
+      "youtubeId": "SKcSbdoMbY8",
+      "youtubeUrl": "https://youtube.com/shorts/SKcSbdoMbY8",
+      "facebookId": "1190509610084215",
+      "instagramId": "18398322295161412",
+      "at": 1796876824598
+    },
     {
       "id": "s_74bb79e1",
       "channelId": "ts-ap",

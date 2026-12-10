@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 67,
+  "lastSheetRow": 75,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -80,9 +80,57 @@
     "s_53556ff1": 1796923103367,
     "s_f10bf749": 1796926754998,
     "s_7c30fd07": 1796930225753,
-    "s_5c44fe15": 1796930245004
+    "s_5c44fe15": 1796930245004,
+    "s_17cdc620": 1796937415473,
+    "s_39d9e3eb": 1796937464065,
+    "s_9726413f": 1796937482274,
+    "s_36343b65": 1796937484647
   },
   "published": [
+    {
+      "id": "s_39d9e3eb",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "అరకు, గండికోట, మారేడుమిల్లి ట్రిప్‌కు గుడ్‌న్యూస్: రూ.15 కోట్లతో 100 ఎకో కాటేజీలు!",
+      "link": "https://www.10tv.in/telugu-news/andhra-pradesh/andhra-pradesh-tourism-development-100-eco-cottages-master-plans-for-five-tourist-destinations-hn-1168331.html",
+      "presetId": "post-002",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125569009489140",
+      "instagramId": "18112145816636271",
+      "instagramCommentId": "18119780288030144",
+      "facebookCommentId": "122125569009489140_28446363941707042",
+      "at": 1796937464065
+    },
+    {
+      "id": "s_17cdc620",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణలో గ్రీన్ పవర్ జిగేల్: రూ.1.58 లక్షల కోట్ల ఒప్పందాలు, 5 వేలకు పైగా ఉద్యోగాలు!",
+      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126224774",
+      "presetId": "post-009",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125568685489140",
+      "instagramId": "18204304906383190",
+      "instagramCommentId": "18471700921191227",
+      "facebookCommentId": "122125568685489140_1170737482579988",
+      "at": 1796937415473
+    },
     {
       "id": "s_7c30fd07",
       "channelId": "ts-ap",

@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 59,
+  "lastSheetRow": 61,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -23,9 +23,55 @@
     "s_8beddf5d": 1796905880406,
     "s_4db8324f": 1796909222573,
     "s_693ad1b7": 1796912839707,
-    "s_9462313f": 1796912928954
+    "s_9462313f": 1796912928954,
+    "s_5fdb9ddf": 1796916440183,
+    "s_f82721c4": 1796916604584
   },
   "published": [
+    {
+      "id": "s_f82721c4",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "నిమిషాల్లోనే కాలిబూడిదైన స్కూల్ బస్సు: పిల్లల ప్రాణాలు కాపాడిన రియల్ హీరో డ్రైవర్ శేఖర్!",
+      "link": "sheet://row-61",
+      "presetId": "post-013",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (11232 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796907863/enrootone/"
+      ],
+      "youtubeId": "41LBNlbeWs0",
+      "youtubeUrl": "https://youtube.com/shorts/41LBNlbeWs0",
+      "facebookId": "1171986735539395",
+      "instagramId": "18086905556536482",
+      "at": 1796916604584
+    },
+    {
+      "id": "s_5fdb9ddf",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ ఐటీ ఉద్యోగులకు గుడ్‌న్యూస్: జేఎన్‌టీయూ-రాయదుర్గం ప్రయాణం ఇక 20 నిమిషాల్లోనే!",
+      "link": "https://tv9telugu.com/telangana/hyderabad-brts-trial-run-dedicated-bus-lane-between-jntu-and-raidurg-1977591.html",
+      "presetId": "post-012",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "youtubeId": "tYuAYbm84t4",
+      "youtubeUrl": "https://youtube.com/shorts/tYuAYbm84t4",
+      "facebookId": "1712378560234549",
+      "instagramId": "18120122657467732",
+      "at": 1796916440183
+    },
     {
       "id": "s_9462313f",
       "channelId": "ts-ap",

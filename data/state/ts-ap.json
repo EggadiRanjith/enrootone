@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 50,
+  "lastSheetRow": 52,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -63,9 +63,49 @@
     "s_763584a": 1796876204931,
     "s_76ff2fde": 1796879804812,
     "s_26111d4": 1796883415635,
-    "s_ef117230": 1796887008580
+    "s_ef117230": 1796887008580,
+    "s_58db4889": 1796894210214,
+    "s_bf4589a2": 1796894257584
   },
   "published": [
+    {
+      "id": "s_bf4589a2",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణలో నిపా హైఅలర్ట్: 692 మంది క్వారంటైన్, జగిత్యాలలో వారం రోజులు కల్లుపై నిషేధం",
+      "link": "https://telugu.abplive.com/telangana/telangana-nipah-virus-cases-deaths-jagtial-karimnagar-toddy-alert-265398",
+      "presetId": "post-015",
+      "mode": "carousel",
+      "slides": 3,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125440621489140",
+      "instagramId": "17979499080144859",
+      "at": 1796894257584
+    },
+    {
+      "id": "s_58db4889",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "చెత్త నుంచి సంపద: ఏపీలో 'అమరావతి గోల్డ్' ఎరువు — రూ.500కే 50 కిలోల బస్తా!",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/amaravati/1799/126224683",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 2,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125440051489140",
+      "instagramId": "18225023176352562",
+      "at": 1796894210214
+    },
     {
       "id": "s_ef117230",
       "channelId": "ts-ap",

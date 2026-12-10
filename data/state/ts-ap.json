@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 48,
+  "lastSheetRow": 49,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -61,9 +61,29 @@
     "s_2804adaf": 1796872600448,
     "s_74bb79e1": 1796872642057,
     "s_763584a": 1796876204931,
-    "s_76ff2fde": 1796879804812
+    "s_76ff2fde": 1796879804812,
+    "s_26111d4": 1796883415635
   },
   "published": [
+    {
+      "id": "s_26111d4",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "దేశంలోనే ఏపీ నంబర్-1: ఫుడ్ ప్రాసెసింగ్ ఉపాధిలో అగ్రస్థానం.. జాతీయ అవార్డు కైవసం!",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126224800",
+      "presetId": "post-004",
+      "mode": "carousel",
+      "slides": 2,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125413321489140",
+      "instagramId": "18207124432333063",
+      "at": 1796883415635
+    },
     {
       "id": "s_76ff2fde",
       "channelId": "ts-ap",

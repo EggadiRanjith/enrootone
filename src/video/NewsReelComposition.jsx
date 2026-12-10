@@ -93,37 +93,84 @@ export function resolveEmotionPalette(text = '', fallbackStyle = {}) {
   };
 }
 
-// Spacious typography & airy line-height sized for 9:16 mobile reading without congestion
-function computeSizes({ headlineLen, bodyLen, photoMode }) {
-  if (photoMode === 'landscape') {
-    const headSize = headlineLen <= 46 ? 54 : (headlineLen <= 72 ? 46 : 39);
-    let bodySize = 31;
-    if (bodyLen <= 380) bodySize = 36;
-    else if (bodyLen <= 560) bodySize = 33;
-    else if (bodyLen <= 760) bodySize = 30;
-    else if (bodyLen <= 980) bodySize = 27;
-    else bodySize = 24;
-    return { headSize, leadSize: Math.min(39, bodySize + 3), bodySize };
+// Fast deterministic Telugu line-count estimator for 9:16 adaptive stage sizing
+function estimateTextLines(text, maxWidthPx, fontSize) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return 1;
+  const charsPerLine = Math.max(8, Math.floor(maxWidthPx / (fontSize * 0.50)));
+  const words = clean.split(' ');
+  let lines = 1;
+  let col = 0;
+  for (const w of words) {
+    const add = col === 0 ? w.length : w.length + 1;
+    if (col + add > charsPerLine && col > 0) {
+      lines += 1;
+      col = w.length;
+    } else {
+      col += add;
+    }
   }
-  if (photoMode === 'portrait') {
-    const headSize = headlineLen <= 42 ? 44 : (headlineLen <= 68 ? 38 : 34);
-    let bodySize = 33;
-    if (bodyLen <= 380) bodySize = 38;
-    else if (bodyLen <= 560) bodySize = 35;
-    else if (bodyLen <= 760) bodySize = 31;
-    else if (bodyLen <= 980) bodySize = 28;
-    else bodySize = 25;
-    return { headSize, leadSize: Math.min(41, bodySize + 3), bodySize };
+  return Math.max(1, lines);
+}
+
+// Height-adaptive typography & spacing solver so every 9:16 story fills the stage with zero blank gap below
+function computeAdaptiveReaderLayout({
+  headline,
+  leadPara,
+  restParas,
+  photoMode,
+  topUsedH,
+  stageAvailH = 1512
+}) {
+  const hasRest = restParas.length > 0;
+  const bodyParas = restParas.slice(0, 3);
+  const availCardH = photoMode === 'none'
+    ? stageAvailH - 32
+    : Math.max(440, stageAvailH - topUsedH - 22);
+
+  if (photoMode === 'none') {
+    const headLen = headline.length;
+    const headSize = headLen <= 46 ? 70 : (headLen <= 72 ? 60 : 52);
+    const headLines = estimateTextLines(headline, CONTENT_W - 88, headSize);
+    const headerBlockH = 44 + headLines * Math.round(headSize * 1.22) + 54;
+    const bodyBudgetH = Math.max(420, availCardH - headerBlockH - 92);
+
+    for (let bodySize = 52; bodySize >= 28; bodySize -= 2) {
+      const leadSize = Math.min(58, bodySize + 5);
+      const leadH = estimateTextLines(leadPara, CONTENT_W - 116, leadSize) * Math.round(leadSize * 1.45);
+      const parasH = hasRest
+        ? 30 + bodyParas.reduce((sum, p) => sum + estimateTextLines(p, CONTENT_W - 88, bodySize) * Math.round(bodySize * 1.54) + 24, 0)
+        : 0;
+      if (leadH + parasH <= bodyBudgetH || bodySize === 28) {
+        return { headSize, leadSize, bodySize, cardLineH: 1.56, cardGap: 28, cardPadY: 44 };
+      }
+    }
   }
-  // Open text-first editorial canvas: sized to use middle reading band generously without overflowing down
-  const headSize = headlineLen <= 46 ? 70 : (headlineLen <= 72 ? 60 : 50);
-  let bodySize = 39;
-  if (bodyLen <= 380) bodySize = 46;
-  else if (bodyLen <= 560) bodySize = 42;
-  else if (bodyLen <= 760) bodySize = 38;
-  else if (bodyLen <= 980) bodySize = 34;
-  else bodySize = 30;
-  return { headSize, leadSize: Math.min(48, bodySize + 4), bodySize };
+
+  const headSize = photoMode === 'portrait'
+    ? (headline.length <= 42 ? 44 : (headline.length <= 68 ? 39 : 35))
+    : (headline.length <= 46 ? 56 : (headline.length <= 72 ? 47 : 40));
+
+  const cardInnerW = CONTENT_W - 76;
+  const bodyBudgetH = Math.max(300, availCardH - 72);
+
+  for (let bodySize = 48; bodySize >= 24; bodySize -= 1) {
+    const leadSize = Math.min(52, bodySize + 4);
+    const leadH = estimateTextLines(leadPara, cardInnerW - 28, leadSize) * Math.round(leadSize * 1.45);
+    const parasH = hasRest
+      ? 28 + bodyParas.reduce((sum, p) => sum + estimateTextLines(p, cardInnerW, bodySize) * Math.round(bodySize * 1.55) + 22, 0)
+      : 0;
+    const totalNeeded = leadH + parasH;
+    if (totalNeeded <= bodyBudgetH || bodySize === 24) {
+      const slack = Math.max(0, bodyBudgetH - totalNeeded);
+      const cardLineH = slack > 140 ? 1.64 : (slack > 70 ? 1.60 : 1.55);
+      const cardGap = slack > 140 ? 32 : (slack > 70 ? 28 : 24);
+      const cardPadY = slack > 120 ? 44 : 36;
+      return { headSize, leadSize, bodySize, cardLineH, cardGap, cardPadY };
+    }
+  }
+
+  return { headSize, leadSize: 28, bodySize: 24, cardLineH: 1.52, cardGap: 20, cardPadY: 32 };
 }
 
 export const NewsReelComposition = ({
@@ -225,21 +272,6 @@ export const NewsReelComposition = ({
     )
   );
 
-  // Dynamic media box sizing across every resolution (360p..4K) and aspect (21:9, 16:9, 1:1, 4:5, 9:16)
-  const landscapeBoxH = hasPhoto && !isPortraitOrSquare
-    ? Math.max(400, Math.min(580, Math.round(CONTENT_W / Math.max(1.25, Math.min(2.3, ratio)))))
-    : 0;
-  const portraitBoxW = isPortraitOrSquare ? (ratio < 0.72 ? 316 : (ratio < 0.88 ? 360 : 410)) : 0;
-  const portraitBoxH = isPortraitOrSquare
-    ? Math.max(380, Math.min(565, Math.round(portraitBoxW / Math.max(0.55, ratio))))
-    : 0;
-
-  const headFont = '"Anek Telugu", "Inter", "Hind Guntur", "Noto Sans Telugu", sans-serif';
-  const leadFont = '"Hind Guntur", "Inter", "Noto Sans Telugu", "Nirmala UI", sans-serif';
-  const bodyFont = '"Mandali", "Hind Guntur", "Noto Sans Telugu", "Nirmala UI", sans-serif';
-  const textFont = headFont;
-  const uiFont = '"Inter", "Plus Jakarta Sans", "Hind Guntur", "Noto Sans Telugu", sans-serif';
-
   const rawParas = [summary, ...String(fullBody || '').split(/\n+/)]
     .map(p => String(p || '').replace(/\s+/g, ' ').trim())
     .filter(Boolean);
@@ -259,6 +291,24 @@ export const NewsReelComposition = ({
   const restParas = dedupedParas.slice(1);
   const combinedLen = leadPara.length + restParas.join(' ').length;
 
+  // Dynamic media box sizing across every resolution and story length so lower stage stays balanced
+  const maxLandscapeH = combinedLen <= 520 ? 760 : (combinedLen <= 820 ? 640 : 530);
+  const landscapeBoxH = hasPhoto && !isPortraitOrSquare
+    ? Math.max(440, Math.min(maxLandscapeH, Math.round(CONTENT_W / Math.max(1.2, Math.min(2.25, ratio)))))
+    : 0;
+  const portraitBoxW = isPortraitOrSquare
+    ? (combinedLen <= 620 ? (ratio < 0.72 ? 400 : 460) : (ratio < 0.72 ? 360 : 426))
+    : 0;
+  const portraitBoxH = isPortraitOrSquare
+    ? Math.max(440, Math.min(640, Math.round(portraitBoxW / Math.max(0.55, ratio))))
+    : 0;
+
+  const headFont = '"Anek Telugu", "Inter", "Hind Guntur", "Noto Sans Telugu", sans-serif';
+  const leadFont = '"Hind Guntur", "Inter", "Noto Sans Telugu", "Nirmala UI", sans-serif';
+  const bodyFont = '"Mandali", "Hind Guntur", "Noto Sans Telugu", "Nirmala UI", sans-serif';
+  const textFont = headFont;
+  const uiFont = '"Inter", "Plus Jakarta Sans", "Hind Guntur", "Noto Sans Telugu", sans-serif';
+
   const showcaseMode = resolveVideoShowcaseMode({
     hasVideo,
     mood: emotionTheme.mood,
@@ -268,28 +318,36 @@ export const NewsReelComposition = ({
   const isBigVideoHero = hasVideo && showcaseMode === 'BIG_VIDEO_HERO';
   const compactHookText = fitCompactHook(leadPara, 190);
   const heroPortraitW = isPortraitOrSquare
-    ? Math.round(Math.min(CONTENT_W, Math.max(460, Math.min(620, 740 * Math.max(0.56, ratio)))))
+    ? Math.round(Math.min(CONTENT_W, Math.max(480, Math.min(680, 780 * Math.max(0.56, ratio)))))
     : CONTENT_W;
-  const heroVideoBoxH = isPortraitOrSquare
-    ? Math.max(640, Math.min(840, Math.round(heroPortraitW / Math.max(0.55, ratio))))
-    : Math.max(500, Math.min(660, Math.round(CONTENT_W / Math.max(1.2, Math.min(2.1, ratio)))));
   const heroHeadSize = headline.length <= 44 ? 54 : (headline.length <= 72 ? 46 : 39);
 
   // When a Cloudinary incident video has tiny/no description, center the frame & give the player generous size
   const effectiveLandscapeH = (hasVideo && !hasReadingText && !isPortraitOrSquare)
-    ? Math.max(540, Math.min(820, Math.round(CONTENT_W / Math.max(1.15, Math.min(2.1, ratio)))))
+    ? Math.max(580, Math.min(880, Math.round(CONTENT_W / Math.max(1.15, Math.min(2.1, ratio)))))
     : landscapeBoxH;
   const effectivePortraitW = (hasVideo && !hasReadingText && isPortraitOrSquare)
-    ? (ratio < 0.72 ? 430 : 480)
+    ? (ratio < 0.72 ? 450 : 510)
     : portraitBoxW;
   const effectivePortraitH = (hasVideo && !hasReadingText && isPortraitOrSquare)
-    ? Math.max(480, Math.min(760, Math.round(effectivePortraitW / Math.max(0.55, ratio))))
+    ? Math.max(520, Math.min(820, Math.round(effectivePortraitW / Math.max(0.55, ratio))))
     : portraitBoxH;
 
-  const { headSize, leadSize, bodySize } = computeSizes({
-    headlineLen: headline.length,
-    bodyLen: combinedLen,
-    photoMode
+  // Estimate height occupied by top section (kicker + headline + media) to size reading typography cleanly
+  const approxHeadSize = photoMode === 'portrait' ? 38 : 46;
+  const approxHeadW = photoMode === 'portrait' ? Math.max(360, CONTENT_W - effectivePortraitW - 28) : CONTENT_W;
+  const approxHeadH = 44 + estimateTextLines(headline, approxHeadW, approxHeadSize) * Math.round(approxHeadSize * 1.24);
+  const topUsedH = photoMode === 'portrait'
+    ? Math.max(effectivePortraitH, approxHeadH)
+    : (approxHeadH + 22 + effectiveLandscapeH);
+
+  const { headSize, leadSize, bodySize, cardLineH, cardGap, cardPadY } = computeAdaptiveReaderLayout({
+    headline,
+    leadPara,
+    restParas,
+    photoMode,
+    topUsedH,
+    stageAvailH: 1512
   });
 
   const renderReadingBody = (airy = false) => (
@@ -297,7 +355,7 @@ export const NewsReelComposition = ({
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: airy ? 28 : 22
+        gap: airy ? cardGap + 6 : cardGap
       }}
     >
       <div style={{ display: 'flex', gap: 22, alignItems: 'stretch' }}>
@@ -307,7 +365,7 @@ export const NewsReelComposition = ({
             margin: 0,
             fontFamily: leadFont,
             fontSize: leadSize,
-            lineHeight: 1.44,
+            lineHeight: 1.45,
             fontWeight: 600,
             color: ink
           }}
@@ -319,7 +377,7 @@ export const NewsReelComposition = ({
       {restParas.length ? (
         <>
           <div style={{ height: 1.5, width: '100%', backgroundColor: borderCol }} />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: airy ? 24 : 18 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: airy ? cardGap : Math.max(18, cardGap - 4) }}>
             {restParas.slice(0, 3).map((para, idx) => (
               <p
                 key={idx}
@@ -327,7 +385,7 @@ export const NewsReelComposition = ({
                   margin: 0,
                   fontFamily: bodyFont,
                   fontSize: bodySize,
-                  lineHeight: 1.54,
+                  lineHeight: cardLineH,
                   fontWeight: 400,
                   color: '#252824'
                 }}
@@ -374,18 +432,18 @@ export const NewsReelComposition = ({
       {/* Top 8px solid brand stripe */}
       <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 8, backgroundColor: accent, zIndex: 20 }} />
 
-      {/* Main Container: keeps photo-led layouts intact while placing text-only cleanly inside the golden center band */}
+      {/* Main Container: fills full 9:16 editorial stage adaptively with zero dead space below */}
       <div
         style={{
           position: 'relative',
           flex: 1,
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'space-between',
-          paddingTop: 168,
+          gap: 22,
+          paddingTop: 158,
           paddingLeft: SAFE_L,
           paddingRight: SAFE_R,
-          paddingBottom: hasPhoto ? 196 : 260,
+          paddingBottom: hasPhoto ? 190 : 210,
           zIndex: 10
         }}
       >
@@ -417,19 +475,22 @@ export const NewsReelComposition = ({
               </div>
             </div>
 
-            {/* 2. Centered-upper Golden Editorial Band: breathing space from header, stays well above bottom Reels overlay */}
+            {/* 2. Balanced Editorial Card for Text-Only Stories: fills center stage cleanly with zero bottom gap */}
             <div
               style={{
                 flex: 1,
+                backgroundColor: surface,
+                border: `1.5px solid ${borderCol}`,
+                borderRadius: 22,
+                padding: '44px 44px',
+                boxShadow: '0 10px 28px rgba(15, 20, 30, 0.05)',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'center',
-                gap: 34,
-                paddingTop: 28,
-                paddingBottom: 24
+                gap: 32
               }}
             >
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                   <div style={{ width: 68, height: 6, backgroundColor: accent, borderRadius: 3 }} />
                   <span
@@ -469,8 +530,16 @@ export const NewsReelComposition = ({
           </>
         ) : (
           <>
-            {/* Top Block: Studio Watermark + Header/Photo (with-photo preserved cleanly) */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 26, flexShrink: 0 }}>
+            {/* Top Block: Studio Watermark + Header/Photo (expands smoothly for BIG_VIDEO_HERO) */}
+            <div
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 24,
+                flex: isBigVideoHero || !hasReadingText ? 1 : '0 0 auto',
+                minHeight: 0
+              }}
+            >
               {/* 1. Studio Watermark Bar */}
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                 <div style={{ display: 'flex', alignItems: 'baseline', fontSize: 24, fontWeight: 700, fontFamily: '"Newsreader", Georgia, serif' }}>
@@ -513,8 +582,8 @@ export const NewsReelComposition = ({
 
               {/* 2. Switch cleanly between BIG_VIDEO_HERO (viral/action clips) and FULL_STORY_READER */}
               {isBigVideoHero ? (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', gap: 18 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexShrink: 0 }}>
                     <div style={{ width: 64, height: 6, backgroundColor: accent, borderRadius: 3 }} />
                     <span
                       style={{
@@ -535,6 +604,7 @@ export const NewsReelComposition = ({
                   <h1
                     style={{
                       margin: 0,
+                      flexShrink: 0,
                       fontFamily: textFont,
                       fontSize: heroHeadSize,
                       lineHeight: 1.22,
@@ -547,11 +617,12 @@ export const NewsReelComposition = ({
                     {headline}
                   </h1>
 
-                  {/* Huge centered hero stage for both portrait (centered in 920px theater) & landscape */}
+                  {/* Adaptive centered hero stage that grows to fill remaining height with zero empty bottom gap */}
                   <div
                     style={{
+                      flex: 1,
                       width: '100%',
-                      height: heroVideoBoxH,
+                      minHeight: 540,
                       borderRadius: 20,
                       overflow: 'hidden',
                       border: `1.5px solid ${borderCol}`,
@@ -679,7 +750,7 @@ export const NewsReelComposition = ({
               )}
             </div>
 
-            {/* 3. Story card: compact 2-3 line hook on BIG_VIDEO_HERO, or full readable story on FULL_STORY_READER */}
+            {/* 3. Story card: compact 2-3 line hook on BIG_VIDEO_HERO, or adaptive full-stage story card */}
             {isBigVideoHero ? (
               hasReadingText && compactHookText ? (
                 <div
@@ -689,8 +760,7 @@ export const NewsReelComposition = ({
                     borderRadius: 18,
                     padding: '22px 28px',
                     boxShadow: '0 8px 22px rgba(15, 20, 30, 0.05)',
-                    marginTop: 18,
-                    marginBottom: 'auto',
+                    flexShrink: 0,
                     display: 'flex',
                     flexDirection: 'column',
                     gap: 10,
@@ -719,24 +789,27 @@ export const NewsReelComposition = ({
                     </span>
                   ) : null}
                 </div>
-              ) : <div style={{ flex: 1 }} />
+              ) : null
             ) : hasReadingText ? (
               <div
                 style={{
+                  flex: 1,
+                  minHeight: 0,
                   backgroundColor: surface,
                   border: `1.5px solid ${borderCol}`,
                   borderRadius: 20,
-                  padding: '32px 36px',
-                  boxShadow: '0 8px 24px rgba(15, 20, 30, 0.04)',
-                  marginTop: 22,
-                  marginBottom: 'auto',
+                  padding: `${cardPadY}px 38px`,
+                  boxShadow: '0 10px 28px rgba(15, 20, 30, 0.045)',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
                   opacity: cardOpacity,
                   transform: `translateY(${Math.round(cardSlideY)}px)`
                 }}
               >
                 {renderReadingBody(false)}
               </div>
-            ) : <div style={{ flex: 1 }} />}
+            ) : null}
           </>
         )}
       </div>

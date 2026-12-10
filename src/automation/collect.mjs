@@ -95,6 +95,23 @@ export function isValidArticleImage(url) {
   return /^https?:\/\//i.test(clean) && !BAD_IMAGE_RE.test(clean) && !isVideoAssetUrl(clean) && !/news\.google\.com/i.test(clean);
 }
 
+/**
+ * Checks whether a channel allows a given post mode ('carousel' or 'video')
+ * and, when a story is provided in video mode, whether its sub-type (3.1s static
+ * vs Cloudinary incident video) is enabled. Defaults to true when flags are omitted.
+ */
+export function isPostSubmodeEnabled(channelCfg = {}, postMode = 'carousel', story = null) {
+  const carouselOn = channelCfg?.carouselEnabled !== false;
+  const staticVideoOn = channelCfg?.staticVideoEnabled !== false;
+  const incidentVideoOn = channelCfg?.incidentVideoEnabled !== false;
+
+  if (postMode === 'carousel') return carouselOn;
+  if (story) {
+    return Boolean(story.videoUrl) ? incidentVideoOn : staticVideoOn;
+  }
+  return staticVideoOn || incidentVideoOn;
+}
+
 export function decodeHtmlEntities(str) {
   const named = {
     '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'", '&apos;': "'",
@@ -483,7 +500,12 @@ export function sheetRowsToStories(rows = [], { sinceRow = 1, hasExactRowNumber 
       .map(s => s.trim())
       .filter(u => u && !/^auto$/i.test(u) && isValidArticleImage(u));
 
-    const customHashtags = parseHashtagList(cleanSheetField(row.hashtags || ''));
+    const rawHashtags = parseHashtagList(cleanSheetField(row.hashtags || ''));
+    const rawFirstCommentCell = String(row.first_comment || row.firstcomment || row.comment || '').trim();
+    const suppressFirstComment = Boolean(rawFirstCommentCell && EMPTY_VIDEO_MARKER_RE.test(rawFirstCommentCell));
+    const firstComment = suppressFirstComment
+      ? ''
+      : decodeHtmlEntities(rawFirstCommentCell).replace(/https?:\/\/\S+/gi, '').replace(/\s+/g, ' ').trim().slice(0, 260);
 
     out.push({
       id: hashString((videoUrl ? `video::${videoUrl}::` : '') + (link || title)),
@@ -498,7 +520,9 @@ export function sheetRowsToStories(rows = [], { sinceRow = 1, hasExactRowNumber 
       imageCandidates: rawImages,
       videoUrl,
       customCaption,
-      customHashtags,
+      customHashtags: rawHashtags,
+      firstComment,
+      suppressFirstComment,
       sheetRow: rowNum,
       hasExactRowNumber,
       statusField: statusKey,

@@ -5,6 +5,7 @@ import {
   collectUnseenStories,
   downloadIncidentVideo,
   enrichStoryFromArticlePage,
+  isPostSubmodeEnabled,
   loadChannelConfig,
   loadState,
   pickBalancedBatch,
@@ -16,7 +17,7 @@ import { classifyTonePolicy, polishStoryWithSafeAI } from '../src/automation/ai_
 import { createBatchRenderer, removeDirSafe } from '../src/automation/render_carousel.mjs';
 import { CLIP_DURATION_FRAMES, createVideoRenderer } from '../src/automation/render_video.mjs';
 import { destroyCloudinaryAssets, destroySourceCloudinaryVideo, isCloudinaryConfigured, uploadTempPngsToCloudinary, uploadTempVideoToCloudinary } from '../src/automation/storage_host.mjs';
-import { publishFacebookCarousel, publishFacebookVideo, publishInstagramCarousel, publishInstagramReel, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
+import { postFacebookFirstComment, postInstagramFirstComment, publishFacebookCarousel, publishFacebookVideo, publishInstagramCarousel, publishInstagramReel, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 import { isYoutubeConfigured, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
 import {
   loadPendingQueue,
@@ -295,6 +296,45 @@ async function publishItemWithChecks({
 
     await Promise.all(publishTasks);
 
+    const firstCommentText = String(item.firstComment || '').trim();
+    if (firstCommentText) {
+      const commentTasks = [];
+      if (publishedResults.instagramId && accessToken) {
+        commentTasks.push(
+          postInstagramFirstComment({
+            mediaId: publishedResults.instagramId,
+            accessToken,
+            message: firstCommentText
+          }).then(res => {
+            if (res?.id) {
+              publishedResults.instagramCommentId = res.id;
+              console.log(`  Posted IG first comment ID: ${res.id}`);
+            }
+          }).catch(err => {
+            console.warn(`  IG first comment skipped cleanly: ${err.message}`);
+          })
+        );
+      }
+      if (publishedResults.facebookId && fbPageId && accessToken) {
+        commentTasks.push(
+          postFacebookFirstComment({
+            postId: publishedResults.facebookId,
+            fbPageId,
+            accessToken,
+            message: firstCommentText
+          }).then(res => {
+            if (res?.id) {
+              publishedResults.facebookCommentId = res.id;
+              console.log(`  Posted FB first comment ID: ${res.id}`);
+            }
+          }).catch(err => {
+            console.warn(`  FB first comment skipped cleanly: ${err.message}`);
+          })
+        );
+      }
+      if (commentTasks.length) await Promise.all(commentTasks);
+    }
+
     const anySucceeded = Boolean(publishedResults.instagramId || publishedResults.facebookId || publishedResults.youtubeId);
     if (anySucceeded) {
       state.seen[item.story.id] = Date.now();
@@ -355,6 +395,10 @@ async function run() {
   const postMode = flags.carouselOnly
     ? 'carousel'
     : ((flags.mode || process.env.POST_MODE || channel.postMode || 'carousel').toLowerCase() === 'video' ? 'video' : 'carousel');
+  if (!flags.approveId && !isPostSubmodeEnabled(channel, postMode)) {
+    console.log(`Channel [${channel.id}] (${channel.postingBrand}) stopped at initial check: ${postMode} mode is OFF in Admin.`);
+    return;
+  }
   const statusField = postMode === 'video'
     ? (channel.videoStatusColumn || 'video_status')
     : (channel.imageStatusColumn || 'status');
@@ -460,7 +504,12 @@ async function run() {
   }
 
   const pendingIds = new Set(pendingQueue.map(p => p.id));
-  const freshPool = stories.filter(s => !pendingIds.has(s.id));
+  const modeAllowedStories = stories.filter(s => isPostSubmodeEnabled(channel, postMode, s));
+  const heldByModeCount = stories.length - modeAllowedStories.length;
+  if (heldByModeCount > 0) {
+    console.log(`[${channel.id}] Ignored ${heldByModeCount} row(s) at initial check because their format toggle is OFF in Admin.`);
+  }
+  const freshPool = modeAllowedStories.filter(s => !pendingIds.has(s.id));
 
   if (!freshPool.length) {
     if (scannedLastRow > (state.lastSheetRow || 1)) state.lastSheetRow = scannedLastRow;
@@ -637,8 +686,9 @@ async function run() {
         if (flags.dryRun) {
           await fs.mkdir(storyDir, { recursive: true });
           await fs.writeFile(path.join(storyDir, 'caption.txt'), polished.socialCaption, 'utf8');
-          await fs.writeFile(path.join(storyDir, 'card.json'), JSON.stringify({ channel: channel.id, preset: polished.preset.id, cardData: polished.cardData }, null, 2), 'utf8');
+          await fs.writeFile(path.join(storyDir, 'card.json'), JSON.stringify({ channel: channel.id, preset: polished.preset.id, cardData: polished.cardData, firstComment: polished.firstComment || '' }, null, 2), 'utf8');
           console.log('  [DRY-RUN] Caption preview:\n  ' + polished.socialCaption.replace(/\n/g, '\n  '));
+          if (polished.firstComment) console.log(`  [DRY-RUN] First comment poll: ${polished.firstComment}`);
           succeededCount += 1;
           continue;
         }
@@ -663,6 +713,7 @@ async function run() {
             preset: polished.preset,
             cardData: leanPendingCard,
             socialCaption: polished.socialCaption,
+            firstComment: polished.firstComment || '',
             aiUsed: polished.aiUsed
           });
           await savePendingQueue(pendingPath, pendingQueue);

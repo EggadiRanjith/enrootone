@@ -3,10 +3,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { buildCloudStockQuery, buildOpenAiImagePrompt, canonicalizeStoryUrl, decodeHtmlEntities, extractArticleFromHtml, extractCloudinaryPosterUrl, filterFreshCandidates, getImageDimensions, isSimilarTitle, isTsApRelevantStory, loadChannelConfig, parseCsvRows, parseFeedTimestamp, parseHashtagList, pickBalancedBatch, rankStoriesByImportance, resolveStoryMediaNode, sheetRowsToStories } from '../src/automation/collect.mjs';
+import { buildCloudStockQuery, buildOpenAiImagePrompt, canonicalizeStoryUrl, decodeHtmlEntities, extractArticleFromHtml, extractCloudinaryPosterUrl, filterFreshCandidates, getImageDimensions, isPostSubmodeEnabled, isSimilarTitle, isTsApRelevantStory, loadChannelConfig, parseCsvRows, parseFeedTimestamp, parseHashtagList, pickBalancedBatch, rankStoriesByImportance, resolveStoryMediaNode, sheetRowsToStories } from '../src/automation/collect.mjs';
 import { classifyTonePolicy, loadBrowserMatcherContext, polishStoryWithSafeAI } from '../src/automation/ai_polish.mjs';
 import { assessCoverInfo, runQualityGate, shouldHoldForHumanApproval } from '../src/automation/gatekeeper.mjs';
-import { resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
+import { postFacebookFirstComment, postInstagramFirstComment, resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 import { extractCloudinaryAssetFromUrl } from '../src/automation/storage_host.mjs';
 import { buildYoutubeShortTitle, isYoutubeConfigured, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
 import { fitCompactHook, resolveVideoShowcaseMode } from '../src/video/layout_policy.mjs';
@@ -406,9 +406,9 @@ const tsCaption = M.buildSocialCaption({
   },
   region: tsRegion,
 });
-assert.ok(tsCaption.includes('TELANGANA:'), 'Expected above-the-fold regional hook');
+assert.ok(tsCaption.startsWith('🔥 ' + 'మహాలక్ష్మి'), 'Expected clean high-impact hook without TELANGANA: prefix');
 assert.ok(tsCaption.includes('Keywords:'), 'Expected SEO Keywords line');
-assert.ok(tsCaption.includes('షేర్ & సేవ్'), 'Expected Telugu save/share CTA for public utility post');
+assert.ok(tsCaption.includes('షేర్ చేయండి') && tsCaption.includes('👇'), 'Expected beat-matched Telugu share & comment poll CTA');
 assert.ok(!tsCaption.includes('https://'), 'Social caption must not leak raw outbound URLs');
 
 const sensitiveCaption = M.buildSocialCaption({
@@ -1052,5 +1052,87 @@ const clippedHook = fitCompactHook(
   190
 );
 assert.ok(clippedHook.length <= 192);
+
+// 22. Admin independent toggles for Carousel, 3.1s Static Video, and Incident Video Reels
+assert.equal(isPostSubmodeEnabled({}, 'carousel'), true);
+assert.equal(isPostSubmodeEnabled({}, 'video'), true);
+assert.equal(isPostSubmodeEnabled({ carouselEnabled: false }, 'carousel'), false);
+assert.equal(isPostSubmodeEnabled({ staticVideoEnabled: false, incidentVideoEnabled: false }, 'video'), false);
+assert.equal(
+  isPostSubmodeEnabled({ staticVideoEnabled: false, incidentVideoEnabled: true }, 'video', { videoUrl: '' }),
+  false
+);
+assert.equal(
+  isPostSubmodeEnabled({ staticVideoEnabled: false, incidentVideoEnabled: true }, 'video', { videoUrl: 'https://res.cloudinary.com/demo/video/upload/clip.mp4' }),
+  true
+);
+assert.equal(
+  isPostSubmodeEnabled({ staticVideoEnabled: true, incidentVideoEnabled: false }, 'video', { videoUrl: 'https://res.cloudinary.com/demo/video/upload/clip.mp4' }),
+  false
+);
+assert.equal(
+  isPostSubmodeEnabled({ staticVideoEnabled: true, incidentVideoEnabled: false }, 'video', { videoUrl: '' }),
+  true
+);
+
+// 23. Sheet first_comment support, explicit NONE suppression, beat-matched caption hooks, and Meta auto-commenter
+const commentRows = sheetRowsToStories([
+  {
+    _rowNumber: 50,
+    headline: 'హైదరాబాద్ మెట్రో రెండో దశకు గ్రీన్ సిగ్నల్: 5 కొత్త కారిడార్లు!',
+    full_article: 'హైదరాబాద్ మెట్రో రెండో దశలో భాగంగా ఐదు కొత్త కారిడార్ల నిర్మాణానికి ప్రభుత్వం ఆమోదం తెలిపింది.\n\nమొత్తం 76.4 కిలోమీటర్ల మేర నిర్మాణం జరగనుంది. శంషాబాద్ విమానాశ్రయం సహా ఐటీ కారిడార్‌కు మెరుగైన అనుసంధానం లభించనుంది.',
+    first_comment: 'మీ రూట్‌లో మెట్రో స్టేషన్ ఎక్కడ వస్తే బాగుంటుంది? 👇',
+    status: 'READY'
+  },
+  {
+    _rowNumber: 51,
+    headline: 'జాతీయ రహదారిపై రోడ్డు ప్రమాదం: ముగ్గురికి గాయాలు',
+    full_article: 'నల్గొండ సమీపంలోని జాతీయ రహదారిపై ఉదయం జరిగిన రోడ్డు ప్రమాదంలో ముగ్గురు ప్రయాణికులు గాయపడ్డారు.\n\nపోలీసులు వెంటనే స్పందించి క్షతగాత్రులను సమీప ఆసుపత్రికి తరలించారు. ట్రాఫిక్ పునరుద్ధరణ చర్యలు చేపట్టారు.',
+    first_comment: 'NONE',
+    status: 'READY'
+  }
+]);
+assert.equal(commentRows[0].firstComment, 'మీ రూట్‌లో మెట్రో స్టేషన్ ఎక్కడ వస్తే బాగుంటుంది? 👇');
+assert.equal(commentRows[0].suppressFirstComment, false);
+assert.equal(commentRows[1].firstComment, '');
+assert.equal(commentRows[1].suppressFirstComment, true);
+
+const metroPolished = await polishStoryWithSafeAI(
+  commentRows[0],
+  { imageUrl: '', secondaryImageUrl: '', sourceKind: 'none', credit: '' },
+  REPO_ROOT,
+  tsapCfg
+);
+assert.equal(metroPolished.firstComment, 'మీ రూట్‌లో మెట్రో స్టేషన్ ఎక్కడ వస్తే బాగుంటుంది? 👇');
+assert.ok(!metroPolished.socialCaption.startsWith('📍 TELANGANA:'), 'Fallback caption must lead with punchy hook without TELANGANA: prefix');
+
+const tragicPolished = await polishStoryWithSafeAI(
+  commentRows[1],
+  { imageUrl: '', secondaryImageUrl: '', sourceKind: 'none', credit: '' },
+  REPO_ROOT,
+  tsapCfg
+);
+assert.equal(tragicPolished.firstComment, '', 'Explicit NONE or STRICT_FACTUAL stories must suppress auto first-comment polls');
+
+const origCommentFetch = globalThis.fetch;
+const commentCalls = [];
+try {
+  globalThis.fetch = async (url, init = {}) => {
+    const sUrl = String(url);
+    commentCalls.push({ url: sUrl, method: init.method || 'GET', body: String(init.body || '') });
+    if (sUrl.includes('fields=access_token')) {
+      return { ok: true, status: 200, async json() { return { access_token: 'page_tok_999' }; } };
+    }
+    return { ok: true, status: 200, async json() { return { id: 'comment_id_123' }; } };
+  };
+  const igCmt = await postInstagramFirstComment({ mediaId: 'ig_media_77', accessToken: 'tok_ig', message: 'మీ అభిప్రాయం? 👇' });
+  const fbCmt = await postFacebookFirstComment({ postId: 'fb_post_88', fbPageId: 'page_11', accessToken: 'tok_fb', message: 'మీ అభిప్రాయం? 👇' });
+  assert.equal(igCmt.id, 'comment_id_123');
+  assert.equal(fbCmt.id, 'comment_id_123');
+  assert.ok(commentCalls.some(c => c.url.includes('/ig_media_77/comments') && c.body.includes('access_token=tok_ig')));
+  assert.ok(commentCalls.some(c => c.url.includes('/fb_post_88/comments') && c.body.includes('access_token=page_tok_999')));
+} finally {
+  globalThis.fetch = origCommentFetch;
+}
 
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, sheet, and reach tests passed.');

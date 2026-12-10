@@ -760,10 +760,9 @@
 
       const sumTop = (FOOTER_Y - 26) - sumM.totalHeight;
       const headTop = sumTop - 22 - headM.totalHeight;
-      const kickerTop = headTop - 58; // Guaranteed 18px clean gap below kicker box [kickerTop..kickerTop+40]
 
       drawImageSlot(ctx, img, 0, 0, W, H, tpl, 0);
-      const gradTopRatio = Math.max(0.24, (kickerTop - 190) / H);
+      const gradTopRatio = Math.max(0.24, (headTop - 190) / H);
       drawGradient(ctx, 0, 0, W, H, [
         [0, 'rgba(8,10,14,0.58)'],
         [0.14, 'rgba(8,10,14,0.12)'],
@@ -771,20 +770,6 @@
         [Math.min(0.75, gradTopRatio + 0.24), 'rgba(8,10,14,0.9)'],
         [1, 'rgba(8,10,14,0.98)']
       ]);
-
-      if (!centered) {
-        ctx.fillStyle = s.accent;
-        ctx.fillRect(SAFE_L, kickerTop - 16, 78, 5);
-        drawKickerBadgeTop(ctx, data.kicker, SAFE_L, kickerTop, tpl, true);
-      } else {
-        ctx.fillStyle = s.accent;
-        ctx.fillRect(W / 2 - 42, kickerTop - 14, 84, 5);
-        ctx.fillStyle = '#ffffff';
-        ctx.font = '800 19px "Plus Jakarta Sans", Arial, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText(clampText(data.kicker, LIMITS.kicker).toUpperCase(), W / 2, kickerTop + 26);
-        ctx.textAlign = 'left';
-      }
 
       drawBlockTop(ctx, data.headline, xPos, headTop, SAFE_W, {
         size: headM.size, min: 42, maxLines: 4, color: '#ffffff', font: s.font, align, shadow: true, lineHeight: 1.16
@@ -804,8 +789,8 @@
       // Measure MAX typography bottom-up so image + text fill 100% cleanly without clipping or blank margins
       const headM = measureBlockTop(ctx, data.headline, SAFE_W, { size: 70, min: 38, maxLines: 3, font: s.font, lineHeight: 1.16 });
       const sumM = measureBlockTop(ctx, data.summary, SAFE_W - 8, { size: 32, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
-      const textSectionH = 26 + 40 + 20 + headM.totalHeight + 18 + sumM.totalHeight + 24;
-      const photoH = Math.max(460, Math.min(780, FOOTER_Y - textSectionH));
+      const textSectionH = 26 + headM.totalHeight + 18 + sumM.totalHeight + 24;
+      const photoH = Math.max(460, Math.min(840, FOOTER_Y - textSectionH));
 
       drawPaperGridBackdrop(ctx, s, darkPanel);
       drawImageSlot(ctx, img, 0, 0, W, photoH, tpl, 0);
@@ -817,10 +802,7 @@
         [1, panelBg]
       ]);
 
-      ctx.fillStyle = s.accent;
-      ctx.fillRect(SAFE_L, photoH + 10, 82, 5);
-      const kickerR = drawKickerBadgeTop(ctx, data.kicker, SAFE_L, photoH + 26, tpl, darkPanel);
-      const headR = drawBlockTop(ctx, data.headline, SAFE_L, kickerR.bottomY + 20, SAFE_W, {
+      const headR = drawBlockTop(ctx, data.headline, SAFE_L, photoH + 26, SAFE_W, {
         size: headM.size, min: 38, maxLines: 3, color: panelInk, font: s.font, lineHeight: 1.16
       });
       drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 18, SAFE_W - 8, {
@@ -839,15 +821,14 @@
 
       const headM = measureBlockTop(ctx, data.headline, SAFE_W, { size: 70, min: 38, maxLines: 3, font: s.font, lineHeight: 1.16 });
       const sumM = measureBlockTop(ctx, data.summary, SAFE_W - 10, { size: 32, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
-      const textNeed = 26 + 40 + 20 + headM.totalHeight + 18 + sumM.totalHeight + 24;
+      const textNeed = 26 + headM.totalHeight + 18 + sumM.totalHeight + 24;
       const photoY = HEADER_H + 22;
       const photoH = Math.max(420, FOOTER_Y - photoY - textNeed);
 
       drawImageSlot(ctx, img, SAFE_L, photoY, SAFE_W, photoH, tpl, 16);
       roundedRect(ctx, SAFE_L, photoY, SAFE_W, photoH, 16, null, borderCol, 2);
 
-      const kickerR = drawKickerBadgeTop(ctx, data.kicker, SAFE_L, photoY + photoH + 26, tpl, darkMode);
-      const headR = drawBlockTop(ctx, data.headline, SAFE_L, kickerR.bottomY + 20, SAFE_W, {
+      const headR = drawBlockTop(ctx, data.headline, SAFE_L, photoY + photoH + 26, SAFE_W, {
         size: headM.size, min: 38, maxLines: 3, color: ink, font: s.font, lineHeight: 1.16
       });
       drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 18, SAFE_W - 10, {
@@ -865,10 +846,7 @@
       const muted = darkMode ? 'rgba(255,255,255,0.8)' : s.muted;
       const cardBorder = darkMode ? (s.line || 'rgba(255,255,255,0.14)') : (s.line || '#e2ddd1');
 
-      ctx.fillStyle = s.accent;
-      ctx.fillRect(SAFE_L, HEADER_H + 20, 92, 6);
-      const kickerR = drawKickerBadgeTop(ctx, data.kicker, SAFE_L, HEADER_H + 38, tpl, darkMode);
-      const headR = drawBlockTop(ctx, data.headline, SAFE_L, kickerR.bottomY + 20, SAFE_W, {
+      const headR = drawBlockTop(ctx, data.headline, SAFE_L, HEADER_H + 34, SAFE_W, {
         size: 78, min: 42, maxLines: 4, color: ink, font: s.font, lineHeight: 1.15
       });
       const sumR = drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 20, SAFE_W - 10, {
@@ -896,7 +874,7 @@
 
       const headM = measureBlockTop(ctx, data.headline, SAFE_W, { size: 70, min: 38, maxLines: 3, font: s.font, lineHeight: 1.16 });
       const sumM = measureBlockTop(ctx, data.summary, SAFE_W - 10, { size: 32, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
-      const bandH = 66;
+      const bandH = 10;
       const textNeed = bandH + 26 + headM.totalHeight + 18 + sumM.totalHeight + 24;
       const photoH = Math.max(440, FOOTER_Y - textNeed);
 
@@ -910,11 +888,8 @@
       const bandY = photoH;
       ctx.fillStyle = s.accent;
       ctx.fillRect(0, bandY, W, bandH);
-      ctx.fillStyle = s.accentInk;
-      ctx.font = '800 20px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText(`${clampText(data.kicker, LIMITS.kicker).toUpperCase()}  ·  LIVE NEWSROOM WIRE`, SAFE_L, bandY + 41);
 
-      const headR = drawBlockTop(ctx, data.headline, SAFE_L, bandY + bandH + 24, SAFE_W, {
+      const headR = drawBlockTop(ctx, data.headline, SAFE_L, bandY + bandH + 26, SAFE_W, {
         size: headM.size, min: 38, maxLines: 3, color: ink, font: s.font, lineHeight: 1.16
       });
       drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 18, SAFE_W - 10, {
@@ -933,8 +908,7 @@
       ctx.fillStyle = s.accent;
       ctx.fillRect(0, 0, 16, H);
 
-      const kickerR = drawKickerBadgeTop(ctx, data.kicker, SAFE_L, HEADER_H + 34, tpl, darkMode);
-      const headR = drawBlockTop(ctx, data.headline, SAFE_L, kickerR.bottomY + 22, SAFE_W, {
+      const headR = drawBlockTop(ctx, data.headline, SAFE_L, HEADER_H + 34, SAFE_W, {
         size: 74, min: 40, maxLines: 4, color: ink, font: s.font, lineHeight: 1.15
       });
       const sumR = drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 20, SAFE_W - 10, {
@@ -952,44 +926,6 @@
       return { darkSurface: darkMode, subtleGrid: true };
     },
 
-    'split-photo-left'(ctx, tpl, data, img) {
-      const s = tpl.style;
-      const darkMode = Boolean(s.dark);
-      const splitW = 410;
-      drawPaperGridBackdrop(ctx, s, darkMode);
-
-      drawImageSlot(ctx, img, 0, 0, splitW, H, tpl, 0);
-      drawGradient(ctx, 0, 0, splitW, H, [
-        [0, 'rgba(8,10,14,0.56)'],
-        [0.2, 'rgba(8,10,14,0.08)'],
-        [0.8, 'rgba(8,10,14,0.08)'],
-        [1, 'rgba(8,10,14,0.6)']
-      ]);
-      ctx.fillStyle = s.accent;
-      ctx.fillRect(splitW, 0, 8, H);
-
-      const rightX = splitW + 44;
-      const rightW = W - rightX - SAFE_R;
-      const ink = darkMode ? '#ffffff' : s.ink;
-      const muted = darkMode ? 'rgba(255,255,255,0.82)' : s.muted;
-
-      const kickerR = drawKickerBadgeTop(ctx, data.kicker, rightX, HEADER_H + 34, tpl, darkMode);
-      const headR = drawBlockTop(ctx, data.headline, rightX, kickerR.bottomY + 22, rightW, {
-        size: 62, min: 34, maxLines: 5, color: ink, font: s.font, lineHeight: 1.18
-      });
-      const sumR = drawBlockTop(ctx, data.summary, rightX, headR.bottomY + 20, rightW, {
-        size: 29, min: 21, maxLines: 4, color: muted, weight: 400, lineHeight: 1.42
-      });
-
-      const areaTop = sumR.bottomY + 26;
-      const areaH = (FOOTER_Y - 22) - areaTop;
-      const coverCallout = (data.slides[0]?.body || '').split(/\n+/)[1] || data.slides[0]?.body || data.summary;
-      if (coverCallout && areaH >= 150) {
-        drawFullEditorialCard(ctx, rightX, areaTop, rightW, areaH, 'KEY TAKEAWAY', coverCallout, tpl, data, darkMode, ink, muted);
-      }
-      return { darkSurface: darkMode, darkHeaderLeft: true, darkFooter: !darkMode };
-    },
-
     'public-service-card'(ctx, tpl, data, img) {
       const s = tpl.style;
       const darkMode = Boolean(s.dark);
@@ -1003,7 +939,7 @@
       ctx.font = '800 14px "Plus Jakarta Sans", Arial, sans-serif';
       ctx.fillText('PUBLIC UTILITY BRIEFING', SAFE_L + 28, banY + 32);
       ctx.font = '700 20px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText(`${clampText(data.kicker, LIMITS.kicker).toUpperCase()}  ·  ${data.source}`, SAFE_L + 28, banY + 64, SAFE_W - 56);
+      ctx.fillText(String(data.source || 'ENROOTONE DESK').toUpperCase(), SAFE_L + 28, banY + 64, SAFE_W - 56);
 
       const headR = drawBlockTop(ctx, data.headline, SAFE_L, banY + 106, SAFE_W, {
         size: 70, min: 38, maxLines: 3, color: ink, font: s.font, lineHeight: 1.15
@@ -1030,8 +966,7 @@
       const ink = darkMode ? '#ffffff' : s.ink;
       const muted = darkMode ? 'rgba(255,255,255,0.82)' : s.muted;
 
-      const kickerR = drawKickerBadgeTop(ctx, data.kicker, SAFE_L, HEADER_H + 28, tpl, darkMode);
-      const headR = drawBlockTop(ctx, data.headline, SAFE_L, kickerR.bottomY + 18, SAFE_W, {
+      const headR = drawBlockTop(ctx, data.headline, SAFE_L, HEADER_H + 28, SAFE_W, {
         size: 66, min: 38, maxLines: 3, color: ink, font: s.font, lineHeight: 1.15
       });
       const sumR = drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 16, SAFE_W - 10, {
@@ -1073,18 +1008,14 @@
 
       const headM = measureBlockTop(ctx, data.headline, SAFE_W, { size: 68, min: 38, maxLines: 3, font: s.font, lineHeight: 1.16 });
       const sumM = measureBlockTop(ctx, data.summary, SAFE_W - 10, { size: 32, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
-      const textNeed = 26 + 40 + 20 + headM.totalHeight + 18 + sumM.totalHeight + 24;
+      const textNeed = 26 + headM.totalHeight + 18 + sumM.totalHeight + 24;
       const photoY = HEADER_H + 22;
       const photoH = Math.max(440, FOOTER_Y - photoY - textNeed);
 
       drawImageSlot(ctx, img, SAFE_L, photoY, SAFE_W, photoH, tpl, 16);
       roundedRect(ctx, SAFE_L, photoY, SAFE_W, photoH, 16, null, hexToRgba(s.accent, 0.45), 2);
 
-      const panelTop = photoY + photoH + 22;
-      ctx.fillStyle = s.accent;
-      ctx.fillRect(SAFE_L, panelTop, 74, 5);
-      const kickerR = drawKickerBadgeTop(ctx, data.kicker, SAFE_L, panelTop + 14, tpl, darkMode);
-      const headR = drawBlockTop(ctx, data.headline, SAFE_L, kickerR.bottomY + 18, SAFE_W, {
+      const headR = drawBlockTop(ctx, data.headline, SAFE_L, photoY + photoH + 26, SAFE_W, {
         size: headM.size, min: 38, maxLines: 3, color: ink, font: s.font, lineHeight: 1.16
       });
       drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 18, SAFE_W - 10, {
@@ -1100,8 +1031,7 @@
 
       const sumTop = (FOOTER_Y - 26) - sumM.totalHeight;
       const headTop = sumTop - 22 - headM.totalHeight;
-      const kickerTop = headTop - 58;
-      const scoreY = kickerTop - 78;
+      const scoreY = headTop - 82;
 
       drawImageSlot(ctx, img, 0, 0, W, H, tpl, 0);
       const gradTopRatio = Math.max(0.24, (scoreY - 170) / H);
@@ -1119,8 +1049,7 @@
       ctx.fillStyle = s.accentInk;
       ctx.fillText(data.score, SAFE_L + 27, scoreY + 39, scorePillW - 54);
 
-      const kickerR = drawKickerBadgeTop(ctx, data.kicker, SAFE_L, kickerTop, tpl, true);
-      const headR = drawBlockTop(ctx, data.headline, SAFE_L, Math.max(headTop, kickerR.bottomY + 18), SAFE_W, {
+      const headR = drawBlockTop(ctx, data.headline, SAFE_L, headTop, SAFE_W, {
         size: headM.size, min: 40, maxLines: 3, color: '#ffffff', font: s.font, shadow: true, lineHeight: 1.16
       });
       drawBlockTop(ctx, data.summary, SAFE_L, Math.max(sumTop, headR.bottomY + 18), SAFE_W - 16, {
@@ -1262,7 +1191,9 @@
       ctx.fillText(secLabel, SAFE_L + 62, contentStartY + 8);
       contentStartY += 48;
 
-      const maxBodyH = (availBottom - 16) - contentStartY;
+      const actionStripH = 58;
+      const bodyLimitY = availBottom - 12 - actionStripH;
+      const maxBodyH = bodyLimitY - contentStartY;
       const paras = String(bodyText || '').split(/\n+/).map(p => p.trim()).filter(Boolean);
 
       if (paras.length >= 2 && !hasSlideImage) {
@@ -1302,7 +1233,7 @@
         ctx.fillRect(SAFE_L, divY, SAFE_W, 2);
 
         const restTopY = divY + 28;
-        const remH = Math.max(120, availBottom - restTopY);
+        const remH = Math.max(120, bodyLimitY - restTopY);
         drawBlockTop(ctx, restText, SAFE_L, restTopY, SAFE_W, {
           size: bestSize, min: 24, maxLines: 22, maxHeight: remH, color: darkReading ? 'rgba(255,255,255,0.9)' : '#252824', font: s.font, weight: 400, lineHeight: 1.48, paraGapRatio: 0.42
         });
@@ -1318,6 +1249,24 @@
           size: bM.size, min: 26, maxLines: 24, maxHeight: maxBodyH, color: ink, font: s.font, weight: 400, lineHeight: 1.48, paraGapRatio: 0.44
         });
       }
+
+      // Subtle save / share / comment engagement bar cleanly anchored above footer
+      const stripY = availBottom - 50;
+      const stripBg = darkReading ? 'rgba(255,255,255,0.06)' : hexToRgba(s.accent, 0.08);
+      const stripStroke = darkReading ? 'rgba(255,255,255,0.15)' : hexToRgba(s.accent, 0.24);
+      roundedRect(ctx, SAFE_L, stripY, SAFE_W, 44, 10, stripBg, stripStroke, 1.5);
+      const isTeluguSlide = /[\u0C00-\u0C7F]/.test(bodyText);
+      const actionMsg = isTeluguSlide
+        ? 'సేవ్ చేయండి 📌   ·   ఫ్రెండ్స్‌కి షేర్ చేయండి ↗   ·   మీ అభిప్రాయం కామెంట్ 👇'
+        : 'SAVE THIS 📌   ·   SHARE WITH FRIENDS ↗   ·   COMMENT YOUR VIEW 👇';
+      ctx.save();
+      ctx.fillStyle = darkReading ? 'rgba(255,255,255,0.92)' : ink;
+      ctx.font = isTeluguSlide
+        ? '600 18px "Hind Guntur", "Noto Sans Telugu", "Plus Jakarta Sans", Arial, sans-serif'
+        : '700 15px "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(actionMsg, W / 2, stripY + 28, SAFE_W - 40);
+      ctx.restore();
     }
 
     drawIntegratedChrome(ctx, tpl, data, badgeText, { darkSurface: darkReading, subtleGrid: true });

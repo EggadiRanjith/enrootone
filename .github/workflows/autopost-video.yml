@@ -54,13 +54,17 @@ jobs:
         run: |
           node --input-type=module -e "
             import fs from 'node:fs/promises';
-            import { collectUnseenStories, loadState } from './src/automation/collect.mjs';
+            import { collectUnseenStories, isPostSubmodeEnabled, loadState } from './src/automation/collect.mjs';
             const cfg = JSON.parse(await fs.readFile('config/channels/ts-ap.json', 'utf8'));
+            const hasApproveId = Boolean(String(process.env.INPUT_APPROVE_ID || '').trim());
             const isManualBypass = process.env.INPUT_DRY_RUN === 'true'
               || process.env.INPUT_FORCE_RUN === 'true'
-              || Boolean(String(process.env.INPUT_APPROVE_ID || '').trim());
+              || hasApproveId;
             let shouldRun = isManualBypass || cfg.automationEnabled === true;
-            if (!shouldRun) {
+            if (!hasApproveId && !isPostSubmodeEnabled(cfg, 'video')) {
+              shouldRun = false;
+              console.log('Stopped at initial check: both 3.1s Video and Incident Video are OFF in Admin.');
+            } else if (!shouldRun) {
               console.log('Skipped cleanly: automationEnabled=false in config/channels/ts-ap.json.');
             } else if (!isManualBypass) {
               const state = await loadState('data/state/ts-ap-video.json', 72);
@@ -76,11 +80,12 @@ jobs:
                 pendingItems,
                 maxAgeHours: cfg.constraints?.maxStoryAgeHours ?? 72
               });
-              if (res.sourceOk && res.stories.length === 0) {
+              const runnable = (res.stories || []).filter(s => isPostSubmodeEnabled(cfg, 'video', s));
+              if (res.sourceOk && runnable.length === 0) {
                 shouldRun = false;
-                console.log('Fast skip (~4s): 0 unseen video_status=READY rows in Google Sheet.');
+                console.log('Fast skip (~4s): 0 enabled video_status=READY rows in Google Sheet (staticVideoEnabled=' + (cfg.staticVideoEnabled !== false) + ', incidentVideoEnabled=' + (cfg.incidentVideoEnabled !== false) + ').');
               } else {
-                console.log('Proceeding: found ' + res.stories.length + ' unseen video_status READY row(s) (sourceOk=' + res.sourceOk + ').');
+                console.log('Proceeding: found ' + runnable.length + ' enabled video_status READY row(s) (sourceOk=' + res.sourceOk + ').');
               }
             }
             await fs.appendFile(process.env.GITHUB_OUTPUT, 'run=' + (shouldRun ? 'true' : 'false') + '\n');

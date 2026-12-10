@@ -3,7 +3,7 @@
   {
     "id": "all",
     "label": "All Families",
-    "count": 18
+    "count": 17
   },
   {
     "id": "full-photo-cover",
@@ -36,11 +36,6 @@
     "count": 1
   },
   {
-    "id": "split-photo-left",
-    "label": "Split Photo Left",
-    "count": 1
-  },
-  {
     "id": "public-service-card",
     "label": "Public Service",
     "count": 1
@@ -61,7 +56,7 @@
     "count": 1
   }
 ];
-  window.PRESSROOM_PRESET_FILES = ["post-001", "post-002", "post-003", "post-004", "post-005", "post-006", "post-007", "post-008", "post-009", "post-010", "post-011", "post-012", "post-013", "post-014", "post-015", "post-016", "post-017", "post-018"];
+  window.PRESSROOM_PRESET_FILES = ["post-001", "post-002", "post-003", "post-004", "post-005", "post-006", "post-007", "post-008", "post-009", "post-010", "post-011", "post-012", "post-013", "post-015", "post-016", "post-017", "post-018"];
   window.PRESSROOM_TEMPLATES = [
   {
     "id": "post-001",
@@ -425,34 +420,6 @@
       "badge": "bar",
       "border": "clean",
       "radius": 8
-    }
-  },
-  {
-    "id": "post-014",
-    "number": "014",
-    "name": "Newsmaker Profile Split",
-    "useFor": "Leader, doctor, or achiever portrait split",
-    "posture": "split-photo-left",
-    "postureLabel": "Split layout with photo on the left",
-    "variant": 0,
-    "photoPalette": [
-      "#1c0d2e",
-      "#4c1d95",
-      "#c084fc"
-    ],
-    "style": {
-      "bg": "#150c24",
-      "surface": "#221438",
-      "ink": "#f7f3ff",
-      "muted": "#b8a8d9",
-      "accent": "#a855f7",
-      "accentInk": "#ffffff",
-      "line": "#38225c",
-      "dark": true,
-      "font": "serif",
-      "badge": "box",
-      "border": "clean",
-      "radius": 10
     }
   },
   {

@@ -83,11 +83,18 @@ export async function polishStoryWithSafeAI(story, media, repoRoot, channel = nu
   const tone = classifyTonePolicy(story, channel);
   const isSensitive = tone.mode === 'STRICT_FACTUAL';
   const socialCaption = buildDeterministicCaption(story, cardData, region, channel, MATCHER, isSensitive);
+  const fullStoryText = `${cardData.headline || ''} ${cardData.summary || ''} ${(cardData.slides || []).map(s => s.body || '').join(' ')}`;
+  const isTelugu = /[\u0C00-\u0C7F]/.test(fullStoryText) || channel?.id === 'ts-ap';
+  const fallbackQuestion = MATCHER?.pickBeatEngagement?.(fullStoryText, { isSensitive, isTelugu })?.commentQuestion || '';
+  const firstComment = (story?.suppressFirstComment || isSensitive)
+    ? ''
+    : (String(story?.firstComment || '').trim() || fallbackQuestion);
 
   return {
     preset,
     cardData,
     socialCaption,
+    firstComment,
     aiUsed: false,
     toneMode: tone.mode,
     reason: 'Direct Sheet & deterministic layout (0 API tokens)'

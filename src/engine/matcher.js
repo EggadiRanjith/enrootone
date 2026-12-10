@@ -73,8 +73,8 @@
     },
     {
       id: 'profile-interview',
-      presetId: 'post-014',
-      altIds: ['post-007', 'post-002'],
+      presetId: 'post-007',
+      altIds: ['post-002', 'post-017'],
       terms: ['interview', 'appointed', 'profile', 'founder', 'tribute', 'ఇంటర్వ్యూ', 'నియామకం', 'ప్రొఫైల్', 'నివాళి']
     },
     {
@@ -606,6 +606,61 @@
     return [...new Set(cleanWords)].slice(0, 6);
   }
 
+  function pickBeatEngagement(fullText = '', { isSensitive = false, handle = '@enrootone.telugu.news', isTelugu = true } = {}) {
+    const src = String(fullText || '');
+    if (isSensitive) {
+      return {
+        commentQuestion: '',
+        engagementLine: isTelugu
+          ? `అప్రమత్తంగా ఉండండి — అధికారిక అప్‌డేట్స్ కోసం ${handle} ఫాలో అవ్వండి.`
+          : `Stay safe — follow ${handle} for verified updates.`
+      };
+    }
+
+    if (!isTelugu) {
+      return {
+        commentQuestion: 'What is your take on this update? Comment below 👇',
+        engagementLine: `📌 Save & share this update — what do you think? Comment below 👇 | Follow ${handle}`
+      };
+    }
+
+    if (/\b(?:metro|tgsrtc|tsrtc|apsrtc|rtc|traffic|brts|bus|train)\b|మెట్రో|ఆర్టీసీ|ట్రాఫిక్|బస్సు|రైలు/i.test(src)) {
+      return {
+        commentQuestion: 'మీ రూట్‌లో రోజూ ట్రాఫిక్ ఎక్కువగా ఉండే చోటు ఏది? 👇',
+        engagementLine: `📌 ఈ రూట్ వెళ్లే ఫ్రెండ్స్‌కి షేర్ చేయండి | మీ రూట్‌లో ట్రాఫిక్ ఎక్కడ ఎక్కువ? 👇 | ${handle}`
+      };
+    }
+    if (/\b(?:job|recruitment|dsc|tgpsc|appsc|exam|hall ticket|coaching|scholarship)\b|ఉద్యోగ|నోటిఫికేషన్|పరీక్ష|కోచింగ్|గ్రూప్/i.test(src)) {
+      return {
+        commentQuestion: 'మీరు ఏ పోటీ పరీక్షకు ప్రిపేర్ అవుతున్నారు? (Group-2 / SI / DSC) 👇',
+        engagementLine: `📌 ఇప్పుడే సేవ్ చేసుకొని ప్రిపేర్ అవుతున్న ఫ్రెండ్‌ని ట్యాగ్ చేయండి | మీరు ఏ ఎగ్జామ్‌కు ప్రిపేర్ అవుతున్నారు? 👇`
+      };
+    }
+    if (/\b(?:scheme|welfare|farmer|rythu|pension|subsidy|housing|mahalakshmi)\b|పథకం|రైతు|పెన్షన్|సబ్సిడీ|మహాలక్ష్మి|లబ్ధి/i.test(src)) {
+      return {
+        commentQuestion: 'ఈ పథకం మీ కుటుంబంలో ఇప్పటికే అందిందా? Yes / No కామెంట్ చేయండి 👇',
+        engagementLine: `📌 అవసరమైన వారికి షేర్ & సేవ్ చేయండి | ఈ నిర్ణయం ఎంతవరకు ఉపయోగకరం? 👇 | ${handle}`
+      };
+    }
+    if (/\b(?:rain|weather|cyclone|imd|hospital|health|medicine|stent|water)\b|వర్ష|తుఫాను|ఆసుపత్రి|వైద్య|ఆరోగ్య|మందులు/i.test(src)) {
+      return {
+        commentQuestion: 'మీ ఏరియాలో ప్రస్తుత పరిస్థితి ఎలా ఉందో కామెంట్ చేయండి 👇',
+        engagementLine: `📌 తర్వాత కోసం సేవ్ & ఫ్యామిలీకి షేర్ చేయండి | దీనిపై మీ అభిప్రాయం? 👇 | ${handle}`
+      };
+    }
+    if (/\b(?:cricket|ipl|srh|match|kohli|rohit|dhoni|win|medal|cinema)\b|క్రికెట్|మ్యాచ్|కోహ్లీ|రోహిత్|విజయం|సినిమా/i.test(src)) {
+      return {
+        commentQuestion: 'ఈ ప్రదర్శనకు 10కి ఎన్ని మార్కులు ఇస్తారు? 🔥👇',
+        engagementLine: `🔥 మీ ఫ్రెండ్స్‌కి షేర్ చేయండి | 10కి ఎన్ని మార్కులు ఇస్తారు? 👇 | ${handle}`
+      };
+    }
+
+    return {
+      commentQuestion: 'దీనిపై మీ అభిప్రాయం ఏంటి? 1–10 మార్కులు ఇవ్వండి 👇',
+      engagementLine: `📌 ఇప్పుడే సేవ్ చేసుకొని షేర్ చేయండి | దీనిపై మీ అభిప్రాయం కామెంట్ చేయండి 👇 | ${handle}`
+    };
+  }
+
   function buildSocialCaption({ story = {}, cardData = {}, region = {}, channel = null, aiLead = '', isSensitive = false } = {}) {
     const bodyText = (cardData.slides || []).map(s => s.body || '').join(' ');
     const fullText = `${cardData.headline || ''} ${cardData.summary || ''} ${bodyText} ${story.snippet || ''}`;
@@ -637,25 +692,11 @@
       ? '📌'
       : (/\b(?:alert|warning|heavy rain|cyclone)\b|హెచ్చరిక|అలర్ట్|తుఫాను/i.test(fullText)
         ? '🚨'
-        : (/\b(?:crore|percent|%|jobs|budget|investment|metric)\b|కోట్లు|ఉద్యోగాలు|పెట్టుబడులు/i.test(fullText) ? '📊' : '📍'));
-    const regionBadge = String(cardData.kicker || region.label || 'NEWS').toUpperCase();
-    const hookLine = `${hookPrefix} ${regionBadge}: ${cardData.headline || story.title || ''}`.trim();
+        : (/\b(?:crore|percent|%|jobs|budget|investment|metric)\b|కోట్లు|ఉద్యోగాలు|పెట్టుబడులు/i.test(fullText) ? '📊' : '🔥'));
+    const hookLine = `${hookPrefix} ${cardData.headline || story.title || ''}`.trim();
 
     const mainNarrative = String(aiLead || '').trim() || String(cardData.summary || '').trim();
-    let engagementLine = '';
-    if (isTelugu) {
-      if (isSensitive) {
-        engagementLine = `అధికారిక అప్‌డేట్స్ కోసం ${handle} ఫాలో అవ్వండి.`;
-      } else if (/\b(?:job|scheme|metro|rtc|rain|exam|farmer|health)\b|ఉద్యోగ|పథక|మెట్రో|ఆర్టీసీ|వర్ష|రైతు|విద్య/i.test(fullText)) {
-        engagementLine = `📌 ఈ సమాచారం అవసరమైన వారికి షేర్ & సేవ్ చేయండి | ${handle} ఫాలో అవ్వండి.`;
-      } else {
-        engagementLine = `💬 దీనిపై మీ అభిప్రాయం కామెంట్ చేయండి | ${handle} ఫాలో అవ్వండి.`;
-      }
-    } else if (isSensitive) {
-      engagementLine = `Follow ${handle} for verified updates.`;
-    } else {
-      engagementLine = `📌 Save & share this update — what's your view? Follow ${handle} for daily news.`;
-    }
+    const { engagementLine } = pickBeatEngagement(fullText, { isSensitive, handle, isTelugu });
 
     const lines = [hookLine];
     if (mainNarrative) lines.push('', mainNarrative);
@@ -679,6 +720,7 @@
     hasTopicTerm,
     extractSocialHashtags,
     extractSearchKeywords,
+    pickBeatEngagement,
     buildSocialCaption,
     buildCardDataForStory
   };

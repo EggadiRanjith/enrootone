@@ -161,28 +161,31 @@
     try {
       const headers = { Accept: 'application/vnd.github+json' };
       if (token) headers.Authorization = `Bearer ${token}`;
-      const [wfRes, runsRes] = await Promise.all([
+      const [wfImgRes, wfVidRes, runsRes] = await Promise.all([
         fetch(WORKFLOW_API, { headers }),
+        fetch(VIDEO_WORKFLOW_API, { headers }),
         fetch(`${WORKFLOW_API}/runs?per_page=1`, { headers })
       ]);
-      if (!wfRes.ok) throw new Error(`HTTP ${wfRes.status}`);
-      const wf = await wfRes.json();
+      if (!wfImgRes.ok) throw new Error(`HTTP ${wfImgRes.status}`);
+      const wfImg = await wfImgRes.json();
+      const wfVid = wfVidRes.ok ? await wfVidRes.json() : { state: wfImg.state };
       const runsData = runsRes.ok ? await runsRes.json() : null;
       const lastRun = runsData?.workflow_runs?.[0];
-      const active = wf.state === 'active';
+      const active = wfImg.state === 'active' || wfVid.state === 'active';
+      const bothActive = wfImg.state === 'active' && wfVid.state === 'active';
       if (globalToggle) globalToggle.checked = active;
       if (globalLabel) globalLabel.textContent = active ? 'ON' : 'OFF';
       if (globalBadge) {
-        globalBadge.textContent = active ? 'RUNNER ACTIVE' : 'RUNNER PAUSED';
+        globalBadge.textContent = bothActive ? 'BOTH RUNNERS ACTIVE' : (active ? 'PARTIAL ACTIVE' : 'RUNNERS PAUSED');
         globalBadge.className = `desk-pill ${active ? '' : 'subtle'}`;
       }
       if (globalDesc) {
         const runNote = lastRun
-          ? ` Last run: ${lastRun.conclusion || lastRun.status} (${new Date(lastRun.updated_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}).`
+          ? ` Last image run: ${lastRun.conclusion || lastRun.status} (${new Date(lastRun.updated_at).toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}).`
           : '';
         globalDesc.textContent = (active
-          ? 'Master 1-hour runner is ON. Only channels with Automation ON below run on schedule.'
-          : 'Master runner is PAUSED cleanly on GitHub.') + runNote;
+          ? `Carousel (${wfImg.state}) & Video (${wfVid.state}) runners ready. Individual toggles below stop disabled formats at initial check.`
+          : 'Both Carousel and Video cron runners are PAUSED cleanly on GitHub.') + runNote;
       }
     } catch (_) {
       if (globalBadge) globalBadge.textContent = 'GITHUB STATUS UNAVAILABLE';
@@ -264,6 +267,9 @@
       const c = cfg.constraints || {};
       const autoOn = cfg.automationEnabled === true;
       const postOn = cfg.autoPostEnabled === true;
+      const carouselOn = cfg.carouselEnabled !== false;
+      const staticVideoOn = cfg.staticVideoEnabled !== false;
+      const incidentVideoOn = cfg.incidentVideoEnabled !== false;
 
       const pendingHtml = pendingList.length
         ? `<div class="admin-pending-box">
@@ -333,6 +339,42 @@
                 <span class="admin-switch-text">${postOn ? 'ON' : 'OFF'}</span>
               </label>
             </div>
+
+            <div class="admin-toggle-row compact">
+              <div>
+                <b class="admin-toggle-title">Carousel Posts</b>
+                <p class="admin-toggle-sub">${carouselOn ? 'Slide carousels active (status=READY)' : 'Stopped cleanly at initial check'}</p>
+              </div>
+              <label class="admin-switch">
+                <input type="checkbox" class="ch-carousel-toggle" ${carouselOn ? 'checked' : ''}>
+                <span class="admin-switch-slider"></span>
+                <span class="admin-switch-text">${carouselOn ? 'ON' : 'OFF'}</span>
+              </label>
+            </div>
+
+            <div class="admin-toggle-row compact">
+              <div>
+                <b class="admin-toggle-title">3.1s News Video Reels</b>
+                <p class="admin-toggle-sub">${staticVideoOn ? 'Auto 3.1s news videos active' : 'Stopped cleanly at initial check'}</p>
+              </div>
+              <label class="admin-switch">
+                <input type="checkbox" class="ch-static-video-toggle" ${staticVideoOn ? 'checked' : ''}>
+                <span class="admin-switch-slider"></span>
+                <span class="admin-switch-text">${staticVideoOn ? 'ON' : 'OFF'}</span>
+              </label>
+            </div>
+
+            <div class="admin-toggle-row compact">
+              <div>
+                <b class="admin-toggle-title">Incident Video Reels</b>
+                <p class="admin-toggle-sub">${incidentVideoOn ? 'Cloudinary video_url Reels active' : 'Stopped cleanly at initial check'}</p>
+              </div>
+              <label class="admin-switch">
+                <input type="checkbox" class="ch-incident-video-toggle" ${incidentVideoOn ? 'checked' : ''}>
+                <span class="admin-switch-slider"></span>
+                <span class="admin-switch-text">${incidentVideoOn ? 'ON' : 'OFF'}</span>
+              </label>
+            </div>
           </div>
 
           <div class="admin-constraints-grid">
@@ -372,6 +414,9 @@
     const id = card.dataset.channel;
     const autoChk = card.querySelector('.ch-auto-toggle');
     const postChk = card.querySelector('.ch-post-toggle');
+    const carouselChk = card.querySelector('.ch-carousel-toggle');
+    const staticVideoChk = card.querySelector('.ch-static-video-toggle');
+    const incidentVideoChk = card.querySelector('.ch-incident-video-toggle');
     const saveBtn = card.querySelector('.ch-save-btn');
     const runBtn = card.querySelector('.ch-run-btn');
     const runVideoBtn = card.querySelector('.ch-run-video-btn');
@@ -401,6 +446,18 @@
       if (sub) sub.textContent = postChk.checked ? 'Publishes directly when checks pass' : 'Safe Hold Mode (does not publish yet)';
       markDirty();
     });
+    [
+      [carouselChk, 'Slide carousels active (status=READY)'],
+      [staticVideoChk, 'Auto 3.1s news videos active'],
+      [incidentVideoChk, 'Cloudinary video_url Reels active']
+    ].forEach(([chk, onText]) => {
+      chk?.addEventListener('change', () => {
+        chk.parentElement.querySelector('.admin-switch-text').textContent = chk.checked ? 'ON' : 'OFF';
+        const sub = chk.closest('.admin-toggle-row')?.querySelector('.admin-toggle-sub');
+        if (sub) sub.textContent = chk.checked ? onText : 'Stopped cleanly at initial check';
+        markDirty();
+      });
+    });
     card.querySelectorAll('.admin-constraints-grid input, .admin-checks-row input').forEach(inp => {
       inp.addEventListener('change', markDirty);
     });
@@ -413,6 +470,9 @@
       const cfg = { ...channelConfigs[id] };
       cfg.automationEnabled = Boolean(autoChk?.checked);
       cfg.autoPostEnabled = Boolean(postChk?.checked);
+      cfg.carouselEnabled = Boolean(carouselChk?.checked);
+      cfg.staticVideoEnabled = Boolean(staticVideoChk?.checked);
+      cfg.incidentVideoEnabled = Boolean(incidentVideoChk?.checked);
       cfg.constraints = {
         ...cfg.constraints,
         minSlideChars: minSlide,
@@ -618,19 +678,27 @@
       globalBadge.textContent = 'UPDATING…';
       globalBadge.className = 'desk-pill subtle is-loading';
     }
-    setGlobalMsg(`${wantOn ? 'Enabling' : 'Pausing'} master workflow on GitHub…`);
+    setGlobalMsg(`${wantOn ? 'Enabling' : 'Pausing'} Carousel & Video workflows on GitHub…`);
     try {
-      const res = await fetch(`${WORKFLOW_API}/${wantOn ? 'enable' : 'disable'}`, {
-        method: 'PUT',
-        headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` }
-      });
-      if (!res.ok) throw new Error(`GitHub API ${res.status}`);
+      const action = wantOn ? 'enable' : 'disable';
+      const [imgRes, vidRes] = await Promise.all([
+        fetch(`${WORKFLOW_API}/${action}`, {
+          method: 'PUT',
+          headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` }
+        }),
+        fetch(`${VIDEO_WORKFLOW_API}/${action}`, {
+          method: 'PUT',
+          headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` }
+        })
+      ]);
+      if (!imgRes.ok) throw new Error(`Carousel workflow GitHub API ${imgRes.status}`);
+      if (!vidRes.ok) throw new Error(`Video workflow GitHub API ${vidRes.status}`);
       if (globalLabel) globalLabel.textContent = wantOn ? 'ON' : 'OFF';
       if (globalBadge) {
-        globalBadge.textContent = wantOn ? 'RUNNER ACTIVE' : 'RUNNER PAUSED';
+        globalBadge.textContent = wantOn ? 'BOTH RUNNERS ACTIVE' : 'RUNNERS PAUSED';
         globalBadge.className = `desk-pill ${wantOn ? '' : 'subtle'}`;
       }
-      setGlobalMsg(`Master workflow is now ${wantOn ? 'ON' : 'OFF'} on GitHub.`);
+      setGlobalMsg(`Both Carousel and Video workflows are now ${wantOn ? 'ON' : 'OFF'} on GitHub.`);
     } catch (err) {
       globalToggle.checked = !wantOn;
       setGlobalMsg(`Failed updating workflow (${err.message}).`, true);

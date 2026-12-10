@@ -190,3 +190,24 @@ export async function publishFacebookVideo({ fbPageId, accessToken, videoUrl, fi
   const res = await graphPost(`/${encodeURIComponent(fbPageId)}/videos`, form, true);
   return { id: res.id };
 }
+
+export async function postInstagramFirstComment({ mediaId, accessToken, message }) {
+  const cleanMsg = String(message || '').trim();
+  if (!mediaId || !cleanMsg) return null;
+  const res = await graphPost(`/${encodeURIComponent(mediaId)}/comments`, {
+    message: cleanMsg,
+    access_token: accessToken
+  }, false, 0);
+  return { id: res.id };
+}
+
+export async function postFacebookFirstComment({ postId, fbPageId, accessToken, message }) {
+  const cleanMsg = String(message || '').trim();
+  if (!postId || !cleanMsg) return null;
+  const pageToken = await resolvePageAccessToken(fbPageId, accessToken);
+  const res = await graphPost(`/${encodeURIComponent(postId)}/comments`, {
+    message: cleanMsg,
+    access_token: pageToken
+  }, false, 0);
+  return { id: res.id };
+}

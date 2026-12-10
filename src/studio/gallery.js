@@ -16,7 +16,6 @@
     'type-first-image-below': { label: 'Typography First', description: 'Headline-led reading experience', mode: 'TEXT-LED' },
     'ticker-band': { label: 'Breaking Ticker', description: 'Fast alert and live update treatment', mode: 'ALERT' },
     'side-accent-report': { label: 'Side Accent Report', description: 'Investigative report with editorial rail', mode: 'REPORT' },
-    'split-photo-left': { label: 'Split Photo Left', description: 'Portrait-led profile composition', mode: 'PROFILE' },
     'public-service-card': { label: 'Public Service', description: 'Practical information card', mode: 'SERVICE' },
     'data-explainer-blocks': { label: 'Data & Explainer', description: 'Numbers, context, and explanation', mode: 'DATA' },
     'framed-photo-panel': { label: 'Framed Photo', description: 'Culture and heritage feature frame', mode: 'CULTURE' },

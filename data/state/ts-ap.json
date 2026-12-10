@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 65,
+  "lastSheetRow": 67,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -78,9 +78,33 @@
     "s_8ee46940": 1796923034620,
     "s_3b2a7a4b": 1796923085424,
     "s_53556ff1": 1796923103367,
-    "s_f10bf749": 1796926754998
+    "s_f10bf749": 1796926754998,
+    "s_7c30fd07": 1796930225753,
+    "s_5c44fe15": 1796930245004
   },
   "published": [
+    {
+      "id": "s_7c30fd07",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "7,112 కానిస్టేబుల్ పోస్టులకు పరీక్ష ఖరారు: డిసెంబర్ 12 నుంచే హాల్‌టికెట్లు!",
+      "link": "https://www.eenadu.net/telugu-news/telangana/constable-preliminary-written-exam-on-the-20th-of-this-month/1801/126225101",
+      "presetId": "post-012",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125551747489140",
+      "instagramId": "17978025330183094",
+      "instagramCommentId": "17915956710660805",
+      "facebookCommentId": "122125551747489140_1472271345111681",
+      "at": 1796930225753
+    },
     {
       "id": "s_f10bf749",
       "channelId": "ts-ap",

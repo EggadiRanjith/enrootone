@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 41,
+  "lastSheetRow": 43,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -55,9 +55,29 @@
     "s_16a8857d": 1796843947669,
     "s_aef9c31d": 1796847401092,
     "s_232b6b95": 1796854606286,
-    "s_727ed634": 1796858220406
+    "s_727ed634": 1796858220406,
+    "s_ce20319f": 1796861813364
   },
   "published": [
+    {
+      "id": "s_ce20319f",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "దుత్తలూరులో రూ.7,500 కోట్ల డిఫెన్స్ డ్రోన్ యూనిట్: 20 వేల స్థానిక ఉద్యోగాలు",
+      "link": "https://www.10tv.in/telugu-news/andhra-pradesh/udayagiri-duttalur-defense-drone-unit-bhoomi-pooja-done-sn-1168005.html",
+      "presetId": "post-010",
+      "mode": "carousel",
+      "slides": 3,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125371087489140",
+      "instagramId": "18122314456795881",
+      "at": 1796861813364
+    },
     {
       "id": "s_727ed634",
       "channelId": "ts-ap",

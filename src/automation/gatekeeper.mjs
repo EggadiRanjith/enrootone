@@ -53,6 +53,7 @@ export function assessCoverInfo(cardData = {}) {
 
 export function runQualityGate({ story, cardData, socialCaption, files = [], skipRender = false, constraints = null, mode = 'carousel' }) {
   const reasons = [];
+  const isIncidentVideo = mode === 'video' && Boolean(story?.videoUrl);
   const minSlideChars = Number(constraints?.minSlideChars) || MIN_SLIDE_BODY_CHARS;
   const minTotalChars = Number(constraints?.minTotalChars) || MIN_TOTAL_STORY_CHARS;
 
@@ -62,16 +63,19 @@ export function runQualityGate({ story, cardData, socialCaption, files = [], ski
     const headline = String(cardData.headline || '').trim();
     const summary = String(cardData.summary || '').trim();
 
-    reasons.push(...assessCoverInfo(cardData).reasons);
-
-    if (headline.length < 15) reasons.push('Headline too short (<15 chars)');
-    if (summary.length < MIN_SUMMARY_CHARS) reasons.push(`Summary too short (<${MIN_SUMMARY_CHARS} chars)`);
+    if (!isIncidentVideo) {
+      reasons.push(...assessCoverInfo(cardData).reasons);
+      if (headline.length < 15) reasons.push('Headline too short (<15 chars)');
+      if (summary.length < MIN_SUMMARY_CHARS) reasons.push(`Summary too short (<${MIN_SUMMARY_CHARS} chars)`);
+    } else if (headline.length < 8) {
+      reasons.push('Incident video headline too short (<8 chars)');
+    }
 
     // Script consistency gate: a Telugu source story must not degrade into an English placeholder cover
     if (/[\u0C00-\u0C7F]/.test(story?.title || '') && !/[\u0C00-\u0C7F]/.test(headline)) {
       reasons.push('Telugu story must keep Telugu script in cover headline');
     }
-    if (/[\u0C00-\u0C7F]/.test(story?.snippet || '') && !/[\u0C00-\u0C7F]/.test(summary)) {
+    if (!isIncidentVideo && /[\u0C00-\u0C7F]/.test(story?.snippet || '') && !/[\u0C00-\u0C7F]/.test(summary)) {
       reasons.push('Telugu story must keep Telugu script in cover summary');
     }
 
@@ -93,49 +97,52 @@ export function runQualityGate({ story, cardData, socialCaption, files = [], ski
     }
 
     const slides = Array.isArray(cardData.slides) ? cardData.slides : [];
-    if (slides.length < 1) {
-      reasons.push('Carousel must have at least 2 total slides (cover + 1+ content slides)');
-    }
-    const sumTokens = normGateTokens(summary);
-    let totalBodyChars = 0;
-    for (let i = 0; i < slides.length; i++) {
-      const s = slides[i];
-      const bodyStr = String(s.body || '').trim();
-      const bodyLen = bodyStr.length;
-      totalBodyChars += bodyLen;
-      if (bodyLen < minSlideChars) {
-        reasons.push(`Slide ${i + 2} content insufficient (<${minSlideChars} chars, got ${bodyLen})`);
+    if (!isIncidentVideo) {
+      if (slides.length < 1) {
+        reasons.push('Carousel must have at least 2 total slides (cover + 1+ content slides)');
       }
-      if (i === 0 && sumTokens.length >= 6) {
-        const bodyTokens = new Set(normGateTokens(bodyStr.slice(0, summary.length + 80)));
-        const common = sumTokens.filter(t => bodyTokens.has(t)).length;
-        if (common / sumTokens.length >= 0.9 && bodyLen < 420) {
-          reasons.push('Slide 2 repeats Cover summary without sufficient new context');
+      const sumTokens = normGateTokens(summary);
+      let totalBodyChars = 0;
+      for (let i = 0; i < slides.length; i++) {
+        const s = slides[i];
+        const bodyStr = String(s.body || '').trim();
+        const bodyLen = bodyStr.length;
+        totalBodyChars += bodyLen;
+        if (bodyLen < minSlideChars) {
+          reasons.push(`Slide ${i + 2} content insufficient (<${minSlideChars} chars, got ${bodyLen})`);
+        }
+        if (i === 0 && sumTokens.length >= 6) {
+          const bodyTokens = new Set(normGateTokens(bodyStr.slice(0, summary.length + 80)));
+          const common = sumTokens.filter(t => bodyTokens.has(t)).length;
+          if (common / sumTokens.length >= 0.9 && bodyLen < 420) {
+            reasons.push('Slide 2 repeats Cover summary without sufficient new context');
+          }
+        }
+        if (/^\d{1,2}\s*[·•:\-]/.test(String(s.title || ''))) {
+          reasons.push(`Slide ${i + 2} contains numbered prefix in title`);
+        }
+        if (cardData.imageUrl && s.imageUrl && s.imageUrl === cardData.imageUrl && s.imageTreatment !== 'continuity') {
+          reasons.push(`Slide ${i + 2} duplicates Cover photo`);
+        }
+        if (i < slides.length - 1 && String(s.caption || '').trim() !== '') {
+          reasons.push(`Slide ${i + 2} is not the last slide but has credits/caption`);
         }
       }
-      if (/^\d{1,2}\s*[·•:\-]/.test(String(s.title || ''))) {
-        reasons.push(`Slide ${i + 2} contains numbered prefix in title`);
+      if (slides.length >= 1 && totalBodyChars < minTotalChars) {
+        reasons.push(`Total story content insufficient (<${minTotalChars} chars, got ${totalBodyChars})`);
       }
-      if (cardData.imageUrl && s.imageUrl && s.imageUrl === cardData.imageUrl && s.imageTreatment !== 'continuity') {
-        reasons.push(`Slide ${i + 2} duplicates Cover photo`);
-      }
-      if (i < slides.length - 1 && String(s.caption || '').trim() !== '') {
-        reasons.push(`Slide ${i + 2} is not the last slide but has credits/caption`);
-      }
-    }
-    if (slides.length >= 1 && totalBodyChars < minTotalChars) {
-      reasons.push(`Total story content insufficient (<${minTotalChars} chars, got ${totalBodyChars})`);
-    }
 
-    const lastSlide = slides[slides.length - 1];
-    if (lastSlide && !String(lastSlide.caption || '').toLowerCase().includes('credits')) {
-      reasons.push('Final slide is missing Credits line');
+      const lastSlide = slides[slides.length - 1];
+      if (lastSlide && !String(lastSlide.caption || '').toLowerCase().includes('credits')) {
+        reasons.push('Final slide is missing Credits line');
+      }
     }
   }
 
   const capStr = String(socialCaption || '').trim();
-  if (!capStr || capStr.length < 55) {
-    reasons.push('Social caption is missing or too short (<55 chars)');
+  const minCapLen = isIncidentVideo ? 15 : 55;
+  if (!capStr || capStr.length < minCapLen) {
+    reasons.push(`Social caption is missing or too short (<${minCapLen} chars)`);
   } else {
     if (URL_IN_TEXT_RE.test(capStr)) {
       reasons.push('Social caption contains raw URL (strip links before IG/FB posting)');
@@ -144,8 +151,9 @@ export function runQualityGate({ story, cardData, socialCaption, files = [], ski
       reasons.push('Social caption missing Credits attribution line');
     }
     const tags = capStr.match(/#[A-Za-z0-9_\u0C00-\u0C7F]{2,}/g) || [];
-    if (tags.length < 2 || tags.length > 10) {
-      reasons.push(`Social caption hashtags out of bounds (got ${tags.length}, expect 2..10)`);
+    const minTags = isIncidentVideo ? 1 : 2;
+    if (tags.length < minTags || tags.length > 10) {
+      reasons.push(`Social caption hashtags out of bounds (got ${tags.length}, expect ${minTags}..10)`);
     }
   }
 

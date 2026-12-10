@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { buildCloudStockQuery, buildOpenAiImagePrompt, canonicalizeStoryUrl, decodeHtmlEntities, extractArticleFromHtml, filterFreshCandidates, getImageDimensions, isSimilarTitle, isTsApRelevantStory, loadChannelConfig, parseCsvRows, parseFeedTimestamp, parseHashtagList, pickBalancedBatch, rankStoriesByImportance, resolveStoryMediaNode, sheetRowsToStories } from '../src/automation/collect.mjs';
+import { buildCloudStockQuery, buildOpenAiImagePrompt, canonicalizeStoryUrl, decodeHtmlEntities, extractArticleFromHtml, extractCloudinaryPosterUrl, filterFreshCandidates, getImageDimensions, isSimilarTitle, isTsApRelevantStory, loadChannelConfig, parseCsvRows, parseFeedTimestamp, parseHashtagList, pickBalancedBatch, rankStoriesByImportance, resolveStoryMediaNode, sheetRowsToStories } from '../src/automation/collect.mjs';
 import { classifyTonePolicy, loadBrowserMatcherContext, polishStoryWithSafeAI } from '../src/automation/ai_polish.mjs';
 import { assessCoverInfo, runQualityGate, shouldHoldForHumanApproval } from '../src/automation/gatekeeper.mjs';
 import { resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
@@ -846,5 +846,156 @@ try {
 } finally {
   globalThis.fetch = origYtFetch;
 }
+
+// 17. Cloudinary video_url isolation & automatic Carousel poster frame extraction
+const videoSheetStories = sheetRowsToStories([
+  {
+    _rowNumber: 20,
+    headline: 'హైదరాబాద్‌లోని ప్రధాన రహదారిపై భారీ వర్షంతో ట్రాఫిక్ జామ్',
+    full_article: 'నగరంలో సాయంత్రం కురిసిన భారీ వర్షంతో ప్రధాన రహదారులపై నీరు నిలిచిపోయి వాహనదారులు తీవ్ర ఇబ్బందులు పడ్డారు.\n\nజీహెచ్ఎంసీ సహాయక బృందాలు రంగంలోకి దిగి నీటిని క్లియర్ చేస్తున్నాయి. ప్రత్యామ్నాయ మార్గాల గుండా వెళ్లాలని ట్రాఫిక్ పోలీసులు సూచించారు.',
+    image_url: 'https://res.cloudinary.com/demo/video/upload/v123/wrong_in_image.mp4',
+    video_url: 'https://res.cloudinary.com/demo/video/upload/v123/incident.mp4',
+    source_name: 'EnrootOne Citizen',
+    status: 'READY',
+    video_status: 'READY'
+  },
+  {
+    _rowNumber: 21,
+    headline: 'తెలంగాణలో రైతు భరోసా నిధుల విడుదల ప్రక్రియ ప్రారంభం',
+    full_article: 'రాష్ట్రవ్యాప్తంగా అర్హులైన రైతుల బ్యాంకు ఖాతాల్లో నిధులు జమ చేసే ప్రక్రియ వేగవంతమైంది.\n\nవ్యవసాయ శాఖ అధికారులు జిల్లాల వారీగా జాబితాలను పరిశీలించి పంపిణీని పర్యవేక్షిస్తున్నారు. రైతులకు ఇది ఎంతో ఉపయుక్తంగా ఉంటుందని తెలిపారు.',
+    image_url: '',
+    video_url: 'NONE',
+    source_name: 'ABP Desam',
+    status: 'READY',
+    video_status: 'READY'
+  }
+], { statusField: 'video_status' });
+assert.equal(videoSheetStories[0].videoUrl, 'https://res.cloudinary.com/demo/video/upload/v123/incident.mp4');
+assert.equal(videoSheetStories[0].imageUrl, '', 'Video URL pasted into image_url must be rejected so image_url stays strictly images');
+assert.equal(videoSheetStories[1].videoUrl, '', '"NONE" marker in video_url must leave videoUrl empty');
+
+assert.equal(
+  extractCloudinaryPosterUrl('https://res.cloudinary.com/demo/video/upload/v170000/incident.mov'),
+  'https://res.cloudinary.com/demo/video/upload/so_1,f_jpg,q_auto/incident.jpg'
+);
+
+const origPosterFetch = globalThis.fetch;
+let openAiCalledForVideoPoster = false;
+try {
+  globalThis.fetch = async (url) => {
+    const sUrl = String(url);
+    if (sUrl.includes('api.openai.com')) {
+      openAiCalledForVideoPoster = true;
+      throw new Error('OpenAI should not run when Cloudinary video poster succeeds');
+    }
+    return {
+      ok: true,
+      status: 200,
+      headers: { get: (k) => (k.toLowerCase() === 'content-type' ? 'image/png' : null) },
+      async arrayBuffer() { return pngFakeBytes; }
+    };
+  };
+  const posterMedia = await resolveStoryMediaNode(videoSheetStories[0], {
+    openaiApiKey: 'test-sk-key',
+    allowVideoPoster: true,
+    verifyVisualFn: async () => ({ suitable: true, width: 1200, height: 800, colorBuckets: 80, stdLum: 40 })
+  });
+  assert.equal(posterMedia.sourceKind, 'video_poster_frame');
+  assert.equal(openAiCalledForVideoPoster, false);
+} finally {
+  globalThis.fetch = origPosterFetch;
+}
+
+// 18. Incident video_url with tiny/empty article & description passes gatekeeper without disturbance
+const minimalSheetStories = sheetRowsToStories([
+  {
+    _rowNumber: 30,
+    headline: 'హైదరాబాద్ ట్రాఫిక్ అప్‌డేట్: బేగంపేట్ వద్ద భారీ వర్షం',
+    full_article: '',
+    post_description: 'బేగంపేట్ రోడ్డుపై నీరు.',
+    hashtags: '#Hyderabad #Rain',
+    video_url: 'https://res.cloudinary.com/demo/video/upload/v123/short_clip.mp4',
+    source_name: 'Citizen Clip',
+    status: 'READY',
+    video_status: 'READY'
+  },
+  {
+    _rowNumber: 31,
+    headline: 'హైదరాబాద్ సాధారణ వార్త చిన్న టెక్స్ట్',
+    full_article: 'చిన్న టెక్స్ట్ మాత్రమే.',
+    video_url: '',
+    status: 'READY',
+    video_status: 'READY'
+  }
+], { statusField: 'video_status' });
+assert.equal(minimalSheetStories.length, 1, 'Only video_url row should pass without 120-char article minimum');
+const minimalPolished = await polishStoryWithSafeAI(
+  minimalSheetStories[0],
+  { imageUrl: '', secondaryImageUrl: '', sourceKind: 'cloudinary_video', credit: 'Video: Citizen Clip' },
+  REPO_ROOT,
+  tsapCfg
+);
+const minimalVideoGate = runQualityGate({
+  story: minimalSheetStories[0],
+  cardData: minimalPolished.cardData,
+  socialCaption: minimalPolished.socialCaption,
+  files: [{ fileName: 'clip.mp4', buffer: validMp4, durationSeconds: 12.5 }],
+  constraints: tsapCfg.constraints,
+  mode: 'video'
+});
+assert.equal(minimalVideoGate.passed, true, 'Minimal-caption Cloudinary incident video must pass gatekeeper: ' + minimalVideoGate.reasons.join('; '));
+
+// 19. Dual-row same-event test (Normal Carousel/3.1s row + Incident video_url row with NONE fields never drop or collide)
+const twinEventRows = sheetRowsToStories([
+  {
+    _rowNumber: 40,
+    headline: 'హైదరాబాద్ మెట్రో స్టేషన్ వద్ద నీరు నిలిచి ట్రాఫిక్ అంతరాయం',
+    full_article: 'నగరంలో సాయంత్రం కురిసిన భారీ వర్షంతో ప్రధాన రహదారులపై నీరు నిలిచిపోయింది.\n\nజీహెచ్ఎంసీ బృందాలు రంగంలోకి దిగి నీటిని క్లియర్ చేస్తున్నాయి. ప్రయాణికులు ప్రత్యామ్నాయ మార్గాల్లో వెళ్లాలని పోలీసులు సూచించారు. దాదాపు గంట పాటు వాహనాలు నెమ్మదిగా కదిలాయి.',
+    image_url: 'https://feeds.abplive.com/hyd-rain.jpg',
+    source_name: 'ABP Desam',
+    article_url: 'https://telugu.abplive.com/news/hyd-rain-metro-123',
+    video_url: 'NONE',
+    status: 'READY',
+    video_status: 'READY'
+  },
+  {
+    _rowNumber: 41,
+    headline: 'హైదరాబాద్ మెట్రో స్టేషన్ వద్ద నీరు నిలిచి ట్రాఫిక్ అంతరాయం',
+    full_article: 'NONE',
+    image_url: 'NONE',
+    post_description: 'NONE',
+    source_name: 'NONE',
+    article_url: 'https://telugu.abplive.com/news/hyd-rain-metro-123',
+    video_url: 'https://res.cloudinary.com/demo/video/upload/v123/hyd_incident.mp4',
+    status: 'READY',
+    video_status: 'READY'
+  }
+], { statusField: 'video_status' });
+assert.equal(twinEventRows.length, 2, 'Both normal and incident video rows must parse cleanly');
+assert.notEqual(twinEventRows[0].id, twinEventRows[1].id, 'Video row must get distinct ID from non-video row even with same link');
+assert.equal(twinEventRows[1].publisher, 'ABP Desam');
+assert.equal(twinEventRows[1].customCaption, '');
+assert.equal(twinEventRows[1].snippet, '');
+
+const twinNoSrc = sheetRowsToStories([{
+  _rowNumber: 42,
+  headline: 'విజయవాడ బెంజ్ సర్కిల్ వద్ద వర్షపు నీరు',
+  full_article: 'NONE',
+  image_url: 'NONE',
+  source_name: 'NONE',
+  article_url: 'NONE',
+  video_url: 'https://res.cloudinary.com/demo/video/upload/v123/vja_incident.mp4',
+  status: 'READY',
+  video_status: 'READY'
+}], { statusField: 'video_status' });
+assert.equal(twinNoSrc[0].publisher, 'EnrootOne Desk', 'NONE source_name with NONE link must clean to EnrootOne Desk');
+
+const dedupFilteredTwin = filterFreshCandidates(twinEventRows, {
+  seen: {},
+  recentPublished: [{ title: twinEventRows[0].title, isIncidentVideo: false }],
+  pendingItems: []
+});
+assert.equal(dedupFilteredTwin.length, 1);
+assert.equal(Boolean(dedupFilteredTwin[0].videoUrl), true, 'Published normal 3.1s/carousel story must NOT suppress same-headline incident video_url row');
 
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, sheet, and reach tests passed.');

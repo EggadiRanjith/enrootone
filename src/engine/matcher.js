@@ -428,12 +428,13 @@
     }
 
     const istTime = formatIstDate(story.publishedAt, channel);
-    const firstPara = paragraphs[0] || distinctSnippet || `${region.label} update via ${story.publisher || 'news desk'} (${istTime}).`;
-    const initialCover = fitCompleteSentences(firstPara, LIMITS.summary);
+    const hasVideoShortCopy = Boolean(story.videoUrl) && !paragraphs.length && !distinctSnippet;
+    const firstPara = paragraphs[0] || distinctSnippet || (hasVideoShortCopy ? '' : `${region.label} update via ${story.publisher || 'news desk'} (${istTime}).`);
+    const initialCover = firstPara ? fitCompleteSentences(firstPara, LIMITS.summary) : '';
     const coverLeadSource = (initialCover.length < COVER_MIN_SUMMARY_CHARS && paragraphs.length > 1)
       ? paragraphs.slice(0, 2).join(' ')
       : firstPara;
-    const coverSummary = fitCompleteSentences(coverLeadSource, LIMITS.summary);
+    const coverSummary = coverLeadSource ? fitCompleteSentences(coverLeadSource, LIMITS.summary) : '';
 
     // Avoid repeating Cover's exact lead sentence(s) on Slide 2 when remaining article prose is already rich (>= 450 chars)
     let continuationParas = paragraphs;
@@ -468,9 +469,11 @@
       : '';
 
     let imageCredit = '';
-    if (imageUrl) {
-      if (mediaResult.sourceKind === 'ai_openai') {
-        imageCredit = mediaResult.credit || 'Visual: AI Editorial (OpenAI)';
+    if (mediaResult.sourceKind === 'cloudinary_video') {
+      imageCredit = mediaResult.credit || `Video: ${story.publisher || 'Eyewitness'}`;
+    } else if (imageUrl) {
+      if (mediaResult.sourceKind === 'ai_openai' || mediaResult.sourceKind === 'video_poster_frame') {
+        imageCredit = mediaResult.credit || 'Visual: EnrootOne Desk';
       } else if (mediaResult.sourceKind === 'stock_pexels' || mediaResult.sourceKind === 'stock_wikipedia' || mediaResult.sourceKind === 'wikipedia_similar' || mediaResult.sourceKind === 'commons_similar') {
         imageCredit = mediaResult.credit || 'Illustrative photo: Wikimedia';
       } else {
@@ -481,8 +484,8 @@
     // Fill each slide to full capacity (~760 chars); add more slides ONLY when content exceeds one slide's space
     const sourceUnits = continuationParas.length
       ? continuationParas
-      : [distinctSnippet || `${headline}. Reported by ${story.publisher || 'regional news desk'} (${istTime}).`];
-    const pages = paginateParagraphs(sourceUnits, 760, 3);
+      : [distinctSnippet || (hasVideoShortCopy ? '' : `${headline}. Reported by ${story.publisher || 'regional news desk'} (${istTime}).`)].filter(Boolean);
+    const pages = sourceUnits.length ? paginateParagraphs(sourceUnits, 760, 3) : [];
     const isCompleteStory = paragraphs.length >= 2 && pages.join('').length >= sourceUnits.join('').length * 0.85;
 
     const pubLabel = story.publisher || channel?.brandName || 'EnrootOne';
@@ -622,7 +625,8 @@
       .replace(/#[A-Za-z0-9_\u0C00-\u0C7F]+/g, '')
       .replace(/\s+\n/g, '\n')
       .trim();
-    if (curatedDesc && curatedDesc.length >= 40) {
+    const minCustomCapLen = story.videoUrl ? 12 : 40;
+    if (curatedDesc && curatedDesc.length >= minCustomCapLen) {
       const curatedLines = [curatedDesc, '', `Credits: Source ${publisher}${creditPart}`];
       if (keywords.length) curatedLines.push(`Keywords: ${keywords.join(', ')}`);
       if (tags.length) curatedLines.push(tags.join(' '));

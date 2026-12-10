@@ -2,10 +2,67 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 const BAD_IMAGE_RE = /(?:favicon|logo|avatar|icon|placeholder|sprite|pixel|1x1|default[-_]?thumb|default[-_]?image|no[-_]?image|blank\.|social[-_]?card|share[-_]?img|promo|banner|newsletter|watermark|fallback|wp-content\/themes|shutterstock|gettyimages|alamy|istockphoto|dreamstime|depositphotos|123rf|vecteezy|\.(?:svg|gif)(?:\?|$))/i;
+const IMAGE_OUTPUT_RE = /(?:f_(?:jpg|jpeg|png|webp)|\.(?:jpe?g|png|webp|avif)(?:\?|$))/i;
+const EMPTY_VIDEO_MARKER_RE = /^(?:none|no|na|n\/a|null|auto|-+)$/i;
 const FETCH_HEADERS = {
   'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
   Accept: 'text/csv, application/json, text/html, */*'
 };
+
+export function isVideoAssetUrl(url) {
+  if (!url || typeof url !== 'string') return false;
+  const clean = url.trim();
+  if (/\.(?:mp4|mov|m4v|webm|mkv)(?:\?|$)/i.test(clean)) return true;
+  if (/res\.cloudinary\.com\/[^/]+\/video\/upload\//i.test(clean)) {
+    return !IMAGE_OUTPUT_RE.test(clean);
+  }
+  return false;
+}
+
+export function isValidVideoUrl(url) {
+  if (!url || typeof url !== 'string') return false;
+  const clean = url.trim();
+  if (!clean || EMPTY_VIDEO_MARKER_RE.test(clean)) return false;
+  return /^https?:\/\//i.test(clean);
+}
+
+export function extractCloudinaryPosterUrl(videoUrl) {
+  const clean = String(videoUrl || '').trim();
+  if (!clean || !/res\.cloudinary\.com\/[^/]+\/video\/upload\//i.test(clean)) return '';
+  const withTransform = clean.replace(/(\/video\/upload\/)(?:v\d+\/)?/i, (m, prefix) => `${prefix}so_1,f_jpg,q_auto/`);
+  return withTransform.replace(/\.(?:mp4|mov|m4v|webm|mkv)(\?.*)?$/i, '.jpg$1');
+}
+
+export function normalizeCloudinaryMp4Url(videoUrl) {
+  const clean = String(videoUrl || '').trim();
+  if (!clean || !/res\.cloudinary\.com\/[^/]+\/video\/upload\//i.test(clean)) return clean;
+  if (/\/video\/upload\/[^/]*vc_h264/i.test(clean)) return clean;
+  const transformed = clean.replace(/(\/video\/upload\/)/i, '$1vc_h264,f_mp4,q_auto/');
+  return transformed.replace(/\.(?:mov|m4v|webm|mkv)(\?.*)?$/i, '.mp4$1');
+}
+
+export async function downloadIncidentVideo(videoUrl, outDir, opts = {}) {
+  if (!isValidVideoUrl(videoUrl)) return null;
+  await fs.mkdir(outDir, { recursive: true });
+  const destPath = path.join(outDir, 'incident_raw.mp4');
+  const maxBytes = Number(opts.maxBytes) || 120 * 1024 * 1024;
+  const normalizedUrl = normalizeCloudinaryMp4Url(videoUrl);
+  const candidates = [...new Set([normalizedUrl, videoUrl.trim()].filter(Boolean))];
+
+  for (const target of candidates) {
+    try {
+      const res = await fetch(target, { headers: FETCH_HEADERS, signal: AbortSignal.timeout(45000) });
+      if (!res.ok) continue;
+      const ctype = (res.headers.get('content-type') || '').toLowerCase();
+      if (ctype && !ctype.includes('video/') && !ctype.includes('application/octet-stream')) continue;
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (buf.length < 25000 || buf.length > maxBytes) continue;
+      await fs.writeFile(destPath, buf);
+      return { filePath: destPath, urlUsed: target, bytes: buf.length };
+    } catch (_) {}
+  }
+  return null;
+}
 
 export function canonicalizeStoryUrl(rawUrl) {
   const trimmed = String(rawUrl || '').split('#')[0].trim();
@@ -35,7 +92,7 @@ export function hashString(str) {
 export function isValidArticleImage(url) {
   if (!url || typeof url !== 'string') return false;
   const clean = url.trim();
-  return /^https?:\/\//i.test(clean) && !BAD_IMAGE_RE.test(clean) && !/news\.google\.com/i.test(clean);
+  return /^https?:\/\//i.test(clean) && !BAD_IMAGE_RE.test(clean) && !isVideoAssetUrl(clean) && !/news\.google\.com/i.test(clean);
 }
 
 export function decodeHtmlEntities(str) {
@@ -396,31 +453,40 @@ export function sheetRowsToStories(rows = [], { sinceRow = 1, hasExactRowNumber 
     const status = String(row[statusKey] ?? '').trim().toUpperCase();
     if (status && status !== 'READY') continue;
 
-    const title = decodeHtmlEntities(row.headline || row.title || '').replace(/\s+/g, ' ').trim();
-    const fullArticle = decodeHtmlEntities(row.full_article || row.article || row.body || '').trim();
-    if (!title || fullArticle.length < 120) continue;
+    const cleanSheetField = val => {
+      const s = String(val || '').trim();
+      return (!s || EMPTY_VIDEO_MARKER_RE.test(s)) ? '' : s;
+    };
 
-    const rawLink = String(row.article_url || row.url || row.link || '').trim();
+    const rawVideo = cleanSheetField(row.video_url || row.video || '');
+    const videoUrl = isValidVideoUrl(rawVideo) ? rawVideo : '';
+
+    const title = decodeHtmlEntities(row.headline || row.title || '').replace(/\s+/g, ' ').trim();
+    const rawArticle = decodeHtmlEntities(cleanSheetField(row.full_article || row.article || row.body || '')).trim();
+    const customCaption = decodeHtmlEntities(cleanSheetField(row.post_description || row.description || '')).replace(/https?:\/\/\S+/gi, '').trim();
+    const fullArticle = rawArticle || (videoUrl ? customCaption : '');
+    if (!title || (!videoUrl && fullArticle.length < 120)) continue;
+
+    const rawLink = cleanSheetField(row.article_url || row.url || row.link || '');
     const link = canonicalizeStoryUrl(rawLink);
-    const publisher = decodeHtmlEntities(row.source_name || row.source || '').trim() || inferPublisherFromUrl(link);
+    const publisher = decodeHtmlEntities(cleanSheetField(row.source_name || row.source || '')).trim() || inferPublisherFromUrl(link) || (videoUrl ? 'EnrootOne Desk' : '');
 
     const paragraphs = fullArticle
       .split(/\n+/)
       .map(p => p.replace(/[ \t]+/g, ' ').trim())
       .filter(p => p.length >= 30)
       .slice(0, 12);
-    if (!paragraphs.length) paragraphs.push(fullArticle);
+    if (!paragraphs.length && fullArticle) paragraphs.push(fullArticle);
 
-    const rawImages = String(row.image_url || row.images || '')
+    const rawImages = cleanSheetField(row.image_url || row.images || '')
       .split(/[\r\n,]+/)
       .map(s => s.trim())
       .filter(u => u && !/^auto$/i.test(u) && isValidArticleImage(u));
 
-    const customCaption = decodeHtmlEntities(row.post_description || row.description || '').replace(/https?:\/\/\S+/gi, '').trim();
-    const customHashtags = parseHashtagList(row.hashtags || '');
+    const customHashtags = parseHashtagList(cleanSheetField(row.hashtags || ''));
 
     out.push({
-      id: hashString(link || title),
+      id: hashString((videoUrl ? `video::${videoUrl}::` : '') + (link || title)),
       title,
       link: link || `sheet://row-${rowNum || hashString(title)}`,
       publisher,
@@ -430,6 +496,7 @@ export function sheetRowsToStories(rows = [], { sinceRow = 1, hasExactRowNumber 
       imageUrl: rawImages[0] || '',
       secondaryImageUrl: rawImages[1] || '',
       imageCandidates: rawImages,
+      videoUrl,
       customCaption,
       customHashtags,
       sheetRow: rowNum,
@@ -635,8 +702,41 @@ export async function generateOpenAiImage(story, opts = {}) {
 export async function resolveStoryMediaNode(story, opts = {}) {
   const verifyVisualFn = typeof opts.verifyVisualFn === 'function' ? opts.verifyVisualFn : null;
   const allowStockFallback = Boolean(opts.allowStockFallback);
-  const allowAiImage = opts.allowAiImage !== false;
+  const allowAiImage = opts.allowAiImage !== false && !story?.videoUrl;
+  const allowVideoPoster = opts.allowVideoPoster !== false;
   const verificationLog = [];
+
+  // Stage 0 (Incident Video Poster Mode): When story has video_url (e.g. Cloudinary), check real image_url or extracted video snapshot first ($0 OpenAI cost)
+  if (story?.videoUrl && allowVideoPoster) {
+    const posterFromVideo = extractCloudinaryPosterUrl(story.videoUrl);
+    const posterCandidates = [
+      ...new Set([
+        ...(Array.isArray(story.imageCandidates) ? story.imageCandidates : []),
+        story.imageUrl,
+        posterFromVideo
+      ].filter(u => isValidArticleImage(u)))
+    ];
+    for (const url of posterCandidates) {
+      const isFrame = url === posterFromVideo && !story.imageUrl;
+      const res = await verifyMediaCandidate(url, {
+        credit: isFrame ? `Video frame (${story.publisher || 'EnrootOne'})` : `News photo (${story.publisher || 'Publisher'})`,
+        sourceKind: isFrame ? 'video_poster_frame' : 'news_image',
+        verifyVisualFn,
+        strictOwnFallback: false
+      });
+      if (res.ok) {
+        verificationLog.push(`Incident ${isFrame ? 'Cloudinary video frame' : 'Excel photo'} OK: ${url.slice(0, 72)}`);
+        return {
+          imageUrl: res.dataUrl,
+          secondaryImageUrl: '',
+          sourceKind: res.sourceKind,
+          credit: res.credit,
+          verificationLog
+        };
+      }
+      verificationLog.push(`Incident poster REJECTED (${res.reason}): ${url.slice(0, 72)}`);
+    }
+  }
 
   // Stage 1 (Top Priority): Script-driven OpenAI image generation (when OPENAI_API_KEY or generateAiImageFn is active)
   if (allowAiImage && (typeof opts.generateAiImageFn === 'function' || String(opts.openaiApiKey || process.env.OPENAI_API_KEY || '').trim())) {
@@ -822,10 +922,6 @@ export function filterFreshCandidates(rawItems, {
   maxAgeHours = 36
 } = {}) {
   const sorted = [...rawItems].sort(comparePublishedDesc);
-  const priorTitles = [
-    ...recentPublished.map(p => p?.title),
-    ...pendingItems.map(p => p?.story?.title || p?.cardData?.headline)
-  ].filter(Boolean);
   const ageCutoff = maxAgeHours > 0 ? (Date.now() - maxAgeHours * 3600 * 1000) : 0;
 
     const seenPublishers = new Map();
@@ -837,9 +933,21 @@ export function filterFreshCandidates(rawItems, {
         const pubMs = Date.parse(item.publishedAt);
         if (Number.isFinite(pubMs) && pubMs < ageCutoff) continue;
       }
-      if (priorTitles.some(t => isSimilarTitle(t, item.title))) continue;
 
-      const dup = unique.find(u => isSimilarTitle(u.title, item.title));
+      const itemIsVideo = Boolean(item.videoUrl);
+      const priorMatched = recentPublished.some(p => {
+        if (!p?.title) return false;
+        const priorIsVideo = Boolean(p.isIncidentVideo || p.mediaSource === 'cloudinary_video');
+        if (itemIsVideo !== priorIsVideo) return false;
+        return isSimilarTitle(p.title, item.title);
+      }) || pendingItems.some(p => {
+        const priorIsVideo = Boolean(p?.story?.videoUrl);
+        if (itemIsVideo !== priorIsVideo) return false;
+        return isSimilarTitle(p?.story?.title || p?.cardData?.headline, item.title);
+      });
+      if (priorMatched) continue;
+
+      const dup = unique.find(u => Boolean(u.videoUrl) === itemIsVideo && isSimilarTitle(u.title, item.title));
       if (dup) {
         const pubSet = seenPublishers.get(dup.id);
         if (pubSet && item.publisher && !pubSet.has(item.publisher)) {

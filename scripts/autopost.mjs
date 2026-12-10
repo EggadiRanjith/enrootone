@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   collectUnseenStories,
+  downloadIncidentVideo,
   enrichStoryFromArticlePage,
   loadChannelConfig,
   loadState,
@@ -303,6 +304,7 @@ async function publishItemWithChecks({
         presetId: item.preset.id,
         mode,
         slides: files.length,
+        isIncidentVideo: mode === 'video' && Boolean(item.story?.videoUrl),
         aiUsed: item.media?.sourceKind === 'ai_openai' || Boolean(item.aiUsed),
         mediaSource: item.media?.sourceKind || (item.cardData?.imageUrl ? 'news_image' : 'backdrop_only'),
         mediaCredit: item.cardData?.imageCredit || '',
@@ -487,11 +489,24 @@ async function run() {
 
       try {
         console.log(`\n[${channel.id} cand ${idx + 1}/${candidatePool.length}] Checking [${rawStory.id}] ${rawStory.title}`);
+        // Skip Carousel safely whenever row provides a Cloudinary video_url (handled exclusively by video workflow)
+        if (postMode === 'carousel' && rawStory.videoUrl) {
+          console.log(`  SKIPPED [${rawStory.id}]: video_url provided — Carousel skipped safely so video workflow handles it.`);
+          if (!flags.dryRun) {
+            state.seen[rawStory.id] = Date.now();
+            advanceSheetCursor(state, rawStory);
+            await saveState(statePath, state);
+            await notifySheetStatus(rawStory, 'SKIPPED', statusField);
+          }
+          continue;
+        }
+
         const preChars = (rawStory.rssParagraphs || []).join(' ').trim().length || (rawStory.snippet || '').trim().length;
-        const needTextEnrich = rawStory.sourceType !== 'sheet_curator' || preChars < 420;
+        const needTextEnrich = rawStory.sourceType !== 'sheet_curator' || (!rawStory.videoUrl && preChars < 420);
         const story = needTextEnrich ? await enrichStoryFromArticlePage(rawStory) : rawStory;
         const rawSourceChars = (story.rssParagraphs || []).join(' ').trim().length || (story.snippet || '').trim().length;
-        if (rawSourceChars < 420) {
+        const allowMinimalVideoText = postMode === 'video' && Boolean(story.videoUrl);
+        if (!allowMinimalVideoText && rawSourceChars < 420) {
           console.log(`  SKIPPED [${story.id}]: Insufficient full-article content (${rawSourceChars} chars < 420 min). Trying next story.`);
           state.blocked.unshift({
             id: story.id,
@@ -513,14 +528,35 @@ async function run() {
         const verifyVisualFn = batchRenderer && c.rejectWhitePoster !== false
           ? (url, vOpts) => batchRenderer.inspectImageSuitability(url, vOpts)
           : null;
-        const media = await resolveStoryMediaNode(story, {
-          allowAiImage: c.aiImagePrimary !== false,
-          aiImageModel: c.aiImageModel || 'gpt-image-2.5-flare',
-          aiImageQuality: c.aiImageQuality || 'low',
-          aiImageSize: c.aiImageSize || '1024x1024',
-          allowStockFallback,
-          verifyVisualFn
-        });
+        let incidentVideoPath = '';
+        let media = null;
+        if (postMode === 'video' && story.videoUrl && !flags.skipRender) {
+          const downloaded = await downloadIncidentVideo(story.videoUrl, storyDir);
+          if (downloaded?.filePath) {
+            incidentVideoPath = downloaded.filePath;
+            media = {
+              imageUrl: '',
+              secondaryImageUrl: '',
+              sourceKind: 'cloudinary_video',
+              credit: `Video: ${story.publisher || 'Eyewitness'}`,
+              verificationLog: [`Cloudinary video READY (${Math.round(downloaded.bytes / 1024)} KB): ${downloaded.urlUsed.slice(0, 72)}`]
+            };
+          } else {
+            console.warn(`  Incident video download failed (${story.videoUrl.slice(0, 72)}) — falling back to normal media pipeline.`);
+          }
+        }
+
+        if (!media) {
+          media = await resolveStoryMediaNode(story, {
+            allowAiImage: c.aiImagePrimary !== false,
+            aiImageModel: c.aiImageModel || 'gpt-image-2.5-flare',
+            aiImageQuality: c.aiImageQuality || 'low',
+            aiImageSize: c.aiImageSize || '1024x1024',
+            allowVideoPoster: postMode === 'carousel',
+            allowStockFallback,
+            verifyVisualFn
+          });
+        }
         for (const auditLine of media.verificationLog || []) {
           console.log(`  Media Gate: ${auditLine}`);
         }
@@ -528,8 +564,10 @@ async function run() {
         const polished = await polishStoryWithSafeAI(story, media, REPO_ROOT, channel);
         console.log(`  Template: ${polished.preset.id} (${polished.preset.name}) | Tone: ${polished.toneMode} | Mode: Direct Sheet (0 API calls)`);
 
-        // Reject thin covers before rendering PNGs or attempting publication.
-        const coverGate = assessCoverInfo(polished.cardData);
+        // Reject thin covers on text/carousel/card runs; incident video clips with minimal text bypass text minimums cleanly.
+        const coverGate = (postMode === 'video' && Boolean(story.videoUrl))
+          ? { passed: true, reasons: [] }
+          : assessCoverInfo(polished.cardData);
         if (!coverGate.passed) {
           console.error(`  GATEKEEPER SKIPPED [${story.id}]: ${coverGate.reasons.join(' | ')}`);
           state.blocked.unshift({
@@ -554,7 +592,8 @@ async function run() {
               presetId: polished.preset.id,
               cardData: polished.cardData,
               outDir: storyDir,
-              durationFrames: videoFrames
+              durationFrames: videoFrames,
+              incidentVideoPath
             });
             console.log(`  Rendered ${files[0]?.durationSeconds || 3.1}s MP4 video -> ${files[0]?.filePath}`);
           } else if (batchRenderer) {

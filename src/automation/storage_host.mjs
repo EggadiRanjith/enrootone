@@ -73,7 +73,7 @@ export async function uploadTempVideoToCloudinary(file, folderTag = 'enrootone_t
   const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/video/upload`, {
     method: 'POST',
     body: form,
-    signal: AbortSignal.timeout(45000)
+    signal: AbortSignal.timeout(120000)
   });
   const data = await res.json();
   if (!res.ok || !data.secure_url) {

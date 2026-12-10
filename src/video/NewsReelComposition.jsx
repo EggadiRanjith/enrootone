@@ -1,5 +1,5 @@
 import React from 'react';
-import { AbsoluteFill, Img } from 'remotion';
+import { AbsoluteFill, Img, OffthreadVideo, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 
 const SAFE_L = 80;
 const SAFE_R = 80;
@@ -135,8 +135,15 @@ export const NewsReelComposition = ({
   imageUrl = '',
   imageWidth = 0,
   imageHeight = 0,
+  incidentVideoUrl = '',
+  videoWidth = 0,
+  videoHeight = 0,
+  hasIncidentAudio = true,
   style = {}
 }) => {
+  const frame = useCurrentFrame();
+  const { fps, durationInFrames } = useVideoConfig();
+
   const emotionTheme = resolveEmotionPalette(`${kicker} ${headline} ${summary} ${fullBody}`, style);
   const accent = emotionTheme.accent;
   const accentInk = emotionTheme.accentInk;
@@ -147,18 +154,83 @@ export const NewsReelComposition = ({
   const borderCol = emotionTheme.line;
   const useSerif = emotionTheme.font === 'serif';
 
-  const hasPhoto = Boolean(imageUrl && String(imageUrl).trim());
-  const ratio = (imageWidth > 0 && imageHeight > 0) ? (imageWidth / imageHeight) : 1.5;
+  const hasVideo = Boolean(incidentVideoUrl && String(incidentVideoUrl).trim());
+  const hasPhoto = hasVideo || Boolean(imageUrl && String(imageUrl).trim());
+  const mediaW = hasVideo ? videoWidth : imageWidth;
+  const mediaH = hasVideo ? videoHeight : imageHeight;
+  const ratio = (mediaW > 0 && mediaH > 0) ? (mediaW / mediaH) : 1.5;
   const isPortraitOrSquare = hasPhoto && ratio < 1.15;
   const photoMode = !hasPhoto ? 'none' : (isPortraitOrSquare ? 'portrait' : 'landscape');
 
-  // Dynamic photo box sizing based on true image aspect ratio (zero squishing/side-bars/head-cuts!)
+  // Subtle broadcast motion graphics ONLY when incidentVideoUrl plays (static 3.1s reels stay seamless loop)
+  const enterProgress = hasVideo
+    ? spring({ frame, fps, config: { damping: 18, stiffness: 120 } })
+    : 1;
+  const cardSlideY = hasVideo ? interpolate(enterProgress, [0, 1], [18, 0]) : 0;
+  const cardOpacity = hasVideo ? interpolate(enterProgress, [0, 1], [0.25, 1]) : 1;
+  const livePulse = hasVideo ? (0.4 + 0.6 * (0.5 + 0.5 * Math.sin((frame / Math.max(1, fps)) * Math.PI * 2.5))) : 1;
+  const playbackProgressPct = hasVideo
+    ? Math.min(100, Math.max(0, (frame / Math.max(1, durationInFrames - 1)) * 100))
+    : 100;
+
+  const renderVisualMedia = (objPos = 'center 22%') => (
+    hasVideo ? (
+      <div style={{ position: 'relative', width: '100%', height: '100%' }}>
+        <OffthreadVideo
+          src={incidentVideoUrl}
+          volume={hasIncidentAudio ? 1 : 0}
+          muted={!hasIncidentAudio}
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 14,
+            left: 14,
+            display: 'flex',
+            alignItems: 'center',
+            gap: 8,
+            backgroundColor: 'rgba(15, 23, 42, 0.78)',
+            color: '#ffffff',
+            padding: '6px 14px',
+            borderRadius: 999,
+            fontSize: 14,
+            fontWeight: 800,
+            letterSpacing: '0.06em'
+          }}
+        >
+          <span
+            style={{
+              width: 9,
+              height: 9,
+              borderRadius: '50%',
+              backgroundColor: '#ef4444',
+              opacity: livePulse
+            }}
+          />
+          <span>VIDEO</span>
+        </div>
+      </div>
+    ) : (
+      <Img
+        src={imageUrl}
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          objectPosition: objPos
+        }}
+      />
+    )
+  );
+
+  // Dynamic media box sizing across every resolution (360p..4K) and aspect (21:9, 16:9, 1:1, 4:5, 9:16)
   const landscapeBoxH = hasPhoto && !isPortraitOrSquare
-    ? Math.max(410, Math.min(540, Math.round(CONTENT_W / Math.max(1.25, Math.min(2.25, ratio)))))
+    ? Math.max(400, Math.min(580, Math.round(CONTENT_W / Math.max(1.25, Math.min(2.3, ratio)))))
     : 0;
-  const portraitBoxW = isPortraitOrSquare ? (ratio < 0.82 ? 360 : 410) : 0;
+  const portraitBoxW = isPortraitOrSquare ? (ratio < 0.72 ? 316 : (ratio < 0.88 ? 360 : 410)) : 0;
   const portraitBoxH = isPortraitOrSquare
-    ? Math.max(380, Math.min(500, Math.round(portraitBoxW / Math.max(0.62, ratio))))
+    ? Math.max(380, Math.min(565, Math.round(portraitBoxW / Math.max(0.55, ratio))))
     : 0;
 
   const textFont = useSerif
@@ -175,9 +247,26 @@ export const NewsReelComposition = ({
       dedupedParas.push(p);
     }
   }
+  const cleanCombinedBody = dedupedParas.join(' ').trim();
+  const hasReadingText = !hasVideo || (
+    Boolean(cleanCombinedBody)
+    && cleanCombinedBody !== headline.trim()
+    && cleanCombinedBody.length >= 45
+  );
   const leadPara = dedupedParas[0] || summary || headline;
   const restParas = dedupedParas.slice(1);
   const combinedLen = leadPara.length + restParas.join(' ').length;
+
+  // When a Cloudinary incident video has tiny/no description, center the frame & give the player generous size
+  const effectiveLandscapeH = (hasVideo && !hasReadingText && !isPortraitOrSquare)
+    ? Math.max(540, Math.min(820, Math.round(CONTENT_W / Math.max(1.15, Math.min(2.1, ratio)))))
+    : landscapeBoxH;
+  const effectivePortraitW = (hasVideo && !hasReadingText && isPortraitOrSquare)
+    ? (ratio < 0.72 ? 430 : 480)
+    : portraitBoxW;
+  const effectivePortraitH = (hasVideo && !hasReadingText && isPortraitOrSquare)
+    ? Math.max(480, Math.min(760, Math.round(effectivePortraitW / Math.max(0.55, ratio))))
+    : portraitBoxH;
 
   const { headSize, leadSize, bodySize } = computeSizes({
     headlineLen: headline.length,
@@ -377,16 +466,30 @@ export const NewsReelComposition = ({
                 </div>
                 <div
                   style={{
-                    backgroundColor: 'rgba(20,24,20,0.065)',
-                    color: '#141619',
+                    backgroundColor: hasVideo ? accent : 'rgba(20,24,20,0.065)',
+                    color: hasVideo ? accentInk : '#141619',
                     padding: '7px 17px',
                     borderRadius: 999,
                     fontSize: 14,
                     fontWeight: 700,
-                    letterSpacing: '0.06em'
+                    letterSpacing: '0.06em',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 8
                   }}
                 >
-                  {emotionTheme.badgeText}
+                  {hasVideo ? (
+                    <span
+                      style={{
+                        width: 8,
+                        height: 8,
+                        borderRadius: '50%',
+                        backgroundColor: '#ffffff',
+                        opacity: livePulse
+                      }}
+                    />
+                  ) : null}
+                  <span>{hasVideo ? 'WATCH REPORT' : emotionTheme.badgeText}</span>
                 </div>
               </div>
 
@@ -427,8 +530,8 @@ export const NewsReelComposition = ({
 
                   <div
                     style={{
-                      width: portraitBoxW,
-                      height: portraitBoxH,
+                      width: effectivePortraitW,
+                      height: effectivePortraitH,
                       borderRadius: 18,
                       overflow: 'hidden',
                       border: `1.5px solid ${borderCol}`,
@@ -437,20 +540,12 @@ export const NewsReelComposition = ({
                       boxShadow: '0 10px 26px rgba(15, 20, 30, 0.08)'
                     }}
                   >
-                    <Img
-                      src={imageUrl}
-                      style={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'cover',
-                        objectPosition: 'center 20%'
-                      }}
-                    />
+                    {renderVisualMedia('center 20%')}
                   </div>
                 </div>
               ) : (
-                /* 2B. LANDSCAPE PHOTO -> Open Kicker + Headline + full-aspect photo */
-                <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
+                /* 2B. LANDSCAPE PHOTO / VIDEO -> Open Kicker + Headline + full-aspect slot */
+                <div style={{ display: 'flex', flexDirection: 'column', gap: hasReadingText ? 20 : 28, marginTop: hasReadingText ? 0 : 'auto', marginBottom: hasReadingText ? 0 : 'auto' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
                     <div style={{ width: 64, height: 6, backgroundColor: accent, borderRadius: 3 }} />
                     <span
@@ -473,10 +568,12 @@ export const NewsReelComposition = ({
                     style={{
                       margin: 0,
                       fontFamily: textFont,
-                      fontSize: headSize,
+                      fontSize: hasReadingText ? headSize : Math.min(62, headSize + 6),
                       lineHeight: 1.22,
                       fontWeight: 800,
-                      color: ink
+                      color: ink,
+                      opacity: cardOpacity,
+                      transform: `translateY(${Math.round(cardSlideY * 0.6)}px)`
                     }}
                   >
                     {headline}
@@ -485,43 +582,39 @@ export const NewsReelComposition = ({
                   <div
                     style={{
                       width: '100%',
-                      height: landscapeBoxH,
+                      height: effectiveLandscapeH,
                       borderRadius: 18,
                       overflow: 'hidden',
                       border: `1.5px solid ${borderCol}`,
-                      backgroundColor: surface,
+                      backgroundColor: '#0f172a',
                       marginTop: 6,
                       boxShadow: '0 10px 26px rgba(15, 20, 30, 0.08)'
                     }}
                   >
-                    <Img
-                      src={imageUrl}
-                      style={{
-                        width: '100%',
-                        height: '100%',
-                        objectFit: 'cover',
-                        objectPosition: 'center 22%'
-                      }}
-                    />
+                    {renderVisualMedia('center 22%')}
                   </div>
                 </div>
               )}
             </div>
 
-            {/* 3. Open Full-Story Reading Block */}
-            <div
-              style={{
-                backgroundColor: surface,
-                border: `1.5px solid ${borderCol}`,
-                borderRadius: 20,
-                padding: '32px 36px',
-                boxShadow: '0 8px 24px rgba(15, 20, 30, 0.04)',
-                marginTop: 22,
-                marginBottom: 'auto'
-              }}
-            >
-              {renderReadingBody(false)}
-            </div>
+            {/* 3. Open Full-Story Reading Block (hidden cleanly on video clips with tiny/no body) */}
+            {hasReadingText ? (
+              <div
+                style={{
+                  backgroundColor: surface,
+                  border: `1.5px solid ${borderCol}`,
+                  borderRadius: 20,
+                  padding: '32px 36px',
+                  boxShadow: '0 8px 24px rgba(15, 20, 30, 0.04)',
+                  marginTop: 22,
+                  marginBottom: 'auto',
+                  opacity: cardOpacity,
+                  transform: `translateY(${Math.round(cardSlideY)}px)`
+                }}
+              >
+                {renderReadingBody(false)}
+              </div>
+            ) : <div style={{ flex: 1 }} />}
           </>
         )}
       </div>
@@ -550,8 +643,19 @@ export const NewsReelComposition = ({
         ) : null}
       </div>
 
-      {/* Static bottom editorial bar */}
-      <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 8, backgroundColor: accent, zIndex: 20 }} />
+      {/* Static bottom editorial bar (progress bar when incident video plays) */}
+      <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 8, backgroundColor: borderCol, zIndex: 19 }} />
+      <div
+        style={{
+          position: 'absolute',
+          bottom: 0,
+          left: 0,
+          width: `${playbackProgressPct}%`,
+          height: 8,
+          backgroundColor: accent,
+          zIndex: 20
+        }}
+      />
     </AbsoluteFill>
   );
 };

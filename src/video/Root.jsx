@@ -19,6 +19,10 @@ export const RemotionRoot = () => {
         fullBody: 'జిల్లాల వారీగా ఏర్పాటు చేసే ఆవిష్కరణ కేంద్రాలు స్థానిక సమస్యలకు పరిష్కారాలను అభివృద్ధి చేయడానికి విద్యార్థులు, మహిళలు మరియు చిన్న సంస్థలకు మార్గదర్శకత్వాన్ని అందిస్తాయి.\n\nఈ కార్యక్రమం ద్వారా సాంకేతిక సహాయం, ప్రాజెక్టు రూపకల్పన, నిధుల మార్గదర్శకత్వం అందించనున్నారు.',
         source: 'EnrootOne Desk',
         imageUrl: '',
+        incidentVideoUrl: '',
+        videoWidth: 0,
+        videoHeight: 0,
+        hasIncidentAudio: true,
         style: {
           bg: '#faf7f0',
           surface: '#ffffff',

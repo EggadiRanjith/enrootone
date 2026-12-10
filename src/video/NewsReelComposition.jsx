@@ -1,6 +1,37 @@
-import React from 'react';
-import { AbsoluteFill, Img, OffthreadVideo, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import React, { useEffect, useState } from 'react';
+import { AbsoluteFill, Img, OffthreadVideo, continueRender, delayRender, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
 import { fitCompactHook, resolveVideoShowcaseMode } from './layout_policy.mjs';
+
+const GOOGLE_FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@600;700;800&family=Hind+Guntur:wght@400;500;600;700&family=Inter:wght@600;700;800&family=Mandali&family=Newsreader:wght@600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+let fontsLoadPromise = null;
+
+function ensureTeluguFontsLoaded() {
+  if (typeof document === 'undefined') return Promise.resolve();
+  if (!document.querySelector('link[data-enrootone-fonts="1"]')) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = GOOGLE_FONTS_HREF;
+    link.setAttribute('data-enrootone-fonts', '1');
+    document.head?.appendChild(link);
+  }
+  if (!fontsLoadPromise) {
+    fontsLoadPromise = (async () => {
+      if (document.fonts?.ready) await document.fonts.ready;
+      if (document.fonts?.load) {
+        await Promise.allSettled([
+          document.fonts.load('800 48px "Anek Telugu"'),
+          document.fonts.load('600 48px "Hind Guntur"'),
+          document.fonts.load('700 48px "Hind Guntur"'),
+          document.fonts.load('400 48px "Mandali"'),
+          document.fonts.load('700 48px "Inter"'),
+          document.fonts.load('700 48px "Newsreader"'),
+          document.fonts.load('600 48px "Noto Sans Telugu"')
+        ]);
+      }
+    })();
+  }
+  return fontsLoadPromise;
+}
 
 const SAFE_L = 80;
 const SAFE_R = 80;
@@ -191,6 +222,26 @@ export const NewsReelComposition = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
+  const [fontHandle] = useState(() => (typeof window !== 'undefined' ? delayRender('Waiting for Telugu webfonts') : null));
+
+  useEffect(() => {
+    if (fontHandle === null) return undefined;
+    let settled = false;
+    const finish = () => {
+      if (settled) return;
+      settled = true;
+      continueRender(fontHandle);
+    };
+    const timer = setTimeout(finish, 8000);
+    ensureTeluguFontsLoaded().finally(() => {
+      clearTimeout(timer);
+      finish();
+    });
+    return () => {
+      clearTimeout(timer);
+      finish();
+    };
+  }, [fontHandle]);
 
   const emotionTheme = resolveEmotionPalette(`${kicker} ${headline} ${summary} ${fullBody}`, style);
   const accent = emotionTheme.accent;
@@ -411,8 +462,6 @@ export const NewsReelComposition = ({
         flexDirection: 'column'
       }}
     >
-      <style>{`@import url('https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@600;700;800&family=Hind+Guntur:wght@400;500;600;700&family=Inter:wght@600;700;800&family=Mandali&family=Newsreader:wght@600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');`}</style>
-
       {/* Soft static editorial wash & wide architectural grid */}
       <div
         style={{

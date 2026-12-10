@@ -7,7 +7,7 @@ import vm from 'node:vm';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { bundle } from '@remotion/bundler';
-import { renderMedia, selectComposition } from '@remotion/renderer';
+import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
 import { getImageDimensions } from './collect.mjs';
 
 const execFileAsync = promisify(execFile);
@@ -37,6 +37,33 @@ async function findCompositorBinary(repoRoot, exeName) {
     } catch (_) {}
   }
   return exeName;
+}
+
+async function encodeStillImageToLoopMp4({ stillPngPath, outMp4Path, durationSeconds, fps, repoRoot }) {
+  const ffmpeg = await findCompositorBinary(repoRoot, 'ffmpeg');
+  await execFileAsync(ffmpeg, [
+    '-y',
+    '-loop', '1',
+    '-framerate', String(fps),
+    '-i', stillPngPath,
+    '-f', 'lavfi',
+    '-i', 'anullsrc=channel_layout=stereo:sample_rate=44100',
+    '-t', durationSeconds.toFixed(2),
+    '-r', String(fps),
+    '-c:v', 'libx264',
+    '-tune', 'stillimage',
+    '-preset', 'medium',
+    '-crf', '18',
+    '-pix_fmt', 'yuv420p',
+    '-g', String(fps),
+    '-keyint_min', String(fps),
+    '-sc_threshold', '0',
+    '-c:a', 'aac',
+    '-b:a', '128k',
+    '-shortest',
+    '-movflags', '+faststart',
+    outMp4Path
+  ], { timeout: 45000 });
 }
 
 async function normalizeIncidentVideoToCfr(rawPath, outDir, repoRoot) {
@@ -289,19 +316,50 @@ export async function createVideoRenderer(repoRoot) {
       const fileName = 'clip.mp4';
       const filePath = path.join(outDir, fileName);
 
-      await renderMedia({
-        composition: compositionWithFrames,
-        serveUrl,
-        codec: 'h264',
-        audioCodec: 'aac',
-        pixelFormat: 'yuv420p',
-        enforceAudioTrack: true,
-        muted: false,
-        crf: 22,
-        outputLocation: filePath,
-        inputProps,
-        ...(browserExecutable ? { browserExecutable } : {})
-      });
+      // For static 3.1s news cards (no incident video), render Frame 0 once and loop bit-for-bit via ffmpeg -tune stillimage
+      // so there is zero font/subpixel flicker across frames or across Instagram/Facebook loop boundaries.
+      let encodedFromStill = false;
+      if (!incidentVideoUrl) {
+        const stillPath = path.join(outDir, 'still-frame0.png');
+        try {
+          await renderStill({
+            composition: compositionWithFrames,
+            serveUrl,
+            output: stillPath,
+            inputProps,
+            frame: 0,
+            ...(browserExecutable ? { browserExecutable } : {})
+          });
+          await encodeStillImageToLoopMp4({
+            stillPngPath: stillPath,
+            outMp4Path: filePath,
+            durationSeconds: targetFrames / targetFps,
+            fps: targetFps,
+            repoRoot
+          });
+          encodedFromStill = true;
+        } catch (_) {
+          encodedFromStill = false;
+        } finally {
+          await fs.rm(stillPath, { force: true }).catch(() => {});
+        }
+      }
+
+      if (!encodedFromStill) {
+        await renderMedia({
+          composition: compositionWithFrames,
+          serveUrl,
+          codec: 'h264',
+          audioCodec: 'aac',
+          pixelFormat: 'yuv420p',
+          enforceAudioTrack: true,
+          muted: false,
+          crf: 22,
+          outputLocation: filePath,
+          inputProps,
+          ...(browserExecutable ? { browserExecutable } : {})
+        });
+      }
 
       const buffer = await fs.readFile(filePath);
       return [{

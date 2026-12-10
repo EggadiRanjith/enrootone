@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 64,
+  "lastSheetRow": 65,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -77,9 +77,30 @@
     "s_f82721c4": 1796915823458,
     "s_8ee46940": 1796923034620,
     "s_3b2a7a4b": 1796923085424,
-    "s_53556ff1": 1796923103367
+    "s_53556ff1": 1796923103367,
+    "s_f10bf749": 1796926754998
   },
   "published": [
+    {
+      "id": "s_f10bf749",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "తిరుమల వైకుంఠ ద్వార దర్శనాలు: 8.34 లక్షల మందికి ఛాన్స్.. 22 నుంచి టోకెన్ లేకుండానే!",
+      "link": "https://www.10tv.in/telugu-news/andhra-pradesh/tirumala-vaikunta-dwaram-darshan-arrangements-december-20-to-29-sn-1168466.html",
+      "presetId": "post-003",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125542201489140",
+      "instagramId": "18296724037288710",
+      "at": 1796926754998
+    },
     {
       "id": "s_3b2a7a4b",
       "channelId": "ts-ap",

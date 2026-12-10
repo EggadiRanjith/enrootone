@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 52,
+  "lastSheetRow": 53,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -16,9 +16,31 @@
     "s_26111d4": 1796884055852,
     "s_ef117230": 1796887645971,
     "s_58db4889": 1796891230611,
-    "s_bf4589a2": 1796894835109
+    "s_bf4589a2": 1796894835109,
+    "s_4aa84f78": 1796898436465
   },
   "published": [
+    {
+      "id": "s_4aa84f78",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీలో 18 ప్రభుత్వ ఆసుపత్రుల్లో 50% తగ్గింపుతో మందులు, రూ.22,500కే గుండె స్టంట్",
+      "link": "https://tv9telugu.com/andhra-pradesh/andhra-pradesh-to-set-up-amrit-pharmacies-in-government-teaching-hospitals-1977397.html",
+      "presetId": "post-005",
+      "mode": "video",
+      "slides": 1,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "youtubeId": "xX632a6RHes",
+      "youtubeUrl": "https://youtube.com/shorts/xX632a6RHes",
+      "facebookId": "1020480357792381",
+      "instagramId": "18028246649928651",
+      "at": 1796898436465
+    },
     {
       "id": "s_bf4589a2",
       "channelId": "ts-ap",

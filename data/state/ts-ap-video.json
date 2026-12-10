@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 75,
+  "lastSheetRow": 77,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -34,9 +34,32 @@
     "s_5c44fe15": 1796930959241,
     "s_233c70cf": 1796934812273,
     "s_9726413f": 1796935009715,
-    "s_36343b65": 1796938174598
+    "s_36343b65": 1796938174598,
+    "s_c311a803": 1796941704330
   },
   "published": [
+    {
+      "id": "s_c311a803",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "కల్లు దుకాణాలు మూసేస్తారా? నిపా భయంతో నల్గొండ గౌడుల ఆందోళన.. రూ.35 వేల సాయం డిమాండ్!",
+      "link": "sheet://row-77",
+      "presetId": "post-009",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (4854 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796929424/enrootone/"
+      ],
+      "youtubeId": "vZtNeSN2m84",
+      "youtubeUrl": "https://youtube.com/shorts/vZtNeSN2m84",
+      "facebookId": "1506632991399334",
+      "instagramId": "18447355609183143",
+      "at": 1796941704330
+    },
     {
       "id": "s_36343b65",
       "channelId": "ts-ap",

@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 57,
+  "lastSheetRow": 59,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -21,9 +21,55 @@
     "s_ec028b20": 1796905639239,
     "s_e2444038": 1796905710252,
     "s_8beddf5d": 1796905880406,
-    "s_4db8324f": 1796909222573
+    "s_4db8324f": 1796909222573,
+    "s_693ad1b7": 1796912839707,
+    "s_9462313f": 1796912928954
   },
   "published": [
+    {
+      "id": "s_9462313f",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "తల్లి పుట్టిల్లు విశాఖలో రోహిత్ శర్మకు ఘన స్వాగతం: ఎయిర్‌పోర్టులో అభిమానుల జాతర!",
+      "link": "sheet://row-59",
+      "presetId": "post-013",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (5543 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796907731/enrootone/"
+      ],
+      "youtubeId": "8-8TzJyceJ4",
+      "youtubeUrl": "https://youtube.com/shorts/8-8TzJyceJ4",
+      "facebookId": "1626687175428789",
+      "instagramId": "18172064032469567",
+      "at": 1796912928954
+    },
+    {
+      "id": "s_693ad1b7",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీలో 5 కోట్ల మందికి సంజీవని హెల్త్ కార్డు: ఒక్క క్లిక్‌తో పూర్తి హెల్త్ హిస్టరీ!",
+      "link": "https://tv9telugu.com/andhra-pradesh/ap-govt-to-launch-sanjeevani-project-digital-health-cards-ai-healthcare-and-telemedicine-services-explained-1977204.html",
+      "presetId": "post-004",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "youtubeId": "LtEYfVr4XGI",
+      "youtubeUrl": "https://youtube.com/shorts/LtEYfVr4XGI",
+      "facebookId": "1983220802656181",
+      "instagramId": "18121260536027926",
+      "at": 1796912839707
+    },
     {
       "id": "s_4db8324f",
       "channelId": "ts-ap",

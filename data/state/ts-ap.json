@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 61,
+  "lastSheetRow": 64,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -74,9 +74,52 @@
     "s_693ad1b7": 1796912223610,
     "s_9462313f": 1796912241609,
     "s_5fdb9ddf": 1796915805048,
-    "s_f82721c4": 1796915823458
+    "s_f82721c4": 1796915823458,
+    "s_8ee46940": 1796923034620,
+    "s_3b2a7a4b": 1796923085424,
+    "s_53556ff1": 1796923103367
   },
   "published": [
+    {
+      "id": "s_3b2a7a4b",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "తిరుమల అలిపిరిలో 1.5 టన్నుల కల్తీ పసుపు, కుంకుమ సీజ్; భక్తులకు టీటీడీ కీలక హెచ్చరిక",
+      "link": "https://tv9telugu.com/andhra-pradesh/adulterated-turmeric-and-kumkum-seized-at-tirumala-alipiri-1-5-tonnes-of-products-confiscated-1977660.html",
+      "presetId": "post-012",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125530507489140",
+      "instagramId": "18150022573595591",
+      "at": 1796923085424
+    },
+    {
+      "id": "s_8ee46940",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణకు రూ.9.70 లక్షల కోట్ల పెట్టుబడుల వెల్లువ: 304 ఒప్పందాలతో 3 లక్షల ఉద్యోగాలు",
+      "link": "https://tv9telugu.com/telangana/hyderabad/invest-telangana-global-summit-2026-304-mous-worth-rs-9-7-lakh-crore-signed-1977181.html",
+      "presetId": "post-003",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125529991489140",
+      "instagramId": "18062880617567864",
+      "at": 1796923034620
+    },
     {
       "id": "s_5fdb9ddf",
       "channelId": "ts-ap",

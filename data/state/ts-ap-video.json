@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 43,
+  "lastSheetRow": 44,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -7,9 +7,31 @@
     "s_232b6b95": 1796851653260,
     "s_727ed634": 1796855240505,
     "s_ce20319f": 1796862458260,
-    "s_3212d6f": 1796862528406
+    "s_3212d6f": 1796862528406,
+    "s_a6b74dee": 1796866067293
   },
   "published": [
+    {
+      "id": "s_a6b74dee",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణ ఉద్యమకారులకు గుడ్ న్యూస్: వారంలో గుర్తింపు కోసం ప్రత్యేక ప్రభుత్వ వెబ్‌సైట్",
+      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126224783",
+      "presetId": "post-004",
+      "mode": "video",
+      "slides": 1,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "youtubeId": "VokskgSaOek",
+      "youtubeUrl": "https://youtube.com/shorts/VokskgSaOek",
+      "facebookId": "1901682174599194",
+      "instagramId": "18028384703715463",
+      "at": 1796866067293
+    },
     {
       "id": "s_3212d6f",
       "channelId": "ts-ap",

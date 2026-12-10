@@ -9,6 +9,7 @@ import { assessCoverInfo, runQualityGate, shouldHoldForHumanApproval } from '../
 import { resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 import { extractCloudinaryAssetFromUrl } from '../src/automation/storage_host.mjs';
 import { buildYoutubeShortTitle, isYoutubeConfigured, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
+import { fitCompactHook, resolveVideoShowcaseMode } from '../src/video/layout_policy.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -1008,5 +1009,48 @@ assert.deepEqual(parsedCloudAsset, {
   resourceType: 'video',
   publicId: 'enrootone/bzi5fq4ku9s3lqezueex'
 });
+
+// 21. Smart signal-based layout classifier (BIG_VIDEO_HERO for viral/action vs FULL_STORY_READER for policy/jobs)
+assert.equal(
+  resolveVideoShowcaseMode({
+    hasVideo: true,
+    mood: 'CELEBRATION',
+    text: 'విశాఖ వన్డేకు ముందు కోహ్లీ క్రేజ్: ఎయిర్‌పోర్టులో ఆటోగ్రాఫ్',
+    bodyLen: 820
+  }),
+  'BIG_VIDEO_HERO'
+);
+assert.equal(
+  resolveVideoShowcaseMode({
+    hasVideo: true,
+    mood: 'URGENT',
+    text: 'భారీ వర్షాలు & వరద నీరు నిలిచిన రోడ్డు వీడియో వైరల్',
+    bodyLen: 640
+  }),
+  'BIG_VIDEO_HERO'
+);
+assert.equal(
+  resolveVideoShowcaseMode({
+    hasVideo: true,
+    mood: 'POSITIVE',
+    text: 'ఏపీ క్యాబినెట్ వరాలు: విశాఖలో ఐటీ సిటీ, హౌసింగ్ లబ్ధిదారులకు రిజిస్ట్రేషన్ మాఫీ',
+    bodyLen: 880
+  }),
+  'FULL_STORY_READER'
+);
+assert.equal(
+  resolveVideoShowcaseMode({
+    hasVideo: true,
+    mood: 'EDITORIAL',
+    text: 'బేగంపేట్ వద్ద ట్రాఫిక్ అప్‌డేట్',
+    bodyLen: 40
+  }),
+  'BIG_VIDEO_HERO'
+);
+const clippedHook = fitCompactHook(
+  'శ్రీలంకతో వన్డే సిరీస్ కోసం విశాఖపట్నం బయలుదేరిన టీమిండియా స్టార్ విరాట్ కోహ్లీ ముంబై ఎయిర్‌పోర్టులో అభిమానికి ఆటోగ్రాఫ్ ఇచ్చి మనసులు గెలుచుకున్నాడు. ' + 'మరిన్ని వివరాలు '.repeat(12),
+  190
+);
+assert.ok(clippedHook.length <= 192);
 
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, sheet, and reach tests passed.');

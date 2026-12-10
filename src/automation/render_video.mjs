@@ -18,27 +18,80 @@ const MAX_INCIDENT_CLIP_SEC = 178; // Fits IG Reels (<=15m), FB Video, AND YouTu
 // 93 frames @ 30fps = 3.10s (strictly satisfies Meta IG Reels >= 3.0s minimum without rounding failures)
 export const CLIP_DURATION_FRAMES = 93;
 
-async function findFfprobeBinary(repoRoot) {
+async function findCompositorBinary(repoRoot, exeName) {
+  const isWin = process.platform === 'win32';
+  const binFile = isWin ? `${exeName}.exe` : exeName;
   const candidates = [
-    path.join(repoRoot, 'node_modules', '@remotion', 'compositor-win32-x64-msvc', 'ffprobe.exe'),
-    path.join(repoRoot, 'node_modules', '@remotion', 'compositor-linux-x64-gnu', 'ffprobe'),
-    path.join(repoRoot, 'node_modules', '@remotion', 'compositor-linux-arm64-gnu', 'ffprobe'),
-    path.join(repoRoot, 'node_modules', '@remotion', 'compositor-darwin-arm64', 'ffprobe'),
-    path.join(repoRoot, 'node_modules', '@remotion', 'compositor-darwin-x64', 'ffprobe'),
-    'ffprobe'
+    path.join(repoRoot, 'node_modules', '@remotion', 'compositor-win32-x64-msvc', binFile),
+    path.join(repoRoot, 'node_modules', '@remotion', 'compositor-linux-x64-gnu', binFile),
+    path.join(repoRoot, 'node_modules', '@remotion', 'compositor-linux-arm64-gnu', binFile),
+    path.join(repoRoot, 'node_modules', '@remotion', 'compositor-darwin-arm64', binFile),
+    path.join(repoRoot, 'node_modules', '@remotion', 'compositor-darwin-x64', binFile),
+    exeName
   ];
   for (const bin of candidates) {
-    if (bin === 'ffprobe') return bin;
+    if (bin === exeName) return bin;
     try {
       await fs.access(bin);
       return bin;
     } catch (_) {}
   }
-  return 'ffprobe';
+  return exeName;
+}
+
+async function normalizeIncidentVideoToCfr(rawPath, outDir, repoRoot) {
+  const ffmpeg = await findCompositorBinary(repoRoot, 'ffmpeg');
+  const cfrPath = path.join(outDir, 'incident_cfr.mp4');
+  try {
+    await execFileAsync(ffmpeg, [
+      '-y',
+      '-i', rawPath,
+      '-t', String(MAX_INCIDENT_CLIP_SEC),
+      '-r', String(VIDEO_INCIDENT_FPS),
+      '-fps_mode', 'cfr',
+      '-g', '12',
+      '-keyint_min', '12',
+      '-sc_threshold', '0',
+      '-c:v', 'libx264',
+      '-preset', 'ultrafast',
+      '-crf', '20',
+      '-pix_fmt', 'yuv420p',
+      '-c:a', 'aac',
+      '-ar', '44100',
+      '-ac', '2',
+      '-movflags', '+faststart',
+      cfrPath
+    ], { timeout: 60000 });
+    return cfrPath;
+  } catch (_) {
+    // Retry without audio mapping in case source video is silent
+    try {
+      await execFileAsync(ffmpeg, [
+        '-y',
+        '-i', rawPath,
+        '-t', String(MAX_INCIDENT_CLIP_SEC),
+        '-r', String(VIDEO_INCIDENT_FPS),
+        '-fps_mode', 'cfr',
+        '-g', '12',
+        '-keyint_min', '12',
+        '-sc_threshold', '0',
+        '-c:v', 'libx264',
+        '-preset', 'ultrafast',
+        '-crf', '20',
+        '-pix_fmt', 'yuv420p',
+        '-an',
+        '-movflags', '+faststart',
+        cfrPath
+      ], { timeout: 60000 });
+      return cfrPath;
+    } catch (_) {
+      return rawPath;
+    }
+  }
 }
 
 export async function probeVideoMeta(filePath, repoRoot = process.cwd()) {
-  const ffprobe = await findFfprobeBinary(repoRoot);
+  const ffprobe = await findCompositorBinary(repoRoot, 'ffprobe');
   try {
     const { stdout } = await execFileAsync(ffprobe, [
       '-v', 'error',
@@ -186,15 +239,18 @@ export async function createVideoRenderer(repoRoot) {
     let targetFps = DEFAULT_FPS;
     let targetFrames = durationFrames;
 
+    let normalizedCfrPath = '';
     if (incidentVideoPath) {
-      const meta = await probeVideoMeta(incidentVideoPath, repoRoot);
+      normalizedCfrPath = await normalizeIncidentVideoToCfr(incidentVideoPath, outDir, repoRoot);
+      const meta = await probeVideoMeta(normalizedCfrPath, repoRoot);
       videoWidth = meta.width;
       videoHeight = meta.height;
       hasIncidentAudio = meta.hasAudio;
-      const clippedSec = Math.min(MAX_INCIDENT_CLIP_SEC, Math.max(3.1, meta.durationSeconds));
+      const safeDur = Math.max(3.1, (meta.durationSeconds || 10) - 0.08);
+      const clippedSec = Math.min(MAX_INCIDENT_CLIP_SEC, safeDur);
       targetFps = VIDEO_INCIDENT_FPS;
-      targetFrames = Math.max(Math.round(3.1 * targetFps), Math.round(clippedSec * targetFps));
-      videoServer = await serveLocalVideoFile(incidentVideoPath);
+      targetFrames = Math.max(Math.round(3.1 * targetFps), Math.floor(clippedSec * targetFps) - 1);
+      videoServer = await serveLocalVideoFile(normalizedCfrPath);
       incidentVideoUrl = videoServer.url;
     }
 
@@ -257,6 +313,9 @@ export async function createVideoRenderer(repoRoot) {
       }];
     } finally {
       if (videoServer) await videoServer.close();
+      if (normalizedCfrPath && normalizedCfrPath !== incidentVideoPath) {
+        await fs.rm(normalizedCfrPath, { force: true }).catch(() => {});
+      }
     }
   }
 

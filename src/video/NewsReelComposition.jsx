@@ -1,5 +1,6 @@
 import React from 'react';
 import { AbsoluteFill, Img, OffthreadVideo, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
+import { fitCompactHook, resolveVideoShowcaseMode } from './layout_policy.mjs';
 
 const SAFE_L = 80;
 const SAFE_R = 80;
@@ -257,6 +258,22 @@ export const NewsReelComposition = ({
   const restParas = dedupedParas.slice(1);
   const combinedLen = leadPara.length + restParas.join(' ').length;
 
+  const showcaseMode = resolveVideoShowcaseMode({
+    hasVideo,
+    mood: emotionTheme.mood,
+    text: `${kicker} ${headline} ${cleanCombinedBody}`,
+    bodyLen: hasReadingText ? combinedLen : 0
+  });
+  const isBigVideoHero = hasVideo && showcaseMode === 'BIG_VIDEO_HERO';
+  const compactHookText = fitCompactHook(leadPara, 190);
+  const heroPortraitW = isPortraitOrSquare
+    ? Math.round(Math.min(CONTENT_W, Math.max(460, Math.min(620, 740 * Math.max(0.56, ratio)))))
+    : CONTENT_W;
+  const heroVideoBoxH = isPortraitOrSquare
+    ? Math.max(640, Math.min(840, Math.round(heroPortraitW / Math.max(0.55, ratio))))
+    : Math.max(500, Math.min(660, Math.round(CONTENT_W / Math.max(1.2, Math.min(2.1, ratio)))));
+  const heroHeadSize = headline.length <= 44 ? 54 : (headline.length <= 72 ? 46 : 39);
+
   // When a Cloudinary incident video has tiny/no description, center the frame & give the player generous size
   const effectiveLandscapeH = (hasVideo && !hasReadingText && !isPortraitOrSquare)
     ? Math.max(540, Math.min(820, Math.round(CONTENT_W / Math.max(1.15, Math.min(2.1, ratio)))))
@@ -493,8 +510,72 @@ export const NewsReelComposition = ({
                 </div>
               </div>
 
-              {/* 2A. PORTRAIT OR SQUARE PHOTO -> Split Editorial Top Block */}
-              {photoMode === 'portrait' ? (
+              {/* 2. Switch cleanly between BIG_VIDEO_HERO (viral/action clips) and FULL_STORY_READER */}
+              {isBigVideoHero ? (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                    <div style={{ width: 64, height: 6, backgroundColor: accent, borderRadius: 3 }} />
+                    <span
+                      style={{
+                        backgroundColor: accent,
+                        color: accentInk,
+                        padding: '7px 18px',
+                        borderRadius: 999,
+                        fontSize: 16,
+                        fontWeight: 800,
+                        letterSpacing: '0.05em',
+                        textTransform: 'uppercase'
+                      }}
+                    >
+                      {kicker}
+                    </span>
+                  </div>
+
+                  <h1
+                    style={{
+                      margin: 0,
+                      fontFamily: textFont,
+                      fontSize: heroHeadSize,
+                      lineHeight: 1.22,
+                      fontWeight: 800,
+                      color: ink,
+                      opacity: cardOpacity,
+                      transform: `translateY(${Math.round(cardSlideY * 0.6)}px)`
+                    }}
+                  >
+                    {headline}
+                  </h1>
+
+                  {/* Huge centered hero stage for both portrait (centered in 920px theater) & landscape */}
+                  <div
+                    style={{
+                      width: '100%',
+                      height: heroVideoBoxH,
+                      borderRadius: 20,
+                      overflow: 'hidden',
+                      border: `1.5px solid ${borderCol}`,
+                      background: isPortraitOrSquare
+                        ? `radial-gradient(circle at center, rgba(30,41,59,0.92) 0%, #090d16 100%)`
+                        : '#0f172a',
+                      marginTop: 4,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      boxShadow: '0 14px 32px rgba(15, 20, 30, 0.14)'
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: isPortraitOrSquare ? heroPortraitW : '100%',
+                        height: '100%',
+                        overflow: 'hidden'
+                      }}
+                    >
+                      {renderVisualMedia('center 20%')}
+                    </div>
+                  </div>
+                </div>
+              ) : photoMode === 'portrait' ? (
                 <div style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
                   <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 18 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -597,8 +678,48 @@ export const NewsReelComposition = ({
               )}
             </div>
 
-            {/* 3. Open Full-Story Reading Block (hidden cleanly on video clips with tiny/no body) */}
-            {hasReadingText ? (
+            {/* 3. Story card: compact 2-3 line hook on BIG_VIDEO_HERO, or full readable story on FULL_STORY_READER */}
+            {isBigVideoHero ? (
+              hasReadingText && compactHookText ? (
+                <div
+                  style={{
+                    backgroundColor: surface,
+                    border: `1.5px solid ${borderCol}`,
+                    borderRadius: 18,
+                    padding: '22px 28px',
+                    boxShadow: '0 8px 22px rgba(15, 20, 30, 0.05)',
+                    marginTop: 18,
+                    marginBottom: 'auto',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 10,
+                    opacity: cardOpacity,
+                    transform: `translateY(${Math.round(cardSlideY)}px)`
+                  }}
+                >
+                  <div style={{ display: 'flex', gap: 18, alignItems: 'stretch' }}>
+                    <div style={{ width: 6, flexShrink: 0, backgroundColor: accent, borderRadius: 4 }} />
+                    <p
+                      style={{
+                        margin: 0,
+                        fontFamily: textFont,
+                        fontSize: 31,
+                        lineHeight: 1.42,
+                        fontWeight: 700,
+                        color: ink
+                      }}
+                    >
+                      {compactHookText}
+                    </p>
+                  </div>
+                  {combinedLen > compactHookText.length + 20 ? (
+                    <span style={{ fontSize: 15, fontWeight: 700, color: accent, paddingLeft: 24 }}>
+                      పూర్తి వివరాలు క్యాప్షన్‌లో చదవండి ↓
+                    </span>
+                  ) : null}
+                </div>
+              ) : <div style={{ flex: 1 }} />
+            ) : hasReadingText ? (
               <div
                 style={{
                   backgroundColor: surface,

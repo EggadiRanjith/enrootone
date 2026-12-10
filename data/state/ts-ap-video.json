@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 50,
+  "lastSheetRow": 51,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -14,9 +14,31 @@
     "s_763584a": 1796876824598,
     "s_76ff2fde": 1796880425754,
     "s_26111d4": 1796884055852,
-    "s_ef117230": 1796887645971
+    "s_ef117230": 1796887645971,
+    "s_58db4889": 1796891230611
   },
   "published": [
+    {
+      "id": "s_58db4889",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "చెత్త నుంచి సంపద: ఏపీలో 'అమరావతి గోల్డ్' ఎరువు — రూ.500కే 50 కిలోల బస్తా!",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/amaravati/1799/126224683",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "youtubeId": "1E8jBUUClsE",
+      "youtubeUrl": "https://youtube.com/shorts/1E8jBUUClsE",
+      "facebookId": "1750574107067710",
+      "instagramId": "18120145652518834",
+      "at": 1796891230611
+    },
     {
       "id": "s_ef117230",
       "channelId": "ts-ap",

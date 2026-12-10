@@ -59,9 +59,29 @@
     "s_ce20319f": 1796861813364,
     "s_a6b74dee": 1796865429156,
     "s_2804adaf": 1796872600448,
-    "s_74bb79e1": 1796872642057
+    "s_74bb79e1": 1796872642057,
+    "s_763584a": 1796876204931
   },
   "published": [
+    {
+      "id": "s_763584a",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ రైతులకు భారీ ఊరట: 4-5 రోజుల్లో ఖాతాల్లోకి రూ.2 వేల కోట్ల పంట పరిహారం!",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126224811",
+      "presetId": "post-009",
+      "mode": "carousel",
+      "slides": 3,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125398957489140",
+      "instagramId": "18145097719528908",
+      "at": 1796876204931
+    },
     {
       "id": "s_74bb79e1",
       "channelId": "ts-ap",

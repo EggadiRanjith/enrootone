@@ -1018,22 +1018,28 @@ export async function collectSheetStories({ sheetId = '', webhookUrl = '', since
   const colName = String(statusField || 'status').trim() || 'status';
 
   if (hook) {
-    try {
-      const sep = hook.includes('?') ? '&' : '?';
-      const url = `${hook}${sep}action=sheet&sinceRow=${encodeURIComponent(Math.max(1, Number(sinceRow) || 1))}&statusCol=${encodeURIComponent(colName)}`;
-      const res = await fetch(url, { headers: FETCH_HEADERS, signal: AbortSignal.timeout(12000) });
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      const data = await res.json();
-      if (Array.isArray(data?.rows)) {
-        sourceOk = true;
-        if (Number(data.lastRow) > scannedLastRow) scannedLastRow = Number(data.lastRow);
-        stories.push(...sheetRowsToStories(data.rows, { sinceRow: 1, hasExactRowNumber: true, statusField: colName }));
-        return { stories, warnings, sourceOk, scannedLastRow, mode: 'webhook' };
+    let lastHookErr = '';
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const sep = hook.includes('?') ? '&' : '?';
+        const url = `${hook}${sep}action=sheet&sinceRow=${encodeURIComponent(Math.max(1, Number(sinceRow) || 1))}&statusCol=${encodeURIComponent(colName)}`;
+        const res = await fetch(url, { headers: FETCH_HEADERS, signal: AbortSignal.timeout(25000) });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (Array.isArray(data?.rows)) {
+          sourceOk = true;
+          if (Number(data.lastRow) > scannedLastRow) scannedLastRow = Number(data.lastRow);
+          stories.push(...sheetRowsToStories(data.rows, { sinceRow: 1, hasExactRowNumber: true, statusField: colName }));
+          return { stories, warnings, sourceOk, scannedLastRow, mode: 'webhook' };
+        }
+        if (data?.error) lastHookErr = data.error;
+        break;
+      } catch (err) {
+        lastHookErr = err.message;
+        if (attempt < 2) await new Promise(r => setTimeout(r, 2000));
       }
-      if (data?.error) warnings.push(`sheet_webhook: ${data.error}`);
-    } catch (err) {
-      warnings.push(`sheet_webhook: ${err.message}`);
     }
+    if (lastHookErr) warnings.push(`sheet_webhook: ${lastHookErr}`);
   }
 
   if (id) {

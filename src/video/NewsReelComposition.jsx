@@ -398,7 +398,7 @@ export const NewsReelComposition = ({
     restParas,
     photoMode,
     topUsedH,
-    stageAvailH: 1512
+    stageAvailH: 1436
   });
 
   const renderReadingBody = (airy = false) => (
@@ -481,18 +481,18 @@ export const NewsReelComposition = ({
       {/* Top 8px solid brand stripe */}
       <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 8, backgroundColor: accent, zIndex: 20 }} />
 
-      {/* Main Container: fills full 9:16 editorial stage adaptively with zero dead space below */}
+      {/* Main Container: clears bottom IG/FB profile overlay cleanly without disturbing bottom tags */}
       <div
         style={{
           position: 'relative',
           flex: 1,
           display: 'flex',
           flexDirection: 'column',
-          gap: 22,
-          paddingTop: 158,
+          gap: 18,
+          paddingTop: 152,
           paddingLeft: SAFE_L,
           paddingRight: SAFE_R,
-          paddingBottom: hasPhoto ? 190 : 210,
+          paddingBottom: 268,
           zIndex: 10
         }}
       >
@@ -671,7 +671,7 @@ export const NewsReelComposition = ({
                     style={{
                       flex: 1,
                       width: '100%',
-                      minHeight: 540,
+                      minHeight: 500,
                       borderRadius: 20,
                       overflow: 'hidden',
                       border: `1.5px solid ${borderCol}`,

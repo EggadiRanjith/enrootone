@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 53,
+  "lastSheetRow": 56,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -66,9 +66,52 @@
     "s_ef117230": 1796887008580,
     "s_58db4889": 1796894210214,
     "s_bf4589a2": 1796894257584,
-    "s_4aa84f78": 1796897805536
+    "s_4aa84f78": 1796897805536,
+    "s_ec028b20": 1796905667037,
+    "s_e2444038": 1796905717102,
+    "s_8beddf5d": 1796905735596
   },
   "published": [
+    {
+      "id": "s_e2444038",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ క్యాబినెట్ వరాలు: విశాఖలో బే టెక్ సిటీ, హౌసింగ్ లబ్ధిదారులకు రిజిస్ట్రేషన్ మాఫీ",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/ap-cabinet-meeting/1701/126225011",
+      "presetId": "post-005",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125472547489140",
+      "instagramId": "18106587305533610",
+      "at": 1796905717102
+    },
+    {
+      "id": "s_ec028b20",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ కొత్వాల్‌గూడలో రూ.530 కోట్లతో అంతర్జాతీయ ఔట్‌లెట్ మాల్, అడ్వెంచర్ హబ్",
+      "link": "https://tv9telugu.com/telangana/hyderabad/hyderabad-kothwalguda-rs-530-crore-international-outlet-mall-entertainment-hub-1977383.html",
+      "presetId": "post-018",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125471977489140",
+      "instagramId": "18157317169552286",
+      "at": 1796905667037
+    },
     {
       "id": "s_4aa84f78",
       "channelId": "ts-ap",

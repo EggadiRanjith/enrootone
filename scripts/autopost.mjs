@@ -15,7 +15,7 @@ import {
 import { classifyTonePolicy, polishStoryWithSafeAI } from '../src/automation/ai_polish.mjs';
 import { createBatchRenderer, removeDirSafe } from '../src/automation/render_carousel.mjs';
 import { CLIP_DURATION_FRAMES, createVideoRenderer } from '../src/automation/render_video.mjs';
-import { destroyCloudinaryAssets, isCloudinaryConfigured, uploadTempPngsToCloudinary, uploadTempVideoToCloudinary } from '../src/automation/storage_host.mjs';
+import { destroyCloudinaryAssets, destroySourceCloudinaryVideo, isCloudinaryConfigured, uploadTempPngsToCloudinary, uploadTempVideoToCloudinary } from '../src/automation/storage_host.mjs';
 import { publishFacebookCarousel, publishFacebookVideo, publishInstagramCarousel, publishInstagramReel, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 import { isYoutubeConfigured, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
 import {
@@ -692,6 +692,12 @@ async function run() {
           state,
           statePath
         });
+        if (postMode === 'video' && story.videoUrl) {
+          const deletedSrc = await destroySourceCloudinaryVideo(story.videoUrl);
+          if (deletedSrc) {
+            console.log(`  Auto-deleted source Cloudinary video (${story.videoUrl.slice(0, 68)})`);
+          }
+        }
         advanceSheetCursor(state, story);
         await saveState(statePath, state);
         await notifySheetStatus(story, 'POSTED', statusField);

@@ -7,6 +7,7 @@ import { buildCloudStockQuery, buildOpenAiImagePrompt, canonicalizeStoryUrl, dec
 import { classifyTonePolicy, loadBrowserMatcherContext, polishStoryWithSafeAI } from '../src/automation/ai_polish.mjs';
 import { assessCoverInfo, runQualityGate, shouldHoldForHumanApproval } from '../src/automation/gatekeeper.mjs';
 import { resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
+import { extractCloudinaryAssetFromUrl } from '../src/automation/storage_host.mjs';
 import { buildYoutubeShortTitle, isYoutubeConfigured, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -997,5 +998,15 @@ const dedupFilteredTwin = filterFreshCandidates(twinEventRows, {
 });
 assert.equal(dedupFilteredTwin.length, 1);
 assert.equal(Boolean(dedupFilteredTwin[0].videoUrl), true, 'Published normal 3.1s/carousel story must NOT suppress same-headline incident video_url row');
+
+// 20. Source Cloudinary video URL -> public_id extraction for auto-deletion after successful publish
+const parsedCloudAsset = extractCloudinaryAssetFromUrl(
+  'https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796903393/enrootone/bzi5fq4ku9s3lqezueex.mp4'
+);
+assert.deepEqual(parsedCloudAsset, {
+  cloudName: 'dyoh3o8x8',
+  resourceType: 'video',
+  publicId: 'enrootone/bzi5fq4ku9s3lqezueex'
+});
 
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, sheet, and reach tests passed.');

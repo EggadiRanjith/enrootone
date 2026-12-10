@@ -87,6 +87,40 @@ export async function uploadTempVideoToCloudinary(file, folderTag = 'enrootone_t
   }];
 }
 
+export function extractCloudinaryAssetFromUrl(rawUrl) {
+  const clean = String(rawUrl || '').trim();
+  const m = clean.match(/^https?:\/\/res\.cloudinary\.com\/([^/]+)\/(video|image)\/upload\/(.+)$/i);
+  if (!m) return null;
+  const cloudName = m[1];
+  const resourceType = m[2].toLowerCase();
+  const segments = m[3].split('/').filter(Boolean);
+  while (segments.length > 1) {
+    const first = segments[0];
+    if (/^v\d+$/i.test(first)) {
+      segments.shift();
+      break;
+    }
+    if (first.includes(',') || /^(?:f|q|vc|so|w|h|c|e|l|g)_/i.test(first)) {
+      segments.shift();
+    } else {
+      break;
+    }
+  }
+  const tail = segments.join('/').split('?')[0];
+  const publicId = tail.replace(/\.[a-z0-9]+$/i, '');
+  if (!publicId) return null;
+  return { cloudName, resourceType, publicId };
+}
+
+export async function destroySourceCloudinaryVideo(videoUrl) {
+  if (!isCloudinaryConfigured()) return false;
+  const asset = extractCloudinaryAssetFromUrl(videoUrl);
+  const configuredCloud = process.env.CLOUDINARY_CLOUD_NAME.trim();
+  if (!asset || asset.cloudName !== configuredCloud) return false;
+  const count = await destroyCloudinaryAssets([asset]);
+  return count > 0;
+}
+
 export async function destroyCloudinaryAssets(uploaded) {
   if (!Array.isArray(uploaded) || !uploaded.length || !isCloudinaryConfigured()) return 0;
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME.trim();

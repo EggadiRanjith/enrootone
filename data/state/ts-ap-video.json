@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 67,
+  "lastSheetRow": 73,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -31,9 +31,59 @@
     "s_3b2a7a4b": 1796927442306,
     "s_53556ff1": 1796927631520,
     "s_7c30fd07": 1796930812482,
-    "s_5c44fe15": 1796930959241
+    "s_5c44fe15": 1796930959241,
+    "s_233c70cf": 1796934812273,
+    "s_9726413f": 1796935009715
   },
   "published": [
+    {
+      "id": "s_9726413f",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "యూరియా బస్తాల దుస్తులతో సభకు వచ్చిన రైతు: నల్లగొండ నగారాలో వినూత్న నిరసన వైరల్!",
+      "link": "sheet://row-73",
+      "presetId": "post-013",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (11779 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796929151/enrootone/"
+      ],
+      "youtubeId": "H_B8jCab_zE",
+      "youtubeUrl": "https://youtube.com/shorts/H_B8jCab_zE",
+      "facebookId": "1494090262913107",
+      "instagramId": "18124475716981134",
+      "instagramCommentId": "17958800652319679",
+      "facebookCommentId": "1494090262913107_1969827690647368",
+      "at": 1796935009715
+    },
+    {
+      "id": "s_233c70cf",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "నల్లగొండను 'వడ్లగొండ' చేసింది కేసీఆర్: నగారా సభలో కేటీఆర్ ఘాటు ప్రసంగం!",
+      "link": "sheet://row-71",
+      "presetId": "post-009",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (24913 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796926747/enrootone/"
+      ],
+      "youtubeId": "anK75Umv2tc",
+      "youtubeUrl": "https://youtube.com/shorts/anK75Umv2tc",
+      "facebookId": "1471771058271134",
+      "instagramId": "18123010825791677",
+      "instagramCommentId": "17995327389090831",
+      "facebookCommentId": "1471771058271134_4225611171068252",
+      "at": 1796934812273
+    },
     {
       "id": "s_5c44fe15",
       "channelId": "ts-ap",

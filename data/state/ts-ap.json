@@ -1,9 +1,6 @@
 {
-  "lastSheetRow": 114,
+  "lastSheetRow": 116,
   "seen": {
-    "s_39bad5ab": 1796753949209,
-    "s_3ce663ab": 1796753950253,
-    "s_4dcd1a7c": 1796753973572,
     "s_a0785c69": 1796757940075,
     "s_d842dba6": 1796758577528,
     "s_6a3c33fc": 1796759291085,
@@ -117,9 +114,33 @@
     "s_2aeab02c": 1797002252952,
     "s_cece1328": 1797005809453,
     "s_f032a10e": 1797005827805,
-    "s_ccc2d55a": 1797009424343
+    "s_ccc2d55a": 1797009424343,
+    "s_54cedf50": 1797016609459,
+    "s_3d77d301": 1797016627358
   },
   "published": [
+    {
+      "id": "s_54cedf50",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "తిరుమలలో నెల రోజులు సుప్రభాతం ఉండదు! డిసెంబర్ 17 నుంచి తిరుప్పావై పారాయణం!",
+      "link": "https://tv9telugu.com/andhra-pradesh/dhanurmasam-begins-at-tirumala-tiruppavai-recitation-to-replace-suprabhatam-1978350.html",
+      "presetId": "post-002",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125768527489140",
+      "instagramId": "18041895659884509",
+      "instagramCommentId": "17982149421149735",
+      "facebookCommentId": "122125768527489140_1773395613752144",
+      "at": 1797016609459
+    },
     {
       "id": "s_ccc2d55a",
       "channelId": "ts-ap",
@@ -1549,19 +1570,6 @@
       "facebookId": "1340993485760400_122125118847489140",
       "instagramId": "18112770139948454",
       "at": 1796757940075
-    },
-    {
-      "id": "s_4dcd1a7c",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "మహాలక్ష్మి పథకానికి మూడేళ్లు.. ఆర్టీసీ ప్రయాణికులకు మరో గుడ్‌న్యూస్.. అదేంటో తెలుసా?",
-      "link": "https://www.10tv.in/telugu-news/telangana/mahalakshmi-scheme-completes-three-years-big-boost-for-women-sh-1167759.html",
-      "presetId": "post-009",
-      "slides": 4,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125107681489140",
-      "instagramId": "18002014113046321",
-      "at": 1796753973572
     }
   ],
   "failed": [],
@@ -1597,22 +1605,6 @@
         "Cover summary too short (<110 chars)"
       ],
       "at": 1796759291085
-    },
-    {
-      "id": "s_3ce663ab",
-      "title": "PMAY Urban 2.0 : పేద, మధ్యతరగతి కుటుంబాలకు అదిరిపోయే శుభవార్త.. ఇంటి కోసం ఇలా అప్లయ్ చేయండి!",
-      "reasons": [
-        "Cover summary too short (<110 chars)"
-      ],
-      "at": 1796753950253
-    },
-    {
-      "id": "s_39bad5ab",
-      "title": "Telangana Global Summit : ఫ్యూచర్ సిటీతో తెలంగాణకు కొత్త జోష్.. రెండు రోజుల్లో రూ.5.75 లక్షల కోట్ల పెట్టుబడుల వెల్లువ!",
-      "reasons": [
-        "Cover summary too short (<110 chars)"
-      ],
-      "at": 1796753949209
     }
   ]
 }

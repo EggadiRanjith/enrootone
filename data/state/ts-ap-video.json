@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 87,
+  "lastSheetRow": 93,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -42,9 +42,34 @@
     "s_876b5ffd": 1796954514836,
     "s_9d0db2f7": 1796959798917,
     "s_299c44e5": 1796967033682,
-    "s_ed43979d": 1796967284403
+    "s_ed43979d": 1796967284403,
+    "s_d94d707": 1796970701312
   },
   "published": [
+    {
+      "id": "s_d94d707",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "సూర్యాపేటలో భగ్గుమన్న పారిశుద్ధ్య కార్మికులు: చైర్‌పర్సన్ ఇంటి ముట్టడి!",
+      "link": "sheet://row-93",
+      "presetId": "post-008",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (16628 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796955870/enrootone/"
+      ],
+      "youtubeId": "EpiG3irrgUo",
+      "youtubeUrl": "https://youtube.com/shorts/EpiG3irrgUo",
+      "facebookId": "1733806028076679",
+      "instagramId": "18193728418412384",
+      "instagramCommentId": "18125233838063575",
+      "facebookCommentId": "1733806028076679_1140404508792006",
+      "at": 1796970701312
+    },
     {
       "id": "s_ed43979d",
       "channelId": "ts-ap",

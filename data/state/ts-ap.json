@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 97,
+  "lastSheetRow": 101,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -106,9 +106,57 @@
     "s_12796895": 1796973426018,
     "s_191b11a7": 1796973444394,
     "s_6e17e3c2": 1796976616212,
-    "s_f96a2177": 1796976633983
+    "s_f96a2177": 1796976633983,
+    "s_76d03a50": 1796984211818,
+    "s_e8a6e41a": 1796984265536,
+    "s_1d1427f2": 1796984283342,
+    "s_6e2ed6": 1796984285292
   },
   "published": [
+    {
+      "id": "s_e8a6e41a",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "శ్రీశైలానికి 1.06 కోట్ల భక్తుల రికార్డు! మహాశివరాత్రికి రూ.16 కోట్లతో భారీ ఏర్పాట్లు",
+      "link": "https://tv9telugu.com/andhra-pradesh/srisailam-temple-trust-board-mahashivaratri-festival-development-works-1978041.html",
+      "presetId": "post-010",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125681857489140",
+      "instagramId": "18060104636808890",
+      "instagramCommentId": "18110969057127907",
+      "facebookCommentId": "122125681857489140_2476508673094326",
+      "at": 1796984265536
+    },
+    {
+      "id": "s_76d03a50",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "ఒంటిచేత్తో 42 వికెట్లు, 76* పరుగులు: ఆదిలాబాద్ యువకుడికి మళ్లీ రాష్ట్ర జట్టులో చోటు!",
+      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126225548",
+      "presetId": "post-018",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125681245489140",
+      "instagramId": "18083273729432268",
+      "instagramCommentId": "18452174089183116",
+      "facebookCommentId": "122125681245489140_4590547561235064",
+      "at": 1796984211818
+    },
     {
       "id": "s_6e17e3c2",
       "channelId": "ts-ap",

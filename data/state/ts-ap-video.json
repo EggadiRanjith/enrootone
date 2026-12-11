@@ -40,9 +40,59 @@
     "s_48bf1779": 1796952466930,
     "s_6cb93012": 1796952609142,
     "s_876b5ffd": 1796954514836,
-    "s_9d0db2f7": 1796959798917
+    "s_9d0db2f7": 1796959798917,
+    "s_299c44e5": 1796967033682,
+    "s_ed43979d": 1796967284403
   },
   "published": [
+    {
+      "id": "s_ed43979d",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "మహిళా రిజర్వేషన్ బిల్లుపై ఏపీ అసెంబ్లీలో నారా లోకేష్ భావోద్వేగ ప్రసంగం!",
+      "link": "sheet://row-58",
+      "presetId": "post-009",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (32522 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796930362/enrootone/"
+      ],
+      "youtubeId": "4MdRkXOiyCM",
+      "youtubeUrl": "https://youtube.com/shorts/4MdRkXOiyCM",
+      "facebookId": "1669204111564760",
+      "instagramId": "18237562933330631",
+      "instagramCommentId": "18429832045153236",
+      "facebookCommentId": "1669204111564760_1183207907968599",
+      "at": 1796967284403
+    },
+    {
+      "id": "s_299c44e5",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "ప్రభుత్వ బడి చిన్నారుల అద్భుత అభినయం: బుక్కాపురం విద్యార్థులకు మంత్రి లోకేశ్ ఫిదా!",
+      "link": "sheet://row-56",
+      "presetId": "post-013",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (21365 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796930141/enrootone/"
+      ],
+      "youtubeId": "vjgvrTRvem0",
+      "youtubeUrl": "https://youtube.com/shorts/vjgvrTRvem0",
+      "facebookId": "1318047113832976",
+      "instagramId": "18120398212835689",
+      "instagramCommentId": "18128854718314568",
+      "facebookCommentId": "1318047113832976_1165964095795481",
+      "at": 1796967033682
+    },
     {
       "id": "s_9d0db2f7",
       "channelId": "ts-ap",

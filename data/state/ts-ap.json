@@ -1,10 +1,6 @@
 {
-  "lastSheetRow": 116,
+  "lastSheetRow": 118,
   "seen": {
-    "s_a0785c69": 1796757940075,
-    "s_d842dba6": 1796758577528,
-    "s_6a3c33fc": 1796759291085,
-    "s_e51dcb41": 1796759319072,
     "s_7df85c34": 1796792076303,
     "s_3212d6f": 1796799125655,
     "s_e7629a83": 1796799131369,
@@ -116,9 +112,33 @@
     "s_f032a10e": 1797005827805,
     "s_ccc2d55a": 1797009424343,
     "s_54cedf50": 1797016609459,
-    "s_3d77d301": 1797016627358
+    "s_3d77d301": 1797016627358,
+    "s_5894c092": 1797020209089,
+    "s_34114d66": 1797020227225
   },
   "published": [
+    {
+      "id": "s_5894c092",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ వాహనదారులకు ట్రాఫిక్ అలర్ట్: డిసెంబర్ 22 వరకు ఈ జంక్షన్లలో ఆంక్షలు!",
+      "link": "https://telugu.abplive.com/telangana/hyderabad/traffic-restrictions-imposed-in-hyderabad-city-for-8th-khelo-india-youth-games-265487",
+      "presetId": "post-002",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125775973489140",
+      "instagramId": "18663723514010644",
+      "instagramCommentId": "17968587063250778",
+      "facebookCommentId": "122125775973489140_1184118240741350",
+      "at": 1797020209089
+    },
     {
       "id": "s_54cedf50",
       "channelId": "ts-ap",
@@ -1531,45 +1551,6 @@
       "facebookId": "1340993485760400_122125177791489140",
       "instagramId": "18049631198642855",
       "at": 1796792076303
-    },
-    {
-      "id": "s_e51dcb41",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీ విద్యార్థులకు ఉచిత స్కూల్ కిట్లు: 32 లక్షల మందికి సాయం!",
-      "link": "https://www.10tv.in/telugu-news/andhra-pradesh/ap-students-good-news-whats-inside-vidyarthi-mitra-school-kit-sh-1167730.html",
-      "presetId": "post-009",
-      "slides": 3,
-      "aiUsed": true,
-      "facebookId": "1340993485760400_122125123275489140",
-      "instagramId": "17918221056591902",
-      "at": 1796759319072
-    },
-    {
-      "id": "s_d842dba6",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "101 ఏళ్ల రోశయ్య: ప్రజల కోసమే జీవితం",
-      "link": "https://www.10tv.in/telugu-news/telangana/telangana-freedom-fighter-ramisetti-rosaiah-passes-away-at-101-sh-1167753.html",
-      "presetId": "post-015",
-      "slides": 3,
-      "aiUsed": true,
-      "facebookId": "1340993485760400_122125120971489140",
-      "instagramId": "18158500513539892",
-      "at": 1796758577528
-    },
-    {
-      "id": "s_a0785c69",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణ గ్లోబల్ సమ్మిట్‌కు భారీ స్పందన.. 2 రోజుల్లో రూ.5.75 లక్షల కోట్ల పెట్టుబడులు",
-      "link": "https://telugu.abplive.com/telangana/hyderabad/invest-telangana-global-summit-attracts-5-75-lakh-crore-in-investments-within-two-days-265283",
-      "presetId": "post-009",
-      "slides": 4,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125118847489140",
-      "instagramId": "18112770139948454",
-      "at": 1796757940075
     }
   ],
   "failed": [],
@@ -1597,14 +1578,6 @@
         "Cover summary too short (<110 chars)"
       ],
       "at": 1796799125655
-    },
-    {
-      "id": "s_6a3c33fc",
-      "title": "సర్వేలన్నీ కేసీఆర్‌ వైపే!",
-      "reasons": [
-        "Cover summary too short (<110 chars)"
-      ],
-      "at": 1796759291085
     }
   ]
 }

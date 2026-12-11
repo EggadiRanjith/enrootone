@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 118,
+  "lastSheetRow": 122,
   "seen": {
     "s_7df85c34": 1796792076303,
     "s_3212d6f": 1796799125655,
@@ -114,9 +114,57 @@
     "s_54cedf50": 1797016609459,
     "s_3d77d301": 1797016627358,
     "s_5894c092": 1797020209089,
-    "s_34114d66": 1797020227225
+    "s_34114d66": 1797020227225,
+    "s_9cff1655": 1797023810547,
+    "s_33e65797": 1797023859239,
+    "s_c183effa": 1797023877780,
+    "s_c5d01778": 1797023879988
   },
   "published": [
+    {
+      "id": "s_33e65797",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "యువతకు టీటీడీ బంపర్ ఛాన్స్: ఐఐటీ తిరుపతితో కలిసి రోబోటిక్స్, డ్రోన్లు, ఏఐ శిక్షణ!",
+      "link": "https://tv9telugu.com/andhra-pradesh/ttd-signs-mous-with-iit-tirupati-to-boost-education-and-provide-advanced-skill-training-for-youth-1978293.html",
+      "presetId": "post-004",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125785489489140",
+      "instagramId": "17923481700464876",
+      "instagramCommentId": "18431329522152433",
+      "facebookCommentId": "122125785489489140_1167076916253208",
+      "at": 1797023859239
+    },
+    {
+      "id": "s_9cff1655",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణ రైతులకు గుడ్ న్యూస్: 700 గ్రామాల్లో భూ రీ-సర్వే పూర్తి.. కొత్త వెబ్‌సైట్!",
+      "link": "https://tv9telugu.com/telangana/telangana-land-resurvey-minister-ponguleti-warns-of-criminal-cases-against-those-demanding-money-from-farmers-1978380.html",
+      "presetId": "post-009",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125785057489140",
+      "instagramId": "18138349882751043",
+      "instagramCommentId": "18111108431369993",
+      "facebookCommentId": "122125785057489140_29179230941749066",
+      "at": 1797023810547
+    },
     {
       "id": "s_5894c092",
       "channelId": "ts-ap",

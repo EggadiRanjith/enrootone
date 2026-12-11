@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 97,
+  "lastSheetRow": 99,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -45,9 +45,34 @@
     "s_ed43979d": 1796967284403,
     "s_d94d707": 1796970701312,
     "s_191b11a7": 1796974052995,
-    "s_f96a2177": 1796977756466
+    "s_f96a2177": 1796977756466,
+    "s_1d1427f2": 1796981361797
   },
   "published": [
+    {
+      "id": "s_1d1427f2",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "వరి వేస్తే అడ్డంకులా? మెదక్ రైతు మాదా ఎల్లం ఎకరాకు రూ.50 వేల పరిహారం డిమాండ్!",
+      "link": "sheet://row-99",
+      "presetId": "post-009",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (5477 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796956004/enrootone/"
+      ],
+      "youtubeId": "OtW3J5XoD3Q",
+      "youtubeUrl": "https://youtube.com/shorts/OtW3J5XoD3Q",
+      "facebookId": "2080974765904921",
+      "instagramId": "18396260098229515",
+      "instagramCommentId": "18032363324874220",
+      "facebookCommentId": "2080974765904921_1136673565840972",
+      "at": 1796981361797
+    },
     {
       "id": "s_f96a2177",
       "channelId": "ts-ap",

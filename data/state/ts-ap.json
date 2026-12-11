@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 101,
+  "lastSheetRow": 103,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -110,9 +110,33 @@
     "s_76d03a50": 1796984211818,
     "s_e8a6e41a": 1796984265536,
     "s_1d1427f2": 1796984283342,
-    "s_6e2ed6": 1796984285292
+    "s_6e2ed6": 1796984285292,
+    "s_924862d0": 1796987829153,
+    "s_4d6ace7c": 1796987847660
   },
   "published": [
+    {
+      "id": "s_924862d0",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "రైతుభరోసా, బోనస్ కావాలా? ఈ నెలాఖరులోగా ఫార్మర్ రిజిస్ట్రీ తప్పనిసరి!",
+      "link": "https://www.eenadu.net/telugu-news/telangana/telangana-can-use-the-telangana-farmer-registry-portal/1899/126225464",
+      "presetId": "post-015",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125689957489140",
+      "instagramId": "18175648879474978",
+      "instagramCommentId": "17983647077921413",
+      "facebookCommentId": "122125689957489140_1792990428665915",
+      "at": 1796987829153
+    },
     {
       "id": "s_e8a6e41a",
       "channelId": "ts-ap",

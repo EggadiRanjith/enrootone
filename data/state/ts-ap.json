@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 109,
+  "lastSheetRow": 111,
   "seen": {
     "s_39bad5ab": 1796753949209,
     "s_3ce663ab": 1796753950253,
@@ -112,9 +112,33 @@
     "s_27fe3cee": 1796995025164,
     "s_eb45f551": 1796995043643,
     "s_5fc1ab9e": 1796998709507,
-    "s_e303bfcb": 1796998727127
+    "s_e303bfcb": 1796998727127,
+    "s_692e26fd": 1797002234970,
+    "s_2aeab02c": 1797002252952
   },
   "published": [
+    {
+      "id": "s_692e26fd",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "డ్రగ్స్ ముఠాపై తెలంగాణ ఈగల్ ఫోర్స్ ఉక్కుపాదం: రూ.15 కోట్ల ఆస్తులు జప్తు!",
+      "link": "https://www.sakshi.com/telugu-news/telangana/telangana-eagle-force-og-kush-drug-network-assets-seized-2984068",
+      "presetId": "post-016",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125734777489140",
+      "instagramId": "18120836741094811",
+      "instagramCommentId": "18121349786599218",
+      "facebookCommentId": "122125734777489140_1717424380051910",
+      "at": 1797002234971
+    },
     {
       "id": "s_5fc1ab9e",
       "channelId": "ts-ap",

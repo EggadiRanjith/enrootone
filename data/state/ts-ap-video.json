@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 79,
+  "lastSheetRow": 83,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -36,9 +36,57 @@
     "s_9726413f": 1796935009715,
     "s_36343b65": 1796938174598,
     "s_c311a803": 1796941704330,
-    "s_3779f1e3": 1796945365634
+    "s_3779f1e3": 1796945365634,
+    "s_48bf1779": 1796952466930,
+    "s_6cb93012": 1796952609142
   },
   "published": [
+    {
+      "id": "s_6cb93012",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "డిసెంబర్ 9 తెలంగాణ అవతరణ దినోత్సవమా? సీఎం రేవంత్ రెడ్డి వ్యాఖ్యలపై రాష్ట్రవ్యాప్త చర్చ!",
+      "link": "sheet://row-83",
+      "presetId": "post-009",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (2872 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796929689/enrootone/"
+      ],
+      "youtubeId": "i0W2Rnp-FD4",
+      "youtubeUrl": "https://youtube.com/shorts/i0W2Rnp-FD4",
+      "facebookId": "1200099566423593",
+      "instagramId": "18150615694501855",
+      "instagramCommentId": "18092536757299908",
+      "facebookCommentId": "1200099566423593_3329001510617146",
+      "at": 1796952609142
+    },
+    {
+      "id": "s_48bf1779",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "మంచిర్యాల పద్మశాలి వాడలో చైన్ స్నాచింగ్: మహిళ మెడలో పుస్తెలతాడు లాక్కెళ్లిన దుండగులు",
+      "link": "sheet://row-81",
+      "presetId": "post-009",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (5347 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796929525/enrootone/"
+      ],
+      "youtubeId": "Zbxr7Indwkk",
+      "youtubeUrl": "https://youtube.com/shorts/Zbxr7Indwkk",
+      "facebookId": "1086385697751269",
+      "instagramId": "18664428784000366",
+      "at": 1796952466930
+    },
     {
       "id": "s_3779f1e3",
       "channelId": "ts-ap",

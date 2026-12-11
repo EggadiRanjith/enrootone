@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 85,
+  "lastSheetRow": 87,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -39,9 +39,34 @@
     "s_3779f1e3": 1796945365634,
     "s_48bf1779": 1796952466930,
     "s_6cb93012": 1796952609142,
-    "s_876b5ffd": 1796954514836
+    "s_876b5ffd": 1796954514836,
+    "s_9d0db2f7": 1796959798917
   },
   "published": [
+    {
+      "id": "s_9d0db2f7",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "పెన్షన్ తీసుకొని ఓటు వేయకపోతే బాధేస్తుందా లేదా? సీఎం చంద్రబాబు వ్యాఖ్యలపై చర్చ!",
+      "link": "sheet://row-87",
+      "presetId": "post-009",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (9370 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796930062/enrootone/"
+      ],
+      "youtubeId": "ILgXIa0IgtQ",
+      "youtubeUrl": "https://youtube.com/shorts/ILgXIa0IgtQ",
+      "facebookId": "2277841756419219",
+      "instagramId": "18109273736338415",
+      "instagramCommentId": "18137358638512390",
+      "facebookCommentId": "2277841756419219_4373986579531001",
+      "at": 1796959798917
+    },
     {
       "id": "s_876b5ffd",
       "channelId": "ts-ap",

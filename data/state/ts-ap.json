@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 87,
+  "lastSheetRow": 93,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -100,9 +100,33 @@
     "s_ef129ea7": 1796966226562,
     "s_35418983": 1796966271144,
     "s_299c44e5": 1796966289423,
-    "s_ed43979d": 1796966291376
+    "s_ed43979d": 1796966291376,
+    "s_889f104c": 1796969830618,
+    "s_d94d707": 1796969848791
   },
   "published": [
+    {
+      "id": "s_889f104c",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ విద్యుత్ ఉద్యోగులకు షాక్: 60 ఏళ్లకే రిటైర్మెంట్.. రూ.1.19 లక్షల కోట్ల అప్పు!",
+      "link": "https://www.sakshi.com/telugu-news/andhra-pradesh/state-power-sector-grappling-financial-problems-2984037",
+      "presetId": "post-011",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125635483489140",
+      "instagramId": "18101275124670956",
+      "instagramCommentId": "18162810994514630",
+      "facebookCommentId": "122125635483489140_2618688281930662",
+      "at": 1796969830618
+    },
     {
       "id": "s_35418983",
       "channelId": "ts-ap",

@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 95,
+  "lastSheetRow": 97,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -44,9 +44,32 @@
     "s_299c44e5": 1796967033682,
     "s_ed43979d": 1796967284403,
     "s_d94d707": 1796970701312,
-    "s_191b11a7": 1796974052995
+    "s_191b11a7": 1796974052995,
+    "s_f96a2177": 1796977756466
   },
   "published": [
+    {
+      "id": "s_f96a2177",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "గ్లోబల్ సమ్మిట్ కాదు.. అది సర్కస్! కరోనా వేళ కేసీఆర్‌ను గుర్తుచేసిన కేటీఆర్",
+      "link": "sheet://row-97",
+      "presetId": "post-009",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (8959 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796955952/enrootone/"
+      ],
+      "youtubeId": "zLd7UNJeN2g",
+      "youtubeUrl": "https://youtube.com/shorts/zLd7UNJeN2g",
+      "facebookId": "29488258344116506",
+      "instagramId": "18133512607857296",
+      "at": 1796977756467
+    },
     {
       "id": "s_191b11a7",
       "channelId": "ts-ap",

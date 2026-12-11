@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 95,
+  "lastSheetRow": 97,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -104,9 +104,33 @@
     "s_889f104c": 1796969830618,
     "s_d94d707": 1796969848791,
     "s_12796895": 1796973426018,
-    "s_191b11a7": 1796973444394
+    "s_191b11a7": 1796973444394,
+    "s_6e17e3c2": 1796976616212,
+    "s_f96a2177": 1796976633983
   },
   "published": [
+    {
+      "id": "s_6e17e3c2",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ పంచాయతీలకు రూ.1,036 కోట్లు, పట్టణాలకు రూ.560 కోట్లు: రేపే సర్పంచుల ప్రమాణం!",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126225368",
+      "presetId": "post-009",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125659615489140",
+      "instagramId": "18142008958649278",
+      "instagramCommentId": "18119048005864663",
+      "facebookCommentId": "122125659615489140_4639374683050757",
+      "at": 1796976616212
+    },
     {
       "id": "s_12796895",
       "channelId": "ts-ap",

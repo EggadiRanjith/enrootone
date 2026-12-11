@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 124,
+  "lastSheetRow": 126,
   "seen": {
     "s_7df85c34": 1796792076303,
     "s_3212d6f": 1796799125655,
@@ -120,9 +120,33 @@
     "s_c183effa": 1797023877780,
     "s_c5d01778": 1797023879988,
     "s_b69ff96": 1797027610573,
-    "s_d5d46fe4": 1797027628953
+    "s_d5d46fe4": 1797027628953,
+    "s_1a673a19": 1797031004516,
+    "s_98d3ab1f": 1797031024094
   },
   "published": [
+    {
+      "id": "s_1a673a19",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ సంస్థ సంచలనం: ఒక్క ఛార్జ్‌తో 500 కి.మీ వెళ్లే దేశంలోనే తొలి ఈవీ స్లీపర్ బస్సు!",
+      "link": "https://tv9telugu.com/telangana/hyderabad/hyderabad-company-black-buck-launches-ev-elon-3x-as-indias-first-electric-sleeper-bus-and-features-details-1978317.html",
+      "presetId": "post-004",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125800951489140",
+      "instagramId": "18086807120726100",
+      "instagramCommentId": "17933296656434236",
+      "facebookCommentId": "122125800951489140_1201971229335319",
+      "at": 1797031004516
+    },
     {
       "id": "s_b69ff96",
       "channelId": "ts-ap",

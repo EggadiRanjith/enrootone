@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 109,
+  "lastSheetRow": 111,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -51,9 +51,33 @@
     "s_4d6ace7c": 1796988793413,
     "s_bf06791e": 1796992067460,
     "s_eb45f551": 1796995690563,
-    "s_e303bfcb": 1796999275816
+    "s_e303bfcb": 1796999275816,
+    "s_2aeab02c": 1797002890576
   },
   "published": [
+    {
+      "id": "s_2aeab02c",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ సదర్ సంబరాల్లో సీఎం రేవంత్ గ్రాండ్ ఎంట్రీ: హోరెత్తిన యాదవ ఉత్సవాలు!",
+      "link": "sheet://row-111",
+      "presetId": "post-009",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (11835 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796960797/enrootone/"
+      ],
+      "youtubeError": "YouTube OAuth refresh failed: The OAuth client was deleted.",
+      "facebookId": "1729848172113248",
+      "instagramId": "18113201369114593",
+      "instagramCommentId": "18196554934403813",
+      "facebookCommentId": "1729848172113248_1158697140419127",
+      "at": 1797002890576
+    },
     {
       "id": "s_e303bfcb",
       "channelId": "ts-ap",
@@ -1180,6 +1204,16 @@
       "at": 1796843101171
     }
   ],
-  "failed": [],
+  "failed": [
+    {
+      "id": "s_2aeab02c",
+      "title": "హైదరాబాద్ సదర్ సంబరాల్లో సీఎం రేవంత్ గ్రాండ్ ఎంట్రీ: హోరెత్తిన యాదవ ఉత్సవాలు!",
+      "errors": [
+        "YouTube: YouTube OAuth refresh failed: The OAuth client was deleted."
+      ],
+      "partialSuccess": true,
+      "at": 1797002890576
+    }
+  ],
   "blocked": []
 }

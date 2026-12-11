@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 122,
+  "lastSheetRow": 124,
   "seen": {
     "s_7df85c34": 1796792076303,
     "s_3212d6f": 1796799125655,
@@ -118,9 +118,33 @@
     "s_9cff1655": 1797023810547,
     "s_33e65797": 1797023859239,
     "s_c183effa": 1797023877780,
-    "s_c5d01778": 1797023879988
+    "s_c5d01778": 1797023879988,
+    "s_b69ff96": 1797027610573,
+    "s_d5d46fe4": 1797027628953
   },
   "published": [
+    {
+      "id": "s_b69ff96",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ ప్రయాణికులకు గుడ్ న్యూస్: పూరీ నుంచి విశాఖ మీదుగా తిరుపతికి వందే భారత్ స్లీపర్!",
+      "link": "https://www.10tv.in/telugu-news/andhra-pradesh/railway-ministry-key-decision-vande-bharat-sleeper-train-will-run-from-puri-in-odisha-to-tirupati-via-visakhapatnam-hn-1168640.html",
+      "presetId": "post-012",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125793901489140",
+      "instagramId": "18126562520097075",
+      "instagramCommentId": "18032507018702296",
+      "facebookCommentId": "122125793901489140_1195785769550782",
+      "at": 1797027610574
+    },
     {
       "id": "s_33e65797",
       "channelId": "ts-ap",

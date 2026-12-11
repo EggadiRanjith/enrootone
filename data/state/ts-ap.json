@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 79,
+  "lastSheetRow": 83,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -88,9 +88,55 @@
     "s_66234b10": 1796941028894,
     "s_c311a803": 1796941047569,
     "s_6767f93c": 1796944608587,
-    "s_3779f1e3": 1796944626352
+    "s_3779f1e3": 1796944626352,
+    "s_9b9c725d": 1796951799177,
+    "s_dae5ba9a": 1796951842378,
+    "s_48bf1779": 1796951861268,
+    "s_6cb93012": 1796951864031
   },
   "published": [
+    {
+      "id": "s_dae5ba9a",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "ఆర్టీవో చుట్టూ తిరగక్కర్లేదు.. తెలంగాణలో ఇక ఇంటి నుంచే 11 డ్రైవింగ్ లైసెన్స్ సేవలు!",
+      "link": "https://www.eenadu.net/telugu-news/telangana/get-your-driving-licence-from-home/1899/126225482",
+      "presetId": "post-015",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125599315489140",
+      "instagramId": "18116642717186088",
+      "instagramCommentId": "17959401291316855",
+      "facebookCommentId": "122125599315489140_4582286982059638",
+      "at": 1796951842378
+    },
+    {
+      "id": "s_9b9c725d",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "చలిమంట వేస్తున్నారా? టైర్లు, ప్లాస్టిక్ పొగతో 'స్మాగ్' ముప్పు.. వైద్యుల హెచ్చరిక!",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/the-intensity-of-the-cold-is-increasing-day-by-day/1799/126225384",
+      "presetId": "post-012",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125598871489140",
+      "instagramId": "17925370554456838",
+      "at": 1796951799177
+    },
     {
       "id": "s_6767f93c",
       "channelId": "ts-ap",

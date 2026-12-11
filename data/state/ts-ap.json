@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 83,
+  "lastSheetRow": 85,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -92,9 +92,33 @@
     "s_9b9c725d": 1796951799177,
     "s_dae5ba9a": 1796951842378,
     "s_48bf1779": 1796951861268,
-    "s_6cb93012": 1796951864031
+    "s_6cb93012": 1796951864031,
+    "s_5d1a0796": 1796955410208,
+    "s_876b5ffd": 1796955429131
   },
   "published": [
+    {
+      "id": "s_5d1a0796",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ రేషన్ కార్డుదారులకు గుడ్‌న్యూస్: కిలో రూ.100కే కందిపప్పు.. రూ.45కే ధరణి బియ్యం!",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126225373",
+      "presetId": "post-009",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125608729489140",
+      "instagramId": "18120096044034204",
+      "instagramCommentId": "18051327278637690",
+      "facebookCommentId": "122125608729489140_1161411663445845",
+      "at": 1796955410208
+    },
     {
       "id": "s_dae5ba9a",
       "channelId": "ts-ap",

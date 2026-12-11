@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 111,
+  "lastSheetRow": 113,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -52,9 +52,34 @@
     "s_bf06791e": 1796992067460,
     "s_eb45f551": 1796995690563,
     "s_e303bfcb": 1796999275816,
-    "s_2aeab02c": 1797002890576
+    "s_2aeab02c": 1797002890576,
+    "s_f032a10e": 1797006512390
   },
   "published": [
+    {
+      "id": "s_f032a10e",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హర హర మహాదేవ్: ఆలయ ప్రాంగణంలో గోమాతతో చిన్నారి భక్తి.. మనసు దోచే వైరల్ వీడియో!",
+      "link": "sheet://row-113",
+      "presetId": "post-010",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (7517 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796960897/enrootone/"
+      ],
+      "youtubeId": "vx6wmCTozpA",
+      "youtubeUrl": "https://youtube.com/shorts/vx6wmCTozpA",
+      "facebookId": "1146334074681290",
+      "instagramId": "18087234437401071",
+      "instagramCommentId": "17946777903392698",
+      "facebookCommentId": "1146334074681290_1185433883822181",
+      "at": 1797006512390
+    },
     {
       "id": "s_2aeab02c",
       "channelId": "ts-ap",

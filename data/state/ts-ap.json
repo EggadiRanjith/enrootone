@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 93,
+  "lastSheetRow": 95,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -102,9 +102,33 @@
     "s_299c44e5": 1796966289423,
     "s_ed43979d": 1796966291376,
     "s_889f104c": 1796969830618,
-    "s_d94d707": 1796969848791
+    "s_d94d707": 1796969848791,
+    "s_12796895": 1796973426018,
+    "s_191b11a7": 1796973444394
   },
   "published": [
+    {
+      "id": "s_12796895",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణ కానిస్టేబుల్ అభ్యర్థులకు అలర్ట్: రేపటి నుంచే హాల్‌టికెట్లు.. 20న పరీక్ష!",
+      "link": "https://www.sakshi.com/telugu-news/telangana/telangana-police-constable-preliminary-written-test-20th-december-2026",
+      "presetId": "post-012",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125645641489140",
+      "instagramId": "18033298619916479",
+      "instagramCommentId": "17970091571981099",
+      "facebookCommentId": "122125645641489140_2324056411468941",
+      "at": 1796973426018
+    },
     {
       "id": "s_889f104c",
       "channelId": "ts-ap",

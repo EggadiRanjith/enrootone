@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 101,
+  "lastSheetRow": 103,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -47,9 +47,34 @@
     "s_191b11a7": 1796974052995,
     "s_f96a2177": 1796977756466,
     "s_1d1427f2": 1796981361797,
-    "s_6e2ed6": 1796984952692
+    "s_6e2ed6": 1796984952692,
+    "s_4d6ace7c": 1796988793413
   },
   "published": [
+    {
+      "id": "s_4d6ace7c",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "డ్రగ్స్‌కు నో చెప్పండి: యువత, కుటుంబాలకు కిషన్ రెడ్డి కీలక పిలుపు!",
+      "link": "sheet://row-103",
+      "presetId": "post-008",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (22532 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796956203/enrootone/"
+      ],
+      "youtubeId": "CqfCi4U6-Pw",
+      "youtubeUrl": "https://youtube.com/shorts/CqfCi4U6-Pw",
+      "facebookId": "1876454410347697",
+      "instagramId": "17918684325507334",
+      "instagramCommentId": "18026886725948794",
+      "facebookCommentId": "1876454410347697_1859799135216122",
+      "at": 1796988793413
+    },
     {
       "id": "s_6e2ed6",
       "channelId": "ts-ap",

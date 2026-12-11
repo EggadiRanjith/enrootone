@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 107,
+  "lastSheetRow": 109,
   "seen": {
     "s_39bad5ab": 1796753949209,
     "s_3ce663ab": 1796753950253,
@@ -110,9 +110,33 @@
     "s_eb0d7ec6": 1796991409839,
     "s_bf06791e": 1796991428266,
     "s_27fe3cee": 1796995025164,
-    "s_eb45f551": 1796995043643
+    "s_eb45f551": 1796995043643,
+    "s_5fc1ab9e": 1796998709507,
+    "s_e303bfcb": 1796998727127
   },
   "published": [
+    {
+      "id": "s_5fc1ab9e",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "అమరావతి ఓఆర్‌ఆర్ పనులు వేగవంతం: రూ.15,116 కోట్ల టెండర్లు.. 140 మీటర్ల హద్దురాళ్లు షురూ!",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/amaravati-outer-ring-road-project-work-accelerated/1701/126225734",
+      "presetId": "post-004",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125722303489140",
+      "instagramId": "18660728689055819",
+      "instagramCommentId": "17916776394580010",
+      "facebookCommentId": "122125722303489140_1170524932010873",
+      "at": 1796998709508
+    },
     {
       "id": "s_27fe3cee",
       "channelId": "ts-ap",

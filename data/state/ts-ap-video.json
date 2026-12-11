@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 103,
+  "lastSheetRow": 105,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -48,9 +48,34 @@
     "s_f96a2177": 1796977756466,
     "s_1d1427f2": 1796981361797,
     "s_6e2ed6": 1796984952692,
-    "s_4d6ace7c": 1796988793413
+    "s_4d6ace7c": 1796988793413,
+    "s_bf06791e": 1796992067460
   },
   "published": [
+    {
+      "id": "s_bf06791e",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "ఆగస్టు 9న 'వారణాసి' ప్రీ-రిలీజ్ ఈవెంట్? జక్కన్నకు మహేశ్ బాబు ఫ్యాన్స్ మాస్ సవాల్!",
+      "link": "sheet://row-105",
+      "presetId": "post-010",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (3112 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796956646/enrootone/"
+      ],
+      "youtubeId": "WFasgv69MSI",
+      "youtubeUrl": "https://youtube.com/shorts/WFasgv69MSI",
+      "facebookId": "1392693629463717",
+      "instagramId": "18137385529689914",
+      "instagramCommentId": "18084923933725148",
+      "facebookCommentId": "1392693629463717_1058016257316465",
+      "at": 1796992067460
+    },
     {
       "id": "s_4d6ace7c",
       "channelId": "ts-ap",

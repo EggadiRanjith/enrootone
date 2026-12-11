@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 107,
+  "lastSheetRow": 109,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -50,9 +50,34 @@
     "s_6e2ed6": 1796984952692,
     "s_4d6ace7c": 1796988793413,
     "s_bf06791e": 1796992067460,
-    "s_eb45f551": 1796995690563
+    "s_eb45f551": 1796995690563,
+    "s_e303bfcb": 1796999275816
   },
   "published": [
+    {
+      "id": "s_e303bfcb",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "నల్లగొండ గడ్డపై గులాబీ జోష్: కేటీఆర్ రాకతో నగారా సభకు పోటెత్తిన బీఆర్ఎస్ శ్రేణులు!",
+      "link": "sheet://row-109",
+      "presetId": "post-008",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (5283 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796960669/enrootone/"
+      ],
+      "youtubeId": "UxQI2YqyDI0",
+      "youtubeUrl": "https://youtube.com/shorts/UxQI2YqyDI0",
+      "facebookId": "3056126048077850",
+      "instagramId": "17877775194649567",
+      "instagramCommentId": "18036402614879857",
+      "facebookCommentId": "3056126048077850_1483511836529036",
+      "at": 1796999275816
+    },
     {
       "id": "s_eb45f551",
       "channelId": "ts-ap",

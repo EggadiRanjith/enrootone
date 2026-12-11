@@ -96,9 +96,55 @@
     "s_5d1a0796": 1796955410208,
     "s_876b5ffd": 1796955429131,
     "s_4de9164": 1796958999331,
-    "s_9d0db2f7": 1796959016870
+    "s_9d0db2f7": 1796959016870,
+    "s_ef129ea7": 1796966226562,
+    "s_35418983": 1796966271144,
+    "s_299c44e5": 1796966289423,
+    "s_ed43979d": 1796966291376
   },
   "published": [
+    {
+      "id": "s_35418983",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణ 10వ తరగతి విద్యార్థులకు స్పెషల్ క్లాసులు: వారానికి 2 పరీక్షలు!",
+      "link": "https://www.sakshi.com/telugu-news/telangana/telangana-govt-focuses-improving-10th-class-results-2984036",
+      "presetId": "post-002",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125627641489140",
+      "instagramId": "18124114466094716",
+      "at": 1796966271144
+    },
+    {
+      "id": "s_ef129ea7",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "ఏపీలో ఇల్లు, ప్లాట్ కొంటున్నారా? మ్యుటేషన్ ఫీజు కొత్త రూల్స్.. 0.25% నుంచి 0.50%!",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126225345",
+      "presetId": "post-009",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125627119489140",
+      "instagramId": "18108257957637570",
+      "instagramCommentId": "18134655025700340",
+      "facebookCommentId": "122125627119489140_2243168419952697",
+      "at": 1796966226562
+    },
     {
       "id": "s_4de9164",
       "channelId": "ts-ap",

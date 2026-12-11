@@ -1,12 +1,6 @@
 {
-  "lastSheetRow": 103,
+  "lastSheetRow": 105,
   "seen": {
-    "s_b252d473": 1796728739634,
-    "s_d32b6947": 1796728762162,
-    "s_ceb7c05": 1796728786107,
-    "s_9c554fc4": 1796728788471,
-    "s_8374e5df": 1796728809117,
-    "s_493d86d6": 1796728833292,
     "s_39bad5ab": 1796753949209,
     "s_3ce663ab": 1796753950253,
     "s_4dcd1a7c": 1796753973572,
@@ -112,9 +106,33 @@
     "s_1d1427f2": 1796984283342,
     "s_6e2ed6": 1796984285292,
     "s_924862d0": 1796987829153,
-    "s_4d6ace7c": 1796987847660
+    "s_4d6ace7c": 1796987847660,
+    "s_eb0d7ec6": 1796991409839,
+    "s_bf06791e": 1796991428266
   },
   "published": [
+    {
+      "id": "s_eb0d7ec6",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ కేబినెట్ కీలక నిర్ణయాలు: న్యాయవాదులకు రక్షణ చట్టం.. 3 రోజుల్లోనే MSME లైసెన్స్!",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/a-special-law-for-the-protection-of-advocates/1799/126225332",
+      "presetId": "post-005",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125699785489140",
+      "instagramId": "18001649400028635",
+      "instagramCommentId": "17975818695003145",
+      "facebookCommentId": "122125699785489140_1547680660753981",
+      "at": 1796991409839
+    },
     {
       "id": "s_924862d0",
       "channelId": "ts-ap",
@@ -1425,160 +1443,9 @@
       "facebookId": "1340993485760400_122125107681489140",
       "instagramId": "18002014113046321",
       "at": 1796753973572
-    },
-    {
-      "id": "s_493d86d6",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "Bhadrachalam Woman Dies: సొంత నివాసంలో లిఫ్ట్‌లో ఇరుక్కుని మహిళ మృతి.. భద్రాచలంలో విషాదం",
-      "link": "https://telugu.abplive.com/telangana/warangal/tragedy-in-bhadrachalam-woman-dies-after-getting-trapped-in-lift-at-residence-265250",
-      "presetId": "post-002",
-      "slides": 4,
-      "aiUsed": false,
-      "facebookError": "Meta Graph API error on /1340993485760400/photos: (#200) Unpublished posts must be posted to a page as the page itself.",
-      "instagramId": "18035175773879621",
-      "at": 1796728833292
-    },
-    {
-      "id": "s_8374e5df",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "CM Revanth Reddy: విద్య పులి పాలు లాంటిది.. సర్కారీ బడుల నుంచే భవిష్యత్ సీఈఓలు",
-      "link": "https://telugu.abplive.com/telangana/hyderabad/cm-revanth-reddy-highlights-govt-schools-skills-university-and-global-ties-at-education-conclave-265252",
-      "presetId": "post-005",
-      "slides": 4,
-      "aiUsed": false,
-      "facebookError": "Meta Graph API error on /1340993485760400/photos: (#200) Unpublished posts must be posted to a page as the page itself.",
-      "instagramId": "18101683010443205",
-      "at": 1796728809117
-    },
-    {
-      "id": "s_ceb7c05",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "Telangana Nipah Virus: తెలంగాణలో నిపా వైరస్ సోకి నలుగురి మృతి.. అప్రమత్తమైన ప్రభుత్వం",
-      "link": "https://telugu.abplive.com/telangana/jagtial-nipah-virus-outbreak-4-deaths-reported-427-in-home-isolation-health-dept-bulletin-265253",
-      "presetId": "post-005",
-      "slides": 4,
-      "aiUsed": false,
-      "facebookError": "Meta Graph API error on /1340993485760400/photos: (#200) Unpublished posts must be posted to a page as the page itself.",
-      "instagramId": "18473970496136615",
-      "at": 1796728786107
-    },
-    {
-      "id": "s_d32b6947",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "Global Summit 2026: డిఫెన్స్, ఏరోస్పేస్ హబ్‌గా హైదరాబాద్.. సొంత టెక్నాలజీ శ్రీరామరక్ష: రక్షా",
-      "link": "https://telugu.abplive.com/telangana/hyderabad/telangana-global-summit-hyderabad-emerges-key-defence-hub-experts-call-for-indigenous-tech-over-mere-assembly-265256",
-      "presetId": "post-003",
-      "slides": 4,
-      "aiUsed": false,
-      "facebookError": "Meta Graph API error on /1340993485760400/photos: (#200) Unpublished posts must be posted to a page as the page itself.",
-      "instagramId": "18001189365062102",
-      "at": 1796728762162
-    },
-    {
-      "id": "s_b252d473",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "Telangana Global Summit: పర్యాటక రంగానికి రూ.11",
-      "link": "https://telugu.abplive.com/telangana/hyderabad/global-summit-telangana-tourism-attracts-rs-11536-crore-proposals-across-34-projects-14712-jobs-expected-265265",
-      "presetId": "post-008",
-      "slides": 4,
-      "aiUsed": false,
-      "facebookError": "Meta Graph API error on /1340993485760400/photos: (#200) Unpublished posts must be posted to a page as the page itself.",
-      "instagramId": "18233883400332410",
-      "at": 1796728739634
     }
   ],
-  "failed": [
-    {
-      "id": "s_493d86d6",
-      "title": "Bhadrachalam Woman Dies: సొంత నివాసంలో లిఫ్ట్‌లో ఇరుక్కుని మహిళ మృతి.. భద్రాచలంలో విషాదం",
-      "errors": [
-        "Partial/Full platform failure: Facebook: Meta Graph API error on /1340993485760400/photos: (#200) Unpublished posts must be posted to a page as the page itself."
-      ],
-      "at": 1796728834218
-    },
-    {
-      "id": "s_493d86d6",
-      "title": "Bhadrachalam Woman Dies: సొంత నివాసంలో లిఫ్ట్‌లో ఇరుక్కుని మహిళ మృతి.. భద్రాచలంలో విషాదం",
-      "errors": [
-        "Facebook: Meta Graph API error on /1340993485760400/photos: (#200) Unpublished posts must be posted to a page as the page itself."
-      ],
-      "partialSuccess": true,
-      "at": 1796728833292
-    },
-    {
-      "id": "s_8374e5df",
-      "title": "CM Revanth Reddy: విద్య పులి పాలు లాంటిది.. సర్కారీ బడుల నుంచే భవిష్యత్ సీఈఓలు, గ్లోబల్ లీడర్లు: రేవంత్ రెడ్డి",
-      "errors": [
-        "Partial/Full platform failure: Facebook: Meta Graph API error on /1340993485760400/photos: (#200) Unpublished posts must be posted to a page as the page itself."
-      ],
-      "at": 1796728810336
-    },
-    {
-      "id": "s_8374e5df",
-      "title": "CM Revanth Reddy: విద్య పులి పాలు లాంటిది.. సర్కారీ బడుల నుంచే భవిష్యత్ సీఈఓలు",
-      "errors": [
-        "Facebook: Meta Graph API error on /1340993485760400/photos: (#200) Unpublished posts must be posted to a page as the page itself."
-      ],
-      "partialSuccess": true,
-      "at": 1796728809117
-    },
-    {
-      "id": "s_ceb7c05",
-      "title": "Telangana Nipah Virus: తెలంగాణలో నిపా వైరస్ సోకి నలుగురి మృతి.. అప్రమత్తమైన ప్రభుత్వం, హెల్ప్‌లైన్ నెంబర్ ఏర్పాటు",
-      "errors": [
-        "Partial/Full platform failure: Facebook: Meta Graph API error on /1340993485760400/photos: (#200) Unpublished posts must be posted to a page as the page itself."
-      ],
-      "at": 1796728787280
-    },
-    {
-      "id": "s_ceb7c05",
-      "title": "Telangana Nipah Virus: తెలంగాణలో నిపా వైరస్ సోకి నలుగురి మృతి.. అప్రమత్తమైన ప్రభుత్వం",
-      "errors": [
-        "Facebook: Meta Graph API error on /1340993485760400/photos: (#200) Unpublished posts must be posted to a page as the page itself."
-      ],
-      "partialSuccess": true,
-      "at": 1796728786107
-    },
-    {
-      "id": "s_d32b6947",
-      "title": "Global Summit 2026: డిఫెన్స్, ఏరోస్పేస్ హబ్‌గా హైదరాబాద్.. సొంత టెక్నాలజీ శ్రీరామరక్ష: రక్షా ఎక్స్‌పోలో నిపుణులు",
-      "errors": [
-        "Partial/Full platform failure: Facebook: Meta Graph API error on /1340993485760400/photos: (#200) Unpublished posts must be posted to a page as the page itself."
-      ],
-      "at": 1796728763532
-    },
-    {
-      "id": "s_d32b6947",
-      "title": "Global Summit 2026: డిఫెన్స్, ఏరోస్పేస్ హబ్‌గా హైదరాబాద్.. సొంత టెక్నాలజీ శ్రీరామరక్ష: రక్షా",
-      "errors": [
-        "Facebook: Meta Graph API error on /1340993485760400/photos: (#200) Unpublished posts must be posted to a page as the page itself."
-      ],
-      "partialSuccess": true,
-      "at": 1796728762162
-    },
-    {
-      "id": "s_b252d473",
-      "title": "Telangana Global Summit: పర్యాటక రంగానికి రూ.11,536 కోట్ల పెట్టుబడులు.. తద్వారా 14,712 ఉద్యోగాలు: మంత్రి జూపల్లి కృష్ణారావు",
-      "errors": [
-        "Partial/Full platform failure: Facebook: Meta Graph API error on /1340993485760400/photos: (#200) Unpublished posts must be posted to a page as the page itself."
-      ],
-      "at": 1796728740972
-    },
-    {
-      "id": "s_b252d473",
-      "title": "Telangana Global Summit: పర్యాటక రంగానికి రూ.11",
-      "errors": [
-        "Facebook: Meta Graph API error on /1340993485760400/photos: (#200) Unpublished posts must be posted to a page as the page itself."
-      ],
-      "partialSuccess": true,
-      "at": 1796728739634
-    }
-  ],
+  "failed": [],
   "blocked": [
     {
       "id": "s_18caf08e",
@@ -1627,14 +1494,6 @@
         "Cover summary too short (<110 chars)"
       ],
       "at": 1796753949209
-    },
-    {
-      "id": "s_9c554fc4",
-      "title": "Rahul Gandhi: ఎంపీ వంశీకృష్ణకు రాహుల్ గాంధీ లేఖ.. గర్వంగా ఉంది అంటూ ప్రశంసలు.. తెలంగాణ రాజీకీయాల్లో తీవ్ర చర్చ",
-      "reasons": [
-        "Cover summary must end with a complete sentence"
-      ],
-      "at": 1796728788471
     }
   ]
 }

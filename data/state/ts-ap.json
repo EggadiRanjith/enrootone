@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 85,
+  "lastSheetRow": 87,
   "seen": {
     "s_b252d473": 1796728739634,
     "s_d32b6947": 1796728762162,
@@ -94,9 +94,31 @@
     "s_48bf1779": 1796951861268,
     "s_6cb93012": 1796951864031,
     "s_5d1a0796": 1796955410208,
-    "s_876b5ffd": 1796955429131
+    "s_876b5ffd": 1796955429131,
+    "s_4de9164": 1796958999331,
+    "s_9d0db2f7": 1796959016870
   },
   "published": [
+    {
+      "id": "s_4de9164",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "కొండగట్టు భక్తులకు గుడ్‌న్యూస్: రూ.200 కోట్లతో 4 వరుసల కొత్త రోడ్డుకు జీవో విడుదల!",
+      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126225526",
+      "presetId": "post-005",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125614363489140",
+      "instagramId": "17980092555175549",
+      "at": 1796958999331
+    },
     {
       "id": "s_5d1a0796",
       "channelId": "ts-ap",

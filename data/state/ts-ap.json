@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 113,
+  "lastSheetRow": 114,
   "seen": {
     "s_39bad5ab": 1796753949209,
     "s_3ce663ab": 1796753950253,
@@ -116,9 +116,32 @@
     "s_692e26fd": 1797002234970,
     "s_2aeab02c": 1797002252952,
     "s_cece1328": 1797005809453,
-    "s_f032a10e": 1797005827805
+    "s_f032a10e": 1797005827805,
+    "s_ccc2d55a": 1797009424343
   },
   "published": [
+    {
+      "id": "s_ccc2d55a",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "15 ఏళ్లు, 50 బోర్లు, రూ.22 లక్షల ఖర్చు.. వరంగల్ రైతు పొలంలో 120 అడుగుల్లోనే జలధార!",
+      "link": "https://telugu.abplive.com/telangana/warangal/warangal-farmer-nagaraju-celebrates-in-joy-as-borewell-hits-water-at-120-feet-after-15-years-of-struggle-265518/amp",
+      "presetId": "post-017",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125753455489140",
+      "instagramId": "18083708516729798",
+      "instagramCommentId": "18119194846850894",
+      "facebookCommentId": "122125753455489140_2955567758151860",
+      "at": 1797009424343
+    },
     {
       "id": "s_cece1328",
       "channelId": "ts-ap",

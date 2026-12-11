@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 116,
+  "lastSheetRow": 118,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -54,9 +54,32 @@
     "s_e303bfcb": 1796999275816,
     "s_2aeab02c": 1797002890576,
     "s_f032a10e": 1797006512390,
-    "s_3d77d301": 1797014625902
+    "s_3d77d301": 1797014625902,
+    "s_34114d66": 1797020848989
   },
   "published": [
+    {
+      "id": "s_34114d66",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "ఉప్పల్ నిర్మాణ ఫ్లైఓవర్ పిల్లర్ ఎక్కి యువకుడి నిరసన: రామాంతపూర్‌లో కలకలం",
+      "link": "sheet://row-118",
+      "presetId": "post-010",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (6040 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797009905/enrootone/"
+      ],
+      "youtubeId": "7Ink6efN1tk",
+      "youtubeUrl": "https://youtube.com/shorts/7Ink6efN1tk",
+      "facebookId": "2396308384453573",
+      "instagramId": "17947635417372286",
+      "at": 1797020848989
+    },
     {
       "id": "s_3d77d301",
       "channelId": "ts-ap",

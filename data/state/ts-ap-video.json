@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 93,
+  "lastSheetRow": 95,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -43,9 +43,32 @@
     "s_9d0db2f7": 1796959798917,
     "s_299c44e5": 1796967033682,
     "s_ed43979d": 1796967284403,
-    "s_d94d707": 1796970701312
+    "s_d94d707": 1796970701312,
+    "s_191b11a7": 1796974052995
   },
   "published": [
+    {
+      "id": "s_191b11a7",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "మక్తల్ పాఠశాలలో అయ్యప్ప మాల విద్యార్థి బొట్టు తొలగింపుపై వివాదం, నిరసనలు",
+      "link": "sheet://row-95",
+      "presetId": "post-010",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (2917 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796955902/enrootone/"
+      ],
+      "youtubeId": "-072yf7aom0",
+      "youtubeUrl": "https://youtube.com/shorts/-072yf7aom0",
+      "facebookId": "1140601738820178",
+      "instagramId": "18167229373498996",
+      "at": 1796974052995
+    },
     {
       "id": "s_d94d707",
       "channelId": "ts-ap",

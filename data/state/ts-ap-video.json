@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 99,
+  "lastSheetRow": 101,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -46,9 +46,34 @@
     "s_d94d707": 1796970701312,
     "s_191b11a7": 1796974052995,
     "s_f96a2177": 1796977756466,
-    "s_1d1427f2": 1796981361797
+    "s_1d1427f2": 1796981361797,
+    "s_6e2ed6": 1796984952692
   },
   "published": [
+    {
+      "id": "s_6e2ed6",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "2024 అసెంబ్లీ కంటే ఎక్కువ ఓట్లు: ఏపీ పంచాయతీ ఎన్నికల్లో ఎన్డీఏ రికార్డు విజయంపై మోదీ!",
+      "link": "sheet://row-101",
+      "presetId": "post-009",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (20290 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796956194/enrootone/"
+      ],
+      "youtubeId": "1zIT4kaMeRA",
+      "youtubeUrl": "https://youtube.com/shorts/1zIT4kaMeRA",
+      "facebookId": "1694936082013020",
+      "instagramId": "18141553267644216",
+      "instagramCommentId": "18005922918043614",
+      "facebookCommentId": "1694936082013020_1147467428183090",
+      "at": 1796984952692
+    },
     {
       "id": "s_1d1427f2",
       "channelId": "ts-ap",

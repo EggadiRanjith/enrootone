@@ -63,9 +63,33 @@
     "s_118a9d83": 1797035333477,
     "s_5b74279e": 1797038898923,
     "s_a371586a": 1797042439297,
-    "s_48265d8c": 1797046175624
+    "s_48265d8c": 1797046175624,
+    "s_72f72d1d": 1797049691375
   },
   "published": [
+    {
+      "id": "s_72f72d1d",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "సీఎం రేవంత్ రెడ్డిపై తీన్మార్ మల్లన్న సంచలన వ్యాఖ్యలు: తెలంగాణ రాజకీయాల్లో వేడెక్కిన చర్చ!",
+      "link": "sheet://row-101",
+      "presetId": "post-009",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (3922 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797015271/enrootone/"
+      ],
+      "youtubeError": "YouTube resumable init failed: The user has exceeded the number of videos they may upload.",
+      "facebookId": "2644024926038877",
+      "instagramId": "18348976882285367",
+      "instagramCommentId": "17955690753052850",
+      "facebookCommentId": "2644024926038877_1857653902848187",
+      "at": 1797049691375
+    },
     {
       "id": "s_48265d8c",
       "channelId": "ts-ap",
@@ -1474,6 +1498,15 @@
     }
   ],
   "failed": [
+    {
+      "id": "s_72f72d1d",
+      "title": "సీఎం రేవంత్ రెడ్డిపై తీన్మార్ మల్లన్న సంచలన వ్యాఖ్యలు: తెలంగాణ రాజకీయాల్లో వేడెక్కిన చర్చ!",
+      "errors": [
+        "YouTube: YouTube resumable init failed: The user has exceeded the number of videos they may upload."
+      ],
+      "partialSuccess": true,
+      "at": 1797049691375
+    },
     {
       "id": "s_48265d8c",
       "title": "డప్పుల మోతలు, రంగుల వేషధారణ: పర్యాటకులను మంత్రముగ్ధులను చేస్తున్న కేరళ 'తేయ్యం' కళారూపం",

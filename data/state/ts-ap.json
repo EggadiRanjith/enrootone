@@ -131,9 +131,31 @@
     "s_6d88a85c": 1797063417225,
     "s_c31e8840": 1797067005726,
     "s_8b68a3fd": 1797067023638,
-    "s_48e7c9ae": 1797070621238
+    "s_48e7c9ae": 1797070621238,
+    "s_19f1156f": 1797074194039,
+    "s_8c3b40e9": 1797074211740
   },
   "published": [
+    {
+      "id": "s_19f1156f",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "కరీంనగర్, జగిత్యాల జిల్లాల్లో నిపా హై అలర్ట్: 5 మరణాలు, 447 మంది హోం క్వారంటైన్",
+      "link": "https://telugu.abplive.com/telangana/karimnagar-jagtial-districts-nipah-virus-high-alert-5-deaths-reported-toddy-ban-sparks-protests-265556",
+      "presetId": "post-012",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: ABP Desam",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1582560475093-ba66accbc424?fm=jpg&q=60 (3000x4153)"
+      ],
+      "facebookId": "1340993485760400_122125886943489140",
+      "instagramId": "18076324118782245",
+      "at": 1797074194039
+    },
     {
       "id": "s_48e7c9ae",
       "channelId": "ts-ap",

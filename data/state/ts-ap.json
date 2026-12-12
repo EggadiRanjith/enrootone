@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 126,
+  "lastSheetRow": 128,
   "seen": {
     "s_7df85c34": 1796792076303,
     "s_3212d6f": 1796799125655,
@@ -122,9 +122,33 @@
     "s_b69ff96": 1797027610573,
     "s_d5d46fe4": 1797027628953,
     "s_1a673a19": 1797031004516,
-    "s_98d3ab1f": 1797031024094
+    "s_98d3ab1f": 1797031024094,
+    "s_46713ee7": 1797034598414,
+    "s_118a9d83": 1797034616223
   },
   "published": [
+    {
+      "id": "s_46713ee7",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ ధాన్యం రైతులకు గుడ్ న్యూస్: ఒక్క రోజే ఖాతాల్లోకి రూ.1,111 కోట్ల నగదు జమ!",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126226065",
+      "presetId": "post-009",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125807641489140",
+      "instagramId": "18102249806463283",
+      "instagramCommentId": "18097941605190587",
+      "facebookCommentId": "122125807641489140_2469283653823365",
+      "at": 1797034598414
+    },
     {
       "id": "s_1a673a19",
       "channelId": "ts-ap",

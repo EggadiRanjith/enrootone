@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_232b6b95": 1796854606286,
     "s_727ed634": 1796858220406,
     "s_ce20319f": 1796861813364,
     "s_a6b74dee": 1796865429156,
@@ -120,9 +119,30 @@
     "s_f829133d": 1797106624460,
     "s_5a00f5ec": 1797110223512,
     "s_2f4c44bb": 1797110241567,
-    "s_dc0c1ba0": 1797113784031
+    "s_dc0c1ba0": 1797113784031,
+    "s_29b6c4c9": 1797117383419
   },
   "published": [
+    {
+      "id": "s_29b6c4c9",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "పాలమూరు ప్రజలకు బిగ్ రిలీఫ్: నాగర్‌కర్నూల్ నిపా అనుమానితుడి రిపోర్టు నెగెటివ్!",
+      "link": "https://www.10tv.in/telugu-news/telangana/nipah-virus-scare-ends-in-relief-as-suspect-tests-negative-sh-1169130.html",
+      "presetId": "post-015",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: 10TV",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1614935151651-0bea6508db6b?fm=jpg&q=60 (3000x1882)"
+      ],
+      "facebookId": "1340993485760400_122125994937489140",
+      "instagramId": "18119651465026920",
+      "at": 1797117383421
+    },
     {
       "id": "s_dc0c1ba0",
       "channelId": "ts-ap",
@@ -1639,25 +1659,6 @@
       "facebookId": "1340993485760400_122125364871489140",
       "instagramId": "18191638345423792",
       "at": 1796858220406
-    },
-    {
-      "id": "s_232b6b95",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణలో ఖేలో ఇండియా సంబరం: డిసెంబర్ 11 నుంచి 6 నగరాల్లో 5,914 మంది అథ్లెట్ల పోరు!",
-      "link": "https://telugu.abplive.com/sports/national-sports-event-telangana-ready-to-host-khelo-india-youth-games-from-december-11-265321",
-      "presetId": "post-003",
-      "mode": "carousel",
-      "slides": 3,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125358739489140",
-      "instagramId": "18081881999750168",
-      "at": 1796854606286
     }
   ],
   "failed": [],

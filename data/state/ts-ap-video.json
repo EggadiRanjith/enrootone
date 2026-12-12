@@ -64,9 +64,33 @@
     "s_5b74279e": 1797038898923,
     "s_a371586a": 1797042439297,
     "s_48265d8c": 1797046175624,
-    "s_72f72d1d": 1797049691375
+    "s_72f72d1d": 1797049691375,
+    "s_6d88a85c": 1797064094822
   },
   "published": [
+    {
+      "id": "s_6d88a85c",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "15 ఏళ్లలో 20 బోర్లు ఫెయిల్.. చివరి ప్రయత్నంలో 120 అడుగుల్లోనే పాతాళ గంగ: రైతు ఆనంద నృత్యం!",
+      "link": "sheet://row-106",
+      "presetId": "post-013",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (4885 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797058382/enrootone/"
+      ],
+      "youtubeError": "YouTube resumable init failed: The user has exceeded the number of videos they may upload.",
+      "facebookId": "1668258728313186",
+      "instagramId": "18115792403626297",
+      "instagramCommentId": "17960422878298563",
+      "facebookCommentId": "1668258728313186_2739221616532332",
+      "at": 1797064094822
+    },
     {
       "id": "s_72f72d1d",
       "channelId": "ts-ap",
@@ -1498,6 +1522,15 @@
     }
   ],
   "failed": [
+    {
+      "id": "s_6d88a85c",
+      "title": "15 ఏళ్లలో 20 బోర్లు ఫెయిల్.. చివరి ప్రయత్నంలో 120 అడుగుల్లోనే పాతాళ గంగ: రైతు ఆనంద నృత్యం!",
+      "errors": [
+        "YouTube: YouTube resumable init failed: The user has exceeded the number of videos they may upload."
+      ],
+      "partialSuccess": true,
+      "at": 1797064094822
+    },
     {
       "id": "s_72f72d1d",
       "title": "సీఎం రేవంత్ రెడ్డిపై తీన్మార్ మల్లన్న సంచలన వ్యాఖ్యలు: తెలంగాణ రాజకీయాల్లో వేడెక్కిన చర్చ!",

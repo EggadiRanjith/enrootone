@@ -1,8 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_18caf08e": 1796803325308,
-    "s_517003cc": 1796803351193,
     "s_e56505c4": 1796806929187,
     "s_c78c82c7": 1796810542624,
     "s_435aeb88": 1796814986917,
@@ -130,9 +128,33 @@
     "s_72f72d1d": 1797049048890,
     "s_c14576b3": 1797052609889,
     "s_45713d54": 1797056203079,
-    "s_7b04ea0c": 1797059817869
+    "s_7b04ea0c": 1797059817869,
+    "s_d3cb68d3": 1797063398925,
+    "s_6d88a85c": 1797063417225
   },
   "published": [
+    {
+      "id": "s_d3cb68d3",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్–అమరావతి ప్రయాణికులకు గుడ్ న్యూస్: రూ.881 కోట్ల హైవేతో 40 కి.మీ దూరం ఆదా!",
+      "link": "https://telugu.abplive.com/andhra-pradesh/guntur-perecherla-kondamodu-nh-167ag-expansion-final-stage-reduces-hyderabad-amaravati-distance-by-40-km-265553",
+      "presetId": "post-002",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125860585489140",
+      "instagramId": "18120583775014975",
+      "instagramCommentId": "18158080222544067",
+      "facebookCommentId": "122125860585489140_4570261386572034",
+      "at": 1797063398925
+    },
     {
       "id": "s_7b04ea0c",
       "channelId": "ts-ap",
@@ -1774,30 +1796,8 @@
       "facebookId": "1340993485760400_122125203477489140",
       "instagramId": "17997624519119723",
       "at": 1796806929187
-    },
-    {
-      "id": "s_517003cc",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "KTR: రైతుబంధుకు డబ్బుల్లేవు, మూసీ సుందరీకరణకు వేల కోట్లు!",
-      "link": "https://www.ntnews.com/telangana/ktr-slams-congress-government-over-farmer-issues-unfulfilled-guarantees-and-musi-project-spending-2580367",
-      "presetId": "post-012",
-      "slides": 3,
-      "aiUsed": true,
-      "facebookId": "1340993485760400_122125196433489140",
-      "instagramId": "18122927278997176",
-      "at": 1796803351193
     }
   ],
   "failed": [],
-  "blocked": [
-    {
-      "id": "s_18caf08e",
-      "title": "Free Civils Coaching: పీ4 విధానంలో మరో కీలక ముందడుగు.. ఉచిత సివిల్స్ కోచింగ్ సెంటర్ ప్రారంభించిన మంత్రి సవిత",
-      "reasons": [
-        "Cover summary too short (<110 chars)"
-      ],
-      "at": 1796803325308
-    }
-  ]
+  "blocked": []
 }

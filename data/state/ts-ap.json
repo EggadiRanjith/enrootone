@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 132,
+  "lastSheetRow": 134,
   "seen": {
     "s_7df85c34": 1796792076303,
     "s_3212d6f": 1796799125655,
@@ -128,9 +128,33 @@
     "s_84277dba": 1797038208479,
     "s_5b74279e": 1797038226483,
     "s_49828cc1": 1797041825810,
-    "s_a371586a": 1797041844889
+    "s_a371586a": 1797041844889,
+    "s_590d56fe": 1797045430012,
+    "s_48265d8c": 1797045449197
   },
   "published": [
+    {
+      "id": "s_590d56fe",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్‌లో కల్తీ అల్లం-వెల్లుల్లి పేస్ట్ కలకలం: ఫుడ్ సేఫ్టీ దాడుల్లో విష రసాయనాలు సీజ్",
+      "link": "https://tv9telugu.com/telangana/hyderabad-food-safety-raids-toxic-chemicals-found-in-ginger-garlic-paste-consumers-alerted-1978410.html",
+      "presetId": "post-003",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125828053489140",
+      "instagramId": "18084595148383419",
+      "instagramCommentId": "18123579608072910",
+      "facebookCommentId": "122125828053489140_2925119111189363",
+      "at": 1797045430012
+    },
     {
       "id": "s_49828cc1",
       "channelId": "ts-ap",

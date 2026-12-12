@@ -68,9 +68,32 @@
     "s_6d88a85c": 1797064094822,
     "s_8b68a3fd": 1797067769430,
     "s_8c3b40e9": 1797074885566,
-    "s_13d53421": 1797078458293
+    "s_13d53421": 1797078458293,
+    "s_ad9d2d0d": 1797082121414
   },
   "published": [
+    {
+      "id": "s_ad9d2d0d",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "కామారెడ్డిలో సంచలన ఏటీఎం చోరీ: ఆంబులెన్స్‌లో నైటీలు వేసుకొచ్చి గ్యాస్ కట్టర్‌తో నగదు అపహరణ",
+      "link": "sheet://row-115",
+      "presetId": "post-008",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (6267 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797070962/enrootone/"
+      ],
+      "youtubeId": "SViRxd9YQ0A",
+      "youtubeUrl": "https://youtube.com/shorts/SViRxd9YQ0A",
+      "facebookId": "1889941345332080",
+      "instagramId": "18122762780029000",
+      "at": 1797082121414
+    },
     {
       "id": "s_13d53421",
       "channelId": "ts-ap",

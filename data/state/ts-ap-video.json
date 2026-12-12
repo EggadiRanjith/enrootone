@@ -66,9 +66,34 @@
     "s_48265d8c": 1797046175624,
     "s_72f72d1d": 1797049691375,
     "s_6d88a85c": 1797064094822,
-    "s_8b68a3fd": 1797067769430
+    "s_8b68a3fd": 1797067769430,
+    "s_8c3b40e9": 1797074885566
   },
   "published": [
+    {
+      "id": "s_8c3b40e9",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "వైకల్యం అసమర్థత కాదు! ఒకే చేత్తో శ్రమిస్తున్న మహిళ ధైర్యానికి నెటిజన్ల సెల్యూట్!",
+      "link": "sheet://row-111",
+      "presetId": "post-009",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (13702 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797070581/enrootone/"
+      ],
+      "youtubeId": "u9QMU7XgcGs",
+      "youtubeUrl": "https://youtube.com/shorts/u9QMU7XgcGs",
+      "facebookId": "1863452924867114",
+      "instagramId": "18114322496351793",
+      "instagramCommentId": "18148194025610348",
+      "facebookCommentId": "1863452924867114_29484036064595107",
+      "at": 1797074885566
+    },
     {
       "id": "s_8b68a3fd",
       "channelId": "ts-ap",

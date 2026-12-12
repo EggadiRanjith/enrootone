@@ -65,9 +65,32 @@
     "s_a371586a": 1797042439297,
     "s_48265d8c": 1797046175624,
     "s_72f72d1d": 1797049691375,
-    "s_6d88a85c": 1797064094822
+    "s_6d88a85c": 1797064094822,
+    "s_8b68a3fd": 1797067769430
   },
   "published": [
+    {
+      "id": "s_8b68a3fd",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "గబ్బిలాలు కొరికిన పండ్లతో నిపా ముప్పు: పిల్లలు, కుటుంబ భద్రతకు ఈ జాగ్రత్తలు తప్పనిసరి!",
+      "link": "sheet://row-108",
+      "presetId": "post-010",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (10346 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797058404/enrootone/"
+      ],
+      "youtubeId": "UhCvEy9NQrs",
+      "youtubeUrl": "https://youtube.com/shorts/UhCvEy9NQrs",
+      "facebookId": "1476972377922627",
+      "instagramId": "18150005962590702",
+      "at": 1797067769430
+    },
     {
       "id": "s_6d88a85c",
       "channelId": "ts-ap",

@@ -71,9 +71,32 @@
     "s_ad9d2d0d": 1797082121414,
     "s_c32160fb": 1797089317575,
     "s_64084121": 1797100120624,
-    "s_ca9ed788": 1797103787114
+    "s_ca9ed788": 1797103787114,
+    "s_f829133d": 1797107364570
   },
   "published": [
+    {
+      "id": "s_f829133d",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "గువాహటి జలుక్‌బారిలో అడవి గేదె దాడి: మహిళ మృతి, నలుగురికి గాయాలు",
+      "link": "sheet://row-126",
+      "presetId": "post-013",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (46602 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797095899/enrootone/"
+      ],
+      "youtubeId": "euefsQYAC_8",
+      "youtubeUrl": "https://youtube.com/shorts/euefsQYAC_8",
+      "facebookId": "1543798500947315",
+      "instagramId": "18476608603184384",
+      "at": 1797107364570
+    },
     {
       "id": "s_ca9ed788",
       "channelId": "ts-ap",

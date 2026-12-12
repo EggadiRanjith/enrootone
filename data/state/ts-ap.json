@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_aef9c31d": 1796847401092,
     "s_232b6b95": 1796854606286,
     "s_727ed634": 1796858220406,
     "s_ce20319f": 1796861813364,
@@ -118,9 +117,33 @@
     "s_64084121": 1797103065170,
     "s_ca9ed788": 1797103067411,
     "s_ec534c3f": 1797106606453,
-    "s_f829133d": 1797106624460
+    "s_f829133d": 1797106624460,
+    "s_5a00f5ec": 1797110223512,
+    "s_2f4c44bb": 1797110241567
   },
   "published": [
+    {
+      "id": "s_5a00f5ec",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "రేషన్ కార్డు లేకున్నా రూ.5 లక్షల ఇందిరమ్మ బీమా: డిసెంబర్ 18లోగా ఎలా దరఖాస్తు చేయాలి?",
+      "link": "https://tv9telugu.com/telangana/telangana-indiramma-family-insurance-scheme-eligibility-benefits-and-registration-1979044.html",
+      "presetId": "post-015",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1639979511572-ff346bc5b3b7?fm=jpg&q=60 (3000x2000)"
+      ],
+      "facebookId": "1340993485760400_122125981737489140",
+      "instagramId": "18130211032907700",
+      "instagramCommentId": "18147240550611339",
+      "facebookCommentId": "122125981737489140_1202006588827301",
+      "at": 1797110223512
+    },
     {
       "id": "s_ec534c3f",
       "channelId": "ts-ap",
@@ -1612,20 +1635,6 @@
       "facebookId": "1340993485760400_122125358739489140",
       "instagramId": "18081881999750168",
       "at": 1796854606286
-    },
-    {
-      "id": "s_aef9c31d",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణ ఎస్సై ప్రిలిమ్స్ కీ విడుదల: డిసెంబర్ 12లోగా అభ్యంతరాలకు అవకాశం!",
-      "link": "https://telugu.abplive.com/jobs/hyderabad-si-preliminary-exam-answer-key-released-on-tgprb-objections-from-december-10-to-12-265358",
-      "presetId": "post-016",
-      "mode": "carousel",
-      "slides": 3,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125336899489140",
-      "instagramId": "18006023663816456",
-      "at": 1796847401092
     }
   ],
   "failed": [],

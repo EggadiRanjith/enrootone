@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
     "s_aef9c31d": 1796848190434,
     "s_232b6b95": 1796851653260,
@@ -71,9 +70,34 @@
     "s_13d53421": 1797078458293,
     "s_ad9d2d0d": 1797082121414,
     "s_c32160fb": 1797089317575,
-    "s_64084121": 1797100120624
+    "s_64084121": 1797100120624,
+    "s_ca9ed788": 1797103787114
   },
   "published": [
+    {
+      "id": "s_ca9ed788",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "మధుర బాంకే బిహారీ ఆలయంలో రాహుల్ గాంధీ ప్రత్యేక పూజలు: యూపీలో కాంగ్రెస్ కొత్త వ్యూహం!",
+      "link": "sheet://row-124",
+      "presetId": "post-009",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (11393 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797095839/enrootone/"
+      ],
+      "youtubeId": "zlrDDWp2fx0",
+      "youtubeUrl": "https://youtube.com/shorts/zlrDDWp2fx0",
+      "facebookId": "2454731425065180",
+      "instagramId": "18111706520574385",
+      "instagramCommentId": "18177974116456796",
+      "facebookCommentId": "2454731425065180_2036982884353157",
+      "at": 1797103787114
+    },
     {
       "id": "s_64084121",
       "channelId": "ts-ap",
@@ -1649,20 +1673,6 @@
       "facebookId": "1420350159929903",
       "instagramId": "18121834961097060",
       "at": 1796848121850
-    },
-    {
-      "id": "s_16a8857d",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "విశాఖ జనావాసాల్లో 10 రోజుల్లో 27 పాముల రెస్క్యూ: కంబాలకొండ అడవుల్లో సురక్షితంగా విడుదల",
-      "link": "https://tv9telugu.com/andhra-pradesh/visakhapatnam-snake-rescue-27-snakes-including-6-cobras-and-5-pythons-rescued-watch-video-1976494.html",
-      "presetId": "post-004",
-      "mode": "video",
-      "slides": 1,
-      "aiUsed": false,
-      "facebookId": "4439093883070152",
-      "instagramId": "18409420150201475",
-      "at": 1796843101171
     }
   ],
   "failed": [

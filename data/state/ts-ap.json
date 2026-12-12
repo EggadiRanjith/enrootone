@@ -1,8 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_325b80b0": 1796818595041,
-    "s_e6e57ae0": 1796818635718,
     "s_4e314e86": 1796825801605,
     "s_f1e29cd8": 1796825840025,
     "s_2f5aef8c": 1796825901453,
@@ -128,9 +126,33 @@
     "s_19f1156f": 1797074194039,
     "s_8c3b40e9": 1797074211740,
     "s_7136cee4": 1797077821033,
-    "s_13d53421": 1797077839611
+    "s_13d53421": 1797077839611,
+    "s_fe2424bb": 1797081406166,
+    "s_ad9d2d0d": 1797081424348
   },
   "published": [
+    {
+      "id": "s_fe2424bb",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణ రైతులకు గుడ్ న్యూస్: పైసా ఖర్చు లేకుండా భూ రీసర్వే, కొత్త పట్టాదారు పాసుపుస్తకాలు!",
+      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126226117",
+      "presetId": "post-004",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1716650205028-af3e1b453c3a?fm=jpg&q=60 (3000x5333)"
+      ],
+      "facebookId": "1340993485760400_122125903617489140",
+      "instagramId": "18123196144951672",
+      "instagramCommentId": "18074575958784539",
+      "facebookCommentId": "122125903617489140_1631713894929811",
+      "at": 1797081406166
+    },
     {
       "id": "s_7136cee4",
       "channelId": "ts-ap",
@@ -1737,32 +1759,6 @@
       "facebookId": "1340993485760400_122125278219489140",
       "instagramId": "18106571927035449",
       "at": 1796825801605
-    },
-    {
-      "id": "s_e6e57ae0",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "క్రిస్మస్, సంక్రాంతి ప్రయాణికులకు గుడ్‌న్యూస్! తెలుగు రాష్ట్రాల మధ్య అదనపు రైళ్లు",
-      "link": "https://www.sakshi.com/telugu-news/andhra-pradesh/additional-trains-christmas-and-sankranti-2982400",
-      "presetId": "post-004",
-      "slides": 2,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125242135489140",
-      "instagramId": "18121001432109624",
-      "at": 1796818635718
-    },
-    {
-      "id": "s_325b80b0",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "రెండ్రోజుల్లోనే శంకుస్థాపన! జహీరాబాద్‌లో రూ.8,250 కోట్ల హ్యుండాయ్ మెగా సెంటర్",
-      "link": "https://www.sakshi.com/telugu-news/telangana/invest-telangana-global-summit-2026-live-updates-december-9-2982720",
-      "presetId": "post-005",
-      "slides": 2,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125241805489140",
-      "instagramId": "18379352137245500",
-      "at": 1796818595041
     }
   ],
   "failed": [],

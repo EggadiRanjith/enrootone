@@ -132,9 +132,32 @@
     "s_48265d8c": 1797045449197,
     "s_328ade43": 1797049031000,
     "s_72f72d1d": 1797049048890,
-    "s_c14576b3": 1797052609889
+    "s_c14576b3": 1797052609889,
+    "s_45713d54": 1797056203079
   },
   "published": [
+    {
+      "id": "s_45713d54",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "విశాఖకు హైటెక్ సిటీ తరహా అద్భుతం: 12,864 ఎకరాల్లో 'బే టెక్ సిటీ' అధికారిక నోటిఫికేషన్!",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126226064",
+      "presetId": "post-005",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125845363489140",
+      "instagramId": "18145536202616282",
+      "instagramCommentId": "17893224921476708",
+      "facebookCommentId": "122125845363489140_1455356553323769",
+      "at": 1797056203079
+    },
     {
       "id": "s_c14576b3",
       "channelId": "ts-ap",

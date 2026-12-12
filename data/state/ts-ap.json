@@ -1,10 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_3212d6f": 1796799125655,
-    "s_e7629a83": 1796799131369,
-    "s_e92fb381": 1796799156165,
-    "s_2ad136a4": 1796799751670,
     "s_18caf08e": 1796803325308,
     "s_517003cc": 1796803351193,
     "s_e56505c4": 1796806929187,
@@ -133,9 +129,31 @@
     "s_328ade43": 1797049031000,
     "s_72f72d1d": 1797049048890,
     "s_c14576b3": 1797052609889,
-    "s_45713d54": 1797056203079
+    "s_45713d54": 1797056203079,
+    "s_7b04ea0c": 1797059817869
   },
   "published": [
+    {
+      "id": "s_7b04ea0c",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణలో నిపా ముందస్తు అలర్ట్: ఆసిఫాబాద్ జిల్లాలో 151 మంది వలస కూలీలు క్వారంటైన్",
+      "link": "https://tv9telugu.com/telangana/nipah-virus-alert-in-adilabad-district-after-three-suspected-deaths-in-haryana-migrant-workers-quarantined-1978478.html",
+      "presetId": "post-012",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "OpenAI AI image FAILED (gpt-image-2.5-flare HTTP 400: Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID req_e4a6c2e2ac7545d2a0ca013c61cb2228.) — falling back to Excel/Stock",
+        "Gemini image OK: https://images.unsplash.com/photo-1674049405737-0df6ff767f8f?fm=jpg&q=60 (3000x2000)"
+      ],
+      "facebookId": "1340993485760400_122125851759489140",
+      "instagramId": "18150550021596591",
+      "at": 1797059817869
+    },
     {
       "id": "s_45713d54",
       "channelId": "ts-ap",
@@ -1769,32 +1787,6 @@
       "facebookId": "1340993485760400_122125196433489140",
       "instagramId": "18122927278997176",
       "at": 1796803351193
-    },
-    {
-      "id": "s_2ad136a4",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "ఎవడి బిక్ష కాదు తెలంగాణ, ఢిల్లీ మెడలు వంచి కేసీఆర్ సాధించారు: కేటీఆర్, హరీష్ రావు",
-      "link": "https://telugu.abplive.com/telangana/hyderabad/december-9-is-telangana-vijay-diwas-first-step-toward-statehood-ktr-and-harish-rao-praises-kcr-265320",
-      "presetId": "post-004",
-      "slides": 4,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125190151489140",
-      "instagramId": "17913559590605678",
-      "at": 1796799751670
-    },
-    {
-      "id": "s_e92fb381",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీకి తుపాను ముప్పు లేదు, వాతావరణం పొడిగా ఉంటుందని స్పష్టం",
-      "link": "https://www.10tv.in/telugu-news/andhra-pradesh/meteorological-department-key-information-on-andhra-pradesh-and-telangana-rains-hn-1167769.html",
-      "presetId": "post-001",
-      "slides": 3,
-      "aiUsed": true,
-      "facebookId": "1340993485760400_122125188681489140",
-      "instagramId": "17972947443198438",
-      "at": 1796799156165
     }
   ],
   "failed": [],
@@ -1806,22 +1798,6 @@
         "Cover summary too short (<110 chars)"
       ],
       "at": 1796803325308
-    },
-    {
-      "id": "s_e7629a83",
-      "title": "Sonia Gandhi Birthday: తెలంగాణ ఇచ్చిన తల్లి సోనియా... ఆమె పట్టుదలతోనే రాష్ట్రం ఏర్పాటు- మంత్రి పొన్నం ప్రభాకర్",
-      "reasons": [
-        "Cover summary too short (<110 chars)"
-      ],
-      "at": 1796799131369
-    },
-    {
-      "id": "s_3212d6f",
-      "title": "Red Chilli : మిర్చి రైతులకు శుభవార్త.. తెలుగు రాష్ట్రాల్లో పెరుగుతున్న ఎర్రబంగారం ధరలు.. కారణాలివే.. లేటెస్ట్ రేట్లు ఇవే..",
-      "reasons": [
-        "Cover summary too short (<110 chars)"
-      ],
-      "at": 1796799125655
     }
   ]
 }

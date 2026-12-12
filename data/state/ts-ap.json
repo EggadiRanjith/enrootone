@@ -119,9 +119,32 @@
     "s_ec534c3f": 1797106606453,
     "s_f829133d": 1797106624460,
     "s_5a00f5ec": 1797110223512,
-    "s_2f4c44bb": 1797110241567
+    "s_2f4c44bb": 1797110241567,
+    "s_dc0c1ba0": 1797113784031
   },
   "published": [
+    {
+      "id": "s_dc0c1ba0",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "మహిళా ప్రజాప్రతినిధుల సీట్లలో భర్తల పెత్తనం వద్దు: చంద్రబాబు, పవన్ కల్యాణ్ వార్నింగ్!",
+      "link": "https://telugu.abplive.com/andhra-pradesh/tirupati/cm-chandrababu-and-deputy-cm-pawan-kalyan-warn-against-male-interference-in-women-representatives-roles-at-kuppam-oath-event-265583",
+      "presetId": "post-010",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: ABP Desam",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1587538018365-2a1f8b544c08?fm=jpg&q=60 (3000x4802)"
+      ],
+      "facebookId": "1340993485760400_122125989093489140",
+      "instagramId": "18226204504341979",
+      "facebookCommentId": "122125989093489140_1015804434408122",
+      "instagramCommentId": "18381267208242349",
+      "at": 1797113784031
+    },
     {
       "id": "s_5a00f5ec",
       "channelId": "ts-ap",

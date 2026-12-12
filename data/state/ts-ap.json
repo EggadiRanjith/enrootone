@@ -1,10 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_7ade23a3": 1796840199931,
-    "s_7870b958": 1796840243238,
-    "s_db7788b2": 1796840282804,
-    "s_517526a2": 1796840323052,
     "s_3326bb16": 1796843827257,
     "s_8d5c6258": 1796843867533,
     "s_a9ce8e1": 1796843908720,
@@ -120,9 +116,58 @@
     "s_7748ece3": 1797088648203,
     "s_c32160fb": 1797088666168,
     "s_1b9ba2e": 1797095298926,
-    "s_d84c2708": 1797095336136
+    "s_d84c2708": 1797095336136,
+    "s_b7385ea1": 1797103008215,
+    "s_d3829229": 1797103046999,
+    "s_64084121": 1797103065170,
+    "s_ca9ed788": 1797103067411
   },
   "published": [
+    {
+      "id": "s_d3829229",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలుగు రాష్ట్రానికి గ్లోబల్ గౌరవం: యూఎన్ బెస్ట్ టూరిజం ప్రోగ్రామ్‌కు అహోబిలం ఎంపిక!",
+      "link": "https://telugu.abplive.com/andhra-pradesh/nandyal-ahobilam-achieves-global-recognition-selected-for-un-best-tourism-villages-upgrade-programme-265589",
+      "presetId": "post-005",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: ABP Desam",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1774615600073-5e04e3082108?fm=jpg&q=60 (3000x2024)"
+      ],
+      "facebookId": "1340993485760400_122125968981489140",
+      "instagramId": "18139218889809359",
+      "instagramCommentId": "18352579255250006",
+      "facebookCommentId": "122125968981489140_1472191511796171",
+      "at": 1797103046999
+    },
+    {
+      "id": "s_b7385ea1",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణలో 8 మంది ఐఏఎస్‌ల బదిలీ: రవాణా, సంక్షేమ, కాలుష్య నియంత్రణ శాఖలకు కొత్త బాస్‌లు!",
+      "link": "https://telugu.abplive.com/telangana/hyderabad-major-ias-reshufflekey-bureaucratic-transfers-additional-charges-announced-265590",
+      "presetId": "post-015",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image_scraped",
+      "mediaCredit": "Photo: ABP Desam",
+      "mediaAudit": [
+        "Gemini image REJECTED (Over/underexposed image (brightness 15.1)): https://images.unsplash.com/photo-1688658475871-cbb49a044f42?fm=jpg&q=60",
+        "Own article scrape OK: https://feeds.abplive.com/onecms/images/uploaded-images/2026/12/12/03301 (1080x608)"
+      ],
+      "facebookId": "1340993485760400_122125968453489140",
+      "instagramId": "18058670153816239",
+      "instagramCommentId": "17949869082384328",
+      "facebookCommentId": "122125968453489140_2272006533358395",
+      "at": 1797103008215
+    },
     {
       "id": "s_d84c2708",
       "channelId": "ts-ap",
@@ -1618,58 +1663,6 @@
       "facebookId": "1340993485760400_122125327923489140",
       "instagramId": "18094093601265649",
       "at": 1796843827257
-    },
-    {
-      "id": "s_517526a2",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తిరుమలలో 25 ఏఐ స్మార్ట్ బస్ షెల్టర్లు: 4 భాషల్లో భక్తులకు రియల్‌టైమ్ సమాచారం",
-      "link": "https://www.10tv.in/telugu-news/andhra-pradesh/ttd-board-to-set-up-25-ai-smart-bus-shelters-in-tirumala-sn-1168072.html",
-      "presetId": "post-004",
-      "slides": 2,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125317357489140",
-      "instagramId": "17971101942233858",
-      "at": 1796840323052
-    },
-    {
-      "id": "s_db7788b2",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "3 బుల్లెట్ రైళ్లు, ఆర్ఆర్ఆర్, హార్వర్డ్ క్యాంపస్: 'తెలంగాణ రైజింగ్ 2047' విజన్ ఆవిష్కరణ",
-      "link": "https://telugu.abplive.com/telangana/hyderabad/cm-revanth-reddy-outlines-cure-pure-rare-vision-and-1-trillion-dollar-economy-roadmap-at-invest-telangana-global-summit-2026-valedictory-265356",
-      "presetId": "post-015",
-      "slides": 2,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125316901489140",
-      "instagramId": "18082903658407487",
-      "at": 1796840282804
-    },
-    {
-      "id": "s_7870b958",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "వరంగల్ మామునూరు ఎయిర్‌పోర్ట్‌కు ముహూర్తం ఫిక్స్: 2028 ఆగస్టు నాటికి విమానాల రాకపోకలు",
-      "link": "https://www.10tv.in/telugu-news/telangana/minister-rammohan-naidu-key-announcement-on-warangal-airport-sn-1168031.html",
-      "presetId": "post-005",
-      "slides": 2,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125316499489140",
-      "instagramId": "18141383395641024",
-      "at": 1796840243238
-    },
-    {
-      "id": "s_7ade23a3",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "విశాఖలో క్రికెట్ సందడి షురూ: భారత్‌తో తొలి వన్డే కోసం చేరుకున్న శ్రీలంక జట్టు",
-      "link": "https://www.10tv.in/telugu-news/sports/sri-lanka-team-arrives-vizag-for-one-day-match-against-india-vm-1167828.html",
-      "presetId": "post-002",
-      "slides": 2,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125316079489140",
-      "instagramId": "18145816675613773",
-      "at": 1796840199931
     }
   ],
   "failed": [],

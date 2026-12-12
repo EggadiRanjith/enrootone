@@ -1,12 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_b16c463c": 1796829391986,
-    "s_f15685eb": 1796829431331,
-    "s_7fc39706": 1796829465719,
-    "s_8159e477": 1796829500105,
-    "s_6575f220": 1796832995020,
-    "s_336f4278": 1796833032695,
     "s_7ade23a3": 1796840199931,
     "s_7870b958": 1796840243238,
     "s_db7788b2": 1796840282804,
@@ -124,9 +118,55 @@
     "s_ad9d2d0d": 1797081424348,
     "s_212dbcd6": 1797088606448,
     "s_7748ece3": 1797088648203,
-    "s_c32160fb": 1797088666168
+    "s_c32160fb": 1797088666168,
+    "s_1b9ba2e": 1797095298926,
+    "s_d84c2708": 1797095336136
   },
   "published": [
+    {
+      "id": "s_d84c2708",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "కుప్పంకు విమానాశ్రయం, ₹10,300 కోట్ల పెట్టుబడులు: 88 వేల మందికి ఉపాధిపై చంద్రబాబు ప్రకటన",
+      "link": "https://tv9telugu.com/andhra-pradesh/chandrababus-big-promises-for-kuppam-airport-industries-and-thousands-of-jobs-1979036.html",
+      "presetId": "post-012",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1792500285923-2ccabde9eb64?fm=jpg&q=60 (3000x2003)"
+      ],
+      "facebookId": "1340993485760400_122125948815489140",
+      "instagramId": "18103587377387993",
+      "instagramCommentId": "18132605147513861",
+      "facebookCommentId": "122125948815489140_1164548406567900",
+      "at": 1797095336136
+    },
+    {
+      "id": "s_1b9ba2e",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణ రైతులకు పంట బీమా భరోసా: కేబినెట్ ముందుకు 3 ప్రతిపాదనలు, వచ్చే వానాకాలం నుంచే!",
+      "link": "https://www.10tv.in/telugu-news/telangana/telangana-government-to-reintroduce-crop-insurance-scheme-for-farmers-hn-1168995.html",
+      "presetId": "post-015",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: 10TV",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1770892123242-c876a0a343f5?fm=jpg&q=60 (3000x2000)"
+      ],
+      "facebookId": "1340993485760400_122125948569489140",
+      "instagramId": "17893038636478861",
+      "instagramCommentId": "17970145503249220",
+      "facebookCommentId": "122125948569489140_923107817532289",
+      "at": 1797095298926
+    },
     {
       "id": "s_7748ece3",
       "channelId": "ts-ap",
@@ -1630,84 +1670,6 @@
       "facebookId": "1340993485760400_122125316079489140",
       "instagramId": "18145816675613773",
       "at": 1796840199931
-    },
-    {
-      "id": "s_336f4278",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "నెల్లూరులో రూ.269 కోట్లతో భారీ డిఫెన్స్ ప్లాంట్: 250 ఎకరాలు కేటాయించిన ఏపీ ప్రభుత్వం",
-      "link": "https://telugu.abplive.com/andhra-pradesh/nellore/munish-defence-solutions-to-set-up-rs-269-crore-integrated-defence-and-explosives-plant-in-nellore-265315",
-      "presetId": "post-015",
-      "slides": 2,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125298997489140",
-      "instagramId": "18084210131384022",
-      "at": 1796833032695
-    },
-    {
-      "id": "s_6575f220",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "దేశంలోనే తొలిసారి హైదరాబాద్ చెరువులకు 'లిఫ్ట్' ప్రయోగం: మార్చి నాటికి నీటితో కళకళ",
-      "link": "https://www.eenadu.net/telugu-news/districts/hyderabad-news/529/126224083",
-      "presetId": "post-004",
-      "slides": 2,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125298631489140",
-      "instagramId": "18062243189574190",
-      "at": 1796832995020
-    },
-    {
-      "id": "s_8159e477",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "అమరావతి రైతుల గ్రామకంఠాలపై గుంటూరు కలెక్టర్ కమిటీ.. ఎఫ్‌ఎస్‌ఐ పెంపుపై సీఎం సానుకూలం",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126224139",
-      "presetId": "post-005",
-      "slides": 2,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125289235489140",
-      "instagramId": "18136968412682463",
-      "at": 1796829500105
-    },
-    {
-      "id": "s_7fc39706",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీ భూ యజమానులకు అలర్ట్: రీసర్వే గ్రామాల్లో పాత రికార్డులు బంద్.. ఇక వెబ్‌ల్యాండ్ 2.0నే!",
-      "link": "https://www.sakshi.com/telugu-news/andhra-pradesh/old-land-records-are-no-longer-valid-villages-where-resurvey-has-been",
-      "presetId": "post-011",
-      "slides": 2,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125288833489140",
-      "instagramId": "18081830678727082",
-      "at": 1796829465719
-    },
-    {
-      "id": "s_f15685eb",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణ విందుకు జాంటీ రోడ్స్ ఫిదా! మంత్రి సీతక్క ఇంట్లో సంప్రదాయ ఆతిథ్యం",
-      "link": "https://tv9telugu.com/sports/cricket-news/jonty-rhodes-enjoys-traditional-telangana-feast-at-minister-seethakkas-residence-1976581.html",
-      "presetId": "post-002",
-      "slides": 2,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125288365489140",
-      "instagramId": "18581530048075407",
-      "at": 1796829431331
-    },
-    {
-      "id": "s_b16c463c",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "2029–30 నాటికి 20 వేల మెగావాట్ల హరిత విద్యుత్: పరిశ్రమలకు డిప్యూటీ సీఎం భట్టి భరోసా",
-      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126224198",
-      "presetId": "post-009",
-      "slides": 2,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125287921489140",
-      "instagramId": "18137171284815340",
-      "at": 1796829391986
     }
   ],
   "failed": [],

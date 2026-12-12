@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 132,
+  "lastSheetRow": 134,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -62,9 +62,33 @@
     "s_98d3ab1f": 1797031668409,
     "s_118a9d83": 1797035333477,
     "s_5b74279e": 1797038898923,
-    "s_a371586a": 1797042439297
+    "s_a371586a": 1797042439297,
+    "s_48265d8c": 1797046175624
   },
   "published": [
+    {
+      "id": "s_48265d8c",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "డప్పుల మోతలు, రంగుల వేషధారణ: పర్యాటకులను మంత్రముగ్ధులను చేస్తున్న కేరళ 'తేయ్యం' కళారూపం",
+      "link": "sheet://row-134",
+      "presetId": "post-010",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (54289 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797015162/enrootone/"
+      ],
+      "youtubeError": "YouTube resumable init failed: The user has exceeded the number of videos they may upload.",
+      "facebookId": "1062534620220889",
+      "instagramId": "18022537457971021",
+      "instagramCommentId": "17988009572903402",
+      "facebookCommentId": "1062534620220889_1192452123322350",
+      "at": 1797046175624
+    },
     {
       "id": "s_a371586a",
       "channelId": "ts-ap",
@@ -1450,6 +1474,15 @@
     }
   ],
   "failed": [
+    {
+      "id": "s_48265d8c",
+      "title": "డప్పుల మోతలు, రంగుల వేషధారణ: పర్యాటకులను మంత్రముగ్ధులను చేస్తున్న కేరళ 'తేయ్యం' కళారూపం",
+      "errors": [
+        "YouTube: YouTube resumable init failed: The user has exceeded the number of videos they may upload."
+      ],
+      "partialSuccess": true,
+      "at": 1797046175624
+    },
     {
       "id": "s_a371586a",
       "title": "వైజాగ్ నెట్స్‌లో భారీ సిక్స్ కొట్టి భాంగ్రా స్టెప్పులేసిన విరాట్ కోహ్లీ.. వీడియో వైరల్!",

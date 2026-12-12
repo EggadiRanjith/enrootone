@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_c78c82c7": 1796810542624,
     "s_435aeb88": 1796814986917,
     "s_55cf2da": 1796815032993,
     "s_b162cece": 1796815067131,
@@ -131,9 +130,32 @@
     "s_d3cb68d3": 1797063398925,
     "s_6d88a85c": 1797063417225,
     "s_c31e8840": 1797067005726,
-    "s_8b68a3fd": 1797067023638
+    "s_8b68a3fd": 1797067023638,
+    "s_48e7c9ae": 1797070621238
   },
   "published": [
+    {
+      "id": "s_48e7c9ae",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "పోలవరం పునరావాసానికి రూ.9,018 కోట్లు: 2027 జూన్‌లో జాతికి అంకితం లక్ష్యంగా వేగం",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/we-have-spent-rs-9018-crore-on-polavaram-rehabilitation/1799/126226005",
+      "presetId": "post-009",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1634556109933-7350855acf38?fm=jpg&q=60 (3000x5333)"
+      ],
+      "facebookId": "1340993485760400_122125876743489140",
+      "instagramId": "18068178158678159",
+      "instagramCommentId": "18148342048609557",
+      "facebookCommentId": "122125876743489140_2325738537994283",
+      "at": 1797070621238
+    },
     {
       "id": "s_c31e8840",
       "channelId": "ts-ap",
@@ -1793,19 +1815,6 @@
       "facebookId": "1340993485760400_122125229997489140",
       "instagramId": "18122737864785482",
       "at": 1796814986917
-    },
-    {
-      "id": "s_c78c82c7",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "రాయలసీమ రూపురేఖలు మార్చేస్తాం.. అంతర్జాతీయ హార్టికల్చర్ హబ్‌గా తీర్చిదిద్దుతాం: చంద్రబాబు",
-      "link": "https://www.10tv.in/telugu-news/andhra-pradesh/cm-chandrababu-naidu-said-that-rayalaseema-will-be-transformed-into-an-international-horticulture-hub-hn-1167922.html",
-      "presetId": "post-009",
-      "slides": 4,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125217637489140",
-      "instagramId": "18144611536616720",
-      "at": 1796810542624
     }
   ],
   "failed": [],

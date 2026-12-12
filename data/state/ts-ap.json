@@ -1,10 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_3326bb16": 1796843827257,
-    "s_8d5c6258": 1796843867533,
-    "s_a9ce8e1": 1796843908720,
-    "s_16a8857d": 1796843947669,
     "s_aef9c31d": 1796847401092,
     "s_232b6b95": 1796854606286,
     "s_727ed634": 1796858220406,
@@ -120,9 +116,32 @@
     "s_b7385ea1": 1797103008215,
     "s_d3829229": 1797103046999,
     "s_64084121": 1797103065170,
-    "s_ca9ed788": 1797103067411
+    "s_ca9ed788": 1797103067411,
+    "s_ec534c3f": 1797106606453,
+    "s_f829133d": 1797106624460
   },
   "published": [
+    {
+      "id": "s_ec534c3f",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "పవన్ కల్యాణ్‌కు బెంగళూరు కోర్టులో ఊరట: అభ్యంతరకర పోస్టుల తొలగింపునకు మధ్యంతర ఆదేశం",
+      "link": "https://telugu.abplive.com/andhra-pradesh/amravati/bengaluru-city-civil-court-orders-removal-of-defamatory-social-media-posts-on-pawan-kalyan-265550",
+      "presetId": "post-005",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image_scraped",
+      "mediaCredit": "Photo: ABP Desam",
+      "mediaAudit": [
+        "Gemini image REJECTED (Synthetic vector/flat graphic (17 color buckets < 28)): https://images.unsplash.com/photo-1767972159674-460283907c21?fm=jpg&q=60",
+        "Own article scrape OK: https://feeds.abplive.com/onecms/images/uploaded-images/2026/12/12/ea49a (1200x676)"
+      ],
+      "facebookId": "1340993485760400_122125974879489140",
+      "instagramId": "18646627798062917",
+      "at": 1797106606453
+    },
     {
       "id": "s_d3829229",
       "channelId": "ts-ap",
@@ -1607,62 +1626,6 @@
       "facebookId": "1340993485760400_122125336899489140",
       "instagramId": "18006023663816456",
       "at": 1796847401092
-    },
-    {
-      "id": "s_16a8857d",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "విశాఖ జనావాసాల్లో 10 రోజుల్లో 27 పాముల రెస్క్యూ: కంబాలకొండ అడవుల్లో సురక్షితంగా విడుదల",
-      "link": "https://tv9telugu.com/andhra-pradesh/visakhapatnam-snake-rescue-27-snakes-including-6-cobras-and-5-pythons-rescued-watch-video-1976494.html",
-      "presetId": "post-004",
-      "mode": "carousel",
-      "slides": 2,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125329345489140",
-      "instagramId": "18421569979082037",
-      "at": 1796843947669
-    },
-    {
-      "id": "s_a9ce8e1",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "సుదీర్ఘ నిరీక్షణకు తెర: విజయవాడలో డిసెంబర్ 14 నుంచి మూడు రోజులు నంది అవార్డుల వేడుక",
-      "link": "https://www.10tv.in/telugu-news/movies/minister-kandula-durgesh-key-announcement-that-nandi-awards-ceremony-will-be-held-in-vijayawada-sn-1168063.html",
-      "presetId": "post-005",
-      "mode": "carousel",
-      "slides": 2,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125328745489140",
-      "instagramId": "17916303618561608",
-      "at": 1796843908720
-    },
-    {
-      "id": "s_8d5c6258",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హనుమకొండ వాటర్ ట్యాంక్ వద్ద వేలాది గబ్బిలాలు: నిపా నేపథ్యంలో వైద్యశాఖ కీలక సూచనలు ఇవే",
-      "link": "https://tv9telugu.com/telangana/nipah-virus-fear-grips-warangal-as-thousands-of-bats-crowd-public-gardens-1976477.html",
-      "presetId": "post-002",
-      "mode": "carousel",
-      "slides": 2,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125328337489140",
-      "instagramId": "18103753076078019",
-      "at": 1796843867533
-    },
-    {
-      "id": "s_3326bb16",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "ఎల్‌నినో హెచ్చరిక: భూగర్భ జలాలు అడుగంటే ముప్పు.. ఆరుతడి పంటల వైపు మళ్లాలని రైతులకు సూచన",
-      "link": "https://www.eenadu.net/telugu-news/districts/nizamabad-news/535/126224403",
-      "presetId": "post-012",
-      "mode": "carousel",
-      "slides": 2,
-      "aiUsed": false,
-      "facebookId": "1340993485760400_122125327923489140",
-      "instagramId": "18094093601265649",
-      "at": 1796843827257
     }
   ],
   "failed": [],

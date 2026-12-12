@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 130,
+  "lastSheetRow": 132,
   "seen": {
     "s_7df85c34": 1796792076303,
     "s_3212d6f": 1796799125655,
@@ -126,9 +126,33 @@
     "s_46713ee7": 1797034598414,
     "s_118a9d83": 1797034616223,
     "s_84277dba": 1797038208479,
-    "s_5b74279e": 1797038226483
+    "s_5b74279e": 1797038226483,
+    "s_49828cc1": 1797041825810,
+    "s_a371586a": 1797041844889
   },
   "published": [
+    {
+      "id": "s_49828cc1",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ పింఛనుదారులకు అలర్ట్: జనవరి 2027 నుంచి 9.34 లక్షల మందికి బ్యాంకులో కేంద్రం వాటా!",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126226016",
+      "presetId": "post-015",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125821729489140",
+      "instagramId": "17998402266026972",
+      "instagramCommentId": "17920359420508965",
+      "facebookCommentId": "122125821729489140_1690625242722308",
+      "at": 1797041825810
+    },
     {
       "id": "s_84277dba",
       "channelId": "ts-ap",

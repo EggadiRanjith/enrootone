@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 128,
+  "lastSheetRow": 130,
   "seen": {
     "s_7df85c34": 1796792076303,
     "s_3212d6f": 1796799125655,
@@ -124,9 +124,31 @@
     "s_1a673a19": 1797031004516,
     "s_98d3ab1f": 1797031024094,
     "s_46713ee7": 1797034598414,
-    "s_118a9d83": 1797034616223
+    "s_118a9d83": 1797034616223,
+    "s_84277dba": 1797038208479,
+    "s_5b74279e": 1797038226483
   },
   "published": [
+    {
+      "id": "s_84277dba",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్‌కు మరో ఐకానిక్ అద్భుతం: రూ.2,200 కోట్లతో 144 ఎకరాల్లో దుర్గంచెరువు లేక్‌ఫ్రంట్!",
+      "link": "https://www.eenadu.net/telugu-news/telangana/durgam-cheruvu-to-be-developed-to-international-standards/1899/126226042",
+      "presetId": "post-015",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125814853489140",
+      "instagramId": "17959019052035572",
+      "at": 1797038208479
+    },
     {
       "id": "s_46713ee7",
       "channelId": "ts-ap",

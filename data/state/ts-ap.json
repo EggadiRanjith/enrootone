@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_7df85c34": 1796792076303,
     "s_3212d6f": 1796799125655,
     "s_e7629a83": 1796799131369,
     "s_e92fb381": 1796799156165,
@@ -132,9 +131,30 @@
     "s_590d56fe": 1797045430012,
     "s_48265d8c": 1797045449197,
     "s_328ade43": 1797049031000,
-    "s_72f72d1d": 1797049048890
+    "s_72f72d1d": 1797049048890,
+    "s_c14576b3": 1797052609889
   },
   "published": [
+    {
+      "id": "s_c14576b3",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "నాగోల్ గేటెడ్ కమ్యూనిటీలో మైనర్ డ్రైవింగ్ ప్రమాదం: ఇద్దరు మహిళలు మృతి, ముగ్గురికి గాయాలు",
+      "link": "https://tv9telugu.com/telangana/minor-driving-car-runs-over-pedestrians-in-hyderabad-gated-community-two-women-killed-three-injured-1978439.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125839711489140",
+      "instagramId": "18138045436683061",
+      "at": 1797052609889
+    },
     {
       "id": "s_328ade43",
       "channelId": "ts-ap",
@@ -1752,19 +1772,6 @@
       "facebookId": "1340993485760400_122125188681489140",
       "instagramId": "17972947443198438",
       "at": 1796799156165
-    },
-    {
-      "id": "s_7df85c34",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "Telangana Global Summit: 31 Meetings Today, Hyundai Project Launch",
-      "link": "https://telugu.abplive.com/telangana/hyderabad/invest-telangana-global-summit-day-3-schedule-cm-revanth-reddy-key-events-keeravani-music-concert-265113",
-      "presetId": "post-003",
-      "slides": 3,
-      "aiUsed": true,
-      "facebookId": "1340993485760400_122125177791489140",
-      "instagramId": "18049631198642855",
-      "at": 1796792076303
     }
   ],
   "failed": [],

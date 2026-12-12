@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 130,
+  "lastSheetRow": 132,
   "seen": {
     "s_16a8857d": 1796843101171,
     "s_18caf08e": 1796848121850,
@@ -61,9 +61,33 @@
     "s_d5d46fe4": 1797028060857,
     "s_98d3ab1f": 1797031668409,
     "s_118a9d83": 1797035333477,
-    "s_5b74279e": 1797038898923
+    "s_5b74279e": 1797038898923,
+    "s_a371586a": 1797042439297
   },
   "published": [
+    {
+      "id": "s_a371586a",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "వైజాగ్ నెట్స్‌లో భారీ సిక్స్ కొట్టి భాంగ్రా స్టెప్పులేసిన విరాట్ కోహ్లీ.. వీడియో వైరల్!",
+      "link": "sheet://row-132",
+      "presetId": "post-010",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (1838 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797014998/enrootone/"
+      ],
+      "youtubeError": "YouTube resumable init failed: The user has exceeded the number of videos they may upload.",
+      "facebookId": "1195460499928816",
+      "instagramId": "18002525388013799",
+      "instagramCommentId": "17987651289140478",
+      "facebookCommentId": "1195460499928816_914640218372820",
+      "at": 1797042439297
+    },
     {
       "id": "s_5b74279e",
       "channelId": "ts-ap",
@@ -1426,6 +1450,15 @@
     }
   ],
   "failed": [
+    {
+      "id": "s_a371586a",
+      "title": "వైజాగ్ నెట్స్‌లో భారీ సిక్స్ కొట్టి భాంగ్రా స్టెప్పులేసిన విరాట్ కోహ్లీ.. వీడియో వైరల్!",
+      "errors": [
+        "YouTube: YouTube resumable init failed: The user has exceeded the number of videos they may upload."
+      ],
+      "partialSuccess": true,
+      "at": 1797042439297
+    },
     {
       "id": "s_2aeab02c",
       "title": "హైదరాబాద్ సదర్ సంబరాల్లో సీఎం రేవంత్ గ్రాండ్ ఎంట్రీ: హోరెత్తిన యాదవ ఉత్సవాలు!",

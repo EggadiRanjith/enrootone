@@ -67,9 +67,32 @@
     "s_72f72d1d": 1797049691375,
     "s_6d88a85c": 1797064094822,
     "s_8b68a3fd": 1797067769430,
-    "s_8c3b40e9": 1797074885566
+    "s_8c3b40e9": 1797074885566,
+    "s_13d53421": 1797078458293
   },
   "published": [
+    {
+      "id": "s_13d53421",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "లఖీంపూర్ ఖీరీలో విషాదం: బ్రిడ్జిపై నుంచి నదిలో పడ్డ కారు, బాలిక మృతి, తండ్రి గల్లంతు",
+      "link": "sheet://row-113",
+      "presetId": "post-009",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (2162 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797070705/enrootone/"
+      ],
+      "youtubeId": "qpBLOeVDKTY",
+      "youtubeUrl": "https://youtube.com/shorts/qpBLOeVDKTY",
+      "facebookId": "1713496477225474",
+      "instagramId": "17972839263207982",
+      "at": 1797078458293
+    },
     {
       "id": "s_8c3b40e9",
       "channelId": "ts-ap",

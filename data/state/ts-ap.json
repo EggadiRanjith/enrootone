@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_e56505c4": 1796806929187,
     "s_c78c82c7": 1796810542624,
     "s_435aeb88": 1796814986917,
     "s_55cf2da": 1796815032993,
@@ -130,9 +129,33 @@
     "s_45713d54": 1797056203079,
     "s_7b04ea0c": 1797059817869,
     "s_d3cb68d3": 1797063398925,
-    "s_6d88a85c": 1797063417225
+    "s_6d88a85c": 1797063417225,
+    "s_c31e8840": 1797067005726,
+    "s_8b68a3fd": 1797067023638
   },
   "published": [
+    {
+      "id": "s_c31e8840",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "రైలులో 7 గంటలు ఏసీ పనిచేయలేదని ఫిర్యాదు: దక్షిణ మధ్య రైల్వేకు రూ.20 వేల పరిహారం ఆదేశం",
+      "link": "https://telugu.abplive.com/telangana/hyderabad/hyderabad-consumer-commission-orders-south-central-railway-to-pay-rs-20000-over-7-hour-ac-outage-265567",
+      "presetId": "post-012",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": true,
+      "mediaSource": "ai_openai",
+      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
+      "mediaAudit": [
+        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
+      ],
+      "facebookId": "1340993485760400_122125868487489140",
+      "instagramId": "18006408036032222",
+      "instagramCommentId": "17924233737533424",
+      "facebookCommentId": "122125868487489140_1001822065920223",
+      "at": 1797067005726
+    },
     {
       "id": "s_d3cb68d3",
       "channelId": "ts-ap",
@@ -1783,19 +1806,6 @@
       "facebookId": "1340993485760400_122125217637489140",
       "instagramId": "18144611536616720",
       "at": 1796810542624
-    },
-    {
-      "id": "s_e56505c4",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "నారా లోకేశ్: జవాన్ విజ్ఞప్తికి వెంటనే స్పందన",
-      "link": "https://www.10tv.in/telugu-news/andhra-pradesh/nara-lokesh-responds-to-paramilitary-soldier-instagram-appeal-arranges-tirumala-srivari-darshan-for-his-parents-hn-1167901.html",
-      "presetId": "post-005",
-      "slides": 3,
-      "aiUsed": true,
-      "facebookId": "1340993485760400_122125203477489140",
-      "instagramId": "17997624519119723",
-      "at": 1796806929187
     }
   ],
   "failed": [],

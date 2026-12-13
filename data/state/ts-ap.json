@@ -1,10 +1,6 @@
 {
-  "lastSheetRow": 144,
+  "lastSheetRow": 146,
   "seen": {
-    "s_17cdc620": 1796937415473,
-    "s_39d9e3eb": 1796937464065,
-    "s_9726413f": 1796937482274,
-    "s_36343b65": 1796937484647,
     "s_66234b10": 1796941028894,
     "s_c311a803": 1796941047569,
     "s_6767f93c": 1796944608587,
@@ -124,9 +120,54 @@
     "s_7ef3e7f0": 1797182198394,
     "s_df58008e": 1797189389498,
     "s_87fe02d2": 1797189428960,
-    "s_9a1ff730": 1797192999418
+    "s_9a1ff730": 1797192999418,
+    "s_109fa40": 1797200202771,
+    "s_d3d2e6b8": 1797200242962
   },
   "published": [
+    {
+      "id": "s_d3d2e6b8",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "వైద్యుల సలహా లేకుండా హెర్బల్ ఉత్పత్తుల వాడకం: నంద్యాలలో యువకుడి మృతి, పెద్దమ్మకు గుండెపోటు",
+      "link": "https://tv9telugu.com/andhra-pradesh/nandyal-youth-loses-life-after-using-herbal-supplements-without-doctors-advice-1979866.html",
+      "presetId": "post-005",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image_scraped",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image REJECTED (Letterboxed screenshot or ticker-bordered capture): https://images.unsplash.com/photo-1678945253402-def60535e81a?fm=jpg&q=60",
+        "Own article scrape OK: https://images.tv9telugu.com/wp-content/uploads/2026/12/herbal-products- (1280x720)"
+      ],
+      "facebookId": "1340993485760400_122126236701489140",
+      "instagramId": "17971094706247387",
+      "at": 1797200242962
+    },
+    {
+      "id": "s_109fa40",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "ఈ-వేస్ట్ రీసైక్లింగ్‌లో తెలంగాణకు దేశంలోనే 2వ స్థానం! 4 ఏళ్లలో 4 రెట్ల జంప్!",
+      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126226952",
+      "presetId": "post-005",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1759680191098-8a622ad64a6d?fm=jpg&q=60 (3000x2423)"
+      ],
+      "facebookId": "1340993485760400_122126236275489140",
+      "instagramId": "18419222263092341",
+      "instagramCommentId": "18121788062039226",
+      "facebookCommentId": "122126236275489140_1861377925015179",
+      "at": 1797200202771
+    },
     {
       "id": "s_9a1ff730",
       "channelId": "ts-ap",
@@ -1666,50 +1707,6 @@
       "instagramCommentId": "18102568340556391",
       "facebookCommentId": "122125576953489140_1667242547854517",
       "at": 1796941028894
-    },
-    {
-      "id": "s_39d9e3eb",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "అరకు, గండికోట, మారేడుమిల్లి ట్రిప్‌కు గుడ్‌న్యూస్: రూ.15 కోట్లతో 100 ఎకో కాటేజీలు!",
-      "link": "https://www.10tv.in/telugu-news/andhra-pradesh/andhra-pradesh-tourism-development-100-eco-cottages-master-plans-for-five-tourist-destinations-hn-1168331.html",
-      "presetId": "post-002",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125569009489140",
-      "instagramId": "18112145816636271",
-      "instagramCommentId": "18119780288030144",
-      "facebookCommentId": "122125569009489140_28446363941707042",
-      "at": 1796937464065
-    },
-    {
-      "id": "s_17cdc620",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణలో గ్రీన్ పవర్ జిగేల్: రూ.1.58 లక్షల కోట్ల ఒప్పందాలు, 5 వేలకు పైగా ఉద్యోగాలు!",
-      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126224774",
-      "presetId": "post-009",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125568685489140",
-      "instagramId": "18204304906383190",
-      "instagramCommentId": "18471700921191227",
-      "facebookCommentId": "122125568685489140_1170737482579988",
-      "at": 1796937415473
     }
   ],
   "failed": [],

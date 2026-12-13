@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_4aa84f78": 1796898436465,
     "s_ec028b20": 1796905639239,
     "s_e2444038": 1796905710252,
     "s_8beddf5d": 1796905880406,
@@ -65,9 +64,33 @@
     "s_b844bd68": 1797146980104,
     "s_7d74548d": 1797154162853,
     "s_b024a698": 1797154258060,
-    "s_1431a635": 1797157692302
+    "s_1431a635": 1797157692302,
+    "s_8c27eca0": 1797161265613
   },
   "published": [
+    {
+      "id": "s_8c27eca0",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "వీధి శునకం కళ్లలో ఆకలి, భయం.. ప్రేమతో పెంచిన పెట్‌కూ వీధి కుక్కకూ ఉన్న తేడా ఇదే!",
+      "link": "sheet://row-134",
+      "presetId": "post-008",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (3181 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797136200/enrootone/"
+      ],
+      "youtubeError": "YouTube resumable init failed: The user has exceeded the number of videos they may upload.",
+      "facebookId": "1137289159146131",
+      "instagramId": "18206037130387597",
+      "instagramCommentId": "18139187311675133",
+      "facebookCommentId": "1137289159146131_2647508669004401",
+      "at": 1797161265613
+    },
     {
       "id": "s_1431a635",
       "channelId": "ts-ap",
@@ -1551,30 +1574,18 @@
       "facebookId": "1181213394448423",
       "instagramId": "18374052499301535",
       "at": 1796905639239
-    },
-    {
-      "id": "s_4aa84f78",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీలో 18 ప్రభుత్వ ఆసుపత్రుల్లో 50% తగ్గింపుతో మందులు, రూ.22,500కే గుండె స్టంట్",
-      "link": "https://tv9telugu.com/andhra-pradesh/andhra-pradesh-to-set-up-amrit-pharmacies-in-government-teaching-hospitals-1977397.html",
-      "presetId": "post-005",
-      "mode": "video",
-      "slides": 1,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "youtubeId": "xX632a6RHes",
-      "youtubeUrl": "https://youtube.com/shorts/xX632a6RHes",
-      "facebookId": "1020480357792381",
-      "instagramId": "18028246649928651",
-      "at": 1796898436465
     }
   ],
   "failed": [
+    {
+      "id": "s_8c27eca0",
+      "title": "వీధి శునకం కళ్లలో ఆకలి, భయం.. ప్రేమతో పెంచిన పెట్‌కూ వీధి కుక్కకూ ఉన్న తేడా ఇదే!",
+      "errors": [
+        "YouTube: YouTube resumable init failed: The user has exceeded the number of videos they may upload."
+      ],
+      "partialSuccess": true,
+      "at": 1797161265613
+    },
     {
       "id": "s_1431a635",
       "title": "పూరీ జగన్నాథుని నీలచక్రం వెనుక బంగారు సూర్యాస్తమయం: భక్తులను ఆకట్టుకుంటున్న దివ్య దృశ్యం!",

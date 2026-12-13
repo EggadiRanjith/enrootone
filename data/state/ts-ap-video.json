@@ -1,8 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_763584a": 1796876824598,
-    "s_76ff2fde": 1796880425754,
     "s_26111d4": 1796884055852,
     "s_ef117230": 1796887645971,
     "s_58db4889": 1796891230611,
@@ -65,9 +63,34 @@
     "s_ca9ed788": 1797103787114,
     "s_f829133d": 1797107364570,
     "s_2f4c44bb": 1797111092290,
-    "s_91d001fe": 1797136234018
+    "s_91d001fe": 1797136234018,
+    "s_4a9cdb56": 1797143252025
   },
   "published": [
+    {
+      "id": "s_4a9cdb56",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "‘శ్రీ శివాయ నమస్తుభ్యం’: మనశ్శాంతిని, సానుకూల శక్తినిచ్చే శివ నామ స్మరణ వైరల్!",
+      "link": "sheet://row-122",
+      "presetId": "post-010",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (1385 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797135702/enrootone/"
+      ],
+      "youtubeId": "6B4NVdt9teM",
+      "youtubeUrl": "https://youtube.com/shorts/6B4NVdt9teM",
+      "facebookId": "2278506566342419",
+      "instagramId": "18133339820585457",
+      "instagramCommentId": "17951001564364255",
+      "facebookCommentId": "2278506566342419_2662955310792924",
+      "at": 1797143252025
+    },
     {
       "id": "s_91d001fe",
       "channelId": "ts-ap",
@@ -1513,49 +1536,6 @@
       "facebookId": "1138867395618531",
       "instagramId": "18021989213959801",
       "at": 1796884055852
-    },
-    {
-      "id": "s_76ff2fde",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "రేపటి నుంచే తెలంగాణలో ఖేలో ఇండియా: 6 నగరాల్లో పోటీలు, తొలిసారి కర్ర సాము!",
-      "link": "https://www.sakshi.com/telugu-news/telangana/khelo-india-youth-games-2026-takes-place-telangana-december-11th-22nd-2983562",
-      "presetId": "post-009",
-      "mode": "video",
-      "slides": 1,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "youtubeId": "BA7_H9nBYYE",
-      "youtubeUrl": "https://youtube.com/shorts/BA7_H9nBYYE",
-      "facebookId": "1142943755216618",
-      "instagramId": "17957276373305376",
-      "at": 1796880425754
-    },
-    {
-      "id": "s_763584a",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీ రైతులకు భారీ ఊరట: 4-5 రోజుల్లో ఖాతాల్లోకి రూ.2 వేల కోట్ల పంట పరిహారం!",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126224811",
-      "presetId": "post-009",
-      "mode": "video",
-      "slides": 1,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Eenadu",
-      "mediaAudit": [
-        "OpenAI AI image FAILED (gpt-image-2.5-flare HTTP 400: Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID req_28543c7eb9984f5a9f3c7a98ded31980. safety_violations=[political].) — falling back to Excel/Stock",
-        "Gemini image OK: https://images.pexels.com/photos/29039798/pexels-photo-29039798/free-pho (2463x3694)"
-      ],
-      "youtubeId": "SKcSbdoMbY8",
-      "youtubeUrl": "https://youtube.com/shorts/SKcSbdoMbY8",
-      "facebookId": "1190509610084215",
-      "instagramId": "18398322295161412",
-      "at": 1796876824598
     }
   ],
   "failed": [

@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_4aa84f78": 1796897805536,
     "s_ec028b20": 1796905667037,
     "s_e2444038": 1796905717102,
     "s_8beddf5d": 1796905735596,
@@ -127,9 +126,31 @@
     "s_7d74548d": 1797153470450,
     "s_b024a698": 1797153472370,
     "s_e15a424b": 1797156991771,
-    "s_1431a635": 1797157009371
+    "s_1431a635": 1797157009371,
+    "s_3617630": 1797160593111,
+    "s_8c27eca0": 1797160611359
   },
   "published": [
+    {
+      "id": "s_3617630",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ మల్లేపల్లిలో ఆరో అంతస్తు నుంచి పడిన లిఫ్ట్: ఆరుగురు కుటుంబ సభ్యులకు గాయాలు",
+      "link": "https://telugu.abplive.com/telangana/hyderabad/members-of-a-family-injured-as-apartment-lift-plummets-from-sixth-floor-in-mallepally-hyderabad-265615",
+      "presetId": "post-007",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: ABP Desam",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1680824126403-17a49819940e?fm=jpg&q=60 (3000x4500)"
+      ],
+      "facebookId": "1340993485760400_122126077413489140",
+      "instagramId": "18213869917372163",
+      "at": 1797160593111
+    },
     {
       "id": "s_e15a424b",
       "channelId": "ts-ap",
@@ -1676,25 +1697,6 @@
       "facebookId": "1340993485760400_122125471977489140",
       "instagramId": "18157317169552286",
       "at": 1796905667037
-    },
-    {
-      "id": "s_4aa84f78",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీలో 18 ప్రభుత్వ ఆసుపత్రుల్లో 50% తగ్గింపుతో మందులు, రూ.22,500కే గుండె స్టంట్",
-      "link": "https://tv9telugu.com/andhra-pradesh/andhra-pradesh-to-set-up-amrit-pharmacies-in-government-teaching-hospitals-1977397.html",
-      "presetId": "post-005",
-      "mode": "carousel",
-      "slides": 3,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125451049489140",
-      "instagramId": "17919580059472291",
-      "at": 1796897805536
     }
   ],
   "failed": [],

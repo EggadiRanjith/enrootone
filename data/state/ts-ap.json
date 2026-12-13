@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 139,
+  "lastSheetRow": 140,
   "seen": {
-    "s_5fdb9ddf": 1796915805048,
-    "s_f82721c4": 1796915823458,
     "s_8ee46940": 1796923034620,
     "s_3b2a7a4b": 1796923085424,
     "s_53556ff1": 1796923103367,
@@ -127,9 +125,32 @@
     "s_87cf6cf3": 1797167816055,
     "s_f50851af": 1797171401790,
     "s_989803d3": 1797171440922,
-    "s_a081cdd9": 1797174994669
+    "s_a081cdd9": 1797174994669,
+    "s_8697e1a6": 1797178598152
   },
   "published": [
+    {
+      "id": "s_8697e1a6",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "అమరావతికి రయ్‌మనే ప్రయాణం! రూ.915.75 కోట్లతో నర్సరావుపేట–గుంటూరు 4-లేన్ హైవే టెండర్లు!",
+      "link": "https://tv9telugu.com/andhra-pradesh/nhai-invites-tenders-for-915-crore-nh-544d-expansion-in-andhra-pradesh-1979678.html",
+      "presetId": "post-005",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1708067040722-acc6f53b6e72?fm=jpg&q=60 (3000x2020)"
+      ],
+      "facebookId": "1340993485760400_122126123163489140",
+      "instagramId": "18113506007274094",
+      "instagramCommentId": "18018970556999891",
+      "facebookCommentId": "122126123163489140_1505503721503836",
+      "at": 1797178598152
+    },
     {
       "id": "s_a081cdd9",
       "channelId": "ts-ap",
@@ -1684,26 +1705,6 @@
       "facebookId": "1340993485760400_122125529991489140",
       "instagramId": "18062880617567864",
       "at": 1796923034620
-    },
-    {
-      "id": "s_5fdb9ddf",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్ ఐటీ ఉద్యోగులకు గుడ్‌న్యూస్: జేఎన్‌టీయూ-రాయదుర్గం ప్రయాణం ఇక 20 నిమిషాల్లోనే!",
-      "link": "https://tv9telugu.com/telangana/hyderabad-brts-trial-run-dedicated-bus-lane-between-jntu-and-raidurg-1977591.html",
-      "presetId": "post-012",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125507113489140",
-      "instagramId": "18445521985176098",
-      "at": 1796915805048
     }
   ],
   "failed": [],

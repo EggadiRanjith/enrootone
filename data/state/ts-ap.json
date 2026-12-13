@@ -1,9 +1,6 @@
 {
-  "lastSheetRow": 134,
+  "lastSheetRow": 136,
   "seen": {
-    "s_ec028b20": 1796905667037,
-    "s_e2444038": 1796905717102,
-    "s_8beddf5d": 1796905735596,
     "s_4db8324f": 1796908621827,
     "s_693ad1b7": 1796912223610,
     "s_9462313f": 1796912241609,
@@ -128,9 +125,33 @@
     "s_e15a424b": 1797156991771,
     "s_1431a635": 1797157009371,
     "s_3617630": 1797160593111,
-    "s_8c27eca0": 1797160611359
+    "s_8c27eca0": 1797160611359,
+    "s_faed5ab3": 1797167797196,
+    "s_87cf6cf3": 1797167816055
   },
   "published": [
+    {
+      "id": "s_faed5ab3",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "గన్నవరం రూ.612 కోట్ల కొత్త టెర్మినల్ 90% పూర్తి: ఏడాదికి 30 లక్షల ప్రయాణికుల సామర్థ్యం!",
+      "link": "https://tv9telugu.com/andhra-pradesh/vijayawada-airport-new-terminal-nears-completion-at-rs-612-crore-pm-modi-likely-to-inaugurate-soon-1979464.html",
+      "presetId": "post-011",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1786581803813-56e8f395fca1?fm=jpg&q=60 (3000x1990)"
+      ],
+      "facebookId": "1340993485760400_122126094183489140",
+      "instagramId": "18103394123538463",
+      "instagramCommentId": "18101163524111346",
+      "facebookCommentId": "122126094183489140_1526869042644342",
+      "at": 1797167797196
+    },
     {
       "id": "s_3617630",
       "channelId": "ts-ap",
@@ -1657,46 +1678,6 @@
       "facebookId": "1340993485760400_122125483647489140",
       "instagramId": "18124279402751181",
       "at": 1796908621827
-    },
-    {
-      "id": "s_e2444038",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీ క్యాబినెట్ వరాలు: విశాఖలో బే టెక్ సిటీ, హౌసింగ్ లబ్ధిదారులకు రిజిస్ట్రేషన్ మాఫీ",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/ap-cabinet-meeting/1701/126225011",
-      "presetId": "post-005",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125472547489140",
-      "instagramId": "18106587305533610",
-      "at": 1796905717102
-    },
-    {
-      "id": "s_ec028b20",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్ కొత్వాల్‌గూడలో రూ.530 కోట్లతో అంతర్జాతీయ ఔట్‌లెట్ మాల్, అడ్వెంచర్ హబ్",
-      "link": "https://tv9telugu.com/telangana/hyderabad/hyderabad-kothwalguda-rs-530-crore-international-outlet-mall-entertainment-hub-1977383.html",
-      "presetId": "post-018",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125471977489140",
-      "instagramId": "18157317169552286",
-      "at": 1796905667037
     }
   ],
   "failed": [],

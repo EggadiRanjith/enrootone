@@ -1,8 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_58db4889": 1796894210214,
-    "s_bf4589a2": 1796894257584,
     "s_4aa84f78": 1796897805536,
     "s_ec028b20": 1796905667037,
     "s_e2444038": 1796905717102,
@@ -127,9 +125,33 @@
     "s_36827322": 1797153418206,
     "s_89278bd1": 1797153453361,
     "s_7d74548d": 1797153470450,
-    "s_b024a698": 1797153472370
+    "s_b024a698": 1797153472370,
+    "s_e15a424b": 1797156991771,
+    "s_1431a635": 1797157009371
   },
   "published": [
+    {
+      "id": "s_e15a424b",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "మంగళగిరి పేదలకు 5,600 జీ+15 టిడ్కో ఇళ్లు: రూ.1,390 కోట్లతో పీపీపీ ప్రాజెక్టు!",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126226836",
+      "presetId": "post-015",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1763656062973-22111c6bbe2d?fm=jpg&q=60 (3000x3995)"
+      ],
+      "facebookId": "1340993485760400_122126069685489140",
+      "instagramId": "18133305302476452",
+      "instagramCommentId": "17869563969692310",
+      "facebookCommentId": "122126069685489140_2090211544948413",
+      "at": 1797156991771
+    },
     {
       "id": "s_89278bd1",
       "channelId": "ts-ap",
@@ -1673,44 +1695,6 @@
       "facebookId": "1340993485760400_122125451049489140",
       "instagramId": "17919580059472291",
       "at": 1796897805536
-    },
-    {
-      "id": "s_bf4589a2",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణలో నిపా హైఅలర్ట్: 692 మంది క్వారంటైన్, జగిత్యాలలో వారం రోజులు కల్లుపై నిషేధం",
-      "link": "https://telugu.abplive.com/telangana/telangana-nipah-virus-cases-deaths-jagtial-karimnagar-toddy-alert-265398",
-      "presetId": "post-015",
-      "mode": "carousel",
-      "slides": 3,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125440621489140",
-      "instagramId": "17979499080144859",
-      "at": 1796894257584
-    },
-    {
-      "id": "s_58db4889",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "చెత్త నుంచి సంపద: ఏపీలో 'అమరావతి గోల్డ్' ఎరువు — రూ.500కే 50 కిలోల బస్తా!",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/amaravati/1799/126224683",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 2,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125440051489140",
-      "instagramId": "18225023176352562",
-      "at": 1796894210214
     }
   ],
   "failed": [],

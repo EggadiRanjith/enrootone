@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_ef117230": 1796887008580,
     "s_58db4889": 1796894210214,
     "s_bf4589a2": 1796894257584,
     "s_4aa84f78": 1796897805536,
@@ -124,9 +123,55 @@
     "s_34581e9a": 1797145166236,
     "s_ef1db3df": 1797145205018,
     "s_5d2f9afb": 1797145224163,
-    "s_b844bd68": 1797145226794
+    "s_b844bd68": 1797145226794,
+    "s_36827322": 1797153418206,
+    "s_89278bd1": 1797153453361,
+    "s_7d74548d": 1797153470450,
+    "s_b024a698": 1797153472370
   },
   "published": [
+    {
+      "id": "s_89278bd1",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "పల్నాడులో గ్రామానికి కిలోమీటర్ దూరంలో పెద్దపులి సంచారం: అటవీశాఖ హై అలర్ట్",
+      "link": "https://tv9telugu.com/andhra-pradesh/explorer-tiger-returns-near-habitations-in-palnadu-ap-forest-officials-issue-alert-1979208.html",
+      "presetId": "post-004",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1730014392621-10de7b9bc20f?fm=jpg&q=60 (3000x4500)"
+      ],
+      "facebookId": "1340993485760400_122126062839489140",
+      "instagramId": "18134853418843939",
+      "at": 1797153453361
+    },
+    {
+      "id": "s_36827322",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణ వెటర్నరీ వర్సిటీలో 117 ఫ్యాకల్టీ ఉద్యోగాలు: జనవరి 13 వరకు దరఖాస్తు ఛాన్స్!",
+      "link": "https://tv9telugu.com/career-jobs/pvnrtvu-recruitment-2026-notification-released-for-117-faculty-posts-1979151.html",
+      "presetId": "post-015",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1771325650578-c582b223f959?fm=jpg&q=60 (3000x1997)"
+      ],
+      "facebookId": "1340993485760400_122126062539489140",
+      "instagramId": "18110160164528671",
+      "instagramCommentId": "18136488082703746",
+      "facebookCommentId": "122126062539489140_1470176745278458",
+      "at": 1797153418206
+    },
     {
       "id": "s_ef1db3df",
       "channelId": "ts-ap",
@@ -1666,25 +1711,6 @@
       "facebookId": "1340993485760400_122125440051489140",
       "instagramId": "18225023176352562",
       "at": 1796894210214
-    },
-    {
-      "id": "s_ef117230",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్‌లో డ్రోన్ పోలీసింగ్: డయల్ 112 ఫోన్ చేస్తే 5 నిమిషాల్లోనే స్పాట్‌కు డ్రోన్!",
-      "link": "https://www.eenadu.net/telugu-news/telangana/a-system-designed-to-deploy-a-drone-ahead-of-the-police/1899/126224795",
-      "presetId": "post-004",
-      "mode": "carousel",
-      "slides": 2,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125420755489140",
-      "instagramId": "17899196940456705",
-      "at": 1796887008580
     }
   ],
   "failed": [],

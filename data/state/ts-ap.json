@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_76ff2fde": 1796879804812,
     "s_26111d4": 1796883415635,
     "s_ef117230": 1796887008580,
     "s_58db4889": 1796894210214,
@@ -120,9 +119,33 @@
     "s_341feb98": 1797128193204,
     "s_4eb34800": 1797131816179,
     "s_91bde4f0": 1797139002619,
-    "s_91d001fe": 1797139020776
+    "s_91d001fe": 1797139020776,
+    "s_c89fa9b": 1797142601106,
+    "s_4a9cdb56": 1797142619161
   },
   "published": [
+    {
+      "id": "s_c89fa9b",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "ఎల్‌ఆర్‌ఎస్ దరఖాస్తుదారులకు గుడ్ న్యూస్: 25.44 లక్షల ప్లాట్లపై సీఎం రేవంత్ కీలక ఆదేశం!",
+      "link": "https://www.eenadu.net/telugu-news/telangana/cm-revanth-reddy-reviewed-urban-infrastructure-projects/1899/126226838",
+      "presetId": "post-012",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1770174080754-daf63fed21be?fm=jpg&q=60 (3000x1889)"
+      ],
+      "facebookId": "1340993485760400_122126041017489140",
+      "instagramId": "18653900386017596",
+      "instagramCommentId": "18087425156542423",
+      "facebookCommentId": "122126041017489140_1902217837799790",
+      "at": 1797142601106
+    },
     {
       "id": "s_91bde4f0",
       "channelId": "ts-ap",
@@ -1634,25 +1657,6 @@
       "facebookId": "1340993485760400_122125413321489140",
       "instagramId": "18207124432333063",
       "at": 1796883415635
-    },
-    {
-      "id": "s_76ff2fde",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "రేపటి నుంచే తెలంగాణలో ఖేలో ఇండియా: 6 నగరాల్లో పోటీలు, తొలిసారి కర్ర సాము!",
-      "link": "https://www.sakshi.com/telugu-news/telangana/khelo-india-youth-games-2026-takes-place-telangana-december-11th-22nd-2983562",
-      "presetId": "post-009",
-      "mode": "carousel",
-      "slides": 3,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125405833489140",
-      "instagramId": "18111104837202404",
-      "at": 1796879804812
     }
   ],
   "failed": [],

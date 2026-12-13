@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 143,
+  "lastSheetRow": 144,
   "seen": {
-    "s_7c30fd07": 1796930225753,
-    "s_5c44fe15": 1796930245004,
     "s_17cdc620": 1796937415473,
     "s_39d9e3eb": 1796937464065,
     "s_9726413f": 1796937482274,
@@ -125,9 +123,33 @@
     "s_8697e1a6": 1797178598152,
     "s_7ef3e7f0": 1797182198394,
     "s_df58008e": 1797189389498,
-    "s_87fe02d2": 1797189428960
+    "s_87fe02d2": 1797189428960,
+    "s_9a1ff730": 1797192999418
   },
   "published": [
+    {
+      "id": "s_9a1ff730",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "ఇస్రోతో కలిసి పనిచేసే గోల్డెన్ ఛాన్స్! శ్రీహరికోట ‘షార్’ 5 కీలక ప్రాజెక్టులకు పిలుపు!",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/invitation-to-educational-institutions-and-scientists-for-5-key-projects/1799/126226840",
+      "presetId": "post-010",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "backdrop_only",
+      "mediaCredit": "",
+      "mediaAudit": [
+        "Gemini image REJECTED (Over/underexposed image (brightness 14.5)): https://images.unsplash.com/photo-1516850228053-a807778c4e0f?fm=jpg&q=60",
+        "Own article scrape REJECTED (Failed download, size (<18KB), resolution, or aspect check): https://assets.eenadu.net/featureimages/680X310/126226840-680X310.webp"
+      ],
+      "facebookId": "1340993485760400_122126220573489140",
+      "instagramId": "18151307275583574",
+      "instagramCommentId": "17932426407439378",
+      "facebookCommentId": "122126220573489140_1463062082099283",
+      "at": 1797192999418
+    },
     {
       "id": "s_87fe02d2",
       "channelId": "ts-ap",
@@ -1688,28 +1710,6 @@
       "instagramCommentId": "18471700921191227",
       "facebookCommentId": "122125568685489140_1170737482579988",
       "at": 1796937415473
-    },
-    {
-      "id": "s_7c30fd07",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "7,112 కానిస్టేబుల్ పోస్టులకు పరీక్ష ఖరారు: డిసెంబర్ 12 నుంచే హాల్‌టికెట్లు!",
-      "link": "https://www.eenadu.net/telugu-news/telangana/constable-preliminary-written-exam-on-the-20th-of-this-month/1801/126225101",
-      "presetId": "post-012",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125551747489140",
-      "instagramId": "17978025330183094",
-      "instagramCommentId": "17915956710660805",
-      "facebookCommentId": "122125551747489140_1472271345111681",
-      "at": 1796930225753
     }
   ],
   "failed": [],

@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 136,
+  "lastSheetRow": 138,
   "seen": {
-    "s_4db8324f": 1796908621827,
     "s_693ad1b7": 1796912223610,
     "s_9462313f": 1796912241609,
     "s_5fdb9ddf": 1796915805048,
@@ -127,9 +126,55 @@
     "s_3617630": 1797160593111,
     "s_8c27eca0": 1797160611359,
     "s_faed5ab3": 1797167797196,
-    "s_87cf6cf3": 1797167816055
+    "s_87cf6cf3": 1797167816055,
+    "s_f50851af": 1797171401790,
+    "s_989803d3": 1797171440922
   },
   "published": [
+    {
+      "id": "s_989803d3",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "మంచిర్యాలలో బర్త్‌డే కేక్‌లో టాబ్లెట్లు! మహిళకు అస్వస్థత.. తనిఖీల అనంతరం బేకరీ సీజ్!",
+      "link": "https://tv9telugu.com/telangana/tablets-found-inside-birthday-cake-in-mancherial-woman-hospitalized-bakery-seized-1979647.html",
+      "presetId": "post-003",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1796623617679-971cf70bc851?fm=jpg&q=60 (3000x2003)"
+      ],
+      "facebookId": "1340993485760400_122126103381489140",
+      "instagramId": "18664176421016661",
+      "instagramCommentId": "18200185702392571",
+      "facebookCommentId": "122126103381489140_3850898311729621",
+      "at": 1797171440922
+    },
+    {
+      "id": "s_f50851af",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "విశాఖలో విరాట్ కోహ్లీ చరిత్ర! 1,000 అంతర్జాతీయ పరుగులు చేసిన తొలి బ్యాటర్‌గా రికార్డు!",
+      "link": "https://tv9telugu.com/sports/cricket-news/virat-kohli-creates-history-in-vizag-becomes-first-batter-to-score-1000-international-runs-at-the-venue-1979445.html",
+      "presetId": "post-002",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1750716413756-b66624b64ce4?fm=jpg&q=60 (3000x1889)"
+      ],
+      "facebookId": "1340993485760400_122126102655489140",
+      "instagramId": "17891523024690900",
+      "instagramCommentId": "18122760346768793",
+      "facebookCommentId": "122126102655489140_1201866996128907",
+      "at": 1797171401790
+    },
     {
       "id": "s_faed5ab3",
       "channelId": "ts-ap",
@@ -1658,26 +1703,6 @@
       "facebookId": "1340993485760400_122125494993489140",
       "instagramId": "18196172815405829",
       "at": 1796912223610
-    },
-    {
-      "id": "s_4db8324f",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "మొయినాబాద్‌లో స్కూల్ బస్సు దగ్ధం: డ్రైవర్ శేఖర్ సమయస్ఫూర్తితో విద్యార్థులంతా సేఫ్!",
-      "link": "https://tv9telugu.com/telangana/rangareddy-school-bus-fire-major-accident-averted-as-driver-rescues-students-1977592.html",
-      "presetId": "post-011",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125483647489140",
-      "instagramId": "18124279402751181",
-      "at": 1796908621827
     }
   ],
   "failed": [],

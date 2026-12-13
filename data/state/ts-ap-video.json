@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_bf4589a2": 1796894835109,
     "s_4aa84f78": 1796898436465,
     "s_ec028b20": 1796905639239,
     "s_e2444038": 1796905710252,
@@ -65,9 +64,33 @@
     "s_5d2f9afb": 1797146867371,
     "s_b844bd68": 1797146980104,
     "s_7d74548d": 1797154162853,
-    "s_b024a698": 1797154258060
+    "s_b024a698": 1797154258060,
+    "s_1431a635": 1797157692302
   },
   "published": [
+    {
+      "id": "s_1431a635",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "పూరీ జగన్నాథుని నీలచక్రం వెనుక బంగారు సూర్యాస్తమయం: భక్తులను ఆకట్టుకుంటున్న దివ్య దృశ్యం!",
+      "link": "sheet://row-132",
+      "presetId": "post-009",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (1356 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797136180/enrootone/"
+      ],
+      "youtubeError": "YouTube resumable init failed: The user has exceeded the number of videos they may upload.",
+      "facebookId": "2169563256978483",
+      "instagramId": "17912290938670078",
+      "instagramCommentId": "18144552133715104",
+      "facebookCommentId": "2169563256978483_1178053431431219",
+      "at": 1797157692302
+    },
     {
       "id": "s_b024a698",
       "channelId": "ts-ap",
@@ -1549,30 +1572,18 @@
       "facebookId": "1020480357792381",
       "instagramId": "18028246649928651",
       "at": 1796898436465
-    },
-    {
-      "id": "s_bf4589a2",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణలో నిపా హైఅలర్ట్: 692 మంది క్వారంటైన్, జగిత్యాలలో వారం రోజులు కల్లుపై నిషేధం",
-      "link": "https://telugu.abplive.com/telangana/telangana-nipah-virus-cases-deaths-jagtial-karimnagar-toddy-alert-265398",
-      "presetId": "post-015",
-      "mode": "video",
-      "slides": 1,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "youtubeId": "9MAWtKeuVLc",
-      "youtubeUrl": "https://youtube.com/shorts/9MAWtKeuVLc",
-      "facebookId": "29830418506643681",
-      "instagramId": "18033581255692968",
-      "at": 1796894835109
     }
   ],
   "failed": [
+    {
+      "id": "s_1431a635",
+      "title": "పూరీ జగన్నాథుని నీలచక్రం వెనుక బంగారు సూర్యాస్తమయం: భక్తులను ఆకట్టుకుంటున్న దివ్య దృశ్యం!",
+      "errors": [
+        "YouTube: YouTube resumable init failed: The user has exceeded the number of videos they may upload."
+      ],
+      "partialSuccess": true,
+      "at": 1797157692302
+    },
     {
       "id": "s_6d88a85c",
       "title": "15 ఏళ్లలో 20 బోర్లు ఫెయిల్.. చివరి ప్రయత్నంలో 120 అడుగుల్లోనే పాతాళ గంగ: రైతు ఆనంద నృత్యం!",

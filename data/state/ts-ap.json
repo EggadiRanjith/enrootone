@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_26111d4": 1796883415635,
     "s_ef117230": 1796887008580,
     "s_58db4889": 1796894210214,
     "s_bf4589a2": 1796894257584,
@@ -121,9 +120,57 @@
     "s_91bde4f0": 1797139002619,
     "s_91d001fe": 1797139020776,
     "s_c89fa9b": 1797142601106,
-    "s_4a9cdb56": 1797142619161
+    "s_4a9cdb56": 1797142619161,
+    "s_34581e9a": 1797145166236,
+    "s_ef1db3df": 1797145205018,
+    "s_5d2f9afb": 1797145224163,
+    "s_b844bd68": 1797145226794
   },
   "published": [
+    {
+      "id": "s_ef1db3df",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "టోల్‌ప్లాజా వద్ద ఆగకుండానే దూసుకెళ్లొచ్చు! ఫిబ్రవరి నుంచి ఏపీలో 3 చోట్ల కొత్త విధానం!",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/vehicles-pass-through-3-toll-plazas-in-ap-without-stopping/1799/126226770",
+      "presetId": "post-004",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1796479523133-d74e5c32db6a?fm=jpg&q=60 (3000x4000)"
+      ],
+      "facebookId": "1340993485760400_122126045601489140",
+      "instagramId": "17930202555201722",
+      "instagramCommentId": "18123771587009884",
+      "facebookCommentId": "122126045601489140_1244181584618659",
+      "at": 1797145205018
+    },
+    {
+      "id": "s_34581e9a",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణ స్పెషల్ టెట్-2లో టీచర్ల సత్తా: 86.25% ఉత్తీర్ణత.. మిగిలిన వారికి మరో 2 ఛాన్సులు!",
+      "link": "https://tv9telugu.com/career-jobs/telangana-special-tet-2-results-2026-released-86-25-percent-teachers-qualify-1979174.html",
+      "presetId": "post-016",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1509062522246-3755977927d7?fm=jpg&q=60 (3000x1867)"
+      ],
+      "facebookId": "1340993485760400_122126045175489140",
+      "instagramId": "18102305984453916",
+      "instagramCommentId": "17958936183341386",
+      "facebookCommentId": "122126045175489140_1121553300912213",
+      "at": 1797145166236
+    },
     {
       "id": "s_c89fa9b",
       "channelId": "ts-ap",
@@ -1638,25 +1685,6 @@
       "facebookId": "1340993485760400_122125420755489140",
       "instagramId": "17899196940456705",
       "at": 1796887008580
-    },
-    {
-      "id": "s_26111d4",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "దేశంలోనే ఏపీ నంబర్-1: ఫుడ్ ప్రాసెసింగ్ ఉపాధిలో అగ్రస్థానం.. జాతీయ అవార్డు కైవసం!",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126224800",
-      "presetId": "post-004",
-      "mode": "carousel",
-      "slides": 2,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125413321489140",
-      "instagramId": "18207124432333063",
-      "at": 1796883415635
     }
   ],
   "failed": [],

@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 146,
+  "lastSheetRow": 147,
   "seen": {
-    "s_66234b10": 1796941028894,
-    "s_c311a803": 1796941047569,
     "s_6767f93c": 1796944608587,
     "s_3779f1e3": 1796944626352,
     "s_9b9c725d": 1796951799177,
@@ -122,9 +120,30 @@
     "s_87fe02d2": 1797189428960,
     "s_9a1ff730": 1797192999418,
     "s_109fa40": 1797200202771,
-    "s_d3d2e6b8": 1797200242962
+    "s_d3d2e6b8": 1797200242962,
+    "s_86fbc2a8": 1797202797373
   },
   "published": [
+    {
+      "id": "s_86fbc2a8",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణ లోక్‌అదాలత్ రికార్డు! ఒక్కరోజే 4.57 లక్షల కేసులు, రూ.607 కోట్ల వివాదాలు పరిష్కారం!",
+      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126226938",
+      "presetId": "post-004",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1568092806323-8ec13dfa9b92?fm=jpg&q=60 (3000x2250)"
+      ],
+      "facebookId": "1340993485760400_122126242125489140",
+      "instagramId": "18136738522749106",
+      "at": 1797202797373
+    },
     {
       "id": "s_d3d2e6b8",
       "channelId": "ts-ap",
@@ -1685,28 +1704,6 @@
       "facebookId": "1340993485760400_122125585521489140",
       "instagramId": "18646976185039121",
       "at": 1796944608587
-    },
-    {
-      "id": "s_66234b10",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "62 ఏళ్ల వయసులో 3,000 కి.మీ సైకిల్ యాత్ర: భీమవరం నుంచి దిల్లీ చేరిన తెలుగింటి మహిళ!",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/a-cycling-expedition-from-bhimavaram-to-delhi-concluded-on-thursday/1701/126225119",
-      "presetId": "post-004",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125576953489140",
-      "instagramId": "18112780034361010",
-      "instagramCommentId": "18102568340556391",
-      "facebookCommentId": "122125576953489140_1667242547854517",
-      "at": 1796941028894
     }
   ],
   "failed": [],

@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_727ed634": 1796858220406,
     "s_ce20319f": 1796861813364,
     "s_a6b74dee": 1796865429156,
     "s_2804adaf": 1796872600448,
@@ -120,9 +119,32 @@
     "s_5a00f5ec": 1797110223512,
     "s_2f4c44bb": 1797110241567,
     "s_dc0c1ba0": 1797113784031,
-    "s_29b6c4c9": 1797117383419
+    "s_29b6c4c9": 1797117383419,
+    "s_74802ce1": 1797120999330
   },
   "published": [
+    {
+      "id": "s_74802ce1",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ ఆస్తి కొనుగోలుదారులకు కొత్త రూల్: రిజిస్ట్రేషన్ వేళే 0.50% వరకు మ్యుటేషన్ ఫీజు!",
+      "link": "https://www.10tv.in/telugu-news/telangana/ap-govt-issues-go-309-mutation-fee-during-property-registration-sn-1168886.html",
+      "presetId": "post-005",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: 10TV",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1741156386380-0236c72eb6f9?fm=jpg&q=60 (3000x2001)"
+      ],
+      "facebookId": "1340993485760400_122125999803489140",
+      "instagramId": "18014238053779913",
+      "instagramCommentId": "18086861102732812",
+      "facebookCommentId": "122125999803489140_2181856465779634",
+      "at": 1797120999330
+    },
     {
       "id": "s_29b6c4c9",
       "channelId": "ts-ap",
@@ -1640,25 +1662,6 @@
       "facebookId": "1340993485760400_122125371087489140",
       "instagramId": "18122314456795881",
       "at": 1796861813364
-    },
-    {
-      "id": "s_727ed634",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "ఆధార్ అప్‌డేట్ కోసం ఇక క్యూలైన్లకు చెక్! పోస్టాఫీసుల్లో త్వరలో అపాయింట్‌మెంట్ సదుపాయం",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/appointment-facility-for-aadhaar-services-at-post-offices-soon/1701/126224434",
-      "presetId": "post-004",
-      "mode": "carousel",
-      "slides": 3,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125364871489140",
-      "instagramId": "18191638345423792",
-      "at": 1796858220406
     }
   ],
   "failed": [],

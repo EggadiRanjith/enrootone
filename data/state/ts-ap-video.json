@@ -1,8 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_ef117230": 1796887645971,
-    "s_58db4889": 1796891230611,
     "s_bf4589a2": 1796894835109,
     "s_4aa84f78": 1796898436465,
     "s_ec028b20": 1796905639239,
@@ -65,9 +63,59 @@
     "s_91d001fe": 1797136234018,
     "s_4a9cdb56": 1797143252025,
     "s_5d2f9afb": 1797146867371,
-    "s_b844bd68": 1797146980104
+    "s_b844bd68": 1797146980104,
+    "s_7d74548d": 1797154162853,
+    "s_b024a698": 1797154258060
   },
   "published": [
+    {
+      "id": "s_b024a698",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "డబ్బు, హోదాతో పనిలేదు.. స్వచ్ఛమైన ప్రేమ అంటే మూగజీవులదే! మనసు గెలుచుకుంటున్న వైరల్ వీడియో!",
+      "link": "sheet://row-130",
+      "presetId": "post-008",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (2473 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797136112/enrootone/"
+      ],
+      "youtubeId": "iiH34iPMmZg",
+      "youtubeUrl": "https://youtube.com/shorts/iiH34iPMmZg",
+      "facebookId": "2171412963764834",
+      "instagramId": "18019332968967370",
+      "instagramCommentId": "18102203747396760",
+      "facebookCommentId": "2171412963764834_1485850743693542",
+      "at": 1797154258060
+    },
+    {
+      "id": "s_7d74548d",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తేనెటీగల దాడిలో చిక్కుకున్న యువతి.. ప్రాణాలకు తెగించి కాపాడిన బైకర్ ధైర్యానికి సెల్యూట్!",
+      "link": "sheet://row-128",
+      "presetId": "post-009",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (37926 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797136063/enrootone/"
+      ],
+      "youtubeId": "54hYG8Qt3UA",
+      "youtubeUrl": "https://youtube.com/shorts/54hYG8Qt3UA",
+      "facebookId": "1144066295127353",
+      "instagramId": "18148652113595519",
+      "instagramCommentId": "18174312379473058",
+      "facebookCommentId": "1144066295127353_1705088897731135",
+      "at": 1797154162853
+    },
     {
       "id": "s_b844bd68",
       "channelId": "ts-ap",
@@ -1522,48 +1570,6 @@
       "facebookId": "29830418506643681",
       "instagramId": "18033581255692968",
       "at": 1796894835109
-    },
-    {
-      "id": "s_58db4889",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "చెత్త నుంచి సంపద: ఏపీలో 'అమరావతి గోల్డ్' ఎరువు — రూ.500కే 50 కిలోల బస్తా!",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/amaravati/1799/126224683",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "youtubeId": "1E8jBUUClsE",
-      "youtubeUrl": "https://youtube.com/shorts/1E8jBUUClsE",
-      "facebookId": "1750574107067710",
-      "instagramId": "18120145652518834",
-      "at": 1796891230611
-    },
-    {
-      "id": "s_ef117230",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్‌లో డ్రోన్ పోలీసింగ్: డయల్ 112 ఫోన్ చేస్తే 5 నిమిషాల్లోనే స్పాట్‌కు డ్రోన్!",
-      "link": "https://www.eenadu.net/telugu-news/telangana/a-system-designed-to-deploy-a-drone-ahead-of-the-police/1899/126224795",
-      "presetId": "post-004",
-      "mode": "video",
-      "slides": 1,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "youtubeId": "dz_N2q43aGU",
-      "youtubeUrl": "https://youtube.com/shorts/dz_N2q43aGU",
-      "facebookId": "1665733285230905",
-      "instagramId": "17912723643330388",
-      "at": 1796887645971
     }
   ],
   "failed": [

@@ -1,13 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_232b6b95": 1796851653260,
-    "s_727ed634": 1796855240505,
-    "s_ce20319f": 1796862458260,
-    "s_3212d6f": 1796862528406,
-    "s_a6b74dee": 1796866067293,
-    "s_2804adaf": 1796869639865,
-    "s_74bb79e1": 1796873224018,
     "s_763584a": 1796876824598,
     "s_76ff2fde": 1796880425754,
     "s_26111d4": 1796884055852,
@@ -71,9 +64,34 @@
     "s_64084121": 1797100120624,
     "s_ca9ed788": 1797103787114,
     "s_f829133d": 1797107364570,
-    "s_2f4c44bb": 1797111092290
+    "s_2f4c44bb": 1797111092290,
+    "s_91d001fe": 1797136234018
   },
   "published": [
+    {
+      "id": "s_91d001fe",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "‘ఇడుపు కాయితం’ థాంక్యూ మీట్‌లో ప్రియదర్శి, నాగదుర్గ టీమ్ స్టెప్పులు వైరల్!",
+      "link": "sheet://row-120",
+      "presetId": "post-008",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (62640 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797135694/enrootone/"
+      ],
+      "youtubeId": "D0CQVO81RC0",
+      "youtubeUrl": "https://youtube.com/shorts/D0CQVO81RC0",
+      "facebookId": "1692753009257794",
+      "instagramId": "18093335678284899",
+      "instagramCommentId": "18122604883967602",
+      "facebookCommentId": "1692753009257794_985611474372632",
+      "at": 1797136234018
+    },
     {
       "id": "s_2f4c44bb",
       "channelId": "ts-ap",
@@ -1538,153 +1556,6 @@
       "facebookId": "1190509610084215",
       "instagramId": "18398322295161412",
       "at": 1796876824598
-    },
-    {
-      "id": "s_74bb79e1",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్ ఐటీ కారిడార్‌లో కాంట్రాఫ్లో బీఆర్టీఎస్: గంట ప్రయాణం 15–20 నిమిషాల్లో",
-      "link": "https://www.10tv.in/telugu-news/telangana/telangana-government-key-decision-contraflow-brts-system-to-be-implemented-to-address-traffic-issues-in-hyderabad-it-corridor-hn-1168138.html",
-      "presetId": "post-012",
-      "mode": "video",
-      "slides": 1,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "youtubeId": "6yWj1gRQ9YQ",
-      "youtubeUrl": "https://youtube.com/shorts/6yWj1gRQ9YQ",
-      "facebookId": "2366717137517100",
-      "instagramId": "18123778252979659",
-      "at": 1796873224018
-    },
-    {
-      "id": "s_2804adaf",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "గ్రూప్-2, ఎస్సై, కానిస్టేబుల్ ఉద్యోగాలకు ఏపీలో ఉచిత కోచింగ్ ప్రారంభం",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126224768",
-      "presetId": "post-015",
-      "mode": "video",
-      "slides": 1,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "youtubeId": "w-islS9lhn4",
-      "youtubeUrl": "https://youtube.com/shorts/w-islS9lhn4",
-      "facebookId": "2395137251300123",
-      "instagramId": "18203839036391771",
-      "at": 1796869639865
-    },
-    {
-      "id": "s_a6b74dee",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణ ఉద్యమకారులకు గుడ్ న్యూస్: వారంలో గుర్తింపు కోసం ప్రత్యేక ప్రభుత్వ వెబ్‌సైట్",
-      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126224783",
-      "presetId": "post-004",
-      "mode": "video",
-      "slides": 1,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "youtubeId": "VokskgSaOek",
-      "youtubeUrl": "https://youtube.com/shorts/VokskgSaOek",
-      "facebookId": "1901682174599194",
-      "instagramId": "18028384703715463",
-      "at": 1796866067293
-    },
-    {
-      "id": "s_3212d6f",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "మిర్చి రైతులకు శుభవార్త: వరంగల్, గుంటూరు మార్కెట్లలో పెరిగిన ఎర్ర బంగారం ధరలు",
-      "link": "https://www.10tv.in/telugu-news/telangana/chilli-prices-are-rising-in-andhra-pradesh-and-telangana-states-hn-1167835.html",
-      "presetId": "post-004",
-      "mode": "video",
-      "slides": 1,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "youtubeId": "Z5j1_SVr6Hs",
-      "youtubeUrl": "https://youtube.com/shorts/Z5j1_SVr6Hs",
-      "facebookId": "3413343772203668",
-      "instagramId": "18112454474202774",
-      "at": 1796862528406
-    },
-    {
-      "id": "s_ce20319f",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "దుత్తలూరులో రూ.7,500 కోట్ల డిఫెన్స్ డ్రోన్ యూనిట్: 20 వేల స్థానిక ఉద్యోగాలు",
-      "link": "https://www.10tv.in/telugu-news/andhra-pradesh/udayagiri-duttalur-defense-drone-unit-bhoomi-pooja-done-sn-1168005.html",
-      "presetId": "post-010",
-      "mode": "video",
-      "slides": 1,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "youtubeId": "Phf67FRYOL8",
-      "youtubeUrl": "https://youtube.com/shorts/Phf67FRYOL8",
-      "facebookId": "1509846394438542",
-      "instagramId": "17959435221325718",
-      "at": 1796862458260
-    },
-    {
-      "id": "s_727ed634",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "ఆధార్ అప్‌డేట్ కోసం ఇక క్యూలైన్లకు చెక్! పోస్టాఫీసుల్లో త్వరలో అపాయింట్‌మెంట్ సదుపాయం",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/appointment-facility-for-aadhaar-services-at-post-offices-soon/1701/126224434",
-      "presetId": "post-004",
-      "mode": "video",
-      "slides": 1,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "youtubeId": "0GtFbRPTYkk",
-      "youtubeUrl": "https://youtube.com/shorts/0GtFbRPTYkk",
-      "facebookId": "1191306996671203",
-      "instagramId": "18443844394182910",
-      "at": 1796855240505
-    },
-    {
-      "id": "s_232b6b95",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణలో ఖేలో ఇండియా సంబరం: డిసెంబర్ 11 నుంచి 6 నగరాల్లో 5,914 మంది అథ్లెట్ల పోరు!",
-      "link": "https://telugu.abplive.com/sports/national-sports-event-telangana-ready-to-host-khelo-india-youth-games-from-december-11-265321",
-      "presetId": "post-003",
-      "mode": "video",
-      "slides": 1,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "youtubeId": "qWyIgKGjtto",
-      "youtubeUrl": "https://youtube.com/shorts/qWyIgKGjtto",
-      "facebookId": "1158814339869379",
-      "instagramId": "17983474146159369",
-      "at": 1796851653260
     }
   ],
   "failed": [

@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_26111d4": 1796884055852,
     "s_ef117230": 1796887645971,
     "s_58db4889": 1796891230611,
     "s_bf4589a2": 1796894835109,
@@ -64,9 +63,59 @@
     "s_f829133d": 1797107364570,
     "s_2f4c44bb": 1797111092290,
     "s_91d001fe": 1797136234018,
-    "s_4a9cdb56": 1797143252025
+    "s_4a9cdb56": 1797143252025,
+    "s_5d2f9afb": 1797146867371,
+    "s_b844bd68": 1797146980104
   },
   "published": [
+    {
+      "id": "s_b844bd68",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "మహేశ్ బాబు – నమ్రతల అన్యోన్య ప్రయాణం: అభిమానుల మనసు గెలుచుకుంటున్న క్యూట్ వీడియో వైరల్!",
+      "link": "sheet://row-126",
+      "presetId": "post-009",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (2400 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797135736/enrootone/"
+      ],
+      "youtubeId": "qIaAPynrsgs",
+      "youtubeUrl": "https://youtube.com/shorts/qIaAPynrsgs",
+      "facebookId": "1034962702991975",
+      "instagramId": "17955301296057193",
+      "instagramCommentId": "18019190945770527",
+      "facebookCommentId": "1034962702991975_4525009164380842",
+      "at": 1797146980104
+    },
+    {
+      "id": "s_5d2f9afb",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "మూగజీవులపై కాస్త కరుణ చూపిద్దాం.. మనసును హత్తుకునే ఈ వీడియో నెట్టింట వైరల్!",
+      "link": "sheet://row-124",
+      "presetId": "post-013",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (4523 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797135709/enrootone/"
+      ],
+      "youtubeId": "0Fhzg5CU3hw",
+      "youtubeUrl": "https://youtube.com/shorts/0Fhzg5CU3hw",
+      "facebookId": "1190279227078598",
+      "instagramId": "18081656759449700",
+      "instagramCommentId": "18275396446306209",
+      "facebookCommentId": "1190279227078598_1895217031471302",
+      "at": 1797146867371
+    },
     {
       "id": "s_4a9cdb56",
       "channelId": "ts-ap",
@@ -1515,27 +1564,6 @@
       "facebookId": "1665733285230905",
       "instagramId": "17912723643330388",
       "at": 1796887645971
-    },
-    {
-      "id": "s_26111d4",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "దేశంలోనే ఏపీ నంబర్-1: ఫుడ్ ప్రాసెసింగ్ ఉపాధిలో అగ్రస్థానం.. జాతీయ అవార్డు కైవసం!",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126224800",
-      "presetId": "post-004",
-      "mode": "video",
-      "slides": 1,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "youtubeId": "Mlq6iRm9QEw",
-      "youtubeUrl": "https://youtube.com/shorts/Mlq6iRm9QEw",
-      "facebookId": "1138867395618531",
-      "instagramId": "18021989213959801",
-      "at": 1796884055852
     }
   ],
   "failed": [

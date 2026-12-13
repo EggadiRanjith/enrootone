@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 140,
+  "lastSheetRow": 141,
   "seen": {
     "s_8ee46940": 1796923034620,
     "s_3b2a7a4b": 1796923085424,
@@ -126,9 +126,32 @@
     "s_f50851af": 1797171401790,
     "s_989803d3": 1797171440922,
     "s_a081cdd9": 1797174994669,
-    "s_8697e1a6": 1797178598152
+    "s_8697e1a6": 1797178598152,
+    "s_7ef3e7f0": 1797182198394
   },
   "published": [
+    {
+      "id": "s_7ef3e7f0",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణలో 7 రోజుల పాటు దట్టమైన పొగమంచు! ఉదయం 5–8 గంటల మధ్య హైదరాబాద్ శివార్లలో అలర్ట్!",
+      "link": "https://tv9telugu.com/andhra-pradesh/ap-telangana-weather-forecast-imd-warns-of-cold-wave-and-fog-intensity-1979670.html",
+      "presetId": "post-012",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1513282168129-97aac1a90027?fm=jpg&q=60 (3000x2000)"
+      ],
+      "facebookId": "1340993485760400_122126145099489140",
+      "instagramId": "18119320283591736",
+      "instagramCommentId": "18001780647102237",
+      "facebookCommentId": "122126145099489140_1147010811278499",
+      "at": 1797182198394
+    },
     {
       "id": "s_8697e1a6",
       "channelId": "ts-ap",

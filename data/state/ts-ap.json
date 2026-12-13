@@ -120,9 +120,32 @@
     "s_29b6c4c9": 1797117383419,
     "s_74802ce1": 1797120999330,
     "s_ca7b15c5": 1797124607732,
-    "s_341feb98": 1797128193204
+    "s_341feb98": 1797128193204,
+    "s_4eb34800": 1797131816179
   },
   "published": [
+    {
+      "id": "s_4eb34800",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణ ఇంటర్ విద్యార్థులకు చివరి ఛాన్స్: రూ.2,000 ఫైన్‌తో డిసెంబర్ 18 వరకు ఫీజు గడువు!",
+      "link": "https://tv9telugu.com/career-jobs/tgbie-extends-intermediate-exam-fee-payment-deadline-till-december-18-1979148.html",
+      "presetId": "post-015",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1520881363902-a0ff4e722963?fm=jpg&q=60 (3000x2000)"
+      ],
+      "facebookId": "1340993485760400_122126018943489140",
+      "instagramId": "17958500214300927",
+      "instagramCommentId": "18183006718474186",
+      "facebookCommentId": "122126018943489140_1484445503016469",
+      "at": 1797131816179
+    },
     {
       "id": "s_341feb98",
       "channelId": "ts-ap",

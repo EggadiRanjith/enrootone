@@ -1,9 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_2804adaf": 1796872600448,
-    "s_74bb79e1": 1796872642057,
-    "s_763584a": 1796876204931,
     "s_76ff2fde": 1796879804812,
     "s_26111d4": 1796883415635,
     "s_ef117230": 1796887008580,
@@ -121,9 +118,33 @@
     "s_74802ce1": 1797120999330,
     "s_ca7b15c5": 1797124607732,
     "s_341feb98": 1797128193204,
-    "s_4eb34800": 1797131816179
+    "s_4eb34800": 1797131816179,
+    "s_91bde4f0": 1797139002619,
+    "s_91d001fe": 1797139020776
   },
   "published": [
+    {
+      "id": "s_91bde4f0",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "APPSC గ్రూప్-2 దరఖాస్తు గడువు పొడిగింపు: 720 పోస్టులకు డిసెంబర్ 21 వరకు చివరి ఛాన్స్",
+      "link": "https://tv9telugu.com/career-jobs/appsc-group-2-recruitment-2026-application-deadline-extended-till-december-21-1979177.html",
+      "presetId": "post-010",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1763991345257-a1f4313be3dc?fm=jpg&q=60 (3000x4500)"
+      ],
+      "facebookId": "1340993485760400_122126033253489140",
+      "instagramId": "18133440472857810",
+      "instagramCommentId": "17856648036697330",
+      "facebookCommentId": "122126033253489140_1185299367304330",
+      "at": 1797139002619
+    },
     {
       "id": "s_4eb34800",
       "channelId": "ts-ap",
@@ -1632,63 +1653,6 @@
       "facebookId": "1340993485760400_122125405833489140",
       "instagramId": "18111104837202404",
       "at": 1796879804812
-    },
-    {
-      "id": "s_763584a",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీ రైతులకు భారీ ఊరట: 4-5 రోజుల్లో ఖాతాల్లోకి రూ.2 వేల కోట్ల పంట పరిహారం!",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126224811",
-      "presetId": "post-009",
-      "mode": "carousel",
-      "slides": 3,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125398957489140",
-      "instagramId": "18145097719528908",
-      "at": 1796876204931
-    },
-    {
-      "id": "s_74bb79e1",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్ ఐటీ కారిడార్‌లో కాంట్రాఫ్లో బీఆర్టీఎస్: గంట ప్రయాణం 15–20 నిమిషాల్లో",
-      "link": "https://www.10tv.in/telugu-news/telangana/telangana-government-key-decision-contraflow-brts-system-to-be-implemented-to-address-traffic-issues-in-hyderabad-it-corridor-hn-1168138.html",
-      "presetId": "post-012",
-      "mode": "carousel",
-      "slides": 3,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125392291489140",
-      "instagramId": "17914904457657206",
-      "at": 1796872642057
-    },
-    {
-      "id": "s_2804adaf",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "గ్రూప్-2, ఎస్సై, కానిస్టేబుల్ ఉద్యోగాలకు ఏపీలో ఉచిత కోచింగ్ ప్రారంభం",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126224768",
-      "presetId": "post-015",
-      "mode": "carousel",
-      "slides": 3,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125391805489140",
-      "instagramId": "18205004926389387",
-      "at": 1796872600449
     }
   ],
   "failed": [],

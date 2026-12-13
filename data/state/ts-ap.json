@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 138,
+  "lastSheetRow": 139,
   "seen": {
-    "s_693ad1b7": 1796912223610,
-    "s_9462313f": 1796912241609,
     "s_5fdb9ddf": 1796915805048,
     "s_f82721c4": 1796915823458,
     "s_8ee46940": 1796923034620,
@@ -128,9 +126,32 @@
     "s_faed5ab3": 1797167797196,
     "s_87cf6cf3": 1797167816055,
     "s_f50851af": 1797171401790,
-    "s_989803d3": 1797171440922
+    "s_989803d3": 1797171440922,
+    "s_a081cdd9": 1797174994669
   },
   "published": [
+    {
+      "id": "s_a081cdd9",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ పటాన్‌చెరులో 18 వేల గళాలతో 1.08 కోట్ల అయ్యప్ప నామస్మరణ: వండర్ బుక్ రికార్డు!",
+      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126226898",
+      "presetId": "post-009",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1760973178154-f0d2f4b50816?fm=jpg&q=60 (3000x2000)"
+      ],
+      "facebookId": "1340993485760400_122126111583489140",
+      "instagramId": "18072322589795625",
+      "instagramCommentId": "18137489366491120",
+      "facebookCommentId": "122126111583489140_1838498130605667",
+      "at": 1797174994669
+    },
     {
       "id": "s_989803d3",
       "channelId": "ts-ap",
@@ -1683,26 +1704,6 @@
       "facebookId": "1340993485760400_122125507113489140",
       "instagramId": "18445521985176098",
       "at": 1796915805048
-    },
-    {
-      "id": "s_693ad1b7",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీలో 5 కోట్ల మందికి సంజీవని హెల్త్ కార్డు: ఒక్క క్లిక్‌తో పూర్తి హెల్త్ హిస్టరీ!",
-      "link": "https://tv9telugu.com/andhra-pradesh/ap-govt-to-launch-sanjeevani-project-digital-health-cards-ai-healthcare-and-telemedicine-services-explained-1977204.html",
-      "presetId": "post-004",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125494993489140",
-      "instagramId": "18196172815405829",
-      "at": 1796912223610
     }
   ],
   "failed": [],

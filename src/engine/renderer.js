@@ -350,34 +350,13 @@
       ctx.imageSmoothingQuality = 'high';
       const imgRatio = img.width / img.height;
       const boxRatio = w / h;
-      const ratioDiff = Math.max(imgRatio / boxRatio, boxRatio / imgRatio);
-
-      if (ratioDiff > 1.42) {
-        // Aspect ratio differs significantly: blurred atmospheric fill + centered full photo (zero cropping)
-        ctx.save();
-        const coverScale = Math.max(w / img.width, h / img.height);
-        const cw = img.width * coverScale;
-        const ch = img.height * coverScale;
-        if ('filter' in ctx) ctx.filter = 'blur(24px) brightness(0.62)';
-        ctx.drawImage(img, x + (w - cw) / 2, y + (h - ch) / 2, cw, ch);
-        ctx.restore();
-        if (!('filter' in ctx)) {
-          ctx.fillStyle = 'rgba(0,0,0,0.45)';
-          ctx.fillRect(x, y, w, h);
-        }
-        const fitScale = Math.min(w / img.width, h / img.height);
-        const fw = img.width * fitScale;
-        const fh = img.height * fitScale;
-        ctx.drawImage(img, x + (w - fw) / 2, y + (h - fh) / 2, fw, fh);
-      } else {
-        // Similar aspect ratio: smart cover crop biased upward (0.24) so heads/faces stay framed
-        const scale = Math.max(w / img.width, h / img.height);
-        const sw = w / scale;
-        const sh = h / scale;
-        const sx = (img.width - sw) / 2;
-        const sy = imgRatio < boxRatio ? (img.height - sh) * 0.24 : (img.height - sh) / 2;
-        ctx.drawImage(img, sx, Math.max(0, sy), sw, sh, x, y, w, h);
-      }
+      // Always render crisp full-bleed image without blur bars; bias vertical crop upward (0.24) to preserve faces/subjects
+      const scale = Math.max(w / img.width, h / img.height);
+      const sw = w / scale;
+      const sh = h / scale;
+      const sx = (img.width - sw) / 2;
+      const sy = imgRatio < boxRatio ? (img.height - sh) * 0.24 : (img.height - sh) / 2;
+      ctx.drawImage(img, sx, Math.max(0, sy), sw, sh, x, y, w, h);
     } else {
       drawColoredPhotoSlot(ctx, x, y, w, h, tpl);
     }
@@ -731,44 +710,57 @@
     ctx.restore();
   }
 
-  // Pure Full-Photo Stage Engines (safe text margins: SAFE_L=76, SAFE_R=60, SAFE_W=944)
+  // Pure Full-Photo Stage Engines (adapts cleanly to portrait/square full-bleed OR wide landscape without blur)
   const POSTURES = {
     'full-photo-cover'(ctx, tpl, data, img) {
       const s = tpl.style;
       const v = tpl.variant || 0;
       const centered = v === 2;
-      const hasRail = v === 0 || v === 3;
-      const textMaxW = hasRail ? SAFE_W - 28 : SAFE_W;
-      const xPos = centered ? W / 2 : (hasRail ? SAFE_L + 28 : SAFE_L);
+      const xPos = centered ? W / 2 : SAFE_L;
       const align = centered ? 'center' : 'left';
 
-      const headM = measureBlockTop(ctx, data.headline, textMaxW, { size: 78, min: 42, maxLines: 4, font: s.font, lineHeight: 1.16 });
-      const sumM = measureBlockTop(ctx, data.summary, textMaxW - 8, { size: 33, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
+      const headM = measureBlockTop(ctx, data.headline, SAFE_W, { size: 76, min: 42, maxLines: 4, font: s.font, lineHeight: 1.16 });
+      const sumM = measureBlockTop(ctx, data.summary, SAFE_W - 12, { size: 33, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
 
       const sumTop = (FOOTER_Y - 26) - sumM.totalHeight;
       const headTop = sumTop - 22 - headM.totalHeight;
 
-      drawImageSlot(ctx, img, 0, 0, W, H, tpl, 0);
-      const gradTopRatio = Math.max(0.24, (headTop - 190) / H);
-      drawGradient(ctx, 0, 0, W, H, [
-        [0, 'rgba(8,10,14,0.58)'],
-        [0.14, 'rgba(8,10,14,0.12)'],
-        [gradTopRatio, 'rgba(8,10,14,0.22)'],
-        [Math.min(0.75, gradTopRatio + 0.24), 'rgba(8,10,14,0.9)'],
-        [1, 'rgba(8,10,14,0.98)']
-      ]);
+      const imgRatio = img && img.width && img.height ? (img.width / img.height) : 1;
+      const isWideLandscape = Boolean(img) && imgRatio > 1.25;
 
-      if (hasRail) {
-        roundedRect(ctx, SAFE_L, headTop + 6, 7, Math.max(60, (FOOTER_Y - 32) - headTop), 4, s.accent);
-      } else if (centered) {
-        ctx.fillStyle = s.accent;
-        ctx.fillRect(W / 2 - 44, headTop - 18, 88, 5);
+      if (isWideLandscape) {
+        // Wide landscape photo: adapt seamlessly into top-to-bottom dark cinema melt (zero blur, zero heavy horizontal crop)
+        const baseBg = s.dark ? (s.bg || '#0b0d14') : (tpl.photoPalette?.[0] || '#0b0e14');
+        ctx.fillStyle = baseBg;
+        ctx.fillRect(0, 0, W, H);
+
+        const maxPhotoH = Math.max(540, Math.min(820, headTop + 120));
+        const naturalH = Math.round(W / Math.min(imgRatio, 1.9));
+        const photoH = Math.max(540, Math.min(maxPhotoH, naturalH + 120));
+        drawImageSlot(ctx, img, 0, 0, W, photoH, tpl, 0);
+        drawGradient(ctx, 0, 0, W, photoH, [
+          [0, 'rgba(8,10,14,0.52)'],
+          [0.18, 'rgba(8,10,14,0.06)'],
+          [0.62, 'rgba(8,10,14,0.08)'],
+          [1, baseBg]
+        ]);
+      } else {
+        // Portrait or Square (1:1 / 4:5 / 9:16): true full-bleed 1080x1350 cover with smooth dark bottom scrim
+        drawImageSlot(ctx, img, 0, 0, W, H, tpl, 0);
+        const gradTopRatio = Math.max(0.24, (headTop - 190) / H);
+        drawGradient(ctx, 0, 0, W, H, [
+          [0, 'rgba(8,10,14,0.54)'],
+          [0.15, 'rgba(8,10,14,0.08)'],
+          [gradTopRatio, 'rgba(8,10,14,0.20)'],
+          [Math.min(0.76, gradTopRatio + 0.24), 'rgba(8,10,14,0.88)'],
+          [1, 'rgba(8,10,14,0.98)']
+        ]);
       }
 
-      drawBlockTop(ctx, data.headline, xPos, headTop, textMaxW, {
+      drawBlockTop(ctx, data.headline, xPos, headTop, SAFE_W, {
         size: headM.size, min: 42, maxLines: 4, color: '#ffffff', font: s.font, align, shadow: true, lineHeight: 1.16
       });
-      drawBlockTop(ctx, data.summary, xPos, sumTop, textMaxW - 8, {
+      drawBlockTop(ctx, data.summary, xPos, sumTop, SAFE_W - 12, {
         size: sumM.size, min: 22, maxLines: 3, color: 'rgba(255,255,255,0.9)', weight: 400, lineHeight: 1.42, align, shadow: true
       });
       return { darkSurface: true };

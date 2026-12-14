@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 147,
+  "lastSheetRow": 148,
   "seen": {
-    "s_6767f93c": 1796944608587,
-    "s_3779f1e3": 1796944626352,
     "s_9b9c725d": 1796951799177,
     "s_dae5ba9a": 1796951842378,
     "s_48bf1779": 1796951861268,
@@ -121,9 +119,32 @@
     "s_9a1ff730": 1797192999418,
     "s_109fa40": 1797200202771,
     "s_d3d2e6b8": 1797200242962,
-    "s_86fbc2a8": 1797202797373
+    "s_86fbc2a8": 1797202797373,
+    "s_d41519c1": 1797207418428
   },
   "published": [
+    {
+      "id": "s_d41519c1",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "రూ.300 నుంచి భారీగా పడిపోయిన చికెన్ ధర! విజయవాడ, హైదరాబాద్‌లో తాజా చికెన్, గుడ్ల రేట్లు!",
+      "link": "https://www.10tv.in/telugu-news/technology/chicken-prices-crash-big-relief-for-non-veg-lovers-sh-1169325.html",
+      "presetId": "post-004",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: 10TV",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1757453639506-67fbf475ca1d?fm=jpg&q=60 (3000x4500)"
+      ],
+      "facebookId": "1340993485760400_122126248899489140",
+      "instagramId": "18129003101475047",
+      "instagramCommentId": "17880154605588377",
+      "facebookCommentId": "122126248899489140_1831169581472379",
+      "at": 1797207418428
+    },
     {
       "id": "s_86fbc2a8",
       "channelId": "ts-ap",
@@ -1684,26 +1705,6 @@
       "facebookId": "1340993485760400_122125598871489140",
       "instagramId": "17925370554456838",
       "at": 1796951799177
-    },
-    {
-      "id": "s_6767f93c",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "మీ భూమి సమస్యకు చట్టపరమైన పరిష్కారం: 100 సమస్యలు.. 100 రోజుల ప్రత్యేక అవగాహన!",
-      "link": "https://www.eenadu.net/telugu-news/telangana/innovative-program-to-solve-land-problems/1801/126225085",
-      "presetId": "post-015",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125585521489140",
-      "instagramId": "18646976185039121",
-      "at": 1796944608587
     }
   ],
   "failed": [],

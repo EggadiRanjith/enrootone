@@ -107,9 +107,30 @@
     "s_b227d21b": 1797232603653,
     "s_c09d99c3": 1797236209812,
     "s_9048f6ec": 1797239795534,
-    "s_9ea116fb": 1797243411694
+    "s_9ea116fb": 1797243411694,
+    "s_16a25514": 1797246998316
   },
   "published": [
+    {
+      "id": "s_16a25514",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "ఆలమట్టి ఎత్తు పెంపుపై తెలంగాణ సీరియస్! కాళేశ్వరం బ్యారేజీల మరమ్మతులకు గ్రీన్ సిగ్నల్!",
+      "link": "https://telugu.abplive.com/telangana/nalgonda-telangana-opposes-almatti-dam-height-hike-uttam-reviews-kaleshwaram-repairs-river-linking-265676",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: ABP Desam",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1zj3EJv9_fGV0YycTyofBUgzRj8kUTqD6 (1344x756)"
+      ],
+      "facebookId": "1340993485760400_122126314923489140",
+      "instagramId": "17973184377212502",
+      "at": 1797246998316
+    },
     {
       "id": "s_9ea116fb",
       "channelId": "ts-ap",

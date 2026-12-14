@@ -1,8 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_5fc1ab9e": 1796998709507,
-    "s_e303bfcb": 1796998727127,
     "s_692e26fd": 1797002234970,
     "s_2aeab02c": 1797002252952,
     "s_cece1328": 1797005809453,
@@ -103,30 +101,30 @@
     "s_9048f6ec": 1797239795534,
     "s_9ea116fb": 1797243411694,
     "s_16a25514": 1797246998316,
-    "s_2a8863e0": 1797256024978
+    "s_8b2bf1bc": 1797258702759
   },
   "published": [
     {
-      "id": "s_2a8863e0",
+      "id": "s_8b2bf1bc",
       "channelId": "ts-ap",
       "regionHint": "telangana",
-      "title": "ఎకరంలో అంటు వంకాయ సాగుతో 8 నెలల్లో రూ.10 లక్షల నికర లాభం! సూర్యాపేట రైతు విజయం",
-      "link": "https://tv9telugu.com/telangana/suryapet-farmer-earns-rs-10-lakh-net-profit-in-8-months-from-1-acre-grafted-brinjal-farming-1980367.html",
+      "title": "మైక్రోసాఫ్ట్ అజూర్ ఎఫెక్ట్: భోగాపురం ఎయిర్‌పోర్టులో ఇండిగో విమానాలు రద్దు!",
+      "link": "https://www.sakshi.com/telugu-news/andhra-pradesh/bhogapuram-airport-indigo-flight-cancelled-technical-issue-2987306",
       "presetId": "post-001",
       "mode": "carousel",
       "slides": 3,
       "isIncidentVideo": false,
       "aiUsed": false,
       "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaCredit": "Photo: Sakshi",
       "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1mGMX2a-LaYJ6VwzWUogvRtZd66663tdP (1200x900)"
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1HKRpxM4QaVQzfQt1av8VSgN9zOUbWBk0 (1200x900)"
       ],
-      "facebookId": "1340993485760400_122126340561489140",
-      "instagramId": "17915850561604724",
-      "facebookCommentId": "122126340561489140_1044283315385664",
-      "instagramCommentId": "18195688165408044",
-      "at": 1797256024978
+      "facebookId": "1340993485760400_122126346759489140",
+      "instagramId": "18122490323091891",
+      "instagramCommentId": "18097385114207498",
+      "facebookCommentId": "122126346759489140_2251165442484418",
+      "at": 1797258702759
     },
     {
       "id": "s_16a25514",
@@ -1599,28 +1597,6 @@
       "instagramCommentId": "18121349786599218",
       "facebookCommentId": "122125734777489140_1717424380051910",
       "at": 1797002234971
-    },
-    {
-      "id": "s_5fc1ab9e",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "అమరావతి ఓఆర్‌ఆర్ పనులు వేగవంతం: రూ.15,116 కోట్ల టెండర్లు.. 140 మీటర్ల హద్దురాళ్లు షురూ!",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/amaravati-outer-ring-road-project-work-accelerated/1701/126225734",
-      "presetId": "post-004",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125722303489140",
-      "instagramId": "18660728689055819",
-      "instagramCommentId": "17916776394580010",
-      "facebookCommentId": "122125722303489140_1170524932010873",
-      "at": 1796998709508
     }
   ],
   "failed": [

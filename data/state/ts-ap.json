@@ -1,10 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_ef129ea7": 1796966226562,
-    "s_35418983": 1796966271144,
-    "s_299c44e5": 1796966289423,
-    "s_ed43979d": 1796966291376,
     "s_889f104c": 1796969830618,
     "s_d94d707": 1796969848791,
     "s_12796895": 1796973426018,
@@ -115,9 +111,52 @@
     "s_d41519c1": 1797207418428,
     "s_38442cd4": 1797211003151,
     "s_b3a32a0b": 1797218205085,
-    "s_e3baea79": 1797218247776
+    "s_e3baea79": 1797218247776,
+    "s_4e59f06b": 1797229048163,
+    "s_f44ff26b": 1797229096256
   },
   "published": [
+    {
+      "id": "s_f44ff26b",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "బెలారస్ రష్యా సైనిక శిబిరంలో కాకినాడ వాసి మృతి: విదేశీ ఉద్యోగాలపై కేంద్రం హెచ్చరిక",
+      "link": "https://www.sakshi.com/telugu-news/andhra-pradesh/andhra-pradesh-man-dies-russian-army-camp-belarus-2986975",
+      "presetId": "post-005",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Sakshi",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1563463149242-bd378d9ab05c?fm=jpg&q=60 (3000x2000)"
+      ],
+      "facebookId": "1340993485760400_122126274273489140",
+      "instagramId": "18005570577043201",
+      "at": 1797229096256
+    },
+    {
+      "id": "s_4e59f06b",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "బెంగళూరును దాటేసిన హైదరాబాద్! ఏడాదిలో 48 కొత్త జీసీసీలు.. 2 లక్షల ఉద్యోగాల లక్ష్యం!",
+      "link": "https://www.sakshi.com/telugu-news/telangana/hyderabad-has-become-indias-gcc-powerhouse-2986620",
+      "presetId": "post-009",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Sakshi",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1645366477619-c04bfe507db4?fm=jpg&q=60 (3000x1310)"
+      ],
+      "facebookId": "1340993485760400_122126274033489140",
+      "instagramError": "Meta Graph API error on /17841422383935974/media_publish: An unexpected error has occurred. Please retry your request later.",
+      "facebookCommentId": "122126274033489140_1614469797100324",
+      "at": 1797229048163
+    },
     {
       "id": "s_e3baea79",
       "channelId": "ts-ap",
@@ -1638,51 +1677,18 @@
       "instagramCommentId": "18162810994514630",
       "facebookCommentId": "122125635483489140_2618688281930662",
       "at": 1796969830618
-    },
-    {
-      "id": "s_35418983",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణ 10వ తరగతి విద్యార్థులకు స్పెషల్ క్లాసులు: వారానికి 2 పరీక్షలు!",
-      "link": "https://www.sakshi.com/telugu-news/telangana/telangana-govt-focuses-improving-10th-class-results-2984036",
-      "presetId": "post-002",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125627641489140",
-      "instagramId": "18124114466094716",
-      "at": 1796966271144
-    },
-    {
-      "id": "s_ef129ea7",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "ఏపీలో ఇల్లు, ప్లాట్ కొంటున్నారా? మ్యుటేషన్ ఫీజు కొత్త రూల్స్.. 0.25% నుంచి 0.50%!",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126225345",
-      "presetId": "post-009",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125627119489140",
-      "instagramId": "18108257957637570",
-      "instagramCommentId": "18134655025700340",
-      "facebookCommentId": "122125627119489140_2243168419952697",
-      "at": 1796966226562
     }
   ],
   "failed": [
+    {
+      "id": "s_4e59f06b",
+      "title": "బెంగళూరును దాటేసిన హైదరాబాద్! ఏడాదిలో 48 కొత్త జీసీసీలు.. 2 లక్షల ఉద్యోగాల లక్ష్యం!",
+      "errors": [
+        "Instagram: Meta Graph API error on /17841422383935974/media_publish: An unexpected error has occurred. Please retry your request later."
+      ],
+      "partialSuccess": true,
+      "at": 1797229048163
+    },
     {
       "id": "s_73594a4e",
       "title": "ఏపీ రేషన్ కార్డుదారులకు షాక్: సగం షాపుల్లో పంచదార ‘నో స్టాక్’! పప్పు, నూనె ఎప్పుడో?",

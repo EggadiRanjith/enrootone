@@ -1,10 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_eb0d7ec6": 1796991409839,
-    "s_bf06791e": 1796991428266,
-    "s_27fe3cee": 1796995025164,
-    "s_eb45f551": 1796995043643,
     "s_5fc1ab9e": 1796998709507,
     "s_e303bfcb": 1796998727127,
     "s_692e26fd": 1797002234970,
@@ -106,9 +102,32 @@
     "s_c09d99c3": 1797236209812,
     "s_9048f6ec": 1797239795534,
     "s_9ea116fb": 1797243411694,
-    "s_16a25514": 1797246998316
+    "s_16a25514": 1797246998316,
+    "s_2a8863e0": 1797256024978
   },
   "published": [
+    {
+      "id": "s_2a8863e0",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "ఎకరంలో అంటు వంకాయ సాగుతో 8 నెలల్లో రూ.10 లక్షల నికర లాభం! సూర్యాపేట రైతు విజయం",
+      "link": "https://tv9telugu.com/telangana/suryapet-farmer-earns-rs-10-lakh-net-profit-in-8-months-from-1-acre-grafted-brinjal-farming-1980367.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1mGMX2a-LaYJ6VwzWUogvRtZd66663tdP (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122126340561489140",
+      "instagramId": "17915850561604724",
+      "facebookCommentId": "122126340561489140_1044283315385664",
+      "instagramCommentId": "18195688165408044",
+      "at": 1797256024978
+    },
     {
       "id": "s_16a25514",
       "channelId": "ts-ap",
@@ -1602,50 +1621,6 @@
       "instagramCommentId": "17916776394580010",
       "facebookCommentId": "122125722303489140_1170524932010873",
       "at": 1796998709508
-    },
-    {
-      "id": "s_27fe3cee",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "సిద్దిపేటలో రూ.100 కోట్లతో ఆక్వాకల్చర్ ప్రాజెక్టు.. 500 ఉద్యోగాలు, 6 గంటల్లోనే సీఫుడ్!",
-      "link": "https://tv9telugu.com/telangana/100-crore-integrated-aquaculture-project-telangana-1977904.html",
-      "presetId": "post-009",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125709871489140",
-      "instagramId": "18040376222888118",
-      "instagramCommentId": "18106077614061497",
-      "facebookCommentId": "122125709871489140_1177465821532490",
-      "at": 1796995025164
-    },
-    {
-      "id": "s_eb0d7ec6",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీ కేబినెట్ కీలక నిర్ణయాలు: న్యాయవాదులకు రక్షణ చట్టం.. 3 రోజుల్లోనే MSME లైసెన్స్!",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/a-special-law-for-the-protection-of-advocates/1799/126225332",
-      "presetId": "post-005",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125699785489140",
-      "instagramId": "18001649400028635",
-      "instagramCommentId": "17975818695003145",
-      "facebookCommentId": "122125699785489140_1547680660753981",
-      "at": 1796991409839
     }
   ],
   "failed": [

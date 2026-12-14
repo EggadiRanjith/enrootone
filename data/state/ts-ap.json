@@ -1,12 +1,6 @@
 {
-  "lastSheetRow": 149,
+  "lastSheetRow": 151,
   "seen": {
-    "s_9b9c725d": 1796951799177,
-    "s_dae5ba9a": 1796951842378,
-    "s_48bf1779": 1796951861268,
-    "s_6cb93012": 1796951864031,
-    "s_5d1a0796": 1796955410208,
-    "s_876b5ffd": 1796955429131,
     "s_4de9164": 1796958999331,
     "s_9d0db2f7": 1796959016870,
     "s_ef129ea7": 1796966226562,
@@ -121,9 +115,53 @@
     "s_d3d2e6b8": 1797200242962,
     "s_86fbc2a8": 1797202797373,
     "s_d41519c1": 1797207418428,
-    "s_38442cd4": 1797211003151
+    "s_38442cd4": 1797211003151,
+    "s_b3a32a0b": 1797218205085,
+    "s_e3baea79": 1797218247776
   },
   "published": [
+    {
+      "id": "s_e3baea79",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "14 ఏళ్ల తర్వాత మళ్లీ నంది అవార్డులు! నేడు ఏపీలో ‘స్వయం ఏపీ’, 30,129 మందితో భారీ సదస్సు!",
+      "link": "https://tv9telugu.com/andhra-pradesh/cm-chandrababu-jp-nadda-to-attend-swayam-ap-launch-swarna-andhra-meet-and-nandi-awards-1979919.html",
+      "presetId": "post-006",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1779696413490-153947f18bae?fm=jpg&q=60 (3000x4373)"
+      ],
+      "facebookId": "1340993485760400_122126264445489140",
+      "instagramId": "18051808743206463",
+      "instagramCommentId": "17973771482963924",
+      "facebookCommentId": "122126264445489140_1180987281126660",
+      "at": 1797218247776
+    },
+    {
+      "id": "s_b3a32a0b",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్‌లో రిటైర్డ్ వైద్యుడి కిడ్నాప్, రూ.9 కోట్ల వసూలు ముఠా గుట్టురట్టు: ఇద్దరి అరెస్ట్",
+      "link": "https://tv9telugu.com/telangana/hyderabad-kidnap-racket-busted-retired-neurosurgeon-rescued-after-alleged-rs-9-crore-extortion-and-seven-flats-grabbed-1979938.html",
+      "presetId": "post-008",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1676181739859-08330dea8999?fm=jpg&q=60 (3000x2000)"
+      ],
+      "facebookId": "1340993485760400_122126264091489140",
+      "instagramId": "18139108534706748",
+      "at": 1797218205085
+    },
     {
       "id": "s_38442cd4",
       "channelId": "ts-ap",
@@ -1664,70 +1702,6 @@
       "facebookId": "1340993485760400_122125614363489140",
       "instagramId": "17980092555175549",
       "at": 1796958999331
-    },
-    {
-      "id": "s_5d1a0796",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీ రేషన్ కార్డుదారులకు గుడ్‌న్యూస్: కిలో రూ.100కే కందిపప్పు.. రూ.45కే ధరణి బియ్యం!",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126225373",
-      "presetId": "post-009",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125608729489140",
-      "instagramId": "18120096044034204",
-      "instagramCommentId": "18051327278637690",
-      "facebookCommentId": "122125608729489140_1161411663445845",
-      "at": 1796955410208
-    },
-    {
-      "id": "s_dae5ba9a",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "ఆర్టీవో చుట్టూ తిరగక్కర్లేదు.. తెలంగాణలో ఇక ఇంటి నుంచే 11 డ్రైవింగ్ లైసెన్స్ సేవలు!",
-      "link": "https://www.eenadu.net/telugu-news/telangana/get-your-driving-licence-from-home/1899/126225482",
-      "presetId": "post-015",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125599315489140",
-      "instagramId": "18116642717186088",
-      "instagramCommentId": "17959401291316855",
-      "facebookCommentId": "122125599315489140_4582286982059638",
-      "at": 1796951842378
-    },
-    {
-      "id": "s_9b9c725d",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "చలిమంట వేస్తున్నారా? టైర్లు, ప్లాస్టిక్ పొగతో 'స్మాగ్' ముప్పు.. వైద్యుల హెచ్చరిక!",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/the-intensity-of-the-cold-is-increasing-day-by-day/1799/126225384",
-      "presetId": "post-012",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125598871489140",
-      "instagramId": "17925370554456838",
-      "at": 1796951799177
     }
   ],
   "failed": [],

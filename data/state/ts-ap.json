@@ -110,9 +110,32 @@
     "s_f44ff26b": 1797229096256,
     "s_b227d21b": 1797232603653,
     "s_c09d99c3": 1797236209812,
-    "s_9048f6ec": 1797239795534
+    "s_9048f6ec": 1797239795534,
+    "s_9ea116fb": 1797243411694
   },
   "published": [
+    {
+      "id": "s_9ea116fb",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "కోస్తా ఆంధ్రకు 2 రోజులు వర్ష సూచన! రాయలసీమ, ఏజెన్సీలో పొగమంచు, చలిపై ఐఎండీ అలర్ట్!",
+      "link": "https://tv9telugu.com/andhra-pradesh/ap-telangana-weather-update-imd-forecast-for-next-three-days-1980193.html",
+      "presetId": "post-003",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1ybiuaa8DhZiK0QIhdlY6LslmzBE4eLaS (1344x756)"
+      ],
+      "facebookId": "1340993485760400_122126307849489140",
+      "instagramId": "18110305034529826",
+      "instagramCommentId": "18084977888740794",
+      "facebookCommentId": "122126307849489140_1165372829562461",
+      "at": 1797243411694
+    },
     {
       "id": "s_9048f6ec",
       "channelId": "ts-ap",

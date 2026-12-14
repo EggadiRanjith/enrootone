@@ -1,10 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_12796895": 1796973426018,
-    "s_191b11a7": 1796973444394,
-    "s_6e17e3c2": 1796976616212,
-    "s_f96a2177": 1796976633983,
     "s_76d03a50": 1796984211818,
     "s_e8a6e41a": 1796984265536,
     "s_1d1427f2": 1796984283342,
@@ -112,9 +108,32 @@
     "s_e3baea79": 1797218247776,
     "s_4e59f06b": 1797229048163,
     "s_f44ff26b": 1797229096256,
-    "s_b227d21b": 1797232603653
+    "s_b227d21b": 1797232603653,
+    "s_c09d99c3": 1797236209812
   },
   "published": [
+    {
+      "id": "s_c09d99c3",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "విశాఖ గూగుల్ ఏఐ హబ్‌పై మోదీ–సుందర్ పిచాయ్ చర్చ! ప్రపంచ స్థాయి డేటా సెంటర్‌గా వైజాగ్!",
+      "link": "https://tv9telugu.com/world/google-ceo-sundar-pichai-meets-pm-modi-discusses-ais-role-in-transforming-healthcare-agriculture-and-education-in-india-1980026.html",
+      "presetId": "post-007",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1564457461758-8ff96e439e83?fm=jpg&q=60 (3000x1687)"
+      ],
+      "facebookId": "1340993485760400_122126292255489140",
+      "instagramId": "18096979985280196",
+      "instagramCommentId": "17892261309485415",
+      "facebookCommentId": "122126292255489140_1731766235406860",
+      "at": 1797236209812
+    },
     {
       "id": "s_b227d21b",
       "channelId": "ts-ap",
@@ -1632,50 +1651,6 @@
       "instagramCommentId": "18452174089183116",
       "facebookCommentId": "122125681245489140_4590547561235064",
       "at": 1796984211818
-    },
-    {
-      "id": "s_6e17e3c2",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీ పంచాయతీలకు రూ.1,036 కోట్లు, పట్టణాలకు రూ.560 కోట్లు: రేపే సర్పంచుల ప్రమాణం!",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126225368",
-      "presetId": "post-009",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125659615489140",
-      "instagramId": "18142008958649278",
-      "instagramCommentId": "18119048005864663",
-      "facebookCommentId": "122125659615489140_4639374683050757",
-      "at": 1796976616212
-    },
-    {
-      "id": "s_12796895",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణ కానిస్టేబుల్ అభ్యర్థులకు అలర్ట్: రేపటి నుంచే హాల్‌టికెట్లు.. 20న పరీక్ష!",
-      "link": "https://www.sakshi.com/telugu-news/telangana/telangana-police-constable-preliminary-written-test-20th-december-2026",
-      "presetId": "post-012",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125645641489140",
-      "instagramId": "18033298619916479",
-      "instagramCommentId": "17970091571981099",
-      "facebookCommentId": "122125645641489140_2324056411468941",
-      "at": 1796973426018
     }
   ],
   "failed": [

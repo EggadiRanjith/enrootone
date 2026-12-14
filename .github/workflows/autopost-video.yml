@@ -185,7 +185,13 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data/state data/pending
           if ! git diff --cached --quiet; then
-            git commit -m "chore(automation): update ts-ap-video ledger [skip ci]"
-            git pull --rebase --autostash
-            git push
+            git commit -m "chore(automation): update video ledger (${{ steps.check.outputs.channels }}) [skip ci]"
+            for attempt in 1 2 3; do
+              git pull --rebase -X theirs --autostash origin main
+              if git push; then
+                exit 0
+              fi
+              sleep 2
+            done
+            exit 1
           fi

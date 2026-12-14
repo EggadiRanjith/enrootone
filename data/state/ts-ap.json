@@ -1687,6 +1687,26 @@
       "id": "s_73594a4e",
       "title": "ఏపీ రేషన్ కార్డుదారులకు షాక్: సగం షాపుల్లో పంచదార ‘నో స్టాక్’! పప్పు, నూనె ఎప్పుడో?",
       "errors": [
+        "Instagram: Meta Graph API error on /17841422383935974/media: An unknown error has occurred.",
+        "Facebook: Meta Graph API error on /1340993485760400/photos: An unexpected error has occurred. Please retry your request later."
+      ],
+      "partialSuccess": false,
+      "at": 1797225451049
+    },
+    {
+      "id": "s_4e59f06b",
+      "title": "బెంగళూరును దాటేసిన హైదరాబాద్! ఏడాదిలో 48 కొత్త జీసీసీలు.. 2 లక్షల ఉద్యోగాల లక్ష్యం!",
+      "errors": [
+        "Instagram: Meta Graph API error on /17841422383935974/media: An unknown error has occurred.",
+        "Facebook: Meta Graph API error on /1340993485760400/photos: An unexpected error has occurred. Please retry your request later."
+      ],
+      "partialSuccess": false,
+      "at": 1797225414142
+    },
+    {
+      "id": "s_73594a4e",
+      "title": "ఏపీ రేషన్ కార్డుదారులకు షాక్: సగం షాపుల్లో పంచదార ‘నో స్టాక్’! పప్పు, నూనె ఎప్పుడో?",
+      "errors": [
         "Facebook: Meta Graph API error on /1340993485760400/photos: An unexpected error has occurred. Please retry your request later.",
         "Instagram: The operation was aborted due to timeout"
       ],

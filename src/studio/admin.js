@@ -13,7 +13,8 @@
   const ROOT_PREFIX = (document.querySelector('script[src*="src/studio/"]')?.getAttribute('src') || '').startsWith('../') ? '../' : '';
 
   const CHANNEL_PAGES = {
-    'ts-ap': { title: 'Telugu (TS & AP)', page: 'templates.html' }
+    'ts-ap': { title: 'Telugu (TS & AP)', page: 'templates.html' },
+    'india': { title: 'India News (English)', page: 'templates.html' }
   };
 
   const lockSection = document.getElementById('admin-lock');
@@ -603,7 +604,7 @@
       }
       await putRepoJson(`data/pending/${id}.json`, pendingShas, id, nextList, commitMsg, token);
       channelPending[id] = nextList;
-      renderChannelCards(['ts-ap']);
+      renderChannelCards(['ts-ap', 'india']);
       return true;
     }
 
@@ -636,7 +637,7 @@
   }
 
   async function loadHub() {
-    const ids = ['ts-ap'];
+    const ids = ['ts-ap', 'india'];
     await Promise.all([
       loadMasterWorkflow(),
       Promise.all(ids.map(async id => {

@@ -7,16 +7,16 @@ on:
   workflow_dispatch:
     inputs:
       channel:
-        description: "Channel ID (ts-ap)"
+        description: "Channel ID (ts-ap, india, or leave blank for all enabled channels)"
         required: false
         type: string
-        default: "ts-ap"
+        default: ""
       dry_run:
-        description: "Test Sheet fetch + Image Audit + 3.1s MP4 render + Gatekeeper without publishing"
+        description: "Test Sheet fetch + Image Audit + MP4 render + Gatekeeper without publishing"
         required: false
         default: "false"
       approve_id:
-        description: "Story ID from data/pending/ts-ap-video.json to approve & publish now (optional)"
+        description: "Story ID from data/pending/<channel>-video.json to approve & publish now (optional)"
         required: false
         default: ""
       force_run:
@@ -48,6 +48,9 @@ jobs:
         env:
           SHEET_ID: ${{ secrets.SHEET_ID }}
           SHEET_WEBHOOK_URL: ${{ secrets.SHEET_WEBHOOK_URL }}
+          SHEET_ID_INDIA: ${{ secrets.SHEET_ID_INDIA }}
+          SHEET_WEBHOOK_URL_INDIA: ${{ secrets.SHEET_WEBHOOK_URL_INDIA }}
+          INPUT_CHANNEL: ${{ github.event.inputs.channel }}
           INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
           INPUT_FORCE_RUN: ${{ github.event.inputs.force_run }}
           INPUT_APPROVE_ID: ${{ github.event.inputs.approve_id }}
@@ -55,40 +58,63 @@ jobs:
           node --input-type=module -e "
             import fs from 'node:fs/promises';
             import { collectUnseenStories, isPostSubmodeEnabled, loadState } from './src/automation/collect.mjs';
-            const cfg = JSON.parse(await fs.readFile('config/channels/ts-ap.json', 'utf8'));
+            const reqCh = String(process.env.INPUT_CHANNEL || '').trim().toLowerCase();
+            const candidates = reqCh && reqCh !== 'all' ? [reqCh] : ['ts-ap', 'india'];
             const hasApproveId = Boolean(String(process.env.INPUT_APPROVE_ID || '').trim());
             const isManualBypass = process.env.INPUT_DRY_RUN === 'true'
               || process.env.INPUT_FORCE_RUN === 'true'
               || hasApproveId;
-            let shouldRun = isManualBypass || cfg.automationEnabled === true;
-            if (!hasApproveId && !isPostSubmodeEnabled(cfg, 'video')) {
-              shouldRun = false;
-              console.log('Stopped at initial check: both 3.1s Video and Incident Video are OFF in Admin.');
-            } else if (!shouldRun) {
-              console.log('Skipped cleanly: automationEnabled=false in config/channels/ts-ap.json.');
-            } else if (!isManualBypass) {
-              const state = await loadState('data/state/ts-ap-video.json', 72);
-              let pendingItems = [];
-              try { pendingItems = JSON.parse(await fs.readFile('data/pending/ts-ap-video.json', 'utf8')); } catch (_) {}
-              const res = await collectUnseenStories({
-                sheetId: cfg.sheetId,
-                webhookUrl: process.env.SHEET_WEBHOOK_URL,
-                sinceRow: 1,
-                statusField: cfg.videoStatusColumn || 'video_status',
-                seen: state.seen,
-                recentPublished: state.published,
-                pendingItems,
-                maxAgeHours: cfg.constraints?.maxStoryAgeHours ?? 72
-              });
-              const runnable = (res.stories || []).filter(s => isPostSubmodeEnabled(cfg, 'video', s));
-              if (res.sourceOk && runnable.length === 0) {
-                shouldRun = false;
-                console.log('Fast skip (~4s): 0 enabled video_status=READY rows in Google Sheet (staticVideoEnabled=' + (cfg.staticVideoEnabled !== false) + ', incidentVideoEnabled=' + (cfg.incidentVideoEnabled !== false) + ').');
-              } else {
-                console.log('Proceeding: found ' + runnable.length + ' enabled video_status READY row(s) (sourceOk=' + res.sourceOk + ').');
+            const active = [];
+            for (const chId of candidates) {
+              let cfg;
+              try {
+                cfg = JSON.parse(await fs.readFile('config/channels/' + chId + '.json', 'utf8'));
+              } catch (_) {
+                console.log('[' + chId + '] Skipped: config/channels/' + chId + '.json not found.');
+                continue;
               }
+              const prefix = String(cfg.envPrefix || chId).toUpperCase().replace(/[^A-Z0-9]/g, '');
+              const sheetId = String(process.env['SHEET_ID_' + prefix] || (chId === 'ts-ap' ? process.env.SHEET_ID : '') || cfg.sheetId || '').trim();
+              const webhookUrl = String(process.env['SHEET_WEBHOOK_URL_' + prefix] || (chId === 'ts-ap' ? process.env.SHEET_WEBHOOK_URL : '') || cfg.sheetWebhookUrl || '').trim();
+              if (!sheetId && !webhookUrl) {
+                console.log('[' + chId + '] Skipped: no Sheet ID or Webhook URL configured.');
+                continue;
+              }
+              if (!hasApproveId && !isPostSubmodeEnabled(cfg, 'video')) {
+                console.log('[' + chId + '] Stopped at initial check: both 3.1s Video and Incident Video are OFF in Admin.');
+                continue;
+              }
+              if (!isManualBypass && cfg.automationEnabled !== true) {
+                console.log('[' + chId + '] Skipped cleanly: automationEnabled=false in config/channels/' + chId + '.json.');
+                continue;
+              }
+              if (!isManualBypass) {
+                const state = await loadState('data/state/' + chId + '-video.json', 72);
+                let pendingItems = [];
+                try { pendingItems = JSON.parse(await fs.readFile('data/pending/' + chId + '-video.json', 'utf8')); } catch (_) {}
+                const res = await collectUnseenStories({
+                  sheetId,
+                  webhookUrl,
+                  sinceRow: 1,
+                  statusField: cfg.videoStatusColumn || 'video_status',
+                  seen: state.seen,
+                  recentPublished: state.published,
+                  pendingItems,
+                  maxAgeHours: cfg.constraints?.maxStoryAgeHours ?? 72
+                });
+                const runnable = (res.stories || []).filter(s => isPostSubmodeEnabled(cfg, 'video', s));
+                if (res.sourceOk && runnable.length === 0) {
+                  console.log('[' + chId + '] Fast skip (~4s): 0 enabled video_status=READY rows in Google Sheet.');
+                  continue;
+                }
+                console.log('[' + chId + '] Proceeding: found ' + runnable.length + ' enabled video_status READY row(s) (sourceOk=' + res.sourceOk + ').');
+              } else {
+                console.log('[' + chId + '] Proceeding (manual bypass).');
+              }
+              active.push(chId);
             }
-            await fs.appendFile(process.env.GITHUB_OUTPUT, 'run=' + (shouldRun ? 'true' : 'false') + '\n');
+            const shouldRun = active.length > 0;
+            await fs.appendFile(process.env.GITHUB_OUTPUT, 'run=' + (shouldRun ? 'true' : 'false') + '\nchannels=' + active.join(',') + '\n');
           "
 
       - name: Install automation dependencies
@@ -102,15 +128,19 @@ jobs:
           sudo apt-get install -y --no-install-recommends fonts-noto-core
           npx playwright install chromium
 
-      - name: Run EnrootOne Video Reels Publisher (ts-ap)
+      - name: Run EnrootOne Video Reels Publisher
         if: steps.check.outputs.run == 'true'
         env:
+          CHANNELS: ${{ steps.check.outputs.channels }}
           META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
           META_FB_PAGE_ID: ${{ secrets.META_FB_PAGE_ID }}
           META_PAGE_ACCESS_TOKEN_TSAP: ${{ secrets.META_PAGE_ACCESS_TOKEN_TSAP }}
           META_IG_USER_ID_TSAP: ${{ secrets.META_IG_USER_ID_TSAP }}
           META_FB_PAGE_ID_TSAP: ${{ secrets.META_FB_PAGE_ID_TSAP }}
+          META_PAGE_ACCESS_TOKEN_INDIA: ${{ secrets.META_PAGE_ACCESS_TOKEN_INDIA }}
+          META_IG_USER_ID_INDIA: ${{ secrets.META_IG_USER_ID_INDIA }}
+          META_FB_PAGE_ID_INDIA: ${{ secrets.META_FB_PAGE_ID_INDIA }}
           CLOUDINARY_CLOUD_NAME: ${{ secrets.CLOUDINARY_CLOUD_NAME }}
           CLOUDINARY_API_KEY: ${{ secrets.CLOUDINARY_API_KEY }}
           CLOUDINARY_API_SECRET: ${{ secrets.CLOUDINARY_API_SECRET }}
@@ -118,11 +148,16 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SHEET_ID: ${{ secrets.SHEET_ID }}
           SHEET_WEBHOOK_URL: ${{ secrets.SHEET_WEBHOOK_URL }}
+          SHEET_ID_INDIA: ${{ secrets.SHEET_ID_INDIA }}
+          SHEET_WEBHOOK_URL_INDIA: ${{ secrets.SHEET_WEBHOOK_URL_INDIA }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_ID_INDIA: ${{ secrets.YOUTUBE_CLIENT_ID_INDIA }}
+          YOUTUBE_CLIENT_SECRET_INDIA: ${{ secrets.YOUTUBE_CLIENT_SECRET_INDIA }}
+          YOUTUBE_REFRESH_TOKEN_INDIA: ${{ secrets.YOUTUBE_REFRESH_TOKEN_INDIA }}
           SKIP_IF_UNCONFIGURED: "true"
           MAX_STORY_RETRIES: "2"
           RETENTION_HOURS: "72"
@@ -132,13 +167,18 @@ jobs:
           KEEP_LOCAL_PNGS: "false"
           APPROVE_ID: ${{ github.event.inputs.approve_id }}
         run: |
-          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            node scripts/autopost.mjs --channel=ts-ap --mode=video --dry-run
-          else
-            node scripts/autopost.mjs --channel=ts-ap --mode=video
-          fi
+          IFS=',' read -ra CH_LIST <<< "$CHANNELS"
+          for ch in "${CH_LIST[@]}"; do
+            [ -z "$ch" ] && continue
+            echo "=== Running video autopost for channel: $ch ==="
+            if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+              node scripts/autopost.mjs --channel="$ch" --mode=video --dry-run
+            else
+              node scripts/autopost.mjs --channel="$ch" --mode=video
+            fi
+          done
 
-      - name: Commit video ledger and pending queue (ts-ap-video)
+      - name: Commit video ledger and pending queue
         if: always() && steps.check.outputs.run == 'true' && github.event.inputs.dry_run != 'true'
         run: |
           git config user.name "enrootone-autopost-bot"

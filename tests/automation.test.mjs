@@ -1126,4 +1126,42 @@ try {
   globalThis.fetch = origCommentFetch;
 }
 
+// 24. Second channel (india - English Pan-India) config, credential isolation & beat-matched English engagement
+const indiaCfg = await loadChannelConfig(REPO_ROOT, 'india');
+assert.equal(indiaCfg.id, 'india');
+assert.equal(indiaCfg.envPrefix, 'INDIA');
+assert.equal(indiaCfg.defaultRegion?.code, 'india');
+assert.equal(indiaCfg.automationEnabled, false);
+assert.equal(indiaCfg.carouselEnabled, true);
+assert.equal(indiaCfg.staticVideoEnabled, false);
+assert.equal(indiaCfg.incidentVideoEnabled, true);
+assert.equal(indiaCfg.postingBrand, 'enrootone.india.news');
+assert.deepEqual(indiaCfg.preferredTemplates, ['post-001', 'post-002', 'post-003', 'post-004', 'post-005', 'post-006']);
+
+// YouTube Shorts credential isolation: ts-ap tokens must NEVER leak to india
+assert.equal(
+  isYoutubeConfigured({ YOUTUBE_CLIENT_ID: 'cid', YOUTUBE_CLIENT_SECRET: 'csec', YOUTUBE_REFRESH_TOKEN: 'tsap_ref' }, indiaCfg),
+  false
+);
+assert.equal(
+  isYoutubeConfigured({ YOUTUBE_CLIENT_ID: 'cid', YOUTUBE_CLIENT_SECRET: 'csec', YOUTUBE_REFRESH_TOKEN_INDIA: 'india_ref' }, indiaCfg),
+  true
+);
+
+// Beat-matched English comment question & brand handle
+const indiaStory = sheetRowsToStories([{
+  _rowNumber: 2,
+  headline: 'RBI holds repo rate steady at 6.5%, signals liquidity support for banks',
+  full_article: 'The Reserve Bank of India monetary policy committee kept the benchmark repo rate unchanged for the tenth consecutive meeting.\n\nOfficials cited steady GDP momentum while keeping a close watch on food inflation and global markets.',
+  status: 'READY'
+}])[0];
+const indiaPolished = await polishStoryWithSafeAI(
+  indiaStory,
+  { imageUrl: '', secondaryImageUrl: '', sourceKind: 'none', credit: '' },
+  REPO_ROOT,
+  indiaCfg
+);
+assert.ok(indiaPolished.firstComment.includes('markets'), 'English RBI story should get finance/markets beat question');
+assert.ok(indiaPolished.socialCaption.includes('@enrootone.india.news'), 'India caption should use @enrootone.india.news');
+
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, sheet, and reach tests passed.');

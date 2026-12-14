@@ -1,0 +1,88 @@
+{
+  "id": "india",
+  "envPrefix": "INDIA",
+  "postingBrand": "enrootone.india.news",
+  "brandSuffix": "india.news",
+  "brandName": "enrootone.india.news",
+  "brandBadge": "ENROOTONE.INDIA.NEWS",
+  "brandHandle": "@enrootone.india.news",
+  "sourceFallback": "ENROOTONE INDIA DESK",
+  "accentHex": "#1d4ed8",
+  "defaultRegion": {
+    "code": "india",
+    "label": "INDIA"
+  },
+  "automationEnabled": false,
+  "autoPostEnabled": true,
+  "carouselEnabled": true,
+  "staticVideoEnabled": false,
+  "incidentVideoEnabled": true,
+  "sheetId": "",
+  "imageStatusColumn": "status",
+  "videoStatusColumn": "video_status",
+  "postMode": "carousel",
+  "videoDurationSeconds": 3.1,
+  "aiImagePrimary": true,
+  "aiImageModel": "gpt-image-2.5-flare",
+  "aiImageQuality": "low",
+  "aiImageSize": "1024x1024",
+  "drainAllReady": true,
+  "postCooldownSeconds": 15,
+  "preferredTemplates": [
+    "post-001",
+    "post-002",
+    "post-003",
+    "post-004",
+    "post-005",
+    "post-006"
+  ],
+  "preferredTextFirst": [
+    "post-005",
+    "post-006"
+  ],
+  "regionRules": [
+    {
+      "code": "delhi-ncr",
+      "label": "NEW DELHI",
+      "terms": ["delhi", "new delhi", "parliament", "supreme court", "rbi", "niti aayog", "noida", "gurugram"]
+    },
+    {
+      "code": "mumbai",
+      "label": "MUMBAI",
+      "terms": ["mumbai", "maharashtra", "sensex", "nifty", "sebi", "bse", "nse", "pune"]
+    },
+    {
+      "code": "bengaluru",
+      "label": "BENGALURU",
+      "terms": ["bengaluru", "bangalore", "isro", "karnataka", "startup", "semiconductor"]
+    },
+    {
+      "code": "chennai",
+      "label": "CHENNAI",
+      "terms": ["chennai", "tamil nadu", "coimbatore", "madurai"]
+    }
+  ],
+  "topicTags": [
+    { "pattern": "\\b(?:rbi|sensex|nifty|gdp|budget|economy|inflation|tax|upi)\\b", "tag": "#IndianEconomy" },
+    { "pattern": "\\b(?:isro|ai|tech|startup|semiconductor|5g|space|digital india)\\b", "tag": "#TechIndia" },
+    { "pattern": "\\b(?:supreme court|parliament|cabinet|policy|ministry|bill)\\b", "tag": "#IndiaPolicy" },
+    { "pattern": "\\b(?:vande bharat|railway|metro|highway|expressway|airport|aviation)\\b", "tag": "#IndiaInfra" },
+    { "pattern": "\\b(?:upsc|ssc|neet|jee|jobs|recruitment|education|iit)\\b", "tag": "#IndiaJobs" },
+    { "pattern": "\\b(?:cricket|bcci|ipl|olympics|medal|world cup)\\b", "tag": "#IndianSports" },
+    { "pattern": "\\b(?:imd|monsoon|cyclone|heatwave|flood|weather)\\b", "tag": "#IndiaWeather" }
+  ],
+  "constraints": {
+    "minSlideChars": 300,
+    "minTotalChars": 420,
+    "maxStoryAgeHours": 72,
+    "maxPostsPerRun": 10,
+    "rejectWhitePoster": true,
+    "holdSensitive": false
+  },
+  "baseHashtags": [
+    "#IndiaNews",
+    "#BreakingNews",
+    "#NewDelhi",
+    "#EnrootOne"
+  ]
+}

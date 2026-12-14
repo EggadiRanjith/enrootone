@@ -1,28 +1,30 @@
 const OAUTH_TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const YOUTUBE_RESUMABLE_UPLOAD_URL = 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status';
 
-export function resolveYoutubeCredentials(env = process.env) {
+export function resolveYoutubeCredentials(env = process.env, channel = null) {
+  const prefix = String(channel?.envPrefix || 'TSAP').trim().toUpperCase();
+  const isDefault = !channel || channel?.id === 'ts-ap';
   return {
-    clientId: String(env.YOUTUBE_CLIENT_ID || '').trim(),
-    clientSecret: String(env.YOUTUBE_CLIENT_SECRET || '').trim(),
-    refreshToken: String(env.YOUTUBE_REFRESH_TOKEN || '').trim(),
-    privacyStatus: String(env.YOUTUBE_PRIVACY_STATUS || 'public').trim().toLowerCase() || 'public'
+    clientId: String(env[`YOUTUBE_CLIENT_ID_${prefix}`] || env.YOUTUBE_CLIENT_ID || '').trim(),
+    clientSecret: String(env[`YOUTUBE_CLIENT_SECRET_${prefix}`] || env.YOUTUBE_CLIENT_SECRET || '').trim(),
+    refreshToken: String(env[`YOUTUBE_REFRESH_TOKEN_${prefix}`] || (isDefault ? env.YOUTUBE_REFRESH_TOKEN : '') || '').trim(),
+    privacyStatus: String(env[`YOUTUBE_PRIVACY_STATUS_${prefix}`] || env.YOUTUBE_PRIVACY_STATUS || 'public').trim().toLowerCase() || 'public'
   };
 }
 
-export function isYoutubeConfigured(env = process.env) {
-  const { clientId, clientSecret, refreshToken } = resolveYoutubeCredentials(env);
+export function isYoutubeConfigured(env = process.env, channel = null) {
+  const { clientId, clientSecret, refreshToken } = resolveYoutubeCredentials(env, channel);
   return Boolean(clientId && clientSecret && refreshToken);
 }
 
 // YouTube rejects titles > 100 chars or containing '<' / '>'
-export function buildYoutubeShortTitle(headline = '') {
+export function buildYoutubeShortTitle(headline = '', channel = null) {
   const clean = String(headline || '')
     .replace(/[<>]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
   const suffix = ' #Shorts';
-  const base = clean || 'Telugu News Update';
+  const base = clean || (channel?.id === 'india' ? 'India News Update' : 'Telugu News Update');
   if ((base + suffix).length <= 100) {
     return /#shorts\b/i.test(base) ? base : `${base}${suffix}`;
   }
@@ -83,13 +85,14 @@ export async function publishYoutubeShort({
   privacyStatus,
   clientId,
   clientSecret,
-  refreshToken
+  refreshToken,
+  channel = null
 }) {
   if (!file?.buffer || !Buffer.isBuffer(file.buffer) || file.buffer.length < 10000) {
     throw new Error('YouTube Short requires a rendered MP4 buffer.');
   }
 
-  const creds = resolveYoutubeCredentials();
+  const creds = resolveYoutubeCredentials(process.env, channel);
   const cId = clientId || creds.clientId;
   const cSecret = clientSecret || creds.clientSecret;
   const rToken = refreshToken || creds.refreshToken;
@@ -103,7 +106,7 @@ export async function publishYoutubeShort({
     refreshToken: rToken
   });
 
-  const safeTitle = buildYoutubeShortTitle(title);
+  const safeTitle = buildYoutubeShortTitle(title, channel);
   const safeDesc = String(description || '').replace(/[<>]/g, '').trim().slice(0, 4800);
   const tags = buildYoutubeTags(hashtags);
 

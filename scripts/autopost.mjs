@@ -79,6 +79,15 @@ export function resolveChannelCredentials(channel) {
   };
 }
 
+export function resolveChannelSheetSource(channel, env = process.env) {
+  const prefix = String(channel?.envPrefix || 'TSAP').trim().toUpperCase();
+  const isDefault = !channel || channel?.id === 'ts-ap';
+  return {
+    sheetId: String(channel?.sheetId || env[`SHEET_ID_${prefix}`] || (isDefault ? env.SHEET_ID : '') || '').trim(),
+    webhookUrl: String(env[`SHEET_WEBHOOK_URL_${prefix}`] || (isDefault ? env.SHEET_WEBHOOK_URL : '') || '').trim()
+  };
+}
+
 async function cleanupOldOutputDirs(dirPath = OUT_ROOT) {
   try {
     await fs.rm(dirPath, { recursive: true, force: true });
@@ -100,7 +109,7 @@ function buildRetrySkipSet(failedList, maxRetries = 2) {
 
 function validatePublishConfig({ accessToken, igUserId, fbPageId }, channel, mode = 'carousel') {
   const prefix = channel?.envPrefix || 'TSAP';
-  const ytOnlyReady = mode === 'video' && isYoutubeConfigured() && !accessToken && !igUserId && !fbPageId;
+  const ytOnlyReady = mode === 'video' && isYoutubeConfigured(process.env, channel) && !accessToken && !igUserId && !fbPageId;
   if (ytOnlyReady) return;
   if (!accessToken || (!igUserId && !fbPageId)) {
     throw new Error(`Failure check [${channel?.id || 'ts-ap'}]: Missing META_PAGE_ACCESS_TOKEN_${prefix} or target IG/FB ID.`);
@@ -125,8 +134,8 @@ function buildCarouselAltTexts(item, slideCount) {
   return out;
 }
 
-async function notifySheetStatus(story, status, statusField = 'status') {
-  const hook = String(process.env.SHEET_WEBHOOK_URL || '').trim();
+async function notifySheetStatus(story, status, statusField = 'status', webhookOverride = '') {
+  const hook = String(webhookOverride || '').trim();
   if (!hook || story?.sourceType !== 'sheet_curator') return;
   const col = statusField || story.statusField || 'status';
   try {
@@ -171,6 +180,7 @@ function channelBrandFallback(item) {
 
 async function publishItemWithChecks({
   channelId,
+  channel = null,
   item,
   files,
   mode = 'carousel',
@@ -275,13 +285,14 @@ async function publishItemWithChecks({
       }
     }
 
-    if (mode === 'video' && isYoutubeConfigured()) {
+    if (mode === 'video' && isYoutubeConfigured(process.env, channel)) {
       publishTasks.push(
         publishYoutubeShort({
           file: files[0],
           title: item.cardData.headline || item.story.title,
           description: item.socialCaption,
-          hashtags: item.story.customHashtags
+          hashtags: item.story.customHashtags,
+          channel
         }).then(ytRes => {
           publishedResults.youtubeId = ytRes.id;
           publishedResults.youtubeUrl = ytRes.url;
@@ -399,6 +410,11 @@ async function run() {
     console.log(`Channel [${channel.id}] (${channel.postingBrand}) stopped at initial check: ${postMode} mode is OFF in Admin.`);
     return;
   }
+  const { sheetId: channelSheetId, webhookUrl: channelWebhookUrl } = resolveChannelSheetSource(channel);
+  if (!flags.approveId && !channelSheetId && !channelWebhookUrl) {
+    console.log(`Channel [${channel.id}] (${channel.postingBrand}) stopped at initial check: no Sheet ID or Webhook configured yet.`);
+    return;
+  }
   const statusField = postMode === 'video'
     ? (channel.videoStatusColumn || 'video_status')
     : (channel.imageStatusColumn || 'status');
@@ -421,7 +437,7 @@ async function run() {
   let pendingQueue = await loadPendingQueue(pendingPath, retentionHours);
 
   const { accessToken, igUserId, fbPageId } = resolveChannelCredentials(channel);
-  const ytReady = postMode === 'video' && isYoutubeConfigured();
+  const ytReady = postMode === 'video' && isYoutubeConfigured(process.env, channel);
   const credsMissingCompletely = !accessToken && !igUserId && !fbPageId && !ytReady;
 
   if (allowLivePublish) {
@@ -486,8 +502,8 @@ async function run() {
   const retrySkipIds = buildRetrySkipSet(state.failed, maxRetries);
 
   const { stories, warnings, sourceOk, scannedLastRow } = await collectUnseenStories({
-    sheetId: channel.sheetId,
-    webhookUrl: process.env.SHEET_WEBHOOK_URL,
+    sheetId: channelSheetId,
+    webhookUrl: channelWebhookUrl,
     sinceRow: 1,
     statusField,
     seen: state.seen,
@@ -548,7 +564,7 @@ async function run() {
             state.seen[rawStory.id] = Date.now();
             advanceSheetCursor(state, rawStory);
             await saveState(statePath, state);
-            await notifySheetStatus(rawStory, 'SKIPPED', statusField);
+            await notifySheetStatus(rawStory, 'SKIPPED', statusField, channelWebhookUrl);
           }
           continue;
         }
@@ -570,7 +586,7 @@ async function run() {
             state.seen[story.id] = Date.now();
             advanceSheetCursor(state, story);
             await saveState(statePath, state);
-            await notifySheetStatus(story, 'SKIPPED', statusField);
+            await notifySheetStatus(story, 'SKIPPED', statusField, channelWebhookUrl);
           }
           continue;
         }
@@ -632,7 +648,7 @@ async function run() {
             state.seen[story.id] = Date.now();
             advanceSheetCursor(state, story);
             await saveState(statePath, state);
-            await notifySheetStatus(story, 'SKIPPED', statusField);
+            await notifySheetStatus(story, 'SKIPPED', statusField, channelWebhookUrl);
           }
           continue;
         }
@@ -676,7 +692,7 @@ async function run() {
             state.seen[story.id] = Date.now();
             advanceSheetCursor(state, story);
             await saveState(statePath, state);
-            await notifySheetStatus(story, 'SKIPPED', statusField);
+            await notifySheetStatus(story, 'SKIPPED', statusField, channelWebhookUrl);
           }
           if (!isSparseOnly) failureCount += 1;
           continue;
@@ -737,6 +753,7 @@ async function run() {
         validatePublishConfig({ accessToken, igUserId, fbPageId }, channel, postMode);
         await publishItemWithChecks({
           channelId: channel.id,
+          channel,
           item: { story, media, ...polished },
           files,
           mode: postMode,
@@ -754,7 +771,7 @@ async function run() {
         }
         advanceSheetCursor(state, story);
         await saveState(statePath, state);
-        await notifySheetStatus(story, 'POSTED', statusField);
+        await notifySheetStatus(story, 'POSTED', statusField, channelWebhookUrl);
         succeededCount += 1;
 
         if (succeededCount < targetCount && idx < candidatePool.length - 1 && postDelayMs > 0) {
@@ -769,7 +786,7 @@ async function run() {
           succeededCount += 1;
           if (!flags.dryRun) {
             advanceSheetCursor(state, rawStory);
-            await notifySheetStatus(rawStory, 'POSTED', statusField);
+            await notifySheetStatus(rawStory, 'POSTED', statusField, channelWebhookUrl);
           }
         }
         console.error(`  Story [${rawStory.id}] FAILED:`, err.message);

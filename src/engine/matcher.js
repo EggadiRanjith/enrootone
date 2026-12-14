@@ -621,8 +621,44 @@
     }
 
     if (!isTelugu) {
+      if (/\b(?:metro|rail|train|vande bharat|highway|expressway|airport|traffic|flight|indigo|air india)\b/i.test(src)) {
+        return {
+          commentQuestion: 'Will this upgrade actually cut commute time or is more capacity needed? 👇',
+          engagementLine: `📌 Save & share with commuters — will this make travel smoother? Comment below 👇 | Follow ${handle}`
+        };
+      }
+      if (/\b(?:rbi|repo|inflation|gst|tax|budget|gdp|rupee|nifty|sensex|stock|market|bank|upi|emi|petrol|diesel)\b/i.test(src)) {
+        return {
+          commentQuestion: 'Good move for households & markets, or more relief needed? 👇',
+          engagementLine: `📌 Save this update & share with someone tracking markets — your take below 👇 | Follow ${handle}`
+        };
+      }
+      if (/\b(?:isro|space|ai|artificial intelligence|tech|startup|semiconductor|5g|6g|cyber|ev|iphone|apple|google|meta)\b/i.test(src)) {
+        return {
+          commentQuestion: 'Game-changing milestone for India or still early days? Comment below 👇',
+          engagementLine: `📌 Share with your tech circle — where does India stand next? Comment 👇 | Follow ${handle}`
+        };
+      }
+      if (/\b(?:job|jobs|hiring|layoff|upsc|ssc|neet|jee|exam|salary|recruitment|internship|campus)\b/i.test(src)) {
+        return {
+          commentQuestion: 'Tag someone preparing or hiring — does this move the needle? 👇',
+          engagementLine: `📌 Save & share with job seekers & aspirants — drop your view below 👇 | Follow ${handle}`
+        };
+      }
+      if (/\b(?:supreme court|high court|parliament|lok sabha|rajya sabha|cabinet|bill|law|policy|election|pm modi|modi|centre)\b/i.test(src)) {
+        return {
+          commentQuestion: 'Do you back this decision or want a rethink? Share your view 👇',
+          engagementLine: `📌 Save for reference & share — what is your verdict? Comment below 👇 | Follow ${handle}`
+        };
+      }
+      if (/\b(?:cricket|ipl|bcci|virat|rohit|dhoni|bumrah|india vs|world cup|olympic|badminton|chess|gukesh|football)\b/i.test(src)) {
+        return {
+          commentQuestion: 'Agree with this call or big turning point ahead? Drop your take 👇',
+          engagementLine: `📌 Share with sports fans — what is your prediction? Comment below 👇 | Follow ${handle}`
+        };
+      }
       return {
-        commentQuestion: 'What is your take on this update? Comment below 👇',
+        commentQuestion: 'What is your take on this development? Comment below 👇',
         engagementLine: `📌 Save & share this update — what do you think? Comment below 👇 | Follow ${handle}`
       };
     }

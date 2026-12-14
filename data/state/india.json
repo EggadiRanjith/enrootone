@@ -1,7 +1,32 @@
 {
-  "lastSheetRow": 1,
-  "seen": {},
-  "published": [],
-  "blocked": [],
-  "failed": []
+  "lastSheetRow": 3,
+  "seen": {
+    "s_a4f3575f": 1797255554775
+  },
+  "published": [
+    {
+      "id": "s_a4f3575f",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "FSSAI Orders Recall of India Gate Basmati Rice Batch Over Fungicide; Check Your Pack",
+      "link": "https://timesofindia.indiatimes.com/india/fssai-orders-recall-of-india-gate-basmati-rice-batch-after-fungicide-found-in-sample/articleshow/136722860.cms",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Times of India",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1EX_gpBowKVmfSPdo7_pl0ZOQryQ1MkSo (1152x864)"
+      ],
+      "facebookId": "1298533613339134_122140950039455582",
+      "instagramId": "17893593225653001",
+      "instagramCommentId": "18109243130531736",
+      "facebookCommentId": "122140950039455582_1134239789236442",
+      "at": 1797255554776
+    }
+  ],
+  "failed": [],
+  "blocked": []
 }

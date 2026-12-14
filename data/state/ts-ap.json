@@ -1,8 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_4de9164": 1796958999331,
-    "s_9d0db2f7": 1796959016870,
     "s_ef129ea7": 1796966226562,
     "s_35418983": 1796966271144,
     "s_299c44e5": 1796966289423,
@@ -1682,28 +1680,19 @@
       "instagramCommentId": "18134655025700340",
       "facebookCommentId": "122125627119489140_2243168419952697",
       "at": 1796966226562
-    },
-    {
-      "id": "s_4de9164",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "కొండగట్టు భక్తులకు గుడ్‌న్యూస్: రూ.200 కోట్లతో 4 వరుసల కొత్త రోడ్డుకు జీవో విడుదల!",
-      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126225526",
-      "presetId": "post-005",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125614363489140",
-      "instagramId": "17980092555175549",
-      "at": 1796958999331
     }
   ],
-  "failed": [],
+  "failed": [
+    {
+      "id": "s_73594a4e",
+      "title": "ఏపీ రేషన్ కార్డుదారులకు షాక్: సగం షాపుల్లో పంచదార ‘నో స్టాక్’! పప్పు, నూనె ఎప్పుడో?",
+      "errors": [
+        "Facebook: Meta Graph API error on /1340993485760400/photos: An unexpected error has occurred. Please retry your request later.",
+        "Instagram: The operation was aborted due to timeout"
+      ],
+      "partialSuccess": false,
+      "at": 1797221832170
+    }
+  ],
   "blocked": []
 }

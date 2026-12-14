@@ -157,72 +157,20 @@
     return m ? ENGINE.clampText(m[0], LIMITS.score) : '';
   }
 
-  const TEXT_FIRST_PRESET_IDS = ['post-005', 'post-006'];
-
-  function pickHashIndex(seedStr, len) {
-    let h = 0;
-    const s = String(seedStr || '');
-    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
-    return len > 0 ? h % len : 0;
-  }
+  const TEXT_FIRST_PRESET_IDS = ['post-001'];
 
   function explainPresetMatch(story, registry, hasPhoto, channel = null) {
-    const haystack = `${story.title || ''} ${story.snippet || ''}`.toLowerCase();
-    const prefTextIds = Array.isArray(channel?.preferredTextFirst) && channel.preferredTextFirst.length
-      ? channel.preferredTextFirst.filter(id => TEXT_FIRST_PRESET_IDS.includes(id))
-      : TEXT_FIRST_PRESET_IDS;
-    const textOnlyPool = (prefTextIds.length ? prefTextIds : TEXT_FIRST_PRESET_IDS)
-      .map(id => registry.find(p => p.id === id))
-      .filter(Boolean);
-    const seed = story.title || story.link || '';
-
-    const pickFrom = (ids, matchedRule) => {
-      const pool = ids.map(id => registry.find(p => p.id === id)).filter(Boolean);
-      const validPool = hasPhoto ? pool : pool.filter(p => TEXT_FIRST_PRESET_IDS.includes(p.id));
-      const chosenPool = validPool.length ? validPool : (hasPhoto ? pool : textOnlyPool);
-      const preset = chosenPool[pickHashIndex(seed, chosenPool.length)] || registry[0];
-      return {
-        preset,
-        reason: hasPhoto ? matchedRule : `${matchedRule} -> text-first (${preset.id})`
-      };
+    const fixedId = String(channel?.fixedTemplate || 'post-001').trim();
+    const preset = (Array.isArray(registry) && (registry.find(p => p.id === fixedId) || registry[0])) || {
+      id: 'post-001',
+      number: '001',
+      name: 'EnrootOne Fixed Editorial',
+      posture: 'full-photo-cover'
     };
-
-    if (story.sourceType === 'official_government_release') {
-      if (!hasPhoto) return pickFrom(prefTextIds, 'official_government_release');
-      if (/inaugurat|foundation stone|launch|metro|highway|bridge/.test(haystack)) {
-        return pickFrom(['post-006'], 'official:launch');
-      }
-      if (/summit|conclave|meeting|conference|delegation|mou/.test(haystack)) {
-        return pickFrom(['post-005'], 'official:summit');
-      }
-      if (/cabinet|కేబినెట్|మంత్రివర్గ/.test(haystack)) {
-        return pickFrom(['post-006'], 'official:cabinet');
-      }
-      if (/welfare|scholarship|indiram|saree|pension|పథక/.test(haystack)) {
-        return pickFrom(['post-003'], 'official:welfare');
-      }
-      return pickFrom(['post-005'], 'official:briefing');
-    }
-
-    for (const rule of RULES) {
-      if (rule.terms.some(term => hasTopicTerm(haystack, term))) {
-        return pickFrom([rule.presetId, ...(rule.altIds || [])], `rule:${rule.id}`);
-      }
-    }
-
-    if (hasPhoto && Array.isArray(channel?.preferredTemplates) && channel.preferredTemplates.length) {
-      return pickFrom(channel.preferredTemplates, `niche:${channel.id}`);
-    }
-
-    if (hasPhoto) {
-      const photoPool = ['post-001', 'post-002', 'post-003', 'post-004', 'post-005', 'post-006']
-        .map(id => registry.find(p => p.id === id))
-        .filter(Boolean);
-      const preset = photoPool[pickHashIndex(seed, photoPool.length)] || registry[0];
-      return { preset, reason: 'default:full-photo' };
-    }
-    const preset = textOnlyPool[pickHashIndex(seed, textOnlyPool.length)] || registry.find(p => p.id === 'post-006') || registry[0];
-    return { preset, reason: 'default:text-first' };
+    return {
+      preset,
+      reason: `fixed:${preset.id}${hasPhoto ? '' : ':text-first'}`
+    };
   }
 
   function pickPreset(story, registry, hasPhoto, channel = null) {

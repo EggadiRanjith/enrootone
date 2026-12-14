@@ -21,6 +21,10 @@
   "imageStatusColumn": "status",
   "videoStatusColumn": "video_status",
   "postMode": "carousel",
+  "fixedTemplate": "post-001",
+  "preferredTemplates": [
+    "post-001"
+  ],
   "videoDurationSeconds": 3.1,
   "aiImagePrimary": true,
   "aiImageModel": "gpt-image-2.5-flare",

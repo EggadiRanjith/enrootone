@@ -30,9 +30,14 @@
   async function init() {
     if (document.fonts?.load) {
       await Promise.allSettled([
+        document.fonts.load('800 72px "Noto Sans Telugu"'),
+        document.fonts.load('500 36px "Noto Sans Telugu"'),
+        document.fonts.load('400 24px "Noto Sans Telugu"'),
+        document.fonts.load('800 72px "Inter"'),
+        document.fonts.load('500 36px "Inter"'),
+        document.fonts.load('400 24px "Inter"'),
         document.fonts.load('700 48px "Plus Jakarta Sans"'),
-        document.fonts.load('700 48px "Newsreader"'),
-        document.fonts.load('600 48px "Noto Sans Telugu"')
+        document.fonts.load('700 48px "Newsreader"')
       ]);
     }
     const tpl = loadPreset(safeId);

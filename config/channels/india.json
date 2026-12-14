@@ -28,17 +28,12 @@
   "aiImageSize": "1024x1024",
   "drainAllReady": true,
   "postCooldownSeconds": 15,
+  "fixedTemplate": "post-001",
   "preferredTemplates": [
-    "post-001",
-    "post-002",
-    "post-003",
-    "post-004",
-    "post-005",
-    "post-006"
+    "post-001"
   ],
   "preferredTextFirst": [
-    "post-005",
-    "post-006"
+    "post-001"
   ],
   "regionRules": [
     {

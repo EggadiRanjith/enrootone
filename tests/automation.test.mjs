@@ -246,16 +246,13 @@ assert.ok(visualContinuityCard.slides.every(slide => slide.imageUrl), 'Every con
 assert.ok(visualContinuityCard.slides.every(slide => slide.imageTreatment === 'continuity'), 'Inherited story imagery should be marked as continuity');
 assert.ok(visualContinuityCard.slides.every(slide => slide.textOnly === false), 'Image-led content slides should not be text-only');
 
-// 6f. Channel template preference support check
-const customChannelStub = {
-  id: 'custom-test',
-  preferredTemplates: ['post-003'],
-  preferredTextFirst: ['post-006']
-};
-const customMatchWithPhoto = M.explainPresetMatch({ title: 'Power subsidy update', snippet: 'Tariff timelines updated.' }, T, true, customChannelStub);
-assert.ok(customChannelStub.preferredTemplates.includes(customMatchWithPhoto.preset.id));
-const customMatchNoPhoto = M.explainPresetMatch({ title: 'Power subsidy update', snippet: 'Tariff timelines updated.' }, T, false, customChannelStub);
-assert.ok(customChannelStub.preferredTextFirst.includes(customMatchNoPhoto.preset.id));
+// 6f. Unconditional single fixed template lock across every news category
+assert.equal(T.length, 1, 'Registry should hold only the single fixed template');
+assert.equal(T[0].id, 'post-001');
+const cricketMatch = M.explainPresetMatch({ title: 'Kohli hits 56th ODI century in Mumbai win', snippet: 'India chase down target comfortably.' }, T, true, tsapCfg);
+assert.equal(cricketMatch.preset.id, 'post-001');
+const weatherNoPhoto = M.explainPresetMatch({ title: 'IMD issues coastal rain and fog alert', snippet: 'Heavy showers forecast over next 2 days.' }, T, false, tsapCfg);
+assert.equal(weatherNoPhoto.preset.id, 'post-001');
 
 // 6c. Test Gatekeeper blocks sparse slides (<300 chars) so empty-space cards are never posted
 const sparseGate = runQualityGate({
@@ -344,11 +341,11 @@ delete process.env.HOLD_SENSITIVE;
 
 // 7. Parse all browser scripts cleanly so syntax regressions (e.g. illegal continue) fail fast
 for (const relScript of [
+  'src/engine/design_tokens.js',
   'src/engine/renderer.js',
   'src/engine/registry.js',
   'src/engine/matcher.js',
   'src/studio/admin.js',
-  'src/studio/gallery.js',
   'src/studio/single.js'
 ]) {
   const code = fs.readFileSync(path.join(REPO_ROOT, relScript), 'utf8');
@@ -1136,7 +1133,9 @@ assert.equal(indiaCfg.carouselEnabled, true);
 assert.equal(indiaCfg.staticVideoEnabled, false);
 assert.equal(indiaCfg.incidentVideoEnabled, true);
 assert.equal(indiaCfg.postingBrand, 'enrootone.india.news');
-assert.deepEqual(indiaCfg.preferredTemplates, ['post-001', 'post-002', 'post-003', 'post-004', 'post-005', 'post-006']);
+assert.equal(indiaCfg.fixedTemplate, 'post-001');
+assert.deepEqual(indiaCfg.preferredTemplates, ['post-001']);
+assert.equal(tsapCfg.fixedTemplate, 'post-001');
 
 // YouTube Shorts credential isolation: ts-ap tokens must NEVER leak to india
 assert.equal(
@@ -1163,5 +1162,16 @@ const indiaPolished = await polishStoryWithSafeAI(
 );
 assert.ok(indiaPolished.firstComment.includes('markets'), 'English RBI story should get finance/markets beat question');
 assert.ok(indiaPolished.socialCaption.includes('@enrootone.india.news'), 'India caption should use @enrootone.india.news');
+
+// 25. Restrained EnrootOne Red phrase highlight & removed templates gallery verification
+await import('../src/engine/design_tokens.js');
+const D = globalThis.ENROOTONE_DESIGN;
+assert.ok(D && typeof D.tokenizeHeadlineRuns === 'function');
+const rainTeRuns = D.tokenizeHeadlineRuns('కోస్తా ఆంధ్రకు 2 రోజులు వర్షం సూచన! రాయలసీమ, ఏజెన్సీలో పొగమంచు అలర్ట్!');
+assert.deepEqual(rainTeRuns.filter(t => t.highlighted).map(t => t.text), ['2', 'రోజులు', 'వర్షం', 'సూచన!']);
+const kohliEnRuns = D.tokenizeHeadlineRuns('Record-Breaker Kohli Smashes 56th ODI Century as India Clinch Victory');
+assert.deepEqual(kohliEnRuns.filter(t => t.highlighted).map(t => t.text), ['56th', 'ODI', 'Century']);
+assert.equal(fs.existsSync(path.join(REPO_ROOT, 'public/templates.html')), false, 'templates.html must be removed');
+assert.equal(fs.existsSync(path.join(REPO_ROOT, 'src/studio/gallery.js')), false, 'gallery.js must be removed');
 
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, sheet, and reach tests passed.');

@@ -41,6 +41,7 @@ export async function loadBrowserMatcherContext(repoRoot) {
   };
   vm.createContext(ctx);
   for (const rel of [
+    'src/engine/design_tokens.js',
     'src/engine/registry.js',
     'src/engine/renderer.js',
     'src/engine/matcher.js'

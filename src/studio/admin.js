@@ -13,8 +13,8 @@
   const ROOT_PREFIX = (document.querySelector('script[src*="src/studio/"]')?.getAttribute('src') || '').startsWith('../') ? '../' : '';
 
   const CHANNEL_PAGES = {
-    'ts-ap': { title: 'Telugu (TS & AP)', page: 'templates.html' },
-    'india': { title: 'India News (English)', page: 'templates.html' }
+    'ts-ap': { title: 'Telugu (TS & AP)', page: 'card.html' },
+    'india': { title: 'India News (English)', page: 'card.html' }
   };
 
   const lockSection = document.getElementById('admin-lock');
@@ -263,7 +263,7 @@
       const failedBanner = failedList.length
         ? `<p class="admin-action-msg warn" role="status">${failedList.length} recent failure(s): ${escHtml(failedList[0]?.errors?.[0] || failedList[0]?.title || 'Check Actions log')}</p>`
         : '';
-      const meta = CHANNEL_PAGES[id] || { title: id.toUpperCase(), page: 'templates.html' };
+      const meta = CHANNEL_PAGES[id] || { title: id.toUpperCase(), page: 'card.html' };
       const sheetHref = cfg.sheetId ? `https://docs.google.com/spreadsheets/d/${encodeURIComponent(cfg.sheetId)}/edit` : '';
       const c = cfg.constraints || {};
       const autoOn = cfg.automationEnabled === true;
@@ -307,7 +307,7 @@
                 <div class="admin-brand-sub">${escHtml(cfg.postingBrand || id)} · Google Sheet Curator</div>
               </div>
             </div>
-            ${sheetHref ? `<a class="ghost-button admin-open-test" href="${escHtml(sheetHref)}" target="_blank" rel="noopener noreferrer">Open Sheet ↗</a>` : `<a class="ghost-button admin-open-test" href="${escHtml(meta.page)}">Templates ↗</a>`}
+            ${sheetHref ? `<a class="ghost-button admin-open-test" href="${escHtml(sheetHref)}" target="_blank" rel="noopener noreferrer">Open Sheet ↗</a>` : `<a class="ghost-button admin-open-test" href="${escHtml(meta.page)}">Preview ↗</a>`}
           </div>
 
           <div class="admin-kpis admin-kpis-3" aria-label="${escHtml(meta.title)} queue metrics">

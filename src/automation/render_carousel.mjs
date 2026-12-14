@@ -30,10 +30,11 @@ function startStaticServer(repoRoot) {
   <meta charset="utf-8">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@600;700;800&family=Hind+Guntur:wght@400;500;600;700&family=Inter:wght@600;700;800&family=Mandali&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Noto+Sans+Telugu:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:wght@600;700&family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 </head>
 <body>
   <canvas id="c" width="1080" height="1350"></canvas>
+  <script src="/src/engine/design_tokens.js"></script>
   <script src="/src/engine/registry.js"></script>
   <script src="/src/engine/renderer.js"></script>
 </body>
@@ -96,14 +97,14 @@ export async function createBatchRenderer(repoRoot) {
     if (document.fonts?.ready) await document.fonts.ready;
     if (document.fonts?.load) {
       await Promise.allSettled([
-        document.fonts.load('800 48px "Anek Telugu"'),
-        document.fonts.load('600 48px "Hind Guntur"'),
-        document.fonts.load('700 48px "Hind Guntur"'),
-        document.fonts.load('400 48px "Mandali"'),
-        document.fonts.load('700 48px "Inter"'),
-        document.fonts.load('700 48px "Newsreader"'),
+        document.fonts.load('800 72px "Noto Sans Telugu"'),
+        document.fonts.load('500 36px "Noto Sans Telugu"'),
+        document.fonts.load('400 24px "Noto Sans Telugu"'),
+        document.fonts.load('800 72px "Inter"'),
+        document.fonts.load('500 36px "Inter"'),
+        document.fonts.load('400 24px "Inter"'),
         document.fonts.load('700 48px "Plus Jakarta Sans"'),
-        document.fonts.load('600 48px "Noto Sans Telugu"')
+        document.fonts.load('700 48px "Newsreader"')
       ]);
     }
   });
@@ -246,11 +247,10 @@ export async function createBatchRenderer(repoRoot) {
       const allText = `${normalized.headline} ${normalized.summary} ${normalized.slides.map(s => s.body).join(' ')}`;
       if (/[\u0C00-\u0C7F]/.test(allText)) {
         const hasWebFont = Boolean(
-          document.fonts?.check?.('800 48px "Anek Telugu"')
-          || document.fonts?.check?.('600 48px "Hind Guntur"')
-          || document.fonts?.check?.('600 48px "Noto Sans Telugu"')
+          document.fonts?.check?.('800 48px "Noto Sans Telugu"')
+          || document.fonts?.check?.('500 36px "Noto Sans Telugu"')
         );
-        fontCtx.font = '800 48px "Anek Telugu", "Hind Guntur", "Mandali", "Noto Sans Telugu", "Nirmala UI", "Gautami", sans-serif';
+        fontCtx.font = '800 48px "Noto Sans Telugu", "Nirmala UI", "Gautami", sans-serif';
         const teluguW = fontCtx.measureText('తెలుగు').width;
         const missingW = fontCtx.measureText('\uFFFF\uFFFF\uFFFF\uFFFF\uFFFF\uFFFF').width;
         if (!hasWebFont && Math.abs(teluguW - missingW) < 1) {

@@ -213,24 +213,21 @@
     imageCache.clear();
   }
 
-  // EnrootOne 3-tier Telugu editorial hierarchy:
-  // Headline (weight >= 700, large) -> Anek Telugu ExtraBold 800
-  // Subhead / Lead (weight 500..700) -> Hind Guntur SemiBold 600
-  // Reading Description (weight <= 400) -> Mandali Regular 400
-  function fontStack(fontType, weight, size) {
+  // Disciplined EnrootOne dual-script typography:
+  // Telugu: Noto Sans Telugu ExtraBold (800) headlines, Medium (500) story details, Regular (400) labels
+  // English: Inter / Plus Jakarta Sans ExtraBold (800) headlines, Medium (500) details, Regular (400) labels
+  function fontStack(fontType, weight, size, sampleText = '') {
     const numW = Number(weight) || 400;
-    if (fontType === 'ui' || fontType === 'metric') {
-      return `${numW} ${size}px "Inter", "Plus Jakarta Sans", "Hind Guntur", sans-serif`;
+    const hasTelugu = /[\u0C00-\u0C7F]/.test(String(sampleText || ''));
+    const normW = numW >= 750 ? 800 : (numW >= 650 ? 700 : (numW >= 480 ? 500 : 400));
+
+    if (hasTelugu) {
+      return `${normW} ${size}px "Noto Sans Telugu", "Nirmala UI", sans-serif`;
     }
-    if (numW >= 800 || (numW >= 700 && Number(size) >= 44)) {
-      const headlineW = numW >= 800 ? 800 : 800;
-      return `${headlineW} ${size}px "Anek Telugu", "Inter", "Hind Guntur", "Noto Sans Telugu", ${fontType === 'serif' ? '"Newsreader", Georgia, serif' : 'sans-serif'}`;
+    if (fontType === 'serif') {
+      return `${normW} ${size}px "Newsreader", Georgia, serif`;
     }
-    if (numW >= 500) {
-      const subW = numW >= 700 ? 700 : (numW >= 600 ? 600 : 500);
-      return `${subW} ${size}px "Hind Guntur", "Inter", "Noto Sans Telugu", ${fontType === 'serif' ? '"Newsreader", Georgia, serif' : 'sans-serif'}`;
-    }
-    return `400 ${size}px "Mandali", "Hind Guntur", "Noto Sans Telugu", "Nirmala UI", ${fontType === 'serif' ? 'Georgia, serif' : 'sans-serif'}`;
+    return `${normW} ${size}px "Inter", "Plus Jakarta Sans", "Segoe UI", sans-serif`;
   }
 
   function hexToRgba(hex, alpha) {
@@ -419,7 +416,7 @@
       paraGapRatio = 0.42
     } = opts;
 
-    let current = size;
+    let current = Math.max(min, size);
     let items = [];
     let totalH = 0;
 
@@ -435,14 +432,15 @@
     };
 
     while (current >= min) {
-      ctx.font = fontStack(font, weight, current);
+      ctx.font = fontStack(font, weight, current, value);
       items = wrapParagraphs(ctx, value, width);
       totalH = calcHeight(items, current);
       if (items.length <= maxLines && totalH <= maxHeight) break;
+      if (current - 2 < min) break;
       current -= 2;
     }
 
-    ctx.font = fontStack(font, weight, current);
+    ctx.font = fontStack(font, weight, current, value);
     if (items.length > maxLines) {
       items = items.slice(0, maxLines);
     }
@@ -483,7 +481,7 @@
       ctx.shadowBlur = 18;
       ctx.shadowOffsetY = 3;
     }
-    ctx.font = fontStack(font, weight, layout.size);
+    ctx.font = fontStack(font, weight, layout.size, value);
     ctx.fillStyle = color;
     ctx.textAlign = align;
     let curY = y;
@@ -501,11 +499,11 @@
     let size = maxSize;
     const textVal = String(value || '');
     while (size > minSize) {
-      ctx.font = fontStack(font, weight, size);
+      ctx.font = fontStack(font, weight, size, textVal);
       if (ctx.measureText(textVal).width <= maxWidth) break;
       size -= 4;
     }
-    ctx.font = fontStack(font, weight, size);
+    ctx.font = fontStack(font, weight, size, textVal);
     ctx.fillStyle = color;
     ctx.textAlign = align;
     ctx.fillText(textVal, x, y, maxWidth);
@@ -710,305 +708,310 @@
     ctx.restore();
   }
 
-  // Pure Full-Photo Stage Engines (adapts cleanly to portrait/square full-bleed OR wide landscape without blur)
-  const POSTURES = {
-    'full-photo-cover'(ctx, tpl, data, img) {
-      const s = tpl.style;
-      const v = tpl.variant || 0;
-      const centered = v === 2;
-      const xPos = centered ? W / 2 : SAFE_L;
-      const align = centered ? 'center' : 'left';
+  // Minimal top-left watermark only (zero slide counters, zero swiper clutter)
+  function drawMinimalBrandHeader(ctx, data, darkSurface = false, topStripe = false) {
+    const accent = '#b91c1c';
+    const fg = darkSurface ? 'rgba(255,255,255,0.95)' : '#0a111f';
+    const muted = darkSurface ? 'rgba(255,255,255,0.82)' : '#475569';
 
-      const headM = measureBlockTop(ctx, data.headline, SAFE_W, { size: 76, min: 42, maxLines: 4, font: s.font, lineHeight: 1.16 });
-      const sumM = measureBlockTop(ctx, data.summary, SAFE_W - 12, { size: 33, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
-
-      const sumTop = (FOOTER_Y - 26) - sumM.totalHeight;
-      const headTop = sumTop - 22 - headM.totalHeight;
-
-      const imgRatio = img && img.width && img.height ? (img.width / img.height) : 1;
-      const isWideLandscape = Boolean(img) && imgRatio > 1.25;
-
-      if (isWideLandscape) {
-        // Wide landscape photo: adapt seamlessly into top-to-bottom dark cinema melt (zero blur, zero heavy horizontal crop)
-        const baseBg = s.dark ? (s.bg || '#0b0d14') : (tpl.photoPalette?.[0] || '#0b0e14');
-        ctx.fillStyle = baseBg;
-        ctx.fillRect(0, 0, W, H);
-
-        const maxPhotoH = Math.max(540, Math.min(820, headTop + 120));
-        const naturalH = Math.round(W / Math.min(imgRatio, 1.9));
-        const photoH = Math.max(540, Math.min(maxPhotoH, naturalH + 120));
-        drawImageSlot(ctx, img, 0, 0, W, photoH, tpl, 0);
-        drawGradient(ctx, 0, 0, W, photoH, [
-          [0, 'rgba(8,10,14,0.52)'],
-          [0.18, 'rgba(8,10,14,0.06)'],
-          [0.62, 'rgba(8,10,14,0.08)'],
-          [1, baseBg]
-        ]);
-      } else {
-        // Portrait or Square (1:1 / 4:5 / 9:16): true full-bleed 1080x1350 cover with smooth dark bottom scrim
-        drawImageSlot(ctx, img, 0, 0, W, H, tpl, 0);
-        const gradTopRatio = Math.max(0.24, (headTop - 190) / H);
-        drawGradient(ctx, 0, 0, W, H, [
-          [0, 'rgba(8,10,14,0.54)'],
-          [0.15, 'rgba(8,10,14,0.08)'],
-          [gradTopRatio, 'rgba(8,10,14,0.20)'],
-          [Math.min(0.76, gradTopRatio + 0.24), 'rgba(8,10,14,0.88)'],
-          [1, 'rgba(8,10,14,0.98)']
-        ]);
-      }
-
-      drawBlockTop(ctx, data.headline, xPos, headTop, SAFE_W, {
-        size: headM.size, min: 42, maxLines: 4, color: '#ffffff', font: s.font, align, shadow: true, lineHeight: 1.16
-      });
-      drawBlockTop(ctx, data.summary, xPos, sumTop, SAFE_W - 12, {
-        size: sumM.size, min: 22, maxLines: 3, color: 'rgba(255,255,255,0.9)', weight: 400, lineHeight: 1.42, align, shadow: true
-      });
-      return { darkSurface: true };
-    },
-
-    'photo-above-panel'(ctx, tpl, data, img) {
-      const s = tpl.style;
-      const darkPanel = Boolean(s.dark);
-      const panelInk = darkPanel ? '#ffffff' : s.ink;
-      const panelMuted = darkPanel ? 'rgba(255,255,255,0.82)' : s.muted;
-
-      // Measure MAX typography bottom-up so image + text fill 100% cleanly without clipping or blank margins
-      const headM = measureBlockTop(ctx, data.headline, SAFE_W, { size: 70, min: 38, maxLines: 3, font: s.font, lineHeight: 1.16 });
-      const sumM = measureBlockTop(ctx, data.summary, SAFE_W - 8, { size: 32, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
-      const textSectionH = 26 + headM.totalHeight + 18 + sumM.totalHeight + 24;
-      const photoH = Math.max(460, Math.min(840, FOOTER_Y - textSectionH));
-
-      drawPaperGridBackdrop(ctx, s, darkPanel);
-      drawImageSlot(ctx, img, 0, 0, W, photoH, tpl, 0);
-      const panelBg = darkPanel ? (s.bg || '#0d1424') : (s.bg || '#fbf4ea');
-      drawGradient(ctx, 0, 0, W, photoH, [
-        [0, 'rgba(8,10,14,0.58)'],
-        [0.18, 'rgba(8,10,14,0.06)'],
-        [0.72, 'rgba(8,10,14,0.04)'],
-        [1, panelBg]
-      ]);
-
-      const headR = drawBlockTop(ctx, data.headline, SAFE_L, photoH + 26, SAFE_W, {
-        size: headM.size, min: 38, maxLines: 3, color: panelInk, font: s.font, lineHeight: 1.16
-      });
-      drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 18, SAFE_W - 8, {
-        size: sumM.size, min: 22, maxLines: 3, color: panelMuted, weight: 400, lineHeight: 1.42
-      });
-      return { darkSurface: true, darkFooter: !darkPanel };
+    ctx.save();
+    if (topStripe) {
+      ctx.fillStyle = accent;
+      ctx.fillRect(0, 0, W, 5);
     }
+    ctx.font = '700 24px Georgia, "Times New Roman", serif';
+    ctx.fillStyle = fg;
+    ctx.fillText('enrootone', 74, 52);
+    const wordW = ctx.measureText('enrootone').width;
+    if (data.brandSuffix) {
+      ctx.fillStyle = accent;
+      ctx.fillText('.', 74 + wordW + 1, 52);
+      const dotW = ctx.measureText('.').width;
+      ctx.font = '600 19px "Inter", "Plus Jakarta Sans", "Segoe UI", sans-serif';
+      ctx.fillStyle = muted;
+      ctx.fillText(data.brandSuffix, 74 + wordW + dotW + 2, 52);
+    }
+    ctx.restore();
+  }
+
+  function layoutAccentHeadline(ctx, headline, maxWidth, opts = {}) {
+    const DESIGN = globalThis.ENROOTONE_DESIGN;
+    const raw = String(headline || '').replace(/\s+/g, ' ').trim();
+    const hasTelugu = /[\u0C00-\u0C7F]/.test(raw);
+    const maxSize = opts.size || (hasTelugu ? 72 : 70);
+    const minSize = opts.min || 44;
+    const maxLines = opts.maxLines || 5;
+    const lineHeight = opts.lineHeight || (hasTelugu ? 1.24 : 1.15);
+
+    const words = raw.split(/\s+/).filter(Boolean);
+    const range = DESIGN?.pickHighlightRange ? DESIGN.pickHighlightRange(raw, 4) : null;
+    const tokenRuns = words.map((w, idx) => ({
+      text: w,
+      highlighted: Boolean(range && idx >= range.startIdx && idx <= range.endIdx)
+    }));
+
+    const buildLines = (fSize) => {
+      ctx.font = fontStack('sans', 800, fSize, raw);
+      const spaceW = ctx.measureText(' ').width;
+      const lines = [];
+      let cur = [];
+      let curW = 0;
+      for (const tok of tokenRuns) {
+        const w = ctx.measureText(tok.text).width;
+        const addW = cur.length === 0 ? w : spaceW + w;
+        if (curW + addW > maxWidth && cur.length > 0) {
+          lines.push({ tokens: cur, width: curW });
+          cur = [{ ...tok, w }];
+          curW = w;
+        } else {
+          cur.push({ ...tok, w });
+          curW += addW;
+        }
+      }
+      if (cur.length) lines.push({ tokens: cur, width: curW });
+      return { lines, spaceW };
+    };
+
+    let size = maxSize;
+    let built = buildLines(size);
+    while (size > minSize && built.lines.length > maxLines) {
+      size -= 2;
+      built = buildLines(size);
+    }
+    if (built.lines.length > maxLines) {
+      built.lines = built.lines.slice(0, maxLines);
+      const lastLine = built.lines[built.lines.length - 1];
+      const lastTok = lastLine?.tokens?.[lastLine.tokens.length - 1];
+      if (lastTok && !lastTok.text.endsWith('…')) {
+        lastTok.text = `${lastTok.text.replace(/[.,;:!?-]+$/, '')}…`;
+        ctx.font = fontStack('sans', 800, size, raw);
+        lastTok.w = ctx.measureText(lastTok.text).width;
+        lastLine.width = lastLine.tokens.reduce((s, t, i) => s + t.w + (i > 0 ? built.spaceW : 0), 0);
+      }
+    }
+    const totalHeight = built.lines.length * (size * lineHeight);
+    return { size, hasTelugu, lineHeight, lines: built.lines, spaceW: built.spaceW, totalHeight };
+  }
+
+  function drawCenteredAccentHeadline(ctx, headline, centerX, centerY, maxWidth, opts = {}) {
+    const measured = layoutAccentHeadline(ctx, headline, maxWidth, opts);
+    const { size, hasTelugu, lineHeight, lines, spaceW, totalHeight } = measured;
+    const baseInk = opts.color || '#0a111f';
+    const accentInk = opts.accentColor || '#b91c1c';
+    const topY = Math.round(centerY - totalHeight / 2);
+    const step = size * lineHeight;
+
+    ctx.save();
+    ctx.font = fontStack('sans', 800, size, headline);
+    lines.forEach((line, lIdx) => {
+      const baselineY = topY + Math.round(size * (hasTelugu ? 0.90 : 0.88)) + lIdx * step;
+      let cursor = centerX - line.width / 2;
+      line.tokens.forEach((tok, tIdx) => {
+        if (tIdx > 0) cursor += spaceW;
+        ctx.fillStyle = tok.highlighted ? accentInk : baseInk;
+        ctx.fillText(tok.text, cursor, baselineY);
+        cursor += tok.w;
+      });
+    });
+    ctx.restore();
+    return { size, linesCount: lines.length };
+  }
+
+  // Slide 1 Cover: Full-bleed top photo smoothly melting into pure #ffffff white + big centered heading ONLY
+  function renderCleanWhiteCover(ctx, tpl, data, img) {
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
+
+    const photoH = 760;
+    drawImageSlot(ctx, img, 0, 0, W, photoH, tpl, 0);
+
+    // Subtle top shadow for clean white watermark legibility
+    drawGradient(ctx, 0, 0, W, 140, [
+      [0, 'rgba(10,17,31,0.45)'],
+      [1, 'rgba(10,17,31,0)']
+    ]);
+
+    // Seamless cubic fade into pure white lower stage (zero seam)
+    const fadeStart = 470;
+    drawGradient(ctx, 0, fadeStart, W, photoH - fadeStart, [
+      [0, 'rgba(255,255,255,0)'],
+      [0.50, 'rgba(255,255,255,0.68)'],
+      [0.94, '#ffffff'],
+      [1, '#ffffff']
+    ]);
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, photoH - 2, W, H - photoH + 2);
+
+    drawMinimalBrandHeader(ctx, data, true, false);
+
+    // Center bold ExtraBold heading inside pure white lower-middle area (NO line, NO subtext, NO badges)
+    const zoneTop = 660;
+    const zoneBottom = H - 64;
+    const zoneCenterY = Math.round((zoneTop + zoneBottom) / 2);
+    drawCenteredAccentHeadline(ctx, data.headline, W / 2, zoneCenterY, W - 128, {
+      size: /[\u0C00-\u0C7F]/.test(data.headline || '') ? 72 : 70,
+      min: 44,
+      maxLines: 5,
+      color: '#0a111f',
+      accentColor: '#b91c1c'
+    });
+  }
+
+  const POSTURES = {
+    'full-photo-cover': renderCleanWhiteCover,
+    'photo-above-panel': renderCleanWhiteCover
   };
 
   function renderCarouselSlide(ctx, tpl, data, slide, slideIdx, totalSlides, slideImg) {
-    const s = tpl.style;
-    const badgeText = `${String(slideIdx + 1).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
-    let chromeOpts = { darkSurface: Boolean(s.dark), subtleGrid: true };
-
     if (slideIdx === 0) {
-      const engine = POSTURES[tpl.posture] || POSTURES['photo-above-panel'];
-      chromeOpts = engine(ctx, tpl, data, slideImg) || chromeOpts;
-      drawIntegratedChrome(ctx, tpl, data, badgeText, chromeOpts);
+      renderCleanWhiteCover(ctx, tpl, data, slideImg);
       return;
     }
 
-    // Magazine-Grade Reading Slides (Slide 2+) — auto-maximized typography filling stage cleanly
-    const darkReading = Boolean(s.dark || ['dark-masthead-photo', 'framed-photo-panel', 'data-explainer-blocks'].includes(tpl.posture) || (tpl.variant || 0) % 2 === 1);
-    drawPaperGridBackdrop(ctx, s, darkReading);
+    // Pure clean white background across all explanatory continuation slides
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0, 0, W, H);
 
-    const ink = darkReading ? '#ffffff' : (s.ink || '#161816');
-    const muted = darkReading ? 'rgba(255,255,255,0.78)' : (s.muted || '#5a5e57');
-    const cardSurface = darkReading ? (s.surface || 'rgba(255,255,255,0.06)') : (s.surface || '#ffffff');
-    const cardBorder = darkReading ? (s.line || 'rgba(255,255,255,0.14)') : (s.line || '#e2ddd1');
+    const hasSlideImage = slideIdx === 1 && Boolean(slideImg) && !slide.textOnly;
+    const bodyText = String(slide.body || data.summary || '').trim();
+    const isTeluguSlide = /[\u0C00-\u0C7F]/.test(bodyText);
+    const accent = '#b91c1c';
+    const navyInk = '#0a111f';
+    const bodySlate = '#1e293b';
+    const mutedSlate = '#64748b';
+    const ruleCol = '#e5e7eb';
+    const marginX = 76;
+    const contentW = W - marginX * 2; // 928px
 
-    // Oversized subtle slide numeral watermark (top right editorial texture)
-    ctx.save();
-    ctx.font = '700 220px "Newsreader", Georgia, serif';
-    ctx.fillStyle = darkReading ? 'rgba(255,255,255,0.045)' : 'rgba(20,24,20,0.045)';
-    ctx.textAlign = 'right';
-    ctx.fillText(String(slideIdx + 1).padStart(2, '0'), W - SAFE_R + 10, 254);
-    ctx.restore();
-
-    const hasSlideImage = Boolean(slideImg) && !slide.textOnly;
-    const availTop = HEADER_H + 30;
-    const availBottom = FOOTER_Y - 22;
-    const availH = availBottom - availTop;
-
-    if (slide.type === 'quote') {
-      const qText = slide.body || 'Quote text goes here.';
-      const capText = slide.caption || data.source;
-      const qMaxW = SAFE_W - 68;
-      let startY = availTop + 16;
-      if (hasSlideImage) {
-        drawImageSlot(ctx, slideImg, SAFE_L, availTop, SAFE_W, 400, tpl, 16);
-        startY = availTop + 428;
-      }
-      const spaceH = availBottom - startY;
-      const qL = measureBlockTop(ctx, qText, qMaxW, { size: 58, min: 32, maxLines: 10, maxHeight: spaceH - 160, font: 'serif', lineHeight: 1.38 });
-      const cardH = spaceH;
-
-      roundedRect(ctx, SAFE_L, startY, SAFE_W, cardH, 16, cardSurface, cardBorder, 1.5);
-      ctx.fillStyle = s.accent;
-      ctx.fillRect(SAFE_L, startY + 28, 7, cardH - 56);
-      ctx.font = '700 88px "Newsreader", Georgia, serif';
-      ctx.fillText('“', SAFE_L + 36, startY + 86);
-
-      const qSlack = Math.max(0, (cardH - 170) - qL.totalHeight);
-      const qTop = startY + 98 + Math.round(qSlack * 0.42);
-      drawBlockTop(ctx, qText, SAFE_L + 36, qTop, qMaxW, {
-        size: qL.size, min: 32, maxLines: 10, maxHeight: spaceH - 160, color: ink, font: 'serif', lineHeight: 1.38
-      });
-      ctx.fillStyle = muted;
-      ctx.font = '700 20px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText(`— ${capText}`, SAFE_L + 36, startY + cardH - 36, qMaxW);
-    } else if (slide.type === 'stat') {
-      const bodyText = slide.body || 'Context explaining this number.';
-      const photoH = hasSlideImage ? 320 : 0;
-      let curY = availTop;
-      if (hasSlideImage) {
-        drawImageSlot(ctx, slideImg, SAFE_L, curY, SAFE_W, photoH, tpl, 16);
-        curY += photoH + 26;
-      }
-      const heroH = hasSlideImage ? 320 : 410;
-      roundedRect(ctx, SAFE_L, curY, SAFE_W, heroH, 16, s.accent);
-      ctx.fillStyle = s.accentInk;
-      ctx.font = '800 18px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(`KEY METRIC  ·  ${data.kicker.toUpperCase()}`, W / 2, curY + Math.round(heroH * 0.24));
-      ctx.textAlign = 'left';
-      drawFittedMetric(ctx, slide.metric || '00%', W / 2, curY + Math.round(heroH * 0.72), SAFE_W - 80, {
-        maxSize: 176, minSize: 68, font: s.font, weight: 700, color: s.accentInk, align: 'center'
-      });
-
-      const descY = curY + heroH + 24;
-      const descH = availBottom - descY;
-      drawFullEditorialCard(ctx, SAFE_L, descY, SAFE_W, descH, 'WHAT IT MEANS', bodyText, tpl, data, darkReading, ink, muted);
-    } else if (slide.type === 'cta') {
-      const innerW = SAFE_W - 96;
-      const cTitle = stripSlidePrefix(slide.title) || 'Follow For More';
-      const cBody = slide.body || 'Save this post or follow for verified updates.';
-      const cardH = availH;
-      const cardY = availTop;
-      roundedRect(ctx, SAFE_L, cardY, SAFE_W, cardH, 18, s.accent);
-
-      const tM = measureBlockTop(ctx, cTitle, innerW, { size: 74, min: 40, maxLines: 4, font: s.font, lineHeight: 1.18 });
-      const bM = measureBlockTop(ctx, cBody, innerW, { size: 38, min: 26, maxLines: 6, weight: 400, lineHeight: 1.44 });
-      const groupH = 38 + tM.totalHeight + 28 + bM.totalHeight;
-      const groupTop = cardY + Math.max(72, Math.round(((cardH - 140) - groupH) * 0.45));
-
-      ctx.fillStyle = s.accentInk;
-      ctx.font = '800 17px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText(data.kicker.toUpperCase(), SAFE_L + 48, groupTop);
-      const tR = drawBlockTop(ctx, cTitle, SAFE_L + 48, groupTop + 26, innerW, {
-        size: tM.size, min: 40, maxLines: 4, color: s.accentInk, font: s.font, lineHeight: 1.18
-      });
-      drawBlockTop(ctx, cBody, SAFE_L + 48, tR.bottomY + 26, innerW, {
-        size: bM.size, min: 26, maxLines: 6, color: s.accentInk, weight: 400, lineHeight: 1.44
-      });
-
-      const btnY = cardY + cardH - 124;
-      roundedRect(ctx, SAFE_L + 48, btnY, innerW, 76, 38, '#ffffff');
-      ctx.fillStyle = '#151817';
-      ctx.font = '800 22px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(slide.caption || data.source, W / 2, btnY + 46, innerW - 48);
-      ctx.textAlign = 'left';
+    if (hasSlideImage) {
+      const stripH = 390;
+      drawImageSlot(ctx, slideImg, 0, 0, W, stripH, tpl, 0);
+      drawGradient(ctx, 0, 0, W, 120, [
+        [0, 'rgba(10,17,31,0.42)'],
+        [1, 'rgba(10,17,31,0)']
+      ]);
+      drawGradient(ctx, 0, 180, W, stripH - 180, [
+        [0, 'rgba(255,255,255,0)'],
+        [0.55, 'rgba(255,255,255,0.72)'],
+        [0.95, '#ffffff'],
+        [1, '#ffffff']
+      ]);
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, stripH - 2, W, H - stripH + 2);
+      drawMinimalBrandHeader(ctx, data, true, true);
     } else {
-      // Studio Reading Canvas (`point` & `full-story`) — maximizes font size cleanly to fill frame!
-      const bodyText = slide.body || data.summary;
-      const secLabel = (slide.title || (slideIdx === totalSlides - 1 ? 'FULL STORY' : 'KEY CONTEXT')).toUpperCase();
-      let contentStartY = availTop + 10;
-
-      if (hasSlideImage) {
-        const photoH = 400;
-        drawImageSlot(ctx, slideImg, SAFE_L, availTop, SAFE_W, photoH, tpl, 16);
-        roundedRect(ctx, SAFE_L, availTop, SAFE_W, photoH, 16, null, cardBorder, 1.5);
-        contentStartY = availTop + photoH + 34;
-      }
-
-      ctx.fillStyle = s.accent;
-      ctx.fillRect(SAFE_L, contentStartY, 48, 5);
-      ctx.font = '800 16px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText(secLabel, SAFE_L + 62, contentStartY + 8);
-      contentStartY += 48;
-
-      const actionStripH = 58;
-      const bodyLimitY = availBottom - 12 - actionStripH;
-      const maxBodyH = bodyLimitY - contentStartY;
-      const paras = String(bodyText || '').split(/\n+/).map(p => p.trim()).filter(Boolean);
-
-      if (paras.length >= 2 && !hasSlideImage) {
-        const leadText = paras[0];
-        const restText = paras.slice(1).join('\n\n');
-        let bestSize = 26;
-        let bestLead = null;
-        let bestRest = null;
-        const divGap = 52;
-
-        // Dynamically search downward from 54px -> 26px to fill stage maximally with zero bottom overflow
-        for (let trySize = 54; trySize >= 26; trySize -= 2) {
-          const leadM = measureBlockTop(ctx, leadText, SAFE_W - 30, {
-            size: Math.min(58, trySize + 4), min: trySize, maxLines: 12, font: s.font, weight: 700, lineHeight: 1.42
-          });
-          const restM = measureBlockTop(ctx, restText, SAFE_W, {
-            size: trySize, min: trySize, maxLines: 22, font: s.font, weight: 400, lineHeight: 1.48, paraGapRatio: 0.42
-          });
-          bestSize = trySize;
-          bestLead = leadM;
-          bestRest = restM;
-          if (leadM.totalHeight + divGap + restM.totalHeight <= maxBodyH) break;
-        }
-
-        const totalContentH = bestLead.totalHeight + divGap + bestRest.totalHeight;
-        const extraSpace = Math.max(0, maxBodyH - totalContentH);
-        const leadTopY = contentStartY + (extraSpace > 40 ? Math.round(extraSpace * 0.25) : 0);
-
-        ctx.fillStyle = s.accent;
-        ctx.fillRect(SAFE_L, leadTopY + 4, 7, Math.max(44, bestLead.totalHeight - 8));
-        const leadR = drawBlockTop(ctx, leadText, SAFE_L + 28, leadTopY, SAFE_W - 30, {
-          size: Math.min(58, bestSize + 4), min: bestSize, maxLines: 12, maxHeight: bestLead.height + 16, color: ink, font: s.font, weight: 700, lineHeight: 1.42
-        });
-
-        const divY = leadR.bottomY + 18;
-        ctx.fillStyle = darkReading ? 'rgba(255,255,255,0.14)' : 'rgba(20,24,20,0.12)';
-        ctx.fillRect(SAFE_L, divY, SAFE_W, 2);
-
-        const restTopY = divY + 28;
-        const remH = Math.max(120, bodyLimitY - restTopY);
-        drawBlockTop(ctx, restText, SAFE_L, restTopY, SAFE_W, {
-          size: bestSize, min: 24, maxLines: 22, maxHeight: remH, color: darkReading ? 'rgba(255,255,255,0.9)' : '#252824', font: s.font, weight: 400, lineHeight: 1.48, paraGapRatio: 0.42
-        });
-      } else {
-        const bM = measureBlockTop(ctx, bodyText, SAFE_W - 30, {
-          size: hasSlideImage ? 48 : 58, min: 26, maxLines: 24, maxHeight: maxBodyH, font: s.font, weight: 400, lineHeight: 1.48, paraGapRatio: 0.44
-        });
-        const extraRoom = Math.max(0, maxBodyH - bM.totalHeight);
-        const bodyTopY = contentStartY + (extraRoom > 40 ? Math.round(extraRoom * 0.28) : 0);
-        ctx.fillStyle = s.accent;
-        ctx.fillRect(SAFE_L, bodyTopY + 4, 7, Math.min(bM.totalHeight - 8, 320));
-        drawBlockTop(ctx, bodyText, SAFE_L + 28, bodyTopY, SAFE_W - 30, {
-          size: bM.size, min: 26, maxLines: 24, maxHeight: maxBodyH, color: ink, font: s.font, weight: 400, lineHeight: 1.48, paraGapRatio: 0.44
-        });
-      }
-
-      // Subtle save / share / comment engagement bar cleanly anchored above footer
-      const stripY = availBottom - 50;
-      const stripBg = darkReading ? 'rgba(255,255,255,0.06)' : hexToRgba(s.accent, 0.08);
-      const stripStroke = darkReading ? 'rgba(255,255,255,0.15)' : hexToRgba(s.accent, 0.24);
-      roundedRect(ctx, SAFE_L, stripY, SAFE_W, 44, 10, stripBg, stripStroke, 1.5);
-      const isTeluguSlide = /[\u0C00-\u0C7F]/.test(bodyText);
-      const actionMsg = isTeluguSlide
-        ? 'సేవ్ చేయండి 📌   ·   ఫ్రెండ్స్‌కి షేర్ చేయండి ↗   ·   మీ అభిప్రాయం కామెంట్ 👇'
-        : 'SAVE THIS 📌   ·   SHARE WITH FRIENDS ↗   ·   COMMENT YOUR VIEW 👇';
-      ctx.save();
-      ctx.fillStyle = darkReading ? 'rgba(255,255,255,0.92)' : ink;
-      ctx.font = isTeluguSlide
-        ? '600 18px "Hind Guntur", "Noto Sans Telugu", "Plus Jakarta Sans", Arial, sans-serif'
-        : '700 15px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(actionMsg, W / 2, stripY + 28, SAFE_W - 40);
-      ctx.restore();
+      drawMinimalBrandHeader(ctx, data, false, true);
     }
 
-    drawIntegratedChrome(ctx, tpl, data, badgeText, { darkSurface: darkReading, subtleGrid: true });
+    const stageTop = hasSlideImage ? 385 : 128;
+    const stageBottom = H - 112;
+    const maxStageH = stageBottom - stageTop;
+    const paras = bodyText.split(/\n+/).map(p => p.replace(/\s+/g, ' ').trim()).filter(Boolean);
+    const lhLead = isTeluguSlide ? 1.44 : 1.36;
+    const lhBody = isTeluguSlide ? 1.62 : 1.54;
+
+    if (hasSlideImage && paras.length >= 2) {
+      const leadText = paras[0];
+      const restText = paras.slice(1).join('\n\n');
+      let chosenSize = 26;
+      let leadM = null;
+      let restM = null;
+      const divGap = 62;
+
+      for (let trySize = 36; trySize >= 24; trySize -= 2) {
+        leadM = measureBlockTop(ctx, leadText, contentW - 34, {
+          size: Math.min(42, trySize + 5), min: trySize, maxLines: 10, weight: 800, lineHeight: lhLead
+        });
+        restM = measureBlockTop(ctx, restText, contentW, {
+          size: trySize, min: trySize, maxLines: 20, weight: 500, lineHeight: lhBody, paraGapRatio: 0.48
+        });
+        chosenSize = trySize;
+        if (leadM.totalHeight + divGap + restM.totalHeight <= maxStageH) break;
+      }
+
+      const blockH = leadM.totalHeight + divGap + restM.totalHeight;
+      const startY = stageTop + Math.max(0, Math.round((maxStageH - blockH) * 0.44));
+
+      ctx.fillStyle = accent;
+      ctx.fillRect(marginX, startY + 4, 6, Math.max(40, leadM.height - 4));
+      const leadR = drawBlockTop(ctx, leadText, marginX + 34, startY, contentW - 34, {
+        size: Math.min(42, chosenSize + 5), min: chosenSize, maxLines: 10, maxHeight: leadM.height + 16, color: navyInk, weight: 800, lineHeight: lhLead
+      });
+
+      const lineY = leadR.bottomY + 26;
+      ctx.fillStyle = ruleCol;
+      ctx.fillRect(marginX, lineY, contentW, 1);
+
+      const restY = lineY + 34;
+      drawBlockTop(ctx, restText, marginX, restY, contentW, {
+        size: chosenSize, min: 24, maxLines: 20, maxHeight: Math.max(100, stageBottom - restY), color: bodySlate, weight: 500, lineHeight: lhBody, paraGapRatio: 0.48
+      });
+    } else if (paras.length >= 2) {
+      // Spacious pure white continuation: Medium 500 upper paragraphs + bold ExtraBold takeaway with left red bar
+      const mainParas = paras.slice(0, -1).join('\n\n');
+      const finalTakeaway = paras[paras.length - 1];
+      let chosenSize = 26;
+      let mainM = null;
+      let takeM = null;
+      const takeGap = 42;
+
+      for (let trySize = 36; trySize >= 24; trySize -= 2) {
+        mainM = measureBlockTop(ctx, mainParas, contentW, {
+          size: trySize, min: trySize, maxLines: 20, weight: 500, lineHeight: lhBody, paraGapRatio: 0.52
+        });
+        takeM = measureBlockTop(ctx, finalTakeaway, contentW - 34, {
+          size: trySize, min: trySize, maxLines: 10, weight: 800, lineHeight: lhLead
+        });
+        chosenSize = trySize;
+        if (mainM.totalHeight + takeGap + takeM.totalHeight <= maxStageH) break;
+      }
+
+      const blockH = mainM.totalHeight + takeGap + takeM.totalHeight;
+      const startY = stageTop + Math.max(0, Math.round((maxStageH - blockH) * 0.45));
+
+      const mainR = drawBlockTop(ctx, mainParas, marginX, startY, contentW, {
+        size: chosenSize, min: 24, maxLines: 20, maxHeight: mainM.height + 24, color: navyInk, weight: 500, lineHeight: lhBody, paraGapRatio: 0.52
+      });
+
+      const takeY = mainR.bottomY + takeGap - 6;
+      ctx.fillStyle = accent;
+      ctx.fillRect(marginX, takeY + 4, 6, Math.max(40, takeM.height - 4));
+      drawBlockTop(ctx, finalTakeaway, marginX + 34, takeY, contentW - 34, {
+        size: chosenSize, min: 24, maxLines: 10, maxHeight: Math.max(80, stageBottom - takeY), color: navyInk, weight: 800, lineHeight: lhLead
+      });
+    } else {
+      const bM = measureBlockTop(ctx, bodyText, contentW - 34, {
+        size: hasSlideImage ? 38 : 40, min: 26, maxLines: 20, maxHeight: maxStageH, weight: 500, lineHeight: lhBody, paraGapRatio: 0.50
+      });
+      const startY = stageTop + Math.max(0, Math.round((maxStageH - bM.totalHeight) * 0.44));
+      ctx.fillStyle = accent;
+      ctx.fillRect(marginX, startY + 4, 6, Math.min(bM.height - 4, 340));
+      drawBlockTop(ctx, bodyText, marginX + 34, startY, contentW - 34, {
+        size: bM.size, min: 26, maxLines: 20, maxHeight: maxStageH, color: navyInk, weight: 500, lineHeight: lhBody, paraGapRatio: 0.50
+      });
+    }
+
+    // Restrained bottom caption / source line (Regular 400, zero bulky pills, zero slide count)
+    const isLast = slideIdx === totalSlides - 1;
+    ctx.save();
+    if (isLast) {
+      ctx.fillStyle = ruleCol;
+      ctx.fillRect(marginX, H - 80, contentW, 1);
+    }
+    ctx.font = fontStack('sans', 400, 18, bodyText);
+    ctx.fillStyle = mutedSlate;
+    const leftCaption = isLast
+      ? (slide.caption || `Source: ${data.source || 'EnrootOne Desk'}`)
+      : String(data.kicker || (isTeluguSlide ? 'తెలంగాణ · ఆంధ్రప్రదేశ్' : 'INDIA DESK'));
+    ctx.fillText(leftCaption, marginX, H - 42, 560);
+
+    if (isLast) {
+      ctx.textAlign = 'right';
+      ctx.font = fontStack('sans', 700, 18, bodyText);
+      ctx.fillStyle = accent;
+      ctx.fillText(isTeluguSlide ? 'మీ అభిప్రాయం కామెంట్ చేయండి' : 'Share your take below', W - marginX, H - 42, 340);
+    }
+    ctx.restore();
   }
 
   async function renderToCanvas(canvas, tpl, data, slideIdx, totalSlides, slideObj) {

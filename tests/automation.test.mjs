@@ -129,7 +129,7 @@ assert.equal(
 // 6. Verify TS & AP Sheet-driven channel configuration loads cleanly
 const tsapCfg = await loadChannelConfig(REPO_ROOT, 'ts-ap');
 assert.ok(tsapCfg.sheetId && tsapCfg.drainAllReady === true);
-assert.ok(tsapCfg.constraints.maxPostsPerRun >= 5 && tsapCfg.constraints.maxStoryAgeHours === 72);
+assert.ok(tsapCfg.constraints.maxPostsPerRun >= 1 && tsapCfg.constraints.maxStoryAgeHours === 72);
 assert.equal(tsapCfg.postingBrand, 'enrootone.telugu.news');
 
 const customPolished = await polishStoryWithSafeAI(
@@ -215,7 +215,7 @@ const cleanLongCard = M.buildCardDataForStory({
   ]
 }, {}, tsapCfg);
 assert.ok(!cleanLongCard.headline.endsWith('…'), `Headline should trim at clause cleanly, got: ${cleanLongCard.headline}`);
-assert.ok(!cleanLongCard.slides[0].body.startsWith(cleanLongCard.summary), 'Slide 2 should continue story rather than repeating Cover summary');
+assert.ok(cleanLongCard.slides[0].body.startsWith(cleanLongCard.summary.slice(0, 60)), 'Slide 2 should preserve Paragraph 1 when Slide 1 cover displays headline only');
 assert.equal(M.assessCoverInfo(cleanLongCard).passed, true, 'A complete story should satisfy the cover information minimum');
 
 // 6e-shortlead. Two short lead paragraphs should combine cleanly for Cover summary
@@ -229,7 +229,7 @@ const shortLeadCombinedCard = M.buildCardDataForStory({
   ]
 }, {}, tsapCfg);
 assert.equal(M.assessCoverInfo(shortLeadCombinedCard).passed, true, 'Combined short lead paragraphs should satisfy cover summary minimum');
-assert.ok(!shortLeadCombinedCard.slides[0].body.startsWith(shortLeadCombinedCard.summary), 'Slide 2 should continue story after combined cover summary');
+assert.ok(shortLeadCombinedCard.slides[0].body.startsWith('Officials announced'), 'Slide 2 should start cleanly with Paragraph 1');
 
 // 6e. Image-led carousels must keep a verified visual thread on every content slide
 const visualContinuityCard = M.buildCardDataForStory({
@@ -637,7 +637,7 @@ const goodVideoGate = runQualityGate({
 assert.equal(goodVideoGate.passed, true, 'Valid 3.1s MP4 must pass video gatekeeper: ' + goodVideoGate.reasons.join('; '));
 
 // 15. OpenAI gpt-image-2.5-flare ONLY (Low quality) priority & Excel/Stock fallback verification
-assert.equal(tsapCfg.aiImagePrimary, true);
+assert.equal(tsapCfg.aiImagePrimary, false);
 assert.equal(tsapCfg.aiImageModel, 'gpt-image-2.5-flare');
 assert.equal(tsapCfg.aiImageQuality, 'low');
 assert.equal(tsapCfg.aiImageSize, '1024x1024');

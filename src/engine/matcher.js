@@ -387,29 +387,8 @@
       : firstPara;
     const coverSummary = coverLeadSource ? fitCompleteSentences(coverLeadSource, LIMITS.summary) : '';
 
-    // Avoid repeating Cover's exact lead sentence(s) on Slide 2 when remaining article prose is already rich (>= 450 chars)
-    let continuationParas = paragraphs;
-    if (paragraphs.length) {
-      let leftToStrip = coverSummary.trim();
-      const trimmedUnits = [];
-      for (const p of paragraphs) {
-        if (!leftToStrip) {
-          trimmedUnits.push(p);
-        } else if (leftToStrip.startsWith(p)) {
-          leftToStrip = leftToStrip.slice(p.length).trim();
-        } else if (p.startsWith(leftToStrip)) {
-          const rest = p.slice(leftToStrip.length).trim();
-          leftToStrip = '';
-          if (rest.length >= 30) trimmedUnits.push(rest);
-        } else {
-          leftToStrip = '';
-          trimmedUnits.push(p);
-        }
-      }
-      if (trimmedUnits.join('\n\n').length >= 450) {
-        continuationParas = trimmedUnits;
-      }
-    }
+    // Preserve Paragraph 1 at the start of Slide 2 since Slide 1 cover displays Headline only
+    const continuationParas = paragraphs;
 
     const allText = `${headline} ${paragraphs.join(' ')} ${distinctSnippet}`;
     const metric = extractMetric(allText);

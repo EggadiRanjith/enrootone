@@ -2,8 +2,8 @@ name: EnrootOne Video Reels Auto-Post (IG & FB)
 
 on:
   schedule:
-    # Independent Video Reels hourly sweep at :42 (checks video_status === READY in ~4s before heavy install)
-    - cron: "42 * * * *"
+    # 6 targeted Indian peak IST windows: 7:25 AM, 10:25 AM, 1:25 PM, 4:25 PM, 7:25 PM, 9:25 PM IST (zero overnight runs)
+    - cron: "55 1,4,7,10,13,15 * * *"
   workflow_dispatch:
     inputs:
       channel:

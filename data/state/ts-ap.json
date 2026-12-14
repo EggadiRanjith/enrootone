@@ -109,9 +109,32 @@
     "s_4e59f06b": 1797229048163,
     "s_f44ff26b": 1797229096256,
     "s_b227d21b": 1797232603653,
-    "s_c09d99c3": 1797236209812
+    "s_c09d99c3": 1797236209812,
+    "s_9048f6ec": 1797239795534
   },
   "published": [
+    {
+      "id": "s_9048f6ec",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ ORRపై 11 ఏఐ కెమెరాలు యాక్టివ్! రూల్స్ మీరితే నేరుగా ఫోన్‌కే ఈ-చలాన్!",
+      "link": "https://tv9telugu.com/telangana/cyberabad-traffic-police-activate-11-ai-based-cameras-on-orr-e-challans-for-violations-1980022.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://upload.wikimedia.org/wikipedia/commons/5/50/Nehru_Outer_Ringroad (6000x4000)"
+      ],
+      "facebookId": "1340993485760400_122126299803489140",
+      "instagramId": "18106260020454117",
+      "instagramCommentId": "17907990903371712",
+      "facebookCommentId": "122126299803489140_1180232454598205",
+      "at": 1797239795534
+    },
     {
       "id": "s_c09d99c3",
       "channelId": "ts-ap",

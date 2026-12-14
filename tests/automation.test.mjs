@@ -249,8 +249,8 @@ assert.ok(visualContinuityCard.slides.every(slide => slide.textOnly === false), 
 // 6f. Channel template preference support check
 const customChannelStub = {
   id: 'custom-test',
-  preferredTemplates: ['post-010'],
-  preferredTextFirst: ['post-008']
+  preferredTemplates: ['post-003'],
+  preferredTextFirst: ['post-006']
 };
 const customMatchWithPhoto = M.explainPresetMatch({ title: 'Power subsidy update', snippet: 'Tariff timelines updated.' }, T, true, customChannelStub);
 assert.ok(customChannelStub.preferredTemplates.includes(customMatchWithPhoto.preset.id));
@@ -1010,7 +1010,7 @@ assert.deepEqual(parsedCloudAsset, {
   publicId: 'enrootone/bzi5fq4ku9s3lqezueex'
 });
 
-// 21. Smart signal-based layout classifier (BIG_VIDEO_HERO for viral/action vs FULL_STORY_READER for policy/jobs)
+// 21. All real video clips use BIG_VIDEO_HERO (huge video + minimal text); static 3.1s cards use FULL_STORY_READER
 assert.equal(
   resolveVideoShowcaseMode({
     hasVideo: true,
@@ -1023,29 +1023,20 @@ assert.equal(
 assert.equal(
   resolveVideoShowcaseMode({
     hasVideo: true,
-    mood: 'URGENT',
-    text: 'భారీ వర్షాలు & వరద నీరు నిలిచిన రోడ్డు వీడియో వైరల్',
-    bodyLen: 640
-  }),
-  'BIG_VIDEO_HERO'
-);
-assert.equal(
-  resolveVideoShowcaseMode({
-    hasVideo: true,
     mood: 'POSITIVE',
     text: 'ఏపీ క్యాబినెట్ వరాలు: విశాఖలో ఐటీ సిటీ, హౌసింగ్ లబ్ధిదారులకు రిజిస్ట్రేషన్ మాఫీ',
     bodyLen: 880
   }),
-  'FULL_STORY_READER'
+  'BIG_VIDEO_HERO'
 );
 assert.equal(
   resolveVideoShowcaseMode({
-    hasVideo: true,
-    mood: 'EDITORIAL',
-    text: 'బేగంపేట్ వద్ద ట్రాఫిక్ అప్‌డేట్',
-    bodyLen: 40
+    hasVideo: false,
+    mood: 'POSITIVE',
+    text: 'ఏపీ క్యాబినెట్ వరాలు: విశాఖలో ఐటీ సిటీ',
+    bodyLen: 880
   }),
-  'BIG_VIDEO_HERO'
+  'FULL_STORY_READER'
 );
 const clippedHook = fitCompactHook(
   'శ్రీలంకతో వన్డే సిరీస్ కోసం విశాఖపట్నం బయలుదేరిన టీమిండియా స్టార్ విరాట్ కోహ్లీ ముంబై ఎయిర్‌పోర్టులో అభిమానికి ఆటోగ్రాఫ్ ఇచ్చి మనసులు గెలుచుకున్నాడు. ' + 'మరిన్ని వివరాలు '.repeat(12),

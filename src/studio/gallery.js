@@ -10,16 +10,8 @@
   const previewModesEl = document.getElementById('preview-modes');
 
   const FAMILY_META = {
-    'full-photo-cover': { label: 'Full Photo Cover', description: 'Hero image with bottom headline', mode: 'PHOTO-LED' },
-    'photo-above-panel': { label: 'Photo + Panel', description: 'Image-led story with clean reading panel', mode: 'PHOTO-LED' },
-    'dark-masthead-photo': { label: 'Dark Masthead', description: 'Premium dispatch with newsroom masthead', mode: 'FEATURE' },
-    'type-first-image-below': { label: 'Typography First', description: 'Headline-led reading experience', mode: 'TEXT-LED' },
-    'ticker-band': { label: 'Breaking Ticker', description: 'Fast alert and live update treatment', mode: 'ALERT' },
-    'side-accent-report': { label: 'Side Accent Report', description: 'Investigative report with editorial rail', mode: 'REPORT' },
-    'public-service-card': { label: 'Public Service', description: 'Practical information card', mode: 'SERVICE' },
-    'data-explainer-blocks': { label: 'Data & Explainer', description: 'Numbers, context, and explanation', mode: 'DATA' },
-    'framed-photo-panel': { label: 'Framed Photo', description: 'Culture and heritage feature frame', mode: 'CULTURE' },
-    'sports-score-cover': { label: 'Sports Score', description: 'Score-first matchday cover', mode: 'SPORTS' }
+    'full-photo-cover': { label: 'Full Photo Cover', description: 'Full-bleed photo with bottom headline & summary', mode: 'PHOTO-LED' },
+    'photo-above-panel': { label: 'Photo + Panel', description: 'Full-width photo melting into reading panel', mode: 'PHOTO-LED' }
   };
 
   const PREVIEW_SETS = {

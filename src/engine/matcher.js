@@ -25,62 +25,62 @@
   const RULES = [
     {
       id: 'sports-score',
-      presetId: 'post-018',
+      presetId: 'post-004',
       altIds: ['post-002', 'post-001'],
       terms: ['cricket', 'ipl', 'srh', 'bcci', 't20', 'test match', 'wickets', 'scored runs', 'century', 'badminton', 'tennis', 'kabaddi', 'stadium', 'football', 'hockey', 'olympics', 'క్రికెట్', 'మ్యాచ్', 'వికెట్లు', 'పరుగులు', 'గోల్', 'ట్రోఫీ', 'బ్యాడ్మింటన్', 'కబడ్డీ', 'పతకం']
     },
     {
       id: 'weather-flood',
       presetId: 'post-003',
-      altIds: ['post-012', 'post-001'],
+      altIds: ['post-005', 'post-001'],
       terms: ['rain', 'flood', 'cyclone', 'imd', 'monsoon', 'musi', 'heavy rain', 'వర్షం', 'వర్షాలు', 'వరద', 'తుపాను', 'వాతావరణ', 'మూసీ', 'అల్పపీడనం']
     },
     {
       id: 'official-go',
-      presetId: 'post-009',
-      altIds: ['post-005', 'post-015'],
+      presetId: 'post-006',
+      altIds: ['post-005', 'post-001'],
       terms: ['cabinet', 'assembly', 'bill', 'g.o.', 'govt order', 'press release', 'scheme', 'welfare', 'cm ', 'chief minister', 'కేబినెట్', 'అసెంబ్లీ', 'జీవో', 'ప్రభుత్వం', 'ఉత్తర్వులు', 'పథకం', 'ముఖ్యమంత్రి', 'మంత్రివర్గ']
     },
     {
       id: 'breaking-wire',
-      presetId: 'post-011',
-      altIds: ['post-012', 'post-002'],
+      presetId: 'post-001',
+      altIds: ['post-002', 'post-005'],
       terms: ['breaking', 'traffic', 'diversion', 'power cut', 'water supply', 'outage', 'accident', 'fire', 'curfew', 'alert', 'ట్రాఫిక్', 'ప్రమాదం', 'అగ్ని', 'విద్యుత్', 'బంద్', 'కలకలం', 'హెచ్చరిక']
     },
     {
       id: 'data-metrics',
-      presetId: 'post-016',
-      altIds: ['post-008', 'post-010'],
+      presetId: 'post-005',
+      altIds: ['post-006', 'post-002'],
       terms: ['budget', 'crore', 'percent', '%', 'inflation', 'gdp', 'aqi', 'reservoir', 'vacancies', 'recruitment', 'బడ్జెట్', 'కోట్లు', 'శాతం', 'ఉద్యోగాలు', 'నోటిఫికేషన్', 'రిజర్వాయర్', 'నీటిమట్టం']
     },
     {
       id: 'public-service',
-      presetId: 'post-015',
-      altIds: ['post-012', 'post-004'],
+      presetId: 'post-006',
+      altIds: ['post-003', 'post-005'],
       terms: ['advisory', 'helpline', 'dengue', 'exam', 'hall ticket', 'metro', 'train', 'cyber', 'scam', 'scholarship', 'పరీక్ష', 'హాల్ టికెట్', 'మెట్రో', 'రైలు', 'సైబర్', 'మోసం', 'హెల్ప్', 'వ్యాధి', 'డెంగ్యూ']
     },
     {
       id: 'health-civic',
-      presetId: 'post-004',
-      altIds: ['post-007', 'post-008', 'post-005'],
+      presetId: 'post-005',
+      altIds: ['post-003', 'post-006'],
       terms: ['organ', 'jeevandan', 'hospital', 'doctor', 'medical', 'health', 'surgery', 'patients', 'ఆసుపత్రి', 'వైద్య', 'అవయవ', 'ఆరోగ్య']
     },
     {
       id: 'heritage-culture',
-      presetId: 'post-017',
+      presetId: 'post-004',
       altIds: ['post-003', 'post-006'],
       terms: ['festival', 'bonalu', 'bathukamma', 'temple', 'heritage', 'charminar', 'cinema', 'film', 'food', 'బోనాలు', 'బతుకమ్మ', 'జాతర', 'ఆలయం', 'చార్మినార్', 'సినిమా', 'పండుగ']
     },
     {
       id: 'profile-interview',
-      presetId: 'post-007',
-      altIds: ['post-002', 'post-017'],
+      presetId: 'post-002',
+      altIds: ['post-004', 'post-005'],
       terms: ['interview', 'appointed', 'profile', 'founder', 'tribute', 'ఇంటర్వ్యూ', 'నియామకం', 'ప్రొఫైల్', 'నివాళి']
     },
     {
       id: 'court-report',
-      presetId: 'post-009',
-      altIds: ['post-013', 'post-008'],
+      presetId: 'post-002',
+      altIds: ['post-001', 'post-006'],
       terms: ['high court', 'supreme court', 'verdict', 'bail', 'petition', 'హైకోర్టు', 'సుప్రీంకోర్టు', 'తీర్పు', 'బెయిల్', 'పిటిషన్']
     }
   ];
@@ -157,7 +157,7 @@
     return m ? ENGINE.clampText(m[0], LIMITS.score) : '';
   }
 
-  const TEXT_FIRST_PRESET_IDS = ['post-008', 'post-009', 'post-010', 'post-013'];
+  const TEXT_FIRST_PRESET_IDS = ['post-005', 'post-006'];
 
   function pickHashIndex(seedStr, len) {
     let h = 0;
@@ -190,18 +190,18 @@
     if (story.sourceType === 'official_government_release') {
       if (!hasPhoto) return pickFrom(prefTextIds, 'official_government_release');
       if (/inaugurat|foundation stone|launch|metro|highway|bridge/.test(haystack)) {
-        return pickFrom(['post-005'], 'official:launch');
+        return pickFrom(['post-006'], 'official:launch');
       }
       if (/summit|conclave|meeting|conference|delegation|mou/.test(haystack)) {
-        return pickFrom(['post-004'], 'official:summit');
+        return pickFrom(['post-005'], 'official:summit');
       }
       if (/cabinet|కేబినెట్|మంత్రివర్గ/.test(haystack)) {
-        return pickFrom(['post-009'], 'official:cabinet');
+        return pickFrom(['post-006'], 'official:cabinet');
       }
       if (/welfare|scholarship|indiram|saree|pension|పథక/.test(haystack)) {
-        return pickFrom(['post-015'], 'official:welfare');
+        return pickFrom(['post-003'], 'official:welfare');
       }
-      return pickFrom(['post-008'], 'official:briefing');
+      return pickFrom(['post-005'], 'official:briefing');
     }
 
     for (const rule of RULES) {
@@ -215,10 +215,13 @@
     }
 
     if (hasPhoto) {
-      const preset = registry.find(p => p.id === 'post-004') || registry[0];
-      return { preset, reason: 'default:photo-briefing' };
+      const photoPool = ['post-001', 'post-002', 'post-003', 'post-004', 'post-005', 'post-006']
+        .map(id => registry.find(p => p.id === id))
+        .filter(Boolean);
+      const preset = photoPool[pickHashIndex(seed, photoPool.length)] || registry[0];
+      return { preset, reason: 'default:full-photo' };
     }
-    const preset = textOnlyPool[pickHashIndex(seed, textOnlyPool.length)] || registry.find(p => p.id === 'post-008') || registry[0];
+    const preset = textOnlyPool[pickHashIndex(seed, textOnlyPool.length)] || registry.find(p => p.id === 'post-006') || registry[0];
     return { preset, reason: 'default:text-first' };
   }
 

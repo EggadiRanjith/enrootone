@@ -367,11 +367,8 @@ export const NewsReelComposition = ({
     bodyLen: hasReadingText ? combinedLen : 0
   });
   const isBigVideoHero = hasVideo && showcaseMode === 'BIG_VIDEO_HERO';
-  const compactHookText = fitCompactHook(leadPara, 190);
-  const heroPortraitW = isPortraitOrSquare
-    ? Math.round(Math.min(CONTENT_W, Math.max(480, Math.min(680, 780 * Math.max(0.56, ratio)))))
-    : CONTENT_W;
-  const heroHeadSize = headline.length <= 44 ? 54 : (headline.length <= 72 ? 46 : 39);
+  const compactHookText = fitCompactHook(leadPara, 115);
+  const heroHeadSize = headline.length <= 44 ? 46 : (headline.length <= 72 ? 40 : 36);
 
   // When a Cloudinary incident video has tiny/no description, center the frame & give the player generous size
   const effectiveLandscapeH = (hasVideo && !hasReadingText && !isPortraitOrSquare)
@@ -629,34 +626,16 @@ export const NewsReelComposition = ({
                 </div>
               </div>
 
-              {/* 2. Switch cleanly between BIG_VIDEO_HERO (viral/action clips) and FULL_STORY_READER */}
+              {/* 2. Switch cleanly between BIG_VIDEO_HERO (full-focus video + minimal text) and FULL_STORY_READER */}
               {isBigVideoHero ? (
-                <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', gap: 18 }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 14, flexShrink: 0 }}>
-                    <div style={{ width: 64, height: 6, backgroundColor: accent, borderRadius: 3 }} />
-                    <span
-                      style={{
-                        backgroundColor: accent,
-                        color: accentInk,
-                        padding: '7px 18px',
-                        borderRadius: 999,
-                        fontSize: 16,
-                        fontWeight: 800,
-                        letterSpacing: '0.05em',
-                        textTransform: 'uppercase'
-                      }}
-                    >
-                      {kicker}
-                    </span>
-                  </div>
-
+                <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', gap: 14 }}>
                   <h1
                     style={{
                       margin: 0,
                       flexShrink: 0,
                       fontFamily: textFont,
                       fontSize: heroHeadSize,
-                      lineHeight: 1.22,
+                      lineHeight: 1.2,
                       fontWeight: 800,
                       color: ink,
                       opacity: cardOpacity,
@@ -666,29 +645,24 @@ export const NewsReelComposition = ({
                     {headline}
                   </h1>
 
-                  {/* Adaptive centered hero stage that grows to fill remaining height with zero empty bottom gap */}
+                  {/* Huge full-width video stage that fills remaining screen height without overflowing */}
                   <div
                     style={{
                       flex: 1,
+                      minHeight: 0,
+                      position: 'relative',
                       width: '100%',
-                      minHeight: 500,
                       borderRadius: 20,
                       overflow: 'hidden',
                       border: `1.5px solid ${borderCol}`,
-                      background: isPortraitOrSquare
-                        ? `radial-gradient(circle at center, rgba(30,41,59,0.92) 0%, #090d16 100%)`
-                        : '#0f172a',
-                      marginTop: 4,
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
+                      backgroundColor: '#090d16',
                       boxShadow: '0 14px 32px rgba(15, 20, 30, 0.14)'
                     }}
                   >
                     <div
                       style={{
-                        width: isPortraitOrSquare ? heroPortraitW : '100%',
-                        height: '100%',
+                        position: 'absolute',
+                        inset: 0,
                         overflow: 'hidden'
                       }}
                     >
@@ -799,32 +773,32 @@ export const NewsReelComposition = ({
               )}
             </div>
 
-            {/* 3. Story card: compact 2-3 line hook on BIG_VIDEO_HERO, or adaptive full-stage story card */}
+            {/* 3. Minimal 1-2 line hook pill on BIG_VIDEO_HERO, or adaptive full-stage story card */}
             {isBigVideoHero ? (
               hasReadingText && compactHookText ? (
                 <div
                   style={{
                     backgroundColor: surface,
                     border: `1.5px solid ${borderCol}`,
-                    borderRadius: 18,
-                    padding: '22px 28px',
+                    borderRadius: 16,
+                    padding: '16px 24px',
                     boxShadow: '0 8px 22px rgba(15, 20, 30, 0.05)',
                     flexShrink: 0,
                     display: 'flex',
                     flexDirection: 'column',
-                    gap: 10,
+                    gap: 8,
                     opacity: cardOpacity,
                     transform: `translateY(${Math.round(cardSlideY)}px)`
                   }}
                 >
-                  <div style={{ display: 'flex', gap: 18, alignItems: 'stretch' }}>
-                    <div style={{ width: 6, flexShrink: 0, backgroundColor: accent, borderRadius: 4 }} />
+                  <div style={{ display: 'flex', gap: 16, alignItems: 'stretch' }}>
+                    <div style={{ width: 5, flexShrink: 0, backgroundColor: accent, borderRadius: 4 }} />
                     <p
                       style={{
                         margin: 0,
                         fontFamily: leadFont,
-                        fontSize: 31,
-                        lineHeight: 1.42,
+                        fontSize: 27,
+                        lineHeight: 1.38,
                         fontWeight: 600,
                         color: ink
                       }}
@@ -832,11 +806,9 @@ export const NewsReelComposition = ({
                       {compactHookText}
                     </p>
                   </div>
-                  {combinedLen > compactHookText.length + 20 ? (
-                    <span style={{ fontSize: 15, fontWeight: 700, color: accent, paddingLeft: 24 }}>
-                      పూర్తి వివరాలు క్యాప్షన్‌లో చదవండి ↓
-                    </span>
-                  ) : null}
+                  <span style={{ fontSize: 14, fontWeight: 700, color: accent, paddingLeft: 21 }}>
+                    పూర్తి వివరాలు క్యాప్షన్‌లో చదవండి ↓
+                  </span>
                 </div>
               ) : null
             ) : hasReadingText ? (
@@ -863,7 +835,7 @@ export const NewsReelComposition = ({
         )}
       </div>
 
-      {/* Bottom Source Chrome (cleanly above IG/FB Reels bottom caption zone) */}
+      {/* Bottom Footer Chrome (cleanly above IG/FB Reels bottom caption zone, without Source clutter) */}
       <div
         style={{
           position: 'absolute',
@@ -882,9 +854,6 @@ export const NewsReelComposition = ({
             {kicker}
           </span>
         </div>
-        {source ? (
-          <span style={{ fontSize: 16, fontWeight: 600, color: muted }}>Source: {source}</span>
-        ) : null}
       </div>
 
       {/* Static bottom editorial bar (progress bar when incident video plays) */}

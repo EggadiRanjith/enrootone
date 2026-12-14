@@ -644,16 +644,6 @@
     ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
     ctx.fillStyle = botLeftMuted;
     ctx.fillText(String(data.kicker || 'TELUGU NEWS').toUpperCase(), SAFE_L + 48, H - 43, 460);
-
-    // Bottom right source credit
-    const src = String(data.source || '').trim();
-    if (src) {
-      ctx.textAlign = 'right';
-      ctx.font = '600 16px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillStyle = botRightMuted;
-      ctx.fillText(`Source: ${src}`, W - SAFE_R, H - 43, 420);
-      ctx.textAlign = 'left';
-    }
     ctx.restore();
   }
 
@@ -737,26 +727,23 @@
       ctx.fillStyle = muted;
       ctx.font = '700 14px "Plus Jakarta Sans", Arial, sans-serif';
       ctx.fillText(String(data.cta || 'SWIPE FOR MORE →').toUpperCase(), x + innerPadX, y + h - 20);
-      if (data.source) {
-        ctx.textAlign = 'right';
-        ctx.fillText(String(data.source), x + w - innerPadX, y + h - 20, Math.round(w * 0.45));
-        ctx.textAlign = 'left';
-      }
     }
     ctx.restore();
   }
 
-  // Studio-Grade Full-Bleed Stage Engines (safe text margins: SAFE_L=76, SAFE_R=60, SAFE_W=944)
+  // Pure Full-Photo Stage Engines (safe text margins: SAFE_L=76, SAFE_R=60, SAFE_W=944)
   const POSTURES = {
     'full-photo-cover'(ctx, tpl, data, img) {
       const s = tpl.style;
       const v = tpl.variant || 0;
-      const centered = v % 3 === 2;
-      const xPos = centered ? W / 2 : SAFE_L;
+      const centered = v === 2;
+      const hasRail = v === 0 || v === 3;
+      const textMaxW = hasRail ? SAFE_W - 28 : SAFE_W;
+      const xPos = centered ? W / 2 : (hasRail ? SAFE_L + 28 : SAFE_L);
       const align = centered ? 'center' : 'left';
 
-      const headM = measureBlockTop(ctx, data.headline, SAFE_W, { size: 78, min: 42, maxLines: 4, font: s.font, lineHeight: 1.16 });
-      const sumM = measureBlockTop(ctx, data.summary, SAFE_W - 16, { size: 33, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
+      const headM = measureBlockTop(ctx, data.headline, textMaxW, { size: 78, min: 42, maxLines: 4, font: s.font, lineHeight: 1.16 });
+      const sumM = measureBlockTop(ctx, data.summary, textMaxW - 8, { size: 33, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
 
       const sumTop = (FOOTER_Y - 26) - sumM.totalHeight;
       const headTop = sumTop - 22 - headM.totalHeight;
@@ -771,10 +758,17 @@
         [1, 'rgba(8,10,14,0.98)']
       ]);
 
-      drawBlockTop(ctx, data.headline, xPos, headTop, SAFE_W, {
+      if (hasRail) {
+        roundedRect(ctx, SAFE_L, headTop + 6, 7, Math.max(60, (FOOTER_Y - 32) - headTop), 4, s.accent);
+      } else if (centered) {
+        ctx.fillStyle = s.accent;
+        ctx.fillRect(W / 2 - 44, headTop - 18, 88, 5);
+      }
+
+      drawBlockTop(ctx, data.headline, xPos, headTop, textMaxW, {
         size: headM.size, min: 42, maxLines: 4, color: '#ffffff', font: s.font, align, shadow: true, lineHeight: 1.16
       });
-      drawBlockTop(ctx, data.summary, xPos, sumTop, SAFE_W - 16, {
+      drawBlockTop(ctx, data.summary, xPos, sumTop, textMaxW - 8, {
         size: sumM.size, min: 22, maxLines: 3, color: 'rgba(255,255,255,0.9)', weight: 400, lineHeight: 1.42, align, shadow: true
       });
       return { darkSurface: true };
@@ -809,253 +803,6 @@
         size: sumM.size, min: 22, maxLines: 3, color: panelMuted, weight: 400, lineHeight: 1.42
       });
       return { darkSurface: true, darkFooter: !darkPanel };
-    },
-
-    'dark-masthead-photo'(ctx, tpl, data, img) {
-      const s = tpl.style;
-      const darkMode = Boolean(s.dark);
-      drawPaperGridBackdrop(ctx, s, darkMode);
-      const ink = darkMode ? '#ffffff' : s.ink;
-      const muted = darkMode ? 'rgba(255,255,255,0.82)' : s.muted;
-      const borderCol = darkMode ? hexToRgba(s.accent, 0.35) : 'rgba(20,24,20,0.14)';
-
-      const headM = measureBlockTop(ctx, data.headline, SAFE_W, { size: 70, min: 38, maxLines: 3, font: s.font, lineHeight: 1.16 });
-      const sumM = measureBlockTop(ctx, data.summary, SAFE_W - 10, { size: 32, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
-      const textNeed = 26 + headM.totalHeight + 18 + sumM.totalHeight + 24;
-      const photoY = HEADER_H + 22;
-      const photoH = Math.max(420, FOOTER_Y - photoY - textNeed);
-
-      drawImageSlot(ctx, img, SAFE_L, photoY, SAFE_W, photoH, tpl, 16);
-      roundedRect(ctx, SAFE_L, photoY, SAFE_W, photoH, 16, null, borderCol, 2);
-
-      const headR = drawBlockTop(ctx, data.headline, SAFE_L, photoY + photoH + 26, SAFE_W, {
-        size: headM.size, min: 38, maxLines: 3, color: ink, font: s.font, lineHeight: 1.16
-      });
-      drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 18, SAFE_W - 10, {
-        size: sumM.size, min: 22, maxLines: 3, color: muted, weight: 400, lineHeight: 1.42
-      });
-      return { darkSurface: darkMode, subtleGrid: true };
-    },
-
-    'type-first-image-below'(ctx, tpl, data, img) {
-      const s = tpl.style;
-      const darkMode = Boolean(s.dark);
-      drawPaperGridBackdrop(ctx, s, darkMode);
-
-      const ink = darkMode ? '#ffffff' : s.ink;
-      const muted = darkMode ? 'rgba(255,255,255,0.8)' : s.muted;
-      const cardBorder = darkMode ? (s.line || 'rgba(255,255,255,0.14)') : (s.line || '#e2ddd1');
-
-      const headR = drawBlockTop(ctx, data.headline, SAFE_L, HEADER_H + 34, SAFE_W, {
-        size: 78, min: 42, maxLines: 4, color: ink, font: s.font, lineHeight: 1.15
-      });
-      const sumR = drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 20, SAFE_W - 10, {
-        size: 34, min: 22, maxLines: 4, color: muted, weight: 400, lineHeight: 1.44
-      });
-
-      const areaTop = sumR.bottomY + 26;
-      const areaH = (FOOTER_Y - 22) - areaTop;
-      if (img && areaH >= 240) {
-        drawImageSlot(ctx, img, SAFE_L, areaTop, SAFE_W, areaH, tpl, 16);
-        roundedRect(ctx, SAFE_L, areaTop, SAFE_W, areaH, 16, null, cardBorder, 1.5);
-      } else if (areaH >= 150) {
-        const leadPreview = (data.slides[0]?.body || data.summary || '').split(/\n+/)[0].trim();
-        drawFullEditorialCard(ctx, SAFE_L, areaTop, SAFE_W, areaH, 'KEY HIGHLIGHT', leadPreview, tpl, data, darkMode, ink, muted);
-      }
-      return { darkSurface: darkMode, subtleGrid: true };
-    },
-
-    'ticker-band'(ctx, tpl, data, img) {
-      const s = tpl.style;
-      const darkMode = Boolean(s.dark);
-      drawPaperGridBackdrop(ctx, s, darkMode);
-      const ink = darkMode ? '#ffffff' : s.ink;
-      const muted = darkMode ? 'rgba(255,255,255,0.82)' : s.muted;
-
-      const headM = measureBlockTop(ctx, data.headline, SAFE_W, { size: 70, min: 38, maxLines: 3, font: s.font, lineHeight: 1.16 });
-      const sumM = measureBlockTop(ctx, data.summary, SAFE_W - 10, { size: 32, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
-      const bandH = 10;
-      const textNeed = bandH + 26 + headM.totalHeight + 18 + sumM.totalHeight + 24;
-      const photoH = Math.max(440, FOOTER_Y - textNeed);
-
-      drawImageSlot(ctx, img, 0, 0, W, photoH, tpl, 0);
-      drawGradient(ctx, 0, 0, W, photoH, [
-        [0, 'rgba(8,10,14,0.58)'],
-        [0.22, 'rgba(8,10,14,0.08)'],
-        [1, 'rgba(8,10,14,0.32)']
-      ]);
-
-      const bandY = photoH;
-      ctx.fillStyle = s.accent;
-      ctx.fillRect(0, bandY, W, bandH);
-
-      const headR = drawBlockTop(ctx, data.headline, SAFE_L, bandY + bandH + 26, SAFE_W, {
-        size: headM.size, min: 38, maxLines: 3, color: ink, font: s.font, lineHeight: 1.16
-      });
-      drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 18, SAFE_W - 10, {
-        size: sumM.size, min: 22, maxLines: 3, color: muted, weight: 400, lineHeight: 1.42
-      });
-      return { darkSurface: true, darkFooter: !darkMode };
-    },
-
-    'side-accent-report'(ctx, tpl, data, img) {
-      const s = tpl.style;
-      const darkMode = Boolean(s.dark);
-      drawPaperGridBackdrop(ctx, s, darkMode);
-      const ink = darkMode ? '#ffffff' : s.ink;
-      const muted = darkMode ? 'rgba(255,255,255,0.82)' : s.muted;
-
-      ctx.fillStyle = s.accent;
-      ctx.fillRect(0, 0, 16, H);
-
-      const headR = drawBlockTop(ctx, data.headline, SAFE_L, HEADER_H + 34, SAFE_W, {
-        size: 74, min: 40, maxLines: 4, color: ink, font: s.font, lineHeight: 1.15
-      });
-      const sumR = drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 20, SAFE_W - 10, {
-        size: 32, min: 22, maxLines: 3, color: muted, weight: 400, lineHeight: 1.42
-      });
-
-      const areaTop = sumR.bottomY + 26;
-      const areaH = (FOOTER_Y - 22) - areaTop;
-      if (img && areaH >= 240) {
-        drawImageSlot(ctx, img, SAFE_L, areaTop, SAFE_W, areaH, tpl, 16);
-      } else if (areaH >= 150) {
-        const excerpt = (data.slides[0]?.body || data.summary).split(/\n+/)[0].trim();
-        drawFullEditorialCard(ctx, SAFE_L, areaTop, SAFE_W, areaH, 'DISPATCH BRIEF', excerpt, tpl, data, darkMode, ink, muted);
-      }
-      return { darkSurface: darkMode, subtleGrid: true };
-    },
-
-    'public-service-card'(ctx, tpl, data, img) {
-      const s = tpl.style;
-      const darkMode = Boolean(s.dark);
-      drawPaperGridBackdrop(ctx, s, darkMode);
-      const ink = darkMode ? '#ffffff' : s.ink;
-      const muted = darkMode ? 'rgba(255,255,255,0.8)' : s.muted;
-
-      const banY = HEADER_H + 22;
-      roundedRect(ctx, SAFE_L, banY, SAFE_W, 84, 14, s.accent);
-      ctx.fillStyle = s.accentInk;
-      ctx.font = '800 14px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText('PUBLIC UTILITY BRIEFING', SAFE_L + 28, banY + 32);
-      ctx.font = '700 20px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText(String(data.source || 'ENROOTONE DESK').toUpperCase(), SAFE_L + 28, banY + 64, SAFE_W - 56);
-
-      const headR = drawBlockTop(ctx, data.headline, SAFE_L, banY + 106, SAFE_W, {
-        size: 70, min: 38, maxLines: 3, color: ink, font: s.font, lineHeight: 1.15
-      });
-      const sumR = drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 18, SAFE_W - 10, {
-        size: 31, min: 21, maxLines: 3, color: muted, weight: 400, lineHeight: 1.42
-      });
-
-      const areaTop = sumR.bottomY + 24;
-      const areaH = (FOOTER_Y - 22) - areaTop;
-      if (img && areaH >= 240) {
-        drawImageSlot(ctx, img, SAFE_L, areaTop, SAFE_W, areaH, tpl, 16);
-      } else if (areaH >= 150) {
-        const keyBody = (data.slides[0]?.body || data.summary).split(/\n+/)[0].trim();
-        drawFullEditorialCard(ctx, SAFE_L, areaTop, SAFE_W, areaH, 'CITIZEN SUMMARY', keyBody, tpl, data, darkMode, ink, muted);
-      }
-      return { darkSurface: darkMode, subtleGrid: true };
-    },
-
-    'data-explainer-blocks'(ctx, tpl, data, img) {
-      const s = tpl.style;
-      const darkMode = s.dark !== false;
-      drawPaperGridBackdrop(ctx, s, darkMode);
-      const ink = darkMode ? '#ffffff' : s.ink;
-      const muted = darkMode ? 'rgba(255,255,255,0.82)' : s.muted;
-
-      const headR = drawBlockTop(ctx, data.headline, SAFE_L, HEADER_H + 28, SAFE_W, {
-        size: 66, min: 38, maxLines: 3, color: ink, font: s.font, lineHeight: 1.15
-      });
-      const sumR = drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 16, SAFE_W - 10, {
-        size: 30, min: 21, maxLines: 2, color: muted, weight: 400, lineHeight: 1.4
-      });
-
-      const kpiY = sumR.bottomY + 24;
-      const kpiH = 208;
-      roundedRect(ctx, SAFE_L, kpiY, SAFE_W, kpiH, 16, s.accent);
-      ctx.fillStyle = s.accentInk;
-      ctx.font = '800 15px "Plus Jakarta Sans", Arial, sans-serif';
-      ctx.fillText(data.statLabel, SAFE_L + 32, kpiY + 46, 330);
-      drawFittedMetric(ctx, data.statValue, SAFE_L + 32, kpiY + 158, 330, {
-        maxSize: 108, minSize: 50, font: s.font, weight: 700, color: s.accentInk
-      });
-      ctx.fillStyle = hexToRgba(s.accentInk, 0.25);
-      ctx.fillRect(SAFE_L + 390, kpiY + 28, 2, 152);
-      drawBlockTop(ctx, (data.slides[0]?.body || data.summary).split(/\n+/)[0], SAFE_L + 422, kpiY + 34, SAFE_W - 454, {
-        size: 27, min: 19, maxLines: 4, maxHeight: kpiH - 52, color: s.accentInk, weight: 500, lineHeight: 1.38
-      });
-
-      const areaTop = kpiY + kpiH + 22;
-      const areaH = (FOOTER_Y - 22) - areaTop;
-      if (img && areaH >= 180) {
-        drawImageSlot(ctx, img, SAFE_L, areaTop, SAFE_W, areaH, tpl, 16);
-      } else if (areaH >= 140) {
-        const secondaryText = (data.slides[1]?.body || data.slides[0]?.body || data.summary).trim();
-        drawFullEditorialCard(ctx, SAFE_L, areaTop, SAFE_W, areaH, 'DATA BREAKDOWN', secondaryText, tpl, data, darkMode, ink, muted);
-      }
-      return { darkSurface: darkMode, subtleGrid: true };
-    },
-
-    'framed-photo-panel'(ctx, tpl, data, img) {
-      const s = tpl.style;
-      const darkMode = s.dark !== false;
-      drawPaperGridBackdrop(ctx, s, darkMode);
-      const ink = darkMode ? '#ffffff' : s.ink;
-      const muted = darkMode ? 'rgba(255,255,255,0.82)' : s.muted;
-
-      const headM = measureBlockTop(ctx, data.headline, SAFE_W, { size: 68, min: 38, maxLines: 3, font: s.font, lineHeight: 1.16 });
-      const sumM = measureBlockTop(ctx, data.summary, SAFE_W - 10, { size: 32, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
-      const textNeed = 26 + headM.totalHeight + 18 + sumM.totalHeight + 24;
-      const photoY = HEADER_H + 22;
-      const photoH = Math.max(440, FOOTER_Y - photoY - textNeed);
-
-      drawImageSlot(ctx, img, SAFE_L, photoY, SAFE_W, photoH, tpl, 16);
-      roundedRect(ctx, SAFE_L, photoY, SAFE_W, photoH, 16, null, hexToRgba(s.accent, 0.45), 2);
-
-      const headR = drawBlockTop(ctx, data.headline, SAFE_L, photoY + photoH + 26, SAFE_W, {
-        size: headM.size, min: 38, maxLines: 3, color: ink, font: s.font, lineHeight: 1.16
-      });
-      drawBlockTop(ctx, data.summary, SAFE_L, headR.bottomY + 18, SAFE_W - 10, {
-        size: sumM.size, min: 22, maxLines: 3, color: muted, weight: 400, lineHeight: 1.42
-      });
-      return { darkSurface: darkMode, subtleGrid: true };
-    },
-
-    'sports-score-cover'(ctx, tpl, data, img) {
-      const s = tpl.style;
-      const headM = measureBlockTop(ctx, data.headline, SAFE_W, { size: 72, min: 40, maxLines: 3, font: s.font, lineHeight: 1.16 });
-      const sumM = measureBlockTop(ctx, data.summary, SAFE_W - 16, { size: 32, min: 22, maxLines: 3, weight: 400, lineHeight: 1.42 });
-
-      const sumTop = (FOOTER_Y - 26) - sumM.totalHeight;
-      const headTop = sumTop - 22 - headM.totalHeight;
-      const scoreY = headTop - 82;
-
-      drawImageSlot(ctx, img, 0, 0, W, H, tpl, 0);
-      const gradTopRatio = Math.max(0.24, (scoreY - 170) / H);
-      drawGradient(ctx, 0, 0, W, H, [
-        [0, 'rgba(6,16,12,0.58)'],
-        [0.16, 'rgba(6,16,12,0.12)'],
-        [gradTopRatio, 'rgba(6,16,12,0.24)'],
-        [Math.min(0.78, gradTopRatio + 0.25), 'rgba(6,16,12,0.9)'],
-        [1, 'rgba(6,16,12,0.98)']
-      ]);
-
-      ctx.font = '800 22px "Plus Jakarta Sans", Arial, sans-serif';
-      const scorePillW = Math.max(250, Math.min(SAFE_W, ctx.measureText(data.score).width + 54));
-      roundedRect(ctx, SAFE_L, scoreY, scorePillW, 60, 10, s.accent);
-      ctx.fillStyle = s.accentInk;
-      ctx.fillText(data.score, SAFE_L + 27, scoreY + 39, scorePillW - 54);
-
-      const headR = drawBlockTop(ctx, data.headline, SAFE_L, headTop, SAFE_W, {
-        size: headM.size, min: 40, maxLines: 3, color: '#ffffff', font: s.font, shadow: true, lineHeight: 1.16
-      });
-      drawBlockTop(ctx, data.summary, SAFE_L, Math.max(sumTop, headR.bottomY + 18), SAFE_W - 16, {
-        size: sumM.size, min: 22, maxLines: 3, color: 'rgba(255,255,255,0.92)', weight: 400, lineHeight: 1.42, shadow: true
-      });
-      return { darkSurface: true };
     }
   };
 

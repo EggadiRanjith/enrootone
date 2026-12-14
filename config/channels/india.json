@@ -12,7 +12,7 @@
     "code": "india",
     "label": "INDIA"
   },
-  "automationEnabled": false,
+  "automationEnabled": true,
   "autoPostEnabled": true,
   "carouselEnabled": true,
   "staticVideoEnabled": false,

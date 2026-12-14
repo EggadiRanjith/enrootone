@@ -817,9 +817,196 @@
     return { size, linesCount: lines.length };
   }
 
-  // Slide 1 Cover: Full-bleed top photo smoothly melting into pure #ffffff white + big centered heading ONLY
-  function renderCleanWhiteCover(ctx, tpl, data, img) {
-    ctx.fillStyle = '#ffffff';
+  function hexToRgbObj(hex) {
+    const clean = String(hex || '').replace('#', '').trim();
+    if (!/^[0-9a-f]{6}$/i.test(clean)) return { r: 12, g: 24, b: 41 };
+    const n = parseInt(clean, 16);
+    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
+  }
+
+  function rgbObjToHex({ r, g, b }) {
+    const to2 = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
+    return `#${to2(r)}${to2(g)}${to2(b)}`;
+  }
+
+  function relativeLuminance(hex) {
+    const { r, g, b } = hexToRgbObj(hex);
+    const chan = v => {
+      const s = v / 255;
+      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+    };
+    return 0.2126 * chan(r) + 0.7152 * chan(g) + 0.0722 * chan(b);
+  }
+
+  function contrastRatio(hexA, hexB) {
+    const l1 = relativeLuminance(hexA);
+    const l2 = relativeLuminance(hexB);
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  }
+
+  const COVER_PALETTES = {
+    navy: { bg: '#0c1b30', ink: '#f8fafc', highlights: ['#fbbf24', '#38bdf8', '#fde047'], dark: true },
+    slateTeal: { bg: '#0f2530', ink: '#f8fafc', highlights: ['#38bdf8', '#fbbf24', '#fde047'], dark: true },
+    forest: { bg: '#0b2920', ink: '#f8fafc', highlights: ['#34d399', '#fbbf24', '#fde047'], dark: true },
+    oliveNight: { bg: '#182416', ink: '#f8fafc', highlights: ['#a3e635', '#fbbf24', '#fde047'], dark: true },
+    crimson: { bg: '#280d15', ink: '#f8fafc', highlights: ['#ff7875', '#fbbf24', '#fde047'], dark: true },
+    plum: { bg: '#22132e', ink: '#f8fafc', highlights: ['#f472b6', '#fbbf24', '#fde047'], dark: true },
+    espresso: { bg: '#241710', ink: '#f8fafc', highlights: ['#fbbf24', '#fb923c', '#fde047'], dark: true },
+    indigo: { bg: '#121836', ink: '#f8fafc', highlights: ['#fbbf24', '#60a5fa', '#fde047'], dark: true },
+    crispWhite: { bg: '#ffffff', ink: '#0a111f', highlights: ['#b91c1c'], dark: false },
+    warmIvory: { bg: '#f3ece0', ink: '#17130e', highlights: ['#b91c1c'], dark: false },
+    coolMist: { bg: '#e7eef6', ink: '#0a1526', highlights: ['#b91c1c'], dark: false }
+  };
+
+  function hashStorySeed(text = '') {
+    let h = 2166136261;
+    const str = String(text || '');
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function classifyBeatCandidates(data, isBrightPhoto) {
+    const text = `${data?.kicker || ''} ${data?.headline || ''} ${data?.summary || ''}`.toLowerCase();
+    if (/(rain|monsoon|cyclone|flood|weather|forest|crop|agri|farm|green|climate|వర్ష|పొగమంచు|తుఫాను|వరద|పంట|అటవీ|చలి|రైతు|సాగు)/.test(text)) {
+      return isBrightPhoto ? ['forest', 'crispWhite', 'oliveNight', 'slateTeal'] : ['forest', 'slateTeal', 'oliveNight', 'navy'];
+    }
+    if (/(accident|death|died|killed|murder|crime|fire|blast|strike|alert|arrest|tragic|మృతి|ప్రమాద|అగ్ని|అరెస్ట్|హత్య|నేర|విషాద|హై అలర్ట్)/.test(text)) {
+      return isBrightPhoto ? ['crimson', 'crispWhite', 'espresso', 'plum'] : ['crimson', 'plum', 'espresso', 'navy'];
+    }
+    if (/(cricket|odi|t20|world cup|ipl|medal|olympic|match|century|stadium|win|సెంచరీ|క్రికెట్|మ్యాచ్|పతక|విజయ)/.test(text)) {
+      return isBrightPhoto ? ['indigo', 'crispWhite', 'navy', 'coolMist'] : ['indigo', 'navy', 'plum', 'slateTeal'];
+    }
+    if (/(gold|temple|festival|heritage|tourism|culture|silver|metro|highway|bridge|airport|ఆలయ|బంగార|పండుగ|ఉత్సవ)/.test(text)) {
+      return isBrightPhoto ? ['warmIvory', 'espresso', 'crispWhite', 'crimson'] : ['espresso', 'crimson', 'plum', 'navy'];
+    }
+    if (/(tech|ai|space|isro|digital|cyber|startup|robot|rbi|budget|tax|economy|ఏఐ|టెక్|డిజిటల్)/.test(text)) {
+      return isBrightPhoto ? ['crispWhite', 'navy', 'coolMist', 'slateTeal'] : ['navy', 'slateTeal', 'indigo', 'plum'];
+    }
+    return isBrightPhoto ? ['crispWhite', 'navy', 'forest', 'warmIvory', 'crimson'] : ['navy', 'forest', 'crimson', 'slateTeal', 'plum', 'espresso'];
+  }
+
+  function rgbToHslSimple(r, g, b) {
+    const rn = r / 255;
+    const gn = g / 255;
+    const bn = b / 255;
+    const max = Math.max(rn, gn, bn);
+    const min = Math.min(rn, gn, bn);
+    const d = max - min;
+    const l = (max + min) / 2;
+    const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+    let h = 0;
+    if (d !== 0) {
+      if (max === rn) h = ((gn - bn) / d) % 6;
+      else if (max === gn) h = (bn - rn) / d + 2;
+      else h = (rn - gn) / d + 4;
+      h = Math.round(h * 60);
+      if (h < 0) h += 360;
+    }
+    return { h, s, l };
+  }
+
+  function blendDarkBg(avgRgb, fallbackHex) {
+    const base = hexToRgbObj(fallbackHex);
+    const photoTone = {
+      r: Math.min(48, avgRgb.r * 0.22),
+      g: Math.min(54, avgRgb.g * 0.22),
+      b: Math.min(66, avgRgb.b * 0.24)
+    };
+    const hex = rgbObjToHex({
+      r: base.r * 0.68 + photoTone.r * 0.32,
+      g: base.g * 0.68 + photoTone.g * 0.32,
+      b: base.b * 0.68 + photoTone.b * 0.32
+    });
+    return relativeLuminance(hex) <= 0.055 ? hex : fallbackHex;
+  }
+
+  function resolveCoverColorTheme(img, data) {
+    let bottomRgb = null;
+    let isBrightPhoto = false;
+    let huePool = null;
+
+    if (img && img.width > 0 && img.height > 0) {
+      try {
+        const sc = document.createElement('canvas');
+        sc.width = 32;
+        sc.height = 32;
+        const sctx = sc.getContext('2d');
+        sctx.drawImage(img, 0, 0, 32, 32);
+        const pixels = sctx.getImageData(0, 0, 32, 32).data;
+        let rAll = 0; let gAll = 0; let bAll = 0; let wAll = 0;
+        let rBot = 0; let gBot = 0; let bBot = 0; let wBot = 0;
+        for (let y = 0; y < 32; y++) {
+          for (let x = 0; x < 32; x++) {
+            const idx = (y * 32 + x) * 4;
+            if (pixels[idx + 3] < 32) continue;
+            const r = pixels[idx];
+            const g = pixels[idx + 1];
+            const b = pixels[idx + 2];
+            rAll += r; gAll += g; bAll += b; wAll += 1;
+            if (y >= 18) {
+              rBot += r; gBot += g; bBot += b; wBot += 1;
+            }
+          }
+        }
+        if (wAll > 0) {
+          const allAvg = { r: rAll / wAll, g: gAll / wAll, b: bAll / wAll };
+          bottomRgb = wBot > 0 ? { r: rBot / wBot, g: gBot / wBot, b: bBot / wBot } : allAvg;
+          const botLum = (0.299 * bottomRgb.r + 0.587 * bottomRgb.g + 0.114 * bottomRgb.b) / 255;
+          isBrightPhoto = botLum >= 0.42;
+          const { h, s } = rgbToHslSimple(allAvg.r, allAvg.g, allAvg.b);
+          if (s >= 0.14) {
+            if (h >= 92 && h <= 178) {
+              huePool = isBrightPhoto ? ['forest', 'crispWhite', 'oliveNight', 'warmIvory'] : ['forest', 'oliveNight', 'slateTeal'];
+            } else if (h > 178 && h <= 205) {
+              huePool = isBrightPhoto ? ['slateTeal', 'crispWhite', 'coolMist', 'navy'] : ['slateTeal', 'navy', 'forest'];
+            } else if (h > 205 && h <= 268) {
+              huePool = isBrightPhoto ? ['crispWhite', 'navy', 'coolMist', 'indigo'] : ['navy', 'indigo', 'slateTeal', 'plum'];
+            } else if (h >= 325 || h <= 18) {
+              huePool = isBrightPhoto ? ['crimson', 'crispWhite', 'plum', 'warmIvory'] : ['crimson', 'plum', 'espresso'];
+            } else if (h > 18 && h <= 68) {
+              huePool = isBrightPhoto ? ['warmIvory', 'espresso', 'crispWhite', 'crimson'] : ['espresso', 'crimson', 'oliveNight'];
+            }
+          }
+        }
+      } catch (_) {
+        bottomRgb = null;
+      }
+    }
+
+    const candidates = huePool || classifyBeatCandidates(data, isBrightPhoto);
+    const seed = hashStorySeed(`${data?.headline || ''}|${data?.source || ''}|${data?.meta || ''}`);
+    const chosenKey = candidates[seed % candidates.length];
+    const pal = COVER_PALETTES[chosenKey] || COVER_PALETTES.navy;
+
+    if (pal.dark) {
+      const coverBg = bottomRgb ? blendDarkBg(bottomRgb, pal.bg) : pal.bg;
+      let coverAccent = pal.highlights.find(c => contrastRatio(c, coverBg) >= 6.0) || '#fde047';
+      if (contrastRatio(coverAccent, coverBg) < 5.5) coverAccent = '#f8fafc';
+      return {
+        mood: chosenKey,
+        isDark: true,
+        coverBg,
+        coverInk: pal.ink,
+        coverAccent
+      };
+    }
+
+    return {
+      mood: chosenKey,
+      isDark: false,
+      coverBg: pal.bg,
+      coverInk: pal.ink,
+      coverAccent: pal.highlights[0] || '#b91c1c'
+    };
+  }
+
+  // Slide 1 Cover ONLY: Diverse photo & story-matched color (or crisp white on bright scenes) + pure white Slides 2+
+  function renderCleanWhiteCover(ctx, tpl, data, img, coverTheme = null) {
+    const theme = coverTheme || resolveCoverColorTheme(img, data);
+    ctx.fillStyle = theme.coverBg;
     ctx.fillRect(0, 0, W, H);
 
     const photoH = 760;
@@ -827,33 +1014,33 @@
 
     // Subtle top shadow for clean white watermark legibility
     drawGradient(ctx, 0, 0, W, 140, [
-      [0, 'rgba(10,17,31,0.45)'],
+      [0, 'rgba(10,17,31,0.52)'],
       [1, 'rgba(10,17,31,0)']
     ]);
 
-    // Seamless cubic fade into pure white lower stage (zero seam)
-    const fadeStart = 470;
+    // Light edge feather on crisp light covers (zero heavy fog) vs smooth melt on rich dark colors
+    const fadeStart = theme.isDark ? 550 : 675;
     drawGradient(ctx, 0, fadeStart, W, photoH - fadeStart, [
-      [0, 'rgba(255,255,255,0)'],
-      [0.50, 'rgba(255,255,255,0.68)'],
-      [0.94, '#ffffff'],
-      [1, '#ffffff']
+      [0, hexToRgba(theme.coverBg, 0)],
+      [0.52, hexToRgba(theme.coverBg, theme.isDark ? 0.68 : 0.58)],
+      [0.92, hexToRgba(theme.coverBg, 0.97)],
+      [1, theme.coverBg]
     ]);
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = theme.coverBg;
     ctx.fillRect(0, photoH - 2, W, H - photoH + 2);
 
     drawMinimalBrandHeader(ctx, data, true, false);
 
-    // Center bold ExtraBold heading inside pure white lower-middle area (NO line, NO subtext, NO badges)
-    const zoneTop = 660;
-    const zoneBottom = H - 64;
+    // Center bold ExtraBold heading inside lower-middle area (NO line, NO subtext, NO badges)
+    const zoneTop = 665;
+    const zoneBottom = H - 84;
     const zoneCenterY = Math.round((zoneTop + zoneBottom) / 2);
     drawCenteredAccentHeadline(ctx, data.headline, W / 2, zoneCenterY, W - 128, {
       size: /[\u0C00-\u0C7F]/.test(data.headline || '') ? 72 : 70,
       min: 44,
       maxLines: 5,
-      color: '#0a111f',
-      accentColor: '#b91c1c'
+      color: theme.coverInk,
+      accentColor: theme.coverAccent
     });
   }
 
@@ -862,13 +1049,13 @@
     'photo-above-panel': renderCleanWhiteCover
   };
 
-  function renderCarouselSlide(ctx, tpl, data, slide, slideIdx, totalSlides, slideImg) {
+  function renderCarouselSlide(ctx, tpl, data, slide, slideIdx, totalSlides, slideImg, coverTheme = null) {
     if (slideIdx === 0) {
-      renderCleanWhiteCover(ctx, tpl, data, slideImg);
+      renderCleanWhiteCover(ctx, tpl, data, slideImg, coverTheme);
       return;
     }
 
-    // Pure clean white background across all explanatory continuation slides
+    // Pure clean #ffffff white across all continuation slides (Slides 2+)
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, W, H);
 
@@ -884,15 +1071,15 @@
     const contentW = W - marginX * 2; // 928px
 
     if (hasSlideImage) {
-      const stripH = 390;
+      const stripH = 380;
       drawImageSlot(ctx, slideImg, 0, 0, W, stripH, tpl, 0);
       drawGradient(ctx, 0, 0, W, 120, [
-        [0, 'rgba(10,17,31,0.42)'],
+        [0, 'rgba(10,17,31,0.46)'],
         [1, 'rgba(10,17,31,0)']
       ]);
-      drawGradient(ctx, 0, 180, W, stripH - 180, [
+      drawGradient(ctx, 0, 300, W, stripH - 300, [
         [0, 'rgba(255,255,255,0)'],
-        [0.55, 'rgba(255,255,255,0.72)'],
+        [0.55, 'rgba(255,255,255,0.65)'],
         [0.95, '#ffffff'],
         [1, '#ffffff']
       ]);
@@ -1021,15 +1208,18 @@
     const scale = canvas.width / W;
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     ctx.clearRect(0, 0, W, H);
+    const coverTheme = slideIdx === 0
+      ? resolveCoverColorTheme((await (data.imageUrl ? loadImage(data.imageUrl) : Promise.resolve({ img: null }))).img, data)
+      : null;
     const targetUrl = slideIdx === 0
       ? data.imageUrl
       : (slideObj?.textOnly ? '' : (slideObj?.imageUrl || (slideObj?.imageTreatment === 'continuity' ? data.imageUrl : '')));
     if (!targetUrl) {
-      renderCarouselSlide(ctx, tpl, data, slideObj, slideIdx, totalSlides, null);
+      renderCarouselSlide(ctx, tpl, data, slideObj, slideIdx, totalSlides, null, coverTheme);
       return { corsBlocked: false };
     }
     const { img, corsBlocked } = await loadImage(targetUrl);
-    renderCarouselSlide(ctx, tpl, data, slideObj, slideIdx, totalSlides, img);
+    renderCarouselSlide(ctx, tpl, data, slideObj, slideIdx, totalSlides, img, coverTheme);
     return { corsBlocked };
   }
 

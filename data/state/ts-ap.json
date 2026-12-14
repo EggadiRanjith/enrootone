@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 148,
+  "lastSheetRow": 149,
   "seen": {
     "s_9b9c725d": 1796951799177,
     "s_dae5ba9a": 1796951842378,
@@ -120,9 +120,32 @@
     "s_109fa40": 1797200202771,
     "s_d3d2e6b8": 1797200242962,
     "s_86fbc2a8": 1797202797373,
-    "s_d41519c1": 1797207418428
+    "s_d41519c1": 1797207418428,
+    "s_38442cd4": 1797211003151
   },
   "published": [
+    {
+      "id": "s_38442cd4",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "నిజామాబాద్‌లో నకిలీ బంగారం ముఠాల మోసాలు: ₹5 లక్షల దాకా టోకరా.. పోలీసుల హెచ్చరిక",
+      "link": "https://tv9telugu.com/telangana/nizamabad-gold-scam-alert-how-to-spot-fake-gold-and-avoid-fraud-1979436.html",
+      "presetId": "post-012",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1601121141418-c1caa10a2a0b?fm=jpg&q=60 (3000x2001)"
+      ],
+      "facebookId": "1340993485760400_122126253627489140",
+      "instagramId": "18419560753093018",
+      "instagramCommentId": "17906350542377716",
+      "facebookCommentId": "122126253627489140_40560998556847874",
+      "at": 1797211003151
+    },
     {
       "id": "s_d41519c1",
       "channelId": "ts-ap",

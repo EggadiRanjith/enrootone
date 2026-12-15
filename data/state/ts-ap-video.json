@@ -21,9 +21,34 @@
     "s_8c27eca0": 1797161265613,
     "s_87cf6cf3": 1797164845314,
     "s_2d9126ea": 1797263894341,
-    "s_98238e77": 1797310728116
+    "s_98238e77": 1797310728116,
+    "s_d8e2179d": 1797321447822
   },
   "published": [
+    {
+      "id": "s_d8e2179d",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "మంచు తుపానులో గర్భిణిని భుజాలపై మోసి కాపాడిన భారత సైన్యం! బారాముల్లాలో సాహసం",
+      "link": "sheet://row-117",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (3863 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797260576/enrootone/"
+      ],
+      "youtubeId": "EZ5CS4rzMp0",
+      "youtubeUrl": "https://youtube.com/shorts/EZ5CS4rzMp0",
+      "facebookId": "2303740966858085",
+      "instagramId": "18124461949757648",
+      "instagramCommentId": "18097168358499853",
+      "facebookCommentId": "2303740966858085_1714893036671489",
+      "at": 1797321447822
+    },
     {
       "id": "s_98238e77",
       "channelId": "ts-ap",

@@ -3,9 +3,32 @@
   "seen": {
     "s_a4f3575f": 1797255554775,
     "s_10e7be48": 1797258731239,
-    "s_85b59592": 1797263231296
+    "s_85b59592": 1797263231296,
+    "s_67498f81": 1797299215030
   },
   "published": [
+    {
+      "id": "s_67498f81",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "IndiGo Cancels 334 Flights Across India After Azure Outage; Refunds & Status Guide",
+      "link": "https://travel.economictimes.indiatimes.com/amp/news/aviation/domestic/12-of-indigo-flights-cancelled-due-to-worldwide-microsoft-azure-outage-systems-back-online-civil-aviation-ministry/136720910",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: ETTravelWorld",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1rxlTul8nBG91uhmz4pyFHwni8c63uOQj (1152x864)"
+      ],
+      "facebookId": "1298533613339134_122141137305455582",
+      "instagramId": "18100949348136540",
+      "instagramCommentId": "18111964973133728",
+      "facebookCommentId": "122141137305455582_1039753105847787",
+      "at": 1797299215030
+    },
     {
       "id": "s_85b59592",
       "channelId": "india",

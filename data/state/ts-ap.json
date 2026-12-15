@@ -1,9 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_212dbcd6": 1797088606448,
-    "s_7748ece3": 1797088648203,
-    "s_c32160fb": 1797088666168,
     "s_1b9ba2e": 1797095298926,
     "s_d84c2708": 1797095336136,
     "s_b7385ea1": 1797103008215,
@@ -70,9 +67,32 @@
     "s_98238e77": 1797342396819,
     "s_d8e2179d": 1797342399349,
     "s_cdfacfd7": 1797342401437,
-    "s_41a2172a": 1797342404396
+    "s_41a2172a": 1797342404396,
+    "s_f1edbb51": 1797349622222
   },
   "published": [
+    {
+      "id": "s_f1edbb51",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ భక్తులకు రైల్వేశాఖ గుడ్ న్యూస్: రేపటి నుంచే నేరుగా అరుణాచలంకు రోజువారీ రైలు!",
+      "link": "https://tv9telugu.com/andhra-pradesh/guntur-tirupati-express-extended-to-tiruchirappalli-from-december-16-1980986.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1lp3NZZOPIoSSgMRpBaJCpQ4KttvimNZK (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122126559561489140",
+      "instagramId": "18184964707450395",
+      "instagramCommentId": "17933885775426913",
+      "facebookCommentId": "122126559561489140_2673299386443746",
+      "at": 1797349622222
+    },
     {
       "id": "s_9ddaefc5",
       "channelId": "ts-ap",
@@ -1129,50 +1149,6 @@
       "instagramCommentId": "17970145503249220",
       "facebookCommentId": "122125948569489140_923107817532289",
       "at": 1797095298926
-    },
-    {
-      "id": "s_7748ece3",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీలో ఆసియాలోనే అతిపెద్ద గ్లాస్ ప్లాంట్: నాయుడుపేటలో 2 వేల కుటుంబాలకు ఉపాధి!",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/nara-lokesh-post-on-hindustan-national-glass-industry/1701/126226488",
-      "presetId": "post-004",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Eenadu",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1636867900334-025210ac78a0?fm=jpg&q=60 (3000x4000)"
-      ],
-      "facebookId": "1340993485760400_122125929279489140",
-      "instagramId": "18110732792360694",
-      "instagramCommentId": "17963268651280103",
-      "facebookCommentId": "122125929279489140_1522698629704547",
-      "at": 1797088648203
-    },
-    {
-      "id": "s_212dbcd6",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "జేఎన్‌టీయూ–ఐటీ కారిడార్‌లో బస్ లేన్ ట్రయల్: ట్రాఫిక్ తగ్గుతుందా, నరకం పెరుగుతోందా?",
-      "link": "https://telugu.abplive.com/telangana/hyderabad/jntu-it-corridor-dedicated-bus-lane-trial-sparks-mixed-reactions-commuters-flag-worse-peak-hour-traffic-265585",
-      "presetId": "post-012",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: ABP Desam",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1646127185253-555eb2a0f660?fm=jpg&q=60 (3000x4916)"
-      ],
-      "facebookId": "1340993485760400_122125928889489140",
-      "instagramId": "18480221560141401",
-      "instagramCommentId": "18359166007269228",
-      "facebookCommentId": "122125928889489140_2309455572956956",
-      "at": 1797088606449
     }
   ],
   "failed": [

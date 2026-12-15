@@ -7,9 +7,32 @@
     "s_67498f81": 1797299215030,
     "s_2db7443a": 1797310023718,
     "s_363eac13": 1797320862516,
-    "s_5c1b029f": 1797331637069
+    "s_5c1b029f": 1797331637069,
+    "s_f897175": 1797332502536
   },
   "published": [
+    {
+      "id": "s_f897175",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "SEBI Plans 24-Month Demat Dormancy Rule & Debit Freeze on Idle Accounts; Key Timeline",
+      "link": "https://trak.in/stories/sebi-proposes-24-month-dormancy-rule-debit-freeze-demat-accounts/",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Trak.in",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1PPOGIX-4YEyLQqq_chNt-c1Ge7zKX-kW (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122141207757455582",
+      "instagramId": "17918304288286653",
+      "instagramCommentId": "17921429007508924",
+      "facebookCommentId": "122141207757455582_1531929272174535",
+      "at": 1797332502536
+    },
     {
       "id": "s_5c1b029f",
       "channelId": "india",

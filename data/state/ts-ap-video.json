@@ -1,10 +1,6 @@
 {
   "lastSheetRow": 136,
   "seen": {
-    "s_8c3b40e9": 1797074885566,
-    "s_13d53421": 1797078458293,
-    "s_ad9d2d0d": 1797082121414,
-    "s_c32160fb": 1797089317575,
     "s_64084121": 1797100120624,
     "s_ca9ed788": 1797103787114,
     "s_f829133d": 1797107364570,
@@ -22,9 +18,34 @@
     "s_98238e77": 1797310728116,
     "s_d8e2179d": 1797321447822,
     "s_cdfacfd7": 1797332274739,
-    "s_41a2172a": 1797332685298
+    "s_41a2172a": 1797332685298,
+    "s_f99e827c": 1797350289298
   },
   "published": [
+    {
+      "id": "s_f99e827c",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "‘ఓపికకు మారుపేరు చంద్రబాబు.. ఆ ఓపిక మనందరికీ రావాలి’: లోకేష్ స్పీచ్ వైరల్!",
+      "link": "sheet://row-123",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (1508 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797260617/enrootone/"
+      ],
+      "youtubeId": "yit_tjFO_jM",
+      "youtubeUrl": "https://youtube.com/shorts/yit_tjFO_jM",
+      "facebookId": "1474108064255266",
+      "instagramId": "18107308361529205",
+      "instagramCommentId": "18178158577497030",
+      "facebookCommentId": "1474108064255266_1648020390458790",
+      "at": 1797350289298
+    },
     {
       "id": "s_41a2172a",
       "channelId": "ts-ap",
@@ -447,98 +468,6 @@
       "instagramCommentId": "18204374989382939",
       "facebookCommentId": "1048161851654371_1835600321028675",
       "at": 1797100120624
-    },
-    {
-      "id": "s_c32160fb",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "వర్షం కురిసినా తగ్గని దేశభక్తి! డెహ్రాడూన్ ఐఎంఏలో 612 మంది క్యాడెట్ల పాసింగ్ అవుట్ పరేడ్!",
-      "link": "sheet://row-117",
-      "presetId": "post-008",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (13338 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797071354/enrootone/"
-      ],
-      "youtubeId": "mEOdFTDCR6k",
-      "youtubeUrl": "https://youtube.com/shorts/mEOdFTDCR6k",
-      "facebookId": "1159043390051490",
-      "instagramId": "18155814217547331",
-      "instagramCommentId": "18655502710016939",
-      "facebookCommentId": "1159043390051490_3475904515915435",
-      "at": 1797089317575
-    },
-    {
-      "id": "s_ad9d2d0d",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "కామారెడ్డిలో సంచలన ఏటీఎం చోరీ: ఆంబులెన్స్‌లో నైటీలు వేసుకొచ్చి గ్యాస్ కట్టర్‌తో నగదు అపహరణ",
-      "link": "sheet://row-115",
-      "presetId": "post-008",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (6267 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797070962/enrootone/"
-      ],
-      "youtubeId": "SViRxd9YQ0A",
-      "youtubeUrl": "https://youtube.com/shorts/SViRxd9YQ0A",
-      "facebookId": "1889941345332080",
-      "instagramId": "18122762780029000",
-      "at": 1797082121414
-    },
-    {
-      "id": "s_13d53421",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "లఖీంపూర్ ఖీరీలో విషాదం: బ్రిడ్జిపై నుంచి నదిలో పడ్డ కారు, బాలిక మృతి, తండ్రి గల్లంతు",
-      "link": "sheet://row-113",
-      "presetId": "post-009",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (2162 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797070705/enrootone/"
-      ],
-      "youtubeId": "qpBLOeVDKTY",
-      "youtubeUrl": "https://youtube.com/shorts/qpBLOeVDKTY",
-      "facebookId": "1713496477225474",
-      "instagramId": "17972839263207982",
-      "at": 1797078458293
-    },
-    {
-      "id": "s_8c3b40e9",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "వైకల్యం అసమర్థత కాదు! ఒకే చేత్తో శ్రమిస్తున్న మహిళ ధైర్యానికి నెటిజన్ల సెల్యూట్!",
-      "link": "sheet://row-111",
-      "presetId": "post-009",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (13702 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797070581/enrootone/"
-      ],
-      "youtubeId": "u9QMU7XgcGs",
-      "youtubeUrl": "https://youtube.com/shorts/u9QMU7XgcGs",
-      "facebookId": "1863452924867114",
-      "instagramId": "18114322496351793",
-      "instagramCommentId": "18148194025610348",
-      "facebookCommentId": "1863452924867114_29484036064595107",
-      "at": 1797074885566
     }
   ],
   "failed": [

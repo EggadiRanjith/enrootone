@@ -1,18 +1,6 @@
 {
   "lastSheetRow": 136,
   "seen": {
-    "s_f032a10e": 1797006512390,
-    "s_3d77d301": 1797014625902,
-    "s_34114d66": 1797020848989,
-    "s_c5d01778": 1797024511559,
-    "s_c183effa": 1797024661999,
-    "s_d5d46fe4": 1797028060857,
-    "s_98d3ab1f": 1797031668409,
-    "s_118a9d83": 1797035333477,
-    "s_5b74279e": 1797038898923,
-    "s_a371586a": 1797042439297,
-    "s_48265d8c": 1797046175624,
-    "s_72f72d1d": 1797049691375,
     "s_6d88a85c": 1797064094822,
     "s_8b68a3fd": 1797067769430,
     "s_8c3b40e9": 1797074885566,
@@ -32,9 +20,34 @@
     "s_1431a635": 1797157692302,
     "s_8c27eca0": 1797161265613,
     "s_87cf6cf3": 1797164845314,
-    "s_2d9126ea": 1797263894341
+    "s_2d9126ea": 1797263894341,
+    "s_98238e77": 1797310728116
   },
   "published": [
+    {
+      "id": "s_98238e77",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "‘కథలు రాసే పిల్లాడే రేపటి సందీప్ రెడ్డి వంగా!’: నంది వేదికపై లోకేష్ స్పీచ్",
+      "link": "sheet://row-115",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (18436 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797260567/enrootone/"
+      ],
+      "youtubeId": "D98K6VVjSJ0",
+      "youtubeUrl": "https://youtube.com/shorts/D98K6VVjSJ0",
+      "facebookId": "1763070342213549",
+      "instagramId": "17921527224519472",
+      "instagramCommentId": "18184000036455349",
+      "facebookCommentId": "1763070342213549_1592624899553339",
+      "at": 1797310728116
+    },
     {
       "id": "s_2d9126ea",
       "channelId": "ts-ap",
@@ -500,287 +513,6 @@
       "instagramCommentId": "17960422878298563",
       "facebookCommentId": "1668258728313186_2739221616532332",
       "at": 1797064094822
-    },
-    {
-      "id": "s_72f72d1d",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "సీఎం రేవంత్ రెడ్డిపై తీన్మార్ మల్లన్న సంచలన వ్యాఖ్యలు: తెలంగాణ రాజకీయాల్లో వేడెక్కిన చర్చ!",
-      "link": "sheet://row-101",
-      "presetId": "post-009",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (3922 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797015271/enrootone/"
-      ],
-      "youtubeError": "YouTube resumable init failed: The user has exceeded the number of videos they may upload.",
-      "facebookId": "2644024926038877",
-      "instagramId": "18348976882285367",
-      "instagramCommentId": "17955690753052850",
-      "facebookCommentId": "2644024926038877_1857653902848187",
-      "at": 1797049691375
-    },
-    {
-      "id": "s_48265d8c",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "డప్పుల మోతలు, రంగుల వేషధారణ: పర్యాటకులను మంత్రముగ్ధులను చేస్తున్న కేరళ 'తేయ్యం' కళారూపం",
-      "link": "sheet://row-134",
-      "presetId": "post-010",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (54289 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797015162/enrootone/"
-      ],
-      "youtubeError": "YouTube resumable init failed: The user has exceeded the number of videos they may upload.",
-      "facebookId": "1062534620220889",
-      "instagramId": "18022537457971021",
-      "instagramCommentId": "17988009572903402",
-      "facebookCommentId": "1062534620220889_1192452123322350",
-      "at": 1797046175624
-    },
-    {
-      "id": "s_a371586a",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "వైజాగ్ నెట్స్‌లో భారీ సిక్స్ కొట్టి భాంగ్రా స్టెప్పులేసిన విరాట్ కోహ్లీ.. వీడియో వైరల్!",
-      "link": "sheet://row-132",
-      "presetId": "post-010",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (1838 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797014998/enrootone/"
-      ],
-      "youtubeError": "YouTube resumable init failed: The user has exceeded the number of videos they may upload.",
-      "facebookId": "1195460499928816",
-      "instagramId": "18002525388013799",
-      "instagramCommentId": "17987651289140478",
-      "facebookCommentId": "1195460499928816_914640218372820",
-      "at": 1797042439297
-    },
-    {
-      "id": "s_5b74279e",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "మూడేళ్ల పాలన పూర్తైనా ఇంకా కేసీఆర్‌పై విమర్శలా? తెలంగాణ రాజకీయాల్లో వైరల్ వీడియో హీట్!",
-      "link": "sheet://row-130",
-      "presetId": "post-009",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (4172 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797014984/enrootone/"
-      ],
-      "youtubeId": "EXJ23qsRrNk",
-      "youtubeUrl": "https://youtube.com/shorts/EXJ23qsRrNk",
-      "facebookId": "1325716436521109",
-      "instagramId": "18473006920143918",
-      "instagramCommentId": "18137098354702114",
-      "facebookCommentId": "1325716436521109_1631011655000664",
-      "at": 1797038898923
-    },
-    {
-      "id": "s_118a9d83",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "ప్రపంచాన్ని కదిలించిన జపాన్ చిన్నారి కోతి 'పంచ్' 16 నెలల వయసులో కన్నుమూసింది",
-      "link": "sheet://row-128",
-      "presetId": "post-013",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (7949 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797010410/enrootone/"
-      ],
-      "youtubeId": "VSLCn7ZVl40",
-      "youtubeUrl": "https://youtube.com/shorts/VSLCn7ZVl40",
-      "facebookId": "1696108298687074",
-      "instagramId": "18249955960315502",
-      "at": 1797035333477
-    },
-    {
-      "id": "s_98d3ab1f",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "ఖమ్మంలో రూ.3.37 కోట్ల విలువైన 674.833 కిలోల గంజాయిని ధ్వంసం చేసిన ఎక్సైజ్ శాఖ",
-      "link": "sheet://row-126",
-      "presetId": "post-009",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (2205 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797010346/enrootone/"
-      ],
-      "youtubeId": "cAsi-cGDqCU",
-      "youtubeUrl": "https://youtube.com/shorts/cAsi-cGDqCU",
-      "facebookId": "2605728936589939",
-      "instagramId": "18040360223846378",
-      "instagramCommentId": "18040180874909339",
-      "facebookCommentId": "2605728936589939_2266348990641835",
-      "at": 1797031668409
-    },
-    {
-      "id": "s_d5d46fe4",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "విశాఖ వన్డేకు ముందు సింహాద్రి అప్పన్న దర్శనం: ప్రత్యేక పూజలు చేసిన కోచ్ గౌతమ్ గంభీర్!",
-      "link": "sheet://row-124",
-      "presetId": "post-009",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (3181 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797010310/enrootone/"
-      ],
-      "youtubeId": "lON-u-LHKas",
-      "youtubeUrl": "https://youtube.com/shorts/lON-u-LHKas",
-      "facebookId": "1838347364109857",
-      "instagramId": "18007268240796620",
-      "instagramCommentId": "18101000456136445",
-      "facebookCommentId": "1838347364109857_984809537821683",
-      "at": 1797028060857
-    },
-    {
-      "id": "s_c183effa",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "స్వామియే శరణం అయ్యప్ప: ఆదిభట్ల మహా పడిపూజలో పాల్గొన్న మంత్రి కోమటిరెడ్డి వెంకట్ రెడ్డి!",
-      "link": "sheet://row-122",
-      "presetId": "post-013",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (33302 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797010168/enrootone/"
-      ],
-      "youtubeId": "aUYYDqvni-E",
-      "youtubeUrl": "https://youtube.com/shorts/aUYYDqvni-E",
-      "facebookId": "1797619461327954",
-      "instagramId": "18138758842750999",
-      "instagramCommentId": "18085839527423717",
-      "facebookCommentId": "1797619461327954_1648347063707554",
-      "at": 1797024661999
-    },
-    {
-      "id": "s_c5d01778",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "చేయి చాచలేదు.. బ్రష్ లేకుండా వేళ్లతోనే రోడ్డుపై అద్భుత మురుగన్ స్వామి చిత్రం!",
-      "link": "sheet://row-120",
-      "presetId": "post-013",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (2989 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797009951/enrootone/"
-      ],
-      "youtubeId": "aUgf2mtDBlc",
-      "youtubeUrl": "https://youtube.com/shorts/aUgf2mtDBlc",
-      "facebookId": "1065082886612408",
-      "instagramId": "18067645934565187",
-      "instagramCommentId": "18115431698090360",
-      "facebookCommentId": "1065082886612408_1590231949579869",
-      "at": 1797024511559
-    },
-    {
-      "id": "s_34114d66",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "ఉప్పల్ నిర్మాణ ఫ్లైఓవర్ పిల్లర్ ఎక్కి యువకుడి నిరసన: రామాంతపూర్‌లో కలకలం",
-      "link": "sheet://row-118",
-      "presetId": "post-010",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (6040 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797009905/enrootone/"
-      ],
-      "youtubeId": "7Ink6efN1tk",
-      "youtubeUrl": "https://youtube.com/shorts/7Ink6efN1tk",
-      "facebookId": "2396308384453573",
-      "instagramId": "17947635417372286",
-      "at": 1797020848989
-    },
-    {
-      "id": "s_3d77d301",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "మహిళలకే ఫ్రీ బస్సు ఎందుకు? టికెట్ తీసుకోనంటూ కండక్టర్‌తో ప్రయాణికుడి వాగ్వాదం!",
-      "link": "sheet://row-116",
-      "presetId": "post-009",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (2934 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797009841/enrootone/"
-      ],
-      "youtubeId": "e48t8yvpb8o",
-      "youtubeUrl": "https://youtube.com/shorts/e48t8yvpb8o",
-      "facebookId": "1715871219943077",
-      "instagramId": "17921969235493253",
-      "instagramCommentId": "18032118446699888",
-      "facebookCommentId": "1715871219943077_1194718719656952",
-      "at": 1797014625902
-    },
-    {
-      "id": "s_f032a10e",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హర హర మహాదేవ్: ఆలయ ప్రాంగణంలో గోమాతతో చిన్నారి భక్తి.. మనసు దోచే వైరల్ వీడియో!",
-      "link": "sheet://row-113",
-      "presetId": "post-010",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (7517 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1796960897/enrootone/"
-      ],
-      "youtubeId": "vx6wmCTozpA",
-      "youtubeUrl": "https://youtube.com/shorts/vx6wmCTozpA",
-      "facebookId": "1146334074681290",
-      "instagramId": "18087234437401071",
-      "instagramCommentId": "17946777903392698",
-      "facebookCommentId": "1146334074681290_1185433883822181",
-      "at": 1797006512390
     }
   ],
   "failed": [
@@ -819,33 +551,6 @@
       ],
       "partialSuccess": true,
       "at": 1797064094822
-    },
-    {
-      "id": "s_72f72d1d",
-      "title": "సీఎం రేవంత్ రెడ్డిపై తీన్మార్ మల్లన్న సంచలన వ్యాఖ్యలు: తెలంగాణ రాజకీయాల్లో వేడెక్కిన చర్చ!",
-      "errors": [
-        "YouTube: YouTube resumable init failed: The user has exceeded the number of videos they may upload."
-      ],
-      "partialSuccess": true,
-      "at": 1797049691375
-    },
-    {
-      "id": "s_48265d8c",
-      "title": "డప్పుల మోతలు, రంగుల వేషధారణ: పర్యాటకులను మంత్రముగ్ధులను చేస్తున్న కేరళ 'తేయ్యం' కళారూపం",
-      "errors": [
-        "YouTube: YouTube resumable init failed: The user has exceeded the number of videos they may upload."
-      ],
-      "partialSuccess": true,
-      "at": 1797046175624
-    },
-    {
-      "id": "s_a371586a",
-      "title": "వైజాగ్ నెట్స్‌లో భారీ సిక్స్ కొట్టి భాంగ్రా స్టెప్పులేసిన విరాట్ కోహ్లీ.. వీడియో వైరల్!",
-      "errors": [
-        "YouTube: YouTube resumable init failed: The user has exceeded the number of videos they may upload."
-      ],
-      "partialSuccess": true,
-      "at": 1797042439297
     }
   ],
   "blocked": []

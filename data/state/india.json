@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 9,
+  "lastSheetRow": 10,
   "seen": {
     "s_a4f3575f": 1797255554775,
     "s_10e7be48": 1797258731239,
@@ -8,9 +8,32 @@
     "s_2db7443a": 1797310023718,
     "s_363eac13": 1797320862516,
     "s_5c1b029f": 1797331637069,
-    "s_f897175": 1797332502536
+    "s_f897175": 1797332502536,
+    "s_c5d12297": 1797342439892
   },
   "published": [
+    {
+      "id": "s_c5d12297",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "SBI Hikes FD Rates Up to 30 bps & Launches 777-Day Sapta Nidhi Scheme at 7.35%",
+      "link": "https://m.economictimes.com/wealth/invest/sbi-hikes-fd-interest-rates-by-up-to-30-bps-from-today-december-15-2026-introduces-sapta-nidhi-777special-deposit-scheme/articleshow/136746952.cms",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Economic Times",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1XlYmQn_k1CRBsjbdd-VlgR-sgmcZpJ9E (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122141244021455582",
+      "instagramId": "18099491639260396",
+      "instagramCommentId": "17977153173199025",
+      "facebookCommentId": "122141244021455582_1678187894042221",
+      "at": 1797342439892
+    },
     {
       "id": "s_f897175",
       "channelId": "india",

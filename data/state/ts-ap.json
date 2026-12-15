@@ -1,12 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_19f1156f": 1797074194039,
-    "s_8c3b40e9": 1797074211740,
-    "s_7136cee4": 1797077821033,
-    "s_13d53421": 1797077839611,
-    "s_fe2424bb": 1797081406166,
-    "s_ad9d2d0d": 1797081424348,
     "s_212dbcd6": 1797088606448,
     "s_7748ece3": 1797088648203,
     "s_c32160fb": 1797088666168,
@@ -72,7 +66,11 @@
     "s_a62f2657": 1797309995575,
     "s_7d3abda0": 1797320833552,
     "s_25a02543": 1797331610838,
-    "s_9ddaefc5": 1797332468717
+    "s_9ddaefc5": 1797332468717,
+    "s_98238e77": 1797342396819,
+    "s_d8e2179d": 1797342399349,
+    "s_cdfacfd7": 1797342401437,
+    "s_41a2172a": 1797342404396
   },
   "published": [
     {
@@ -1175,70 +1173,6 @@
       "instagramCommentId": "18359166007269228",
       "facebookCommentId": "122125928889489140_2309455572956956",
       "at": 1797088606449
-    },
-    {
-      "id": "s_fe2424bb",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణ రైతులకు గుడ్ న్యూస్: పైసా ఖర్చు లేకుండా భూ రీసర్వే, కొత్త పట్టాదారు పాసుపుస్తకాలు!",
-      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126226117",
-      "presetId": "post-004",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Eenadu",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1716650205028-af3e1b453c3a?fm=jpg&q=60 (3000x5333)"
-      ],
-      "facebookId": "1340993485760400_122125903617489140",
-      "instagramId": "18123196144951672",
-      "instagramCommentId": "18074575958784539",
-      "facebookCommentId": "122125903617489140_1631713894929811",
-      "at": 1797081406166
-    },
-    {
-      "id": "s_7136cee4",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "తిరుమల భక్తులకు అలర్ట్: డిసెంబర్ 19 నుంచి మార్చి దర్శన, ఆర్జిత సేవా టికెట్ల కోటా!",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/ttd-announces-march-2026-darshan-quota-schedule/1701/126226442",
-      "presetId": "post-004",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Eenadu",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1733805569204-41768c7d8c0f?fm=jpg&q=60 (3000x1877)"
-      ],
-      "facebookId": "1340993485760400_122125894317489140",
-      "instagramId": "18157113445550807",
-      "instagramCommentId": "17927661741223734",
-      "facebookCommentId": "122125894317489140_1673450654327000",
-      "at": 1797077821033
-    },
-    {
-      "id": "s_19f1156f",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "కరీంనగర్, జగిత్యాల జిల్లాల్లో నిపా హై అలర్ట్: 5 మరణాలు, 447 మంది హోం క్వారంటైన్",
-      "link": "https://telugu.abplive.com/telangana/karimnagar-jagtial-districts-nipah-virus-high-alert-5-deaths-reported-toddy-ban-sparks-protests-265556",
-      "presetId": "post-012",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: ABP Desam",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1582560475093-ba66accbc424?fm=jpg&q=60 (3000x4153)"
-      ],
-      "facebookId": "1340993485760400_122125886943489140",
-      "instagramId": "18076324118782245",
-      "at": 1797074194039
     }
   ],
   "failed": [

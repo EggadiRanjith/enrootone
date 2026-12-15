@@ -1,9 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_c14576b3": 1797052609889,
-    "s_45713d54": 1797056203079,
-    "s_7b04ea0c": 1797059817869,
     "s_d3cb68d3": 1797063398925,
     "s_6d88a85c": 1797063417225,
     "s_c31e8840": 1797067005726,
@@ -77,9 +74,32 @@
     "s_8b2bf1bc": 1797258702759,
     "s_d560e2b3": 1797263202146,
     "s_2d9126ea": 1797299181566,
-    "s_a62f2657": 1797309995575
+    "s_a62f2657": 1797309995575,
+    "s_7d3abda0": 1797320833552
   },
   "published": [
+    {
+      "id": "s_7d3abda0",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ మెట్రో స్వాధీనానికి లైన్ క్లియర్! రూ.13,600 కోట్ల డీల్, త్వరలో ఫేజ్-2",
+      "link": "https://www.sakshi.com/telugu-news/telangana/hyderabad-metro-first-phase-takeover-2988213",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Sakshi",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1AgiMtUdrgIBKdTaAt3uO4i-p6guY9q9_ (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122126485647489140",
+      "instagramId": "18201288055403432",
+      "instagramCommentId": "18116091344459058",
+      "facebookCommentId": "122126485647489140_1927598098399445",
+      "at": 1797320833552
+    },
     {
       "id": "s_a62f2657",
       "channelId": "ts-ap",
@@ -1246,69 +1266,6 @@
       "instagramCommentId": "18158080222544067",
       "facebookCommentId": "122125860585489140_4570261386572034",
       "at": 1797063398925
-    },
-    {
-      "id": "s_7b04ea0c",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణలో నిపా ముందస్తు అలర్ట్: ఆసిఫాబాద్ జిల్లాలో 151 మంది వలస కూలీలు క్వారంటైన్",
-      "link": "https://tv9telugu.com/telangana/nipah-virus-alert-in-adilabad-district-after-three-suspected-deaths-in-haryana-migrant-workers-quarantined-1978478.html",
-      "presetId": "post-012",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "OpenAI AI image FAILED (gpt-image-2.5-flare HTTP 400: Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID req_e4a6c2e2ac7545d2a0ca013c61cb2228.) — falling back to Excel/Stock",
-        "Gemini image OK: https://images.unsplash.com/photo-1674049405737-0df6ff767f8f?fm=jpg&q=60 (3000x2000)"
-      ],
-      "facebookId": "1340993485760400_122125851759489140",
-      "instagramId": "18150550021596591",
-      "at": 1797059817869
-    },
-    {
-      "id": "s_45713d54",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "విశాఖకు హైటెక్ సిటీ తరహా అద్భుతం: 12,864 ఎకరాల్లో 'బే టెక్ సిటీ' అధికారిక నోటిఫికేషన్!",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126226064",
-      "presetId": "post-005",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125845363489140",
-      "instagramId": "18145536202616282",
-      "instagramCommentId": "17893224921476708",
-      "facebookCommentId": "122125845363489140_1455356553323769",
-      "at": 1797056203079
-    },
-    {
-      "id": "s_c14576b3",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "నాగోల్ గేటెడ్ కమ్యూనిటీలో మైనర్ డ్రైవింగ్ ప్రమాదం: ఇద్దరు మహిళలు మృతి, ముగ్గురికి గాయాలు",
-      "link": "https://tv9telugu.com/telangana/minor-driving-car-runs-over-pedestrians-in-hyderabad-gated-community-two-women-killed-three-injured-1978439.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": true,
-      "mediaSource": "ai_openai",
-      "mediaCredit": "Visual: AI Editorial (gpt-image-2.5-flare)",
-      "mediaAudit": [
-        "OpenAI AI image OK (gpt-image-2.5-flare): 1024x1024"
-      ],
-      "facebookId": "1340993485760400_122125839711489140",
-      "instagramId": "18138045436683061",
-      "at": 1797052609889
     }
   ],
   "failed": [

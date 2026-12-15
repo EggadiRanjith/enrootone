@@ -1,13 +1,36 @@
 {
-  "lastSheetRow": 6,
+  "lastSheetRow": 8,
   "seen": {
     "s_a4f3575f": 1797255554775,
     "s_10e7be48": 1797258731239,
     "s_85b59592": 1797263231296,
     "s_67498f81": 1797299215030,
-    "s_2db7443a": 1797310023718
+    "s_2db7443a": 1797310023718,
+    "s_363eac13": 1797320862516
   },
   "published": [
+    {
+      "id": "s_363eac13",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "UP CM Kamal Yojana Opens Today: ₹20,000 Grant & ₹10L Interest-Free Loan for Women",
+      "link": "https://indianexpress.com/article/india/yogi-adityanath-launches-cm-kamal-yojana-for-women-entrepreneurs-how-to-apply-online-documents-required-procedure-timeline-features-11005512/",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Indian Express",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1lUeRJRGU-Msrlj7_MKKtSe8XY9M_plnI (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122141182011455582",
+      "instagramId": "18448754413196900",
+      "instagramCommentId": "18152071042576445",
+      "facebookCommentId": "122141182011455582_1852638089114211",
+      "at": 1797320862516
+    },
     {
       "id": "s_2db7443a",
       "channelId": "india",

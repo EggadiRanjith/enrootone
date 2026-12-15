@@ -21,9 +21,34 @@
     "s_2d9126ea": 1797263894341,
     "s_98238e77": 1797310728116,
     "s_d8e2179d": 1797321447822,
-    "s_cdfacfd7": 1797332274739
+    "s_cdfacfd7": 1797332274739,
+    "s_41a2172a": 1797332685298
   },
   "published": [
+    {
+      "id": "s_41a2172a",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "స్వర్ణాంధ్ర సదస్సులో ఊహించని సీన్: వేదికపైకి దూసుకొచ్చి పవన్‌ను ఎత్తుకున్న అభిమాని!",
+      "link": "sheet://row-121",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (4103 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797260608/enrootone/"
+      ],
+      "youtubeId": "byIFUzT5IV0",
+      "youtubeUrl": "https://youtube.com/shorts/byIFUzT5IV0",
+      "facebookId": "1796172194802802",
+      "instagramId": "17998689137848261",
+      "instagramCommentId": "18084892955722716",
+      "facebookCommentId": "1796172194802802_2253288942200669",
+      "at": 1797332685298
+    },
     {
       "id": "s_cdfacfd7",
       "channelId": "ts-ap",

@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 11,
+  "lastSheetRow": 12,
   "seen": {
     "s_a4f3575f": 1797255554775,
     "s_10e7be48": 1797258731239,
@@ -10,9 +10,32 @@
     "s_5c1b029f": 1797331637069,
     "s_f897175": 1797332502536,
     "s_c5d12297": 1797342439892,
-    "s_20f87a9c": 1797385627230
+    "s_20f87a9c": 1797385627230,
+    "s_d6d13421": 1797396462123
   },
   "published": [
+    {
+      "id": "s_d6d13421",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Maruti Suzuki Cars to Cost Up to ₹30,000 More From Jan 2027 in 5th Hike in 8 Months",
+      "link": "https://www.livemint.com/companies/maruti-suzuki-cars-to-get-costlier-fifth-price-hike-in-8-months-select-models-to-cost-up-to-30-000-more-from-jan-2027-11797341421550.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1a0UGdOeWKDUK9w1XheimzsFODKQPyS4w (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122141355099455582",
+      "instagramId": "18145741858618619",
+      "instagramCommentId": "18159345226532851",
+      "facebookCommentId": "122141355099455582_1887384259248797",
+      "at": 1797396462123
+    },
     {
       "id": "s_20f87a9c",
       "channelId": "india",

@@ -1,9 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_f50851af": 1797171401790,
-    "s_989803d3": 1797171440922,
-    "s_a081cdd9": 1797174994669,
     "s_8697e1a6": 1797178598152,
     "s_7ef3e7f0": 1797182198394,
     "s_df58008e": 1797189389498,
@@ -42,9 +39,32 @@
     "s_f99e827c": 1797407175750,
     "s_22f5edc7": 1797407179792,
     "s_dbb5e3c2": 1797418016204,
-    "s_f2a85bd2": 1797428815708
+    "s_f2a85bd2": 1797428815708,
+    "s_cb5fa565": 1797436010280
   },
   "published": [
+    {
+      "id": "s_cb5fa565",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తిరుమల వైకుంఠ ద్వార దర్శనం: 10 రోజుల్లో 92% సమయం సామాన్య భక్తులకే!",
+      "link": "https://tv9telugu.com/andhra-pradesh/tirumala-vaikunta-dwara-darshan-2026-ttd-makes-massive-arrangements-92-time-reserved-for-common-devotees-1981450.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1CKKZ6KIS4vTa73_--oe-GcL0CJw9kfuV (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122126760681489140",
+      "instagramId": "17963746839015907",
+      "instagramCommentId": "18035751182880443",
+      "facebookCommentId": "122126760681489140_2238428413701245",
+      "at": 1797436010280
+    },
     {
       "id": "s_f2a85bd2",
       "channelId": "ts-ap",
@@ -713,72 +733,6 @@
       "instagramCommentId": "18018970556999891",
       "facebookCommentId": "122126123163489140_1505503721503836",
       "at": 1797178598152
-    },
-    {
-      "id": "s_a081cdd9",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్ పటాన్‌చెరులో 18 వేల గళాలతో 1.08 కోట్ల అయ్యప్ప నామస్మరణ: వండర్ బుక్ రికార్డు!",
-      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126226898",
-      "presetId": "post-009",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Eenadu",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1760973178154-f0d2f4b50816?fm=jpg&q=60 (3000x2000)"
-      ],
-      "facebookId": "1340993485760400_122126111583489140",
-      "instagramId": "18072322589795625",
-      "instagramCommentId": "18137489366491120",
-      "facebookCommentId": "122126111583489140_1838498130605667",
-      "at": 1797174994669
-    },
-    {
-      "id": "s_989803d3",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "మంచిర్యాలలో బర్త్‌డే కేక్‌లో టాబ్లెట్లు! మహిళకు అస్వస్థత.. తనిఖీల అనంతరం బేకరీ సీజ్!",
-      "link": "https://tv9telugu.com/telangana/tablets-found-inside-birthday-cake-in-mancherial-woman-hospitalized-bakery-seized-1979647.html",
-      "presetId": "post-003",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1796623617679-971cf70bc851?fm=jpg&q=60 (3000x2003)"
-      ],
-      "facebookId": "1340993485760400_122126103381489140",
-      "instagramId": "18664176421016661",
-      "instagramCommentId": "18200185702392571",
-      "facebookCommentId": "122126103381489140_3850898311729621",
-      "at": 1797171440922
-    },
-    {
-      "id": "s_f50851af",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "విశాఖలో విరాట్ కోహ్లీ చరిత్ర! 1,000 అంతర్జాతీయ పరుగులు చేసిన తొలి బ్యాటర్‌గా రికార్డు!",
-      "link": "https://tv9telugu.com/sports/cricket-news/virat-kohli-creates-history-in-vizag-becomes-first-batter-to-score-1000-international-runs-at-the-venue-1979445.html",
-      "presetId": "post-002",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1750716413756-b66624b64ce4?fm=jpg&q=60 (3000x1889)"
-      ],
-      "facebookId": "1340993485760400_122126102655489140",
-      "instagramId": "17891523024690900",
-      "instagramCommentId": "18122760346768793",
-      "facebookCommentId": "122126102655489140_1201866996128907",
-      "at": 1797171401790
     }
   ],
   "failed": [

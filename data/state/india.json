@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 15,
+  "lastSheetRow": 16,
   "seen": {
     "s_a4f3575f": 1797255554775,
     "s_10e7be48": 1797258731239,
@@ -14,9 +14,32 @@
     "s_d6d13421": 1797396462123,
     "s_c451806d": 1797403778224,
     "s_cfe64d0c": 1797407206704,
-    "s_30abaea7": 1797418045107
+    "s_30abaea7": 1797418045107,
+    "s_52473998": 1797428846877
   },
   "published": [
+    {
+      "id": "s_52473998",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Pathirana Hits Record ₹28 Crore as IPL 2027 Auction Sees ₹223.20 Crore Splurge",
+      "link": "https://sports.ndtv.com/ipl-2027/ipl-auction-2027-live-updates-today-sold-unsold-players-list-most-expensive-player-csk-rcb-mi-kkr-team-wise-purse-price-live-12470224",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: NDTV Sports",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1ufN1w8sGSdIbG6D3HOJ6FuQ2W6-5NnWm (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122141424897455582",
+      "instagramId": "18092691749302887",
+      "instagramCommentId": "17995259817090490",
+      "facebookCommentId": "122141424897455582_1760235349048218",
+      "at": 1797428846877
+    },
     {
       "id": "s_30abaea7",
       "channelId": "india",

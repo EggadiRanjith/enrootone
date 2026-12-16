@@ -1,10 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_3617630": 1797160593111,
-    "s_8c27eca0": 1797160611359,
-    "s_faed5ab3": 1797167797196,
-    "s_87cf6cf3": 1797167816055,
     "s_f50851af": 1797171401790,
     "s_989803d3": 1797171440922,
     "s_a081cdd9": 1797174994669,
@@ -45,9 +41,32 @@
     "s_ff893f85": 1797407173420,
     "s_f99e827c": 1797407175750,
     "s_22f5edc7": 1797407179792,
-    "s_dbb5e3c2": 1797418016204
+    "s_dbb5e3c2": 1797418016204,
+    "s_f2a85bd2": 1797428815708
   },
   "published": [
+    {
+      "id": "s_f2a85bd2",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ ఆటో, క్యాబ్ డ్రైవర్లకు రూ.15 వేల సాయం: రేపటి నుంచే దరఖాస్తులు!",
+      "link": "https://tv9telugu.com/andhra-pradesh/ap-auto-driver-sevalo-scheme-2026-27-application-dates-and-full-schedule-1981718.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1GzmXm1gN2SVzmGUADsiHw5n3aHqFjSWp (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122126736165489140",
+      "instagramId": "17881271892678761",
+      "instagramCommentId": "17918212215489894",
+      "facebookCommentId": "122126736165489140_2137994333503086",
+      "at": 1797428815708
+    },
     {
       "id": "s_dbb5e3c2",
       "channelId": "ts-ap",
@@ -760,48 +779,6 @@
       "instagramCommentId": "18122760346768793",
       "facebookCommentId": "122126102655489140_1201866996128907",
       "at": 1797171401790
-    },
-    {
-      "id": "s_faed5ab3",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "గన్నవరం రూ.612 కోట్ల కొత్త టెర్మినల్ 90% పూర్తి: ఏడాదికి 30 లక్షల ప్రయాణికుల సామర్థ్యం!",
-      "link": "https://tv9telugu.com/andhra-pradesh/vijayawada-airport-new-terminal-nears-completion-at-rs-612-crore-pm-modi-likely-to-inaugurate-soon-1979464.html",
-      "presetId": "post-011",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1786581803813-56e8f395fca1?fm=jpg&q=60 (3000x1990)"
-      ],
-      "facebookId": "1340993485760400_122126094183489140",
-      "instagramId": "18103394123538463",
-      "instagramCommentId": "18101163524111346",
-      "facebookCommentId": "122126094183489140_1526869042644342",
-      "at": 1797167797196
-    },
-    {
-      "id": "s_3617630",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్ మల్లేపల్లిలో ఆరో అంతస్తు నుంచి పడిన లిఫ్ట్: ఆరుగురు కుటుంబ సభ్యులకు గాయాలు",
-      "link": "https://telugu.abplive.com/telangana/hyderabad/members-of-a-family-injured-as-apartment-lift-plummets-from-sixth-floor-in-mallepally-hyderabad-265615",
-      "presetId": "post-007",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: ABP Desam",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1680824126403-17a49819940e?fm=jpg&q=60 (3000x4500)"
-      ],
-      "facebookId": "1340993485760400_122126077413489140",
-      "instagramId": "18213869917372163",
-      "at": 1797160593111
     }
   ],
   "failed": [

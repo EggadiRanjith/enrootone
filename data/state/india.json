@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 10,
+  "lastSheetRow": 11,
   "seen": {
     "s_a4f3575f": 1797255554775,
     "s_10e7be48": 1797258731239,
@@ -9,9 +9,32 @@
     "s_363eac13": 1797320862516,
     "s_5c1b029f": 1797331637069,
     "s_f897175": 1797332502536,
-    "s_c5d12297": 1797342439892
+    "s_c5d12297": 1797342439892,
+    "s_20f87a9c": 1797385627230
   },
   "published": [
+    {
+      "id": "s_20f87a9c",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "UIDAI Orders Post-Quantum Security Upgrade for Aadhaar by Jan 15; No User Action Needed",
+      "link": "https://www.livemint.com/money/uidai-moves-to-shield-aadhaar-authentication-from-future-quantum-cyberattacks-sets-jan-15-deadline-what-did-it-say-11797330160868.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1iqsa0fhcFskYbtyzzDFk9q0wqmiRYRqG (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122141332389455582",
+      "instagramId": "17962651947276029",
+      "instagramCommentId": "18112476335643801",
+      "facebookCommentId": "122141332389455582_1974209503956750",
+      "at": 1797385627230
+    },
     {
       "id": "s_c5d12297",
       "channelId": "india",

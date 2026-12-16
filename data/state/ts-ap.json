@@ -1,8 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_8697e1a6": 1797178598152,
-    "s_7ef3e7f0": 1797182198394,
     "s_df58008e": 1797189389498,
     "s_87fe02d2": 1797189428960,
     "s_9a1ff730": 1797192999418,
@@ -40,9 +38,32 @@
     "s_22f5edc7": 1797407179792,
     "s_dbb5e3c2": 1797418016204,
     "s_f2a85bd2": 1797428815708,
-    "s_cb5fa565": 1797436010280
+    "s_cb5fa565": 1797436010280,
+    "s_eb7d39af": 1797445529658
   },
   "published": [
+    {
+      "id": "s_eb7d39af",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "డిసెంబర్ 21 నుంచి తెలంగాణ అసెంబ్లీ, మండలి సమావేశాలు: గవర్నర్ అధికారిక నోటిఫికేషన్!",
+      "link": "https://tv9telugu.com/telangana/telangana-assembly-sessions-to-begin-on-december-21-2026-legislative-council-also-to-meet-1981930.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1u4_H9-q5mWYMY62amy3U2yX6HXFcFmx9 (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122126786409489140",
+      "instagramId": "18235684741331773",
+      "instagramCommentId": "17933552856180915",
+      "facebookCommentId": "122126786409489140_1216629410700709",
+      "at": 1797445529658
+    },
     {
       "id": "s_cb5fa565",
       "channelId": "ts-ap",
@@ -689,50 +710,6 @@
       "instagramCommentId": "18134223679901070",
       "facebookCommentId": "122126211723489140_1168531342561005",
       "at": 1797189389498
-    },
-    {
-      "id": "s_7ef3e7f0",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణలో 7 రోజుల పాటు దట్టమైన పొగమంచు! ఉదయం 5–8 గంటల మధ్య హైదరాబాద్ శివార్లలో అలర్ట్!",
-      "link": "https://tv9telugu.com/andhra-pradesh/ap-telangana-weather-forecast-imd-warns-of-cold-wave-and-fog-intensity-1979670.html",
-      "presetId": "post-012",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1513282168129-97aac1a90027?fm=jpg&q=60 (3000x2000)"
-      ],
-      "facebookId": "1340993485760400_122126145099489140",
-      "instagramId": "18119320283591736",
-      "instagramCommentId": "18001780647102237",
-      "facebookCommentId": "122126145099489140_1147010811278499",
-      "at": 1797182198394
-    },
-    {
-      "id": "s_8697e1a6",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "అమరావతికి రయ్‌మనే ప్రయాణం! రూ.915.75 కోట్లతో నర్సరావుపేట–గుంటూరు 4-లేన్ హైవే టెండర్లు!",
-      "link": "https://tv9telugu.com/andhra-pradesh/nhai-invites-tenders-for-915-crore-nh-544d-expansion-in-andhra-pradesh-1979678.html",
-      "presetId": "post-005",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1708067040722-acc6f53b6e72?fm=jpg&q=60 (3000x2020)"
-      ],
-      "facebookId": "1340993485760400_122126123163489140",
-      "instagramId": "18113506007274094",
-      "instagramCommentId": "18018970556999891",
-      "facebookCommentId": "122126123163489140_1505503721503836",
-      "at": 1797178598152
     }
   ],
   "failed": [

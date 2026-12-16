@@ -1,10 +1,6 @@
 {
   "lastSheetRow": 136,
   "seen": {
-    "s_64084121": 1797100120624,
-    "s_ca9ed788": 1797103787114,
-    "s_f829133d": 1797107364570,
-    "s_2f4c44bb": 1797111092290,
     "s_91d001fe": 1797136234018,
     "s_4a9cdb56": 1797143252025,
     "s_5d2f9afb": 1797146867371,
@@ -19,9 +15,32 @@
     "s_d8e2179d": 1797321447822,
     "s_cdfacfd7": 1797332274739,
     "s_41a2172a": 1797332685298,
-    "s_f99e827c": 1797350289298
+    "s_f99e827c": 1797350289298,
+    "s_ff893f85": 1797386275066
   },
   "published": [
+    {
+      "id": "s_ff893f85",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "గోవా ఎయిర్‌పోర్టులో మెరుపు వేగంతో స్పందించిన సీఐఎస్ఎఫ్ జవాన్: ప్రయాణికుడి ప్రాణం సేఫ్!",
+      "link": "sheet://row-125",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (1912 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797313332/enrootone/"
+      ],
+      "youtubeId": "6Y0TjtsEjhY",
+      "youtubeUrl": "https://youtube.com/shorts/6Y0TjtsEjhY",
+      "facebookId": "2083766498999906",
+      "instagramId": "18121460981040979",
+      "at": 1797386275066
+    },
     {
       "id": "s_f99e827c",
       "channelId": "ts-ap",
@@ -376,98 +395,6 @@
       "instagramCommentId": "18122604883967602",
       "facebookCommentId": "1692753009257794_985611474372632",
       "at": 1797136234018
-    },
-    {
-      "id": "s_2f4c44bb",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "మురుగునీటి పైపుల తవ్వకాల్లో ప్రమాదం: గుంత గోడ కూలి మట్టిలో కూరుకుపోయిన కార్మికుడు",
-      "link": "sheet://row-128",
-      "presetId": "post-010",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (20465 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797095951/enrootone/"
-      ],
-      "youtubeId": "qaehnVWC4zY",
-      "youtubeUrl": "https://youtube.com/shorts/qaehnVWC4zY",
-      "facebookId": "1886963865773339",
-      "instagramId": "18002357741831041",
-      "at": 1797111092290
-    },
-    {
-      "id": "s_f829133d",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "గువాహటి జలుక్‌బారిలో అడవి గేదె దాడి: మహిళ మృతి, నలుగురికి గాయాలు",
-      "link": "sheet://row-126",
-      "presetId": "post-013",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (46602 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797095899/enrootone/"
-      ],
-      "youtubeId": "euefsQYAC_8",
-      "youtubeUrl": "https://youtube.com/shorts/euefsQYAC_8",
-      "facebookId": "1543798500947315",
-      "instagramId": "18476608603184384",
-      "at": 1797107364570
-    },
-    {
-      "id": "s_ca9ed788",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "మధుర బాంకే బిహారీ ఆలయంలో రాహుల్ గాంధీ ప్రత్యేక పూజలు: యూపీలో కాంగ్రెస్ కొత్త వ్యూహం!",
-      "link": "sheet://row-124",
-      "presetId": "post-009",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (11393 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797095839/enrootone/"
-      ],
-      "youtubeId": "zlrDDWp2fx0",
-      "youtubeUrl": "https://youtube.com/shorts/zlrDDWp2fx0",
-      "facebookId": "2454731425065180",
-      "instagramId": "18111706520574385",
-      "instagramCommentId": "18177974116456796",
-      "facebookCommentId": "2454731425065180_2036982884353157",
-      "at": 1797103787114
-    },
-    {
-      "id": "s_64084121",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "కుప్పం ప్రజావేదికలో సందడి: సీఎం చంద్రబాబుతో ఫొటోల కోసం జెన్‌ జీ, చిన్నారుల క్యూ!",
-      "link": "sheet://row-122",
-      "presetId": "post-009",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (16441 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797095767/enrootone/"
-      ],
-      "youtubeId": "jryvau6ZpYg",
-      "youtubeUrl": "https://youtube.com/shorts/jryvau6ZpYg",
-      "facebookId": "1048161851654371",
-      "instagramId": "18035982125859891",
-      "instagramCommentId": "18204374989382939",
-      "facebookCommentId": "1048161851654371_1835600321028675",
-      "at": 1797100120624
     }
   ],
   "failed": [

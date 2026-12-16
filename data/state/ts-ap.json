@@ -1,10 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_34581e9a": 1797145166236,
-    "s_ef1db3df": 1797145205018,
-    "s_5d2f9afb": 1797145224163,
-    "s_b844bd68": 1797145226794,
     "s_36827322": 1797153418206,
     "s_89278bd1": 1797153453361,
     "s_7d74548d": 1797153470450,
@@ -51,7 +47,10 @@
     "s_f1edbb51": 1797349622222,
     "s_97c98779": 1797385602490,
     "s_8f1f4532": 1797396430495,
-    "s_d7f880cd": 1797403744485
+    "s_d7f880cd": 1797403744485,
+    "s_ff893f85": 1797407173420,
+    "s_f99e827c": 1797407175750,
+    "s_22f5edc7": 1797407179792
   },
   "published": [
     {
@@ -850,50 +849,6 @@
       "instagramCommentId": "18136488082703746",
       "facebookCommentId": "122126062539489140_1470176745278458",
       "at": 1797153418206
-    },
-    {
-      "id": "s_ef1db3df",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "టోల్‌ప్లాజా వద్ద ఆగకుండానే దూసుకెళ్లొచ్చు! ఫిబ్రవరి నుంచి ఏపీలో 3 చోట్ల కొత్త విధానం!",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/vehicles-pass-through-3-toll-plazas-in-ap-without-stopping/1799/126226770",
-      "presetId": "post-004",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Eenadu",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1796479523133-d74e5c32db6a?fm=jpg&q=60 (3000x4000)"
-      ],
-      "facebookId": "1340993485760400_122126045601489140",
-      "instagramId": "17930202555201722",
-      "instagramCommentId": "18123771587009884",
-      "facebookCommentId": "122126045601489140_1244181584618659",
-      "at": 1797145205018
-    },
-    {
-      "id": "s_34581e9a",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణ స్పెషల్ టెట్-2లో టీచర్ల సత్తా: 86.25% ఉత్తీర్ణత.. మిగిలిన వారికి మరో 2 ఛాన్సులు!",
-      "link": "https://tv9telugu.com/career-jobs/telangana-special-tet-2-results-2026-released-86-25-percent-teachers-qualify-1979174.html",
-      "presetId": "post-016",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1509062522246-3755977927d7?fm=jpg&q=60 (3000x1867)"
-      ],
-      "facebookId": "1340993485760400_122126045175489140",
-      "instagramId": "18102305984453916",
-      "instagramCommentId": "17958936183341386",
-      "facebookCommentId": "122126045175489140_1121553300912213",
-      "at": 1797145166236
     }
   ],
   "failed": [

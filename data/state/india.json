@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 13,
+  "lastSheetRow": 14,
   "seen": {
     "s_a4f3575f": 1797255554775,
     "s_10e7be48": 1797258731239,
@@ -12,9 +12,32 @@
     "s_c5d12297": 1797342439892,
     "s_20f87a9c": 1797385627230,
     "s_d6d13421": 1797396462123,
-    "s_c451806d": 1797403778224
+    "s_c451806d": 1797403778224,
+    "s_cfe64d0c": 1797407206704
   },
   "published": [
+    {
+      "id": "s_cfe64d0c",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Infosys Raises Mandatory Office Stay From 3.5 to 6 Hours a Day Starting Jan 1",
+      "link": "https://timesofindia.indiatimes.com/business/india-business/infosys-tightens-hybrid-work-norms-raises-daily-office-hours-to-six/articleshow/136769013.cms",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Times of India",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1VviEXvOuiw91epVGsG2_QFvNkFEPX2JY (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122141375949455582",
+      "instagramId": "18029892023930496",
+      "instagramCommentId": "18225627862351742",
+      "facebookCommentId": "122141375949455582_993148253589142",
+      "at": 1797407206704
+    },
     {
       "id": "s_c451806d",
       "channelId": "india",

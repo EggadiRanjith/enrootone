@@ -1,10 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_91bde4f0": 1797139002619,
-    "s_91d001fe": 1797139020776,
-    "s_c89fa9b": 1797142601106,
-    "s_4a9cdb56": 1797142619161,
     "s_34581e9a": 1797145166236,
     "s_ef1db3df": 1797145205018,
     "s_5d2f9afb": 1797145224163,
@@ -54,9 +50,32 @@
     "s_41a2172a": 1797342404396,
     "s_f1edbb51": 1797349622222,
     "s_97c98779": 1797385602490,
-    "s_8f1f4532": 1797396430495
+    "s_8f1f4532": 1797396430495,
+    "s_d7f880cd": 1797403744485
   },
   "published": [
+    {
+      "id": "s_d7f880cd",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "నల్లగొండకు జాతీయ జల పురస్కారం: 1.29 లక్షల పనులతో రూ.కోటి అవార్డు కైవసం!",
+      "link": "https://tv9telugu.com/telangana/nalgonda-wins-national-water-award-again-indias-model-for-water-conservation-1981396.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1lbb8ceQ-suAAoWx45QHN5UVZ5mieDalV (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122126666841489140",
+      "instagramId": "17980820613196360",
+      "instagramCommentId": "18092258972307945",
+      "facebookCommentId": "122126666841489140_1901241601232425",
+      "at": 1797403744485
+    },
     {
       "id": "s_8f1f4532",
       "channelId": "ts-ap",
@@ -875,50 +894,6 @@
       "instagramCommentId": "17958936183341386",
       "facebookCommentId": "122126045175489140_1121553300912213",
       "at": 1797145166236
-    },
-    {
-      "id": "s_c89fa9b",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "ఎల్‌ఆర్‌ఎస్ దరఖాస్తుదారులకు గుడ్ న్యూస్: 25.44 లక్షల ప్లాట్లపై సీఎం రేవంత్ కీలక ఆదేశం!",
-      "link": "https://www.eenadu.net/telugu-news/telangana/cm-revanth-reddy-reviewed-urban-infrastructure-projects/1899/126226838",
-      "presetId": "post-012",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Eenadu",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1770174080754-daf63fed21be?fm=jpg&q=60 (3000x1889)"
-      ],
-      "facebookId": "1340993485760400_122126041017489140",
-      "instagramId": "18653900386017596",
-      "instagramCommentId": "18087425156542423",
-      "facebookCommentId": "122126041017489140_1902217837799790",
-      "at": 1797142601106
-    },
-    {
-      "id": "s_91bde4f0",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "APPSC గ్రూప్-2 దరఖాస్తు గడువు పొడిగింపు: 720 పోస్టులకు డిసెంబర్ 21 వరకు చివరి ఛాన్స్",
-      "link": "https://tv9telugu.com/career-jobs/appsc-group-2-recruitment-2026-application-deadline-extended-till-december-21-1979177.html",
-      "presetId": "post-010",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1763991345257-a1f4313be3dc?fm=jpg&q=60 (3000x4500)"
-      ],
-      "facebookId": "1340993485760400_122126033253489140",
-      "instagramId": "18133440472857810",
-      "instagramCommentId": "17856648036697330",
-      "facebookCommentId": "122126033253489140_1185299367304330",
-      "at": 1797139002619
     }
   ],
   "failed": [

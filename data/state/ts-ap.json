@@ -1,12 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_36827322": 1797153418206,
-    "s_89278bd1": 1797153453361,
-    "s_7d74548d": 1797153470450,
-    "s_b024a698": 1797153472370,
-    "s_e15a424b": 1797156991771,
-    "s_1431a635": 1797157009371,
     "s_3617630": 1797160593111,
     "s_8c27eca0": 1797160611359,
     "s_faed5ab3": 1797167797196,
@@ -50,9 +44,32 @@
     "s_d7f880cd": 1797403744485,
     "s_ff893f85": 1797407173420,
     "s_f99e827c": 1797407175750,
-    "s_22f5edc7": 1797407179792
+    "s_22f5edc7": 1797407179792,
+    "s_dbb5e3c2": 1797418016204
   },
   "published": [
+    {
+      "id": "s_dbb5e3c2",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ మెట్రోలో L&T శకం ముగిసింది! రూ.15 వేల కోట్ల డీల్‌తో సర్కార్ చేతికి పగ్గాలు!",
+      "link": "https://tv9telugu.com/telangana/lt-exits-hyderabad-metro-telangana-government-takes-full-ownership-of-metro-rail-1981715.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1gji-ihLdJEPeJzpQO9SJkPwfP_CObguQ (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122126706303489140",
+      "instagramId": "18224014966361080",
+      "instagramCommentId": "17895728331619983",
+      "facebookCommentId": "122126706303489140_1164127629929768",
+      "at": 1797418016204
+    },
     {
       "id": "s_d7f880cd",
       "channelId": "ts-ap",
@@ -785,70 +802,6 @@
       "facebookId": "1340993485760400_122126077413489140",
       "instagramId": "18213869917372163",
       "at": 1797160593111
-    },
-    {
-      "id": "s_e15a424b",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "మంగళగిరి పేదలకు 5,600 జీ+15 టిడ్కో ఇళ్లు: రూ.1,390 కోట్లతో పీపీపీ ప్రాజెక్టు!",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126226836",
-      "presetId": "post-015",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Eenadu",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1763656062973-22111c6bbe2d?fm=jpg&q=60 (3000x3995)"
-      ],
-      "facebookId": "1340993485760400_122126069685489140",
-      "instagramId": "18133305302476452",
-      "instagramCommentId": "17869563969692310",
-      "facebookCommentId": "122126069685489140_2090211544948413",
-      "at": 1797156991771
-    },
-    {
-      "id": "s_89278bd1",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "పల్నాడులో గ్రామానికి కిలోమీటర్ దూరంలో పెద్దపులి సంచారం: అటవీశాఖ హై అలర్ట్",
-      "link": "https://tv9telugu.com/andhra-pradesh/explorer-tiger-returns-near-habitations-in-palnadu-ap-forest-officials-issue-alert-1979208.html",
-      "presetId": "post-004",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1730014392621-10de7b9bc20f?fm=jpg&q=60 (3000x4500)"
-      ],
-      "facebookId": "1340993485760400_122126062839489140",
-      "instagramId": "18134853418843939",
-      "at": 1797153453361
-    },
-    {
-      "id": "s_36827322",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణ వెటర్నరీ వర్సిటీలో 117 ఫ్యాకల్టీ ఉద్యోగాలు: జనవరి 13 వరకు దరఖాస్తు ఛాన్స్!",
-      "link": "https://tv9telugu.com/career-jobs/pvnrtvu-recruitment-2026-notification-released-for-117-faculty-posts-1979151.html",
-      "presetId": "post-015",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1771325650578-c582b223f959?fm=jpg&q=60 (3000x1997)"
-      ],
-      "facebookId": "1340993485760400_122126062539489140",
-      "instagramId": "18110160164528671",
-      "instagramCommentId": "18136488082703746",
-      "facebookCommentId": "122126062539489140_1470176745278458",
-      "at": 1797153418206
     }
   ],
   "failed": [

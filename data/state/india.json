@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 14,
+  "lastSheetRow": 15,
   "seen": {
     "s_a4f3575f": 1797255554775,
     "s_10e7be48": 1797258731239,
@@ -13,9 +13,32 @@
     "s_20f87a9c": 1797385627230,
     "s_d6d13421": 1797396462123,
     "s_c451806d": 1797403778224,
-    "s_cfe64d0c": 1797407206704
+    "s_cfe64d0c": 1797407206704,
+    "s_30abaea7": 1797418045107
   },
   "published": [
+    {
+      "id": "s_30abaea7",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Delhi Hikes Residential Circle Rates Up to 20% After 12 Years; Offices Get Relief",
+      "link": "https://indianexpress.com/article/delhi/delhi-circle-rates-hike-commercial-industrial-rates-cut-explained-11007603/",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Indian Express",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1qnNwOZ3OxJpNeUpOEGqrQkcalyHuq9xM (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122141400261455582",
+      "instagramId": "18158015044534432",
+      "instagramCommentId": "17988112893130496",
+      "facebookCommentId": "122141400261455582_4690682104507359",
+      "at": 1797418045107
+    },
     {
       "id": "s_cfe64d0c",
       "channelId": "india",

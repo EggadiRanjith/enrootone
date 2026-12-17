@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 29,
+  "lastSheetRow": 31,
   "seen": {
     "s_67498f81": 1797299215030,
     "s_2db7443a": 1797310023718,
@@ -23,9 +23,32 @@
     "s_fc7dbc36": 1797526019738,
     "s_a4f3575f": 1797526049450,
     "s_a2fb81a6": 1797534500596,
-    "s_85b59592": 1797535163239
+    "s_85b59592": 1797535163239,
+    "s_deb5e845": 1797536794300
   },
   "published": [
+    {
+      "id": "s_deb5e845",
+      "channelId": "india",
+      "regionHint": "andhra-pradesh",
+      "title": "Indian Navy to Commission Built-in-India Amini & DSC A22 at Visakhapatnam Today",
+      "link": "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2351051",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Press Information Bureau (PIB)",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1_kEFwzvX02JxmUz_BdPOHFMXly062eOq (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142485871455582",
+      "instagramId": "18608174725068745",
+      "instagramCommentId": "18029021255955812",
+      "facebookCommentId": "122142485871455582_4632203420429804",
+      "at": 1797536794300
+    },
     {
       "id": "s_85b59592",
       "channelId": "india",

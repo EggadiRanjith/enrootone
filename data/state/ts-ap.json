@@ -30,9 +30,32 @@
     "s_f1ecd5b0": 1797520646336,
     "s_eeb3b7b": 1797526011034,
     "s_cff517b3": 1797534474728,
-    "s_e2267d7f": 1797535120757
+    "s_e2267d7f": 1797535120757,
+    "s_281ffdd": 1797536758839
   },
   "published": [
+    {
+      "id": "s_281ffdd",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణ 10వ తరగతి విద్యార్థులకు గుడ్ న్యూస్! 2027 ఎస్ఎస్‌సీ సర్టిఫికెట్లపై కలర్ ఫొటోలు!",
+      "link": "https://tv9telugu.com/career-jobs/telangana-ssc-certificates-to-get-a-makeover-colour-photos-from-2027-1982321.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1uV79J2bZ0S7o0S0vITCSXqGciLvoUzaS (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127015237489140",
+      "instagramId": "17914026435597869",
+      "instagramCommentId": "18103469585535530",
+      "facebookCommentId": "122127015237489140_4730502243882775",
+      "at": 1797536758839
+    },
     {
       "id": "s_e2267d7f",
       "channelId": "ts-ap",

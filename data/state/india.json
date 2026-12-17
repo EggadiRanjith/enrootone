@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 31,
+  "lastSheetRow": 33,
   "seen": {
     "s_67498f81": 1797299215030,
     "s_2db7443a": 1797310023718,
@@ -25,9 +25,32 @@
     "s_a2fb81a6": 1797534500596,
     "s_85b59592": 1797535163239,
     "s_deb5e845": 1797536794300,
-    "s_10e7be48": 1797540482066
+    "s_10e7be48": 1797540482066,
+    "s_e06a095b": 1797547639969
   },
   "published": [
+    {
+      "id": "s_e06a095b",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Uttarakhand Clears ₹20,000 Aid for 5.23 Lakh SHG Women & Hikes Staff Pay",
+      "link": "https://www.livemint.com/news/india/uttarakhand-cabinet-clears-20-000-aid-for-5-23-lakh-shg-women-hikes-pay-for-guest-teachers-cooks-11797515853899.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1OPQk3Wzj3vDfUC3nXDd5WehYhTsG0F5v (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142505803455582",
+      "instagramId": "18118798568054450",
+      "instagramCommentId": "18100334177253541",
+      "facebookCommentId": "122142505803455582_1159408330128756",
+      "at": 1797547639969
+    },
     {
       "id": "s_10e7be48",
       "channelId": "india",

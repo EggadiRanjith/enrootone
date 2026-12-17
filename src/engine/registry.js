@@ -11,10 +11,10 @@
     {
       "id": "post-001",
       "number": "001",
-      "name": "EnrootOne Color Cover + White Slides",
-      "useFor": "Single unified newsroom carousel with photo-adaptive colored Slide 1 and crisp white continuation slides",
+      "name": "EnrootOne Editorial Cover",
+      "useFor": "Three-category (BREAKING / TRENDING / EXCLUSIVE) magazine cover with white continuation slides",
       "posture": "full-photo-cover",
-      "postureLabel": "Photo fade into adaptive editorial color cover with pure white continuation slides",
+      "postureLabel": "Small brand mark, category masthead, crisp middle photo & bold headline above pure white slides",
       "variant": 0,
       "photoPalette": [
         "#0c1b30",

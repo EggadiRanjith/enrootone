@@ -507,6 +507,8 @@ export function sheetRowsToStories(rows = [], { sinceRow = 1, hasExactRowNumber 
       ? ''
       : decodeHtmlEntities(rawFirstCommentCell).replace(/https?:\/\/\S+/gi, '').replace(/\s+/g, ' ').trim().slice(0, 260);
 
+    const rawCategory = cleanSheetField(row.category || row.editorial_category || row.section || '');
+
     out.push({
       id: hashString((videoUrl ? `video::${videoUrl}::` : '') + (link || title)),
       title,
@@ -519,6 +521,7 @@ export function sheetRowsToStories(rows = [], { sinceRow = 1, hasExactRowNumber 
       secondaryImageUrl: rawImages[1] || '',
       imageCandidates: rawImages,
       videoUrl,
+      category: rawCategory,
       customCaption,
       customHashtags: rawHashtags,
       firstComment,

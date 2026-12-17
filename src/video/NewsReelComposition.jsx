@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { AbsoluteFill, Img, OffthreadVideo, continueRender, delayRender, interpolate, spring, useCurrentFrame, useVideoConfig } from 'remotion';
-import { fitCompactHook, resolveVideoShowcaseMode } from './layout_policy.mjs';
+import { AbsoluteFill, Img, OffthreadVideo, continueRender, delayRender, useCurrentFrame, useVideoConfig } from 'remotion';
+import '../engine/design_tokens.js';
+import { computeAdaptiveVideoMediaBox, fitCompactHook } from './layout_policy.mjs';
 
-const GOOGLE_FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Anek+Telugu:wght@600;700;800&family=Hind+Guntur:wght@400;500;600;700&family=Inter:wght@600;700;800&family=Mandali&family=Newsreader:wght@600;700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap';
+const GOOGLE_FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Inter:wght@400;500;600;700;800&family=Newsreader:wght@600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Oswald:wght@700&family=Playfair+Display:wght@700;800&display=swap';
 let fontsLoadPromise = null;
 
-function ensureTeluguFontsLoaded() {
+function ensureEditorialFontsLoaded() {
   if (typeof document === 'undefined') return Promise.resolve();
   if (!document.querySelector('link[data-enrootone-fonts="1"]')) {
     const link = document.createElement('link');
@@ -19,13 +20,14 @@ function ensureTeluguFontsLoaded() {
       if (document.fonts?.ready) await document.fonts.ready;
       if (document.fonts?.load) {
         await Promise.allSettled([
-          document.fonts.load('800 48px "Anek Telugu"'),
-          document.fonts.load('600 48px "Hind Guntur"'),
-          document.fonts.load('700 48px "Hind Guntur"'),
-          document.fonts.load('400 48px "Mandali"'),
-          document.fonts.load('700 48px "Inter"'),
-          document.fonts.load('700 48px "Newsreader"'),
-          document.fonts.load('600 48px "Noto Sans Telugu"')
+          document.fonts.load('900 120px "Bodoni Moda"'),
+          document.fonts.load('400 120px "Bebas Neue"'),
+          document.fonts.load('700 120px "Playfair Display"'),
+          document.fonts.load('700 48px "Oswald"'),
+          document.fonts.load('700 56px "Newsreader"'),
+          document.fonts.load('400 32px "Inter"'),
+          document.fonts.load('800 56px "Noto Sans Telugu"'),
+          document.fonts.load('400 32px "Noto Sans Telugu"')
         ]);
       }
     })();
@@ -33,102 +35,52 @@ function ensureTeluguFontsLoaded() {
   return fontsLoadPromise;
 }
 
-const SAFE_L = 80;
-const SAFE_R = 80;
-const CONTENT_W = 1080 - SAFE_L - SAFE_R; // 920px
+const SAFE_L = 68;
+const SAFE_R = 68;
+const CONTENT_W = 1080 - SAFE_L - SAFE_R; // 944px
+const TOP_SAFE = 138;
+const BOTTOM_SAFE = 258; // Clears Instagram Reels bottom caption & action bar cleanly
 
-function hexToRgba(hex, alpha) {
-  const clean = String(hex || '#b91c1c').replace('#', '');
-  const full = clean.length === 3
-    ? clean.split('').map(c => c + c).join('')
-    : clean.padEnd(6, '0').slice(0, 6);
-  const num = parseInt(full, 16) || 0;
-  return `rgba(${(num >> 16) & 255}, ${(num >> 8) & 255}, ${num & 255}, ${alpha})`;
-}
-
-// Emotion-aware palette system: keeps clean gallery readability while matching story emotion
-export function resolveEmotionPalette(text = '', fallbackStyle = {}) {
-  const src = String(text || '').toLowerCase();
-
-  if (/\b(?:accident|crash|dead|death|killed|murder|suicide|arrest|raid|court|verdict|bail|scam|fraud)\b|ప్రమాదం|మృతి|మరణ|హత్య|ఆత్మహత్య|అరెస్ట్|కోర్టు|తీర్పు|బెయిల్|విషాదం|నేరం/i.test(src)) {
-    return {
-      mood: 'SERIOUS',
-      badgeText: 'VERIFIED REPORT',
-      bg: '#f3f5f8',
-      surface: '#ffffff',
-      ink: '#0f172a',
+/**
+ * Preserved export mapped directly to the 3-category palette engine.
+ */
+export function resolveEmotionPalette(text = '', fallbackStyle = {}, opts = {}) {
+  const DESIGN = globalThis.ENROOTONE_DESIGN;
+  const cat = DESIGN?.classifyEditorialCategory
+    ? DESIGN.classifyEditorialCategory({
+      category: opts.category || fallbackStyle?.category || '',
+      kicker: opts.kicker || '',
+      headline: opts.headline || text,
+      summary: opts.summary || '',
+      body: text
+    })
+    : 'TRENDING';
+  const pal = DESIGN?.resolveCategoryPalette
+    ? DESIGN.resolveCategoryPalette(cat, opts.seed || text)
+    : {
+      id: 'trending-white',
+      category: 'TRENDING',
+      bg: '#ffffff',
+      surface: '#f5f8ff',
+      ink: '#071224',
+      mastheadColor: '#1d4ed8',
+      accent: '#1d4ed8',
       muted: '#475569',
-      accent: '#1e3a8a',
-      accentInk: '#ffffff',
-      line: '#d6dde8',
-      font: 'serif'
+      border: '#dbeafe',
+      dark: false
     };
-  }
-
-  if (/\b(?:alert|warning|heavy rain|monsoon|cyclone|flood|virus|nipah|outbreak|fire|curfew|breaking|traffic|outage)\b|హెచ్చరిక|అలర్ట్|భారీ వర్ష|తుఫాను|వరద|నిపా|అగ్ని|బంద్|అత్యవసర/i.test(src)) {
-    return {
-      mood: 'URGENT',
-      badgeText: 'BREAKING UPDATE',
-      bg: '#fffaf8',
-      surface: '#ffffff',
-      ink: '#18181b',
-      muted: '#52525b',
-      accent: '#dc2626',
-      accentInk: '#ffffff',
-      line: '#f0dada',
-      font: 'sans'
-    };
-  }
-
-  if (/\b(?:scheme|welfare|mahalakshmi|job|recruitment|dsc|tgpsc|appsc|scholarship|inaugurat|launch|startup|innovation|metro|good news|bonus|farmer|paddy)\b|పథకం|మహాలక్ష్మి|ఉద్యోగాలు|నోటిఫికేషన్|గుడ్‌న్యూస్|శుభవార్త|ఆవిష్కరణ|మెట్రో|రైతు|బోనస్|పెట్టుబడులు/i.test(src)) {
-    return {
-      mood: 'POSITIVE',
-      badgeText: 'FULL STORY',
-      bg: '#f7faf8',
-      surface: '#ffffff',
-      ink: '#0d211b',
-      muted: '#476359',
-      accent: '#0f766e',
-      accentInk: '#ffffff',
-      line: '#cfe3dc',
-      font: 'serif'
-    };
-  }
-
-  if (/\b(?:cricket|ipl|srh|match|win|medal|festival|bonalu|bathukamma|temple|tirupati|tirumala|heritage|cinema)\b|క్రికెట్|మ్యాచ్|విజయం|పండుగ|బోనాలు|బతుకమ్మ|ఆలయం|తిరుమల|సినిమా/i.test(src)) {
-    return {
-      mood: 'CELEBRATION',
-      badgeText: 'SPECIAL STORY',
-      bg: '#fcf8f0',
-      surface: '#ffffff',
-      ink: '#1f160d',
-      muted: '#6b5744',
-      accent: '#b45309',
-      accentInk: '#ffffff',
-      line: '#ebdcc7',
-      font: 'serif'
-    };
-  }
-
   return {
-    mood: 'EDITORIAL',
-    badgeText: 'FULL STORY',
-    bg: '#faf7f0',
-    surface: '#ffffff',
-    ink: '#141619',
-    muted: '#525866',
-    accent: fallbackStyle?.accent || '#b91c1c',
-    accentInk: '#ffffff',
-    line: '#e4ded2',
-    font: fallbackStyle?.font || 'serif'
+    ...pal,
+    mood: pal.category,
+    line: pal.border
   };
 }
 
-// Fast deterministic Telugu line-count estimator for 9:16 adaptive stage sizing
-function estimateTextLines(text, maxWidthPx, fontSize) {
+function estimateWrappedLines(text, maxWidthPx, fontSize, isTelugu) {
   const clean = String(text || '').replace(/\s+/g, ' ').trim();
   if (!clean) return 1;
-  const charsPerLine = Math.max(8, Math.floor(maxWidthPx / (fontSize * 0.50)));
+  const avgGlyphFactor = isTelugu ? 0.56 : 0.49;
+  const charsPerLine = Math.max(10, Math.floor(maxWidthPx / (fontSize * avgGlyphFactor)));
   const words = clean.split(' ');
   let lines = 1;
   let col = 0;
@@ -141,88 +93,28 @@ function estimateTextLines(text, maxWidthPx, fontSize) {
       col += add;
     }
   }
-  return Math.max(1, lines);
-}
-
-// Height-adaptive typography & spacing solver so every 9:16 story fills the stage with zero blank gap below
-function computeAdaptiveReaderLayout({
-  headline,
-  leadPara,
-  restParas,
-  photoMode,
-  topUsedH,
-  stageAvailH = 1512
-}) {
-  const hasRest = restParas.length > 0;
-  const bodyParas = restParas.slice(0, 3);
-  const availCardH = photoMode === 'none'
-    ? stageAvailH - 32
-    : Math.max(440, stageAvailH - topUsedH - 22);
-
-  if (photoMode === 'none') {
-    const headLen = headline.length;
-    const headSize = headLen <= 46 ? 70 : (headLen <= 72 ? 60 : 52);
-    const headLines = estimateTextLines(headline, CONTENT_W - 88, headSize);
-    const headerBlockH = 44 + headLines * Math.round(headSize * 1.22) + 54;
-    const bodyBudgetH = Math.max(420, availCardH - headerBlockH - 92);
-
-    for (let bodySize = 52; bodySize >= 28; bodySize -= 2) {
-      const leadSize = Math.min(58, bodySize + 5);
-      const leadH = estimateTextLines(leadPara, CONTENT_W - 116, leadSize) * Math.round(leadSize * 1.45);
-      const parasH = hasRest
-        ? 30 + bodyParas.reduce((sum, p) => sum + estimateTextLines(p, CONTENT_W - 88, bodySize) * Math.round(bodySize * 1.54) + 24, 0)
-        : 0;
-      if (leadH + parasH <= bodyBudgetH || bodySize === 28) {
-        return { headSize, leadSize, bodySize, cardLineH: 1.56, cardGap: 28, cardPadY: 44 };
-      }
-    }
-  }
-
-  const headSize = photoMode === 'portrait'
-    ? (headline.length <= 42 ? 44 : (headline.length <= 68 ? 39 : 35))
-    : (headline.length <= 46 ? 56 : (headline.length <= 72 ? 47 : 40));
-
-  const cardInnerW = CONTENT_W - 76;
-  const bodyBudgetH = Math.max(300, availCardH - 72);
-
-  for (let bodySize = 48; bodySize >= 24; bodySize -= 1) {
-    const leadSize = Math.min(52, bodySize + 4);
-    const leadH = estimateTextLines(leadPara, cardInnerW - 28, leadSize) * Math.round(leadSize * 1.45);
-    const parasH = hasRest
-      ? 28 + bodyParas.reduce((sum, p) => sum + estimateTextLines(p, cardInnerW, bodySize) * Math.round(bodySize * 1.55) + 22, 0)
-      : 0;
-    const totalNeeded = leadH + parasH;
-    if (totalNeeded <= bodyBudgetH || bodySize === 24) {
-      const slack = Math.max(0, bodyBudgetH - totalNeeded);
-      const cardLineH = slack > 140 ? 1.64 : (slack > 70 ? 1.60 : 1.55);
-      const cardGap = slack > 140 ? 32 : (slack > 70 ? 28 : 24);
-      const cardPadY = slack > 120 ? 44 : 36;
-      return { headSize, leadSize, bodySize, cardLineH, cardGap, cardPadY };
-    }
-  }
-
-  return { headSize, leadSize: 28, bodySize: 24, cardLineH: 1.52, cardGap: 20, cardPadY: 32 };
+  return lines;
 }
 
 export const NewsReelComposition = ({
+  storyId = '',
+  category = '',
   brandSuffix = 'telugu.news',
   kicker = 'TELANGANA',
   headline = 'Breaking Editorial Update',
   summary = '',
   fullBody = '',
-  source = 'EnrootOne Desk',
   imageUrl = '',
   imageWidth = 0,
   imageHeight = 0,
   incidentVideoUrl = '',
   videoWidth = 0,
   videoHeight = 0,
-  hasIncidentAudio = true,
-  style = {}
+  hasIncidentAudio = true
 }) => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
-  const [fontHandle] = useState(() => (typeof window !== 'undefined' ? delayRender('Waiting for Telugu webfonts') : null));
+  const { durationInFrames } = useVideoConfig();
+  const [fontHandle] = useState(() => (typeof window !== 'undefined' ? delayRender('Waiting for editorial fonts') : null));
 
   useEffect(() => {
     if (fontHandle === null) return undefined;
@@ -233,7 +125,7 @@ export const NewsReelComposition = ({
       continueRender(fontHandle);
     };
     const timer = setTimeout(finish, 8000);
-    ensureTeluguFontsLoaded().finally(() => {
+    ensureEditorialFontsLoaded().finally(() => {
       clearTimeout(timer);
       finish();
     });
@@ -243,85 +135,36 @@ export const NewsReelComposition = ({
     };
   }, [fontHandle]);
 
-  const emotionTheme = resolveEmotionPalette(`${kicker} ${headline} ${summary} ${fullBody}`, style);
-  const accent = emotionTheme.accent;
-  const accentInk = emotionTheme.accentInk;
-  const bg = emotionTheme.bg;
-  const surface = emotionTheme.surface;
-  const ink = emotionTheme.ink;
-  const muted = emotionTheme.muted;
-  const borderCol = emotionTheme.line;
-  const useSerif = emotionTheme.font === 'serif';
+  const DESIGN = globalThis.ENROOTONE_DESIGN;
+  const resolvedCategory = DESIGN?.classifyEditorialCategory
+    ? DESIGN.classifyEditorialCategory({
+      category,
+      kicker,
+      headline,
+      summary,
+      body: fullBody
+    })
+    : 'TRENDING';
+
+  const palette = DESIGN?.resolveCategoryPalette
+    ? DESIGN.resolveCategoryPalette(resolvedCategory, `${storyId}|${headline}`)
+    : resolveEmotionPalette(`${headline} ${summary}`, {}, { category: resolvedCategory, seed: `${storyId}|${headline}` });
+
+  const typo = DESIGN?.resolveTypographyTokens
+    ? DESIGN.resolveTypographyTokens(resolvedCategory, headline, `${summary} ${fullBody}`)
+    : {
+      category: resolvedCategory,
+      script: /[\u0C00-\u0C7F]/.test(headline) ? 'telugu' : 'english',
+      masthead: { family: '"Bodoni Moda", Georgia, serif', weight: 900, letterSpacingEm: -0.025 },
+      headline: { family: '"Newsreader", Georgia, serif', weight: 700, lineHeight: 1.2 },
+      supporting: { family: '"Inter", sans-serif', weight: 400, lineHeight: 1.48 },
+      number: { family: '"Oswald", "Inter", sans-serif', weight: 700 }
+    };
 
   const hasVideo = Boolean(incidentVideoUrl && String(incidentVideoUrl).trim());
   const hasPhoto = hasVideo || Boolean(imageUrl && String(imageUrl).trim());
   const mediaW = hasVideo ? videoWidth : imageWidth;
   const mediaH = hasVideo ? videoHeight : imageHeight;
-  const ratio = (mediaW > 0 && mediaH > 0) ? (mediaW / mediaH) : 1.5;
-  const isPortraitOrSquare = hasPhoto && ratio < 1.15;
-  const photoMode = !hasPhoto ? 'none' : (isPortraitOrSquare ? 'portrait' : 'landscape');
-
-  // Subtle broadcast motion graphics ONLY when incidentVideoUrl plays (keep opacity=1 on frame 0 so cover thumbnails never look washed out)
-  const enterProgress = hasVideo
-    ? spring({ frame, fps, config: { damping: 18, stiffness: 120 } })
-    : 1;
-  const cardSlideY = hasVideo ? interpolate(enterProgress, [0, 1], [10, 0]) : 0;
-  const cardOpacity = 1;
-  const livePulse = hasVideo ? (0.4 + 0.6 * (0.5 + 0.5 * Math.sin((frame / Math.max(1, fps)) * Math.PI * 2.5))) : 1;
-  const playbackProgressPct = hasVideo
-    ? Math.min(100, Math.max(0, (frame / Math.max(1, durationInFrames - 1)) * 100))
-    : 100;
-
-  const renderVisualMedia = (objPos = 'center 22%') => (
-    hasVideo ? (
-      <div style={{ position: 'relative', width: '100%', height: '100%' }}>
-        <OffthreadVideo
-          src={incidentVideoUrl}
-          volume={hasIncidentAudio ? 1 : 0}
-          muted={!hasIncidentAudio}
-          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            bottom: 14,
-            left: 14,
-            display: 'flex',
-            alignItems: 'center',
-            gap: 8,
-            backgroundColor: 'rgba(15, 23, 42, 0.78)',
-            color: '#ffffff',
-            padding: '6px 14px',
-            borderRadius: 999,
-            fontSize: 14,
-            fontWeight: 800,
-            letterSpacing: '0.06em'
-          }}
-        >
-          <span
-            style={{
-              width: 9,
-              height: 9,
-              borderRadius: '50%',
-              backgroundColor: '#ef4444',
-              opacity: livePulse
-            }}
-          />
-          <span>VIDEO</span>
-        </div>
-      </div>
-    ) : (
-      <Img
-        src={imageUrl}
-        style={{
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-          objectPosition: objPos
-        }}
-      />
-    )
-  );
 
   const rawParas = [summary, ...String(fullBody || '').split(/\n+/)]
     .map(p => String(p || '').replace(/\s+/g, ' ').trim())
@@ -332,543 +175,252 @@ export const NewsReelComposition = ({
       dedupedParas.push(p);
     }
   }
-  const cleanCombinedBody = dedupedParas.join(' ').trim();
-  const hasReadingText = !hasVideo || (
-    Boolean(cleanCombinedBody)
-    && cleanCombinedBody !== headline.trim()
-    && cleanCombinedBody.length >= 45
-  );
-  const leadPara = dedupedParas[0] || summary || headline;
-  const restParas = dedupedParas.slice(1);
-  const combinedLen = leadPara.length + restParas.join(' ').length;
+  const hookSource = dedupedParas[0] || '';
+  const hasSupportingHook = Boolean(hookSource && hookSource !== headline.trim() && hookSource.length >= 24);
+  const supportingHook = hasSupportingHook ? fitCompactHook(hookSource, hasPhoto ? 155 : 320) : '';
 
-  // Dynamic media box sizing across every resolution and story length so lower stage stays balanced
-  const maxLandscapeH = combinedLen <= 520 ? 760 : (combinedLen <= 820 ? 640 : 530);
-  const landscapeBoxH = hasPhoto && !isPortraitOrSquare
-    ? Math.max(440, Math.min(maxLandscapeH, Math.round(CONTENT_W / Math.max(1.2, Math.min(2.25, ratio)))))
-    : 0;
-  const portraitBoxW = isPortraitOrSquare
-    ? (combinedLen <= 620 ? (ratio < 0.72 ? 400 : 460) : (ratio < 0.72 ? 360 : 426))
-    : 0;
-  const portraitBoxH = isPortraitOrSquare
-    ? Math.max(440, Math.min(640, Math.round(portraitBoxW / Math.max(0.55, ratio))))
-    : 0;
+  const isTeluguOrMixed = typo.script !== 'english';
+  const isSupportTelugu = (typo.supportingScript || typo.script) !== 'english';
+  const stageAvailH = 1920 - TOP_SAFE - BOTTOM_SAFE; // 1524px
 
-  const headFont = '"Anek Telugu", "Inter", "Hind Guntur", "Noto Sans Telugu", sans-serif';
-  const leadFont = '"Hind Guntur", "Inter", "Noto Sans Telugu", "Nirmala UI", sans-serif';
-  const bodyFont = '"Mandali", "Hind Guntur", "Noto Sans Telugu", "Nirmala UI", sans-serif';
-  const textFont = headFont;
-  const uiFont = '"Inter", "Plus Jakarta Sans", "Hind Guntur", "Noto Sans Telugu", sans-serif';
+  // Natural category masthead sizing (zero distortion / zero forced scaling)
+  const mastheadSize = resolvedCategory === 'TRENDING' ? 228 : (resolvedCategory === 'BREAKING' ? 168 : 148);
+  const mastheadH = resolvedCategory === 'TRENDING' ? 214 : 172;
+  const topHeaderH = 44 + mastheadH; // ~216-258px
 
-  const showcaseMode = resolveVideoShowcaseMode({
-    hasVideo,
-    mood: emotionTheme.mood,
-    text: `${kicker} ${headline} ${cleanCombinedBody}`,
-    bodyLen: hasReadingText ? combinedLen : 0
-  });
-  const isBigVideoHero = hasVideo && showcaseMode === 'BIG_VIDEO_HERO';
-  const compactHookText = fitCompactHook(leadPara, 115);
-  const heroHeadSize = headline.length <= 44 ? 46 : (headline.length <= 72 ? 40 : 36);
+  // Calculate headline + supporting hook vertical budget first so media NEVER pushes text into Reels bottom bar
+  const cleanHead = String(headline || '').replace(/\s+/g, ' ').trim();
+  const baseHeadSize = !hasPhoto
+    ? (cleanHead.length <= 55 ? 66 : 56)
+    : (cleanHead.length <= 46 ? 54 : (cleanHead.length <= 74 ? 46 : 40));
+  const estHeadLines = Math.min(4, estimateWrappedLines(cleanHead, CONTENT_W, baseHeadSize, isTeluguOrMixed));
+  const headBlockH = estHeadLines * Math.round(baseHeadSize * (isTeluguOrMixed ? 1.24 : 1.18));
+  const hookFontSize = !hasPhoto ? 34 : (isSupportTelugu ? 29 : 28);
+  const estHookLines = supportingHook ? Math.min(4, estimateWrappedLines(supportingHook, CONTENT_W, hookFontSize, isSupportTelugu)) : 0;
+  const hookBlockH = estHookLines > 0 ? 22 + estHookLines * Math.round(hookFontSize * 1.46) : 0;
+  const bottomTextReservedH = headBlockH + hookBlockH + 46;
 
-  // When a Cloudinary incident video has tiny/no description, center the frame & give the player generous size
-  const effectiveLandscapeH = (hasVideo && !hasReadingText && !isPortraitOrSquare)
-    ? Math.max(580, Math.min(880, Math.round(CONTENT_W / Math.max(1.15, Math.min(2.1, ratio)))))
-    : landscapeBoxH;
-  const effectivePortraitW = (hasVideo && !hasReadingText && isPortraitOrSquare)
-    ? (ratio < 0.72 ? 450 : 510)
-    : portraitBoxW;
-  const effectivePortraitH = (hasVideo && !hasReadingText && isPortraitOrSquare)
-    ? Math.max(520, Math.min(820, Math.round(effectivePortraitW / Math.max(0.55, ratio))))
-    : portraitBoxH;
-
-  // Estimate height occupied by top section (kicker + headline + media) to size reading typography cleanly
-  const approxHeadSize = photoMode === 'portrait' ? 38 : 46;
-  const approxHeadW = photoMode === 'portrait' ? Math.max(360, CONTENT_W - effectivePortraitW - 28) : CONTENT_W;
-  const approxHeadH = 44 + estimateTextLines(headline, approxHeadW, approxHeadSize) * Math.round(approxHeadSize * 1.24);
-  const topUsedH = photoMode === 'portrait'
-    ? Math.max(effectivePortraitH, approxHeadH)
-    : (approxHeadH + 22 + effectiveLandscapeH);
-
-  const { headSize, leadSize, bodySize, cardLineH, cardGap, cardPadY } = computeAdaptiveReaderLayout({
-    headline,
-    leadPara,
-    restParas,
-    photoMode,
-    topUsedH,
-    stageAvailH: 1436
+  const mediaBudgetH = Math.max(420, stageAvailH - topHeaderH - bottomTextReservedH);
+  const mediaBox = computeAdaptiveVideoMediaBox({
+    width: mediaW,
+    height: mediaH,
+    hasMedia: hasPhoto,
+    maxWidth: CONTENT_W,
+    availableVerticalBudget: mediaBudgetH
   });
 
-  const renderReadingBody = (airy = false) => (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        gap: airy ? cardGap + 6 : cardGap
-      }}
-    >
-      <div style={{ display: 'flex', gap: 22, alignItems: 'stretch' }}>
-        <div style={{ width: 6, flexShrink: 0, backgroundColor: accent, borderRadius: 4 }} />
-        <p
-          style={{
-            margin: 0,
-            fontFamily: leadFont,
-            fontSize: leadSize,
-            lineHeight: 1.45,
-            fontWeight: 600,
-            color: ink
-          }}
-        >
-          {leadPara}
-        </p>
-      </div>
+  // Final safeguard: if calculated media + header still leaves tighter room, gently step down headline size cleanly
+  const leftoverTextH = Math.max(180, stageAvailH - topHeaderH - (mediaBox.boxH > 0 ? mediaBox.boxH + 34 : 0));
+  let headSize = baseHeadSize;
+  while (headSize > 32) {
+    const ln = estimateWrappedLines(cleanHead, CONTENT_W, headSize, isTeluguOrMixed);
+    const needed = ln * Math.round(headSize * (isTeluguOrMixed ? 1.24 : 1.18)) + hookBlockH + 20;
+    if (needed <= leftoverTextH && ln <= 4) break;
+    headSize -= 2;
+  }
 
-      {restParas.length ? (
-        <>
-          <div style={{ height: 1.5, width: '100%', backgroundColor: borderCol }} />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: airy ? cardGap : Math.max(18, cardGap - 4) }}>
-            {restParas.slice(0, 3).map((para, idx) => (
-              <p
-                key={idx}
-                style={{
-                  margin: 0,
-                  fontFamily: bodyFont,
-                  fontSize: bodySize,
-                  lineHeight: cardLineH,
-                  fontWeight: 400,
-                  color: '#252824'
-                }}
-              >
-                {para}
-              </p>
-            ))}
-          </div>
-        </>
-      ) : null}
-    </div>
-  );
+  const runs = DESIGN?.tokenizeHeadlineRuns
+    ? DESIGN.tokenizeHeadlineRuns(cleanHead)
+    : cleanHead.split(/\s+/).filter(Boolean).map(text => ({ text, highlighted: false }));
+
+  const playbackProgressPct = hasVideo
+    ? Math.min(100, Math.max(0, (frame / Math.max(1, durationInFrames - 1)) * 100))
+    : 0;
 
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: bg,
-        color: ink,
-        fontFamily: uiFont,
+        backgroundColor: palette.bg,
+        color: palette.ink,
+        fontFamily: typo.supporting.family,
         overflow: 'hidden',
         position: 'relative',
         display: 'flex',
-        flexDirection: 'column'
+        flexDirection: 'column',
+        justifyContent: hasPhoto ? 'flex-start' : 'center',
+        paddingTop: TOP_SAFE,
+        paddingLeft: SAFE_L,
+        paddingRight: SAFE_R,
+        paddingBottom: BOTTOM_SAFE
       }}
     >
-      {/* Soft static editorial wash & wide architectural grid */}
+      {/* 1. Small EnrootOne brand masthead + Oversized natural category typography */}
       <div
         style={{
-          position: 'absolute',
-          inset: 0,
-          backgroundImage: `
-            radial-gradient(circle at 88% 12%, ${hexToRgba(accent, 0.08)} 0%, transparent 55%),
-            radial-gradient(circle at 12% 88%, ${hexToRgba(accent, 0.05)} 0%, transparent 52%),
-            linear-gradient(to right, rgba(20,24,20,0.03) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(20,24,20,0.03) 1px, transparent 1px)
-          `,
-          backgroundSize: '100% 100%, 100% 100%, 96px 96px, 96px 96px',
-          pointerEvents: 'none'
-        }}
-      />
-
-      {/* Top 8px solid brand stripe */}
-      <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 8, backgroundColor: accent, zIndex: 20 }} />
-
-      {/* Main Container: clears bottom IG/FB profile overlay cleanly without disturbing bottom tags */}
-      <div
-        style={{
-          position: 'relative',
-          flex: 1,
           display: 'flex',
           flexDirection: 'column',
-          gap: 18,
-          paddingTop: 152,
-          paddingLeft: SAFE_L,
-          paddingRight: SAFE_R,
-          paddingBottom: 268,
-          zIndex: 10
+          gap: 10,
+          flexShrink: 0
         }}
       >
-        {photoMode === 'none' ? (
-          <>
-            {/* 1. Studio Watermark Bar fixed at safe top */}
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
-              <div style={{ display: 'flex', alignItems: 'baseline', fontSize: 24, fontWeight: 700, fontFamily: '"Newsreader", Georgia, serif' }}>
-                <span style={{ color: '#141619' }}>enrootone</span>
-                {brandSuffix ? (
-                  <>
-                    <span style={{ color: accent }}>.</span>
-                    <span style={{ color: muted, fontFamily: uiFont, fontSize: 19, fontWeight: 600 }}>{brandSuffix}</span>
-                  </>
-                ) : null}
-              </div>
-              <div
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'baseline',
+            fontSize: 22,
+            fontWeight: 700,
+            fontFamily: 'Georgia, "Times New Roman", serif'
+          }}
+        >
+          <span style={{ color: palette.dark ? 'rgba(250,246,238,0.92)' : palette.ink }}>enrootone</span>
+          {brandSuffix ? (
+            <>
+              <span style={{ color: palette.accent }}>.</span>
+              <span
                 style={{
-                  backgroundColor: 'rgba(20,24,20,0.065)',
-                  color: '#141619',
-                  padding: '7px 17px',
-                  borderRadius: 999,
-                  fontSize: 14,
-                  fontWeight: 700,
-                  letterSpacing: '0.06em'
+                  color: palette.muted,
+                  fontFamily: typo.supporting.family,
+                  fontSize: 17,
+                  fontWeight: 600
                 }}
               >
-                {emotionTheme.badgeText}
-              </div>
-            </div>
+                {brandSuffix}
+              </span>
+            </>
+          ) : null}
+        </div>
 
-            {/* 2. Balanced Editorial Card for Text-Only Stories: fills center stage cleanly with zero bottom gap */}
-            <div
-              style={{
-                flex: 1,
-                backgroundColor: surface,
-                border: `1.5px solid ${borderCol}`,
-                borderRadius: 22,
-                padding: '44px 44px',
-                boxShadow: '0 10px 28px rgba(15, 20, 30, 0.05)',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'center',
-                gap: 32
-              }}
-            >
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                  <div style={{ width: 68, height: 6, backgroundColor: accent, borderRadius: 3 }} />
-                  <span
-                    style={{
-                      backgroundColor: accent,
-                      color: accentInk,
-                      padding: '7px 18px',
-                      borderRadius: 999,
-                      fontSize: 16,
-                      fontWeight: 800,
-                      letterSpacing: '0.05em',
-                      textTransform: 'uppercase'
-                    }}
-                  >
-                    {kicker}
-                  </span>
-                </div>
-
-                <h1
-                  style={{
-                    margin: 0,
-                    fontFamily: textFont,
-                    fontSize: headSize,
-                    lineHeight: 1.22,
-                    fontWeight: 800,
-                    color: ink
-                  }}
-                >
-                  {headline}
-                </h1>
-              </div>
-
-              <div style={{ height: 2, width: 120, backgroundColor: accent, borderRadius: 2 }} />
-
-              {renderReadingBody(true)}
-            </div>
-          </>
-        ) : (
-          <>
-            {/* Top Block: Studio Watermark + Header/Photo (expands smoothly for BIG_VIDEO_HERO) */}
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                gap: 24,
-                flex: isBigVideoHero || !hasReadingText ? 1 : '0 0 auto',
-                minHeight: 0
-              }}
-            >
-              {/* 1. Studio Watermark Bar */}
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                <div style={{ display: 'flex', alignItems: 'baseline', fontSize: 24, fontWeight: 700, fontFamily: '"Newsreader", Georgia, serif' }}>
-                  <span style={{ color: '#141619' }}>enrootone</span>
-                  {brandSuffix ? (
-                    <>
-                      <span style={{ color: accent }}>.</span>
-                      <span style={{ color: muted, fontFamily: uiFont, fontSize: 19, fontWeight: 600 }}>{brandSuffix}</span>
-                    </>
-                  ) : null}
-                </div>
-                <div
-                  style={{
-                    backgroundColor: hasVideo ? accent : 'rgba(20,24,20,0.065)',
-                    color: hasVideo ? accentInk : '#141619',
-                    padding: '7px 17px',
-                    borderRadius: 999,
-                    fontSize: 14,
-                    fontWeight: 700,
-                    letterSpacing: '0.06em',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 8
-                  }}
-                >
-                  {hasVideo ? (
-                    <span
-                      style={{
-                        width: 8,
-                        height: 8,
-                        borderRadius: '50%',
-                        backgroundColor: '#ffffff',
-                        opacity: livePulse
-                      }}
-                    />
-                  ) : null}
-                  <span>{hasVideo ? 'WATCH REPORT' : emotionTheme.badgeText}</span>
-                </div>
-              </div>
-
-              {/* 2. Switch cleanly between BIG_VIDEO_HERO (full-focus video + minimal text) and FULL_STORY_READER */}
-              {isBigVideoHero ? (
-                <div style={{ flex: 1, minHeight: 0, display: 'flex', flexDirection: 'column', gap: 14 }}>
-                  <h1
-                    style={{
-                      margin: 0,
-                      flexShrink: 0,
-                      fontFamily: textFont,
-                      fontSize: heroHeadSize,
-                      lineHeight: 1.2,
-                      fontWeight: 800,
-                      color: ink,
-                      opacity: cardOpacity,
-                      transform: `translateY(${Math.round(cardSlideY * 0.6)}px)`
-                    }}
-                  >
-                    {headline}
-                  </h1>
-
-                  {/* Huge full-width video stage that fills remaining screen height without overflowing */}
-                  <div
-                    style={{
-                      flex: 1,
-                      minHeight: 0,
-                      position: 'relative',
-                      width: '100%',
-                      borderRadius: 20,
-                      overflow: 'hidden',
-                      border: `1.5px solid ${borderCol}`,
-                      backgroundColor: '#090d16',
-                      boxShadow: '0 14px 32px rgba(15, 20, 30, 0.14)'
-                    }}
-                  >
-                    <div
-                      style={{
-                        position: 'absolute',
-                        inset: 0,
-                        overflow: 'hidden'
-                      }}
-                    >
-                      {renderVisualMedia('center 20%')}
-                    </div>
-                  </div>
-                </div>
-              ) : photoMode === 'portrait' ? (
-                <div style={{ display: 'flex', gap: 28, alignItems: 'center' }}>
-                  <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 18 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                      <div style={{ width: 52, height: 6, backgroundColor: accent, borderRadius: 3 }} />
-                      <span
-                        style={{
-                          backgroundColor: accent,
-                          color: accentInk,
-                          padding: '6px 16px',
-                          borderRadius: 999,
-                          fontSize: 15,
-                          fontWeight: 800,
-                          letterSpacing: '0.05em',
-                          textTransform: 'uppercase'
-                        }}
-                      >
-                        {kicker}
-                      </span>
-                    </div>
-                    <h1
-                      style={{
-                        margin: 0,
-                        fontFamily: textFont,
-                        fontSize: headSize,
-                        lineHeight: 1.24,
-                        fontWeight: 800,
-                        color: ink
-                      }}
-                    >
-                      {headline}
-                    </h1>
-                  </div>
-
-                  <div
-                    style={{
-                      width: effectivePortraitW,
-                      height: effectivePortraitH,
-                      borderRadius: 18,
-                      overflow: 'hidden',
-                      border: `1.5px solid ${borderCol}`,
-                      backgroundColor: surface,
-                      flexShrink: 0,
-                      boxShadow: '0 10px 26px rgba(15, 20, 30, 0.08)'
-                    }}
-                  >
-                    {renderVisualMedia('center 20%')}
-                  </div>
-                </div>
-              ) : (
-                /* 2B. LANDSCAPE PHOTO / VIDEO -> Open Kicker + Headline + full-aspect slot */
-                <div style={{ display: 'flex', flexDirection: 'column', gap: hasReadingText ? 20 : 28, marginTop: hasReadingText ? 0 : 'auto', marginBottom: hasReadingText ? 0 : 'auto' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-                    <div style={{ width: 64, height: 6, backgroundColor: accent, borderRadius: 3 }} />
-                    <span
-                      style={{
-                        backgroundColor: accent,
-                        color: accentInk,
-                        padding: '7px 18px',
-                        borderRadius: 999,
-                        fontSize: 16,
-                        fontWeight: 800,
-                        letterSpacing: '0.05em',
-                        textTransform: 'uppercase'
-                      }}
-                    >
-                      {kicker}
-                    </span>
-                  </div>
-
-                  <h1
-                    style={{
-                      margin: 0,
-                      fontFamily: textFont,
-                      fontSize: hasReadingText ? headSize : Math.min(62, headSize + 6),
-                      lineHeight: 1.22,
-                      fontWeight: 800,
-                      color: ink,
-                      opacity: cardOpacity,
-                      transform: `translateY(${Math.round(cardSlideY * 0.6)}px)`
-                    }}
-                  >
-                    {headline}
-                  </h1>
-
-                  <div
-                    style={{
-                      width: '100%',
-                      height: effectiveLandscapeH,
-                      borderRadius: 18,
-                      overflow: 'hidden',
-                      border: `1.5px solid ${borderCol}`,
-                      backgroundColor: '#0f172a',
-                      marginTop: 6,
-                      boxShadow: '0 10px 26px rgba(15, 20, 30, 0.08)'
-                    }}
-                  >
-                    {renderVisualMedia('center 22%')}
-                  </div>
-                </div>
-              )}
-            </div>
-
-            {/* 3. Minimal 1-2 line hook pill on BIG_VIDEO_HERO, or adaptive full-stage story card */}
-            {isBigVideoHero ? (
-              hasReadingText && compactHookText ? (
-                <div
-                  style={{
-                    backgroundColor: surface,
-                    border: `1.5px solid ${borderCol}`,
-                    borderRadius: 16,
-                    padding: '16px 24px',
-                    boxShadow: '0 8px 22px rgba(15, 20, 30, 0.05)',
-                    flexShrink: 0,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 8,
-                    opacity: cardOpacity,
-                    transform: `translateY(${Math.round(cardSlideY)}px)`
-                  }}
-                >
-                  <div style={{ display: 'flex', gap: 16, alignItems: 'stretch' }}>
-                    <div style={{ width: 5, flexShrink: 0, backgroundColor: accent, borderRadius: 4 }} />
-                    <p
-                      style={{
-                        margin: 0,
-                        fontFamily: leadFont,
-                        fontSize: 27,
-                        lineHeight: 1.38,
-                        fontWeight: 600,
-                        color: ink
-                      }}
-                    >
-                      {compactHookText}
-                    </p>
-                  </div>
-                  <span style={{ fontSize: 14, fontWeight: 700, color: accent, paddingLeft: 21 }}>
-                    పూర్తి వివరాలు క్యాప్షన్‌లో చదవండి ↓
-                  </span>
-                </div>
-              ) : null
-            ) : hasReadingText ? (
-              <div
-                style={{
-                  flex: 1,
-                  minHeight: 0,
-                  backgroundColor: surface,
-                  border: `1.5px solid ${borderCol}`,
-                  borderRadius: 20,
-                  padding: `${cardPadY}px 38px`,
-                  boxShadow: '0 10px 28px rgba(15, 20, 30, 0.045)',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  justifyContent: 'center',
-                  opacity: cardOpacity,
-                  transform: `translateY(${Math.round(cardSlideY)}px)`
-                }}
-              >
-                {renderReadingBody(false)}
-              </div>
-            ) : null}
-          </>
-        )}
-      </div>
-
-      {/* Bottom Footer Chrome (cleanly above IG/FB Reels bottom caption zone, without Source clutter) */}
-      <div
-        style={{
-          position: 'absolute',
-          bottom: 132,
-          left: SAFE_L,
-          right: SAFE_R,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          zIndex: 15
-        }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div style={{ width: 38, height: 4, backgroundColor: accent }} />
-          <span style={{ fontSize: 16, fontWeight: 700, color: muted, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-            {kicker}
-          </span>
+        <div
+          style={{
+            fontFamily: typo.masthead.family,
+            fontWeight: typo.masthead.weight,
+            fontSize: mastheadSize,
+            lineHeight: 0.94,
+            letterSpacing: `${typo.masthead.letterSpacingEm}em`,
+            color: palette.mastheadColor,
+            textAlign: resolvedCategory === 'TRENDING' ? 'center' : 'left',
+            textTransform: 'uppercase',
+            whiteSpace: 'nowrap'
+          }}
+        >
+          {resolvedCategory}
         </div>
       </div>
 
-      {/* Static bottom editorial bar (progress bar when incident video plays) */}
-      <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 8, backgroundColor: borderCol, zIndex: 19 }} />
+      {/* 2. Unobstructed Adaptive Middle Media Frame (zero fog, zero pills, zero distortion) */}
+      {hasPhoto ? (
+        <div
+          style={{
+            width: mediaBox.boxW,
+            height: mediaBox.boxH,
+            marginTop: 22,
+            marginLeft: 'auto',
+            marginRight: 'auto',
+            backgroundColor: palette.dark ? '#05080f' : '#0f172a',
+            overflow: 'hidden',
+            flexShrink: 0,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center'
+          }}
+        >
+          {hasVideo ? (
+            <OffthreadVideo
+              src={incidentVideoUrl}
+              volume={hasIncidentAudio ? 1 : 0}
+              muted={!hasIncidentAudio}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: mediaBox.mode === 'portrait' ? 'contain' : 'cover'
+              }}
+            />
+          ) : (
+            <Img
+              src={imageUrl}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                objectPosition: mediaBox.mode === 'portrait' ? 'center 22%' : 'center center'
+              }}
+            />
+          )}
+        </div>
+      ) : null}
+
+      {/* 3. Strong Headline + Concise Hook cleanly below Media inside safe zone */}
       <div
         style={{
-          position: 'absolute',
-          bottom: 0,
-          left: 0,
-          width: `${playbackProgressPct}%`,
-          height: 8,
-          backgroundColor: accent,
-          zIndex: 20
+          marginTop: hasPhoto ? 34 : 56,
+          marginBottom: hasPhoto ? 'auto' : 0,
+          display: 'flex',
+          flexDirection: 'column',
+          gap: hasPhoto ? 18 : 28,
+          flexShrink: 0
         }}
-      />
+      >
+        <h1
+          style={{
+            margin: 0,
+            fontFamily: typo.headline.family,
+            fontWeight: typo.headline.weight,
+            fontSize: headSize,
+            lineHeight: isTeluguOrMixed ? 1.24 : 1.16,
+            color: palette.ink,
+            textTransform: typo.script === 'english' ? 'uppercase' : 'none',
+            wordBreak: 'normal',
+            overflowWrap: 'break-word'
+          }}
+        >
+          {runs.map((tok, idx) => {
+            const isNum = /^(?:₹|Rs\.?)?\d[\d,.]*(?:%|Cr|Crore|Lakh|K|M|B|st|nd|rd|th)?[!?,.:;]?$/i.test(tok.text);
+            const hasTe = /[\u0C00-\u0C7F]/.test(tok.text);
+            const tokFamily = hasTe
+              ? '"Noto Sans Telugu", "Nirmala UI", sans-serif'
+              : (isNum
+                ? typo.number.family
+                : (typo.script === 'mixed' ? '"Inter", "Noto Sans Telugu", sans-serif' : typo.headline.family));
+            const tokText = typo.script === 'english' ? tok.text.toUpperCase() : tok.text;
+            return (
+              <React.Fragment key={idx}>
+                {idx > 0 ? ' ' : ''}
+                <span
+                  style={{
+                    fontFamily: tokFamily,
+                    fontWeight: hasTe ? 800 : (isNum ? 700 : typo.headline.weight),
+                    color: tok.highlighted ? palette.accent : palette.ink
+                  }}
+                >
+                  {tokText}
+                </span>
+              </React.Fragment>
+            );
+          })}
+        </h1>
+
+        {supportingHook ? (
+          <p
+            style={{
+              margin: 0,
+              fontFamily: typo.supporting.family,
+              fontWeight: typo.supporting.weight,
+              fontSize: hookFontSize,
+              lineHeight: isSupportTelugu ? 1.52 : 1.46,
+              color: palette.muted,
+              paddingLeft: hasPhoto ? 0 : 24,
+              borderLeft: hasPhoto ? 'none' : `4px solid ${palette.accent}`
+            }}
+          >
+            {supportingHook}
+          </p>
+        ) : null}
+      </div>
+
+      {/* Thin bottom playback bar ONLY for moving incident videos */}
+      {hasVideo ? (
+        <div
+          style={{
+            position: 'absolute',
+            bottom: 0,
+            left: 0,
+            width: `${playbackProgressPct}%`,
+            height: 6,
+            backgroundColor: palette.accent,
+            zIndex: 20
+          }}
+        />
+      ) : null}
     </AbsoluteFill>
   );
 };

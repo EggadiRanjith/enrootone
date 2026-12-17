@@ -12,6 +12,8 @@ export const RemotionRoot = () => {
       width={1080}
       height={1920}
       defaultProps={{
+        storyId: '',
+        category: '',
         brandSuffix: 'telugu.news',
         kicker: 'TELANGANA',
         headline: 'తెలంగాణ గ్రామీణ ఆవిష్కరణలకు కొత్త అవకాశాలు',

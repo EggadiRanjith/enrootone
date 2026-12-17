@@ -30,7 +30,7 @@ function startStaticServer(repoRoot) {
   <meta charset="utf-8">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:wght@600;700&family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Inter:wght@400;500;600;700;800&family=Newsreader:wght@600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Oswald:wght@700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 </head>
 <body>
   <canvas id="c" width="1080" height="1350"></canvas>
@@ -97,6 +97,10 @@ export async function createBatchRenderer(repoRoot) {
     if (document.fonts?.ready) await document.fonts.ready;
     if (document.fonts?.load) {
       await Promise.allSettled([
+        document.fonts.load('900 120px "Bodoni Moda"'),
+        document.fonts.load('400 120px "Bebas Neue"'),
+        document.fonts.load('700 120px "Playfair Display"'),
+        document.fonts.load('700 48px "Oswald"'),
         document.fonts.load('800 72px "Noto Sans Telugu"'),
         document.fonts.load('500 36px "Noto Sans Telugu"'),
         document.fonts.load('400 24px "Noto Sans Telugu"'),

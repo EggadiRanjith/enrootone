@@ -9,7 +9,7 @@ import { assessCoverInfo, runQualityGate, shouldHoldForHumanApproval } from '../
 import { postFacebookFirstComment, postInstagramFirstComment, resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 import { extractCloudinaryAssetFromUrl } from '../src/automation/storage_host.mjs';
 import { buildYoutubeShortTitle, isYoutubeConfigured, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
-import { fitCompactHook, resolveVideoShowcaseMode } from '../src/video/layout_policy.mjs';
+import { computeAdaptiveVideoMediaBox, fitCompactHook, resolveVideoShowcaseMode } from '../src/video/layout_policy.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -1173,5 +1173,53 @@ const kohliEnRuns = D.tokenizeHeadlineRuns('Record-Breaker Kohli Smashes 56th OD
 assert.deepEqual(kohliEnRuns.filter(t => t.highlighted).map(t => t.text), ['56th', 'ODI', 'Century']);
 assert.equal(fs.existsSync(path.join(REPO_ROOT, 'public/templates.html')), false, 'templates.html must be removed');
 assert.equal(fs.existsSync(path.join(REPO_ROOT, 'src/studio/gallery.js')), false, 'gallery.js must be removed');
+
+// 26. Editorial 3-Category System (BREAKING / TRENDING / EXCLUSIVE), palettes, anti-false-positive classification & video media adaptation
+assert.deepEqual(D.CATEGORIES, ['BREAKING', 'TRENDING', 'EXCLUSIVE']);
+assert.equal(D.classifyEditorialCategory({ category: 'EXCLUSIVE', headline: 'Road accident update' }), 'EXCLUSIVE', 'Explicit category metadata must win');
+assert.equal(D.classifyEditorialCategory({ headline: 'High Court seeks status report on municipal sanitation hearing' }), 'TRENDING', 'Passive court mention must NOT trigger BREAKING');
+assert.equal(D.classifyEditorialCategory({ headline: 'Monthly household budget tips to manage festive spending' }), 'TRENDING', 'Routine budget mention must NOT trigger EXCLUSIVE');
+assert.equal(D.classifyEditorialCategory({ headline: 'Viral stadium clip shows fans cheering cricketer autograph' }), 'TRENDING', 'Popular/viral story must stay TRENDING');
+assert.equal(D.classifyEditorialCategory({ headline: 'Red Alert: Flash floods trigger evacuations across coastal districts' }), 'BREAKING');
+assert.equal(D.classifyEditorialCategory({ headline: 'Exclusive Investigation: Audit reveals major highway cost escalation' }), 'EXCLUSIVE');
+assert.equal(D.classifyEditorialCategory({ headline: 'హైదరాబాద్‌లో భారీ అగ్నిప్రమాదం — అప్రమత్తమైన ఫైర్ సిబ్బంది' }), 'BREAKING');
+
+for (const cat of D.CATEGORIES) {
+  const pal0 = D.resolveCategoryPalette(cat, 'sample-story-alpha');
+  const pal1 = D.resolveCategoryPalette(cat, 'sample-story-alpha', { avoidVariantIndex: pal0.variantIndex });
+  assert.equal(pal0.category, cat);
+  assert.notEqual(pal1.variantIndex, pal0.variantIndex, `${cat} must rotate cleanly when avoiding repeated variant`);
+  assert.ok(D.contrastRatio(pal0.ink, pal0.bg) >= 7.0, `${cat} primary ink contrast must pass >= 7:1`);
+  assert.ok(D.contrastRatio(pal0.accent, pal0.bg) >= 4.5, `${cat} accent contrast must pass >= 4.5:1`);
+}
+
+assert.ok(D.resolveTypographyTokens('BREAKING', 'India rate decision').masthead.family.includes('Bodoni Moda'));
+assert.ok(D.resolveTypographyTokens('TRENDING', 'Kohli wins match').masthead.family.includes('Bebas Neue'));
+assert.ok(D.resolveTypographyTokens('EXCLUSIVE', 'New corridor approved').masthead.family.includes('Playfair Display'));
+assert.equal(D.resolveTypographyTokens('BREAKING', 'ఏపీలో AI కార్యక్రమం!').script, 'mixed');
+assert.ok(D.resolveTypographyTokens('BREAKING', 'ఏపీలో AI కార్యక్రమం!').headline.family.includes('Noto Sans Telugu'));
+
+const sheetExclusive = sheetRowsToStories([{
+  _rowNumber: 12,
+  category: 'EXCLUSIVE',
+  headline: 'Centre clears ₹24,000 Cr green corridor for industrial parks',
+  full_article: 'The Union Cabinet cleared a ₹24,000 Crore clean manufacturing corridor spanning six industrial states.\n\nOfficials confirmed phase-one land acquisition begins next quarter with dedicated logistics hubs.',
+  status: 'READY'
+}])[0];
+assert.equal(sheetExclusive.category, 'EXCLUSIVE');
+const polishedExcl = await polishStoryWithSafeAI(sheetExclusive, { imageUrl: '', sourceKind: 'none', credit: '' }, REPO_ROOT, indiaCfg);
+assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
+
+const box16x9 = computeAdaptiveVideoMediaBox({ width: 1280, height: 720, hasMedia: true });
+const box1x1 = computeAdaptiveVideoMediaBox({ width: 900, height: 900, hasMedia: true });
+const box9x16 = computeAdaptiveVideoMediaBox({ width: 720, height: 1280, hasMedia: true });
+const boxNone = computeAdaptiveVideoMediaBox({ hasMedia: false });
+assert.equal(box16x9.mode, 'landscape');
+assert.equal(box16x9.boxW, 944);
+assert.equal(box1x1.mode, 'square');
+assert.equal(box1x1.boxW, box1x1.boxH);
+assert.equal(box9x16.mode, 'portrait');
+assert.ok(box9x16.boxH > box9x16.boxW);
+assert.equal(boxNone.mode, 'none');
 
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, sheet, and reach tests passed.');

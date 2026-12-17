@@ -4,11 +4,45 @@ const VISUAL_ACTION_RE = /\b(?:kohli|virat|rohit|dhoni|cricket|ipl|srh|fans|airp
 
 /**
  * Picks optimal vertical video layout:
- * - 'BIG_VIDEO_HERO': ALL real video clips (incident/viral/news) -> huge full-focus player + minimal headline & 1-2 line cue
- * - 'FULL_STORY_READER': static 3.1s photo/text cards -> full readable story card
+ * - 'BIG_VIDEO_HERO': ALL real video clips (incident/viral/news) -> crisp unobstructed media + headline & hook
+ * - 'FULL_STORY_READER': static 3.1s photo/text cards -> crisp editorial layout with concise lead hook
  */
 export function resolveVideoShowcaseMode({ hasVideo = false } = {}) {
   return hasVideo ? 'BIG_VIDEO_HERO' : 'FULL_STORY_READER';
+}
+
+/**
+ * Computes exact middle media slot dimensions inside 1080x1920 safe margins
+ * so landscape, square, and portrait source media render cleanly without distortion.
+ */
+export function computeAdaptiveVideoMediaBox({
+  width = 0,
+  height = 0,
+  hasMedia = true,
+  maxWidth = 944,
+  availableVerticalBudget = 920
+} = {}) {
+  if (!hasMedia) {
+    return { mode: 'none', boxW: 0, boxH: 0, ratio: 1 };
+  }
+  const safeW = Number(width) > 0 ? Number(width) : 1200;
+  const safeH = Number(height) > 0 ? Number(height) : 900;
+  const ratio = Math.max(0.45, Math.min(2.4, safeW / safeH));
+
+  if (ratio < 0.85) {
+    const boxH = Math.max(540, Math.min(820, Math.round(availableVerticalBudget)));
+    const boxW = Math.max(360, Math.min(maxWidth, Math.round(boxH * ratio)));
+    return { mode: 'portrait', boxW, boxH, ratio };
+  }
+  if (ratio <= 1.18) {
+    const targetSide = Math.max(520, Math.min(720, Math.round(availableVerticalBudget)));
+    const boxW = ratio >= 1 ? Math.min(maxWidth, targetSide) : Math.round(targetSide * ratio);
+    const boxH = Math.min(targetSide, Math.round(boxW / ratio));
+    return { mode: 'square', boxW, boxH, ratio };
+  }
+  const naturalH = Math.round(maxWidth / ratio);
+  const boxH = Math.max(390, Math.min(Math.min(680, availableVerticalBudget), naturalH));
+  return { mode: 'landscape', boxW: maxWidth, boxH, ratio };
 }
 
 export function fitCompactHook(text = '', maxChars = 195) {

@@ -120,7 +120,7 @@
       } catch (_) {}
     }
     const direct = {};
-    for (const key of ['imageUrl', 'imageCredit', 'kicker', 'headline', 'summary', 'source', 'meta', 'cta', 'score', 'statValue', 'statLabel']) {
+    for (const key of ['storyId', 'category', 'imageUrl', 'imageCredit', 'kicker', 'headline', 'summary', 'source', 'meta', 'cta', 'score', 'statValue', 'statLabel']) {
       const v = params.get(key);
       if (v !== null) direct[key] = v;
     }
@@ -143,15 +143,28 @@
 
   function normalizeData(raw = {}) {
     const merged = { ...DEFAULT_DATA, ...(window.PRESSROOM_INPUT || {}), ...(window.ENROOTONE_INPUT || {}), ...raw };
+    const DESIGN = globalThis.ENROOTONE_DESIGN;
     const slidesRaw = Array.isArray(merged.slides) && merged.slides.length ? merged.slides : DEFAULT_DATA.slides;
+    const headlineClean = clampText(merged.headline || DEFAULT_DATA.headline, LIMITS.headline);
+    const summaryClean = clampText(merged.summary || DEFAULT_DATA.summary, LIMITS.summary);
+    const resolvedCategory = DESIGN?.classifyEditorialCategory
+      ? DESIGN.classifyEditorialCategory({
+        category: merged.category,
+        kicker: merged.kicker,
+        headline: headlineClean,
+        summary: summaryClean
+      })
+      : 'TRENDING';
     return {
+      storyId: String(merged.storyId || '').trim(),
+      category: resolvedCategory,
       brandBadge: clampText(merged.brandBadge || 'ENROOTONE', 28),
       brandSuffix: clampText(merged.brandSuffix || '', 24),
       imageUrl: String(merged.imageUrl || '').trim(),
       imageCredit: clampText(merged.imageCredit || '', LIMITS.imageCredit),
       kicker: clampText(merged.kicker || DEFAULT_DATA.kicker, LIMITS.kicker),
-      headline: clampText(merged.headline || DEFAULT_DATA.headline, LIMITS.headline),
-      summary: clampText(merged.summary || DEFAULT_DATA.summary, LIMITS.summary),
+      headline: headlineClean,
+      summary: summaryClean,
       source: clampText(merged.source || DEFAULT_DATA.source, LIMITS.source),
       meta: clampText(merged.meta || DEFAULT_DATA.meta, LIMITS.meta),
       cta: clampText(merged.cta || DEFAULT_DATA.cta, LIMITS.cta),
@@ -817,231 +830,350 @@
     return { size, linesCount: lines.length };
   }
 
-  function hexToRgbObj(hex) {
-    const clean = String(hex || '').replace('#', '').trim();
-    if (!/^[0-9a-f]{6}$/i.test(clean)) return { r: 12, g: 24, b: 41 };
-    const n = parseInt(clean, 16);
-    return { r: (n >> 16) & 255, g: (n >> 8) & 255, b: n & 255 };
-  }
-
-  function rgbObjToHex({ r, g, b }) {
-    const to2 = v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0');
-    return `#${to2(r)}${to2(g)}${to2(b)}`;
-  }
-
-  function relativeLuminance(hex) {
-    const { r, g, b } = hexToRgbObj(hex);
-    const chan = v => {
-      const s = v / 255;
-      return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-    };
-    return 0.2126 * chan(r) + 0.7152 * chan(g) + 0.0722 * chan(b);
-  }
-
-  function contrastRatio(hexA, hexB) {
-    const l1 = relativeLuminance(hexA);
-    const l2 = relativeLuminance(hexB);
-    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
-  }
-
-  const COVER_PALETTES = {
-    navy: { bg: '#0c1b30', ink: '#f8fafc', highlights: ['#fbbf24', '#38bdf8', '#fde047'], dark: true },
-    slateTeal: { bg: '#0f2530', ink: '#f8fafc', highlights: ['#38bdf8', '#fbbf24', '#fde047'], dark: true },
-    forest: { bg: '#0b2920', ink: '#f8fafc', highlights: ['#34d399', '#fbbf24', '#fde047'], dark: true },
-    oliveNight: { bg: '#182416', ink: '#f8fafc', highlights: ['#a3e635', '#fbbf24', '#fde047'], dark: true },
-    crimson: { bg: '#280d15', ink: '#f8fafc', highlights: ['#ff7875', '#fbbf24', '#fde047'], dark: true },
-    plum: { bg: '#22132e', ink: '#f8fafc', highlights: ['#f472b6', '#fbbf24', '#fde047'], dark: true },
-    espresso: { bg: '#241710', ink: '#f8fafc', highlights: ['#fbbf24', '#fb923c', '#fde047'], dark: true },
-    indigo: { bg: '#121836', ink: '#f8fafc', highlights: ['#fbbf24', '#60a5fa', '#fde047'], dark: true },
-    crispWhite: { bg: '#ffffff', ink: '#0a111f', highlights: ['#b91c1c'], dark: false },
-    warmIvory: { bg: '#f3ece0', ink: '#17130e', highlights: ['#b91c1c'], dark: false },
-    coolMist: { bg: '#e7eef6', ink: '#0a1526', highlights: ['#b91c1c'], dark: false }
-  };
-
-  function hashStorySeed(text = '') {
-    let h = 2166136261;
-    const str = String(text || '');
-    for (let i = 0; i < str.length; i++) {
-      h ^= str.charCodeAt(i);
-      h = Math.imul(h, 16777619);
-    }
-    return h >>> 0;
-  }
-
-  function classifyBeatCandidates(data, isBrightPhoto) {
-    const text = `${data?.kicker || ''} ${data?.headline || ''} ${data?.summary || ''}`.toLowerCase();
-    if (/(rain|monsoon|cyclone|flood|weather|forest|crop|agri|farm|green|climate|వర్ష|పొగమంచు|తుఫాను|వరద|పంట|అటవీ|చలి|రైతు|సాగు)/.test(text)) {
-      return isBrightPhoto ? ['forest', 'crispWhite', 'oliveNight', 'slateTeal'] : ['forest', 'slateTeal', 'oliveNight', 'navy'];
-    }
-    if (/(accident|death|died|killed|murder|crime|fire|blast|strike|alert|arrest|tragic|మృతి|ప్రమాద|అగ్ని|అరెస్ట్|హత్య|నేర|విషాద|హై అలర్ట్)/.test(text)) {
-      return isBrightPhoto ? ['crimson', 'crispWhite', 'espresso', 'plum'] : ['crimson', 'plum', 'espresso', 'navy'];
-    }
-    if (/(cricket|odi|t20|world cup|ipl|medal|olympic|match|century|stadium|win|సెంచరీ|క్రికెట్|మ్యాచ్|పతక|విజయ)/.test(text)) {
-      return isBrightPhoto ? ['indigo', 'crispWhite', 'navy', 'coolMist'] : ['indigo', 'navy', 'plum', 'slateTeal'];
-    }
-    if (/(gold|temple|festival|heritage|tourism|culture|silver|metro|highway|bridge|airport|ఆలయ|బంగార|పండుగ|ఉత్సవ)/.test(text)) {
-      return isBrightPhoto ? ['warmIvory', 'espresso', 'crispWhite', 'crimson'] : ['espresso', 'crimson', 'plum', 'navy'];
-    }
-    if (/(tech|ai|space|isro|digital|cyber|startup|robot|rbi|budget|tax|economy|ఏఐ|టెక్|డిజిటల్)/.test(text)) {
-      return isBrightPhoto ? ['crispWhite', 'navy', 'coolMist', 'slateTeal'] : ['navy', 'slateTeal', 'indigo', 'plum'];
-    }
-    return isBrightPhoto ? ['crispWhite', 'navy', 'forest', 'warmIvory', 'crimson'] : ['navy', 'forest', 'crimson', 'slateTeal', 'plum', 'espresso'];
-  }
-
-  function rgbToHslSimple(r, g, b) {
-    const rn = r / 255;
-    const gn = g / 255;
-    const bn = b / 255;
-    const max = Math.max(rn, gn, bn);
-    const min = Math.min(rn, gn, bn);
-    const d = max - min;
-    const l = (max + min) / 2;
-    const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
-    let h = 0;
-    if (d !== 0) {
-      if (max === rn) h = ((gn - bn) / d) % 6;
-      else if (max === gn) h = (bn - rn) / d + 2;
-      else h = (rn - gn) / d + 4;
-      h = Math.round(h * 60);
-      if (h < 0) h += 360;
-    }
-    return { h, s, l };
-  }
-
-  function blendDarkBg(avgRgb, fallbackHex) {
-    const base = hexToRgbObj(fallbackHex);
-    const photoTone = {
-      r: Math.min(48, avgRgb.r * 0.22),
-      g: Math.min(54, avgRgb.g * 0.22),
-      b: Math.min(66, avgRgb.b * 0.24)
-    };
-    const hex = rgbObjToHex({
-      r: base.r * 0.68 + photoTone.r * 0.32,
-      g: base.g * 0.68 + photoTone.g * 0.32,
-      b: base.b * 0.68 + photoTone.b * 0.32
-    });
-    return relativeLuminance(hex) <= 0.055 ? hex : fallbackHex;
-  }
-
-  function resolveCoverColorTheme(img, data) {
-    let bottomRgb = null;
-    let isBrightPhoto = false;
-    let huePool = null;
-
-    if (img && img.width > 0 && img.height > 0) {
-      try {
-        const sc = document.createElement('canvas');
-        sc.width = 32;
-        sc.height = 32;
-        const sctx = sc.getContext('2d');
-        sctx.drawImage(img, 0, 0, 32, 32);
-        const pixels = sctx.getImageData(0, 0, 32, 32).data;
-        let rAll = 0; let gAll = 0; let bAll = 0; let wAll = 0;
-        let rBot = 0; let gBot = 0; let bBot = 0; let wBot = 0;
-        for (let y = 0; y < 32; y++) {
-          for (let x = 0; x < 32; x++) {
-            const idx = (y * 32 + x) * 4;
-            if (pixels[idx + 3] < 32) continue;
-            const r = pixels[idx];
-            const g = pixels[idx + 1];
-            const b = pixels[idx + 2];
-            rAll += r; gAll += g; bAll += b; wAll += 1;
-            if (y >= 18) {
-              rBot += r; gBot += g; bBot += b; wBot += 1;
-            }
-          }
-        }
-        if (wAll > 0) {
-          const allAvg = { r: rAll / wAll, g: gAll / wAll, b: bAll / wAll };
-          bottomRgb = wBot > 0 ? { r: rBot / wBot, g: gBot / wBot, b: bBot / wBot } : allAvg;
-          const botLum = (0.299 * bottomRgb.r + 0.587 * bottomRgb.g + 0.114 * bottomRgb.b) / 255;
-          isBrightPhoto = botLum >= 0.42;
-          const { h, s } = rgbToHslSimple(allAvg.r, allAvg.g, allAvg.b);
-          if (s >= 0.14) {
-            if (h >= 92 && h <= 178) {
-              huePool = isBrightPhoto ? ['forest', 'crispWhite', 'oliveNight', 'warmIvory'] : ['forest', 'oliveNight', 'slateTeal'];
-            } else if (h > 178 && h <= 205) {
-              huePool = isBrightPhoto ? ['slateTeal', 'crispWhite', 'coolMist', 'navy'] : ['slateTeal', 'navy', 'forest'];
-            } else if (h > 205 && h <= 268) {
-              huePool = isBrightPhoto ? ['crispWhite', 'navy', 'coolMist', 'indigo'] : ['navy', 'indigo', 'slateTeal', 'plum'];
-            } else if (h >= 325 || h <= 18) {
-              huePool = isBrightPhoto ? ['crimson', 'crispWhite', 'plum', 'warmIvory'] : ['crimson', 'plum', 'espresso'];
-            } else if (h > 18 && h <= 68) {
-              huePool = isBrightPhoto ? ['warmIvory', 'espresso', 'crispWhite', 'crimson'] : ['espresso', 'crimson', 'oliveNight'];
-            }
-          }
-        }
-      } catch (_) {
-        bottomRgb = null;
-      }
-    }
-
-    const candidates = huePool || classifyBeatCandidates(data, isBrightPhoto);
-    const seed = hashStorySeed(`${data?.headline || ''}|${data?.source || ''}|${data?.meta || ''}`);
-    const chosenKey = candidates[seed % candidates.length];
-    const pal = COVER_PALETTES[chosenKey] || COVER_PALETTES.navy;
-
-    if (pal.dark) {
-      const coverBg = bottomRgb ? blendDarkBg(bottomRgb, pal.bg) : pal.bg;
-      let coverAccent = pal.highlights.find(c => contrastRatio(c, coverBg) >= 6.0) || '#fde047';
-      if (contrastRatio(coverAccent, coverBg) < 5.5) coverAccent = '#f8fafc';
-      return {
-        mood: chosenKey,
-        isDark: true,
-        coverBg,
-        coverInk: pal.ink,
-        coverAccent
+  function resolveCoverCategoryTheme(data) {
+    const DESIGN = globalThis.ENROOTONE_DESIGN;
+    const category = DESIGN?.classifyEditorialCategory
+      ? DESIGN.classifyEditorialCategory({
+        category: data?.category,
+        kicker: data?.kicker,
+        headline: data?.headline,
+        summary: data?.summary
+      })
+      : 'TRENDING';
+    const seedKey = `${data?.storyId || ''}|${data?.headline || ''}`;
+    const palette = DESIGN?.resolveCategoryPalette
+      ? DESIGN.resolveCategoryPalette(category, seedKey)
+      : {
+        id: 'trending-white',
+        category: 'TRENDING',
+        bg: '#ffffff',
+        surface: '#f5f8ff',
+        ink: '#071224',
+        mastheadColor: '#1d4ed8',
+        accent: '#1d4ed8',
+        muted: '#475569',
+        border: '#dbeafe',
+        dark: false
       };
+    const typography = DESIGN?.resolveTypographyTokens
+      ? DESIGN.resolveTypographyTokens(category, data?.headline || '', data?.summary || '')
+      : null;
+    return { category, palette, typography };
+  }
+
+  function measureTrackedWordWidth(ctx, word, spacingPx) {
+    const chars = Array.from(String(word || ''));
+    if (!chars.length) return 0;
+    let total = 0;
+    for (let i = 0; i < chars.length; i++) {
+      total += ctx.measureText(chars[i]).width;
+      if (i < chars.length - 1) total += spacingPx;
     }
+    return total;
+  }
+
+  function fitMastheadDisplay(ctx, word, mastheadSpec, maxWidth, maxCapHeight, baseSize = 220) {
+    let size = baseSize;
+    let spacingPx = 0;
+    let width = 0;
+    let ascent = size * 0.72;
+    let descent = size * 0.1;
+
+    while (size >= 72) {
+      ctx.font = `${mastheadSpec.weight} ${size}px ${mastheadSpec.family}`;
+      spacingPx = Math.round(size * (mastheadSpec.letterSpacingEm || 0));
+      width = measureTrackedWordWidth(ctx, word, spacingPx);
+      const metrics = ctx.measureText(word);
+      ascent = metrics.actualBoundingBoxAscent > 0 ? metrics.actualBoundingBoxAscent : Math.round(size * 0.72);
+      descent = metrics.actualBoundingBoxDescent > 0 ? metrics.actualBoundingBoxDescent : Math.round(size * 0.08);
+      if (width <= maxWidth && ascent <= maxCapHeight) break;
+      size -= 4;
+    }
+    return { size, spacingPx, width, ascent, descent };
+  }
+
+  function drawTrackedMasthead(ctx, word, x, baselineY, fit, mastheadSpec, color) {
+    const chars = Array.from(String(word || ''));
+    ctx.save();
+    ctx.font = `${mastheadSpec.weight} ${fit.size}px ${mastheadSpec.family}`;
+    ctx.fillStyle = color;
+    ctx.textBaseline = 'alphabetic';
+    let cursor = x;
+    for (let i = 0; i < chars.length; i++) {
+      ctx.fillText(chars[i], cursor, baselineY);
+      cursor += ctx.measureText(chars[i]).width + fit.spacingPx;
+    }
+    ctx.restore();
+  }
+
+  function buildCoverHeadlineTokens(headline, typo) {
+    const DESIGN = globalThis.ENROOTONE_DESIGN;
+    const raw = String(headline || '').replace(/\s+/g, ' ').trim();
+    const isPureEnglish = typo?.script === 'english';
+    const words = raw.split(/\s+/).filter(Boolean);
+    const range = DESIGN?.pickHighlightRange ? DESIGN.pickHighlightRange(raw, 4) : null;
+
+    return words.map((w, idx) => {
+      const hasTeluguChars = /[\u0C00-\u0C7F]/.test(w);
+      const isStatNum = /^(?:₹|Rs\.?)?\d[\d,.]*(?:%|Cr|Crore|Lakh|K|M|B|st|nd|rd|th)?[!?,.:;]?$/i.test(w);
+      const displayWord = isPureEnglish ? w.toUpperCase() : w;
+      return {
+        text: displayWord,
+        highlighted: Boolean(range && idx >= range.startIdx && idx <= range.endIdx),
+        hasTelugu: hasTeluguChars,
+        isStatNum
+      };
+    });
+  }
+
+  function tokenFontString(tok, fontSize, typo) {
+    if (tok.hasTelugu) {
+      return `800 ${fontSize}px "Noto Sans Telugu", "Nirmala UI", "Gautami", sans-serif`;
+    }
+    if (tok.isStatNum) {
+      const numScale = typo?.script === 'english' ? Math.round(fontSize * 1.04) : fontSize;
+      return `700 ${numScale}px ${typo?.number?.family || '"Oswald", "Inter", sans-serif'}`;
+    }
+    if (typo?.script === 'mixed') {
+      return `800 ${fontSize}px "Inter", "Plus Jakarta Sans", "Noto Sans Telugu", sans-serif`;
+    }
+    const spec = typo?.headline || { family: '"Newsreader", Georgia, serif', weight: 700 };
+    return `${spec.weight} ${fontSize}px ${spec.family}`;
+  }
+
+  function layoutCoverHeadlineRuns(ctx, tokens, typo, maxWidth, opts = {}) {
+    const isTeluguOrMixed = typo?.script !== 'english';
+    const maxSize = opts.maxSize || (isTeluguOrMixed ? 58 : 54);
+    const minSize = opts.minSize || 34;
+    const maxLines = opts.maxLines || 4;
+    const maxHeight = opts.maxHeight || 290;
+    const lineHeightRatio = typo?.headline?.lineHeight || (isTeluguOrMixed ? 1.24 : 1.16);
+
+    const buildForSize = (fSize) => {
+      ctx.font = tokenFontString({ hasTelugu: isTeluguOrMixed, isStatNum: false }, fSize, typo);
+      const spaceW = Math.max(ctx.measureText(' ').width, Math.round(fSize * 0.25));
+      const lines = [];
+      let cur = [];
+      let curW = 0;
+
+      for (const tok of tokens) {
+        ctx.font = tokenFontString(tok, fSize, typo);
+        const w = ctx.measureText(tok.text).width;
+        const addW = cur.length === 0 ? w : spaceW + w;
+        if (curW + addW > maxWidth && cur.length > 0) {
+          lines.push({ tokens: cur, width: curW });
+          cur = [{ ...tok, w }];
+          curW = w;
+        } else {
+          cur.push({ ...tok, w });
+          curW += addW;
+        }
+      }
+      if (cur.length) lines.push({ tokens: cur, width: curW });
+      const totalHeight = lines.length * Math.round(fSize * lineHeightRatio);
+      return { size: fSize, lines, spaceW, lineHeightRatio, totalHeight };
+    };
+
+    let size = maxSize;
+    let built = buildForSize(size);
+    while (size > minSize && (built.lines.length > maxLines || built.totalHeight > maxHeight)) {
+      size -= 2;
+      built = buildForSize(size);
+    }
+
+    if (built.lines.length > maxLines) {
+      built.lines = built.lines.slice(0, maxLines);
+      const lastLine = built.lines[built.lines.length - 1];
+      const lastTok = lastLine?.tokens?.[lastLine.tokens.length - 1];
+      if (lastTok && !lastTok.text.endsWith('…')) {
+        lastTok.text = `${lastTok.text.replace(/[.,;:!?-]+$/, '')}…`;
+        ctx.font = tokenFontString(lastTok, built.size, typo);
+        lastTok.w = ctx.measureText(lastTok.text).width;
+        lastLine.width = lastLine.tokens.reduce((acc, t, idx) => acc + t.w + (idx > 0 ? built.spaceW : 0), 0);
+      }
+      built.totalHeight = built.lines.length * Math.round(built.size * lineHeightRatio);
+    }
+    return built;
+  }
+
+  function computeAdaptiveSlide1Layout(ctx, img, data, theme) {
+    const padX = 68;
+    const contentW = W - padX * 2; // 944px
+    const { category, palette, typography } = theme;
+    const typo = typography;
+
+    // 1. Oversized editorial category masthead, fitted to the same clear grid
+    const mastheadStartSize = category === 'TRENDING' ? 244 : 236;
+    const maxCapHeight = 194;
+    const mastheadFit = fitMastheadDisplay(ctx, category, typo.masthead, contentW, maxCapHeight, mastheadStartSize);
+    const brandBaselineY = 54;
+    const mastheadTop = 91;
+    const mastheadBaselineY = mastheadTop + Math.round(mastheadFit.ascent);
+    const mastheadRuleY = mastheadBaselineY + Math.round(mastheadFit.descent) + 10;
+    const mediaTop = mastheadRuleY + 26;
+
+    // 2. Analyze headline length + image aspect ratio so middle media & headline balance cleanly
+    const tokens = buildCoverHeadlineTokens(data.headline, typo);
+    const headlineCharLen = String(data.headline || '').trim().length;
+    const isShortHeadline = headlineCharLen <= 46;
+    const isLongHeadline = headlineCharLen >= 74;
+    const imgRatio = (img && img.width > 0 && img.height > 0) ? (img.width / img.height) : (4 / 3);
+
+    const hasPhoto = Boolean(img && img.width > 0 && img.height > 0);
+    let mediaH = 560;
+    let mediaW = contentW;
+    if (!hasPhoto) {
+      mediaH = 380;
+    } else if (imgRatio < 0.88) {
+      // Portrait photo: keep vertical subject clear and un-cropped inside a tall centered frame
+      mediaH = isLongHeadline ? 570 : 620;
+      mediaW = Math.max(480, Math.min(contentW, Math.round(mediaH * imgRatio)));
+    } else if (imgRatio <= 1.18) {
+      // Square / near-square photo
+      mediaH = isLongHeadline ? 545 : 600;
+      mediaW = Math.min(contentW, Math.round(mediaH * Math.max(1.0, imgRatio)));
+      if (mediaW >= 780) mediaW = contentW;
+    } else {
+      // Landscape 4:3 or 16:9 photo
+      const naturalH = Math.round(contentW / imgRatio);
+      mediaH = Math.max(isShortHeadline ? 530 : 490, Math.min(isLongHeadline ? 560 : 620, naturalH));
+      mediaW = contentW;
+    }
+
+    const mediaX = padX + Math.round((contentW - mediaW) / 2);
+    const bottomSafeY = H - 56;
+    const minGapBelowMedia = 34;
+    const maxHeadlineBudgetH = Math.max(180, bottomSafeY - (mediaTop + mediaH + minGapBelowMedia));
+
+    // Step headline font size carefully inside available vertical space below media
+    const maxHeadSize = isShortHeadline
+      ? (typo.script === 'english' ? 62 : 64)
+      : (isLongHeadline ? 48 : 56);
+    const layout = layoutCoverHeadlineRuns(ctx, tokens, typo, contentW, {
+      maxSize: maxHeadSize,
+      minSize: 34,
+      maxLines: 4,
+      maxHeight: maxHeadlineBudgetH
+    });
+
+    // If short headline + landscape photo left extra slack, expand media gently within natural aspect bounds
+    const slack = maxHeadlineBudgetH - layout.totalHeight;
+    if (hasPhoto && slack > 75 && imgRatio >= 1.18) {
+      const bonus = Math.min(60, Math.round(slack * 0.45));
+      mediaH += bonus;
+    }
+
+    const availHeadTop = mediaTop + mediaH + minGapBelowMedia;
+    const remainingHeadSpace = bottomSafeY - availHeadTop;
+    const headlineTopY = availHeadTop + Math.max(0, Math.round((remainingHeadSpace - layout.totalHeight) * 0.4));
 
     return {
-      mood: chosenKey,
-      isDark: false,
-      coverBg: pal.bg,
-      coverInk: pal.ink,
-      coverAccent: pal.highlights[0] || '#b91c1c'
+      padX,
+      contentW,
+      category,
+      palette,
+      typo,
+      brandBaselineY,
+      mastheadFit,
+      mastheadBaselineY,
+      mastheadRuleY,
+      mastheadAlignedX: category === 'BREAKING'
+        ? padX
+        : (category === 'TRENDING' ? padX + Math.round((contentW - mastheadFit.width) / 2) : padX),
+      mediaX,
+      mediaY: mediaTop,
+      mediaW,
+      mediaH,
+      headlineLayout: layout,
+      headlineTopY
     };
   }
 
-  // Slide 1 Cover ONLY: Diverse photo & story-matched color (or crisp white on bright scenes) + pure white Slides 2+
+  // Slide 1 Cover ONLY: Editorial 3-category masthead + crisp un-fogged middle photo + highlighted headline below
   function renderCleanWhiteCover(ctx, tpl, data, img, coverTheme = null) {
-    const theme = coverTheme || resolveCoverColorTheme(img, data);
-    ctx.fillStyle = theme.coverBg;
+    const theme = coverTheme || resolveCoverCategoryTheme(data);
+    const slot = computeAdaptiveSlide1Layout(ctx, img, data, theme);
+    const { palette, typo } = slot;
+
+    // 1. Category-locked editorial canvas background
+    ctx.fillStyle = palette.bg;
     ctx.fillRect(0, 0, W, H);
 
-    const photoH = 760;
-    drawImageSlot(ctx, img, 0, 0, W, photoH, tpl, 0);
+    // 2. Publication line and edition label establish a consistent cover identity
+    ctx.save();
+    ctx.fillStyle = palette.accent;
+    ctx.fillRect(0, 0, W, 7);
+    ctx.font = '700 21px Georgia, "Times New Roman", serif';
+    ctx.fillStyle = palette.dark ? 'rgba(250,246,238,0.92)' : palette.ink;
+    ctx.fillText('enrootone', slot.padX, slot.brandBaselineY);
+    const wordW = ctx.measureText('enrootone').width;
+    if (data.brandSuffix) {
+      ctx.fillStyle = palette.accent;
+      ctx.fillText('.', slot.padX + wordW + 1, slot.brandBaselineY);
+      const dotW = ctx.measureText('.').width;
+      ctx.font = `600 17px ${typo.supporting.family}`;
+      ctx.fillStyle = palette.muted;
+      ctx.fillText(data.brandSuffix, slot.padX + wordW + dotW + 2, slot.brandBaselineY);
+    }
+    const edition = String(data.kicker || 'TELUGU NEWS').trim().toUpperCase();
+    if (edition) {
+      ctx.font = '700 15px "Inter", "Plus Jakarta Sans", Arial, sans-serif';
+      ctx.fillStyle = palette.muted;
+      ctx.textAlign = 'right';
+      ctx.fillText(edition, W - slot.padX, slot.brandBaselineY, 360);
+      ctx.textAlign = 'left';
+    }
+    ctx.strokeStyle = palette.border;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(slot.padX, 69);
+    ctx.lineTo(W - slot.padX, 69);
+    ctx.stroke();
+    ctx.restore();
 
-    // Subtle top shadow for clean white watermark legibility
-    drawGradient(ctx, 0, 0, W, 140, [
-      [0, 'rgba(10,17,31,0.52)'],
-      [1, 'rgba(10,17,31,0)']
-    ]);
+    // 3. Large ink masthead, with one category-colored rule for a restrained accent
+    drawTrackedMasthead(
+      ctx,
+      slot.category,
+      slot.mastheadAlignedX,
+      slot.mastheadBaselineY,
+      slot.mastheadFit,
+      typo.masthead,
+      palette.ink
+    );
+    ctx.fillStyle = palette.accent;
+    ctx.fillRect(slot.mastheadAlignedX, slot.mastheadRuleY, 82, 6);
 
-    // Light edge feather on crisp light covers (zero heavy fog) vs smooth melt on rich dark colors
-    const fadeStart = theme.isDark ? 550 : 675;
-    drawGradient(ctx, 0, fadeStart, W, photoH - fadeStart, [
-      [0, hexToRgba(theme.coverBg, 0)],
-      [0.52, hexToRgba(theme.coverBg, theme.isDark ? 0.68 : 0.58)],
-      [0.92, hexToRgba(theme.coverBg, 0.97)],
-      [1, theme.coverBg]
-    ]);
-    ctx.fillStyle = theme.coverBg;
-    ctx.fillRect(0, photoH - 2, W, H - photoH + 2);
+    // 4. Crisp middle photograph — zero overlay, framed by a fine editorial keyline
+    drawImageSlot(ctx, img, slot.mediaX, slot.mediaY, slot.mediaW, slot.mediaH, {
+      ...tpl,
+      photoPalette: [palette.bg, palette.surface, palette.accent],
+      style: { ...tpl?.style, accent: palette.accent }
+    }, 0);
+    ctx.strokeStyle = palette.border;
+    ctx.lineWidth = 1;
+    ctx.strokeRect(slot.mediaX + 0.5, slot.mediaY + 0.5, slot.mediaW - 1, slot.mediaH - 1);
 
-    drawMinimalBrandHeader(ctx, data, true, false);
+    // 5. Strong left-aligned headline below the photograph with selective accent highlight
+    const hl = slot.headlineLayout;
+    const step = Math.round(hl.size * hl.lineHeightRatio);
+    const alignX = slot.padX;
+    const baselineOffset = Math.round(hl.size * (typo.script === 'english' ? 0.86 : 0.90));
 
-    // Center bold ExtraBold heading inside lower-middle area (NO line, NO subtext, NO badges)
-    const zoneTop = 665;
-    const zoneBottom = H - 84;
-    const zoneCenterY = Math.round((zoneTop + zoneBottom) / 2);
-    drawCenteredAccentHeadline(ctx, data.headline, W / 2, zoneCenterY, W - 128, {
-      size: /[\u0C00-\u0C7F]/.test(data.headline || '') ? 72 : 70,
-      min: 44,
-      maxLines: 5,
-      color: theme.coverInk,
-      accentColor: theme.coverAccent
+    ctx.save();
+    ctx.textBaseline = 'alphabetic';
+    hl.lines.forEach((line, lIdx) => {
+      let cursor = alignX;
+      const baselineY = slot.headlineTopY + baselineOffset + lIdx * step;
+      line.tokens.forEach((tok, tIdx) => {
+        if (tIdx > 0) cursor += hl.spaceW;
+        ctx.font = tokenFontString(tok, hl.size, typo);
+        ctx.fillStyle = tok.highlighted ? palette.accent : palette.ink;
+        ctx.fillText(tok.text, cursor, baselineY);
+        cursor += tok.w;
+      });
     });
+    ctx.restore();
   }
 
   const POSTURES = {
@@ -1208,9 +1340,7 @@
     const scale = canvas.width / W;
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    const coverTheme = slideIdx === 0
-      ? resolveCoverColorTheme((await (data.imageUrl ? loadImage(data.imageUrl) : Promise.resolve({ img: null }))).img, data)
-      : null;
+    const coverTheme = slideIdx === 0 ? resolveCoverCategoryTheme(data) : null;
     const targetUrl = slideIdx === 0
       ? data.imageUrl
       : (slideObj?.textOnly ? '' : (slideObj?.imageUrl || (slideObj?.imageTreatment === 'continuity' ? data.imageUrl : '')));

@@ -448,7 +448,21 @@
       };
     });
 
+    const DESIGN = globalThis.ENROOTONE_DESIGN;
+    const editorialCategory = DESIGN?.classifyEditorialCategory
+      ? DESIGN.classifyEditorialCategory({
+        category: story.category,
+        kicker: story.kicker,
+        headline,
+        summary: coverSummary,
+        body: paragraphs.join(' '),
+        tags: story.customHashtags
+      })
+      : 'TRENDING';
+
     return ENGINE.normalizeData({
+      storyId: story.id || '',
+      category: editorialCategory,
       brandBadge: channel?.brandBadge || 'ENROOTONE',
       brandSuffix: channel?.brandSuffix || '',
       imageUrl,

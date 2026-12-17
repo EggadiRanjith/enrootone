@@ -283,6 +283,8 @@ export async function createVideoRenderer(repoRoot) {
 
     try {
       const inputProps = {
+        storyId: cardData.storyId || '',
+        category: cardData.category || '',
         brandSuffix: cardData.brandSuffix || 'telugu.news',
         kicker: cardData.kicker || 'TELANGANA',
         headline: cardData.headline || '',

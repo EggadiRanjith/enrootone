@@ -1,10 +1,31 @@
 {
-  "lastSheetRow": 30,
+  "lastSheetRow": 32,
   "seen": {
     "s_fc7dbc36": 1797520818023,
-    "s_28f0eb7a": 1797534677004
+    "s_28f0eb7a": 1797534677004,
+    "s_397a0fd6": 1797537103322
   },
   "published": [
+    {
+      "id": "s_397a0fd6",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Bengal Mine Blast Toll Hits 36; Rescue Teams Face 5-7 Day Hazardous Operation",
+      "link": "sheet://row-32",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (7307 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532643/enrootone/"
+      ],
+      "facebookId": "1204850771962111",
+      "instagramId": "18130701710297254",
+      "at": 1797537103322
+    },
     {
       "id": "s_28f0eb7a",
       "channelId": "india",

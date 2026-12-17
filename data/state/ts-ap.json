@@ -35,9 +35,32 @@
     "s_b2ea19b9": 1797540448614,
     "s_e6333e59": 1797547602084,
     "s_37f68f47": 1797547605181,
-    "s_e427d20c": 1797547607687
+    "s_e427d20c": 1797547607687,
+    "s_c144e48e": 1797551600700
   },
   "published": [
+    {
+      "id": "s_c144e48e",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్‌లో 2027 న్యూ ఇయర్ వేడుకలకు కొత్త రూల్స్! అర్ధరాత్రి 1 గంట వరకే అనుమతి!",
+      "link": "https://www.sakshi.com/telugu-news/telangana/hyderabad-police-impose-restrictions-new-year-2027-celebrations-2990167",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Sakshi",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1CySp74EcydYoytQABbkvE2Y8DLaXk6yR (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127046581489140",
+      "instagramId": "18123323005969620",
+      "instagramCommentId": "18109641740636532",
+      "facebookCommentId": "122127046581489140_1546970800667953",
+      "at": 1797551600700
+    },
     {
       "id": "s_b2ea19b9",
       "channelId": "ts-ap",

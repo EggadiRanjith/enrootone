@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 33,
+  "lastSheetRow": 35,
   "seen": {
     "s_67498f81": 1797299215030,
     "s_2db7443a": 1797310023718,
@@ -26,9 +26,32 @@
     "s_85b59592": 1797535163239,
     "s_deb5e845": 1797536794300,
     "s_10e7be48": 1797540482066,
-    "s_e06a095b": 1797547639969
+    "s_e06a095b": 1797547639969,
+    "s_d97afe4a": 1797551635439
   },
   "published": [
+    {
+      "id": "s_d97afe4a",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "IMD Warns of Dense Fog Across North India for 5 Days; Flights & Trains Hit",
+      "link": "https://www.livemint.com/news/india/dense-fog-likely-to-disrupt-transport-across-north-india-over-next-5-days-imd-11797518540932.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1nrD14jlQkfom100fm3WgPKy1xYeTvchF (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142516057455582",
+      "instagramId": "18272704303307587",
+      "instagramCommentId": "18197856154394883",
+      "facebookCommentId": "122142516057455582_2322170641895299",
+      "at": 1797551635439
+    },
     {
       "id": "s_e06a095b",
       "channelId": "india",

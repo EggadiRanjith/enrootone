@@ -1052,10 +1052,10 @@
     const mastheadStartSize = category === 'EXCLUSIVE' ? 228 : 238;
     const maxCapHeight = 178;
     const mastheadFit = fitMastheadDisplay(ctx, category, typo.masthead, contentW, maxCapHeight, mastheadStartSize);
-    const brandBaselineY = 50;
-    const mastheadTop = 76;
+    const brandBaselineY = 48;
+    const mastheadTop = 92;
     const mastheadBaselineY = mastheadTop + Math.round(mastheadFit.ascent);
-    const mediaTop = mastheadBaselineY + Math.round(mastheadFit.descent) + 20;
+    const mediaTop = mastheadBaselineY + Math.round(mastheadFit.descent) + 26;
 
     // 2. Build bolder Slide 1 headline + crisp optional lead deck first so lower zone fills cleanly
     const tokens = buildCoverHeadlineTokens(data.headline, typo);

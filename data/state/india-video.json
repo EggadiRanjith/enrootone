@@ -1,9 +1,32 @@
 {
-  "lastSheetRow": 27,
+  "lastSheetRow": 30,
   "seen": {
-    "s_fc7dbc36": 1797520818023
+    "s_fc7dbc36": 1797520818023,
+    "s_28f0eb7a": 1797534677004
   },
   "published": [
+    {
+      "id": "s_28f0eb7a",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Rahul Gandhi Offers Prayers at Vrindavan's Banke Bihari Temple; Meets Sewayats",
+      "link": "sheet://row-30",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (11393 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532635/enrootone/"
+      ],
+      "facebookId": "1885436180248680",
+      "instagramId": "17969240616233172",
+      "instagramCommentId": "18076696076788648",
+      "facebookCommentId": "1885436180248680_1519095070159824",
+      "at": 1797534677004
+    },
     {
       "id": "s_fc7dbc36",
       "channelId": "india",

@@ -27,9 +27,32 @@
     "s_97bc15c5": 1797493708337,
     "s_37a64775": 1797504420327,
     "s_4271ed85": 1797515971603,
-    "s_cbebb272": 1797518315329
+    "s_cbebb272": 1797518315329,
+    "s_fc42b6be": 1797518809468
   },
   "published": [
+    {
+      "id": "s_fc42b6be",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీలో రూ.85,000 కోట్ల గ్రీన్ హైడ్రోజన్ హబ్! పుడిమడక, కాకినాడలో భారీ ప్రాజెక్టులు!",
+      "link": "https://telugu.abplive.com/andhra-pradesh/chandrababu-naidu-green-hydrogen-summit-amaravati-srm-university-pralhad-joshi-power-reforms-265924",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: ABP Desam",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1iphbuJ8aMcldTW98rZK3ihItwHnL4vvG (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122126967153489140",
+      "instagramId": "18439121338144051",
+      "instagramCommentId": "18130040971906138",
+      "facebookCommentId": "122126967153489140_1073466049107743",
+      "at": 1797518809468
+    },
     {
       "id": "s_cbebb272",
       "channelId": "ts-ap",

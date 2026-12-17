@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 24,
+  "lastSheetRow": 25,
   "seen": {
     "s_85b59592": 1797263231296,
     "s_67498f81": 1797299215030,
@@ -19,9 +19,30 @@
     "s_2ed0fef6": 1797493737470,
     "s_ea0b7a5d": 1797504689461,
     "s_3adc4e50": 1797516005098,
-    "s_59786771": 1797518347826
+    "s_59786771": 1797518347826,
+    "s_acf2ea1e": 1797518835274
   },
   "published": [
+    {
+      "id": "s_acf2ea1e",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Supreme Court Bans Construction on Ganga Floodplains; Orders ISRO Satellite Watch",
+      "link": "https://www.businesstoday.in/india/story/supreme-court-bans-construction-across-ganga-floodplains-tells-states-to-remove-illegal-structures-574117-2026-12-17",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Business Today",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1OSvzhx_9FOpE-ce2kNFDtLQVvhGZHG1f (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142444453455582",
+      "instagramId": "17889228549628181",
+      "at": 1797518835274
+    },
     {
       "id": "s_59786771",
       "channelId": "india",

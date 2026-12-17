@@ -122,7 +122,7 @@
     }));
   }
 
-  const CATEGORIES = ['BREAKING', 'TRENDING', 'EXCLUSIVE'];
+  const CATEGORIES = ['BREAKING', 'BIG STORY', 'ALERT', 'POLICY', 'TRENDING', 'EXCLUSIVE', 'SPOTLIGHT'];
 
   const CATEGORY_PALETTES = {
     BREAKING: [
@@ -148,6 +148,84 @@
         accent: '#b91c1c',
         muted: '#4a423c',
         border: '#ddd3c2',
+        dark: false
+      }
+    ],
+    'BIG STORY': [
+      {
+        id: 'bigstory-white',
+        category: 'BIG STORY',
+        bg: '#ffffff',
+        surface: '#ffffff',
+        ink: '#111827',
+        mastheadColor: '#111827',
+        accent: '#b91c1c',
+        muted: '#4b5563',
+        border: '#e5e7eb',
+        dark: false
+      },
+      {
+        id: 'bigstory-warm',
+        category: 'BIG STORY',
+        bg: '#fbf8f3',
+        surface: '#ffffff',
+        ink: '#111827',
+        mastheadColor: '#111827',
+        accent: '#991b1b',
+        muted: '#4b5563',
+        border: '#e5dccb',
+        dark: false
+      }
+    ],
+    ALERT: [
+      {
+        id: 'alert-white',
+        category: 'ALERT',
+        bg: '#ffffff',
+        surface: '#ffffff',
+        ink: '#18181b',
+        mastheadColor: '#18181b',
+        accent: '#c2410c',
+        muted: '#52525b',
+        border: '#fed7aa',
+        dark: false
+      },
+      {
+        id: 'alert-cream',
+        category: 'ALERT',
+        bg: '#fffaf2',
+        surface: '#ffffff',
+        ink: '#1c1917',
+        mastheadColor: '#1c1917',
+        accent: '#b45309',
+        muted: '#57534e',
+        border: '#fde68a',
+        dark: false
+      }
+    ],
+    POLICY: [
+      {
+        id: 'policy-white',
+        category: 'POLICY',
+        bg: '#ffffff',
+        surface: '#ffffff',
+        ink: '#0f172a',
+        mastheadColor: '#0f172a',
+        accent: '#1e3a8a',
+        muted: '#475569',
+        border: '#cbd5e1',
+        dark: false
+      },
+      {
+        id: 'policy-slate',
+        category: 'POLICY',
+        bg: '#f4f6fa',
+        surface: '#ffffff',
+        ink: '#0f172a',
+        mastheadColor: '#0f172a',
+        accent: '#1e40af',
+        muted: '#475569',
+        border: '#dbe3f0',
         dark: false
       }
     ],
@@ -202,6 +280,32 @@
         border: '#ded5c3',
         dark: false
       }
+    ],
+    SPOTLIGHT: [
+      {
+        id: 'spotlight-white',
+        category: 'SPOTLIGHT',
+        bg: '#ffffff',
+        surface: '#ffffff',
+        ink: '#1a1612',
+        mastheadColor: '#1a1612',
+        accent: '#855f11',
+        muted: '#57534e',
+        border: '#e7dfd0',
+        dark: false
+      },
+      {
+        id: 'spotlight-ivory',
+        category: 'SPOTLIGHT',
+        bg: '#faf6ee',
+        surface: '#ffffff',
+        ink: '#1c1917',
+        mastheadColor: '#1c1917',
+        accent: '#92400e',
+        muted: '#57534e',
+        border: '#e5dac5',
+        dark: false
+      }
     ]
   };
 
@@ -240,14 +344,18 @@
   function normalizeExplicitCategory(raw) {
     const upper = String(raw || '').trim().toUpperCase().replace(/[^A-Z]/g, '');
     if (upper === 'BREAKING' || upper === 'BREAKINGNEWS') return 'BREAKING';
-    if (upper === 'TRENDING' || upper === 'TRENDINGNEWS') return 'TRENDING';
+    if (upper === 'BIGSTORY' || upper === 'TOPSTORY' || upper === 'NATIONAL' || upper === 'LEADSTORY') return 'BIG STORY';
+    if (upper === 'ALERT' || upper === 'WARNING' || upper === 'ADVISORY' || upper === 'WEATHERALERT') return 'ALERT';
+    if (upper === 'POLICY' || upper === 'EXPLAINED' || upper === 'EXPLAINER' || upper === 'GOVT' || upper === 'ECONOMY') return 'POLICY';
+    if (upper === 'TRENDING' || upper === 'TRENDINGNEWS' || upper === 'VIRAL') return 'TRENDING';
     if (upper === 'EXCLUSIVE' || upper === 'EXCLUSIVES' || upper === 'SPECIALREPORT') return 'EXCLUSIVE';
+    if (upper === 'SPOTLIGHT' || upper === 'FEATURE' || upper === 'INSPIRING' || upper === 'HERITAGE') return 'SPOTLIGHT';
     return '';
   }
 
   /**
-   * Classifies a story strictly into BREAKING, TRENDING, or EXCLUSIVE.
-   * Respects explicit metadata first and avoids false positives on passive mentions of courts/budgets/viral terms.
+   * Classifies a story across 7 editorial mastheads (BREAKING, BIG STORY, ALERT, POLICY, TRENDING, EXCLUSIVE, SPOTLIGHT)
+   * matched strictly to actual story content, with deterministic tie-breaking so consecutive stories vary cleanly.
    */
   function classifyEditorialCategory(input = {}) {
     const explicit = normalizeExplicitCategory(input.category)
@@ -269,57 +377,92 @@
     const leadLower = `${head} ${sum}`.toLowerCase();
     const fullLower = `${leadLower} ${body.slice(0, 600)}`.toLowerCase();
 
-    // Strong passive/explanatory disqualifiers so backgrounders or tips don't trigger BREAKING
     const passiveExplainerRe = /\b(?:explainer|explained|how to|tips|guide|analysis|opinion|history of|routine|hearing adjourned|seeks report|status report|seeks reply)\b|విశ్లేషణ|ఎలా\s+చేయాలి|సూచనలు|వాయిదా/i;
     const isPassiveExplainer = passiveExplainerRe.test(headLower);
 
-    // 1. BREAKING scoring (active emergencies, fatal/severe incidents, acute weather red-alerts, active court orders/verdicts, urgent crackdowns)
-    let breakingScore = 0;
+    const scores = {
+      BREAKING: 0,
+      'BIG STORY': 0,
+      ALERT: 0,
+      POLICY: 0,
+      TRENDING: 0,
+      EXCLUSIVE: 0,
+      SPOTLIGHT: 0
+    };
+
+    // 1. BREAKING: urgent emergencies, fatal incidents, acute disasters, strikes, actionable court stays/verdicts
     if (!isPassiveExplainer) {
-      if (/\b(?:breaking|just in|red alert|orange alert|flash flood|earthquake|derail|plane crash|building collapse|stampede|curfew|blast|explosion|massive fire|tragic death)\b|బ్రేకింగ్|రెడ్ అలర్ట్|భూకంప|కూలిన|పేలుడు|భారీ అగ్ని|విషాద/i.test(headLower)) {
-        breakingScore += 5;
+      if (/\b(?:breaking|just in|red alert|flash flood|earthquake|derail|plane crash|building collapse|stampede|curfew|blast|explosion|massive fire|tragic death)\b|బ్రేకింగ్|రెడ్ అలర్ట్|భూకంప|కూలిన|పేలుడు|భారీ అగ్ని|విషాద/i.test(headLower)) {
+        scores.BREAKING += 6;
       }
       if (/\b(?:killed|dead|dies|died|injured|fatal|accident|crash|collision|drowned|cyclone|evacuate|arrested|raids?|suspended|dismissed|seized)\b|మృతి|మరణం|గాయాలు|ప్రమాదం|తుఫాను|వరద|అరెస్ట్|దాడులు|సస్పెండ్|సీజ్/i.test(headLower)) {
-        breakingScore += 3;
+        scores.BREAKING += 4;
       }
-      // Active court rulings ONLY when headline signals an actionable order/verdict/stay/conviction (never mere court mention)
       if (/\b(?:supreme court|high court)\b[\s\S]{0,45}\b(?:strikes down|quashes|stays|convicts|grants bail|rejects bail|orders immediate|bans|halts)\b|సుప్రీంకోర్టు\s+సంచలన\s+తీర్పు|హైకోర్టు\s+కీలక\s+ఆదేశాలు|స్టే/i.test(headLower)) {
-        breakingScore += 4;
+        scores.BREAKING += 5;
       }
-      // Acute civic disruption in headline
-      if (/\b(?:bandh|shutdown|evacuation|emergency|rescue ops|toxic leak|bridge collapse)\b|బంద్|అత్యవసర|రెస్క్యూ|భారీ\s+వర్ష\s+హెచ్చరిక/i.test(leadLower)) {
-        breakingScore += 3;
+      if (/\b(?:bandh|shutdown|evacuation|emergency|rescue ops|toxic leak|bridge collapse)\b|బంద్|అత్యవసర|రెస్క్యూ/i.test(leadLower)) {
+        scores.BREAKING += 3;
       }
     }
 
-    // 2. EXCLUSIVE scoring (investigative findings, special reports, major policy/tax shake-ups, cabinet structural approvals, space/infra milestones)
-    let exclusiveScore = 0;
+    // 2. ALERT: weather warnings, recalls, advisories, traffic/rail disruptions, exam/hall-ticket deadlines
+    if (/\b(?:alert|warning|advisory|imd|rain forecast|heatwave|cold wave|fog|recall|contaminated|deadline|last date|cancelled|diverted|power cut|water supply|traffic jam)\b|హెచ్చరిక|అలర్ట్|వర్ష సూచన|వడగాల్పు|చలి|పొగమంచు|రీకాల్|రద్దు|దారి మళ్లింపు|గడువు|హాల్ టికెట్/i.test(leadLower)) {
+      scores.ALERT += 5;
+    }
+
+    // 3. EXCLUSIVE: investigations, audits, special reports, multi-crore infra/ISRO/tech scoops
     if (/\b(?:exclusive|special report|investigation|investigates|exposed|audit reveals|inside story|confidential|leaked report|data reveals|white paper)\b|ఎక్స్‌క్లూజివ్|ప్రత్యేక కథనం|బట్టబయలు|నివేదికలో సంచలన/i.test(leadLower)) {
-      exclusiveScore += 6;
+      scores.EXCLUSIVE += 7;
     }
-    if (/\b(?:shake-up|overhaul|structural reform|new framework|masterplan|cabinet clears|cabinet approves|parliament passes|bill becomes law|phase-2|corridor cleared|isro launches|lunar mission|deep-dive)\b|కీలక సంస్కరణ|కేబినెట్ ఆమోదం|మాస్టర్ ప్లాన్|రెండో దశ|కొత్త విధానం/i.test(headLower)) {
-      exclusiveScore += 4;
+    if (/\b(?:shake-up|overhaul|structural reform|masterplan|cabinet clears|cabinet approves|parliament passes|bill becomes law|phase-2|corridor cleared|isro launches|lunar mission)\b|కీలక సంస్కరణ|కేబినెట్ ఆమోదం|మాస్టర్ ప్లాన్|రెండో దశ|కొత్త విధానం/i.test(headLower)) {
+      scores.EXCLUSIVE += 5;
     }
-    // Multi-crore policy/infra approval (must have large capital/institutional signal, NOT ordinary household budget tips)
     if (/(?:₹\s?[\d,.]+\s*(?:cr|crore|lakh crore)|కోట్ల\s*(?:రూపాయల|ప్రాజెక్ట్|ప్రతిపాదన))/i.test(headLower)
       && /\b(?:cabinet|centre|ministry|corridor|metro|policy|scheme|investment|reserve bank|rbi|repo rate|sebi|infrastructure|approved|clears|sanctioned)\b|ప్రభుత్వం|కేబినెట్|మెట్రో|పెట్టుబడి|పథకం|ఆమోదం|ఆర్బీఐ/i.test(fullLower)) {
-      exclusiveScore += 3;
+      scores.EXCLUSIVE += 4;
     }
 
-    // 3. TRENDING scoring (viral clips, sports, consumer life, weather updates, exams/jobs, cinema/festivals, public debate)
-    let trendingScore = 1; // clean baseline for lively newsroom coverage when neither urgent emergency nor deep exclusive dominates
-    if (/\b(?:viral|trending|watch|spotted|crowd|fans|celebration|reaction|debate|record|century|ipl|cricket|world cup|t20|medal|gold price|silver price|metro trial|bus|traffic|weather|rain forecast|fog|hall ticket|results|exam)\b|వైరల్|ట్రెండింగ్|సెంచరీ|క్రికెట్|మ్యాచ్|అభిమానులు|విజయం|బంగారం|మెట్రో|ట్రాఫిక్|వర్ష సూచన|పొగమంచు|ఫలితాలు|హాల్ టికెట్/i.test(leadLower)) {
-      trendingScore += 4;
+    // 4. POLICY: rules, SEBI/RBI/NMC portals, tax/fee waivers, govt schemes, pensions, jobs, budgets, admissions
+    if (/\b(?:policy|mandates|rules|guidelines|sebi|rbi|nmc|ugc|cbse|neet|upsc|tgpsc|appsc|scheme|welfare|subsidy|waives?|waiver|exemption|stamp duty|registration|pension|allowance|recruitment|notification|jobs?|vacancies|budget|tax|gst|repo rate|tariff)\b|పథకం|నిబంధన|మార్గదర్శక|రాయితీ|మాఫీ|రద్దు|ఉద్యోగాలు|నోటిఫికేషన్|ప్రిలిమ్స్|పింఛన్|సబ్సిడీ|బడ్జెట్|పన్ను|బోనస్/i.test(leadLower)) {
+      scores.POLICY += 5;
     }
-    // Viral/popular stories must stay TRENDING rather than falsely escalating to BREAKING unless extreme emergency
-    if (/\b(?:viral|trending|spotted|fans|celebrates|autograph)\b|వైరల్|అభిమానులు/i.test(headLower) && breakingScore < 5) {
+
+    // 5. SPOTLIGHT: human achievements, fellowships, farmers, toppers, temple/heritage/pilgrimage, community pride
+    if (/\b(?:fellowship|scholarship|topper|record|success story|farmer|village|youth|student|temple|darshan|prayers|pilgrim|heritage|award|honoured|inspire|inspiring|hero|saves? life)\b|రికార్డు|విజయం|రైతు|యువతి|యువకుడు|విద్యార్థి|ఫెలోషిప్|ఆలయం|దర్శనం|పూజలు|సన్మానం|అవార్డు|స్ఫూర్తి/i.test(leadLower)) {
+      scores.SPOTLIGHT += 5;
+    }
+
+    // 6. BIG STORY: PM/CM/President/Cabinet/international diplomacy, airspace/border bans, major corporate/national moves
+    if (/\b(?:pm modi|prime minister|president|rahul gandhi|cm |chief minister|chandrababu|revanth|parliament|supreme court|high court|summit|bilateral|airspace|pakistan|china|usa|extends ban|strategic|nationwide)\b|ప్రధాని|మోదీ|ముఖ్యమంత్రి|చంద్రబాబు|రేవంత్|రాహుల్|పార్లమెంట్|దేశవ్యాప్త|అంతర్జాతీయ/i.test(leadLower)) {
+      scores['BIG STORY'] += 4;
+    }
+
+    // 7. TRENDING: viral clips, sports/cricket, cinema/trailers, gold/silver prices, social buzz
+    if (/\b(?:viral|trending|watch|spotted|crowd|fans|celebration|reaction|debate|century|ipl|cricket|world cup|t20|medal|gold price|silver price|trailer|teaser|cinema|movie|actor|autograph)\b|వైరల్|ట్రెండింగ్|సెంచరీ|క్రికెట్|మ్యాచ్|అభిమానులు|ట్రైలర్|టీజర్|సినిమా|మూవీ|బంగారం|వెండి/i.test(leadLower)) {
+      scores.TRENDING += 5;
+    }
+
+    // Viral/fans clips stay TRENDING unless extreme BREAKING emergency
+    if (/\b(?:viral|trending|spotted|fans|celebrates|autograph|trailer|teaser)\b|వైరల్|అభిమానులు|ట్రైలర్/i.test(headLower) && scores.BREAKING < 5) {
       return 'TRENDING';
     }
 
-    if (breakingScore >= 4 && breakingScore >= exclusiveScore) return 'BREAKING';
-    if (exclusiveScore >= 4 && exclusiveScore > breakingScore) return 'EXCLUSIVE';
-    if (breakingScore >= 3 && trendingScore <= 2) return 'BREAKING';
-    return 'TRENDING';
+    let bestCat = '';
+    let bestScore = 0;
+    const priorityOrder = ['BREAKING', 'EXCLUSIVE', 'ALERT', 'POLICY', 'SPOTLIGHT', 'BIG STORY', 'TRENDING'];
+    for (const cat of priorityOrder) {
+      if (scores[cat] > bestScore) {
+        bestScore = scores[cat];
+        bestCat = cat;
+      }
+    }
+    if (bestScore >= 3) return bestCat;
+
+    // Deterministic variety across non-matched general stories so consecutive feeds never stall on TRENDING alone
+    const fallbackPool = ['BIG STORY', 'TRENDING', 'SPOTLIGHT', 'POLICY'];
+    const idx = hashDeterministic(head || sum || 'enrootone') % fallbackPool.length;
+    return fallbackPool[idx];
   }
 
   function resolveCategoryPalette(categoryInput = '', seedText = '', opts = {}) {
@@ -374,31 +517,23 @@
     const supportingScript = detectScriptMode(supporting || headline);
     const stat = detectLargeStatistic(headline);
 
+    const buildMastheadSpec = (fallbackFamily, highlightTailChars = 3) => ({
+      family: `"Perandory", ${fallbackFamily}, Georgia, "Arial Narrow", sans-serif`,
+      weight: 400,
+      letterSpacingEm: 0,
+      stretchToFit: true,
+      highlightTailChars,
+      textTransform: 'uppercase'
+    });
+
     const mastheadByCat = {
-      BREAKING: {
-        family: '"Perandory", "Bodoni Moda", Georgia, "Arial Narrow", sans-serif',
-        weight: 400,
-        letterSpacingEm: 0,
-        stretchToFit: true,
-        highlightTailChars: 3,
-        textTransform: 'uppercase'
-      },
-      TRENDING: {
-        family: '"Perandory", "Bebas Neue", "Oswald", "Arial Narrow", sans-serif',
-        weight: 400,
-        letterSpacingEm: 0,
-        stretchToFit: true,
-        highlightTailChars: 3,
-        textTransform: 'uppercase'
-      },
-      EXCLUSIVE: {
-        family: '"Perandory", "Playfair Display", Georgia, "Arial Narrow", sans-serif',
-        weight: 400,
-        letterSpacingEm: 0,
-        stretchToFit: true,
-        highlightTailChars: 3,
-        textTransform: 'uppercase'
-      }
+      BREAKING: buildMastheadSpec('"Bodoni Moda"', 3),
+      'BIG STORY': buildMastheadSpec('"Bodoni Moda"', 5),
+      ALERT: buildMastheadSpec('"Bebas Neue"', 3),
+      POLICY: buildMastheadSpec('"Playfair Display"', 3),
+      TRENDING: buildMastheadSpec('"Bebas Neue"', 3),
+      EXCLUSIVE: buildMastheadSpec('"Playfair Display"', 3),
+      SPOTLIGHT: buildMastheadSpec('"Playfair Display"', 5)
     };
 
     const headlineFont = script === 'english'

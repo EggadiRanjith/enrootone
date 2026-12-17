@@ -1174,14 +1174,17 @@ assert.deepEqual(kohliEnRuns.filter(t => t.highlighted).map(t => t.text), ['56th
 assert.equal(fs.existsSync(path.join(REPO_ROOT, 'public/templates.html')), false, 'templates.html must be removed');
 assert.equal(fs.existsSync(path.join(REPO_ROOT, 'src/studio/gallery.js')), false, 'gallery.js must be removed');
 
-// 26. Editorial 3-Category System (BREAKING / TRENDING / EXCLUSIVE), palettes, anti-false-positive classification & video media adaptation
-assert.deepEqual(D.CATEGORIES, ['BREAKING', 'TRENDING', 'EXCLUSIVE']);
+// 26. Editorial Multi-Category System (BREAKING / BIG STORY / ALERT / POLICY / TRENDING / EXCLUSIVE / SPOTLIGHT)
+assert.deepEqual(D.CATEGORIES, ['BREAKING', 'BIG STORY', 'ALERT', 'POLICY', 'TRENDING', 'EXCLUSIVE', 'SPOTLIGHT']);
 assert.equal(D.classifyEditorialCategory({ category: 'EXCLUSIVE', headline: 'Road accident update' }), 'EXCLUSIVE', 'Explicit category metadata must win');
-assert.equal(D.classifyEditorialCategory({ headline: 'High Court seeks status report on municipal sanitation hearing' }), 'TRENDING', 'Passive court mention must NOT trigger BREAKING');
-assert.equal(D.classifyEditorialCategory({ headline: 'Monthly household budget tips to manage festive spending' }), 'TRENDING', 'Routine budget mention must NOT trigger EXCLUSIVE');
+assert.equal(D.classifyEditorialCategory({ headline: 'High Court seeks status report on municipal sanitation hearing' }).startsWith('BREAKING'), false, 'Passive court mention must NOT trigger BREAKING');
+assert.equal(D.classifyEditorialCategory({ headline: 'Monthly household budget tips to manage festive spending' }).startsWith('EXCLUSIVE'), false, 'Routine budget mention must NOT trigger EXCLUSIVE');
 assert.equal(D.classifyEditorialCategory({ headline: 'Viral stadium clip shows fans cheering cricketer autograph' }), 'TRENDING', 'Popular/viral story must stay TRENDING');
 assert.equal(D.classifyEditorialCategory({ headline: 'Red Alert: Flash floods trigger evacuations across coastal districts' }), 'BREAKING');
 assert.equal(D.classifyEditorialCategory({ headline: 'Exclusive Investigation: Audit reveals major highway cost escalation' }), 'EXCLUSIVE');
+assert.equal(D.classifyEditorialCategory({ headline: 'SEBI Mandates Full Insurance & 30-Day Gold Replacement for ETF Vaults From Jan 7' }), 'POLICY');
+assert.equal(D.classifyEditorialCategory({ headline: 'Rahul Gandhi offers prayers at Banke Bihari temple in Vrindavan' }), 'SPOTLIGHT');
+assert.equal(D.classifyEditorialCategory({ headline: 'Pakistan Extends Airspace Ban on Indian Aircraft Till Jan 24' }), 'BIG STORY');
 assert.equal(D.classifyEditorialCategory({ headline: 'హైదరాబాద్‌లో భారీ అగ్నిప్రమాదం — అప్రమత్తమైన ఫైర్ సిబ్బంది' }), 'BREAKING');
 
 for (const cat of D.CATEGORIES) {
@@ -1198,6 +1201,8 @@ assert.ok(enBreakTypo.masthead.family.includes('Perandory'));
 assert.equal(enBreakTypo.masthead.stretchToFit, true);
 assert.equal(enBreakTypo.masthead.highlightTailChars, 3);
 assert.ok(enBreakTypo.headline.family.includes('Playfair Display'));
+assert.ok(D.resolveTypographyTokens('POLICY', 'SEBI mandates new rules').masthead.family.includes('Perandory'));
+assert.ok(D.resolveTypographyTokens('BIG STORY', 'Pakistan airspace ban').masthead.highlightTailChars === 5);
 assert.ok(D.resolveTypographyTokens('TRENDING', 'Kohli wins match').masthead.family.includes('Perandory'));
 assert.ok(D.resolveTypographyTokens('EXCLUSIVE', 'New corridor approved').masthead.family.includes('Perandory'));
 assert.equal(D.resolveTypographyTokens('BREAKING', 'ఏపీలో AI కార్యక్రమం!').script, 'mixed');

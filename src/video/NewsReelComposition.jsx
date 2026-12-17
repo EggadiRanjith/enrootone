@@ -204,8 +204,8 @@ export const NewsReelComposition = ({
   const videoAccent = palette.accent || '#c62828';
   const canvasBg = palette.bg || '#ffffff';
 
-  // Exact same Perandory category masthead proportions as Slide 1 Cover, sized for 848px Reels text column
-  const mastheadSize = resolvedCategory === 'EXCLUSIVE' ? 176 : 188;
+  // Exact same Perandory category masthead proportions as Slide 1 Cover, sized cleanly for 848px column
+  const mastheadSize = resolvedCategory.length >= 9 ? 174 : (resolvedCategory.length <= 6 ? 196 : 188);
   const mastheadOpticalH = Math.round(mastheadSize * 0.72);
   const gapAboveMasthead = 48; // Generous breathing room between brand row & masthead
   const gapBelowMasthead = 26; // Balanced visual gap below masthead to video

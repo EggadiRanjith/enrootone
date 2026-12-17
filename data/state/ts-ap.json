@@ -29,9 +29,30 @@
     "s_cbebb272": 1797518315329,
     "s_f1ecd5b0": 1797520646336,
     "s_eeb3b7b": 1797526011034,
-    "s_cff517b3": 1797534474728
+    "s_cff517b3": 1797534474728,
+    "s_e2267d7f": 1797535120757
   },
   "published": [
+    {
+      "id": "s_e2267d7f",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "తిరుమల భక్తులకు గుడ్ న్యూస్! అలిపిరి నడకదారిలో ఇక స్కైవేలు, కేబుల్ బ్రిడ్జిలు!",
+      "link": "https://tv9telugu.com/andhra-pradesh/tirumala-ttd-plans-skywalks-and-cable-bridges-on-footpaths-to-protect-devotees-from-wildlife-1982222.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1NTc_h02FYIWcWxwsMayosnXFMNNZrbYD (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127011859489140",
+      "instagramId": "18185828854451711",
+      "at": 1797535120757
+    },
     {
       "id": "s_48bd63cb",
       "channelId": "ts-ap",

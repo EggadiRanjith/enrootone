@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 21,
+  "lastSheetRow": 22,
   "seen": {
-    "s_a4f3575f": 1797255554775,
     "s_10e7be48": 1797258731239,
     "s_85b59592": 1797263231296,
     "s_67498f81": 1797299215030,
@@ -20,28 +19,30 @@
     "s_6aa12433": 1797472027118,
     "s_2ed0fef6": 1797493737470,
     "s_ea0b7a5d": 1797504689461,
-    "s_18f2f24c": 1797505024091
+    "s_3adc4e50": 1797516005098
   },
   "published": [
     {
-      "id": "s_18f2f24c",
+      "id": "s_3adc4e50",
       "channelId": "india",
       "regionHint": "telangana",
-      "title": "Pakistan Extends Airspace Ban on Indian Aircraft Till Jan 24; Longer Routes Ahead",
-      "link": "https://www.thehansindia.com/news/international/pakistan-extends-airspace-ban-on-indian-aircraft-till-jan-24-1152558",
+      "title": "NMC Launches Portal to Verify Foreign Medical Colleges; Enlistment Must by 2028-29",
+      "link": "https://timesofindia.indiatimes.com/india/nmc-launches-portal-to-verify-foreign-medical-colleges-makes-enlistment-mandatory-by-2028-29/articleshow/136809844.cms",
       "presetId": "post-001",
       "mode": "carousel",
       "slides": 3,
       "isIncidentVideo": false,
       "aiUsed": false,
       "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Hans India / PTI",
+      "mediaCredit": "Photo: The Times of India",
       "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1LtlKoLVwdxauQdItG7LLrBT6ahVBO4j2 (1200x900)"
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1YD1dgfoMpLDR4J0ek9YcoWJf2pn9WcTJ (1200x900)"
       ],
-      "facebookId": "1298533613339134_122141727735455582",
-      "instagramId": "18124646389968737",
-      "at": 1797505024091
+      "facebookId": "1298533613339134_122142438567455582",
+      "instagramId": "17923993809532042",
+      "instagramCommentId": "18040454423668293",
+      "facebookCommentId": "122142438567455582_4610735565880832",
+      "at": 1797516005098
     },
     {
       "id": "s_ea0b7a5d",
@@ -436,28 +437,6 @@
       "instagramCommentId": "18149460604593475",
       "facebookCommentId": "122140959615455582_2156738598537372",
       "at": 1797258731239
-    },
-    {
-      "id": "s_a4f3575f",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "FSSAI Orders Recall of India Gate Basmati Rice Batch Over Fungicide; Check Your Pack",
-      "link": "https://timesofindia.indiatimes.com/india/fssai-orders-recall-of-india-gate-basmati-rice-batch-after-fungicide-found-in-sample/articleshow/136722860.cms",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Times of India",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1EX_gpBowKVmfSPdo7_pl0ZOQryQ1MkSo (1152x864)"
-      ],
-      "facebookId": "1298533613339134_122140950039455582",
-      "instagramId": "17893593225653001",
-      "instagramCommentId": "18109243130531736",
-      "facebookCommentId": "122140950039455582_1134239789236442",
-      "at": 1797255554776
     }
   ],
   "failed": [],

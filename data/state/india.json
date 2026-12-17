@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 25,
+  "lastSheetRow": 26,
   "seen": {
     "s_85b59592": 1797263231296,
     "s_67498f81": 1797299215030,
@@ -20,28 +20,30 @@
     "s_ea0b7a5d": 1797504689461,
     "s_3adc4e50": 1797516005098,
     "s_59786771": 1797518347826,
-    "s_acf2ea1e": 1797518835274
+    "s_eef5b802": 1797520677899
   },
   "published": [
     {
-      "id": "s_acf2ea1e",
+      "id": "s_eef5b802",
       "channelId": "india",
       "regionHint": "telangana",
-      "title": "Supreme Court Bans Construction on Ganga Floodplains; Orders ISRO Satellite Watch",
-      "link": "https://www.businesstoday.in/india/story/supreme-court-bans-construction-across-ganga-floodplains-tells-states-to-remove-illegal-structures-574117-2026-12-17",
+      "title": "Centre Sets Dec 2028 Deadline for Jal Jeevan Mission; No Shortage of Funds for States",
+      "link": "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2351133",
       "presetId": "post-001",
       "mode": "carousel",
       "slides": 3,
       "isIncidentVideo": false,
       "aiUsed": false,
       "mediaSource": "news_image",
-      "mediaCredit": "Photo: Business Today",
+      "mediaCredit": "Photo: Press Information Bureau (PIB)",
       "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1OSvzhx_9FOpE-ce2kNFDtLQVvhGZHG1f (1200x900)"
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1mDzh33vw0uV1nnUVb_xuY4jdSOUleJLJ (1200x900)"
       ],
-      "facebookId": "1298533613339134_122142444453455582",
-      "instagramId": "17889228549628181",
-      "at": 1797518835274
+      "facebookId": "1298533613339134_122142448857455582",
+      "instagramId": "17979755133168630",
+      "instagramCommentId": "18165343447498305",
+      "facebookCommentId": "122142448857455582_1797649508014137",
+      "at": 1797520677899
     },
     {
       "id": "s_59786771",

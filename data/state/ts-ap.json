@@ -28,30 +28,30 @@
     "s_37a64775": 1797504420327,
     "s_4271ed85": 1797515971603,
     "s_cbebb272": 1797518315329,
-    "s_fc42b6be": 1797518809468
+    "s_f1ecd5b0": 1797520646336
   },
   "published": [
     {
-      "id": "s_fc42b6be",
+      "id": "s_f1ecd5b0",
       "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీలో రూ.85,000 కోట్ల గ్రీన్ హైడ్రోజన్ హబ్! పుడిమడక, కాకినాడలో భారీ ప్రాజెక్టులు!",
-      "link": "https://telugu.abplive.com/andhra-pradesh/chandrababu-naidu-green-hydrogen-summit-amaravati-srm-university-pralhad-joshi-power-reforms-265924",
+      "regionHint": "telangana",
+      "title": "ఎకరాకు 45 టన్నుల టమాటా! వేసవిలోనూ 250 బాక్సుల దిగుబడితో మదనపల్లి రైతు రికార్డు!",
+      "link": "https://tv9telugu.com/andhra-pradesh/45-tonnes-per-acre-how-this-madanapalle-farmer-achieved-record-summer-tomato-yield-1982586.html",
       "presetId": "post-001",
       "mode": "carousel",
       "slides": 3,
       "isIncidentVideo": false,
       "aiUsed": false,
       "mediaSource": "news_image",
-      "mediaCredit": "Photo: ABP Desam",
+      "mediaCredit": "Photo: TV9 Telugu",
       "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1iphbuJ8aMcldTW98rZK3ihItwHnL4vvG (1200x900)"
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1KVpk9Zd6jXWVi4LhdrY7fNhPje-RpV3r (1200x900)"
       ],
-      "facebookId": "1340993485760400_122126967153489140",
-      "instagramId": "18439121338144051",
-      "instagramCommentId": "18130040971906138",
-      "facebookCommentId": "122126967153489140_1073466049107743",
-      "at": 1797518809468
+      "facebookId": "1340993485760400_122126970957489140",
+      "instagramId": "18356317087268754",
+      "instagramCommentId": "18410712691200172",
+      "facebookCommentId": "122126970957489140_1735403254965416",
+      "at": 1797520646336
     },
     {
       "id": "s_cbebb272",

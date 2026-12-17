@@ -30,9 +30,11 @@
   async function init() {
     if (document.fonts?.load) {
       await Promise.allSettled([
+        document.fonts.load('400 180px "Perandory"'),
         document.fonts.load('900 120px "Bodoni Moda"'),
         document.fonts.load('400 120px "Bebas Neue"'),
         document.fonts.load('700 120px "Playfair Display"'),
+        document.fonts.load('700 56px "Playfair Display"'),
         document.fonts.load('700 48px "Oswald"'),
         document.fonts.load('800 72px "Noto Sans Telugu"'),
         document.fonts.load('500 36px "Noto Sans Telugu"'),

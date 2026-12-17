@@ -881,7 +881,11 @@
 
     while (size >= 72) {
       ctx.font = `${mastheadSpec.weight} ${size}px ${mastheadSpec.family}`;
-      spacingPx = Math.round(size * (mastheadSpec.letterSpacingEm || 0));
+      const charCount = Array.from(String(word || '')).length;
+      const naturalWidth = measureTrackedWordWidth(ctx, word, 0);
+      spacingPx = mastheadSpec.stretchToFit && charCount > 1
+        ? Math.max(0, Math.round((maxWidth - naturalWidth) / (charCount - 1)))
+        : Math.round(size * (mastheadSpec.letterSpacingEm || 0));
       width = measureTrackedWordWidth(ctx, word, spacingPx);
       const metrics = ctx.measureText(word);
       ascent = metrics.actualBoundingBoxAscent > 0 ? metrics.actualBoundingBoxAscent : Math.round(size * 0.72);
@@ -892,14 +896,16 @@
     return { size, spacingPx, width, ascent, descent };
   }
 
-  function drawTrackedMasthead(ctx, word, x, baselineY, fit, mastheadSpec, color) {
+  function drawTrackedMasthead(ctx, word, x, baselineY, fit, mastheadSpec, color, accentColor) {
     const chars = Array.from(String(word || ''));
+    const highlightCount = Math.max(0, Math.min(chars.length, Number(mastheadSpec.highlightTailChars) || 0));
+    const tailColor = mastheadSpec.highlightColor || accentColor || color;
     ctx.save();
     ctx.font = `${mastheadSpec.weight} ${fit.size}px ${mastheadSpec.family}`;
-    ctx.fillStyle = color;
     ctx.textBaseline = 'alphabetic';
     let cursor = x;
     for (let i = 0; i < chars.length; i++) {
+      ctx.fillStyle = (highlightCount && i >= chars.length - highlightCount) ? tailColor : color;
       ctx.fillText(chars[i], cursor, baselineY);
       cursor += ctx.measureText(chars[i]).width + fit.spacingPx;
     }
@@ -996,76 +1002,105 @@
     return built;
   }
 
+  function extractCoverDeckText(data) {
+    const cleanHead = String(data?.headline || '').replace(/\s+/g, ' ').trim();
+    const firstSlideBody = Array.isArray(data?.slides) ? String(data.slides[0]?.body || '') : '';
+    const candidateRaw = String(data?.summary || '').trim() || firstSlideBody.split(/\n+/)[0] || '';
+    const clean = candidateRaw.replace(/\s+/g, ' ').trim();
+    if (!clean || clean.length < 24) return '';
+    if (clean === cleanHead || clean.includes(cleanHead) || cleanHead.includes(clean)) return '';
+    const maxChars = 118;
+    if (clean.length <= maxChars) return clean;
+    const slice = clean.slice(0, maxChars + 1);
+    const sentEnd = slice.match(/^([\s\S]{55,}?[.!?।॥])\s/);
+    if (sentEnd) return sentEnd[1].trim();
+    const wordEnd = slice.slice(0, maxChars).replace(/\s+\S*$/, '').trim();
+    return wordEnd ? `${wordEnd}…` : `${clean.slice(0, maxChars - 1)}…`;
+  }
+
+  function layoutCoverDeck(ctx, deckText, typo, maxWidth) {
+    if (!deckText) return { size: 0, lines: [], step: 0, totalHeight: 0 };
+    const isTe = (typo?.supportingScript || typo?.script) !== 'english';
+    const fontSize = isTe ? 27 : 26;
+    const lineHeight = isTe ? 1.44 : 1.38;
+    const step = Math.round(fontSize * lineHeight);
+    ctx.save();
+    ctx.font = `500 ${fontSize}px ${typo?.supporting?.family || '"Inter", sans-serif'}`;
+    let wrapped = wrapParagraphs(ctx, deckText, maxWidth).map(item => item.text);
+    if (wrapped.length > 2) {
+      wrapped = wrapped.slice(0, 2);
+      const last = wrapped[1].replace(/[.,;:!?…-]+$/, '').replace(/\s+\S*$/, '').trim();
+      wrapped[1] = last ? `${last}…` : wrapped[1];
+    }
+    ctx.restore();
+    return {
+      size: fontSize,
+      lines: wrapped,
+      step,
+      font: `500 ${fontSize}px ${typo?.supporting?.family || '"Inter", sans-serif'}`,
+      totalHeight: wrapped.length * step
+    };
+  }
+
   function computeAdaptiveSlide1Layout(ctx, img, data, theme) {
-    const padX = 68;
-    const contentW = W - padX * 2; // 944px
+    const padX = 56;
+    const contentW = W - padX * 2; // 968px
     const { category, palette, typography } = theme;
     const typo = typography;
 
-    // 1. Oversized editorial category masthead, fitted to the same clear grid
-    const mastheadStartSize = category === 'TRENDING' ? 244 : 236;
-    const maxCapHeight = 194;
+    // 1. Editorial brand mark + full-width Perandory category masthead
+    const mastheadStartSize = category === 'EXCLUSIVE' ? 228 : 238;
+    const maxCapHeight = 178;
     const mastheadFit = fitMastheadDisplay(ctx, category, typo.masthead, contentW, maxCapHeight, mastheadStartSize);
-    const brandBaselineY = 54;
-    const mastheadTop = 91;
+    const brandBaselineY = 50;
+    const mastheadTop = 76;
     const mastheadBaselineY = mastheadTop + Math.round(mastheadFit.ascent);
-    const mastheadRuleY = mastheadBaselineY + Math.round(mastheadFit.descent) + 10;
-    const mediaTop = mastheadRuleY + 26;
+    const mediaTop = mastheadBaselineY + Math.round(mastheadFit.descent) + 20;
 
-    // 2. Analyze headline length + image aspect ratio so middle media & headline balance cleanly
+    // 2. Build bolder Slide 1 headline + crisp optional lead deck first so lower zone fills cleanly
     const tokens = buildCoverHeadlineTokens(data.headline, typo);
     const headlineCharLen = String(data.headline || '').trim().length;
     const isShortHeadline = headlineCharLen <= 46;
     const isLongHeadline = headlineCharLen >= 74;
-    const imgRatio = (img && img.width > 0 && img.height > 0) ? (img.width / img.height) : (4 / 3);
-
-    const hasPhoto = Boolean(img && img.width > 0 && img.height > 0);
-    let mediaH = 560;
-    let mediaW = contentW;
-    if (!hasPhoto) {
-      mediaH = 380;
-    } else if (imgRatio < 0.88) {
-      // Portrait photo: keep vertical subject clear and un-cropped inside a tall centered frame
-      mediaH = isLongHeadline ? 570 : 620;
-      mediaW = Math.max(480, Math.min(contentW, Math.round(mediaH * imgRatio)));
-    } else if (imgRatio <= 1.18) {
-      // Square / near-square photo
-      mediaH = isLongHeadline ? 545 : 600;
-      mediaW = Math.min(contentW, Math.round(mediaH * Math.max(1.0, imgRatio)));
-      if (mediaW >= 780) mediaW = contentW;
-    } else {
-      // Landscape 4:3 or 16:9 photo
-      const naturalH = Math.round(contentW / imgRatio);
-      mediaH = Math.max(isShortHeadline ? 530 : 490, Math.min(isLongHeadline ? 560 : 620, naturalH));
-      mediaW = contentW;
-    }
-
-    const mediaX = padX + Math.round((contentW - mediaW) / 2);
-    const bottomSafeY = H - 56;
-    const minGapBelowMedia = 34;
-    const maxHeadlineBudgetH = Math.max(180, bottomSafeY - (mediaTop + mediaH + minGapBelowMedia));
-
-    // Step headline font size carefully inside available vertical space below media
     const maxHeadSize = isShortHeadline
-      ? (typo.script === 'english' ? 62 : 64)
-      : (isLongHeadline ? 48 : 56);
+      ? (typo.script === 'english' ? 74 : 70)
+      : (isLongHeadline ? (typo.script === 'english' ? 56 : 54) : (typo.script === 'english' ? 64 : 62));
+
+    const deckText = extractCoverDeckText(data);
+    const deckLayout = layoutCoverDeck(ctx, deckText, typo, contentW);
+    const deckGap = deckLayout.totalHeight > 0 ? 16 : 0;
+
+    const minMediaH = 540;
+    const bottomSafeY = H - 46;
+    const maxHeadBudget = Math.max(200, bottomSafeY - (mediaTop + minMediaH) - deckLayout.totalHeight - deckGap - 18);
+
     const layout = layoutCoverHeadlineRuns(ctx, tokens, typo, contentW, {
       maxSize: maxHeadSize,
-      minSize: 34,
+      minSize: 38,
       maxLines: 4,
-      maxHeight: maxHeadlineBudgetH
+      maxHeight: maxHeadBudget
     });
 
-    // If short headline + landscape photo left extra slack, expand media gently within natural aspect bounds
-    const slack = maxHeadlineBudgetH - layout.totalHeight;
-    if (hasPhoto && slack > 75 && imgRatio >= 1.18) {
-      const bonus = Math.min(60, Math.round(slack * 0.45));
-      mediaH += bonus;
-    }
+    const totalTextH = layout.totalHeight + deckGap + deckLayout.totalHeight;
+    const headlineTopY = bottomSafeY - totalTextH;
 
-    const availHeadTop = mediaTop + mediaH + minGapBelowMedia;
-    const remainingHeadSpace = bottomSafeY - availHeadTop;
-    const headlineTopY = availHeadTop + Math.max(0, Math.round((remainingHeadSpace - layout.totalHeight) * 0.4));
+    // 3. Keep photograph aligned with masthead and headline inside editorial side margins (never slammed 0..1080)
+    const hasPhoto = Boolean(img && img.width > 0 && img.height > 0);
+    const imgRatio = hasPhoto ? (img.width / img.height) : (4 / 3);
+    const mediaW = contentW;
+    const mediaX = padX;
+    const availMediaH = Math.max(520, (headlineTopY + (hasPhoto ? 28 : -28)) - mediaTop);
+    const naturalFrameH = imgRatio >= 1.15
+      ? Math.round(mediaW / Math.min(imgRatio, 1.65))
+      : Math.round(mediaW * 0.68);
+    const mediaH = hasPhoto
+      ? Math.max(520, Math.min(availMediaH, Math.max(580, Math.min(690, naturalFrameH))))
+      : Math.max(360, availMediaH);
+
+    // Center artwork + headline gap cleanly inside vertical frame when shorter landscape image leaves breathing room
+    const adjustedHeadTopY = hasPhoto
+      ? Math.max(mediaTop + mediaH + 22, headlineTopY)
+      : headlineTopY;
 
     return {
       padX,
@@ -1073,11 +1108,11 @@
       category,
       palette,
       typo,
+      hasPhoto,
       brandBaselineY,
       mastheadFit,
       mastheadBaselineY,
-      mastheadRuleY,
-      mastheadAlignedX: category === 'BREAKING'
+      mastheadAlignedX: typo.masthead?.stretchToFit
         ? padX
         : (category === 'TRENDING' ? padX + Math.round((contentW - mastheadFit.width) / 2) : padX),
       mediaX,
@@ -1085,24 +1120,24 @@
       mediaW,
       mediaH,
       headlineLayout: layout,
-      headlineTopY
+      headlineTopY: Math.min(adjustedHeadTopY, bottomSafeY - totalTextH),
+      deckGap,
+      deckLayout
     };
   }
 
-  // Slide 1 Cover ONLY: Editorial 3-category masthead + crisp un-fogged middle photo + highlighted headline below
+  // Slide 1 Cover ONLY: Artist editorial full-bleed cover with Perandory masthead, suitable bottom fog, bold headline & deck
   function renderCleanWhiteCover(ctx, tpl, data, img, coverTheme = null) {
     const theme = coverTheme || resolveCoverCategoryTheme(data);
     const slot = computeAdaptiveSlide1Layout(ctx, img, data, theme);
     const { palette, typo } = slot;
 
-    // 1. Category-locked editorial canvas background
+    // 1. Clean editorial canvas background
     ctx.fillStyle = palette.bg;
     ctx.fillRect(0, 0, W, H);
 
-    // 2. Publication line and edition label establish a consistent cover identity
+    // 2. Top brand mark & edition label
     ctx.save();
-    ctx.fillStyle = palette.accent;
-    ctx.fillRect(0, 0, W, 7);
     ctx.font = '700 21px Georgia, "Times New Roman", serif';
     ctx.fillStyle = palette.dark ? 'rgba(250,246,238,0.92)' : palette.ink;
     ctx.fillText('enrootone', slot.padX, slot.brandBaselineY);
@@ -1123,15 +1158,9 @@
       ctx.fillText(edition, W - slot.padX, slot.brandBaselineY, 360);
       ctx.textAlign = 'left';
     }
-    ctx.strokeStyle = palette.border;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(slot.padX, 69);
-    ctx.lineTo(W - slot.padX, 69);
-    ctx.stroke();
     ctx.restore();
 
-    // 3. Large ink masthead, with one category-colored rule for a restrained accent
+    // 3. Edge-to-edge Perandory masthead with category accent on last 3 letters
     drawTrackedMasthead(
       ctx,
       slot.category,
@@ -1139,26 +1168,34 @@
       slot.mastheadBaselineY,
       slot.mastheadFit,
       typo.masthead,
-      palette.ink
+      palette.mastheadColor || palette.ink,
+      palette.accent
     );
-    ctx.fillStyle = palette.accent;
-    ctx.fillRect(slot.mastheadAlignedX, slot.mastheadRuleY, 82, 6);
 
-    // 4. Crisp middle photograph — zero overlay, framed by a fine editorial keyline
+    // 4. Full-width elevated photograph (zero side margins) + subtle artist mist ONLY at top & bottom seam
     drawImageSlot(ctx, img, slot.mediaX, slot.mediaY, slot.mediaW, slot.mediaH, {
       ...tpl,
       photoPalette: [palette.bg, palette.surface, palette.accent],
       style: { ...tpl?.style, accent: palette.accent }
     }, 0);
-    ctx.strokeStyle = palette.border;
-    ctx.lineWidth = 1;
-    ctx.strokeRect(slot.mediaX + 0.5, slot.mediaY + 0.5, slot.mediaW - 1, slot.mediaH - 1);
 
-    // 5. Strong left-aligned headline below the photograph with selective accent highlight
+    if (slot.hasPhoto) {
+      // Subtle bottom mist across lower ~22% blending smoothly into reading canvas
+      const mistH = Math.round(slot.mediaH * 0.22);
+      const mistY = slot.mediaY + slot.mediaH - mistH;
+      drawGradient(ctx, slot.mediaX, mistY, slot.mediaW, mistH, [
+        [0, hexToRgba(palette.bg, 0)],
+        [0.45, hexToRgba(palette.bg, 0.22)],
+        [0.80, hexToRgba(palette.bg, 0.72)],
+        [1, palette.bg]
+      ]);
+    }
+
+    // 5. Bold commanding headline + crisp 1-2 line lead deck below photograph
     const hl = slot.headlineLayout;
     const step = Math.round(hl.size * hl.lineHeightRatio);
     const alignX = slot.padX;
-    const baselineOffset = Math.round(hl.size * (typo.script === 'english' ? 0.86 : 0.90));
+    const baselineOffset = Math.round(hl.size * (typo.script === 'english' ? 0.84 : 0.90));
 
     ctx.save();
     ctx.textBaseline = 'alphabetic';
@@ -1173,6 +1210,15 @@
         cursor += tok.w;
       });
     });
+
+    if (slot.deckLayout.lines.length > 0) {
+      const deckStartY = slot.headlineTopY + hl.totalHeight + slot.deckGap + Math.round(slot.deckLayout.size * 0.88);
+      ctx.font = slot.deckLayout.font;
+      ctx.fillStyle = palette.muted;
+      slot.deckLayout.lines.forEach((lineText, idx) => {
+        ctx.fillText(lineText, alignX, deckStartY + idx * slot.deckLayout.step);
+      });
+    }
     ctx.restore();
   }
 

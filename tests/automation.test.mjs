@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { buildCloudStockQuery, buildOpenAiImagePrompt, canonicalizeStoryUrl, decodeHtmlEntities, extractArticleFromHtml, extractCloudinaryPosterUrl, filterFreshCandidates, getImageDimensions, isPostSubmodeEnabled, isSimilarTitle, isTsApRelevantStory, loadChannelConfig, parseCsvRows, parseFeedTimestamp, parseHashtagList, pickBalancedBatch, rankStoriesByImportance, resolveStoryMediaNode, sheetRowsToStories } from '../src/automation/collect.mjs';
 import { classifyTonePolicy, loadBrowserMatcherContext, polishStoryWithSafeAI } from '../src/automation/ai_polish.mjs';
 import { assessCoverInfo, runQualityGate, shouldHoldForHumanApproval } from '../src/automation/gatekeeper.mjs';
-import { postFacebookFirstComment, postInstagramFirstComment, resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
+import { postFacebookFirstComment, postInstagramFirstComment, publishFacebookSinglePhoto, resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 import { extractCloudinaryAssetFromUrl } from '../src/automation/storage_host.mjs';
 import { buildYoutubeShortTitle, isYoutubeConfigured, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
 import { computeAdaptiveVideoMediaBox, fitCompactHook, resolveVideoShowcaseMode } from '../src/video/layout_policy.mjs';
@@ -1193,9 +1193,13 @@ for (const cat of D.CATEGORIES) {
   assert.ok(D.contrastRatio(pal0.accent, pal0.bg) >= 4.5, `${cat} accent contrast must pass >= 4.5:1`);
 }
 
-assert.ok(D.resolveTypographyTokens('BREAKING', 'India rate decision').masthead.family.includes('Bodoni Moda'));
-assert.ok(D.resolveTypographyTokens('TRENDING', 'Kohli wins match').masthead.family.includes('Bebas Neue'));
-assert.ok(D.resolveTypographyTokens('EXCLUSIVE', 'New corridor approved').masthead.family.includes('Playfair Display'));
+const enBreakTypo = D.resolveTypographyTokens('BREAKING', 'India rate decision');
+assert.ok(enBreakTypo.masthead.family.includes('Perandory'));
+assert.equal(enBreakTypo.masthead.stretchToFit, true);
+assert.equal(enBreakTypo.masthead.highlightTailChars, 3);
+assert.ok(enBreakTypo.headline.family.includes('Playfair Display'));
+assert.ok(D.resolveTypographyTokens('TRENDING', 'Kohli wins match').masthead.family.includes('Perandory'));
+assert.ok(D.resolveTypographyTokens('EXCLUSIVE', 'New corridor approved').masthead.family.includes('Perandory'));
 assert.equal(D.resolveTypographyTokens('BREAKING', 'ఏపీలో AI కార్యక్రమం!').script, 'mixed');
 assert.ok(D.resolveTypographyTokens('BREAKING', 'ఏపీలో AI కార్యక్రమం!').headline.family.includes('Noto Sans Telugu'));
 
@@ -1221,5 +1225,39 @@ assert.equal(box1x1.boxW, box1x1.boxH);
 assert.equal(box9x16.mode, 'portrait');
 assert.ok(box9x16.boxH > box9x16.boxW);
 assert.equal(boxNone.mode, 'none');
+
+// 27. Facebook single-image publishing (Slide 1 only + existing socialCaption)
+{
+  const autopostSrc = fs.readFileSync(path.join(REPO_ROOT, 'scripts/autopost.mjs'), 'utf8');
+  assert.ok(autopostSrc.includes('publishFacebookSinglePhoto'), 'autopost.mjs must publish single photo to Facebook');
+  assert.ok(!autopostSrc.includes('publishFacebookCarousel('), 'autopost.mjs must not call publishFacebookCarousel');
+
+  const origFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url, init = {}) => {
+    calls.push({ url: String(url), method: init.method || 'GET', body: String(init.body || '') });
+    if (String(url).includes('fields=access_token')) {
+      return { ok: true, json: async () => ({ access_token: 'page-tok-1' }) };
+    }
+    return { ok: true, json: async () => ({ id: 'photo_99', post_id: 'page_1_post_99' }) };
+  };
+  try {
+    const fbSingleRes = await publishFacebookSinglePhoto({
+      fbPageId: 'page_1',
+      accessToken: 'sys-tok',
+      file: { fileName: 'slide-01.png', buffer: Buffer.from('png') },
+      publicImageUrl: 'https://cdn.example.com/slide-01.png',
+      caption: 'Headline summary\n#EnrootOne'
+    });
+    assert.equal(fbSingleRes.id, 'page_1_post_99');
+    assert.equal(fbSingleRes.photoId, 'photo_99');
+    assert.equal(calls.length, 2);
+    assert.ok(calls[1].url.endsWith('/page_1/photos'));
+    assert.ok(calls[1].body.includes('published=true'));
+    assert.ok(calls[1].body.includes('slide-01.png'));
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+}
 
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, sheet, and reach tests passed.');

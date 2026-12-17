@@ -9,7 +9,10 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
-  '.svg': 'image/svg+xml'
+  '.svg': 'image/svg+xml',
+  '.ttf': 'font/ttf',
+  '.woff2': 'font/woff2',
+  '.txt': 'text/plain; charset=utf-8'
 };
 
 function startStaticServer(repoRoot) {
@@ -31,6 +34,22 @@ function startStaticServer(repoRoot) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Inter:wght@400;500;600;700;800&family=Newsreader:wght@600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Oswald:wght@700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <style>
+    @font-face {
+      font-family: 'Perandory';
+      src: url('/public/fonts/Perandory-Condensed.ttf') format('truetype');
+      font-weight: 400 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Playfair Display';
+      src: url('/public/fonts/PlayfairDisplay-VariableFont_wght.ttf') format('truetype');
+      font-weight: 400 900;
+      font-style: normal;
+      font-display: swap;
+    }
+  </style>
 </head>
 <body>
   <canvas id="c" width="1080" height="1350"></canvas>
@@ -97,9 +116,11 @@ export async function createBatchRenderer(repoRoot) {
     if (document.fonts?.ready) await document.fonts.ready;
     if (document.fonts?.load) {
       await Promise.allSettled([
+        document.fonts.load('400 180px "Perandory"'),
         document.fonts.load('900 120px "Bodoni Moda"'),
         document.fonts.load('400 120px "Bebas Neue"'),
         document.fonts.load('700 120px "Playfair Display"'),
+        document.fonts.load('700 56px "Playfair Display"'),
         document.fonts.load('700 48px "Oswald"'),
         document.fonts.load('800 72px "Noto Sans Telugu"'),
         document.fonts.load('500 36px "Noto Sans Telugu"'),

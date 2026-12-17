@@ -1,13 +1,35 @@
 import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, Img, OffthreadVideo, continueRender, delayRender, useCurrentFrame, useVideoConfig } from 'remotion';
 import '../engine/design_tokens.js';
-import { computeAdaptiveVideoMediaBox, fitCompactHook } from './layout_policy.mjs';
+import perandoryFontUrl from '../../public/fonts/Perandory-Condensed.ttf';
+import playfairFontUrl from '../../public/fonts/PlayfairDisplay-VariableFont_wght.ttf';
 
 const GOOGLE_FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Inter:wght@400;500;600;700;800&family=Newsreader:wght@600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Oswald:wght@700&family=Playfair+Display:wght@700;800&display=swap';
 let fontsLoadPromise = null;
 
 function ensureEditorialFontsLoaded() {
   if (typeof document === 'undefined') return Promise.resolve();
+  if (!document.querySelector('style[data-enrootone-local-fonts="1"]')) {
+    const style = document.createElement('style');
+    style.setAttribute('data-enrootone-local-fonts', '1');
+    style.textContent = `
+      @font-face {
+        font-family: 'Perandory';
+        src: url('${perandoryFontUrl}') format('truetype');
+        font-weight: 400 900;
+        font-style: normal;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Playfair Display';
+        src: url('${playfairFontUrl}') format('truetype');
+        font-weight: 400 900;
+        font-style: normal;
+        font-display: swap;
+      }
+    `;
+    document.head?.appendChild(style);
+  }
   if (!document.querySelector('link[data-enrootone-fonts="1"]')) {
     const link = document.createElement('link');
     link.rel = 'stylesheet';
@@ -20,9 +42,11 @@ function ensureEditorialFontsLoaded() {
       if (document.fonts?.ready) await document.fonts.ready;
       if (document.fonts?.load) {
         await Promise.allSettled([
+          document.fonts.load('400 180px "Perandory"'),
           document.fonts.load('900 120px "Bodoni Moda"'),
           document.fonts.load('400 120px "Bebas Neue"'),
           document.fonts.load('700 120px "Playfair Display"'),
+          document.fonts.load('700 56px "Playfair Display"'),
           document.fonts.load('700 48px "Oswald"'),
           document.fonts.load('700 56px "Newsreader"'),
           document.fonts.load('400 32px "Inter"'),
@@ -35,11 +59,11 @@ function ensureEditorialFontsLoaded() {
   return fontsLoadPromise;
 }
 
-const SAFE_L = 68;
-const SAFE_R = 68;
-const CONTENT_W = 1080 - SAFE_L - SAFE_R; // 944px
-const TOP_SAFE = 138;
-const BOTTOM_SAFE = 258; // Clears Instagram Reels bottom caption & action bar cleanly
+const SAFE_L = 56;
+const SAFE_R = 56;
+const CONTENT_W = 1080 - SAFE_L - SAFE_R; // 968px
+const TOP_SAFE = 104;
+const BOTTOM_SAFE = 252; // Clears Instagram Reels bottom caption & action bar cleanly
 
 /**
  * Preserved export mapped directly to the 3-category palette engine.
@@ -155,8 +179,8 @@ export const NewsReelComposition = ({
     : {
       category: resolvedCategory,
       script: /[\u0C00-\u0C7F]/.test(headline) ? 'telugu' : 'english',
-      masthead: { family: '"Bodoni Moda", Georgia, serif', weight: 900, letterSpacingEm: -0.025 },
-      headline: { family: '"Newsreader", Georgia, serif', weight: 700, lineHeight: 1.2 },
+      masthead: { family: '"Perandory", "Bodoni Moda", Georgia, serif', weight: 400, letterSpacingEm: -0.02, stretchToFit: true, highlightTailChars: 3 },
+      headline: { family: '"Playfair Display", Georgia, serif', weight: 700, lineHeight: 1.08 },
       supporting: { family: '"Inter", sans-serif', weight: 400, lineHeight: 1.48 },
       number: { family: '"Oswald", "Inter", sans-serif', weight: 700 }
     };
@@ -165,59 +189,64 @@ export const NewsReelComposition = ({
   const hasPhoto = hasVideo || Boolean(imageUrl && String(imageUrl).trim());
   const mediaW = hasVideo ? videoWidth : imageWidth;
   const mediaH = hasVideo ? videoHeight : imageHeight;
-
-  const rawParas = [summary, ...String(fullBody || '').split(/\n+/)]
-    .map(p => String(p || '').replace(/\s+/g, ' ').trim())
-    .filter(Boolean);
-  const dedupedParas = [];
-  for (const p of rawParas) {
-    if (!dedupedParas.some(prev => prev === p || (prev.length > 25 && (prev.includes(p) || p.includes(prev))))) {
-      dedupedParas.push(p);
-    }
-  }
-  const hookSource = dedupedParas[0] || '';
-  const hasSupportingHook = Boolean(hookSource && hookSource !== headline.trim() && hookSource.length >= 24);
-  const supportingHook = hasSupportingHook ? fitCompactHook(hookSource, hasPhoto ? 155 : 320) : '';
+  const safeMediaW = Number(mediaW) > 0 ? Number(mediaW) : 1200;
+  const safeMediaH = Number(mediaH) > 0 ? Number(mediaH) : 900;
+  const mediaRatio = Math.max(0.45, Math.min(2.4, safeMediaW / safeMediaH));
+  const isLandscapeMedia = hasPhoto && mediaRatio > 1.18;
+  const isPortraitMedia = hasPhoto && mediaRatio < 0.88;
+  const isSquareMedia = hasPhoto && !isLandscapeMedia && !isPortraitMedia;
 
   const isTeluguOrMixed = typo.script !== 'english';
-  const isSupportTelugu = (typo.supportingScript || typo.script) !== 'english';
-  const stageAvailH = 1920 - TOP_SAFE - BOTTOM_SAFE; // 1524px
+  const headLineHeight = typo.headline?.lineHeight || (isTeluguOrMixed ? 1.24 : 1.08);
+  const videoTitleInk = palette.ink || '#0f172a';
+  const videoMutedInk = palette.muted || '#475569';
+  const videoAccent = palette.accent || '#c62828';
+  const canvasBg = palette.bg || '#ffffff';
+  const hexMatch = String(canvasBg).trim().match(/^#([0-9a-f]{6})$/i);
+  const canvasZero = hexMatch
+    ? `rgba(${parseInt(hexMatch[1].slice(0, 2), 16)},${parseInt(hexMatch[1].slice(2, 4), 16)},${parseInt(hexMatch[1].slice(4, 6), 16)},0)`
+    : 'rgba(255,255,255,0)';
 
-  // Natural category masthead sizing (zero distortion / zero forced scaling)
-  const mastheadSize = resolvedCategory === 'TRENDING' ? 228 : (resolvedCategory === 'BREAKING' ? 168 : 148);
-  const mastheadH = resolvedCategory === 'TRENDING' ? 214 : 172;
-  const topHeaderH = 44 + mastheadH; // ~216-258px
+  // Exact same Perandory category masthead proportions as Slide 1 Cover
+  const mastheadSize = resolvedCategory === 'EXCLUSIVE' ? 204 : 218;
+  const mastheadBlockH = 36 + Math.round(mastheadSize * 0.88);
+  const stageAvailH = 1920 - TOP_SAFE - BOTTOM_SAFE; // 1564px
 
-  // Calculate headline + supporting hook vertical budget first so media NEVER pushes text into Reels bottom bar
   const cleanHead = String(headline || '').replace(/\s+/g, ' ').trim();
   const baseHeadSize = !hasPhoto
-    ? (cleanHead.length <= 55 ? 66 : 56)
-    : (cleanHead.length <= 46 ? 54 : (cleanHead.length <= 74 ? 46 : 40));
-  const estHeadLines = Math.min(4, estimateWrappedLines(cleanHead, CONTENT_W, baseHeadSize, isTeluguOrMixed));
-  const headBlockH = estHeadLines * Math.round(baseHeadSize * (isTeluguOrMixed ? 1.24 : 1.18));
-  const hookFontSize = !hasPhoto ? 34 : (isSupportTelugu ? 29 : 28);
-  const estHookLines = supportingHook ? Math.min(4, estimateWrappedLines(supportingHook, CONTENT_W, hookFontSize, isSupportTelugu)) : 0;
-  const hookBlockH = estHookLines > 0 ? 22 + estHookLines * Math.round(hookFontSize * 1.46) : 0;
-  const bottomTextReservedH = headBlockH + hookBlockH + 46;
+    ? (cleanHead.length <= 55 ? 72 : 60)
+    : (cleanHead.length <= 46 ? 64 : (cleanHead.length <= 74 ? 56 : 48));
 
-  const mediaBudgetH = Math.max(420, stageAvailH - topHeaderH - bottomTextReservedH);
-  const mediaBox = computeAdaptiveVideoMediaBox({
-    width: mediaW,
-    height: mediaH,
-    hasMedia: hasPhoto,
-    maxWidth: CONTENT_W,
-    availableVerticalBudget: mediaBudgetH
-  });
+  // Framed 968px width matching Slide 1 Cover (never stretched to 0..1080 ends)
+  const slotMaxW = CONTENT_W; // 968px
+  let slotW = slotMaxW;
+  let slotH = 560;
+  if (hasPhoto) {
+    if (isLandscapeMedia) {
+      slotH = Math.max(460, Math.min(760, Math.round(slotW / mediaRatio)));
+    } else if (isSquareMedia) {
+      slotH = 860;
+    } else {
+      slotH = 960;
+    }
+  }
 
-  // Final safeguard: if calculated media + header still leaves tighter room, gently step down headline size cleanly
-  const leftoverTextH = Math.max(180, stageAvailH - topHeaderH - (mediaBox.boxH > 0 ? mediaBox.boxH + 34 : 0));
+  const maxHeadLines = 4;
+  const availHeadBudgetH = hasPhoto
+    ? Math.max(200, stageAvailH - mastheadBlockH - slotH - 68)
+    : 680;
+
   let headSize = baseHeadSize;
-  while (headSize > 32) {
+  while (headSize > 36) {
     const ln = estimateWrappedLines(cleanHead, CONTENT_W, headSize, isTeluguOrMixed);
-    const needed = ln * Math.round(headSize * (isTeluguOrMixed ? 1.24 : 1.18)) + hookBlockH + 20;
-    if (needed <= leftoverTextH && ln <= 4) break;
+    const needed = ln * Math.round(headSize * headLineHeight);
+    if (needed <= availHeadBudgetH && ln <= maxHeadLines) break;
     headSize -= 2;
   }
+
+  const editionLabel = String(kicker || (String(brandSuffix || '').includes('india') ? 'INDIA DESK' : 'TELUGU DESK')).trim().toUpperCase();
+  const tailChars = Math.max(0, Math.min(resolvedCategory.length, typo.masthead?.highlightTailChars ?? 3));
+  const mastheadChars = resolvedCategory.split('');
 
   const runs = DESIGN?.tokenizeHeadlineRuns
     ? DESIGN.tokenizeHeadlineRuns(cleanHead)
@@ -227,30 +256,14 @@ export const NewsReelComposition = ({
     ? Math.min(100, Math.max(0, (frame / Math.max(1, durationInFrames - 1)) * 100))
     : 0;
 
-  return (
-    <AbsoluteFill
-      style={{
-        backgroundColor: palette.bg,
-        color: palette.ink,
-        fontFamily: typo.supporting.family,
-        overflow: 'hidden',
-        position: 'relative',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: hasPhoto ? 'flex-start' : 'center',
-        paddingTop: TOP_SAFE,
-        paddingLeft: SAFE_L,
-        paddingRight: SAFE_R,
-        paddingBottom: BOTTOM_SAFE
-      }}
-    >
-      {/* 1. Small EnrootOne brand masthead + Oversized natural category typography */}
+  const renderBrandAndMasthead = () => (
+    <>
       <div
         style={{
           display: 'flex',
-          flexDirection: 'column',
-          gap: 10,
-          flexShrink: 0
+          alignItems: 'baseline',
+          justifyContent: 'space-between',
+          width: '100%'
         }}
       >
         <div
@@ -262,13 +275,13 @@ export const NewsReelComposition = ({
             fontFamily: 'Georgia, "Times New Roman", serif'
           }}
         >
-          <span style={{ color: palette.dark ? 'rgba(250,246,238,0.92)' : palette.ink }}>enrootone</span>
+          <span style={{ color: videoTitleInk }}>enrootone</span>
           {brandSuffix ? (
             <>
-              <span style={{ color: palette.accent }}>.</span>
+              <span style={{ color: videoAccent }}>.</span>
               <span
                 style={{
-                  color: palette.muted,
+                  color: videoMutedInk,
                   fontFamily: typo.supporting.family,
                   fontSize: 17,
                   fontWeight: 600
@@ -279,36 +292,135 @@ export const NewsReelComposition = ({
             </>
           ) : null}
         </div>
-
-        <div
-          style={{
-            fontFamily: typo.masthead.family,
-            fontWeight: typo.masthead.weight,
-            fontSize: mastheadSize,
-            lineHeight: 0.94,
-            letterSpacing: `${typo.masthead.letterSpacingEm}em`,
-            color: palette.mastheadColor,
-            textAlign: resolvedCategory === 'TRENDING' ? 'center' : 'left',
-            textTransform: 'uppercase',
-            whiteSpace: 'nowrap'
-          }}
-        >
-          {resolvedCategory}
-        </div>
+        {editionLabel ? (
+          <span
+            style={{
+              color: videoMutedInk,
+              fontFamily: typo.supporting.family,
+              fontSize: 16,
+              fontWeight: 700,
+              letterSpacing: '0.09em',
+              textTransform: 'uppercase'
+            }}
+          >
+            {editionLabel}
+          </span>
+        ) : null}
       </div>
 
-      {/* 2. Unobstructed Adaptive Middle Media Frame (zero fog, zero pills, zero distortion) */}
+      <div
+        style={{
+          display: typo.masthead?.stretchToFit ? 'flex' : 'block',
+          justifyContent: typo.masthead?.stretchToFit ? 'space-between' : undefined,
+          width: '100%',
+          fontFamily: typo.masthead.family,
+          fontWeight: typo.masthead.weight,
+          fontSize: mastheadSize,
+          lineHeight: 0.88,
+          letterSpacing: typo.masthead?.stretchToFit ? '-0.015em' : `${typo.masthead.letterSpacingEm}em`,
+          textAlign: resolvedCategory === 'TRENDING' ? 'center' : 'left',
+          textTransform: 'uppercase',
+          whiteSpace: 'nowrap'
+        }}
+      >
+        {mastheadChars.map((ch, idx) => {
+          const isTailAccent = tailChars > 0 && idx >= mastheadChars.length - tailChars;
+          return (
+            <span
+              key={idx}
+              style={{
+                color: isTailAccent ? videoAccent : (palette.mastheadColor || videoTitleInk)
+              }}
+            >
+              {ch}
+            </span>
+          );
+        })}
+      </div>
+    </>
+  );
+
+  const renderHeadlineNode = () => (
+    <h1
+      style={{
+        margin: 0,
+        fontFamily: typo.headline.family,
+        fontWeight: typo.headline.weight,
+        fontSize: headSize,
+        lineHeight: headLineHeight,
+        color: videoTitleInk,
+        textTransform: typo.script === 'english' ? 'uppercase' : 'none',
+        wordBreak: 'normal',
+        overflowWrap: 'break-word'
+      }}
+    >
+      {runs.map((tok, idx) => {
+        const isNum = /^(?:₹|Rs\.?)?\d[\d,.]*(?:%|Cr|Crore|Lakh|K|M|B|st|nd|rd|th)?[!?,.:;]?$/i.test(tok.text);
+        const hasTe = /[\u0C00-\u0C7F]/.test(tok.text);
+        const tokFamily = hasTe
+          ? '"Noto Sans Telugu", "Nirmala UI", sans-serif'
+          : (isNum
+            ? typo.number.family
+            : (typo.script === 'mixed' ? '"Inter", "Noto Sans Telugu", sans-serif' : typo.headline.family));
+        const tokText = typo.script === 'english' ? tok.text.toUpperCase() : tok.text;
+        return (
+          <React.Fragment key={idx}>
+            {idx > 0 ? ' ' : ''}
+            <span
+              style={{
+                fontFamily: tokFamily,
+                fontWeight: hasTe ? 800 : (isNum ? 700 : typo.headline.weight),
+                color: tok.highlighted ? videoAccent : videoTitleInk
+              }}
+            >
+              {tokText}
+            </span>
+          </React.Fragment>
+        );
+      })}
+    </h1>
+  );
+
+  return (
+    <AbsoluteFill
+      style={{
+        backgroundColor: canvasBg,
+        color: videoTitleInk,
+        fontFamily: typo.supporting.family,
+        overflow: 'hidden',
+        position: 'relative',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'center',
+        paddingTop: TOP_SAFE,
+        paddingLeft: SAFE_L,
+        paddingRight: SAFE_R,
+        paddingBottom: BOTTOM_SAFE
+      }}
+    >
+      {/* 1. Same top brand row + Perandory category masthead as Slide 1 Cover */}
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'column',
+          gap: 8,
+          flexShrink: 0
+        }}
+      >
+        {renderBrandAndMasthead()}
+      </div>
+
+      {/* 2. Framed Video/Image in exact Slide 1 middle slot (968px aligned width, never stretched 0..1080) */}
       {hasPhoto ? (
         <div
           style={{
-            width: mediaBox.boxW,
-            height: mediaBox.boxH,
-            marginTop: 22,
-            marginLeft: 'auto',
-            marginRight: 'auto',
-            backgroundColor: palette.dark ? '#05080f' : '#0f172a',
+            width: slotW,
+            height: slotH,
+            marginTop: 26,
+            backgroundColor: '#05070c',
             overflow: 'hidden',
             flexShrink: 0,
+            position: 'relative',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center'
@@ -322,89 +434,47 @@ export const NewsReelComposition = ({
               style={{
                 width: '100%',
                 height: '100%',
-                objectFit: mediaBox.mode === 'portrait' ? 'contain' : 'cover'
+                objectFit: isLandscapeMedia ? 'contain' : 'cover'
               }}
             />
           ) : (
-            <Img
-              src={imageUrl}
-              style={{
-                width: '100%',
-                height: '100%',
-                objectFit: 'cover',
-                objectPosition: mediaBox.mode === 'portrait' ? 'center 22%' : 'center center'
-              }}
-            />
+            <>
+              <Img
+                src={imageUrl}
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  objectFit: isLandscapeMedia ? 'contain' : 'cover',
+                  objectPosition: isPortraitMedia ? 'center 24%' : 'center center'
+                }}
+              />
+              {/* Subtle 22% bottom mist matching Slide 1 Cover on still photos */}
+              <div
+                style={{
+                  position: 'absolute',
+                  left: 0,
+                  right: 0,
+                  bottom: 0,
+                  height: Math.round(slotH * 0.22),
+                  background: `linear-gradient(180deg, ${canvasZero} 0%, ${canvasBg} 100%)`,
+                  pointerEvents: 'none'
+                }}
+              />
+            </>
           )}
         </div>
       ) : null}
 
-      {/* 3. Strong Headline + Concise Hook cleanly below Media inside safe zone */}
+      {/* 3. Bold Headline directly below Media matching Slide 1 Cover (no description clutter) */}
       <div
         style={{
-          marginTop: hasPhoto ? 34 : 56,
-          marginBottom: hasPhoto ? 'auto' : 0,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: hasPhoto ? 18 : 28,
+          marginTop: hasPhoto ? 34 : 42,
+          paddingLeft: hasPhoto ? 0 : 26,
+          borderLeft: hasPhoto ? 'none' : `6px solid ${videoAccent}`,
           flexShrink: 0
         }}
       >
-        <h1
-          style={{
-            margin: 0,
-            fontFamily: typo.headline.family,
-            fontWeight: typo.headline.weight,
-            fontSize: headSize,
-            lineHeight: isTeluguOrMixed ? 1.24 : 1.16,
-            color: palette.ink,
-            textTransform: typo.script === 'english' ? 'uppercase' : 'none',
-            wordBreak: 'normal',
-            overflowWrap: 'break-word'
-          }}
-        >
-          {runs.map((tok, idx) => {
-            const isNum = /^(?:₹|Rs\.?)?\d[\d,.]*(?:%|Cr|Crore|Lakh|K|M|B|st|nd|rd|th)?[!?,.:;]?$/i.test(tok.text);
-            const hasTe = /[\u0C00-\u0C7F]/.test(tok.text);
-            const tokFamily = hasTe
-              ? '"Noto Sans Telugu", "Nirmala UI", sans-serif'
-              : (isNum
-                ? typo.number.family
-                : (typo.script === 'mixed' ? '"Inter", "Noto Sans Telugu", sans-serif' : typo.headline.family));
-            const tokText = typo.script === 'english' ? tok.text.toUpperCase() : tok.text;
-            return (
-              <React.Fragment key={idx}>
-                {idx > 0 ? ' ' : ''}
-                <span
-                  style={{
-                    fontFamily: tokFamily,
-                    fontWeight: hasTe ? 800 : (isNum ? 700 : typo.headline.weight),
-                    color: tok.highlighted ? palette.accent : palette.ink
-                  }}
-                >
-                  {tokText}
-                </span>
-              </React.Fragment>
-            );
-          })}
-        </h1>
-
-        {supportingHook ? (
-          <p
-            style={{
-              margin: 0,
-              fontFamily: typo.supporting.family,
-              fontWeight: typo.supporting.weight,
-              fontSize: hookFontSize,
-              lineHeight: isSupportTelugu ? 1.52 : 1.46,
-              color: palette.muted,
-              paddingLeft: hasPhoto ? 0 : 24,
-              borderLeft: hasPhoto ? 'none' : `4px solid ${palette.accent}`
-            }}
-          >
-            {supportingHook}
-          </p>
-        ) : null}
+        {renderHeadlineNode()}
       </div>
 
       {/* Thin bottom playback bar ONLY for moving incident videos */}
@@ -416,7 +486,7 @@ export const NewsReelComposition = ({
             left: 0,
             width: `${playbackProgressPct}%`,
             height: 6,
-            backgroundColor: palette.accent,
+            backgroundColor: videoAccent,
             zIndex: 20
           }}
         />

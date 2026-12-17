@@ -115,6 +115,26 @@ export async function resolvePageAccessToken(fbPageId, accessToken) {
   return token;
 }
 
+export async function publishFacebookSinglePhoto({ fbPageId, accessToken, file, publicImageUrl, caption }) {
+  const pageToken = await resolvePageAccessToken(fbPageId, accessToken);
+  if (publicImageUrl) {
+    const res = await graphPost(`/${encodeURIComponent(fbPageId)}/photos`, {
+      url: publicImageUrl,
+      message: caption,
+      published: 'true',
+      access_token: pageToken
+    });
+    return { id: res.post_id || res.id, photoId: res.id };
+  }
+  const form = new FormData();
+  form.append('source', new Blob([file.buffer], { type: 'image/png' }), file.fileName || 'slide-01.png');
+  form.append('message', caption);
+  form.append('published', 'true');
+  form.append('access_token', pageToken);
+  const res = await graphPost(`/${encodeURIComponent(fbPageId)}/photos`, form, true);
+  return { id: res.post_id || res.id, photoId: res.id };
+}
+
 export async function publishFacebookCarousel({ fbPageId, accessToken, files, publicImageUrls, caption }) {
   // Exchange a System User or User token for the Page's own token so Meta does not
   // reject unpublished photo uploads with "(#200) must be posted as the page itself".

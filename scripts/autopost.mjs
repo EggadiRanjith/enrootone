@@ -17,7 +17,7 @@ import { classifyTonePolicy, polishStoryWithSafeAI } from '../src/automation/ai_
 import { createBatchRenderer, removeDirSafe } from '../src/automation/render_carousel.mjs';
 import { CLIP_DURATION_FRAMES, createVideoRenderer } from '../src/automation/render_video.mjs';
 import { destroyCloudinaryAssets, destroySourceCloudinaryVideo, isCloudinaryConfigured, uploadTempPngsToCloudinary, uploadTempVideoToCloudinary } from '../src/automation/storage_host.mjs';
-import { postFacebookFirstComment, postInstagramFirstComment, publishFacebookCarousel, publishFacebookVideo, publishInstagramCarousel, publishInstagramReel, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
+import { postFacebookFirstComment, postInstagramFirstComment, publishFacebookCarousel, publishFacebookSinglePhoto, publishFacebookVideo, publishInstagramCarousel, publishInstagramReel, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 import { isYoutubeConfigured, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
 import {
   loadPendingQueue,
@@ -267,15 +267,15 @@ async function publishItemWithChecks({
         );
       } else {
         publishTasks.push(
-          publishFacebookCarousel({
+          publishFacebookSinglePhoto({
             fbPageId,
             accessToken,
-            files,
-            publicImageUrls: publicUrls,
+            file: files[0],
+            publicImageUrl: publicUrls[0],
             caption: item.socialCaption
           }).then(fbRes => {
             publishedResults.facebookId = fbRes.id;
-            console.log(`  Published Facebook Post ID: ${fbRes.id}`);
+            console.log(`  Published Facebook Single Photo Post ID: ${fbRes.id}`);
           }).catch(err => {
             publishedResults.facebookError = err.message;
             platformErrors.push(`Facebook: ${err.message}`);

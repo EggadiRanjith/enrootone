@@ -127,116 +127,80 @@
   const CATEGORY_PALETTES = {
     BREAKING: [
       {
+        id: 'breaking-white',
+        category: 'BREAKING',
+        bg: '#ffffff',
+        surface: '#ffffff',
+        ink: '#111111',
+        mastheadColor: '#111111',
+        accent: '#c62828',
+        muted: '#444444',
+        border: '#e5e7eb',
+        dark: false
+      },
+      {
         id: 'breaking-ivory',
         category: 'BREAKING',
         bg: '#faf6ee',
         surface: '#ffffff',
-        ink: '#0d0d0f',
-        mastheadColor: '#991b1b',
+        ink: '#111111',
+        mastheadColor: '#111111',
         accent: '#b91c1c',
         muted: '#4a423c',
         border: '#ddd3c2',
         dark: false
-      },
-      {
-        id: 'breaking-obsidian',
-        category: 'BREAKING',
-        bg: '#13090c',
-        surface: '#1d0e13',
-        ink: '#faf6ee',
-        mastheadColor: '#faf6ee',
-        accent: '#ff6b7a',
-        muted: '#d6c7ca',
-        border: '#3b1821',
-        dark: true
-      },
-      {
-        id: 'breaking-crimson',
-        category: 'BREAKING',
-        bg: '#7c1118',
-        surface: '#6a0e14',
-        ink: '#faf6ee',
-        mastheadColor: '#faf6ee',
-        accent: '#ffd5d0',
-        muted: '#f3d9d7',
-        border: '#99262d',
-        dark: true
       }
     ],
     TRENDING: [
       {
-        id: 'trending-navy',
-        category: 'TRENDING',
-        bg: '#071224',
-        surface: '#0e1d36',
-        ink: '#ffffff',
-        mastheadColor: '#38a3ff',
-        accent: '#38a3ff',
-        muted: '#cbd5e1',
-        border: '#1b345e',
-        dark: true
-      },
-      {
         id: 'trending-white',
         category: 'TRENDING',
         bg: '#ffffff',
-        surface: '#f5f8ff',
-        ink: '#071224',
-        mastheadColor: '#1d4ed8',
+        surface: '#ffffff',
+        ink: '#0c1424',
+        mastheadColor: '#0c1424',
         accent: '#1d4ed8',
         muted: '#475569',
         border: '#dbeafe',
         dark: false
       },
       {
-        id: 'trending-electric',
+        id: 'trending-ice',
         category: 'TRENDING',
-        bg: '#0b2a6f',
-        surface: '#103587',
-        ink: '#ffffff',
-        mastheadColor: '#ffffff',
-        accent: '#7dd3fc',
-        muted: '#dbeafe',
-        border: '#2552b5',
-        dark: true
+        bg: '#f3f7fe',
+        surface: '#ffffff',
+        ink: '#0b1528',
+        mastheadColor: '#0b1528',
+        accent: '#1d4ed8',
+        muted: '#475569',
+        border: '#dbeafe',
+        dark: false
       }
     ],
     EXCLUSIVE: [
       {
-        id: 'exclusive-forest',
+        id: 'exclusive-white',
         category: 'EXCLUSIVE',
-        bg: '#092219',
-        surface: '#0f2f23',
-        ink: '#faf6ee',
-        mastheadColor: '#e6c667',
-        accent: '#e6c667',
-        muted: '#cde0d6',
-        border: '#194435',
-        dark: true
+        bg: '#ffffff',
+        surface: '#ffffff',
+        ink: '#0d1f18',
+        mastheadColor: '#0d1f18',
+        accent: '#14532d',
+        muted: '#445d53',
+        border: '#d4e2dc',
+        dark: false
       },
       {
         id: 'exclusive-ivory',
         category: 'EXCLUSIVE',
-        bg: '#f7f3ea',
+        bg: '#f7f4eb',
         surface: '#ffffff',
         ink: '#0a241b',
-        mastheadColor: '#0d3829',
+        mastheadColor: '#0a241b',
         accent: '#855f11',
         muted: '#445d53',
         border: '#ded5c3',
         dark: false
-      },
-      {
-        id: 'exclusive-emerald',
-        category: 'EXCLUSIVE',
-        bg: '#12382b',
-        surface: '#174535',
-        ink: '#faf6ee',
-        mastheadColor: '#f3d98b',
-        accent: '#f3d98b',
-        muted: '#d1e6dc',
-        border: '#235645',
-        dark: true
       }
     ]
   };
@@ -412,32 +376,36 @@
 
     const mastheadByCat = {
       BREAKING: {
-        family: '"Bodoni Moda", "Playfair Display", Georgia, "Times New Roman", serif',
-        weight: 900,
-        letterSpacingEm: -0.025,
+        family: '"Perandory", "Bodoni Moda", Georgia, "Arial Narrow", sans-serif',
+        weight: 400,
+        letterSpacingEm: 0,
+        stretchToFit: true,
+        highlightTailChars: 3,
         textTransform: 'uppercase'
       },
       TRENDING: {
-        family: '"Bebas Neue", "Oswald", Impact, "Arial Narrow", sans-serif',
+        family: '"Perandory", "Bebas Neue", "Oswald", "Arial Narrow", sans-serif',
         weight: 400,
-        letterSpacingEm: 0.03,
+        letterSpacingEm: 0,
+        stretchToFit: true,
+        highlightTailChars: 3,
         textTransform: 'uppercase'
       },
       EXCLUSIVE: {
-        family: '"Playfair Display", "Newsreader", Georgia, "Times New Roman", serif',
-        weight: 700,
-        letterSpacingEm: -0.015,
+        family: '"Perandory", "Playfair Display", Georgia, "Arial Narrow", sans-serif',
+        weight: 400,
+        letterSpacingEm: 0,
+        stretchToFit: true,
+        highlightTailChars: 3,
         textTransform: 'uppercase'
       }
     };
 
     const headlineFont = script === 'english'
       ? {
-        family: cat === 'TRENDING'
-          ? '"Newsreader", "Inter", Georgia, serif'
-          : '"Bodoni Moda", "Newsreader", Georgia, serif',
+        family: '"Playfair Display", Georgia, "Times New Roman", serif',
         weight: 700,
-        lineHeight: 1.18
+        lineHeight: 1.08
       }
       : {
         family: '"Noto Sans Telugu", "Nirmala UI", "Gautami", sans-serif',
@@ -446,7 +414,7 @@
       };
 
     const supportingFont = supportingScript === 'english'
-      ? { family: '"Inter", "Plus Jakarta Sans", "Segoe UI", sans-serif', weight: 400, lineHeight: 1.48 }
+      ? { family: '"Playfair Display", "Inter", Georgia, serif', weight: 500, lineHeight: 1.48 }
       : { family: '"Noto Sans Telugu", "Nirmala UI", sans-serif', weight: 400, lineHeight: 1.56 };
 
     const numberFont = {

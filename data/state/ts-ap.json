@@ -1,9 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_4e59f06b": 1797229048163,
-    "s_f44ff26b": 1797229096256,
-    "s_b227d21b": 1797232603653,
     "s_c09d99c3": 1797236209812,
     "s_9048f6ec": 1797239795534,
     "s_9ea116fb": 1797243411694,
@@ -31,9 +28,32 @@
     "s_cb5fa565": 1797436010280,
     "s_eb7d39af": 1797445529658,
     "s_b64492f6": 1797472001151,
-    "s_16804a35": 1797482808130
+    "s_16804a35": 1797482808130,
+    "s_73594a4e": 1797493611144
   },
   "published": [
+    {
+      "id": "s_73594a4e",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ రేషన్ కార్డుదారులకు షాక్: సగం షాపుల్లో పంచదార ‘నో స్టాక్’! పప్పు, నూనె ఎప్పుడో?",
+      "link": "https://www.sakshi.com/telugu-news/andhra-pradesh/ap-ration-card-holders-raise-concerns-over-sugar-supply-2986966",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Sakshi",
+      "mediaAudit": [
+        "Gemini image OK: https://images.unsplash.com/photo-1732624579696-fb037f580042?fm=jpg&q=60 (3000x3000)"
+      ],
+      "facebookId": "1340993485760400_122126888877489140",
+      "instagramId": "18660815125033455",
+      "instagramCommentId": "17879059812638309",
+      "facebookCommentId": "122126888877489140_1208722361841353",
+      "at": 1797493611144
+    },
     {
       "id": "s_16804a35",
       "channelId": "ts-ap",
@@ -467,101 +487,8 @@
       "instagramCommentId": "17892261309485415",
       "facebookCommentId": "122126292255489140_1731766235406860",
       "at": 1797236209812
-    },
-    {
-      "id": "s_b227d21b",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "షాద్‌నగర్ ఫామ్‌హౌస్‌లో చిరుత దాడి, 2 మేకలు బలి: హైదరాబాద్ సరిహద్దుల్లో హై అలర్ట్!",
-      "link": "https://tv9telugu.com/telangana/hyderabad/leopard-spotted-in-shadnagar-two-goats-killed-at-a-farmhouse-in-kishannagar-1979997.html",
-      "presetId": "post-004",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1725714627269-ecc223af272a?fm=jpg&q=60 (3000x4179)"
-      ],
-      "facebookId": "1340993485760400_122126280321489140",
-      "instagramId": "17892450231486504",
-      "instagramCommentId": "18361860124171811",
-      "facebookCommentId": "122126280321489140_1799395144505429",
-      "at": 1797232603653
-    },
-    {
-      "id": "s_f44ff26b",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "బెలారస్ రష్యా సైనిక శిబిరంలో కాకినాడ వాసి మృతి: విదేశీ ఉద్యోగాలపై కేంద్రం హెచ్చరిక",
-      "link": "https://www.sakshi.com/telugu-news/andhra-pradesh/andhra-pradesh-man-dies-russian-army-camp-belarus-2986975",
-      "presetId": "post-005",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Sakshi",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1563463149242-bd378d9ab05c?fm=jpg&q=60 (3000x2000)"
-      ],
-      "facebookId": "1340993485760400_122126274273489140",
-      "instagramId": "18005570577043201",
-      "at": 1797229096256
-    },
-    {
-      "id": "s_4e59f06b",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "బెంగళూరును దాటేసిన హైదరాబాద్! ఏడాదిలో 48 కొత్త జీసీసీలు.. 2 లక్షల ఉద్యోగాల లక్ష్యం!",
-      "link": "https://www.sakshi.com/telugu-news/telangana/hyderabad-has-become-indias-gcc-powerhouse-2986620",
-      "presetId": "post-009",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Sakshi",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1645366477619-c04bfe507db4?fm=jpg&q=60 (3000x1310)"
-      ],
-      "facebookId": "1340993485760400_122126274033489140",
-      "instagramError": "Meta Graph API error on /17841422383935974/media_publish: An unexpected error has occurred. Please retry your request later.",
-      "facebookCommentId": "122126274033489140_1614469797100324",
-      "at": 1797229048163
     }
   ],
-  "failed": [
-    {
-      "id": "s_4e59f06b",
-      "title": "బెంగళూరును దాటేసిన హైదరాబాద్! ఏడాదిలో 48 కొత్త జీసీసీలు.. 2 లక్షల ఉద్యోగాల లక్ష్యం!",
-      "errors": [
-        "Instagram: Meta Graph API error on /17841422383935974/media_publish: An unexpected error has occurred. Please retry your request later."
-      ],
-      "partialSuccess": true,
-      "at": 1797229048163
-    },
-    {
-      "id": "s_73594a4e",
-      "title": "ఏపీ రేషన్ కార్డుదారులకు షాక్: సగం షాపుల్లో పంచదార ‘నో స్టాక్’! పప్పు, నూనె ఎప్పుడో?",
-      "errors": [
-        "Instagram: Meta Graph API error on /17841422383935974/media: An unknown error has occurred.",
-        "Facebook: Meta Graph API error on /1340993485760400/photos: An unexpected error has occurred. Please retry your request later."
-      ],
-      "partialSuccess": false,
-      "at": 1797225451049
-    },
-    {
-      "id": "s_4e59f06b",
-      "title": "బెంగళూరును దాటేసిన హైదరాబాద్! ఏడాదిలో 48 కొత్త జీసీసీలు.. 2 లక్షల ఉద్యోగాల లక్ష్యం!",
-      "errors": [
-        "Instagram: Meta Graph API error on /17841422383935974/media: An unknown error has occurred.",
-        "Facebook: Meta Graph API error on /1340993485760400/photos: An unexpected error has occurred. Please retry your request later."
-      ],
-      "partialSuccess": false,
-      "at": 1797225414142
-    }
-  ],
+  "failed": [],
   "blocked": []
 }

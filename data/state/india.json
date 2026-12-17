@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 18,
+  "lastSheetRow": 19,
   "seen": {
     "s_a4f3575f": 1797255554775,
     "s_10e7be48": 1797258731239,
@@ -17,9 +17,32 @@
     "s_30abaea7": 1797418045107,
     "s_52473998": 1797428846877,
     "s_6f78d7e3": 1797436041558,
-    "s_6aa12433": 1797472027118
+    "s_6aa12433": 1797472027118,
+    "s_2ed0fef6": 1797493643848
   },
   "published": [
+    {
+      "id": "s_2ed0fef6",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Sensex Tanks 1,500 Points in Two Days as Nifty Slips Near 25,500; 5 Reasons Behind Fall",
+      "link": "https://www.livemint.com/market/stock-market-news/stock-market-crash-nifty-near-25-500-sensex-tanks-1500-points-in-two-days-why-is-market-down-today-5-reasons-11797479626537.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1gneEJbrPBVaiTE5jVCOPGdqc1VmstzOt (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122141619597455582",
+      "instagramId": "17918812236665340",
+      "instagramCommentId": "18422940193087616",
+      "facebookCommentId": "122141619597455582_2024812695144298",
+      "at": 1797493643848
+    },
     {
       "id": "s_6aa12433",
       "channelId": "india",

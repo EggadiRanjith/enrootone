@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 19,
+  "lastSheetRow": 20,
   "seen": {
     "s_a4f3575f": 1797255554775,
     "s_10e7be48": 1797258731239,
@@ -18,9 +18,30 @@
     "s_52473998": 1797428846877,
     "s_6f78d7e3": 1797436041558,
     "s_6aa12433": 1797472027118,
-    "s_2ed0fef6": 1797493737470
+    "s_2ed0fef6": 1797493737470,
+    "s_ea0b7a5d": 1797504447485
   },
   "published": [
+    {
+      "id": "s_ea0b7a5d",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "NEET UG 2027 May Offer Choice Between Paper and Computer Mode; Dates Due by Jan-End",
+      "link": "https://indianexpress.com/article/education/nilekani-led-committee-likely-to-suggest-hybrid-mode-for-neet-2027-11009152/",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Indian Express",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1ZwBX-cvMtG_iFB9X1TK7dEOT3uGZmD0Z (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122141725629455582",
+      "instagramId": "18091592570651223",
+      "at": 1797504447485
+    },
     {
       "id": "s_2ed0fef6",
       "channelId": "india",

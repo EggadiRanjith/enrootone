@@ -1,9 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_c09d99c3": 1797236209812,
-    "s_9048f6ec": 1797239795534,
-    "s_9ea116fb": 1797243411694,
     "s_16a25514": 1797246998316,
     "s_8b2bf1bc": 1797258702759,
     "s_d560e2b3": 1797263202146,
@@ -29,9 +26,32 @@
     "s_eb7d39af": 1797445529658,
     "s_b64492f6": 1797472001151,
     "s_16804a35": 1797482808130,
-    "s_97bc15c5": 1797493708337
+    "s_97bc15c5": 1797493708337,
+    "s_37a64775": 1797504420327
   },
   "published": [
+    {
+      "id": "s_37a64775",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "పినపాక నుంచి జపాన్ దాకా! రూ.లక్ష ఫెలోషిప్, రూ.20 లక్షల నిధులతో తెలంగాణ యువతి రికార్డు!",
+      "link": "https://tv9telugu.com/telangana/pinapaka-girl-sirichandana-japan-research-success-story-1982393.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1yEZPBc17mwjZ9lAyra4np_zxlVoEbBgq (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122126918367489140",
+      "instagramId": "17978468454186419",
+      "instagramCommentId": "18126149912588654",
+      "facebookCommentId": "122126918367489140_1637719017562558",
+      "at": 1797504420327
+    },
     {
       "id": "s_97bc15c5",
       "channelId": "ts-ap",
@@ -421,72 +441,6 @@
       "facebookId": "1340993485760400_122126314923489140",
       "instagramId": "17973184377212502",
       "at": 1797246998316
-    },
-    {
-      "id": "s_9ea116fb",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "కోస్తా ఆంధ్రకు 2 రోజులు వర్ష సూచన! రాయలసీమ, ఏజెన్సీలో పొగమంచు, చలిపై ఐఎండీ అలర్ట్!",
-      "link": "https://tv9telugu.com/andhra-pradesh/ap-telangana-weather-update-imd-forecast-for-next-three-days-1980193.html",
-      "presetId": "post-003",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1ybiuaa8DhZiK0QIhdlY6LslmzBE4eLaS (1344x756)"
-      ],
-      "facebookId": "1340993485760400_122126307849489140",
-      "instagramId": "18110305034529826",
-      "instagramCommentId": "18084977888740794",
-      "facebookCommentId": "122126307849489140_1165372829562461",
-      "at": 1797243411694
-    },
-    {
-      "id": "s_9048f6ec",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్ ORRపై 11 ఏఐ కెమెరాలు యాక్టివ్! రూల్స్ మీరితే నేరుగా ఫోన్‌కే ఈ-చలాన్!",
-      "link": "https://tv9telugu.com/telangana/cyberabad-traffic-police-activate-11-ai-based-cameras-on-orr-e-challans-for-violations-1980022.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://upload.wikimedia.org/wikipedia/commons/5/50/Nehru_Outer_Ringroad (6000x4000)"
-      ],
-      "facebookId": "1340993485760400_122126299803489140",
-      "instagramId": "18106260020454117",
-      "instagramCommentId": "17907990903371712",
-      "facebookCommentId": "122126299803489140_1180232454598205",
-      "at": 1797239795534
-    },
-    {
-      "id": "s_c09d99c3",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "విశాఖ గూగుల్ ఏఐ హబ్‌పై మోదీ–సుందర్ పిచాయ్ చర్చ! ప్రపంచ స్థాయి డేటా సెంటర్‌గా వైజాగ్!",
-      "link": "https://tv9telugu.com/world/google-ceo-sundar-pichai-meets-pm-modi-discusses-ais-role-in-transforming-healthcare-agriculture-and-education-in-india-1980026.html",
-      "presetId": "post-007",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://images.unsplash.com/photo-1564457461758-8ff96e439e83?fm=jpg&q=60 (3000x1687)"
-      ],
-      "facebookId": "1340993485760400_122126292255489140",
-      "instagramId": "18096979985280196",
-      "instagramCommentId": "17892261309485415",
-      "facebookCommentId": "122126292255489140_1731766235406860",
-      "at": 1797236209812
     }
   ],
   "failed": [],

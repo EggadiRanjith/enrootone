@@ -23,6 +23,11 @@ on:
         description: "Bypass automationEnabled / fast empty-queue check (used by manual Admin Run button)"
         required: false
         default: "false"
+      max_posts:
+        description: "Max READY posts per channel (leave blank for channel config default, or set 10 / 20 to post all)"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -153,6 +158,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           SKIP_IF_UNCONFIGURED: "true"
+          MAX_POSTS_PER_RUN: ${{ github.event.inputs.max_posts }}
           MAX_STORY_RETRIES: "2"
           RETENTION_HOURS: "72"
           # Safe Testing Mode: set REQUIRE_APPROVAL to "auto" so each channel's autoPostEnabled controls live IG/FB posting.

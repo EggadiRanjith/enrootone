@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, Img, OffthreadVideo, continueRender, delayRender, useCurrentFrame, useVideoConfig } from 'remotion';
 import '../engine/design_tokens.js';
+import { fitCompactHook } from './layout_policy.mjs';
 import perandoryFontUrl from '../../public/fonts/Perandory-Condensed.ttf';
 import playfairFontUrl from '../../public/fonts/PlayfairDisplay-VariableFont_wght.ttf';
 
@@ -59,11 +60,11 @@ function ensureEditorialFontsLoaded() {
   return fontsLoadPromise;
 }
 
-const SAFE_L = 88;
-const SAFE_R = 88;
-const CONTENT_W = 1080 - SAFE_L - SAFE_R; // 904px
-const TOP_SAFE = 104;
-const BOTTOM_SAFE = 252; // Clears Instagram Reels bottom caption & action bar cleanly
+const SAFE_L = 72;
+const SAFE_R = 128; // Clears Instagram Reels right-side Like/Comment/Share/Save icons cleanly
+const CONTENT_W = 1080 - SAFE_L - SAFE_R; // 880px
+const TOP_SAFE = 156; // Clears Instagram Reels top "Reels" header & phone status bar
+const BOTTOM_SAFE = 276; // Clears Instagram Reels bottom caption & action bar cleanly
 
 /**
  * Preserved export mapped directly to the 3-category palette engine.
@@ -203,34 +204,45 @@ export const NewsReelComposition = ({
   const videoAccent = palette.accent || '#c62828';
   const canvasBg = palette.bg || '#ffffff';
 
-  // Exact same Perandory category masthead proportions as Slide 1 Cover
-  const mastheadSize = resolvedCategory === 'EXCLUSIVE' ? 188 : 202;
-  const mastheadBlockH = 36 + Math.round(mastheadSize * 0.88);
-  const stageAvailH = 1920 - TOP_SAFE - BOTTOM_SAFE; // 1564px
+  // Exact same Perandory category masthead proportions as Slide 1 Cover, sized for 880px Reels text column
+  const mastheadSize = resolvedCategory === 'EXCLUSIVE' ? 182 : 196;
+  const mastheadOpticalH = Math.round(mastheadSize * 0.72);
+  const gapAboveMasthead = 34; // Brand row -> masthead cap-top (~32px visual)
+  const gapBelowMasthead = 16; // Masthead baseline (+~16px font offset) -> video (~32px visual)
+  const mastheadBlockH = 26 + gapAboveMasthead + mastheadOpticalH;
+  const stageAvailH = 1920 - TOP_SAFE - BOTTOM_SAFE; // 1488px
 
   const cleanHead = String(headline || '').replace(/\s+/g, ' ').trim();
-  const baseHeadSize = !hasPhoto
-    ? (cleanHead.length <= 55 ? 72 : 60)
-    : (cleanHead.length <= 46 ? 62 : (cleanHead.length <= 74 ? 54 : 46));
+  const rawLead = [summary, ...String(fullBody || '').split(/\n+/)]
+    .map(p => String(p || '').replace(/\s+/g, ' ').trim())
+    .find(p => p && p.length >= 24 && p !== cleanHead && !p.includes(cleanHead) && !cleanHead.includes(p)) || '';
+  const leadDeck = fitCompactHook(rawLead, isLandscapeMedia ? 135 : 105);
+  const deckSize = isTeluguOrMixed ? 27 : 26;
+  const deckEstLines = leadDeck ? Math.min(2, estimateWrappedLines(leadDeck, CONTENT_W, deckSize, isTeluguOrMixed)) : 0;
+  const deckBlockH = deckEstLines > 0 ? 14 + deckEstLines * Math.round(deckSize * 1.42) : 0;
 
-  // Framed 904px width with mobile-safe 88px side margins (clears phone edges & IG Reels icons)
-  const slotMaxW = CONTENT_W; // 904px
-  let slotW = slotMaxW;
+  const baseHeadSize = !hasPhoto
+    ? (cleanHead.length <= 55 ? 68 : 58)
+    : (cleanHead.length <= 46 ? 58 : (cleanHead.length <= 74 ? 50 : 44));
+
+  // Wider centered 952px video box (64px symmetric phone bezels) while text stays inside 880px icon-safe column
+  const slotW = 952;
   let slotH = 520;
   if (hasPhoto) {
     if (isLandscapeMedia) {
-      slotH = Math.max(420, Math.min(720, Math.round(slotW / mediaRatio)));
+      slotH = Math.max(440, Math.min(714, Math.round(slotW / mediaRatio)));
     } else if (isSquareMedia) {
-      slotH = 840;
+      slotH = 830;
     } else {
-      slotH = 940;
+      slotH = 900;
     }
   }
 
+  const headGapTop = 32;
   const maxHeadLines = 4;
   const availHeadBudgetH = hasPhoto
-    ? Math.max(200, stageAvailH - mastheadBlockH - slotH - 68)
-    : 680;
+    ? Math.max(180, stageAvailH - mastheadBlockH - gapBelowMasthead - slotH - headGapTop - deckBlockH)
+    : 640;
 
   let headSize = baseHeadSize;
   while (headSize > 36) {
@@ -308,11 +320,13 @@ export const NewsReelComposition = ({
         style={{
           display: typo.masthead?.stretchToFit ? 'flex' : 'block',
           justifyContent: typo.masthead?.stretchToFit ? 'space-between' : undefined,
+          alignItems: 'center',
           width: '100%',
+          height: mastheadOpticalH,
           fontFamily: typo.masthead.family,
           fontWeight: typo.masthead.weight,
           fontSize: mastheadSize,
-          lineHeight: 0.88,
+          lineHeight: 0.72,
           letterSpacing: typo.masthead?.stretchToFit ? '-0.015em' : `${typo.masthead.letterSpacingEm}em`,
           textAlign: resolvedCategory === 'TRENDING' ? 'center' : 'left',
           textTransform: 'uppercase',
@@ -394,25 +408,26 @@ export const NewsReelComposition = ({
         paddingBottom: BOTTOM_SAFE
       }}
     >
-      {/* 1. Same top brand row + Perandory category masthead as Slide 1 Cover */}
+      {/* 1. Top brand row + centered Perandory category masthead (equal gap above & below) */}
       <div
         style={{
           display: 'flex',
           flexDirection: 'column',
-          gap: 8,
+          gap: gapAboveMasthead,
           flexShrink: 0
         }}
       >
         {renderBrandAndMasthead()}
       </div>
 
-      {/* 2. Framed Video/Image in exact Slide 1 middle slot (968px aligned width, never stretched 0..1080) */}
+      {/* 2. Centered full-filled Video/Image slot (952px wide -> 64px left/right margins) */}
       {hasPhoto ? (
         <div
           style={{
             width: slotW,
             height: slotH,
-            marginTop: 26,
+            marginTop: gapBelowMasthead,
+            marginLeft: -8,
             backgroundColor: '#05070c',
             overflow: 'hidden',
             flexShrink: 0,
@@ -430,7 +445,7 @@ export const NewsReelComposition = ({
               style={{
                 width: '100%',
                 height: '100%',
-                objectFit: isLandscapeMedia ? 'contain' : 'cover'
+                objectFit: 'cover'
               }}
             />
           ) : (
@@ -439,7 +454,7 @@ export const NewsReelComposition = ({
               style={{
                 width: '100%',
                 height: '100%',
-                objectFit: isLandscapeMedia ? 'contain' : 'cover',
+                objectFit: 'cover',
                 objectPosition: isPortraitMedia ? 'center 24%' : 'center center'
               }}
             />
@@ -447,16 +462,35 @@ export const NewsReelComposition = ({
         </div>
       ) : null}
 
-      {/* 3. Bold Headline directly below Media matching Slide 1 Cover (no description clutter) */}
+      {/* 3. Bold Headline + concise 1-2 line lead deck below Media */}
       <div
         style={{
-          marginTop: hasPhoto ? 38 : 42,
+          marginTop: hasPhoto ? headGapTop : 42,
           paddingLeft: hasPhoto ? 0 : 26,
           borderLeft: hasPhoto ? 'none' : `6px solid ${videoAccent}`,
           flexShrink: 0
         }}
       >
         {renderHeadlineNode()}
+        {leadDeck ? (
+          <p
+            style={{
+              margin: 0,
+              marginTop: 14,
+              fontFamily: typo.supporting.family,
+              fontWeight: 500,
+              fontSize: deckSize,
+              lineHeight: 1.42,
+              color: videoMutedInk,
+              display: '-webkit-box',
+              WebkitLineClamp: 2,
+              WebkitBoxOrient: 'vertical',
+              overflow: 'hidden'
+            }}
+          >
+            {leadDeck}
+          </p>
+        ) : null}
       </div>
 
       {/* Thin bottom playback bar ONLY for moving incident videos */}

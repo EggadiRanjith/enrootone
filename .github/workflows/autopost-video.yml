@@ -23,6 +23,11 @@ on:
         description: "Bypass automationEnabled / fast empty-queue check (used by manual Admin Run button)"
         required: false
         default: "false"
+      max_posts:
+        description: "Max READY posts per channel (leave blank for channel config default, or set 10 / 20 to post all)"
+        required: false
+        type: string
+        default: ""
 
 permissions:
   contents: write
@@ -159,6 +164,7 @@ jobs:
           YOUTUBE_CLIENT_SECRET_INDIA: ${{ secrets.YOUTUBE_CLIENT_SECRET_INDIA }}
           YOUTUBE_REFRESH_TOKEN_INDIA: ${{ secrets.YOUTUBE_REFRESH_TOKEN_INDIA }}
           SKIP_IF_UNCONFIGURED: "true"
+          MAX_POSTS_PER_RUN: ${{ github.event.inputs.max_posts }}
           MAX_STORY_RETRIES: "2"
           RETENTION_HOURS: "72"
           REQUIRE_APPROVAL: "auto"

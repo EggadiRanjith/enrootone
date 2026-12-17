@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 22,
+  "lastSheetRow": 23,
   "seen": {
     "s_10e7be48": 1797258731239,
     "s_85b59592": 1797263231296,
@@ -19,9 +19,30 @@
     "s_6aa12433": 1797472027118,
     "s_2ed0fef6": 1797493737470,
     "s_ea0b7a5d": 1797504689461,
-    "s_3adc4e50": 1797516005098
+    "s_3adc4e50": 1797516005098,
+    "s_f27f7aa4": 1797517014911
   },
   "published": [
+    {
+      "id": "s_f27f7aa4",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "SEBI Mandates Full Insurance & 30-Day Gold Replacement for ETF Vaults From Jan 7",
+      "link": "https://www.indiatoday.in/business/story/sebi-gold-etf-electronic-gold-vault-rules-full-insurance-3062945-2026-12-17",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: India Today",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1Nd6WI-V6NUKCEiZ-OhCAXSbn1DdMtVU8 (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142440499455582",
+      "instagramId": "18158673514540823",
+      "at": 1797517014911
+    },
     {
       "id": "s_3adc4e50",
       "channelId": "india",

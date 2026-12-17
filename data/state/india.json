@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 23,
+  "lastSheetRow": 28,
   "seen": {
-    "s_10e7be48": 1797258731239,
-    "s_85b59592": 1797263231296,
     "s_67498f81": 1797299215030,
     "s_2db7443a": 1797310023718,
     "s_363eac13": 1797320862516,
@@ -20,28 +18,100 @@
     "s_2ed0fef6": 1797493737470,
     "s_ea0b7a5d": 1797504689461,
     "s_3adc4e50": 1797516005098,
-    "s_f27f7aa4": 1797517014911
+    "s_59786771": 1797518347826,
+    "s_eef5b802": 1797520677899,
+    "s_fc7dbc36": 1797526019738,
+    "s_a4f3575f": 1797526049450,
+    "s_8cd1f7cf": 1797533273555
   },
   "published": [
     {
-      "id": "s_f27f7aa4",
+      "id": "s_8cd1f7cf",
       "channelId": "india",
       "regionHint": "telangana",
-      "title": "SEBI Mandates Full Insurance & 30-Day Gold Replacement for ETF Vaults From Jan 7",
-      "link": "https://www.indiatoday.in/business/story/sebi-gold-etf-electronic-gold-vault-rules-full-insurance-3062945-2026-12-17",
+      "title": "3rd Jammu-Srinagar Vande Bharat Flagged Off; Check Timings, Stops & Winter Features",
+      "link": "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2351047&reg=48&lang=1",
       "presetId": "post-001",
       "mode": "carousel",
       "slides": 3,
       "isIncidentVideo": false,
       "aiUsed": false,
       "mediaSource": "news_image",
-      "mediaCredit": "Photo: India Today",
+      "mediaCredit": "Photo: Press Information Bureau (PIB)",
       "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1Nd6WI-V6NUKCEiZ-OhCAXSbn1DdMtVU8 (1200x900)"
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1DrLajXdTAwSzufWS35cm0DQoTkaq9vOK (1200x900)"
       ],
-      "facebookId": "1298533613339134_122142440499455582",
-      "instagramId": "18158673514540823",
-      "at": 1797517014911
+      "facebookId": "1298533613339134_122142478437455582",
+      "instagramId": "18091780220707285",
+      "instagramCommentId": "18117069418892926",
+      "facebookCommentId": "122142478437455582_1557949766159136",
+      "at": 1797533273555
+    },
+    {
+      "id": "s_a4f3575f",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "FSSAI Orders Recall of India Gate Basmati Rice Batch Over Fungicide; Check Your Pack",
+      "link": "https://timesofindia.indiatimes.com/india/fssai-orders-recall-of-india-gate-basmati-rice-batch-after-fungicide-found-in-sample/articleshow/136722860.cms",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Times of India",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1EX_gpBowKVmfSPdo7_pl0ZOQryQ1MkSo (1152x864)"
+      ],
+      "facebookId": "1298533613339134_122142462711455582",
+      "instagramId": "18128639242916858",
+      "instagramCommentId": "17944007286417490",
+      "facebookCommentId": "122142462711455582_2318648982250168",
+      "at": 1797526049450
+    },
+    {
+      "id": "s_eef5b802",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Centre Sets Dec 2028 Deadline for Jal Jeevan Mission; No Shortage of Funds for States",
+      "link": "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2351133",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Press Information Bureau (PIB)",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1mDzh33vw0uV1nnUVb_xuY4jdSOUleJLJ (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142448857455582",
+      "instagramId": "17979755133168630",
+      "instagramCommentId": "18165343447498305",
+      "facebookCommentId": "122142448857455582_1797649508014137",
+      "at": 1797520677899
+    },
+    {
+      "id": "s_59786771",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "India Sweeps 18 Medals on Day 1 of Track Asia Cup 2026 With 6 Golds in New Delhi",
+      "link": "https://timesofindia.indiatimes.com/sports/more-sports/others/india-dominate-day-1-with-18-medals-at-track-asia-cup-womens-sprint-trio-lead-charge-with-gold/articleshow/136809425.cms",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Times of India",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1eGQoOZS4CzLVkSkyn18IZRs-rQ43bosB (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142443031455582",
+      "instagramId": "17927179740530455",
+      "instagramCommentId": "18153509056568684",
+      "facebookCommentId": "122142443031455582_2364296437739553",
+      "at": 1797518347826
     },
     {
       "id": "s_3adc4e50",
@@ -414,50 +484,6 @@
       "instagramCommentId": "18111964973133728",
       "facebookCommentId": "122141137305455582_1039753105847787",
       "at": 1797299215030
-    },
-    {
-      "id": "s_85b59592",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Kotak Bank Outage Hits UPI & Apps for 16+ Hours; 48-Hour Refund Rule Explained",
-      "link": "https://timesofindia.indiatimes.com/business/india-business/kotak-bank-outage-upi-payment-failed-but-money-debited-heres-what-you-should-do/articleshow/136718710.cms",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Times of India",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1VhmdWtPTnq2SFoMQELYPBkCVWZY-SKbx (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122141062887455582",
-      "instagramId": "18114211667292297",
-      "instagramCommentId": "18658551907048935",
-      "facebookCommentId": "122141062887455582_29900152179610734",
-      "at": 1797263231296
-    },
-    {
-      "id": "s_10e7be48",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Rajasthan Becomes 5th State to Pass UCC Bill: Key Marriage & Live-In Rules Explained",
-      "link": "https://www.financialexpress.com/india-news/rajasthan-passes-ucc-bill-what-changes-for-marriages-divorces-and-live-in-couples/4409474/",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Financial Express",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1sr2vQhJcO6iYJ0QC53HM-yT9nkF6DMl2 (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122140959615455582",
-      "instagramId": "18091529414540471",
-      "instagramCommentId": "18149460604593475",
-      "facebookCommentId": "122140959615455582_2156738598537372",
-      "at": 1797258731239
     }
   ],
   "failed": [],

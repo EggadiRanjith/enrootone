@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 27,
+  "lastSheetRow": 28,
   "seen": {
     "s_67498f81": 1797299215030,
     "s_2db7443a": 1797310023718,
@@ -21,9 +21,32 @@
     "s_59786771": 1797518347826,
     "s_eef5b802": 1797520677899,
     "s_fc7dbc36": 1797526019738,
-    "s_a4f3575f": 1797526049450
+    "s_a4f3575f": 1797526049450,
+    "s_8cd1f7cf": 1797533273555
   },
   "published": [
+    {
+      "id": "s_8cd1f7cf",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "3rd Jammu-Srinagar Vande Bharat Flagged Off; Check Timings, Stops & Winter Features",
+      "link": "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2351047&reg=48&lang=1",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Press Information Bureau (PIB)",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1DrLajXdTAwSzufWS35cm0DQoTkaq9vOK (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142478437455582",
+      "instagramId": "18091780220707285",
+      "instagramCommentId": "18117069418892926",
+      "facebookCommentId": "122142478437455582_1557949766159136",
+      "at": 1797533273555
+    },
     {
       "id": "s_a4f3575f",
       "channelId": "india",

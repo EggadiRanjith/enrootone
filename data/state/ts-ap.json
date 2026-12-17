@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_16a25514": 1797246998316,
     "s_8b2bf1bc": 1797258702759,
     "s_d560e2b3": 1797263202146,
     "s_2d9126ea": 1797299181566,
@@ -27,9 +26,32 @@
     "s_b64492f6": 1797472001151,
     "s_16804a35": 1797482808130,
     "s_97bc15c5": 1797493708337,
-    "s_37a64775": 1797504420327
+    "s_37a64775": 1797504420327,
+    "s_4271ed85": 1797515971603
   },
   "published": [
+    {
+      "id": "s_4271ed85",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ యువతకు ఒలింపిక్ గోల్డ్ ఛాన్స్! 5–18 ఏళ్ల వారికి 31 క్రీడల్లో ‘ఖోజ్’ పథకం!",
+      "link": "https://telugu.abplive.com/andhra-pradesh/khoj-scheme-andhra-pradesh-mandipalli-ramprasad-reddy-chandrababu-naidu-sports-265926",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: ABP Desam",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1HJNVnlc7OKXltM8CkCRVxn55_yGwISDi (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122126955993489140",
+      "instagramId": "18246652063317618",
+      "instagramCommentId": "18103747106657292",
+      "facebookCommentId": "122126955993489140_1142310452136400",
+      "at": 1797515971603
+    },
     {
       "id": "s_37a64775",
       "channelId": "ts-ap",
@@ -421,26 +443,6 @@
       "instagramCommentId": "18097385114207498",
       "facebookCommentId": "122126346759489140_2251165442484418",
       "at": 1797258702759
-    },
-    {
-      "id": "s_16a25514",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "ఆలమట్టి ఎత్తు పెంపుపై తెలంగాణ సీరియస్! కాళేశ్వరం బ్యారేజీల మరమ్మతులకు గ్రీన్ సిగ్నల్!",
-      "link": "https://telugu.abplive.com/telangana/nalgonda-telangana-opposes-almatti-dam-height-hike-uttam-reviews-kaleshwaram-repairs-river-linking-265676",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: ABP Desam",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1zj3EJv9_fGV0YycTyofBUgzRj8kUTqD6 (1344x756)"
-      ],
-      "facebookId": "1340993485760400_122126314923489140",
-      "instagramId": "17973184377212502",
-      "at": 1797246998316
     }
   ],
   "failed": [],

@@ -1043,8 +1043,8 @@
   }
 
   function computeAdaptiveSlide1Layout(ctx, img, data, theme) {
-    const padX = 56;
-    const contentW = W - padX * 2; // 968px
+    const padX = 76;
+    const contentW = W - padX * 2; // 928px (matches Slide 2+ marginX for clean phone padding)
     const { category, palette, typography } = theme;
     const typo = typography;
 

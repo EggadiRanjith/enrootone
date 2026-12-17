@@ -59,9 +59,9 @@ function ensureEditorialFontsLoaded() {
   return fontsLoadPromise;
 }
 
-const SAFE_L = 56;
-const SAFE_R = 56;
-const CONTENT_W = 1080 - SAFE_L - SAFE_R; // 968px
+const SAFE_L = 88;
+const SAFE_R = 88;
+const CONTENT_W = 1080 - SAFE_L - SAFE_R; // 904px
 const TOP_SAFE = 104;
 const BOTTOM_SAFE = 252; // Clears Instagram Reels bottom caption & action bar cleanly
 
@@ -204,26 +204,26 @@ export const NewsReelComposition = ({
   const canvasBg = palette.bg || '#ffffff';
 
   // Exact same Perandory category masthead proportions as Slide 1 Cover
-  const mastheadSize = resolvedCategory === 'EXCLUSIVE' ? 204 : 218;
+  const mastheadSize = resolvedCategory === 'EXCLUSIVE' ? 188 : 202;
   const mastheadBlockH = 36 + Math.round(mastheadSize * 0.88);
   const stageAvailH = 1920 - TOP_SAFE - BOTTOM_SAFE; // 1564px
 
   const cleanHead = String(headline || '').replace(/\s+/g, ' ').trim();
   const baseHeadSize = !hasPhoto
     ? (cleanHead.length <= 55 ? 72 : 60)
-    : (cleanHead.length <= 46 ? 64 : (cleanHead.length <= 74 ? 56 : 48));
+    : (cleanHead.length <= 46 ? 62 : (cleanHead.length <= 74 ? 54 : 46));
 
-  // Framed 968px width matching Slide 1 Cover (never stretched to 0..1080 ends)
-  const slotMaxW = CONTENT_W; // 968px
+  // Framed 904px width with mobile-safe 88px side margins (clears phone edges & IG Reels icons)
+  const slotMaxW = CONTENT_W; // 904px
   let slotW = slotMaxW;
-  let slotH = 560;
+  let slotH = 520;
   if (hasPhoto) {
     if (isLandscapeMedia) {
-      slotH = Math.max(460, Math.min(760, Math.round(slotW / mediaRatio)));
+      slotH = Math.max(420, Math.min(720, Math.round(slotW / mediaRatio)));
     } else if (isSquareMedia) {
-      slotH = 860;
+      slotH = 840;
     } else {
-      slotH = 960;
+      slotH = 940;
     }
   }
 

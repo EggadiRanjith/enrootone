@@ -24,9 +24,32 @@
     "s_a4f3575f": 1797526049450,
     "s_a2fb81a6": 1797534500596,
     "s_85b59592": 1797535163239,
-    "s_deb5e845": 1797536794300
+    "s_deb5e845": 1797536794300,
+    "s_10e7be48": 1797540482066
   },
   "published": [
+    {
+      "id": "s_10e7be48",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Rajasthan Becomes 5th State to Pass UCC Bill: Key Marriage & Live-In Rules Explained",
+      "link": "https://www.financialexpress.com/india-news/rajasthan-passes-ucc-bill-what-changes-for-marriages-divorces-and-live-in-couples/4409474/",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Financial Express",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1sr2vQhJcO6iYJ0QC53HM-yT9nkF6DMl2 (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142493443455582",
+      "instagramId": "18448250461179583",
+      "instagramCommentId": "18086229833411019",
+      "facebookCommentId": "122142493443455582_1193571449702822",
+      "at": 1797540482066
+    },
     {
       "id": "s_deb5e845",
       "channelId": "india",

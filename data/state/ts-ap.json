@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_8b2bf1bc": 1797258702759,
     "s_d560e2b3": 1797263202146,
     "s_2d9126ea": 1797299181566,
     "s_a62f2657": 1797309995575,
@@ -27,9 +26,32 @@
     "s_16804a35": 1797482808130,
     "s_97bc15c5": 1797493708337,
     "s_37a64775": 1797504420327,
-    "s_4271ed85": 1797515971603
+    "s_4271ed85": 1797515971603,
+    "s_cbebb272": 1797518315329
   },
   "published": [
+    {
+      "id": "s_cbebb272",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "సింగూరులో 1.3 టీఎంసీలే నీరు! అందోల్-జోగిపేటలో రోజు విడిచి రోజు తాగునీటి సరఫరా!",
+      "link": "https://tv9telugu.com/telangana/singur-reservoir-water-shortage-andol-jogipet-alternate-day-water-supply-1982669.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1iliOx8Y3hVjmVGrP_8_xJHXNjehbS0NM (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122126965893489140",
+      "instagramId": "17966569329000007",
+      "instagramCommentId": "18113958947343773",
+      "facebookCommentId": "122126965893489140_1500775735328181",
+      "at": 1797518315329
+    },
     {
       "id": "s_4271ed85",
       "channelId": "ts-ap",
@@ -421,28 +443,6 @@
       "facebookId": "1340993485760400_122126362629489140",
       "instagramId": "18654783328045538",
       "at": 1797263202146
-    },
-    {
-      "id": "s_8b2bf1bc",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "మైక్రోసాఫ్ట్ అజూర్ ఎఫెక్ట్: భోగాపురం ఎయిర్‌పోర్టులో ఇండిగో విమానాలు రద్దు!",
-      "link": "https://www.sakshi.com/telugu-news/andhra-pradesh/bhogapuram-airport-indigo-flight-cancelled-technical-issue-2987306",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Sakshi",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1HKRpxM4QaVQzfQt1av8VSgN9zOUbWBk0 (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122126346759489140",
-      "instagramId": "18122490323091891",
-      "instagramCommentId": "18097385114207498",
-      "facebookCommentId": "122126346759489140_2251165442484418",
-      "at": 1797258702759
     }
   ],
   "failed": [],

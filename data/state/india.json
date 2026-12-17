@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 23,
+  "lastSheetRow": 24,
   "seen": {
-    "s_10e7be48": 1797258731239,
     "s_85b59592": 1797263231296,
     "s_67498f81": 1797299215030,
     "s_2db7443a": 1797310023718,
@@ -20,28 +19,30 @@
     "s_2ed0fef6": 1797493737470,
     "s_ea0b7a5d": 1797504689461,
     "s_3adc4e50": 1797516005098,
-    "s_f27f7aa4": 1797517014911
+    "s_59786771": 1797518347826
   },
   "published": [
     {
-      "id": "s_f27f7aa4",
+      "id": "s_59786771",
       "channelId": "india",
       "regionHint": "telangana",
-      "title": "SEBI Mandates Full Insurance & 30-Day Gold Replacement for ETF Vaults From Jan 7",
-      "link": "https://www.indiatoday.in/business/story/sebi-gold-etf-electronic-gold-vault-rules-full-insurance-3062945-2026-12-17",
+      "title": "India Sweeps 18 Medals on Day 1 of Track Asia Cup 2026 With 6 Golds in New Delhi",
+      "link": "https://timesofindia.indiatimes.com/sports/more-sports/others/india-dominate-day-1-with-18-medals-at-track-asia-cup-womens-sprint-trio-lead-charge-with-gold/articleshow/136809425.cms",
       "presetId": "post-001",
       "mode": "carousel",
       "slides": 3,
       "isIncidentVideo": false,
       "aiUsed": false,
       "mediaSource": "news_image",
-      "mediaCredit": "Photo: India Today",
+      "mediaCredit": "Photo: The Times of India",
       "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1Nd6WI-V6NUKCEiZ-OhCAXSbn1DdMtVU8 (1200x900)"
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1eGQoOZS4CzLVkSkyn18IZRs-rQ43bosB (1200x900)"
       ],
-      "facebookId": "1298533613339134_122142440499455582",
-      "instagramId": "18158673514540823",
-      "at": 1797517014911
+      "facebookId": "1298533613339134_122142443031455582",
+      "instagramId": "17927179740530455",
+      "instagramCommentId": "18153509056568684",
+      "facebookCommentId": "122142443031455582_2364296437739553",
+      "at": 1797518347826
     },
     {
       "id": "s_3adc4e50",
@@ -436,28 +437,6 @@
       "instagramCommentId": "18658551907048935",
       "facebookCommentId": "122141062887455582_29900152179610734",
       "at": 1797263231296
-    },
-    {
-      "id": "s_10e7be48",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Rajasthan Becomes 5th State to Pass UCC Bill: Key Marriage & Live-In Rules Explained",
-      "link": "https://www.financialexpress.com/india-news/rajasthan-passes-ucc-bill-what-changes-for-marriages-divorces-and-live-in-couples/4409474/",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Financial Express",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1sr2vQhJcO6iYJ0QC53HM-yT9nkF6DMl2 (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122140959615455582",
-      "instagramId": "18091529414540471",
-      "instagramCommentId": "18149460604593475",
-      "facebookCommentId": "122140959615455582_2156738598537372",
-      "at": 1797258731239
     }
   ],
   "failed": [],

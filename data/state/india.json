@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 17,
+  "lastSheetRow": 18,
   "seen": {
     "s_a4f3575f": 1797255554775,
     "s_10e7be48": 1797258731239,
@@ -16,9 +16,32 @@
     "s_cfe64d0c": 1797407206704,
     "s_30abaea7": 1797418045107,
     "s_52473998": 1797428846877,
-    "s_6f78d7e3": 1797436041558
+    "s_6f78d7e3": 1797436041558,
+    "s_6aa12433": 1797472027118
   },
   "published": [
+    {
+      "id": "s_6aa12433",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Eastern Railway Opens 3,304 Apprentice Vacancies With No Written Exam; Apply From Dec 22",
+      "link": "https://www.hindustantimes.com/education/employment-news/eastern-railway-apprentice-recruitment-2026-apply-for-3304-posts-at-rrcer-org-details-here-101797407447395.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Hindustan Times",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1Ed9B7j7ulI02xCbC6k-iGpn_J-wszp3_ (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122141541951455582",
+      "instagramId": "18111132476573306",
+      "instagramCommentId": "18136510312834443",
+      "facebookCommentId": "122141541951455582_1182058610957969",
+      "at": 1797472027118
+    },
     {
       "id": "s_6f78d7e3",
       "channelId": "india",

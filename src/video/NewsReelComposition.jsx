@@ -202,10 +202,6 @@ export const NewsReelComposition = ({
   const videoMutedInk = palette.muted || '#475569';
   const videoAccent = palette.accent || '#c62828';
   const canvasBg = palette.bg || '#ffffff';
-  const hexMatch = String(canvasBg).trim().match(/^#([0-9a-f]{6})$/i);
-  const canvasZero = hexMatch
-    ? `rgba(${parseInt(hexMatch[1].slice(0, 2), 16)},${parseInt(hexMatch[1].slice(2, 4), 16)},${parseInt(hexMatch[1].slice(4, 6), 16)},0)`
-    : 'rgba(255,255,255,0)';
 
   // Exact same Perandory category masthead proportions as Slide 1 Cover
   const mastheadSize = resolvedCategory === 'EXCLUSIVE' ? 204 : 218;
@@ -438,29 +434,15 @@ export const NewsReelComposition = ({
               }}
             />
           ) : (
-            <>
-              <Img
-                src={imageUrl}
-                style={{
-                  width: '100%',
-                  height: '100%',
-                  objectFit: isLandscapeMedia ? 'contain' : 'cover',
-                  objectPosition: isPortraitMedia ? 'center 24%' : 'center center'
-                }}
-              />
-              {/* Subtle 22% bottom mist matching Slide 1 Cover on still photos */}
-              <div
-                style={{
-                  position: 'absolute',
-                  left: 0,
-                  right: 0,
-                  bottom: 0,
-                  height: Math.round(slotH * 0.22),
-                  background: `linear-gradient(180deg, ${canvasZero} 0%, ${canvasBg} 100%)`,
-                  pointerEvents: 'none'
-                }}
-              />
-            </>
+            <Img
+              src={imageUrl}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: isLandscapeMedia ? 'contain' : 'cover',
+                objectPosition: isPortraitMedia ? 'center 24%' : 'center center'
+              }}
+            />
           )}
         </div>
       ) : null}
@@ -468,7 +450,7 @@ export const NewsReelComposition = ({
       {/* 3. Bold Headline directly below Media matching Slide 1 Cover (no description clutter) */}
       <div
         style={{
-          marginTop: hasPhoto ? 34 : 42,
+          marginTop: hasPhoto ? 38 : 42,
           paddingLeft: hasPhoto ? 0 : 26,
           borderLeft: hasPhoto ? 'none' : `6px solid ${videoAccent}`,
           flexShrink: 0

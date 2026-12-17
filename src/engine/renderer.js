@@ -1082,24 +1082,21 @@
     });
 
     const totalTextH = layout.totalHeight + deckGap + deckLayout.totalHeight;
+    const textPhotoGap = 38;
     const headlineTopY = bottomSafeY - totalTextH;
 
-    // 3. Keep photograph aligned with masthead and headline inside editorial side margins (never slammed 0..1080)
+    // 3. Keep photograph crisp inside aligned editorial side margins with balanced 38px breathing room above headline
     const hasPhoto = Boolean(img && img.width > 0 && img.height > 0);
-    const imgRatio = hasPhoto ? (img.width / img.height) : (4 / 3);
     const mediaW = contentW;
     const mediaX = padX;
-    const availMediaH = Math.max(520, (headlineTopY + (hasPhoto ? 28 : -28)) - mediaTop);
-    const naturalFrameH = imgRatio >= 1.15
-      ? Math.round(mediaW / Math.min(imgRatio, 1.65))
-      : Math.round(mediaW * 0.68);
+    const availMediaH = Math.max(520, headlineTopY - textPhotoGap - mediaTop);
     const mediaH = hasPhoto
-      ? Math.max(520, Math.min(availMediaH, Math.max(580, Math.min(690, naturalFrameH))))
+      ? Math.min(720, availMediaH)
       : Math.max(360, availMediaH);
 
-    // Center artwork + headline gap cleanly inside vertical frame when shorter landscape image leaves breathing room
+    // Vertically center the composition slightly if shorter media leaves extra space, preserving >= 38px gap
     const adjustedHeadTopY = hasPhoto
-      ? Math.max(mediaTop + mediaH + 22, headlineTopY)
+      ? mediaTop + mediaH + textPhotoGap
       : headlineTopY;
 
     return {
@@ -1172,24 +1169,12 @@
       palette.accent
     );
 
-    // 4. Full-width elevated photograph (zero side margins) + subtle artist mist ONLY at top & bottom seam
+    // 4. Crisp middle photograph — zero overlay, zero fog, zero keyline border
     drawImageSlot(ctx, img, slot.mediaX, slot.mediaY, slot.mediaW, slot.mediaH, {
       ...tpl,
       photoPalette: [palette.bg, palette.surface, palette.accent],
       style: { ...tpl?.style, accent: palette.accent }
     }, 0);
-
-    if (slot.hasPhoto) {
-      // Subtle bottom mist across lower ~22% blending smoothly into reading canvas
-      const mistH = Math.round(slot.mediaH * 0.22);
-      const mistY = slot.mediaY + slot.mediaH - mistH;
-      drawGradient(ctx, slot.mediaX, mistY, slot.mediaW, mistH, [
-        [0, hexToRgba(palette.bg, 0)],
-        [0.45, hexToRgba(palette.bg, 0.22)],
-        [0.80, hexToRgba(palette.bg, 0.72)],
-        [1, palette.bg]
-      ]);
-    }
 
     // 5. Bold commanding headline + crisp 1-2 line lead deck below photograph
     const hl = slot.headlineLayout;

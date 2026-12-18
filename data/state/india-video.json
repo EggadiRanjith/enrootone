@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 52,
+  "lastSheetRow": 54,
   "seen": {
     "s_fc7dbc36": 1797520818023,
     "s_28f0eb7a": 1797534677004,
@@ -13,9 +13,32 @@
     "s_866aab20": 1797583862413,
     "s_a069c028": 1797598270576,
     "s_66f03ae": 1797600986225,
-    "s_875fa6de": 1797613044941
+    "s_875fa6de": 1797613044941,
+    "s_24e9df6a": 1797619918254
   },
   "published": [
+    {
+      "id": "s_24e9df6a",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "JP Nadda Contrasts Vajpayee & Rahul Gandhi, Accuses Congress of Obstruction",
+      "link": "sheet://row-54",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (24056 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532950/enrootone/"
+      ],
+      "facebookId": "30699296292992438",
+      "instagramId": "17917497813580587",
+      "instagramCommentId": "18150782845587174",
+      "facebookCommentId": "30699296292992438_1183746220680224",
+      "at": 1797619918254
+    },
     {
       "id": "s_875fa6de",
       "channelId": "india",

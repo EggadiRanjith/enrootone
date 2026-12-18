@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 160,
+  "lastSheetRow": 162,
   "seen": {
     "s_ff893f85": 1797386275066,
     "s_22f5edc7": 1797397136314,
@@ -15,9 +15,33 @@
     "s_fe96cb2d": 1797590911242,
     "s_83702a53": 1797598092724,
     "s_56d88416": 1797600684828,
-    "s_5f567960": 1797612789280
+    "s_5f567960": 1797612789280,
+    "s_2296ca0b": 1797619708829
   },
   "published": [
+    {
+      "id": "s_2296ca0b",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "విభజన గాయం ఇంకా మానలేదు! ఏపీ అసెంబ్లీలో డిప్యూటీ సీఎం పవన్ కళ్యాణ్ భావోద్వేగ వ్యాఖ్యలు",
+      "link": "sheet://row-162",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (8607 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797533203/enrootone/"
+      ],
+      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
+      "facebookId": "1212095864844659",
+      "instagramId": "18487726573115514",
+      "instagramCommentId": "18512948401103489",
+      "facebookCommentId": "1212095864844659_2567964657028634",
+      "at": 1797619708829
+    },
     {
       "id": "s_5f567960",
       "channelId": "ts-ap",
@@ -375,6 +399,15 @@
     }
   ],
   "failed": [
+    {
+      "id": "s_2296ca0b",
+      "title": "విభజన గాయం ఇంకా మానలేదు! ఏపీ అసెంబ్లీలో డిప్యూటీ సీఎం పవన్ కళ్యాణ్ భావోద్వేగ వ్యాఖ్యలు",
+      "errors": [
+        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
+      ],
+      "partialSuccess": true,
+      "at": 1797619708829
+    },
     {
       "id": "s_5f567960",
       "title": "మాంఝీ డైలాగ్‌తో సీఎం యోగి వార్నింగ్! బరేలీలో 50 వేల విద్యార్థులకు ట్యాబ్లెట్ల పంపిణీ",

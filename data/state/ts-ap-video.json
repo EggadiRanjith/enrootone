@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 144,
+  "lastSheetRow": 146,
   "seen": {
     "s_98238e77": 1797310728116,
     "s_d8e2179d": 1797321447822,
@@ -11,9 +11,34 @@
     "s_cff517b3": 1797520685826,
     "s_e6333e59": 1797535685916,
     "s_e427d20c": 1797536913251,
-    "s_37f68f47": 1797540617056
+    "s_37f68f47": 1797540617056,
+    "s_d49b3ce8": 1797551911747
   },
   "published": [
+    {
+      "id": "s_d49b3ce8",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "చంద్రబాబు నిజమైన పెర్ఫార్మర్! అమరావతి వేదికగా కేంద్ర మంత్రి ప్రహ్లాద్ జోషి ప్రశంస!",
+      "link": "sheet://row-146",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (15733 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532657/enrootone/"
+      ],
+      "youtubeId": "-300WXX7CSo",
+      "youtubeUrl": "https://youtube.com/shorts/-300WXX7CSo",
+      "facebookId": "29076166442065572",
+      "instagramId": "18085897208721569",
+      "instagramCommentId": "17907148260376649",
+      "facebookCommentId": "29076166442065572_2036332704021456",
+      "at": 1797551911747
+    },
     {
       "id": "s_37f68f47",
       "channelId": "ts-ap",

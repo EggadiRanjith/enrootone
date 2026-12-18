@@ -1,12 +1,35 @@
 {
-  "lastSheetRow": 34,
+  "lastSheetRow": 36,
   "seen": {
     "s_fc7dbc36": 1797520818023,
     "s_28f0eb7a": 1797534677004,
     "s_397a0fd6": 1797537103322,
-    "s_a811ec3a": 1797547703479
+    "s_a811ec3a": 1797547703479,
+    "s_33d505c": 1797552151485
   },
   "published": [
+    {
+      "id": "s_33d505c",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "European Leaders Cheer Historic India-EU Trade Pact With PM Modi in Brussels",
+      "link": "sheet://row-36",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (38585 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532667/enrootone/"
+      ],
+      "facebookId": "1063569126771764",
+      "instagramId": "18109776182540840",
+      "instagramCommentId": "17885289003544594",
+      "facebookCommentId": "1063569126771764_985010377809842",
+      "at": 1797552151485
+    },
     {
       "id": "s_a811ec3a",
       "channelId": "india",

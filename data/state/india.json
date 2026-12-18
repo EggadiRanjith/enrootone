@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 57,
+  "lastSheetRow": 59,
   "seen": {
     "s_20f87a9c": 1797385627230,
     "s_d6d13421": 1797396462123,
@@ -39,9 +39,30 @@
     "s_73cad541": 1797619648884,
     "s_5c4ed808": 1797621360733,
     "s_36efca9": 1797626833906,
-    "s_92b6b160": 1797634040968
+    "s_92b6b160": 1797634040968,
+    "s_2d06e99b": 1797638049410
   },
   "published": [
+    {
+      "id": "s_2d06e99b",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Bombay HC Shields Shreya Ghoshal From AI Voice Cloning & Deepfake Misuse",
+      "link": "https://www.indiatoday.in/india/story/shreya-ghoshal-ai-voice-cloning-bombay-high-court-interim-injunction-3064486-2026-12-18",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: India Today",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1K3XmmrwPsfqK3VUQs7TDZ-ZThp0ThvDU (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142773373455582",
+      "instagramId": "17979955608159168",
+      "at": 1797638049411
+    },
     {
       "id": "s_92b6b160",
       "channelId": "india",

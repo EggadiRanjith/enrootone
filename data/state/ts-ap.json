@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 165,
+  "lastSheetRow": 167,
   "seen": {
     "s_97c98779": 1797385602490,
     "s_8f1f4532": 1797396430495,
@@ -47,9 +47,32 @@
     "s_2296ca0b": 1797621332608,
     "s_5f567960": 1797621334227,
     "s_11a03f03": 1797626810557,
-    "s_d599d647": 1797634016235
+    "s_d599d647": 1797634016235,
+    "s_67092422": 1797638022342
   },
   "published": [
+    {
+      "id": "s_67092422",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణ ఫీల్డ్ అసిస్టెంట్లకు శుభవార్త! జనవరి 1 నుంచి ఒకే హోదా, రూ.12,670 వేతనం",
+      "link": "https://www.eenadu.net/telugu-news/telangana/good-news-from-the-telangana-government-for-field-assistants/1801/126230537",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/10USrrdvkUxQXQCVdcYlqN0cHVxCU7vkO (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127250581489140",
+      "instagramId": "18106672730674906",
+      "instagramCommentId": "18180723112409937",
+      "facebookCommentId": "122127250581489140_2400453334052319",
+      "at": 1797638022342
+    },
     {
       "id": "s_d599d647",
       "channelId": "ts-ap",

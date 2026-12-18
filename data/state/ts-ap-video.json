@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 164,
+  "lastSheetRow": 168,
   "seen": {
     "s_ff893f85": 1797386275066,
     "s_22f5edc7": 1797397136314,
@@ -17,9 +17,31 @@
     "s_56d88416": 1797600684828,
     "s_5f567960": 1797612789280,
     "s_2296ca0b": 1797619708829,
-    "s_9ae2b060": 1797621692286
+    "s_9ae2b060": 1797621692286,
+    "s_188fd118": 1797634094553
   },
   "published": [
+    {
+      "id": "s_188fd118",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "కదులుతున్న స్కూల్ వ్యాన్ నుంచి పడిన 8 ఏళ్ల బాలిక: బస్సు కింద పడకుండా తృటిలో సేఫ్",
+      "link": "sheet://row-168",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (1684 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797579750/enrootone/"
+      ],
+      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
+      "facebookId": "1727337992448760",
+      "instagramId": "18098705444695755",
+      "at": 1797634094553
+    },
     {
       "id": "s_9ae2b060",
       "channelId": "ts-ap",
@@ -423,6 +445,15 @@
     }
   ],
   "failed": [
+    {
+      "id": "s_188fd118",
+      "title": "కదులుతున్న స్కూల్ వ్యాన్ నుంచి పడిన 8 ఏళ్ల బాలిక: బస్సు కింద పడకుండా తృటిలో సేఫ్",
+      "errors": [
+        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
+      ],
+      "partialSuccess": true,
+      "at": 1797634094553
+    },
     {
       "id": "s_9ae2b060",
       "title": "చిన్న వయసులోనే అదుర్స్ డాన్స్! మట్టిలో మాణిక్యంలా మెరిసిన చిన్నారి వీడియో వైరల్",

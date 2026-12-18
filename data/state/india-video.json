@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 56,
+  "lastSheetRow": 58,
   "seen": {
     "s_fc7dbc36": 1797520818023,
     "s_28f0eb7a": 1797534677004,
@@ -15,9 +15,32 @@
     "s_66f03ae": 1797600986225,
     "s_875fa6de": 1797613044941,
     "s_24e9df6a": 1797619918254,
-    "s_763a1415": 1797621870302
+    "s_763a1415": 1797621870302,
+    "s_4a96ee6a": 1797634192688
   },
   "published": [
+    {
+      "id": "s_4a96ee6a",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Canada Welcomes PM Modi as CEPA Trade Deal Cuts Tariffs on 97.77% of Goods",
+      "link": "sheet://row-58",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (18131 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532976/enrootone/"
+      ],
+      "facebookId": "1111974915228471",
+      "instagramId": "18115114676349518",
+      "instagramCommentId": "18094522577263856",
+      "facebookCommentId": "1111974915228471_1436667578675182",
+      "at": 1797634192688
+    },
     {
       "id": "s_763a1415",
       "channelId": "india",

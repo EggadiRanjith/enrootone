@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 158,
+  "lastSheetRow": 160,
   "seen": {
-    "s_f99e827c": 1797350289298,
     "s_ff893f85": 1797386275066,
     "s_22f5edc7": 1797397136314,
     "s_cff517b3": 1797520685826,
@@ -15,9 +14,33 @@
     "s_7b52d9ae": 1797583748867,
     "s_fe96cb2d": 1797590911242,
     "s_83702a53": 1797598092724,
-    "s_56d88416": 1797600684828
+    "s_56d88416": 1797600684828,
+    "s_5f567960": 1797612789280
   },
   "published": [
+    {
+      "id": "s_5f567960",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "మాంఝీ డైలాగ్‌తో సీఎం యోగి వార్నింగ్! బరేలీలో 50 వేల విద్యార్థులకు ట్యాబ్లెట్ల పంపిణీ",
+      "link": "sheet://row-160",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (17543 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797533023/enrootone/"
+      ],
+      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
+      "facebookId": "1787396235668778",
+      "instagramId": "17915928930305116",
+      "instagramCommentId": "18082777832568015",
+      "facebookCommentId": "1787396235668778_3132071630467422",
+      "at": 1797612789280
+    },
     {
       "id": "s_56d88416",
       "channelId": "ts-ap",
@@ -349,33 +372,18 @@
       "facebookId": "2083766498999906",
       "instagramId": "18121460981040979",
       "at": 1797386275066
-    },
-    {
-      "id": "s_f99e827c",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "‘ఓపికకు మారుపేరు చంద్రబాబు.. ఆ ఓపిక మనందరికీ రావాలి’: లోకేష్ స్పీచ్ వైరల్!",
-      "link": "sheet://row-123",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (1508 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797260617/enrootone/"
-      ],
-      "youtubeId": "yit_tjFO_jM",
-      "youtubeUrl": "https://youtube.com/shorts/yit_tjFO_jM",
-      "facebookId": "1474108064255266",
-      "instagramId": "18107308361529205",
-      "instagramCommentId": "18178158577497030",
-      "facebookCommentId": "1474108064255266_1648020390458790",
-      "at": 1797350289298
     }
   ],
   "failed": [
+    {
+      "id": "s_5f567960",
+      "title": "మాంఝీ డైలాగ్‌తో సీఎం యోగి వార్నింగ్! బరేలీలో 50 వేల విద్యార్థులకు ట్యాబ్లెట్ల పంపిణీ",
+      "errors": [
+        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
+      ],
+      "partialSuccess": true,
+      "at": 1797612789280
+    },
     {
       "id": "s_56d88416",
       "title": "యోగి పదేళ్ల పాలనలో గూండాలు పారిపోయారు! యూపీ సభలో కేంద్ర మంత్రి అమిత్ షా సంచలన వ్యాఖ్యలు",

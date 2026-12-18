@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 50,
+  "lastSheetRow": 52,
   "seen": {
     "s_fc7dbc36": 1797520818023,
     "s_28f0eb7a": 1797534677004,
@@ -12,9 +12,32 @@
     "s_dcc2c5bd": 1797576563303,
     "s_866aab20": 1797583862413,
     "s_a069c028": 1797598270576,
-    "s_66f03ae": 1797600986225
+    "s_66f03ae": 1797600986225,
+    "s_875fa6de": 1797613044941
   },
   "published": [
+    {
+      "id": "s_875fa6de",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Piyush Goyal Rules Out Dairy & Farm Concessions in India-US Trade Deal",
+      "link": "sheet://row-52",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (6964 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532925/enrootone/"
+      ],
+      "facebookId": "1747909210241644",
+      "instagramId": "18141978907787093",
+      "instagramCommentId": "17910149634349610",
+      "facebookCommentId": "1747909210241644_1659980985173551",
+      "at": 1797613044941
+    },
     {
       "id": "s_66f03ae",
       "channelId": "india",

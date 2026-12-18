@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 45,
+  "lastSheetRow": 51,
   "seen": {
     "s_20f87a9c": 1797385627230,
     "s_d6d13421": 1797396462123,
@@ -34,9 +34,32 @@
     "s_363eac13": 1797590840970,
     "s_5c1b029f": 1797598044000,
     "s_a97d6621": 1797600128878,
-    "s_c5d12297": 1797605214850
+    "s_c5d12297": 1797605214850,
+    "s_a1ed3a37": 1797612474695
   },
   "published": [
+    {
+      "id": "s_a1ed3a37",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "India Eyes ₹33,500-Crore Plan to Back 400 Made-in-India Passenger Jets",
+      "link": "https://www.ndtvprofit.com/business/taking-on-airbus-and-boeing-india-eyes-rs-33-500-crore-incentive-for-400-made-in-india-jets-12483202",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: NDTV Profit",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1xbQd4UUnM16zrULyjloP6-l-TQSuQBjP (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142728427455582",
+      "instagramId": "18175711849481847",
+      "instagramCommentId": "17984013987158465",
+      "facebookCommentId": "122142728427455582_1204432919023568",
+      "at": 1797612474695
+    },
     {
       "id": "s_c5d12297",
       "channelId": "india",

@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 153,
+  "lastSheetRow": 155,
   "seen": {
-    "s_25a02543": 1797331610838,
-    "s_9ddaefc5": 1797332468717,
     "s_98238e77": 1797342396819,
     "s_d8e2179d": 1797342399349,
     "s_cdfacfd7": 1797342401437,
@@ -42,9 +40,32 @@
     "s_51032993": 1797576396154,
     "s_fa5ba987": 1797576398632,
     "s_b18548fd": 1797583609605,
-    "s_c620cf00": 1797590810335
+    "s_c620cf00": 1797590810335,
+    "s_c4f8835b": 1797598017202
   },
   "published": [
+    {
+      "id": "s_c4f8835b",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణ నిరుద్యోగులకు తీపి కబురు! మున్సిపల్ శాఖలో 886 పోస్టులకు సర్కార్ గ్రీన్ సిగ్నల్",
+      "link": "https://tv9telugu.com/career-jobs/telangana-government-sanctions-886-municipal-jobs-tgpsc-recruitment-notification-expected-soon-1982870.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1mbEggedai3u-8JTBxNtwRefpycygXI4u (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127154425489140",
+      "instagramId": "17995265067096371",
+      "instagramCommentId": "18120299417105976",
+      "facebookCommentId": "122127154425489140_2393582408123823",
+      "at": 1797598017202
+    },
     {
       "id": "s_c620cf00",
       "channelId": "ts-ap",
@@ -613,48 +634,6 @@
       "instagramCommentId": "17933885775426913",
       "facebookCommentId": "122126559561489140_2673299386443746",
       "at": 1797349622222
-    },
-    {
-      "id": "s_9ddaefc5",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్ ప్రజలకు బిగ్ అలర్ట్: వారం రోజుల్లో ఐటీ కారిడార్‌లో తాగునీటి కోతలు!",
-      "link": "https://tv9telugu.com/telangana/hyderabad-water-shortage-it-corridor-faces-supply-cuts-from-singur-manjeera-1980985.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/10VozbZ5wVU2uhQJm2eoWA46eK6DyDnSl (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122126511663489140",
-      "instagramId": "17955572898052854",
-      "at": 1797332468717
-    },
-    {
-      "id": "s_25a02543",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీ ఆర్టీసీ ప్రయాణికులకు గుడ్ న్యూస్: 2027 కల్లా 3,000 కొత్త ఏసీ బస్సులు!",
-      "link": "https://tv9telugu.com/andhra-pradesh/andhra-pradesh-to-introduce-3000-ac-electric-and-cng-buses-by-december-2027-1980682.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1zkilqgaBCDSiZutqsgvAb9taC2sYbz5z (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122126509821489140",
-      "instagramId": "17955421485056778",
-      "instagramCommentId": "17992494140877858",
-      "facebookCommentId": "122126509821489140_1855725562335978",
-      "at": 1797331610838
     }
   ],
   "failed": [

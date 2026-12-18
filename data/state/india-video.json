@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 54,
+  "lastSheetRow": 56,
   "seen": {
     "s_fc7dbc36": 1797520818023,
     "s_28f0eb7a": 1797534677004,
@@ -14,9 +14,32 @@
     "s_a069c028": 1797598270576,
     "s_66f03ae": 1797600986225,
     "s_875fa6de": 1797613044941,
-    "s_24e9df6a": 1797619918254
+    "s_24e9df6a": 1797619918254,
+    "s_763a1415": 1797621870302
   },
   "published": [
+    {
+      "id": "s_763a1415",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "‘Jai Jagannath’ Echoes in Toronto as 30,000+ Join PM Modi Diaspora Event",
+      "link": "sheet://row-56",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (6509 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532965/enrootone/"
+      ],
+      "facebookId": "1147113461476550",
+      "instagramId": "17921274528510474",
+      "instagramCommentId": "18391607392224769",
+      "facebookCommentId": "1147113461476550_1841374770314666",
+      "at": 1797621870302
+    },
     {
       "id": "s_24e9df6a",
       "channelId": "india",

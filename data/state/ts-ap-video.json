@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 162,
+  "lastSheetRow": 164,
   "seen": {
     "s_ff893f85": 1797386275066,
     "s_22f5edc7": 1797397136314,
@@ -16,9 +16,33 @@
     "s_83702a53": 1797598092724,
     "s_56d88416": 1797600684828,
     "s_5f567960": 1797612789280,
-    "s_2296ca0b": 1797619708829
+    "s_2296ca0b": 1797619708829,
+    "s_9ae2b060": 1797621692286
   },
   "published": [
+    {
+      "id": "s_9ae2b060",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "చిన్న వయసులోనే అదుర్స్ డాన్స్! మట్టిలో మాణిక్యంలా మెరిసిన చిన్నారి వీడియో వైరల్",
+      "link": "sheet://row-164",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (7789 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797533260/enrootone/"
+      ],
+      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
+      "facebookId": "1553551396608088",
+      "instagramId": "18105393995649264",
+      "instagramCommentId": "18580746421072901",
+      "facebookCommentId": "1553551396608088_1183523907374244",
+      "at": 1797621692286
+    },
     {
       "id": "s_2296ca0b",
       "channelId": "ts-ap",
@@ -399,6 +423,15 @@
     }
   ],
   "failed": [
+    {
+      "id": "s_9ae2b060",
+      "title": "చిన్న వయసులోనే అదుర్స్ డాన్స్! మట్టిలో మాణిక్యంలా మెరిసిన చిన్నారి వీడియో వైరల్",
+      "errors": [
+        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
+      ],
+      "partialSuccess": true,
+      "at": 1797621692286
+    },
     {
       "id": "s_2296ca0b",
       "title": "విభజన గాయం ఇంకా మానలేదు! ఏపీ అసెంబ్లీలో డిప్యూటీ సీఎం పవన్ కళ్యాణ్ భావోద్వేగ వ్యాఖ్యలు",

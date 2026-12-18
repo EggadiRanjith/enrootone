@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 146,
+  "lastSheetRow": 148,
   "seen": {
     "s_98238e77": 1797310728116,
     "s_d8e2179d": 1797321447822,
@@ -12,9 +12,34 @@
     "s_e6333e59": 1797535685916,
     "s_e427d20c": 1797536913251,
     "s_37f68f47": 1797540617056,
-    "s_d49b3ce8": 1797551911747
+    "s_d49b3ce8": 1797551911747,
+    "s_fa5ba987": 1797562311724
   },
   "published": [
+    {
+      "id": "s_fa5ba987",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "భారత్–యూరోపియన్ యూనియన్ చారిత్రక డీల్! ప్రధాని మోదీతో యూరప్ నేతల ఆత్మీయ క్షణాలు!",
+      "link": "sheet://row-148",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (38585 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532668/enrootone/"
+      ],
+      "youtubeId": "kFhLn8AWkjk",
+      "youtubeUrl": "https://youtube.com/shorts/kFhLn8AWkjk",
+      "facebookId": "1032838443232655",
+      "instagramId": "17913761157327216",
+      "instagramCommentId": "18028054001720016",
+      "facebookCommentId": "1032838443232655_1157690263536157",
+      "at": 1797562311724
+    },
     {
       "id": "s_d49b3ce8",
       "channelId": "ts-ap",

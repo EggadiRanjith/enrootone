@@ -32,9 +32,32 @@
     "s_a811ec3a": 1797554797655,
     "s_1db3e672": 1797562042202,
     "s_e24f446b": 1797569244641,
-    "s_d87f57bf": 1797573345231
+    "s_d87f57bf": 1797573345231,
+    "s_2db7443a": 1797576428542
   },
   "published": [
+    {
+      "id": "s_2db7443a",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "India-US Trade Deal Sealed: 17% Tariff Edge & $16B Duty-Free Boost for Indian Exporters",
+      "link": "https://m.economictimes.com/news/economy/foreign-trade/india-us-trade-deal-indian-goods-get-17-us-tariff-edge-over-asian-rivals-in-interim-pact/articleshow/136744124.cms",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Economic Times",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/10Pgf6uPxak7tCHTlJ6WK3QZXCG5GhYD_ (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142567549455582",
+      "instagramId": "18113964556913403",
+      "instagramCommentId": "18122357924006998",
+      "facebookCommentId": "122142567549455582_4796791027314409",
+      "at": 1797576428542
+    },
     {
       "id": "s_d87f57bf",
       "channelId": "india",

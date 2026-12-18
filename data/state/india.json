@@ -33,9 +33,32 @@
     "s_2db7443a": 1797576428542,
     "s_d9f923a9": 1797583637859,
     "s_363eac13": 1797590840970,
-    "s_5c1b029f": 1797598044000
+    "s_5c1b029f": 1797598044000,
+    "s_a97d6621": 1797600128878
   },
   "published": [
+    {
+      "id": "s_a97d6621",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "ISRO Tests India's First Two-Stage Gaganyaan Parachute for Safe Crew Return",
+      "link": "https://www.isro.gov.in/new_design_Parachute_for_Gaganyaan_Mission.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: ISRO",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1YyDQxBTs0CXtcl9KEvuzmLSuRd5Lqqjh (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142693609455582",
+      "instagramId": "18197031901414095",
+      "instagramCommentId": "18144712453528534",
+      "facebookCommentId": "122142693609455582_1650001222932100",
+      "at": 1797600128878
+    },
     {
       "id": "s_5c1b029f",
       "channelId": "india",

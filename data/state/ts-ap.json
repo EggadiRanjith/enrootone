@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 155,
+  "lastSheetRow": 157,
   "seen": {
     "s_98238e77": 1797342396819,
     "s_d8e2179d": 1797342399349,
@@ -41,9 +41,32 @@
     "s_fa5ba987": 1797576398632,
     "s_b18548fd": 1797583609605,
     "s_c620cf00": 1797590810335,
-    "s_c4f8835b": 1797598017202
+    "s_c4f8835b": 1797598017202,
+    "s_fa928a99": 1797600105930
   },
   "published": [
+    {
+      "id": "s_fa928a99",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "పోలవరం ప్రాజెక్టుపై బిగ్ అప్‌డేట్! ఆర్అండ్ఆర్‌కు రూ.9,018 కోట్లు, గడువులోగా పూర్తి",
+      "link": "https://telugu.abplive.com/andhra-pradesh/rajamundry/nimmala-ramanaidu-vows-to-complete-polavaram-project-on-schedule-rr-update-shared-266021",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: ABP Desam",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1QkQDDW30OH0kqBAmC9R9XE8dF9uzuE42 (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127159747489140",
+      "instagramId": "18046226078848951",
+      "instagramCommentId": "17902204074611695",
+      "facebookCommentId": "122127159747489140_2037250783611988",
+      "at": 1797600105931
+    },
     {
       "id": "s_c4f8835b",
       "channelId": "ts-ap",

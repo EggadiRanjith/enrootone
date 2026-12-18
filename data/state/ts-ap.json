@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_a62f2657": 1797309995575,
     "s_7d3abda0": 1797320833552,
     "s_25a02543": 1797331610838,
     "s_9ddaefc5": 1797332468717,
@@ -38,9 +37,32 @@
     "s_c144e48e": 1797551600700,
     "s_d49b3ce8": 1797554784692,
     "s_8008d2c7": 1797562010022,
-    "s_f127be23": 1797569214741
+    "s_f127be23": 1797569214741,
+    "s_17087af2": 1797573316947
   },
   "published": [
+    {
+      "id": "s_17087af2",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ 10వ తరగతికి స్పెషల్ ప్లాన్! 2.30 లక్షల ‘బ్లూమింగ్ స్టార్స్’కు ప్రత్యేక క్లాసులు!",
+      "link": "https://tv9telugu.com/career-jobs/ap-ssc-exams-2027-special-focus-on-2-30-lakh-students-under-blooming-stars-programme-1982885.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/15d5af7YP1qKpryy2mHuGy6NI8fF9eTXZ (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127089319489140",
+      "instagramId": "18129692723293521",
+      "facebookCommentId": "122127089319489140_2214497902788523",
+      "instagramCommentId": "18033231551773269",
+      "at": 1797573316947
+    },
     {
       "id": "s_f127be23",
       "channelId": "ts-ap",
@@ -608,28 +630,6 @@
       "instagramCommentId": "18116091344459058",
       "facebookCommentId": "122126485647489140_1927598098399445",
       "at": 1797320833552
-    },
-    {
-      "id": "s_a62f2657",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీలో నిత్యావసరాల ధరల షాక్: 12.72% ఆహార ద్రవ్యోల్బణంతో దేశంలో టాప్-3!",
-      "link": "https://www.sakshi.com/telugu-news/andhra-pradesh/food-inflation-hits-andhra-pradesh-2988112",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Sakshi",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/14wPPNavkgdYrjOgRG1AIwOjt8OlnbF_Q (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122126466147489140",
-      "instagramId": "18121112759026737",
-      "instagramCommentId": "17877125010641815",
-      "facebookCommentId": "122126466147489140_1488606092727665",
-      "at": 1797309995575
     }
   ],
   "failed": [],

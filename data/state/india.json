@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 39,
+  "lastSheetRow": 41,
   "seen": {
-    "s_2db7443a": 1797310023718,
     "s_363eac13": 1797320862516,
     "s_5c1b029f": 1797331637069,
     "s_f897175": 1797332502536,
@@ -32,9 +31,32 @@
     "s_28f0eb7a": 1797554794471,
     "s_a811ec3a": 1797554797655,
     "s_1db3e672": 1797562042202,
-    "s_e24f446b": 1797569244641
+    "s_e24f446b": 1797569244641,
+    "s_d87f57bf": 1797573345231
   },
   "published": [
+    {
+      "id": "s_d87f57bf",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "6 Days Left: RBI Grade A Hiring 40 Officers at ₹1.33 Lakh Pay; Apply by Dec 24",
+      "link": "https://indianexpress.com/article/education/rbi-grade-a-notification-2026-27-apply-for-rbi-40-grade-a-officer-vacancies-10991164/",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Indian Express",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1sjWxnDlmDeEUvV9hZ_Im-WKx63-WEcfF (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142559689455582",
+      "instagramId": "18424237774086143",
+      "instagramCommentId": "18112402310204827",
+      "facebookCommentId": "122142559689455582_1194082469821004",
+      "at": 1797573345231
+    },
     {
       "id": "s_e24f446b",
       "channelId": "india",
@@ -604,28 +626,6 @@
       "instagramCommentId": "18152071042576445",
       "facebookCommentId": "122141182011455582_1852638089114211",
       "at": 1797320862516
-    },
-    {
-      "id": "s_2db7443a",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "India-US Trade Deal Sealed: 17% Tariff Edge & $16B Duty-Free Boost for Indian Exporters",
-      "link": "https://m.economictimes.com/news/economy/foreign-trade/india-us-trade-deal-indian-goods-get-17-us-tariff-edge-over-asian-rivals-in-interim-pact/articleshow/136744124.cms",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Economic Times",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/10Pgf6uPxak7tCHTlJ6WK3QZXCG5GhYD_ (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122141162583455582",
-      "instagramId": "18101583416136124",
-      "instagramCommentId": "18158488774539244",
-      "facebookCommentId": "122141162583455582_1761004215731553",
-      "at": 1797310023718
     }
   ],
   "failed": [],

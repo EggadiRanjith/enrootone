@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 41,
+  "lastSheetRow": 45,
   "seen": {
-    "s_363eac13": 1797320862516,
     "s_5c1b029f": 1797331637069,
     "s_f897175": 1797332502536,
     "s_c5d12297": 1797342439892,
@@ -33,9 +32,32 @@
     "s_1db3e672": 1797562042202,
     "s_e24f446b": 1797569244641,
     "s_d87f57bf": 1797573345231,
-    "s_2db7443a": 1797576428542
+    "s_2db7443a": 1797576428542,
+    "s_d9f923a9": 1797583637859
   },
   "published": [
+    {
+      "id": "s_d9f923a9",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "GOBARdhan Clears 59 Biogas Plants Worth ₹5,000 Cr Across 13 States; 32,000 Jobs",
+      "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350270",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: PIB",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1FpdpwONr8iNamfLMXspoqUmZbqnXfw53 (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142588705455582",
+      "instagramId": "18105479255389982",
+      "instagramCommentId": "17924232318553015",
+      "facebookCommentId": "122142588705455582_2651396595326565",
+      "at": 1797583637859
+    },
     {
       "id": "s_2db7443a",
       "channelId": "india",
@@ -627,28 +649,6 @@
       "instagramCommentId": "18143873923727404",
       "facebookCommentId": "122141205489455582_2066256037663735",
       "at": 1797331637069
-    },
-    {
-      "id": "s_363eac13",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "UP CM Kamal Yojana Opens Today: ₹20,000 Grant & ₹10L Interest-Free Loan for Women",
-      "link": "https://indianexpress.com/article/india/yogi-adityanath-launches-cm-kamal-yojana-for-women-entrepreneurs-how-to-apply-online-documents-required-procedure-timeline-features-11005512/",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Indian Express",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1lUeRJRGU-Msrlj7_MKKtSe8XY9M_plnI (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122141182011455582",
-      "instagramId": "18448754413196900",
-      "instagramCommentId": "18152071042576445",
-      "facebookCommentId": "122141182011455582_1852638089114211",
-      "at": 1797320862516
     }
   ],
   "failed": [],

@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_7d3abda0": 1797320833552,
     "s_25a02543": 1797331610838,
     "s_9ddaefc5": 1797332468717,
     "s_98238e77": 1797342396819,
@@ -41,9 +40,31 @@
     "s_17087af2": 1797573316947,
     "s_e35c63c5": 1797576393732,
     "s_51032993": 1797576396154,
-    "s_fa5ba987": 1797576398632
+    "s_fa5ba987": 1797576398632,
+    "s_b18548fd": 1797583609605
   },
   "published": [
+    {
+      "id": "s_b18548fd",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణలో జనవరి 25 నుంచి ఇంటింటి జనగణన! 90 వేల టీచర్లకు డ్యూటీ, స్కూళ్లకు కీలక ఆదేశాలు!",
+      "link": "https://tv9telugu.com/career-jobs/telangana-schools-asked-to-complete-syllabus-by-december-ahead-of-census-1982930.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/11ZTqhRCCtx23pmindU0vNKLwCpRznTkx (1200x900)"
+      ],
+      "facebookError": "Meta Graph API error on /1340993485760400/photos: (#200) The permission(s) publish_actions are not available. It has been deprecated. If you want to provide a way for your app users to share content to Facebook, we encourage you to use our Sharing products instead.",
+      "instagramId": "18119042399139380",
+      "instagramCommentId": "17959627317036922",
+      "at": 1797583609605
+    },
     {
       "id": "s_17087af2",
       "channelId": "ts-ap",
@@ -611,30 +632,18 @@
       "instagramCommentId": "17992494140877858",
       "facebookCommentId": "122126509821489140_1855725562335978",
       "at": 1797331610838
-    },
-    {
-      "id": "s_7d3abda0",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్ మెట్రో స్వాధీనానికి లైన్ క్లియర్! రూ.13,600 కోట్ల డీల్, త్వరలో ఫేజ్-2",
-      "link": "https://www.sakshi.com/telugu-news/telangana/hyderabad-metro-first-phase-takeover-2988213",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Sakshi",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1AgiMtUdrgIBKdTaAt3uO4i-p6guY9q9_ (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122126485647489140",
-      "instagramId": "18201288055403432",
-      "instagramCommentId": "18116091344459058",
-      "facebookCommentId": "122126485647489140_1927598098399445",
-      "at": 1797320833552
     }
   ],
-  "failed": [],
+  "failed": [
+    {
+      "id": "s_b18548fd",
+      "title": "తెలంగాణలో జనవరి 25 నుంచి ఇంటింటి జనగణన! 90 వేల టీచర్లకు డ్యూటీ, స్కూళ్లకు కీలక ఆదేశాలు!",
+      "errors": [
+        "Facebook: Meta Graph API error on /1340993485760400/photos: (#200) The permission(s) publish_actions are not available. It has been deprecated. If you want to provide a way for your app users to share content to Facebook, we encourage you to use our Sharing products instead."
+      ],
+      "partialSuccess": true,
+      "at": 1797583609605
+    }
+  ],
   "blocked": []
 }

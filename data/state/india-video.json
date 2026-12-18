@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 42,
+  "lastSheetRow": 44,
   "seen": {
     "s_fc7dbc36": 1797520818023,
     "s_28f0eb7a": 1797534677004,
@@ -8,9 +8,32 @@
     "s_33d505c": 1797552151485,
     "s_5e618aa1": 1797562585850,
     "s_9cef0c68": 1797569608878,
-    "s_aa56f1f9": 1797573780173
+    "s_aa56f1f9": 1797573780173,
+    "s_dcc2c5bd": 1797576563303
   },
   "published": [
+    {
+      "id": "s_dcc2c5bd",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "India-US Trade Deal Opens $16B Duty-Free Boost for Farmers, Fishermen & MSMEs",
+      "link": "sheet://row-44",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (16861 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532779/enrootone/"
+      ],
+      "facebookId": "2387512622020034",
+      "instagramId": "18134013382875935",
+      "instagramCommentId": "17963181738270924",
+      "facebookCommentId": "2387512622020034_1785742532523671",
+      "at": 1797576563303
+    },
     {
       "id": "s_aa56f1f9",
       "channelId": "india",

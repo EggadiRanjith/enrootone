@@ -42,9 +42,32 @@
     "s_7b52d9ae": 1797605187120,
     "s_fe96cb2d": 1797605189475,
     "s_83702a53": 1797605190932,
-    "s_ce360d8f": 1797612445296
+    "s_ce360d8f": 1797612445296,
+    "s_46cd48eb": 1797619621078
   },
   "published": [
+    {
+      "id": "s_46cd48eb",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ వాసులకు గుడ్ న్యూస్! రూ.530 కోట్లతో మియాపూర్–ఆల్విన్ ఫ్లైఓవర్ పనులు షురూ",
+      "link": "https://tv9telugu.com/telangana/hyderabad/hyderabad-allwyn-colony-miyapur-flyover-construction-begins-1983213.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "backdrop_only",
+      "mediaCredit": "",
+      "mediaAudit": [
+        "Using text-first / studio editorial backdrop (no verified image passed)"
+      ],
+      "facebookId": "1340993485760400_122127211503489140",
+      "instagramId": "18144278998712586",
+      "instagramCommentId": "17921122497513796",
+      "facebookCommentId": "122127211503489140_1887131815641094",
+      "at": 1797619621078
+    },
     {
       "id": "s_ce360d8f",
       "channelId": "ts-ap",

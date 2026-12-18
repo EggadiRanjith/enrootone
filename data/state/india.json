@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 51,
+  "lastSheetRow": 53,
   "seen": {
     "s_20f87a9c": 1797385627230,
     "s_d6d13421": 1797396462123,
@@ -35,9 +35,32 @@
     "s_5c1b029f": 1797598044000,
     "s_a97d6621": 1797600128878,
     "s_c5d12297": 1797605214850,
-    "s_a1ed3a37": 1797612474695
+    "s_a1ed3a37": 1797612474695,
+    "s_73cad541": 1797619648884
   },
   "published": [
+    {
+      "id": "s_73cad541",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "UPI Going to Canada: Talks Begin to Link India's Payment Rail With Ottawa",
+      "link": "https://www.theweek.in/news/biz-tech/2026/12/18/piyush-goyals-big-hint-will-canada-become-the-first-western-nation-to-fully-link-with-indias-upi.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Week",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1t3Qp1DVSky2O7nY_NsZI0TtjT2wPe4eL (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142742131455582",
+      "instagramId": "17981597838070807",
+      "instagramCommentId": "18124711967004330",
+      "facebookCommentId": "122142742131455582_2115255325853047",
+      "at": 1797619648884
+    },
     {
       "id": "s_a1ed3a37",
       "channelId": "india",

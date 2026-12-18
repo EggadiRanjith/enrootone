@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 48,
+  "lastSheetRow": 50,
   "seen": {
     "s_fc7dbc36": 1797520818023,
     "s_28f0eb7a": 1797534677004,
@@ -11,9 +11,32 @@
     "s_aa56f1f9": 1797573780173,
     "s_dcc2c5bd": 1797576563303,
     "s_866aab20": 1797583862413,
-    "s_a069c028": 1797598270576
+    "s_a069c028": 1797598270576,
+    "s_66f03ae": 1797600986225
   },
   "published": [
+    {
+      "id": "s_66f03ae",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "PM Modi Receives Warm Welcome in Brussels Ahead of India-EU Trade Summit",
+      "link": "sheet://row-50",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (9516 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532850/enrootone/"
+      ],
+      "facebookId": "1155600480608025",
+      "instagramId": "18121239374045740",
+      "instagramCommentId": "17976952929198906",
+      "facebookCommentId": "1155600480608025_1384931416967268",
+      "at": 1797600986225
+    },
     {
       "id": "s_a069c028",
       "channelId": "india",

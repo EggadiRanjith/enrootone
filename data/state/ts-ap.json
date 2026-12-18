@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 151,
   "seen": {
-    "s_2d9126ea": 1797299181566,
     "s_a62f2657": 1797309995575,
     "s_7d3abda0": 1797320833552,
     "s_25a02543": 1797331610838,
@@ -37,9 +36,32 @@
     "s_37f68f47": 1797547605181,
     "s_e427d20c": 1797547607687,
     "s_c144e48e": 1797551600700,
-    "s_d49b3ce8": 1797554784692
+    "s_d49b3ce8": 1797554784692,
+    "s_8008d2c7": 1797562010022
   },
   "published": [
+    {
+      "id": "s_8008d2c7",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తిరుమల వైకుంఠ ఏకాదశికి ఏర్పాట్లు పూర్తి! సామాన్య భక్తులకే 92% దర్శన సమయం!",
+      "link": "https://www.sakshi.com/telugu-news/andhra-pradesh/arrangements-complete-vaikuntha-ekadashi-tirumala-2990738",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Sakshi",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1okblCPx4FuVeERjI6YuaRGJGD7pVzpuh (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127067131489140",
+      "instagramId": "18576037108075354",
+      "instagramCommentId": "18131685725316047",
+      "facebookCommentId": "122127067131489140_4703726116615479",
+      "at": 1797562010022
+    },
     {
       "id": "s_c144e48e",
       "channelId": "ts-ap",

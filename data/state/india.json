@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 36,
+  "lastSheetRow": 37,
   "seen": {
-    "s_67498f81": 1797299215030,
     "s_2db7443a": 1797310023718,
     "s_363eac13": 1797320862516,
     "s_5c1b029f": 1797331637069,
@@ -31,9 +30,32 @@
     "s_397a0fd6": 1797554790825,
     "s_33d505c": 1797554792614,
     "s_28f0eb7a": 1797554794471,
-    "s_a811ec3a": 1797554797655
+    "s_a811ec3a": 1797554797655,
+    "s_1db3e672": 1797562042202
   },
   "published": [
+    {
+      "id": "s_1db3e672",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "India Unveils Climate Finance Rulebook to Guide $22.7T Net-Zero Investments",
+      "link": "https://www.livemint.com/news/india/india-climate-finance-taxonomy-green-investments-niti-aayog-11797526755046.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1EPTBgv5rWouTuU0W4SYd-M_rNJ-D-gKc (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142538113455582",
+      "instagramId": "18114626677937506",
+      "instagramCommentId": "18133529425977462",
+      "facebookCommentId": "122142538113455582_1022737950903356",
+      "at": 1797562042202
+    },
     {
       "id": "s_d97afe4a",
       "channelId": "india",
@@ -581,28 +603,6 @@
       "instagramCommentId": "18158488774539244",
       "facebookCommentId": "122141162583455582_1761004215731553",
       "at": 1797310023718
-    },
-    {
-      "id": "s_67498f81",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "IndiGo Cancels 334 Flights Across India After Azure Outage; Refunds & Status Guide",
-      "link": "https://travel.economictimes.indiatimes.com/amp/news/aviation/domestic/12-of-indigo-flights-cancelled-due-to-worldwide-microsoft-azure-outage-systems-back-online-civil-aviation-ministry/136720910",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: ETTravelWorld",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1rxlTul8nBG91uhmz4pyFHwni8c63uOQj (1152x864)"
-      ],
-      "facebookId": "1298533613339134_122141137305455582",
-      "instagramId": "18100949348136540",
-      "instagramCommentId": "18111964973133728",
-      "facebookCommentId": "122141137305455582_1039753105847787",
-      "at": 1797299215030
     }
   ],
   "failed": [],

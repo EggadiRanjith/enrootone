@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 163,
+  "lastSheetRow": 165,
   "seen": {
     "s_97c98779": 1797385602490,
     "s_8f1f4532": 1797396430495,
@@ -46,9 +46,32 @@
     "s_46cd48eb": 1797619621078,
     "s_2296ca0b": 1797621332608,
     "s_5f567960": 1797621334227,
-    "s_11a03f03": 1797626810557
+    "s_11a03f03": 1797626810557,
+    "s_d599d647": 1797634016235
   },
   "published": [
+    {
+      "id": "s_d599d647",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ పెన్షన్‌దారులకు అలర్ట్! జనవరి 1 నుంచి 9.34 లక్షల మందికి బ్యాంకు+నగదు చెల్లింపు",
+      "link": "https://tv9telugu.com/andhra-pradesh/ap-ntr-bharosa-pension-update-new-payment-system-from-january-2027-1983428.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/13xR5vttRznY4T_Ye2RwSMVYoHvDkQsKt (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127244239489140",
+      "instagramId": "17898849393437471",
+      "instagramCommentId": "18140609461736924",
+      "facebookCommentId": "122127244239489140_1166038959618151",
+      "at": 1797634016235
+    },
     {
       "id": "s_11a03f03",
       "channelId": "ts-ap",

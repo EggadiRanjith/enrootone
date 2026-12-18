@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 55,
+  "lastSheetRow": 57,
   "seen": {
     "s_20f87a9c": 1797385627230,
     "s_d6d13421": 1797396462123,
@@ -38,9 +38,32 @@
     "s_a1ed3a37": 1797612474695,
     "s_73cad541": 1797619648884,
     "s_5c4ed808": 1797621360733,
-    "s_36efca9": 1797626833906
+    "s_36efca9": 1797626833906,
+    "s_92b6b160": 1797634040968
   },
   "published": [
+    {
+      "id": "s_92b6b160",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Semicon 2.0: India Offers ₹120 Cr Per Chip Startup; First Dholera Chips 2028",
+      "link": "https://www.ndtvprofit.com/technology/semicon-2-0-rs-120-crore-per-startup-2028-dholera-launch-indias-boldest-rs-1-27-lakh-crore-ai-bid-12484538",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: NDTV Profit",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1W2BcV6IaBt8J7OZWkYdnJFlkO3lyIQCT (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142763107455582",
+      "instagramId": "18032706737923740",
+      "instagramCommentId": "18159343078547336",
+      "facebookCommentId": "122142763107455582_2284300255840884",
+      "at": 1797634040968
+    },
     {
       "id": "s_36efca9",
       "channelId": "india",

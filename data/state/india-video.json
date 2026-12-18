@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 46,
+  "lastSheetRow": 48,
   "seen": {
     "s_fc7dbc36": 1797520818023,
     "s_28f0eb7a": 1797534677004,
@@ -10,9 +10,32 @@
     "s_9cef0c68": 1797569608878,
     "s_aa56f1f9": 1797573780173,
     "s_dcc2c5bd": 1797576563303,
-    "s_866aab20": 1797583862413
+    "s_866aab20": 1797583862413,
+    "s_a069c028": 1797598270576
   },
   "published": [
+    {
+      "id": "s_a069c028",
+      "channelId": "india",
+      "regionHint": "andhra-pradesh",
+      "title": "FM Sitharaman Hails Historic Week of Trade Pacts With Canada, US & European Union",
+      "link": "sheet://row-48",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (22303 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532820/enrootone/"
+      ],
+      "facebookId": "1721167562865779",
+      "instagramId": "18081290003777111",
+      "instagramCommentId": "18148430047610519",
+      "facebookCommentId": "1721167562865779_1160623339713288",
+      "at": 1797598270576
+    },
     {
       "id": "s_866aab20",
       "channelId": "india",

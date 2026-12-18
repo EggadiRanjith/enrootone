@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 154,
+  "lastSheetRow": 156,
   "seen": {
-    "s_cdfacfd7": 1797332274739,
-    "s_41a2172a": 1797332685298,
     "s_f99e827c": 1797350289298,
     "s_ff893f85": 1797386275066,
     "s_22f5edc7": 1797397136314,
@@ -15,9 +13,33 @@
     "s_51032993": 1797569406436,
     "s_e35c63c5": 1797573544598,
     "s_7b52d9ae": 1797583748867,
-    "s_fe96cb2d": 1797590911242
+    "s_fe96cb2d": 1797590911242,
+    "s_83702a53": 1797598092724
   },
   "published": [
+    {
+      "id": "s_83702a53",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "కెనడాలో ప్రధాని మోదీకి ఘన స్వాగతం! భారత్–కెనడా చారిత్రక వాణిజ్య ఒప్పందం ఖరారు",
+      "link": "sheet://row-156",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (18131 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532979/enrootone/"
+      ],
+      "youtubeError": "YouTube resumable init failed: The user has exceeded the number of videos they may upload.",
+      "facebookId": "1193898446695502",
+      "instagramId": "18342083521277552",
+      "instagramCommentId": "17983671696154284",
+      "facebookCommentId": "1193898446695502_1800145404425496",
+      "at": 1797598092724
+    },
     {
       "id": "s_fe96cb2d",
       "channelId": "ts-ap",
@@ -327,54 +349,18 @@
       "instagramCommentId": "18178158577497030",
       "facebookCommentId": "1474108064255266_1648020390458790",
       "at": 1797350289298
-    },
-    {
-      "id": "s_41a2172a",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "స్వర్ణాంధ్ర సదస్సులో ఊహించని సీన్: వేదికపైకి దూసుకొచ్చి పవన్‌ను ఎత్తుకున్న అభిమాని!",
-      "link": "sheet://row-121",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (4103 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797260608/enrootone/"
-      ],
-      "youtubeId": "byIFUzT5IV0",
-      "youtubeUrl": "https://youtube.com/shorts/byIFUzT5IV0",
-      "facebookId": "1796172194802802",
-      "instagramId": "17998689137848261",
-      "instagramCommentId": "18084892955722716",
-      "facebookCommentId": "1796172194802802_2253288942200669",
-      "at": 1797332685298
-    },
-    {
-      "id": "s_cdfacfd7",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "ఉస్మానియా యూనివర్సిటీలో భారీ కొండచిలువ కలకలం: సురక్షితంగా పట్టిన స్నేక్ క్యాచర్!",
-      "link": "sheet://row-119",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (5883 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797260593/enrootone/"
-      ],
-      "youtubeId": "hdf5aaROEJo",
-      "youtubeUrl": "https://youtube.com/shorts/hdf5aaROEJo",
-      "facebookId": "996498069893240",
-      "instagramId": "18034562930859131",
-      "at": 1797332274739
     }
   ],
-  "failed": [],
+  "failed": [
+    {
+      "id": "s_83702a53",
+      "title": "కెనడాలో ప్రధాని మోదీకి ఘన స్వాగతం! భారత్–కెనడా చారిత్రక వాణిజ్య ఒప్పందం ఖరారు",
+      "errors": [
+        "YouTube: YouTube resumable init failed: The user has exceeded the number of videos they may upload."
+      ],
+      "partialSuccess": true,
+      "at": 1797598092724
+    }
+  ],
   "blocked": []
 }

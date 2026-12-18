@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 40,
+  "lastSheetRow": 42,
   "seen": {
     "s_fc7dbc36": 1797520818023,
     "s_28f0eb7a": 1797534677004,
@@ -7,9 +7,32 @@
     "s_a811ec3a": 1797547703479,
     "s_33d505c": 1797552151485,
     "s_5e618aa1": 1797562585850,
-    "s_9cef0c68": 1797569608878
+    "s_9cef0c68": 1797569608878,
+    "s_aa56f1f9": 1797573780173
   },
   "published": [
+    {
+      "id": "s_aa56f1f9",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Rahul Gandhi Slams India-US Trade Deal in Punjab Rally, Warns of Risk to Farmers",
+      "link": "sheet://row-42",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (8190 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532757/enrootone/"
+      ],
+      "facebookId": "1850360295890298",
+      "instagramId": "18102801491398884",
+      "instagramCommentId": "17994155874088129",
+      "facebookCommentId": "1850360295890298_1469361388693676",
+      "at": 1797573780173
+    },
     {
       "id": "s_9cef0c68",
       "channelId": "india",

@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 148,
+  "lastSheetRow": 150,
   "seen": {
-    "s_98238e77": 1797310728116,
     "s_d8e2179d": 1797321447822,
     "s_cdfacfd7": 1797332274739,
     "s_41a2172a": 1797332685298,
@@ -14,9 +13,34 @@
     "s_37f68f47": 1797540617056,
     "s_d49b3ce8": 1797551911747,
     "s_fa5ba987": 1797562311724,
-    "s_51032993": 1797569406436
+    "s_51032993": 1797569406436,
+    "s_e35c63c5": 1797573544598
   },
   "published": [
+    {
+      "id": "s_e35c63c5",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "దమ్ముంటే నాతో కొట్లాడు, ఇంకో 100 కేసులు పెట్టుకో! సీఎం రేవంత్‌పై కేటీఆర్ ఫైర్!",
+      "link": "sheet://row-150",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (1465 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532688/enrootone/"
+      ],
+      "youtubeId": "j9GR4-ivPko",
+      "youtubeUrl": "https://youtube.com/shorts/j9GR4-ivPko",
+      "facebookId": "1889411682200228",
+      "instagramId": "18094616723309516",
+      "instagramCommentId": "18142139953648879",
+      "facebookCommentId": "1889411682200228_1186475333954227",
+      "at": 1797573544598
+    },
     {
       "id": "s_51032993",
       "channelId": "ts-ap",
@@ -324,30 +348,6 @@
       "instagramCommentId": "18097168358499853",
       "facebookCommentId": "2303740966858085_1714893036671489",
       "at": 1797321447822
-    },
-    {
-      "id": "s_98238e77",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "‘కథలు రాసే పిల్లాడే రేపటి సందీప్ రెడ్డి వంగా!’: నంది వేదికపై లోకేష్ స్పీచ్",
-      "link": "sheet://row-115",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (18436 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797260567/enrootone/"
-      ],
-      "youtubeId": "D98K6VVjSJ0",
-      "youtubeUrl": "https://youtube.com/shorts/D98K6VVjSJ0",
-      "facebookId": "1763070342213549",
-      "instagramId": "17921527224519472",
-      "instagramCommentId": "18184000036455349",
-      "facebookCommentId": "1763070342213549_1592624899553339",
-      "at": 1797310728116
     }
   ],
   "failed": [],

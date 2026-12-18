@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 44,
+  "lastSheetRow": 46,
   "seen": {
     "s_fc7dbc36": 1797520818023,
     "s_28f0eb7a": 1797534677004,
@@ -9,9 +9,32 @@
     "s_5e618aa1": 1797562585850,
     "s_9cef0c68": 1797569608878,
     "s_aa56f1f9": 1797573780173,
-    "s_dcc2c5bd": 1797576563303
+    "s_dcc2c5bd": 1797576563303,
+    "s_866aab20": 1797583862413
   },
   "published": [
+    {
+      "id": "s_866aab20",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Trump Calls PM Modi 'Great Leader' During India-US Trade Deal Signing in Miami",
+      "link": "sheet://row-46",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (2258 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532806/enrootone/"
+      ],
+      "facebookId": "1178189818024384",
+      "instagramId": "18079438883759037",
+      "instagramCommentId": "18110753357526982",
+      "facebookCommentId": "1178189818024384_2404013060335890",
+      "at": 1797583862413
+    },
     {
       "id": "s_dcc2c5bd",
       "channelId": "india",

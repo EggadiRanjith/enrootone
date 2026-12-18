@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 150,
+  "lastSheetRow": 152,
   "seen": {
-    "s_d8e2179d": 1797321447822,
     "s_cdfacfd7": 1797332274739,
     "s_41a2172a": 1797332685298,
     "s_f99e827c": 1797350289298,
@@ -14,9 +13,34 @@
     "s_d49b3ce8": 1797551911747,
     "s_fa5ba987": 1797562311724,
     "s_51032993": 1797569406436,
-    "s_e35c63c5": 1797573544598
+    "s_e35c63c5": 1797573544598,
+    "s_7b52d9ae": 1797583748867
   },
   "published": [
+    {
+      "id": "s_7b52d9ae",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "నేను కేసీఆర్ బిడ్డను, తలవంచుకునే పని చేయను! సీఎం రేవంత్‌పై కేటీఆర్ సంచలన వ్యాఖ్యలు!",
+      "link": "sheet://row-152",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (25504 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532698/enrootone/"
+      ],
+      "youtubeId": "dzCtY4A1kwE",
+      "youtubeUrl": "https://youtube.com/shorts/dzCtY4A1kwE",
+      "facebookId": "1526960346021010",
+      "instagramId": "18122461781090939",
+      "instagramCommentId": "18031367615869005",
+      "facebookCommentId": "1526960346021010_986112031025314",
+      "at": 1797583748867
+    },
     {
       "id": "s_e35c63c5",
       "channelId": "ts-ap",
@@ -324,30 +348,6 @@
       "facebookId": "996498069893240",
       "instagramId": "18034562930859131",
       "at": 1797332274739
-    },
-    {
-      "id": "s_d8e2179d",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "మంచు తుపానులో గర్భిణిని భుజాలపై మోసి కాపాడిన భారత సైన్యం! బారాముల్లాలో సాహసం",
-      "link": "sheet://row-117",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (3863 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797260576/enrootone/"
-      ],
-      "youtubeId": "EZ5CS4rzMp0",
-      "youtubeUrl": "https://youtube.com/shorts/EZ5CS4rzMp0",
-      "facebookId": "2303740966858085",
-      "instagramId": "18124461949757648",
-      "instagramCommentId": "18097168358499853",
-      "facebookCommentId": "2303740966858085_1714893036671489",
-      "at": 1797321447822
     }
   ],
   "failed": [],

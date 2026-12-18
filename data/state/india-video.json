@@ -1,14 +1,37 @@
 {
-  "lastSheetRow": 38,
+  "lastSheetRow": 40,
   "seen": {
     "s_fc7dbc36": 1797520818023,
     "s_28f0eb7a": 1797534677004,
     "s_397a0fd6": 1797537103322,
     "s_a811ec3a": 1797547703479,
     "s_33d505c": 1797552151485,
-    "s_5e618aa1": 1797562585850
+    "s_5e618aa1": 1797562585850,
+    "s_9cef0c68": 1797569608878
   },
   "published": [
+    {
+      "id": "s_9cef0c68",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "President Murmu: Developed India Needs Strong Moral Values, Not Just Wealth",
+      "link": "sheet://row-40",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (7753 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532738/enrootone/"
+      ],
+      "facebookId": "2098588130842502",
+      "instagramId": "18103854419643670",
+      "instagramCommentId": "18221432398361403",
+      "facebookCommentId": "2098588130842502_2134270303928660",
+      "at": 1797569608878
+    },
     {
       "id": "s_5e618aa1",
       "channelId": "india",

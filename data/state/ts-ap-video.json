@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 152,
+  "lastSheetRow": 154,
   "seen": {
     "s_cdfacfd7": 1797332274739,
     "s_41a2172a": 1797332685298,
@@ -14,9 +14,34 @@
     "s_fa5ba987": 1797562311724,
     "s_51032993": 1797569406436,
     "s_e35c63c5": 1797573544598,
-    "s_7b52d9ae": 1797583748867
+    "s_7b52d9ae": 1797583748867,
+    "s_fe96cb2d": 1797590911242
   },
   "published": [
+    {
+      "id": "s_fe96cb2d",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "కెనడాలో ‘జై జగన్నాథ్’ నినాదాలు! టొరంటోలో ప్రధాని మోదీ సభలో ప్రవాస భారతీయుల సందడి",
+      "link": "sheet://row-154",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (6509 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532965/enrootone/"
+      ],
+      "youtubeId": "GAvJW7pfzrE",
+      "youtubeUrl": "https://youtube.com/shorts/GAvJW7pfzrE",
+      "facebookId": "2130254374276437",
+      "instagramId": "18352326157253206",
+      "instagramCommentId": "18054522770610020",
+      "facebookCommentId": "2130254374276437_2669262836830352",
+      "at": 1797590911242
+    },
     {
       "id": "s_7b52d9ae",
       "channelId": "ts-ap",

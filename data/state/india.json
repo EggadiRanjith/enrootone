@@ -37,9 +37,30 @@
     "s_c5d12297": 1797605214850,
     "s_a1ed3a37": 1797612474695,
     "s_73cad541": 1797619648884,
-    "s_5c4ed808": 1797621360733
+    "s_5c4ed808": 1797621360733,
+    "s_36efca9": 1797626833906
   },
   "published": [
+    {
+      "id": "s_36efca9",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Parliament Winter Session From Dec 21: 6 Key Bills on Banks, GST & Anti-Doping",
+      "link": "https://economictimes.indiatimes.com/news/politics-and-nation/winter-session-of-parliament-starts-december-21-behind-the-6-bills-proposed-on-banking-reforms-gst-and-anti-doping/articleshow/136843352.cms",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Economic Times",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1kqDPd5JA0in2RPEoXK9O46R8rzxbNiUH (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142753483455582",
+      "instagramId": "18358125943266668",
+      "at": 1797626833907
+    },
     {
       "id": "s_5c4ed808",
       "channelId": "india",

@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 162,
+  "lastSheetRow": 163,
   "seen": {
     "s_97c98779": 1797385602490,
     "s_8f1f4532": 1797396430495,
@@ -45,9 +45,32 @@
     "s_ce360d8f": 1797612445296,
     "s_46cd48eb": 1797619621078,
     "s_2296ca0b": 1797621332608,
-    "s_5f567960": 1797621334227
+    "s_5f567960": 1797621334227,
+    "s_11a03f03": 1797626810557
   },
   "published": [
+    {
+      "id": "s_11a03f03",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "కరువుపై తెలంగాణ రూ.10 వేల కోట్ల యాక్షన్ ప్లాన్! జనవరి 15 నుంచి 16 వారాల నీటి పొదుపు",
+      "link": "https://tv9telugu.com/telangana/telangana-prepares-rs-10000-crore-action-plan-to-tackle-el-nino-water-shortage-1983411.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1yuSO8gpuqdmpFPixJsA8eUjIbQP0N97c (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127231969489140",
+      "instagramId": "18116116730339999",
+      "instagramCommentId": "17980203138175493",
+      "facebookCommentId": "122127231969489140_1465047445793979",
+      "at": 1797626810557
+    },
     {
       "id": "s_46cd48eb",
       "channelId": "ts-ap",

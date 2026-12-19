@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 171,
+  "lastSheetRow": 173,
   "seen": {
-    "s_dbb5e3c2": 1797418016204,
     "s_f2a85bd2": 1797428815708,
     "s_cb5fa565": 1797436010280,
     "s_eb7d39af": 1797445529658,
@@ -53,9 +52,32 @@
     "s_4417d0fd": 1797662770224,
     "s_692954c3": 1797662772812,
     "s_337056d6": 1797670036641,
-    "s_a02d9492": 1797677209175
+    "s_a02d9492": 1797677209175,
+    "s_b342b74d": 1797684344569
   },
   "published": [
+    {
+      "id": "s_b342b74d",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ ట్రాఫిక్‌కు చెక్! జనవరిలో జేఎన్‌టీయూ–రాయదుర్గం కాంట్రా ఫ్లో బీఆర్‌టీఎస్",
+      "link": "https://tv9telugu.com/telangana/big-relief-for-hyderabad-techies-contra-flow-brts-and-extra-tgsrtc-buses-in-january-to-ease-traffic-1983683.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1fdliTKLu69HtM4gpyJxqQSXH9X8PHdQd (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127386643489140",
+      "instagramId": "18114880361180739",
+      "instagramCommentId": "18083206790765667",
+      "facebookCommentId": "122127386643489140_2107176130000320",
+      "at": 1797684344569
+    },
     {
       "id": "s_a02d9492",
       "channelId": "ts-ap",
@@ -778,28 +800,6 @@
       "instagramCommentId": "17918212215489894",
       "facebookCommentId": "122126736165489140_2137994333503086",
       "at": 1797428815708
-    },
-    {
-      "id": "s_dbb5e3c2",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్ మెట్రోలో L&T శకం ముగిసింది! రూ.15 వేల కోట్ల డీల్‌తో సర్కార్ చేతికి పగ్గాలు!",
-      "link": "https://tv9telugu.com/telangana/lt-exits-hyderabad-metro-telangana-government-takes-full-ownership-of-metro-rail-1981715.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1gji-ihLdJEPeJzpQO9SJkPwfP_CObguQ (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122126706303489140",
-      "instagramId": "18224014966361080",
-      "instagramCommentId": "17895728331619983",
-      "facebookCommentId": "122126706303489140_1164127629929768",
-      "at": 1797418016204
     }
   ],
   "failed": [

@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 168,
+  "lastSheetRow": 170,
   "seen": {
     "s_ff893f85": 1797386275066,
     "s_22f5edc7": 1797397136314,
@@ -19,9 +19,31 @@
     "s_2296ca0b": 1797619708829,
     "s_9ae2b060": 1797621692286,
     "s_188fd118": 1797634094553,
-    "s_8733f0d9": 1797638378372
+    "s_8733f0d9": 1797638378372,
+    "s_d39adbd5": 1797641296547
   },
   "published": [
+    {
+      "id": "s_d39adbd5",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "అరుణాచలంలో నయనతార–విఘ్నేశ్ శివన్ ప్రత్యేక పూజలు! ఆలయంలో ఫ్యాన్స్ సందడి వైరల్",
+      "link": "sheet://row-170",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (10254 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797579766/enrootone/"
+      ],
+      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
+      "facebookId": "1112315621830276",
+      "instagramId": "18124902997970714",
+      "at": 1797641296547
+    },
     {
       "id": "s_8733f0d9",
       "channelId": "ts-ap",
@@ -469,6 +491,15 @@
     }
   ],
   "failed": [
+    {
+      "id": "s_d39adbd5",
+      "title": "అరుణాచలంలో నయనతార–విఘ్నేశ్ శివన్ ప్రత్యేక పూజలు! ఆలయంలో ఫ్యాన్స్ సందడి వైరల్",
+      "errors": [
+        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
+      ],
+      "partialSuccess": true,
+      "at": 1797641296547
+    },
     {
       "id": "s_8733f0d9",
       "title": "2019లోనే కూటమి కోసం పవన్ ఢిల్లీ బాట! అమరావతి రైతులపై నాదెండ్ల మనోహర్ వ్యాఖ్యలు",

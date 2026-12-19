@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 65,
+  "lastSheetRow": 67,
   "seen": {
-    "s_c451806d": 1797403778224,
-    "s_cfe64d0c": 1797407206704,
     "s_30abaea7": 1797418045107,
     "s_52473998": 1797428846877,
     "s_6f78d7e3": 1797436041558,
@@ -43,9 +41,32 @@
     "s_8b40ad64": 1797648411969,
     "s_b819bdfc": 1797655631870,
     "s_d6d13421": 1797659072162,
-    "s_ca995bb": 1797662794866
+    "s_ca995bb": 1797662794866,
+    "s_949716aa": 1797670065700
   },
   "published": [
+    {
+      "id": "s_949716aa",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Credit Card Alert: Key Fee & Reward Changes From Jan 2027 Across 5 Banks",
+      "link": "https://www.livemint.com/money/credit-card-users-alert-check-revised-fees-user-rewards-and-benefits-across-banks-from-january-2027-heres-what-changes-11797600297516.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1SGj5d4b_lNy54xzazghWQBS-yHn0VGvM (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142859347455582",
+      "instagramId": "17968082106254261",
+      "instagramCommentId": "18121510379038084",
+      "facebookCommentId": "122142859347455582_2688963821574675",
+      "at": 1797670065700
+    },
     {
       "id": "s_ca995bb",
       "channelId": "india",
@@ -829,50 +850,6 @@
       "instagramCommentId": "17988112893130496",
       "facebookCommentId": "122141400261455582_4690682104507359",
       "at": 1797418045107
-    },
-    {
-      "id": "s_cfe64d0c",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Infosys Raises Mandatory Office Stay From 3.5 to 6 Hours a Day Starting Jan 1",
-      "link": "https://timesofindia.indiatimes.com/business/india-business/infosys-tightens-hybrid-work-norms-raises-daily-office-hours-to-six/articleshow/136769013.cms",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Times of India",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1VviEXvOuiw91epVGsG2_QFvNkFEPX2JY (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122141375949455582",
-      "instagramId": "18029892023930496",
-      "instagramCommentId": "18225627862351742",
-      "facebookCommentId": "122141375949455582_993148253589142",
-      "at": 1797407206704
-    },
-    {
-      "id": "s_c451806d",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Gujarat Clears ₹37,572-Crore, 410-Km Namo Shakti Expressway Route Across 9 Districts",
-      "link": "https://timesofindia.indiatimes.com/city/ahmedabad/gujarat-govt-clears-deesa-to-pipavav-expressway-route/articleshow/136769537.cms",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Times of India",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1ZTHIyEajtt4c8wMVnqQ_RmeNSH7mU0Lc (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122141369325455582",
-      "instagramId": "17938933953409979",
-      "instagramCommentId": "18028137431713218",
-      "facebookCommentId": "122141369325455582_1880018059691761",
-      "at": 1797403778225
     }
   ],
   "failed": [],

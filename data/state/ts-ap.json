@@ -1,10 +1,6 @@
 {
   "lastSheetRow": 170,
   "seen": {
-    "s_d7f880cd": 1797403744485,
-    "s_ff893f85": 1797407173420,
-    "s_f99e827c": 1797407175750,
-    "s_22f5edc7": 1797407179792,
     "s_dbb5e3c2": 1797418016204,
     "s_f2a85bd2": 1797428815708,
     "s_cb5fa565": 1797436010280,
@@ -55,9 +51,32 @@
     "s_30e48821": 1797655610111,
     "s_8df677a7": 1797659044969,
     "s_4417d0fd": 1797662770224,
-    "s_692954c3": 1797662772812
+    "s_692954c3": 1797662772812,
+    "s_337056d6": 1797670036641
   },
   "published": [
+    {
+      "id": "s_337056d6",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "బెంగళూరును దాటేసిన హైదరాబాద్! జీసీసీ ఆఫీస్ లీజింగ్‌లో 47% వాటాతో దేశంలోనే నంబర్ వన్",
+      "link": "https://tv9telugu.com/telangana/hyderabad-beats-bengaluru-in-global-capability-centres-office-leasing-secures-47-share-in-q3-2026-1983558.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1IdY3IB81YOom82OvR1ugXJKFzXZcNJIN (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127331887489140",
+      "instagramId": "18087506918650820",
+      "instagramCommentId": "18124206358958147",
+      "facebookCommentId": "122127331887489140_1928605514790806",
+      "at": 1797670036641
+    },
     {
       "id": "s_8df677a7",
       "channelId": "ts-ap",
@@ -758,28 +777,6 @@
       "instagramCommentId": "17895728331619983",
       "facebookCommentId": "122126706303489140_1164127629929768",
       "at": 1797418016204
-    },
-    {
-      "id": "s_d7f880cd",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "నల్లగొండకు జాతీయ జల పురస్కారం: 1.29 లక్షల పనులతో రూ.కోటి అవార్డు కైవసం!",
-      "link": "https://tv9telugu.com/telangana/nalgonda-wins-national-water-award-again-indias-model-for-water-conservation-1981396.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1lbb8ceQ-suAAoWx45QHN5UVZ5mieDalV (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122126666841489140",
-      "instagramId": "17980820613196360",
-      "instagramCommentId": "18092258972307945",
-      "facebookCommentId": "122126666841489140_1901241601232425",
-      "at": 1797403744485
     }
   ],
   "failed": [

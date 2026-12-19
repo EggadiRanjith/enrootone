@@ -18,9 +18,33 @@
     "s_5f567960": 1797612789280,
     "s_2296ca0b": 1797619708829,
     "s_9ae2b060": 1797621692286,
-    "s_188fd118": 1797634094553
+    "s_188fd118": 1797634094553,
+    "s_8733f0d9": 1797638378372
   },
   "published": [
+    {
+      "id": "s_8733f0d9",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "2019లోనే కూటమి కోసం పవన్ ఢిల్లీ బాట! అమరావతి రైతులపై నాదెండ్ల మనోహర్ వ్యాఖ్యలు",
+      "link": "sheet://row-166",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (6699 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797533348/enrootone/"
+      ],
+      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
+      "facebookId": "1503433955257598",
+      "instagramId": "18351367993188552",
+      "instagramCommentId": "18102056315124831",
+      "facebookCommentId": "1503433955257598_2633129383875002",
+      "at": 1797638378373
+    },
     {
       "id": "s_188fd118",
       "channelId": "ts-ap",
@@ -445,6 +469,15 @@
     }
   ],
   "failed": [
+    {
+      "id": "s_8733f0d9",
+      "title": "2019లోనే కూటమి కోసం పవన్ ఢిల్లీ బాట! అమరావతి రైతులపై నాదెండ్ల మనోహర్ వ్యాఖ్యలు",
+      "errors": [
+        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
+      ],
+      "partialSuccess": true,
+      "at": 1797638378373
+    },
     {
       "id": "s_188fd118",
       "title": "కదులుతున్న స్కూల్ వ్యాన్ నుంచి పడిన 8 ఏళ్ల బాలిక: బస్సు కింద పడకుండా తృటిలో సేఫ్",

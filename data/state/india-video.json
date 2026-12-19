@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 58,
+  "lastSheetRow": 60,
   "seen": {
     "s_fc7dbc36": 1797520818023,
     "s_28f0eb7a": 1797534677004,
@@ -16,9 +16,32 @@
     "s_875fa6de": 1797613044941,
     "s_24e9df6a": 1797619918254,
     "s_763a1415": 1797621870302,
-    "s_4a96ee6a": 1797634192688
+    "s_4a96ee6a": 1797634192688,
+    "s_c6d5a9ef": 1797638598468
   },
   "published": [
+    {
+      "id": "s_c6d5a9ef",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Amit Shah Credits 10 Years of CM Yogi for Law-and-Order Shift in UP",
+      "link": "sheet://row-60",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (9706 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532984/enrootone/"
+      ],
+      "facebookId": "1177420051817161",
+      "instagramId": "18200701654394653",
+      "instagramCommentId": "18126978535941295",
+      "facebookCommentId": "1177420051817161_2628949624275237",
+      "at": 1797638598468
+    },
     {
       "id": "s_4a96ee6a",
       "channelId": "india",

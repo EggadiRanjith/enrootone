@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 79,
+  "lastSheetRow": 80,
   "seen": {
     "s_6aa12433": 1797472027118,
     "s_2ed0fef6": 1797493737470,
@@ -47,9 +47,32 @@
     "s_67a7740": 1797700734782,
     "s_13757a74": 1797706025636,
     "s_d07736ae": 1797713261812,
-    "s_82bd97fa": 1797716515930
+    "s_82bd97fa": 1797716515930,
+    "s_22d0b2c7": 1797720396173
   },
   "published": [
+    {
+      "id": "s_22d0b2c7",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "DRDO Plans 11 New Machines in Hyderabad to Test Jet Engine Metals Up to 1,200°C",
+      "link": "https://www.livemint.com/news/india/indias-big-push-for-indigenous-aero-engines-11-machines-to-test-materials-at-extreme-temperatures-11797691484987.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1iFOb13iovfGkTvqncqAL_wNdMCduHaxU (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142982053455582",
+      "instagramId": "18107091359437327",
+      "instagramCommentId": "18143073286644069",
+      "facebookCommentId": "122142982053455582_1868203740987431",
+      "at": 1797720396173
+    },
     {
       "id": "s_82bd97fa",
       "channelId": "india",

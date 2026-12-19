@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 60,
+  "lastSheetRow": 62,
   "seen": {
     "s_fc7dbc36": 1797520818023,
     "s_28f0eb7a": 1797534677004,
@@ -17,9 +17,32 @@
     "s_24e9df6a": 1797619918254,
     "s_763a1415": 1797621870302,
     "s_4a96ee6a": 1797634192688,
-    "s_c6d5a9ef": 1797638598468
+    "s_c6d5a9ef": 1797638598468,
+    "s_b0da78f4": 1797648757376
   },
   "published": [
+    {
+      "id": "s_b0da78f4",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "CM Yogi Flags Zero Tolerance for Riots, Launches ₹5,153 Cr UP Projects",
+      "link": "sheet://row-62",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (17543 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797533019/enrootone/"
+      ],
+      "facebookId": "2238051934261337",
+      "instagramId": "17893144635624424",
+      "instagramCommentId": "18136270312870662",
+      "facebookCommentId": "2238051934261337_3400501740150356",
+      "at": 1797648757376
+    },
     {
       "id": "s_c6d5a9ef",
       "channelId": "india",

@@ -20,9 +20,33 @@
     "s_8733f0d9": 1797638378372,
     "s_d39adbd5": 1797641296547,
     "s_692954c3": 1797655755490,
-    "s_4417d0fd": 1797659447148
+    "s_4417d0fd": 1797659447148,
+    "s_f2fc4bb6": 1797670189873
   },
   "published": [
+    {
+      "id": "s_f2fc4bb6",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "నెల ముందే సంక్రాంతి సందడి! ‘దివికి దివికి’ స్టెప్పులతో స్టేజ్ ఊపేసిన కీర్తి, కృతి",
+      "link": "sheet://row-170",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (53977 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797579841/enrootone/"
+      ],
+      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
+      "facebookId": "1139674728690634",
+      "instagramId": "18043852013887432",
+      "instagramCommentId": "17882743728565578",
+      "facebookCommentId": "1139674728690634_29853684604263686",
+      "at": 1797670189873
+    },
     {
       "id": "s_4417d0fd",
       "channelId": "ts-ap",
@@ -491,6 +515,15 @@
     }
   ],
   "failed": [
+    {
+      "id": "s_f2fc4bb6",
+      "title": "నెల ముందే సంక్రాంతి సందడి! ‘దివికి దివికి’ స్టెప్పులతో స్టేజ్ ఊపేసిన కీర్తి, కృతి",
+      "errors": [
+        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
+      ],
+      "partialSuccess": true,
+      "at": 1797670189873
+    },
     {
       "id": "s_4417d0fd",
       "title": "బీహార్ గ్రామస్తుల ప్రేమకు కన్నీళ్లు పెట్టుకున్న డచ్ బైకర్! ఆత్మీయ వీడ్కోలు వైరల్",

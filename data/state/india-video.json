@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 66,
+  "lastSheetRow": 68,
   "seen": {
     "s_fc7dbc36": 1797520818023,
     "s_28f0eb7a": 1797534677004,
@@ -20,9 +20,32 @@
     "s_c6d5a9ef": 1797638598468,
     "s_b0da78f4": 1797648757376,
     "s_d8250151": 1797656002191,
-    "s_35bb629f": 1797659715363
+    "s_35bb629f": 1797659715363,
+    "s_9ce18932": 1797670426969
   },
   "published": [
+    {
+      "id": "s_9ce18932",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Congress Shares Rally Clip Claiming ‘Informers Inside CBI, ED & IT’",
+      "link": "sheet://row-68",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (28902 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797533300/enrootone/"
+      ],
+      "facebookId": "2787224121734302",
+      "instagramId": "17971191924227256",
+      "instagramCommentId": "18224968606344578",
+      "facebookCommentId": "2787224121734302_1844069296867176",
+      "at": 1797670426969
+    },
     {
       "id": "s_35bb629f",
       "channelId": "india",

@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 174,
+  "lastSheetRow": 175,
   "seen": {
-    "s_cb5fa565": 1797436010280,
     "s_eb7d39af": 1797445529658,
     "s_b64492f6": 1797472001151,
     "s_16804a35": 1797482808130,
@@ -54,9 +53,32 @@
     "s_a02d9492": 1797677209175,
     "s_1455ad16": 1797684407643,
     "s_f2fc4bb6": 1797684409857,
-    "s_b0ed257d": 1797691618055
+    "s_b0ed257d": 1797691618055,
+    "s_5faeb8a7": 1797698812495
   },
   "published": [
+    {
+      "id": "s_5faeb8a7",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణ టెట్ అభ్యర్థులకు అలర్ట్! జనవరి 3 నుంచి 7 వరకు 10 సెషన్లలో ఆన్‌లైన్ పరీక్షలు",
+      "link": "https://tv9telugu.com/career-jobs/telangana-tg-tet-january-2027-exam-schedule-released-check-dates-timings-and-shifts-1983891.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1xT8KiDMFs7xkpdchu0n2Gm_xYL-DXOS0 (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127420819489140",
+      "instagramId": "18141224080731985",
+      "instagramCommentId": "18119112916865576",
+      "facebookCommentId": "122127420819489140_2061859121867767",
+      "at": 1797698812495
+    },
     {
       "id": "s_b0ed257d",
       "channelId": "ts-ap",
@@ -779,28 +801,6 @@
       "instagramCommentId": "17933552856180915",
       "facebookCommentId": "122126786409489140_1216629410700709",
       "at": 1797445529658
-    },
-    {
-      "id": "s_cb5fa565",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తిరుమల వైకుంఠ ద్వార దర్శనం: 10 రోజుల్లో 92% సమయం సామాన్య భక్తులకే!",
-      "link": "https://tv9telugu.com/andhra-pradesh/tirumala-vaikunta-dwara-darshan-2026-ttd-makes-massive-arrangements-92-time-reserved-for-common-devotees-1981450.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1CKKZ6KIS4vTa73_--oe-GcL0CJw9kfuV (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122126760681489140",
-      "instagramId": "17963746839015907",
-      "instagramCommentId": "18035751182880443",
-      "facebookCommentId": "122126760681489140_2238428413701245",
-      "at": 1797436010280
     }
   ],
   "failed": [

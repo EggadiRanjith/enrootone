@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 71,
+  "lastSheetRow": 73,
   "seen": {
-    "s_6f78d7e3": 1797436041558,
     "s_6aa12433": 1797472027118,
     "s_2ed0fef6": 1797493737470,
     "s_ea0b7a5d": 1797504689461,
@@ -43,9 +42,30 @@
     "s_949716aa": 1797670065700,
     "s_c451806d": 1797677235809,
     "s_30abaea7": 1797684433697,
-    "s_52473998": 1797691647201
+    "s_52473998": 1797691647201,
+    "s_f2451e37": 1797698840143
   },
   "published": [
+    {
+      "id": "s_f2451e37",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "No Good Road, No Full Toll: Supreme Court Upholds 80% Toll Cut on Unfinished Highway",
+      "link": "https://www.newindianexpress.com/india/2026/Dec/18/nhai-must-function-like-a-state-not-chase-profits-supreme-court-upholds-steep-toll-cut",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The New Indian Express",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1nx6o9UsqYVziFWnMYLqsPfUs7PIx7ac_ (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142945909455582",
+      "instagramId": "18113909036186648",
+      "at": 1797698840143
+    },
     {
       "id": "s_52473998",
       "channelId": "india",
@@ -851,28 +871,6 @@
       "instagramCommentId": "18136510312834443",
       "facebookCommentId": "122141541951455582_1182058610957969",
       "at": 1797472027118
-    },
-    {
-      "id": "s_6f78d7e3",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "India and EU Sign Historic Free Trade Pact Opening 99% Exports to Zero-Duty Access",
-      "link": "https://www.aninews.in/news/world/europe/india-eu-sign-landmark-fta-in-presence-of-pm-modi-eu-leaders-costa-von-der-leyen20261216204729/",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: ANI",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/12Pc5IkYuv-ifw0c0ppmPSN3n83oVYaji (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122141441055455582",
-      "instagramId": "17928578496223186",
-      "instagramCommentId": "18074215553790054",
-      "facebookCommentId": "122141441055455582_1680771926925712",
-      "at": 1797436041558
     }
   ],
   "failed": [],

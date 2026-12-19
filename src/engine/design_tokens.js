@@ -375,7 +375,7 @@
     const body = String(input.body || '').trim();
     const headLower = head.toLowerCase();
     const leadLower = `${head} ${sum}`.toLowerCase();
-    const fullLower = `${leadLower} ${body.slice(0, 600)}`.toLowerCase();
+    const bodyOnlyLower = body.slice(0, 600).toLowerCase();
 
     const passiveExplainerRe = /\b(?:explainer|explained|how to|tips|guide|analysis|opinion|history of|routine|hearing adjourned|seeks report|status report|seeks reply)\b|విశ్లేషణ|ఎలా\s+చేయాలి|సూచనలు|వాయిదా/i;
     const isPassiveExplainer = passiveExplainerRe.test(headLower);
@@ -401,7 +401,7 @@
       if (/\b(?:supreme court|high court)\b[\s\S]{0,45}\b(?:strikes down|quashes|stays|convicts|grants bail|rejects bail|orders immediate|bans|halts)\b|సుప్రీంకోర్టు\s+సంచలన\s+తీర్పు|హైకోర్టు\s+కీలక\s+ఆదేశాలు|స్టే/i.test(headLower)) {
         scores.BREAKING += 5;
       }
-      if (/\b(?:bandh|shutdown|evacuation|emergency|rescue ops|toxic leak|bridge collapse)\b|బంద్|అత్యవసర|రెస్క్యూ/i.test(leadLower)) {
+      if (/\b(?:bandh|shutdown|evacuations?|emergency|rescue ops|toxic leak|bridge collapse)\b|బంద్|అత్యవసర|రెస్క్యూ/i.test(leadLower)) {
         scores.BREAKING += 3;
       }
     }
@@ -419,7 +419,7 @@
       scores.EXCLUSIVE += 5;
     }
     if (/(?:₹\s?[\d,.]+\s*(?:cr|crore|lakh crore)|కోట్ల\s*(?:రూపాయల|ప్రాజెక్ట్|ప్రతిపాదన))/i.test(headLower)
-      && /\b(?:cabinet|centre|ministry|corridor|metro|policy|scheme|investment|reserve bank|rbi|repo rate|sebi|infrastructure|approved|clears|sanctioned)\b|ప్రభుత్వం|కేబినెట్|మెట్రో|పెట్టుబడి|పథకం|ఆమోదం|ఆర్బీఐ/i.test(fullLower)) {
+      && /\b(?:cabinet|centre|ministry|corridor|metro|policy|scheme|investment|reserve bank|rbi|repo rate|sebi|infrastructure|approved|clears|sanctioned)\b|ప్రభుత్వం|కేబినెట్|మెట్రో|పెట్టుబడి|పథకం|ఆమోదం|ఆర్బీఐ/i.test(`${leadLower} ${bodyOnlyLower}`)) {
       scores.EXCLUSIVE += 4;
     }
 
@@ -434,13 +434,29 @@
     }
 
     // 6. BIG STORY: PM/CM/President/Cabinet/international diplomacy, airspace/border bans, major corporate/national moves
-    if (/\b(?:pm modi|prime minister|president|rahul gandhi|cm |chief minister|chandrababu|revanth|parliament|supreme court|high court|summit|bilateral|airspace|pakistan|china|usa|extends ban|strategic|nationwide)\b|ప్రధాని|మోదీ|ముఖ్యమంత్రి|చంద్రబాబు|రేవంత్|రాహుల్|పార్లమెంట్|దేశవ్యాప్త|అంతర్జాతీయ/i.test(leadLower)) {
+    if (/\b(?:pm modi|prime minister|president|rahul gandhi|cm |chief minister|chandrababu|revanth|parliament|supreme court|high court|summit|bilateral|airspace|pakistan|china|usa|extends ban|strategic|nationwide|cabinet|minister|election|governor|budget|railways?|highway|airport|metro)\b|ప్రధాని|మోదీ|ముఖ్యమంత్రి|చంద్రబాబు|రేవంత్|రాహుల్|పార్లమెంట్|దేశవ్యాప్త|అంతర్జాతీయ|మంత్రి|ఎన్నిక|మెట్రో|రైల్వే|విమానాశ్రయ/i.test(leadLower)) {
       scores['BIG STORY'] += 4;
     }
 
     // 7. TRENDING: viral clips, sports/cricket, cinema/trailers, gold/silver prices, social buzz
     if (/\b(?:viral|trending|watch|spotted|crowd|fans|celebration|reaction|debate|century|ipl|cricket|world cup|t20|medal|gold price|silver price|trailer|teaser|cinema|movie|actor|autograph)\b|వైరల్|ట్రెండింగ్|సెంచరీ|క్రికెట్|మ్యాచ్|అభిమానులు|ట్రైలర్|టీజర్|సినిమా|మూవీ|బంగారం|వెండి/i.test(leadLower)) {
       scores.TRENDING += 5;
+    }
+
+    // Secondary body-text tie-breakers (+2) only when headline/lead wasn't decisive
+    if (bodyOnlyLower) {
+      if (/\b(?:policy|scheme|guidelines|rules|subsidy|tax|pension|jobs|vacancies)\b|పథకం|నిబంధన|రాయితీ|ఉద్యోగాలు/i.test(bodyOnlyLower)) {
+        scores.POLICY += 2;
+      }
+      if (/\b(?:alert|warning|advisory|forecast|recall|deadline)\b|హెచ్చరిక|అలర్ట్|గడువు/i.test(bodyOnlyLower)) {
+        scores.ALERT += 2;
+      }
+      if (/\b(?:award|fellowship|farmer|student|temple|heritage|inspiring)\b|అవార్డు|రైతు|విద్యార్థి|ఆలయం/i.test(bodyOnlyLower)) {
+        scores.SPOTLIGHT += 2;
+      }
+      if (/\b(?:viral|trending|fans|cricket|cinema|gold)\b|వైరల్|క్రికెట్|సినిమా/i.test(bodyOnlyLower)) {
+        scores.TRENDING += 2;
+      }
     }
 
     // Viral/fans clips stay TRENDING unless extreme BREAKING emergency
@@ -457,12 +473,8 @@
         bestCat = cat;
       }
     }
-    if (bestScore >= 3) return bestCat;
-
-    // Deterministic variety across non-matched general stories so consecutive feeds never stall on TRENDING alone
-    const fallbackPool = ['BIG STORY', 'TRENDING', 'SPOTLIGHT', 'POLICY'];
-    const idx = hashDeterministic(head || sum || 'enrootone') % fallbackPool.length;
-    return fallbackPool[idx];
+    // Pure content match only (never random): fallback cleanly to BIG STORY for general news
+    return bestScore >= 2 ? bestCat : 'BIG STORY';
   }
 
   function resolveCategoryPalette(categoryInput = '', seedText = '', opts = {}) {

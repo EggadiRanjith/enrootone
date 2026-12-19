@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 75,
+  "lastSheetRow": 77,
   "seen": {
     "s_6aa12433": 1797472027118,
     "s_2ed0fef6": 1797493737470,
@@ -45,9 +45,33 @@
     "s_52473998": 1797691647201,
     "s_f2451e37": 1797698840143,
     "s_67a7740": 1797700734782,
-    "s_13757a74": 1797706025636
+    "s_13757a74": 1797706025636,
+    "s_d07736ae": 1797713261812
   },
   "published": [
+    {
+      "id": "s_d07736ae",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "New Plastic ₹10 Note? RBI Calls Viral Video Fake, Says No Polymer Notes Issued",
+      "link": "https://www.livemint.com/news/india/rbi-warns-against-fake-10-plastic-note-video-has-india-really-issued-new-polymer-currency-11797689531741.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image_scraped",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image REJECTED (Letterboxed screenshot or ticker-bordered capture): https://lh3.googleusercontent.com/d/1z0B97TMnaPp8KH7D0ux1aoPgMiUkvMcx",
+        "Own article scrape OK: https://www.livemint.com/lm-img/img/2026/12/19/600x338/rbi_fake_notes_17 (1200x676)"
+      ],
+      "facebookId": "1298533613339134_122142971733455582",
+      "instagramId": "17957779848313243",
+      "instagramCommentId": "18076170641685240",
+      "facebookCommentId": "122142971733455582_30172684408991752",
+      "at": 1797713261812
+    },
     {
       "id": "s_13757a74",
       "channelId": "india",

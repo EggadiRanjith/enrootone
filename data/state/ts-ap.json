@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 176,
+  "lastSheetRow": 177,
   "seen": {
-    "s_eb7d39af": 1797445529658,
     "s_b64492f6": 1797472001151,
     "s_16804a35": 1797482808130,
     "s_97bc15c5": 1797493708337,
@@ -55,9 +54,32 @@
     "s_f2fc4bb6": 1797684409857,
     "s_b0ed257d": 1797691618055,
     "s_5faeb8a7": 1797698812495,
-    "s_a6e74f9a": 1797700706591
+    "s_a6e74f9a": 1797700706591,
+    "s_b20fb513": 1797713232216
   },
   "published": [
+    {
+      "id": "s_b20fb513",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ ఆటో డ్రైవర్లకు సొంతిళ్లు! రూ.211 కోట్లతో 2,000 ఫ్లాట్లు, వచ్చే వారం దరఖాస్తు",
+      "link": "https://tv9telugu.com/telangana/hyderabad-auto-drivers-indiramma-housing-check-details-as-registrations-open-next-week-1983833.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1zfo9UwfLD5sFvMZMIb0r9r4j2b0cdG1t (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127458679489140",
+      "instagramId": "17969933088253161",
+      "instagramCommentId": "18210495856378143",
+      "facebookCommentId": "122127458679489140_1835446977671443",
+      "at": 1797713232216
+    },
     {
       "id": "s_a6e74f9a",
       "channelId": "ts-ap",
@@ -802,28 +824,6 @@
       "instagramCommentId": "17915881053309541",
       "facebookCommentId": "122126834757489140_2005489430426475",
       "at": 1797472001151
-    },
-    {
-      "id": "s_eb7d39af",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "డిసెంబర్ 21 నుంచి తెలంగాణ అసెంబ్లీ, మండలి సమావేశాలు: గవర్నర్ అధికారిక నోటిఫికేషన్!",
-      "link": "https://tv9telugu.com/telangana/telangana-assembly-sessions-to-begin-on-december-21-2026-legislative-council-also-to-meet-1981930.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1u4_H9-q5mWYMY62amy3U2yX6HXFcFmx9 (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122126786409489140",
-      "instagramId": "18235684741331773",
-      "instagramCommentId": "17933552856180915",
-      "facebookCommentId": "122126786409489140_1216629410700709",
-      "at": 1797445529658
     }
   ],
   "failed": [

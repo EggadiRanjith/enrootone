@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 63,
+  "lastSheetRow": 65,
   "seen": {
     "s_c451806d": 1797403778224,
     "s_cfe64d0c": 1797407206704,
@@ -42,9 +42,30 @@
     "s_84695e6c": 1797641227183,
     "s_8b40ad64": 1797648411969,
     "s_b819bdfc": 1797655631870,
-    "s_d6d13421": 1797659072162
+    "s_d6d13421": 1797659072162,
+    "s_ca995bb": 1797662794866
   },
   "published": [
+    {
+      "id": "s_ca995bb",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "₹7 Platform Fee on ₹112 Order: Court Orders Flipkart to Pay Customer ₹30,007",
+      "link": "https://www.livemint.com/news/india/man-buys-rs-112-flower-pots-on-flipkart-website-charges-platform-fee-court-orders-rs-7-refund-rs-30-000-payout-11797615180583.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1qYX5QEUmih54FgNfNs4rN_mPysgbToVE (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142841935455582",
+      "instagramId": "18104883626093078",
+      "at": 1797662794866
+    },
     {
       "id": "s_d6d13421",
       "channelId": "india",

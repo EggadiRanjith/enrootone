@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 59,
+  "lastSheetRow": 61,
   "seen": {
-    "s_20f87a9c": 1797385627230,
     "s_d6d13421": 1797396462123,
     "s_c451806d": 1797403778224,
     "s_cfe64d0c": 1797407206704,
@@ -41,9 +40,32 @@
     "s_36efca9": 1797626833906,
     "s_92b6b160": 1797634040968,
     "s_2d06e99b": 1797638049410,
-    "s_84695e6c": 1797641227183
+    "s_84695e6c": 1797641227183,
+    "s_8b40ad64": 1797648411969
   },
   "published": [
+    {
+      "id": "s_8b40ad64",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Centre to Summon Meta Over WhatsApp Banning Rival AI Agents After Muse Launch",
+      "link": "https://timesofindia.indiatimes.com/technology/tech-news/government-to-call-meta-over-whatsapp-banning-rival-ai-agents-it-minister-ashwini-vaishnaw/articleshow/136851321.cms",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Times of India",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1uTtUmilm6buziYXrjrvaH-AeF7y7Eoja (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142794691455582",
+      "instagramId": "18122124020018357",
+      "instagramCommentId": "18506753854108610",
+      "facebookCommentId": "122142794691455582_1235220489169063",
+      "at": 1797648411969
+    },
     {
       "id": "s_84695e6c",
       "channelId": "india",
@@ -807,28 +829,6 @@
       "instagramCommentId": "18159345226532851",
       "facebookCommentId": "122141355099455582_1887384259248797",
       "at": 1797396462123
-    },
-    {
-      "id": "s_20f87a9c",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "UIDAI Orders Post-Quantum Security Upgrade for Aadhaar by Jan 15; No User Action Needed",
-      "link": "https://www.livemint.com/money/uidai-moves-to-shield-aadhaar-authentication-from-future-quantum-cyberattacks-sets-jan-15-deadline-what-did-it-say-11797330160868.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1iqsa0fhcFskYbtyzzDFk9q0wqmiRYRqG (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122141332389455582",
-      "instagramId": "17962651947276029",
-      "instagramCommentId": "18112476335643801",
-      "facebookCommentId": "122141332389455582_1974209503956750",
-      "at": 1797385627230
     }
   ],
   "failed": [],

@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 169,
+  "lastSheetRow": 170,
   "seen": {
-    "s_97c98779": 1797385602490,
     "s_8f1f4532": 1797396430495,
     "s_d7f880cd": 1797403744485,
     "s_ff893f85": 1797407173420,
@@ -49,7 +48,11 @@
     "s_11a03f03": 1797626810557,
     "s_d599d647": 1797634016235,
     "s_67092422": 1797638022342,
-    "s_e35ebd5b": 1797641200706
+    "s_e35ebd5b": 1797641200706,
+    "s_9ae2b060": 1797648380777,
+    "s_8733f0d9": 1797648383068,
+    "s_188fd118": 1797648385125,
+    "s_d39adbd5": 1797648386923
   },
   "published": [
     {
@@ -752,28 +755,6 @@
       "instagramCommentId": "18111545575968764",
       "facebookCommentId": "122126646147489140_1201618025584522",
       "at": 1797396430495
-    },
-    {
-      "id": "s_97c98779",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "రేషన్ కార్డులో పేరు, పుట్టిన తేదీ తప్పా? ఏపీ, తెలంగాణలో ఇలా ఈజీగా మార్చుకోండి!",
-      "link": "https://tv9telugu.com/business/ration-card-corrections-in-telangana-and-andhra-pradesh-how-to-apply-1981193.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1PhAN0tcuDOf1c8R_aYiImh1cehwSXmTa (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122126627655489140",
-      "instagramId": "18150658540595597",
-      "instagramCommentId": "18217371424370462",
-      "facebookCommentId": "122126627655489140_1527101812649086",
-      "at": 1797385602490
     }
   ],
   "failed": [

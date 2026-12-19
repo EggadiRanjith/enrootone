@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 170,
   "seen": {
-    "s_ff893f85": 1797386275066,
     "s_22f5edc7": 1797397136314,
     "s_cff517b3": 1797520685826,
     "s_e6333e59": 1797535685916,
@@ -20,9 +19,33 @@
     "s_9ae2b060": 1797621692286,
     "s_188fd118": 1797634094553,
     "s_8733f0d9": 1797638378372,
-    "s_d39adbd5": 1797641296547
+    "s_d39adbd5": 1797641296547,
+    "s_692954c3": 1797655755490
   },
   "published": [
+    {
+      "id": "s_692954c3",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "శబరిమలలో పోటెత్తిన అయ్యప్ప భక్తులు! 10 గంటలకు పైగా దర్శనం, స్పాట్ బుకింగ్‌పై ఆంక్షలు",
+      "link": "sheet://row-166",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (7893 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797579779/enrootone/"
+      ],
+      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
+      "facebookId": "4729336993991109",
+      "instagramId": "18137636077814317",
+      "instagramCommentId": "17963967051012298",
+      "facebookCommentId": "4729336993991109_3474870866057547",
+      "at": 1797655755490
+    },
     {
       "id": "s_d39adbd5",
       "channelId": "ts-ap",
@@ -466,31 +489,18 @@
       "instagramCommentId": "18109295999545178",
       "facebookCommentId": "1183679004177768_1081878181600440",
       "at": 1797397136314
-    },
-    {
-      "id": "s_ff893f85",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "గోవా ఎయిర్‌పోర్టులో మెరుపు వేగంతో స్పందించిన సీఐఎస్ఎఫ్ జవాన్: ప్రయాణికుడి ప్రాణం సేఫ్!",
-      "link": "sheet://row-125",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (1912 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797313332/enrootone/"
-      ],
-      "youtubeId": "6Y0TjtsEjhY",
-      "youtubeUrl": "https://youtube.com/shorts/6Y0TjtsEjhY",
-      "facebookId": "2083766498999906",
-      "instagramId": "18121460981040979",
-      "at": 1797386275066
     }
   ],
   "failed": [
+    {
+      "id": "s_692954c3",
+      "title": "శబరిమలలో పోటెత్తిన అయ్యప్ప భక్తులు! 10 గంటలకు పైగా దర్శనం, స్పాట్ బుకింగ్‌పై ఆంక్షలు",
+      "errors": [
+        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
+      ],
+      "partialSuccess": true,
+      "at": 1797655755490
+    },
     {
       "id": "s_d39adbd5",
       "title": "అరుణాచలంలో నయనతార–విఘ్నేశ్ శివన్ ప్రత్యేక పూజలు! ఆలయంలో ఫ్యాన్స్ సందడి వైరల్",

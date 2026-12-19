@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 62,
+  "lastSheetRow": 64,
   "seen": {
     "s_fc7dbc36": 1797520818023,
     "s_28f0eb7a": 1797534677004,
@@ -18,9 +18,32 @@
     "s_763a1415": 1797621870302,
     "s_4a96ee6a": 1797634192688,
     "s_c6d5a9ef": 1797638598468,
-    "s_b0da78f4": 1797648757376
+    "s_b0da78f4": 1797648757376,
+    "s_d8250151": 1797656002191
   },
   "published": [
+    {
+      "id": "s_d8250151",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "41,424 UP Home Guard Jobs in One Go: Rajnath Singh Praises CM Yogi",
+      "link": "sheet://row-64",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (56456 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797533042/enrootone/"
+      ],
+      "facebookId": "1965483031524427",
+      "instagramId": "18137059963827064",
+      "instagramCommentId": "18341587027263179",
+      "facebookCommentId": "1965483031524427_1219998610707259",
+      "at": 1797656002191
+    },
     {
       "id": "s_b0da78f4",
       "channelId": "india",

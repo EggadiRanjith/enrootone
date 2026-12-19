@@ -42,9 +42,32 @@
     "s_b819bdfc": 1797655631870,
     "s_d6d13421": 1797659072162,
     "s_ca995bb": 1797662794866,
-    "s_949716aa": 1797670065700
+    "s_949716aa": 1797670065700,
+    "s_c451806d": 1797677235809
   },
   "published": [
+    {
+      "id": "s_c451806d",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Gujarat Clears ₹37,572-Crore, 410-Km Namo Shakti Expressway Route Across 9 Districts",
+      "link": "https://timesofindia.indiatimes.com/city/ahmedabad/gujarat-govt-clears-deesa-to-pipavav-expressway-route/articleshow/136769537.cms",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Times of India",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1ZTHIyEajtt4c8wMVnqQ_RmeNSH7mU0Lc (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142878577455582",
+      "instagramId": "18103535006654483",
+      "instagramCommentId": "18652671556055521",
+      "facebookCommentId": "122142878577455582_1519278300153599",
+      "at": 1797677235809
+    },
     {
       "id": "s_949716aa",
       "channelId": "india",

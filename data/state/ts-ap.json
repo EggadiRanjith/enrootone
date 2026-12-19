@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 170,
+  "lastSheetRow": 171,
   "seen": {
     "s_dbb5e3c2": 1797418016204,
     "s_f2a85bd2": 1797428815708,
@@ -52,9 +52,32 @@
     "s_8df677a7": 1797659044969,
     "s_4417d0fd": 1797662770224,
     "s_692954c3": 1797662772812,
-    "s_337056d6": 1797670036641
+    "s_337056d6": 1797670036641,
+    "s_a02d9492": 1797677209175
   },
   "published": [
+    {
+      "id": "s_a02d9492",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "సామాన్యులకు బిగ్ రిలీఫ్! కిలో టమాటా రూ.13–25, ఉల్లి రూ.35కు దిగొచ్చిన కూరగాయల ధరలు",
+      "link": "https://tv9telugu.com/andhra-pradesh/vegetable-prices-fall-in-hyderabad-and-vijayawada-check-city-wise-rates-1983686.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1zkiIGnwEQhm1_6Y3YC7FBvpbCEZf0evz (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127362541489140",
+      "instagramId": "18138354394681924",
+      "instagramCommentId": "18225867916351727",
+      "facebookCommentId": "122127362541489140_2052270958772540",
+      "at": 1797677209175
+    },
     {
       "id": "s_337056d6",
       "channelId": "ts-ap",

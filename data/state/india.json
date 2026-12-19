@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 61,
+  "lastSheetRow": 63,
   "seen": {
     "s_d6d13421": 1797396462123,
     "s_c451806d": 1797403778224,
@@ -41,9 +41,32 @@
     "s_92b6b160": 1797634040968,
     "s_2d06e99b": 1797638049410,
     "s_84695e6c": 1797641227183,
-    "s_8b40ad64": 1797648411969
+    "s_8b40ad64": 1797648411969,
+    "s_b819bdfc": 1797655631870
   },
   "published": [
+    {
+      "id": "s_b819bdfc",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "India and US Navies Sign Landmark Submarine Rescue Pact in Washington",
+      "link": "https://indianexpress.com/article/india/india-us-navies-sign-pact-for-submarine-rescue-assistance-11012135/",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Indian Express",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1R1xNxmMv8qMP42nG0tGdYwaSVSVkKDD_ (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142808737455582",
+      "instagramId": "18443551612196372",
+      "facebookCommentId": "122142808737455582_2377553456333844",
+      "instagramCommentId": "18138155251856583",
+      "at": 1797655631870
+    },
     {
       "id": "s_8b40ad64",
       "channelId": "india",

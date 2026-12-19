@@ -52,9 +52,32 @@
     "s_9ae2b060": 1797648380777,
     "s_8733f0d9": 1797648383068,
     "s_188fd118": 1797648385125,
-    "s_d39adbd5": 1797648386923
+    "s_d39adbd5": 1797648386923,
+    "s_30e48821": 1797655610111
   },
   "published": [
+    {
+      "id": "s_30e48821",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణ విద్యార్థులకు గుడ్ న్యూస్! 2027–28 నుంచి జిల్లాకో యంగ్ ఇండియా సమీకృత గురుకులం",
+      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126231102",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/17q3IqbwYKtrbx1_p6RScUp50fza0gyhb (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127298545489140",
+      "instagramId": "18345111421260463",
+      "instagramCommentId": "17972250771213834",
+      "facebookCommentId": "122127298545489140_1490185646561292",
+      "at": 1797655610111
+    },
     {
       "id": "s_e35ebd5b",
       "channelId": "ts-ap",

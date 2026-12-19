@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 177,
+  "lastSheetRow": 178,
   "seen": {
     "s_b64492f6": 1797472001151,
     "s_16804a35": 1797482808130,
@@ -55,9 +55,32 @@
     "s_b0ed257d": 1797691618055,
     "s_5faeb8a7": 1797698812495,
     "s_a6e74f9a": 1797700706591,
-    "s_b20fb513": 1797713232216
+    "s_b20fb513": 1797713232216,
+    "s_46153d9e": 1797716489219
   },
   "published": [
+    {
+      "id": "s_46153d9e",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ రేషన్ కార్డుదారులకు సంక్రాంతి కానుక! జనవరి 1 నుంచి రూ.250కే 3 నిత్యావసర సరుకులు",
+      "link": "https://tv9telugu.com/andhra-pradesh/ap-ration-card-holders-three-essential-commodities-for-rs-250-from-january-2027-1983702.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1yi1Os_QB2r_o4dcb9SqpZvNcJ1BP2gWm (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127463623489140",
+      "instagramId": "18024132401993060",
+      "instagramCommentId": "18144261262729209",
+      "facebookCommentId": "122127463623489140_1892431275543977",
+      "at": 1797716489220
+    },
     {
       "id": "s_b20fb513",
       "channelId": "ts-ap",

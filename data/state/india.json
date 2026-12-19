@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 77,
+  "lastSheetRow": 79,
   "seen": {
     "s_6aa12433": 1797472027118,
     "s_2ed0fef6": 1797493737470,
@@ -46,9 +46,30 @@
     "s_f2451e37": 1797698840143,
     "s_67a7740": 1797700734782,
     "s_13757a74": 1797706025636,
-    "s_d07736ae": 1797713261812
+    "s_d07736ae": 1797713261812,
+    "s_82bd97fa": 1797716515930
   },
   "published": [
+    {
+      "id": "s_82bd97fa",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Maharashtra Loan Recovery Law: ₹15 Lakh Fine, Up to 10 Years Jail for Harassment",
+      "link": "https://www.livemint.com/news/india/loan-recovery-harassment-may-cost-lenders-15-lakh-and-10-years-in-jail-under-maharashtras-new-law-11797688183774.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1KQvgK52pp7wASdDCc553FmrWoR_4gS7F (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142976719455582",
+      "instagramId": "18023261969952166",
+      "at": 1797716515930
+    },
     {
       "id": "s_d07736ae",
       "channelId": "india",

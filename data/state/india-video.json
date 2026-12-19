@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 76,
+  "lastSheetRow": 78,
   "seen": {
     "s_fc7dbc36": 1797520818023,
     "s_28f0eb7a": 1797534677004,
@@ -25,9 +25,32 @@
     "s_7c65cf9": 1797677406969,
     "s_507a70e9": 1797684547634,
     "s_d91f4274": 1797691812879,
-    "s_7e26eb05": 1797698982808
+    "s_7e26eb05": 1797698982808,
+    "s_390ce410": 1797706078999
   },
   "published": [
+    {
+      "id": "s_390ce410",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Superstar Rajinikanth Visits Dakshineswar Kali Temple Ahead of KIFF 2026 in Kolkata",
+      "link": "sheet://row-78",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (5822 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797579964/enrootone/"
+      ],
+      "facebookId": "1102642489462002",
+      "instagramId": "18180586765454352",
+      "facebookCommentId": "1102642489462002_2029305748046761",
+      "instagramCommentId": "18103817246693849",
+      "at": 1797706078999
+    },
     {
       "id": "s_7e26eb05",
       "channelId": "india",

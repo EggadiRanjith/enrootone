@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 74,
+  "lastSheetRow": 76,
   "seen": {
     "s_fc7dbc36": 1797520818023,
     "s_28f0eb7a": 1797534677004,
@@ -24,9 +24,32 @@
     "s_9ce18932": 1797670426969,
     "s_7c65cf9": 1797677406969,
     "s_507a70e9": 1797684547634,
-    "s_d91f4274": 1797691812879
+    "s_d91f4274": 1797691812879,
+    "s_7e26eb05": 1797698982808
   },
   "published": [
+    {
+      "id": "s_7e26eb05",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Keerthy Suresh and Krithi Shetty Light Up January 12 Vidudala Press Meet in Style",
+      "link": "sheet://row-76",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (53977 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797579840/enrootone/"
+      ],
+      "facebookId": "2188860165171858",
+      "instagramId": "18375999856243872",
+      "instagramCommentId": "17900388699684104",
+      "facebookCommentId": "2188860165171858_2240217016897888",
+      "at": 1797698982808
+    },
     {
       "id": "s_d91f4274",
       "channelId": "india",

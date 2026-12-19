@@ -43,9 +43,32 @@
     "s_c451806d": 1797677235809,
     "s_30abaea7": 1797684433697,
     "s_52473998": 1797691647201,
-    "s_f2451e37": 1797698840143
+    "s_f2451e37": 1797698840143,
+    "s_67a7740": 1797700734782
   },
   "published": [
+    {
+      "id": "s_67a7740",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "No Reels After 10 PM? NCPCR Drafts Strict Social Media Curbs for Kids Under 18",
+      "link": "https://www.businesstoday.in/technology/news/story/worried-about-your-childs-screen-time-ncpcr-proposes-age-based-social-media-curbs-parental-controls-574499-2026-12-19",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Business Today",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1dcmPT9T-A-f51HHlSteA9T6_nO18lcR7 (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142950043455582",
+      "instagramId": "18409576153164378",
+      "instagramCommentId": "18140898560503711",
+      "facebookCommentId": "122142950043455582_1921848752164733",
+      "at": 1797700734782
+    },
     {
       "id": "s_f2451e37",
       "channelId": "india",

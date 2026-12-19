@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 172,
+  "lastSheetRow": 174,
   "seen": {
-    "s_f2a85bd2": 1797428815708,
     "s_cb5fa565": 1797436010280,
     "s_eb7d39af": 1797445529658,
     "s_b64492f6": 1797472001151,
@@ -54,9 +53,32 @@
     "s_337056d6": 1797670036641,
     "s_a02d9492": 1797677209175,
     "s_1455ad16": 1797684407643,
-    "s_f2fc4bb6": 1797684409857
+    "s_f2fc4bb6": 1797684409857,
+    "s_b0ed257d": 1797691618055
   },
   "published": [
+    {
+      "id": "s_b0ed257d",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "ఏపీ ప్రభుత్వ స్కూళ్లలో ‘ఆహ్లాద్’! 13–18 ఏళ్ల విద్యార్థుల మానసిక ఆరోగ్యానికి పరీక్ష",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/the-government-has-also-focused-on-the-mental-health-of-students-in-government-schools/1799/126230806",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1zKYaOTSoitCUZkc4GON5nLm9iYMrTk4G (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127404991489140",
+      "instagramId": "17948276220383877",
+      "instagramCommentId": "18123588053069744",
+      "facebookCommentId": "122127404991489140_1512772714276798",
+      "at": 1797691618055
+    },
     {
       "id": "s_b342b74d",
       "channelId": "ts-ap",
@@ -779,28 +801,6 @@
       "instagramCommentId": "18035751182880443",
       "facebookCommentId": "122126760681489140_2238428413701245",
       "at": 1797436010280
-    },
-    {
-      "id": "s_f2a85bd2",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీ ఆటో, క్యాబ్ డ్రైవర్లకు రూ.15 వేల సాయం: రేపటి నుంచే దరఖాస్తులు!",
-      "link": "https://tv9telugu.com/andhra-pradesh/ap-auto-driver-sevalo-scheme-2026-27-application-dates-and-full-schedule-1981718.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1GzmXm1gN2SVzmGUADsiHw5n3aHqFjSWp (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122126736165489140",
-      "instagramId": "17881271892678761",
-      "instagramCommentId": "17918212215489894",
-      "facebookCommentId": "122126736165489140_2137994333503086",
-      "at": 1797428815708
     }
   ],
   "failed": [

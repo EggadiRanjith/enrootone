@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 170,
   "seen": {
-    "s_8f1f4532": 1797396430495,
     "s_d7f880cd": 1797403744485,
     "s_ff893f85": 1797407173420,
     "s_f99e827c": 1797407175750,
@@ -53,9 +52,32 @@
     "s_8733f0d9": 1797648383068,
     "s_188fd118": 1797648385125,
     "s_d39adbd5": 1797648386923,
-    "s_30e48821": 1797655610111
+    "s_30e48821": 1797655610111,
+    "s_8df677a7": 1797659044969
   },
   "published": [
+    {
+      "id": "s_8df677a7",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "కర్నూలు ట్రిపుల్ ఐటీ విద్యార్థుల అద్భుతం! 18 భాషల్లో ఉచిత సేవలందించే ‘మమత’ ఏఐ డాక్టర్",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126230857",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1YZxm_1j9-JZRgJmt_J4_unbli9-VdaEy (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127302745489140",
+      "instagramId": "18085952045730501",
+      "instagramCommentId": "18165356656503193",
+      "facebookCommentId": "122127302745489140_1715694363685349",
+      "at": 1797659044969
+    },
     {
       "id": "s_30e48821",
       "channelId": "ts-ap",
@@ -756,28 +778,6 @@
       "instagramCommentId": "18092258972307945",
       "facebookCommentId": "122126666841489140_1901241601232425",
       "at": 1797403744485
-    },
-    {
-      "id": "s_8f1f4532",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్‌కు గర్వకారణం: ఖేలో ఇండియా ముగింపు వేడుకలకు రాష్ట్రపతికి సీఎం రేవంత్ ఆహ్వానం!",
-      "link": "https://tv9telugu.com/telangana/khelo-india-youth-games-2026-telangana-cm-invites-president-murmu-as-chief-guest-for-gachibowli-event-1981269.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1yL-zmya5ZzgoUDv23SIDCJT92PuFGLJ5 (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122126646147489140",
-      "instagramId": "18001297932101033",
-      "instagramCommentId": "18111545575968764",
-      "facebookCommentId": "122126646147489140_1201618025584522",
-      "at": 1797396430495
     }
   ],
   "failed": [

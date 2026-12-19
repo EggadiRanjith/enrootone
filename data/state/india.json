@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 63,
   "seen": {
-    "s_d6d13421": 1797396462123,
     "s_c451806d": 1797403778224,
     "s_cfe64d0c": 1797407206704,
     "s_30abaea7": 1797418045107,
@@ -42,9 +41,32 @@
     "s_2d06e99b": 1797638049410,
     "s_84695e6c": 1797641227183,
     "s_8b40ad64": 1797648411969,
-    "s_b819bdfc": 1797655631870
+    "s_b819bdfc": 1797655631870,
+    "s_d6d13421": 1797659072162
   },
   "published": [
+    {
+      "id": "s_d6d13421",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Maruti Suzuki Cars to Cost Up to ₹30,000 More From Jan 2027 in 5th Hike in 8 Months",
+      "link": "https://www.livemint.com/companies/maruti-suzuki-cars-to-get-costlier-fifth-price-hike-in-8-months-select-models-to-cost-up-to-30-000-more-from-jan-2027-11797341421550.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1a0UGdOeWKDUK9w1XheimzsFODKQPyS4w (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142823737455582",
+      "instagramId": "18103236818423268",
+      "instagramCommentId": "18082708457735585",
+      "facebookCommentId": "122142823737455582_1177351471354398",
+      "at": 1797659072162
+    },
     {
       "id": "s_b819bdfc",
       "channelId": "india",
@@ -830,28 +852,6 @@
       "instagramCommentId": "18028137431713218",
       "facebookCommentId": "122141369325455582_1880018059691761",
       "at": 1797403778225
-    },
-    {
-      "id": "s_d6d13421",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Maruti Suzuki Cars to Cost Up to ₹30,000 More From Jan 2027 in 5th Hike in 8 Months",
-      "link": "https://www.livemint.com/companies/maruti-suzuki-cars-to-get-costlier-fifth-price-hike-in-8-months-select-models-to-cost-up-to-30-000-more-from-jan-2027-11797341421550.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1a0UGdOeWKDUK9w1XheimzsFODKQPyS4w (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122141355099455582",
-      "instagramId": "18145741858618619",
-      "instagramCommentId": "18159345226532851",
-      "facebookCommentId": "122141355099455582_1887384259248797",
-      "at": 1797396462123
     }
   ],
   "failed": [],

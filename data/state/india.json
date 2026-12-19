@@ -40,9 +40,32 @@
     "s_5c4ed808": 1797621360733,
     "s_36efca9": 1797626833906,
     "s_92b6b160": 1797634040968,
-    "s_2d06e99b": 1797638049410
+    "s_2d06e99b": 1797638049410,
+    "s_84695e6c": 1797641227183
   },
   "published": [
+    {
+      "id": "s_84695e6c",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "5 More Vande Bharat Sleeper Trains Coming in 2027 as Occupancy Hits 112%",
+      "link": "https://www.livemint.com/industry/infrastructure/vande-bharat-sleeper-trains-update-five-more-trains-to-run-in-first-half-of-2027-says-report-check-key-routes-here-11797580448360.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1RlcwbQxPHgk3y9o776a7KRNgecr5W34h (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122142779511455582",
+      "instagramId": "18138240623500804",
+      "instagramCommentId": "18002031312101324",
+      "facebookCommentId": "122142779511455582_1694896988692794",
+      "at": 1797641227183
+    },
     {
       "id": "s_2d06e99b",
       "channelId": "india",

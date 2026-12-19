@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 68,
+  "lastSheetRow": 70,
   "seen": {
     "s_fc7dbc36": 1797520818023,
     "s_28f0eb7a": 1797534677004,
@@ -21,9 +21,30 @@
     "s_b0da78f4": 1797648757376,
     "s_d8250151": 1797656002191,
     "s_35bb629f": 1797659715363,
-    "s_9ce18932": 1797670426969
+    "s_9ce18932": 1797670426969,
+    "s_7c65cf9": 1797677406969
   },
   "published": [
+    {
+      "id": "s_7c65cf9",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Nayanthara and Vignesh Shivan Offer Prayers at Annamalaiyar Temple Amid Fan Rush",
+      "link": "sheet://row-70",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (10254 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797579767/enrootone/"
+      ],
+      "facebookId": "1179716394779171",
+      "instagramId": "18077335631788471",
+      "at": 1797677406969
+    },
     {
       "id": "s_9ce18932",
       "channelId": "india",

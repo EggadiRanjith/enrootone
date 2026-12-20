@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 180,
+  "lastSheetRow": 181,
   "seen": {
-    "s_37a64775": 1797504420327,
     "s_4271ed85": 1797515971603,
     "s_cbebb272": 1797518315329,
     "s_f1ecd5b0": 1797520646336,
@@ -59,9 +58,32 @@
     "s_51cecc42": 1797741998815,
     "s_f696d9ee": 1797749221743,
     "s_1f82b617": 1797756313262,
-    "s_c8da444e": 1797763596263
+    "s_c8da444e": 1797763596263,
+    "s_45328246": 1797770804981
   },
   "published": [
+    {
+      "id": "s_45328246",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "శ్రీహరికోటలో ఇస్రో భారీ ప్రాజెక్టు! రూ.3,984 కోట్లతో మూడో లాంచ్ ప్యాడ్, 2029–30 లక్ష్యం",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/estabilisth-meet-for-third-launch-pad-at-shar/1799/126231809",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/11Ub5R6C0QEn4WZ2OWdAUqubgl_x3EsJ- (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127564567489140",
+      "instagramId": "18007250879801157",
+      "instagramCommentId": "17922307353509459",
+      "facebookCommentId": "122127564567489140_1562948538998727",
+      "at": 1797770804981
+    },
     {
       "id": "s_c8da444e",
       "channelId": "ts-ap",
@@ -894,28 +916,6 @@
       "instagramCommentId": "18103747106657292",
       "facebookCommentId": "122126955993489140_1142310452136400",
       "at": 1797515971603
-    },
-    {
-      "id": "s_37a64775",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "పినపాక నుంచి జపాన్ దాకా! రూ.లక్ష ఫెలోషిప్, రూ.20 లక్షల నిధులతో తెలంగాణ యువతి రికార్డు!",
-      "link": "https://tv9telugu.com/telangana/pinapaka-girl-sirichandana-japan-research-success-story-1982393.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1yEZPBc17mwjZ9lAyra4np_zxlVoEbBgq (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122126918367489140",
-      "instagramId": "17978468454186419",
-      "instagramCommentId": "18126149912588654",
-      "facebookCommentId": "122126918367489140_1637719017562558",
-      "at": 1797504420327
     }
   ],
   "failed": [

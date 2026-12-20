@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 82,
   "seen": {
-    "s_ea0b7a5d": 1797504689461,
     "s_3adc4e50": 1797516005098,
     "s_59786771": 1797518347826,
     "s_eef5b802": 1797520677899,
@@ -53,9 +52,32 @@
     "s_33a6ba9d": 1797742024325,
     "s_193276c8": 1797749247177,
     "s_20f87a9c": 1797756402989,
-    "s_38240670": 1797763619534
+    "s_38240670": 1797763619534,
+    "s_f200b152": 1797770827267
   },
   "published": [
+    {
+      "id": "s_f200b152",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Home Loan Rates Start at 7.40% in December 2026: 5 Lowest Lenders Compared",
+      "link": "https://www.livemint.com/money/personal-finance/home-loan-rates-december-2026-compare-36-banks-and-hfcs-offering-starting-rates-from-7-40-to-indian-homebuyers-today-11797747171710.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1pyaWrZhhl-KerSKkGZhSrXJirShvVtTO (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143097073455582",
+      "instagramId": "18101816270695914",
+      "instagramCommentId": "18059095280811523",
+      "facebookCommentId": "122143097073455582_1164936026387040",
+      "at": 1797770827267
+    },
     {
       "id": "s_38240670",
       "channelId": "india",
@@ -1078,26 +1100,6 @@
       "instagramCommentId": "18040454423668293",
       "facebookCommentId": "122142438567455582_4610735565880832",
       "at": 1797516005098
-    },
-    {
-      "id": "s_ea0b7a5d",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "NEET UG 2027 May Offer Choice Between Paper and Computer Mode; Dates Due by Jan-End",
-      "link": "https://indianexpress.com/article/education/nilekani-led-committee-likely-to-suggest-hybrid-mode-for-neet-2027-11009152/",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Indian Express",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1ZwBX-cvMtG_iFB9X1TK7dEOT3uGZmD0Z (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122141726427455582",
-      "instagramId": "18138923470664334",
-      "at": 1797504689461
     }
   ],
   "failed": [],

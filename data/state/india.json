@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 84,
+  "lastSheetRow": 85,
   "seen": {
-    "s_fc7dbc36": 1797526019738,
-    "s_a4f3575f": 1797526049450,
     "s_a2fb81a6": 1797534500596,
     "s_85b59592": 1797535163239,
     "s_deb5e845": 1797536794300,
@@ -53,9 +51,32 @@
     "s_f200b152": 1797770827267,
     "s_9e5e5618": 1797778043194,
     "s_cfe64d0c": 1797778316749,
-    "s_321899e": 1797785233107
+    "s_321899e": 1797785233107,
+    "s_71d8f535": 1797792437697
   },
   "published": [
+    {
+      "id": "s_71d8f535",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "India U-19 Women Win Asia Cup by 65 Runs, Refuse Trophy From Mohsin Naqvi",
+      "link": "https://sports.ndtv.com/cricket/indian-womens-u-19-cricket-team-refuses-to-accept-asia-cup-trophy-from-mohsin-naqvi-12490766",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 2,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: NDTV Sports",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1JJMTGwWoxgvJ2-51JHn5EitbBf6vnYVf (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143149663455582",
+      "instagramId": "17973445386194453",
+      "facebookCommentId": "122143149663455582_2267080464156251",
+      "instagramCommentId": "18474960490187439",
+      "at": 1797792437697
+    },
     {
       "id": "s_321899e",
       "channelId": "india",
@@ -1078,28 +1099,6 @@
       "instagramCommentId": "18194061052419947",
       "facebookCommentId": "122142481137455582_1194908936393849",
       "at": 1797534500596
-    },
-    {
-      "id": "s_a4f3575f",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "FSSAI Orders Recall of India Gate Basmati Rice Batch Over Fungicide; Check Your Pack",
-      "link": "https://timesofindia.indiatimes.com/india/fssai-orders-recall-of-india-gate-basmati-rice-batch-after-fungicide-found-in-sample/articleshow/136722860.cms",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Times of India",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1EX_gpBowKVmfSPdo7_pl0ZOQryQ1MkSo (1152x864)"
-      ],
-      "facebookId": "1298533613339134_122142462711455582",
-      "instagramId": "18128639242916858",
-      "instagramCommentId": "17944007286417490",
-      "facebookCommentId": "122142462711455582_2318648982250168",
-      "at": 1797526049450
     }
   ],
   "failed": [],

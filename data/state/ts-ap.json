@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 182,
+  "lastSheetRow": 183,
   "seen": {
-    "s_eeb3b7b": 1797526011034,
     "s_cff517b3": 1797534474728,
     "s_e2267d7f": 1797535120757,
     "s_281ffdd": 1797536758839,
@@ -58,9 +57,32 @@
     "s_c8da444e": 1797763596263,
     "s_45328246": 1797770804981,
     "s_71a2505": 1797778017861,
-    "s_a3b8b469": 1797785206642
+    "s_a3b8b469": 1797785206642,
+    "s_cb42f883": 1797792408702
   },
   "published": [
+    {
+      "id": "s_cb42f883",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "ఏపీ వైద్యారోగ్యంలో 6 మిషన్లు! 60 నిమిషాల్లో గుండెపోటు వైద్యం, గుంటూరులో mRNA ట్రయల్స్",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126231573",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1wOl00yzoECnsYChj-qeoUU4uLE8iFr4e (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127615921489140",
+      "instagramId": "18240270088325897",
+      "instagramCommentId": "18136344187697816",
+      "facebookCommentId": "122127615921489140_1565120345440627",
+      "at": 1797792408702
+    },
     {
       "id": "s_a3b8b469",
       "channelId": "ts-ap",
@@ -871,28 +893,6 @@
       "instagramCommentId": "18069285446716574",
       "facebookCommentId": "122127006957489140_1481618000783891",
       "at": 1797533235045
-    },
-    {
-      "id": "s_eeb3b7b",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "సిరిసిల్లకు త్వరలో రైలు కూత! జనవరిలో ట్రయల్ రన్, మార్చి నుంచే ప్యాసింజర్ రైలు!",
-      "link": "https://tv9telugu.com/photo-gallery/siddipet-sircilla-railway-line-trial-run-january-2027-1982425.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1rtVzQE3XRL13vM1O-M4yXX9QCeTJd2wz (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122126986317489140",
-      "instagramId": "17909720718670928",
-      "instagramCommentId": "17922474477495028",
-      "facebookCommentId": "122126986317489140_984680991188390",
-      "at": 1797526011034
     }
   ],
   "failed": [

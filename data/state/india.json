@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 86,
+  "lastSheetRow": 87,
   "seen": {
-    "s_10e7be48": 1797540482066,
     "s_e06a095b": 1797547639969,
     "s_d97afe4a": 1797551635439,
     "s_397a0fd6": 1797554790825,
@@ -51,9 +50,32 @@
     "s_321899e": 1797785233107,
     "s_71d8f535": 1797792437697,
     "s_fc59f5d5": 1797797928617,
-    "s_2ed0fef6": 1797799629684
+    "s_2ed0fef6": 1797799629684,
+    "s_723a8fe0": 1797806793759
   },
   "published": [
+    {
+      "id": "s_723a8fe0",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "RBI to Inject ₹1 Lakh Crore Into Banks on Dec 21 Amid ₹3.06L Cr Deficit",
+      "link": "https://www.livemint.com/money/rbi-vrr-auction-rbi-to-inject-1-lakh-crore-into-banking-system-on-december-21-to-ease-cash-shortage-11797778196676.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/16K5dNwMb-LZJbvWB5ccpSEfRbMSsAyKs (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143174611455582",
+      "instagramId": "18141872638570690",
+      "instagramCommentId": "18141342961660279",
+      "facebookCommentId": "122143174611455582_2998818800505151",
+      "at": 1797806793759
+    },
     {
       "id": "s_2ed0fef6",
       "channelId": "india",
@@ -1054,28 +1076,6 @@
       "instagramCommentId": "18100334177253541",
       "facebookCommentId": "122142505803455582_1159408330128756",
       "at": 1797547639969
-    },
-    {
-      "id": "s_10e7be48",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Rajasthan Becomes 5th State to Pass UCC Bill: Key Marriage & Live-In Rules Explained",
-      "link": "https://www.financialexpress.com/india-news/rajasthan-passes-ucc-bill-what-changes-for-marriages-divorces-and-live-in-couples/4409474/",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Financial Express",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1sr2vQhJcO6iYJ0QC53HM-yT9nkF6DMl2 (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142493443455582",
-      "instagramId": "18448250461179583",
-      "instagramCommentId": "18086229833411019",
-      "facebookCommentId": "122142493443455582_1193571449702822",
-      "at": 1797540482066
     }
   ],
   "failed": [],

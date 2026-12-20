@@ -1,8 +1,6 @@
 {
   "lastSheetRow": 181,
   "seen": {
-    "s_4271ed85": 1797515971603,
-    "s_cbebb272": 1797518315329,
     "s_f1ecd5b0": 1797520646336,
     "s_eeb3b7b": 1797526011034,
     "s_cff517b3": 1797534474728,
@@ -59,9 +57,32 @@
     "s_f696d9ee": 1797749221743,
     "s_1f82b617": 1797756313262,
     "s_c8da444e": 1797763596263,
-    "s_45328246": 1797770804981
+    "s_45328246": 1797770804981,
+    "s_71a2505": 1797778017861
   },
   "published": [
+    {
+      "id": "s_71a2505",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలుగు రాష్ట్రాల్లో బొగ్గు కొరత! 68 థర్మల్ ప్లాంట్లలో నిల్వలు డౌన్, 50 రేకులు కావాలి",
+      "link": "https://tv9telugu.com/telangana/power-crisis-looms-severe-coal-rake-shortage-hits-telangana-and-ap-thermal-plants-1984331.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/18cRo9WpqYx2WVuPmEDjXEnkbySddR1P4 (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127583101489140",
+      "instagramId": "18150585529597418",
+      "instagramCommentId": "18706026397025850",
+      "facebookCommentId": "122127583101489140_2346401632877927",
+      "at": 1797778017861
+    },
     {
       "id": "s_45328246",
       "channelId": "ts-ap",
@@ -872,50 +893,6 @@
       "instagramCommentId": "18410712691200172",
       "facebookCommentId": "122126970957489140_1735403254965416",
       "at": 1797520646336
-    },
-    {
-      "id": "s_cbebb272",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "సింగూరులో 1.3 టీఎంసీలే నీరు! అందోల్-జోగిపేటలో రోజు విడిచి రోజు తాగునీటి సరఫరా!",
-      "link": "https://tv9telugu.com/telangana/singur-reservoir-water-shortage-andol-jogipet-alternate-day-water-supply-1982669.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1iliOx8Y3hVjmVGrP_8_xJHXNjehbS0NM (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122126965893489140",
-      "instagramId": "17966569329000007",
-      "instagramCommentId": "18113958947343773",
-      "facebookCommentId": "122126965893489140_1500775735328181",
-      "at": 1797518315329
-    },
-    {
-      "id": "s_4271ed85",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీ యువతకు ఒలింపిక్ గోల్డ్ ఛాన్స్! 5–18 ఏళ్ల వారికి 31 క్రీడల్లో ‘ఖోజ్’ పథకం!",
-      "link": "https://telugu.abplive.com/andhra-pradesh/khoj-scheme-andhra-pradesh-mandipalli-ramprasad-reddy-chandrababu-naidu-sports-265926",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: ABP Desam",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1HJNVnlc7OKXltM8CkCRVxn55_yGwISDi (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122126955993489140",
-      "instagramId": "18246652063317618",
-      "instagramCommentId": "18103747106657292",
-      "facebookCommentId": "122126955993489140_1142310452136400",
-      "at": 1797515971603
     }
   ],
   "failed": [

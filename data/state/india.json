@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 82,
   "seen": {
-    "s_6aa12433": 1797472027118,
     "s_2ed0fef6": 1797493737470,
     "s_ea0b7a5d": 1797504689461,
     "s_3adc4e50": 1797516005098,
@@ -50,9 +49,32 @@
     "s_82bd97fa": 1797716515930,
     "s_22d0b2c7": 1797720396173,
     "s_79fed4a0": 1797727652910,
-    "s_4e21db1e": 1797730001694
+    "s_4e21db1e": 1797730001694,
+    "s_6aa12433": 1797734799409
   },
   "published": [
+    {
+      "id": "s_6aa12433",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Eastern Railway Opens 3,304 Apprentice Vacancies With No Written Exam; Apply From Dec 22",
+      "link": "https://www.hindustantimes.com/education/employment-news/eastern-railway-apprentice-recruitment-2026-apply-for-3304-posts-at-rrcer-org-details-here-101797407447395.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Hindustan Times",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1Ed9B7j7ulI02xCbC6k-iGpn_J-wszp3_ (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143011135455582",
+      "instagramId": "18108332963550504",
+      "instagramCommentId": "18102429089479758",
+      "facebookCommentId": "122143011135455582_1781480272955244",
+      "at": 1797734799409
+    },
     {
       "id": "s_4e21db1e",
       "channelId": "india",
@@ -1007,28 +1029,6 @@
       "instagramCommentId": "18196650343404828",
       "facebookCommentId": "122141620155455582_2061202241914751",
       "at": 1797493737470
-    },
-    {
-      "id": "s_6aa12433",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Eastern Railway Opens 3,304 Apprentice Vacancies With No Written Exam; Apply From Dec 22",
-      "link": "https://www.hindustantimes.com/education/employment-news/eastern-railway-apprentice-recruitment-2026-apply-for-3304-posts-at-rrcer-org-details-here-101797407447395.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Hindustan Times",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1Ed9B7j7ulI02xCbC6k-iGpn_J-wszp3_ (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122141541951455582",
-      "instagramId": "18111132476573306",
-      "instagramCommentId": "18136510312834443",
-      "facebookCommentId": "122141541951455582_1182058610957969",
-      "at": 1797472027118
     }
   ],
   "failed": [],

@@ -1,9 +1,6 @@
 {
-  "lastSheetRow": 85,
+  "lastSheetRow": 86,
   "seen": {
-    "s_a2fb81a6": 1797534500596,
-    "s_85b59592": 1797535163239,
-    "s_deb5e845": 1797536794300,
     "s_10e7be48": 1797540482066,
     "s_e06a095b": 1797547639969,
     "s_d97afe4a": 1797551635439,
@@ -52,9 +49,32 @@
     "s_9e5e5618": 1797778043194,
     "s_cfe64d0c": 1797778316749,
     "s_321899e": 1797785233107,
-    "s_71d8f535": 1797792437697
+    "s_71d8f535": 1797792437697,
+    "s_fc59f5d5": 1797797928617
   },
   "published": [
+    {
+      "id": "s_fc59f5d5",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Parliament Winter Session Begins Dec 21: 3 GST Bills, Bank Reforms Listed",
+      "link": "https://m.economictimes.com/news/politics-and-nation/parliaments-winter-session-begins-tomorrow-gst-overhaul-corporate-law-changes-on-agenda-what-to-expect/articleshow/136896979.cms",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Economic Times",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1xtzqgmBr8p7cCkjzm4mvZ9cNmbQFfygt (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143160139455582",
+      "instagramId": "18157725856547378",
+      "instagramCommentId": "18151921072571535",
+      "facebookCommentId": "122143160139455582_1660402695886794",
+      "at": 1797797928617
+    },
     {
       "id": "s_71d8f535",
       "channelId": "india",
@@ -1033,72 +1053,6 @@
       "instagramCommentId": "18086229833411019",
       "facebookCommentId": "122142493443455582_1193571449702822",
       "at": 1797540482066
-    },
-    {
-      "id": "s_deb5e845",
-      "channelId": "india",
-      "regionHint": "andhra-pradesh",
-      "title": "Indian Navy to Commission Built-in-India Amini & DSC A22 at Visakhapatnam Today",
-      "link": "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2351051",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Press Information Bureau (PIB)",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1_kEFwzvX02JxmUz_BdPOHFMXly062eOq (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142485871455582",
-      "instagramId": "18608174725068745",
-      "instagramCommentId": "18029021255955812",
-      "facebookCommentId": "122142485871455582_4632203420429804",
-      "at": 1797536794300
-    },
-    {
-      "id": "s_85b59592",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Kotak Bank Outage Hits UPI & Apps for 16+ Hours; 48-Hour Refund Rule Explained",
-      "link": "https://timesofindia.indiatimes.com/business/india-business/kotak-bank-outage-upi-payment-failed-but-money-debited-heres-what-you-should-do/articleshow/136718710.cms",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Times of India",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1VhmdWtPTnq2SFoMQELYPBkCVWZY-SKbx (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142482499455582",
-      "instagramId": "17951250000429019",
-      "instagramCommentId": "17998179507098067",
-      "facebookCommentId": "122142482499455582_2458132791658586",
-      "at": 1797535163239
-    },
-    {
-      "id": "s_a2fb81a6",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "AIIMS Madurai OPD Starts on Pongal (Jan 15), IPD on Tamil New Year; Key 2027 Dates",
-      "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351078",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Press Information Bureau (PIB)",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1HFejcSsT2ZVeSnrfdptgXpkS0strmKdo (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142481137455582",
-      "instagramId": "17876406957643967",
-      "instagramCommentId": "18194061052419947",
-      "facebookCommentId": "122142481137455582_1194908936393849",
-      "at": 1797534500596
     }
   ],
   "failed": [],

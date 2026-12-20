@@ -1,9 +1,6 @@
 {
-  "lastSheetRow": 183,
+  "lastSheetRow": 184,
   "seen": {
-    "s_cff517b3": 1797534474728,
-    "s_e2267d7f": 1797535120757,
-    "s_281ffdd": 1797536758839,
     "s_b2ea19b9": 1797540448614,
     "s_e6333e59": 1797547602084,
     "s_37f68f47": 1797547605181,
@@ -58,9 +55,30 @@
     "s_45328246": 1797770804981,
     "s_71a2505": 1797778017861,
     "s_a3b8b469": 1797785206642,
-    "s_cb42f883": 1797792408702
+    "s_cb42f883": 1797792408702,
+    "s_56632246": 1797797902923
   },
   "published": [
+    {
+      "id": "s_56632246",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "కష్టాల్లో ఉన్న కుటుంబానికి ఊరంతా అండ! నిజామాబాద్ పల్లెలో రూ.5 లక్షల సాయంతో మానవత్వం",
+      "link": "https://tv9telugu.com/telangana/village-stands-by-fire-hit-family-donates-rs-5-lakh-in-financial-aid-1984532.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1Osl24EEVFx6vmS7FTnaCJFw39a2FNoK0 (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127624309489140",
+      "instagramId": "17899494024616976",
+      "at": 1797797902923
+    },
     {
       "id": "s_cb42f883",
       "channelId": "ts-ap",
@@ -829,70 +847,6 @@
       "instagramCommentId": "18123886459987734",
       "facebookCommentId": "122127022509489140_29834939209477007",
       "at": 1797540448614
-    },
-    {
-      "id": "s_281ffdd",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణ 10వ తరగతి విద్యార్థులకు గుడ్ న్యూస్! 2027 ఎస్ఎస్‌సీ సర్టిఫికెట్లపై కలర్ ఫొటోలు!",
-      "link": "https://tv9telugu.com/career-jobs/telangana-ssc-certificates-to-get-a-makeover-colour-photos-from-2027-1982321.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1uV79J2bZ0S7o0S0vITCSXqGciLvoUzaS (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127015237489140",
-      "instagramId": "17914026435597869",
-      "instagramCommentId": "18103469585535530",
-      "facebookCommentId": "122127015237489140_4730502243882775",
-      "at": 1797536758839
-    },
-    {
-      "id": "s_e2267d7f",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "తిరుమల భక్తులకు గుడ్ న్యూస్! అలిపిరి నడకదారిలో ఇక స్కైవేలు, కేబుల్ బ్రిడ్జిలు!",
-      "link": "https://tv9telugu.com/andhra-pradesh/tirumala-ttd-plans-skywalks-and-cable-bridges-on-footpaths-to-protect-devotees-from-wildlife-1982222.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1NTc_h02FYIWcWxwsMayosnXFMNNZrbYD (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127011859489140",
-      "instagramId": "18185828854451711",
-      "at": 1797535120757
-    },
-    {
-      "id": "s_48bd63cb",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్‌కు వాటర్ అలర్ట్! 527 అడుగులకు పడిపోయిన సాగర్.. రోజుకు 7 వేల ట్యాంకర్లు!",
-      "link": "https://tv9telugu.com/telangana/nagarjuna-sagar-water-levels-drop-to-527-feet-hyderabad-faces-drinking-water-concerns-1982760.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1jvQ5NPxe0uB8UieJd_-ZlDyj7PqbK4YV (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127006957489140",
-      "instagramId": "18107428733417720",
-      "instagramCommentId": "18069285446716574",
-      "facebookCommentId": "122127006957489140_1481618000783891",
-      "at": 1797533235045
     }
   ],
   "failed": [

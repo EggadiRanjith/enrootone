@@ -1,10 +1,6 @@
 {
-  "lastSheetRow": 185,
+  "lastSheetRow": 186,
   "seen": {
-    "s_b2ea19b9": 1797540448614,
-    "s_e6333e59": 1797547602084,
-    "s_37f68f47": 1797547605181,
-    "s_e427d20c": 1797547607687,
     "s_c144e48e": 1797551600700,
     "s_d49b3ce8": 1797554784692,
     "s_8008d2c7": 1797562010022,
@@ -57,9 +53,32 @@
     "s_a3b8b469": 1797785206642,
     "s_cb42f883": 1797792408702,
     "s_56632246": 1797797902923,
-    "s_6000bd11": 1797799604416
+    "s_6000bd11": 1797799604416,
+    "s_316c4333": 1797810638923
   },
   "published": [
+    {
+      "id": "s_316c4333",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "రూపాయికే 50 గిరిజన జంటలకు పెళ్లి! హైదరాబాద్‌లో అరుదైన ప్రపంచ రికార్డు!",
+      "link": "https://tv9telugu.com/telangana/hyderabad/50-poor-tribal-couples-get-married-for-just-one-rupee-in-a-mass-wedding-enters-wonder-book-of-records-1984113.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1HphihME70SvIFKCu2p3SI77YJNokBLm8 (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127653505489140",
+      "instagramId": "18001112091113623",
+      "facebookCommentId": "122127653505489140_1188221053587982",
+      "instagramCommentId": "17984086682918410",
+      "at": 1797810638923
+    },
     {
       "id": "s_6000bd11",
       "channelId": "ts-ap",
@@ -848,28 +867,6 @@
       "instagramCommentId": "18109641740636532",
       "facebookCommentId": "122127046581489140_1546970800667953",
       "at": 1797551600700
-    },
-    {
-      "id": "s_b2ea19b9",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "ఏపీ, తెలంగాణ ప్రజలకు వాతావరణ అలర్ట్! రాబోయే 3 రోజులు చలి, దట్టమైన పొగమంచు!",
-      "link": "https://tv9telugu.com/andhra-pradesh/imd-weather-alert-for-andhra-pradesh-and-telangana-dry-weather-and-fog-expected-for-next-3-days-1982603.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1EISucENIjyuotSzYJqCuSCnxQDsQKznB (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127022509489140",
-      "instagramId": "18040550261913023",
-      "instagramCommentId": "18123886459987734",
-      "facebookCommentId": "122127022509489140_29834939209477007",
-      "at": 1797540448614
     }
   ],
   "failed": [

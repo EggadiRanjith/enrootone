@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 180,
   "seen": {
-    "s_b64492f6": 1797472001151,
     "s_16804a35": 1797482808130,
     "s_97bc15c5": 1797493708337,
     "s_37a64775": 1797504420327,
@@ -58,9 +57,32 @@
     "s_b20fb513": 1797713232216,
     "s_46153d9e": 1797716489219,
     "s_871730d1": 1797727630741,
-    "s_42ddbf2f": 1797729976526
+    "s_42ddbf2f": 1797729976526,
+    "s_51cecc42": 1797741998815
   },
   "published": [
+    {
+      "id": "s_51cecc42",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణ రైతులకు రూ.945 కోట్ల సబ్సిడీ! సూక్ష్మసేద్యం పరిమితి ఎత్తివేత, విత్తన మేళాలు",
+      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126231679",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/12-ymH3K9onrJ23dRcquil5GqqouP18Lh (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127498297489140",
+      "instagramId": "17998219209075646",
+      "instagramCommentId": "18103569530420245",
+      "facebookCommentId": "122127498297489140_2224589534821597",
+      "at": 1797741998815
+    },
     {
       "id": "s_42ddbf2f",
       "channelId": "ts-ap",
@@ -871,28 +893,6 @@
       "instagramCommentId": "17971777575212995",
       "facebookCommentId": "122126860473489140_1703860554621788",
       "at": 1797482808130
-    },
-    {
-      "id": "s_b64492f6",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీ పోలీస్ అభ్యర్థులకు గుడ్ న్యూస్: 2 ఏళ్ల వయోపరిమితి పెంపు, డిసెంబర్ 26 వరకు ఛాన్స్!",
-      "link": "https://tv9telugu.com/andhra-pradesh/ap-police-posts-age-limit-increased-by-2-years-and-application-deadline-extended-by-10-days-1981921.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1edMgoeagzbk85uqKMz7lYQvvID-VK5tw (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122126834757489140",
-      "instagramId": "17924394708464042",
-      "instagramCommentId": "17915881053309541",
-      "facebookCommentId": "122126834757489140_2005489430426475",
-      "at": 1797472001151
     }
   ],
   "failed": [

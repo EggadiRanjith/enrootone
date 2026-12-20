@@ -50,9 +50,32 @@
     "s_22d0b2c7": 1797720396173,
     "s_79fed4a0": 1797727652910,
     "s_4e21db1e": 1797730001694,
-    "s_6aa12433": 1797734799409
+    "s_6aa12433": 1797734799409,
+    "s_33a6ba9d": 1797742024325
   },
   "published": [
+    {
+      "id": "s_33a6ba9d",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Bank of Maharashtra Hit by ₹92 Crore Cyber Fraud; 5 Safety Steps for Account Holders",
+      "link": "https://www.livemint.com/money/personal-finance/bank-of-maharashtra-cyber-fraud-bcci-maharashtra-accounts-lose-92-crore-key-lessons-for-bank-customers-explained-11797711106444.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1GAo95oKADMykUWXwi5yQdPa1QuWT41p2 (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143025505455582",
+      "instagramId": "18113080099962010",
+      "instagramCommentId": "18137254975840288",
+      "facebookCommentId": "122143025505455582_1725170662456356",
+      "at": 1797742024325
+    },
     {
       "id": "s_6aa12433",
       "channelId": "india",

@@ -51,9 +51,32 @@
     "s_79fed4a0": 1797727652910,
     "s_4e21db1e": 1797730001694,
     "s_6aa12433": 1797734799409,
-    "s_33a6ba9d": 1797742024325
+    "s_33a6ba9d": 1797742024325,
+    "s_193276c8": 1797749247177
   },
   "published": [
+    {
+      "id": "s_193276c8",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "India's Direct Tax Collections Jump 12.16% to ₹19.07 Lakh Crore; Refunds Surge 23.8%",
+      "link": "https://www.livemint.com/money/personal-finance/direct-tax-collections-in-fy27-net-receipts-climb-12-16-to-19-07-lakh-crore-while-refunds-surge-238-11797741521888.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1xQGbWfmm0DvyJs5dX86advl3wk__VHCr (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143046319455582",
+      "instagramId": "18129152453059267",
+      "instagramCommentId": "18108036503535360",
+      "facebookCommentId": "122143046319455582_4583290761999427",
+      "at": 1797749247177
+    },
     {
       "id": "s_33a6ba9d",
       "channelId": "india",

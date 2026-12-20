@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 180,
   "seen": {
-    "s_16804a35": 1797482808130,
     "s_97bc15c5": 1797493708337,
     "s_37a64775": 1797504420327,
     "s_4271ed85": 1797515971603,
@@ -58,9 +57,32 @@
     "s_46153d9e": 1797716489219,
     "s_871730d1": 1797727630741,
     "s_42ddbf2f": 1797729976526,
-    "s_51cecc42": 1797741998815
+    "s_51cecc42": 1797741998815,
+    "s_f696d9ee": 1797749221743
   },
   "published": [
+    {
+      "id": "s_f696d9ee",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "ఏపీ, తెలంగాణకు ఐఎండీ అలర్ట్! బంగాళాఖాతంలో వాయుగుండం, 5 రోజులు చలి, పొగమంచు తీవ్రత",
+      "link": "https://tv9telugu.com/andhra-pradesh/imd-weather-update-low-pressure-area-over-bay-of-bengal-forecast-for-ap-and-telangana-1984105.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1yQv5xU6sL5FxIPdTweAmj6QgDjXPAKSz (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127511995489140",
+      "instagramId": "18117438029204596",
+      "instagramCommentId": "18082859837744252",
+      "facebookCommentId": "122127511995489140_1321350546835275",
+      "at": 1797749221743
+    },
     {
       "id": "s_51cecc42",
       "channelId": "ts-ap",
@@ -871,28 +893,6 @@
       "instagramCommentId": "17970492048232417",
       "facebookCommentId": "122126889507489140_1215215787830149",
       "at": 1797493708337
-    },
-    {
-      "id": "s_16804a35",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "ఇందిరమ్మ ఇళ్ల లబ్ధిదారులకు గుడ్ న్యూస్: రూ.230కే సిమెంట్ బస్తా, నేరుగా ఇంటికే సరఫరా!",
-      "link": "https://www.10tv.in/telugu-news/telangana/telangana-government-will-supply-cement-at-lower-price-to-beneficiaries-of-indiramma-houses-scheme-through-an-app-hn-1170707.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: 10TV",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/159P6BL638FmVZnTEbPd5HgLIhN7jo74B (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122126860473489140",
-      "instagramId": "17999079012119957",
-      "instagramCommentId": "17971777575212995",
-      "facebookCommentId": "122126860473489140_1703860554621788",
-      "at": 1797482808130
     }
   ],
   "failed": [

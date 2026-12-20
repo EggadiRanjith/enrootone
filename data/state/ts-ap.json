@@ -58,9 +58,32 @@
     "s_42ddbf2f": 1797729976526,
     "s_51cecc42": 1797741998815,
     "s_f696d9ee": 1797749221743,
-    "s_1f82b617": 1797756313262
+    "s_1f82b617": 1797756313262,
+    "s_c8da444e": 1797763596263
   },
   "published": [
+    {
+      "id": "s_c8da444e",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్‌లో నెయ్యి, నూనె కల్తీ! రూ.60.72 లక్షల సరుకు సీజ్, 2 లైసెన్సులు సస్పెండ్",
+      "link": "https://tv9telugu.com/telangana/food-safety-crackdown-18303-kg-of-oil-and-ghee-products-seized-two-licenses-suspended-in-hyderabad-1984295.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1tO1Owyc9xsz5F908iswB9I8kfiTFiVEF (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127544359489140",
+      "instagramId": "18114965951459012",
+      "instagramCommentId": "17912837775405618",
+      "facebookCommentId": "122127544359489140_3064962637189194",
+      "at": 1797763596263
+    },
     {
       "id": "s_1f82b617",
       "channelId": "ts-ap",

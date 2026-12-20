@@ -52,9 +52,32 @@
     "s_6aa12433": 1797734799409,
     "s_33a6ba9d": 1797742024325,
     "s_193276c8": 1797749247177,
-    "s_20f87a9c": 1797756402989
+    "s_20f87a9c": 1797756402989,
+    "s_38240670": 1797763619534
   },
   "published": [
+    {
+      "id": "s_38240670",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "UPI SMS Alert Rules Change From Jan 2027: 4 Bank Settings to Update Now",
+      "link": "https://www.livemint.com/money/personal-finance/upi-alert-rules-change-from-january-why-bank-customers-must-update-these-4-settings-to-track-transactions-11797754608183.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1ceqdYXhITLfOYpq2UmyEv3XIyKB44dfC (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143076859455582",
+      "instagramId": "18111585059571927",
+      "instagramCommentId": "18134120347857014",
+      "facebookCommentId": "122143076859455582_2096179201090218",
+      "at": 1797763619534
+    },
     {
       "id": "s_20f87a9c",
       "channelId": "india",

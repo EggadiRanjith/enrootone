@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 82,
   "seen": {
-    "s_2ed0fef6": 1797493737470,
     "s_ea0b7a5d": 1797504689461,
     "s_3adc4e50": 1797516005098,
     "s_59786771": 1797518347826,
@@ -52,9 +51,30 @@
     "s_4e21db1e": 1797730001694,
     "s_6aa12433": 1797734799409,
     "s_33a6ba9d": 1797742024325,
-    "s_193276c8": 1797749247177
+    "s_193276c8": 1797749247177,
+    "s_feee652c": 1797756339256
   },
   "published": [
+    {
+      "id": "s_feee652c",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Supreme Court Bans All Construction on 100-Year Ganga Floodplain Across 11 States",
+      "link": "https://climate.economictimes.indiatimes.com/news/climate-policy-regulations/supreme-court-bans-construction-across-entire-100-year-ganga-floodplain-orders-satellite-watch/136876606",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Economic Times (ETClimate)",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1jOCT3L0CggTWZ1_HmoBPXipdytPltlWb (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143062579455582",
+      "instagramId": "17970789770982886",
+      "at": 1797756339256
+    },
     {
       "id": "s_193276c8",
       "channelId": "india",
@@ -1053,28 +1073,6 @@
       "facebookId": "1298533613339134_122141726427455582",
       "instagramId": "18138923470664334",
       "at": 1797504689461
-    },
-    {
-      "id": "s_2ed0fef6",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Sensex Tanks 1,500 Points in Two Days as Nifty Slips Near 25,500; 5 Reasons Behind Fall",
-      "link": "https://www.livemint.com/market/stock-market-news/stock-market-crash-nifty-near-25-500-sensex-tanks-1500-points-in-two-days-why-is-market-down-today-5-reasons-11797479626537.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1gneEJbrPBVaiTE5jVCOPGdqc1VmstzOt (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122141620155455582",
-      "instagramId": "18118826999161043",
-      "instagramCommentId": "18196650343404828",
-      "facebookCommentId": "122141620155455582_2061202241914751",
-      "at": 1797493737470
     }
   ],
   "failed": [],

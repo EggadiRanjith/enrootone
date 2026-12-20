@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 184,
+  "lastSheetRow": 185,
   "seen": {
     "s_b2ea19b9": 1797540448614,
     "s_e6333e59": 1797547602084,
@@ -56,9 +56,32 @@
     "s_71a2505": 1797778017861,
     "s_a3b8b469": 1797785206642,
     "s_cb42f883": 1797792408702,
-    "s_56632246": 1797797902923
+    "s_56632246": 1797797902923,
+    "s_6000bd11": 1797799604416
   },
   "published": [
+    {
+      "id": "s_6000bd11",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "నాన్‌వెజ్ ప్రియులకు షాక్! రూ.290కి చేరిన చికెన్, రూ.96కి డజన్ గుడ్లు!",
+      "link": "https://tv9telugu.com/andhra-pradesh/chicken-prices-today-hyderabad-vijayawada-and-karimnagar-rates-on-december-20-1984078.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/12pJKjX7_0UXMIxDjmrwi7O2Lr6wGrWe3 (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127627711489140",
+      "instagramId": "18161420770525458",
+      "instagramCommentId": "18194897680417675",
+      "facebookCommentId": "122127627711489140_2623733518092950",
+      "at": 1797799604416
+    },
     {
       "id": "s_56632246",
       "channelId": "ts-ap",

@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 83,
+  "lastSheetRow": 84,
   "seen": {
-    "s_eef5b802": 1797520677899,
     "s_fc7dbc36": 1797526019738,
     "s_a4f3575f": 1797526049450,
     "s_a2fb81a6": 1797534500596,
@@ -53,9 +52,32 @@
     "s_38240670": 1797763619534,
     "s_f200b152": 1797770827267,
     "s_9e5e5618": 1797778043194,
-    "s_cfe64d0c": 1797778316749
+    "s_cfe64d0c": 1797778316749,
+    "s_321899e": 1797785233107
   },
   "published": [
+    {
+      "id": "s_321899e",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "IBPS Clerk Mains Admit Card 2026 Out for 11,663 Posts; Dec 27 Exam",
+      "link": "https://www.ndtvprofit.com/education/ibps-clerk-main-admit-card-2026-released-exam-to-be-held-on-december-27-check-how-to-download-12490327",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: NDTV Profit",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1UH8WOC8mjj2Ko3c_0yS_NqFsZAlDAfXw (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143134525455582",
+      "instagramId": "18204600649390309",
+      "instagramCommentId": "18022074527971885",
+      "facebookCommentId": "122143134525455582_1530490522272766",
+      "at": 1797785233108
+    },
     {
       "id": "s_cfe64d0c",
       "channelId": "india",
@@ -1078,28 +1100,6 @@
       "instagramCommentId": "17944007286417490",
       "facebookCommentId": "122142462711455582_2318648982250168",
       "at": 1797526049450
-    },
-    {
-      "id": "s_eef5b802",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Centre Sets Dec 2028 Deadline for Jal Jeevan Mission; No Shortage of Funds for States",
-      "link": "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2351133",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Press Information Bureau (PIB)",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1mDzh33vw0uV1nnUVb_xuY4jdSOUleJLJ (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142448857455582",
-      "instagramId": "17979755133168630",
-      "instagramCommentId": "18165343447498305",
-      "facebookCommentId": "122142448857455582_1797649508014137",
-      "at": 1797520677899
     }
   ],
   "failed": [],

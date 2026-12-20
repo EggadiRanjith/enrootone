@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 181,
+  "lastSheetRow": 182,
   "seen": {
-    "s_f1ecd5b0": 1797520646336,
     "s_eeb3b7b": 1797526011034,
     "s_cff517b3": 1797534474728,
     "s_e2267d7f": 1797535120757,
@@ -58,9 +57,32 @@
     "s_1f82b617": 1797756313262,
     "s_c8da444e": 1797763596263,
     "s_45328246": 1797770804981,
-    "s_71a2505": 1797778017861
+    "s_71a2505": 1797778017861,
+    "s_a3b8b469": 1797785206642
   },
   "published": [
+    {
+      "id": "s_a3b8b469",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ వాహనదారులకు అలర్ట్! డిసెంబర్ 21, 22న నగరంలో ట్రాఫిక్ ఆంక్షలు, ఈ రూట్లు చూడండి",
+      "link": "https://tv9telugu.com/telangana/hyderabad/presidents-visit-to-hyderabad-traffic-restrictions-in-place-for-two-days-1984486.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1ylJrIf3o9bEHp9-9QUuSLwJMjhc3Y1GX (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127600987489140",
+      "instagramId": "18088864700378011",
+      "instagramCommentId": "18093361553294855",
+      "facebookCommentId": "122127600987489140_3117862571891818",
+      "at": 1797785206642
+    },
     {
       "id": "s_71a2505",
       "channelId": "ts-ap",
@@ -871,28 +893,6 @@
       "instagramCommentId": "17922474477495028",
       "facebookCommentId": "122126986317489140_984680991188390",
       "at": 1797526011034
-    },
-    {
-      "id": "s_f1ecd5b0",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "ఎకరాకు 45 టన్నుల టమాటా! వేసవిలోనూ 250 బాక్సుల దిగుబడితో మదనపల్లి రైతు రికార్డు!",
-      "link": "https://tv9telugu.com/andhra-pradesh/45-tonnes-per-acre-how-this-madanapalle-farmer-achieved-record-summer-tomato-yield-1982586.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1KVpk9Zd6jXWVi4LhdrY7fNhPje-RpV3r (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122126970957489140",
-      "instagramId": "18356317087268754",
-      "instagramCommentId": "18410712691200172",
-      "facebookCommentId": "122126970957489140_1735403254965416",
-      "at": 1797520646336
     }
   ],
   "failed": [

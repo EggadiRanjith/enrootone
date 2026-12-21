@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 92,
+  "lastSheetRow": 93,
   "seen": {
-    "s_d9f923a9": 1797583637859,
     "s_363eac13": 1797590840970,
     "s_5c1b029f": 1797598044000,
     "s_a97d6621": 1797600128878,
@@ -48,9 +47,30 @@
     "s_feb7b923": 1797828433406,
     "s_6c3f30ff": 1797833863130,
     "s_6f78d7e3": 1797835610867,
-    "s_2d3bccf0": 1797842832566
+    "s_2d3bccf0": 1797842832566,
+    "s_ae18e0e": 1797850021462
   },
   "published": [
+    {
+      "id": "s_ae18e0e",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Centre Tables 3 GST Bills: No Officer Arrests, Lower ₹10,000 Penalty",
+      "link": "https://timesofindia.indiatimes.com/business/india-business/nirmala-sitharaman-introduces-3-gst-amendment-bills-in-lok-sabha-what-are-they/articleshow/136916386.cms",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Times of India",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/15TKrsP5sSSs2szczgHWodOq5cwmbbLtp (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143569075455582",
+      "instagramId": "17961819399340408",
+      "at": 1797850021463
+    },
     {
       "id": "s_2d3bccf0",
       "channelId": "india",
@@ -1069,28 +1089,6 @@
       "instagramCommentId": "18127963895515618",
       "facebookCommentId": "122142608091455582_1711185007211330",
       "at": 1797590840970
-    },
-    {
-      "id": "s_d9f923a9",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "GOBARdhan Clears 59 Biogas Plants Worth ₹5,000 Cr Across 13 States; 32,000 Jobs",
-      "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350270",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: PIB",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1FpdpwONr8iNamfLMXspoqUmZbqnXfw53 (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142588705455582",
-      "instagramId": "18105479255389982",
-      "instagramCommentId": "17924232318553015",
-      "facebookCommentId": "122142588705455582_2651396595326565",
-      "at": 1797583637859
     }
   ],
   "failed": [],

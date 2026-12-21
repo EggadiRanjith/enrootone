@@ -1,10 +1,6 @@
 {
   "lastSheetRow": 188,
   "seen": {
-    "s_e35c63c5": 1797576393732,
-    "s_51032993": 1797576396154,
-    "s_fa5ba987": 1797576398632,
-    "s_b18548fd": 1797583609605,
     "s_c620cf00": 1797590810335,
     "s_c4f8835b": 1797598017202,
     "s_fa928a99": 1797600105930,
@@ -53,9 +49,32 @@
     "s_593dc7df": 1797814011220,
     "s_15aa20be": 1797821189456,
     "s_45e14825": 1797828405371,
-    "s_2d4a1374": 1797835587323
+    "s_2d4a1374": 1797835587323,
+    "s_6642b985": 1797850001460
   },
   "published": [
+    {
+      "id": "s_6642b985",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "కొండవీడు కోటలో 609 ఏళ్ల నాటి శాసనం! క్రీ.శ. 1417 రెడ్డి రాజుల కాలం నాటి ఆధారం వెలుగులోకి",
+      "link": "https://tv9telugu.com/andhra-pradesh/another-historic-inscription-discovered-at-kondaveedu-fort-in-andhra-pradesh-1984981.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1C0TRFVIdiJxmdFDbURxl3p9H-pa-cEFK (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127729597489140",
+      "instagramId": "17890632696505204",
+      "instagramCommentId": "18115884347225827",
+      "facebookCommentId": "122127729597489140_1715197613291582",
+      "at": 1797850001460
+    },
     {
       "id": "s_2d4a1374",
       "channelId": "ts-ap",
@@ -843,39 +862,8 @@
       "instagramCommentId": "18083918081404848",
       "facebookCommentId": "122127131763489140_1943356417039145",
       "at": 1797590810335
-    },
-    {
-      "id": "s_b18548fd",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణలో జనవరి 25 నుంచి ఇంటింటి జనగణన! 90 వేల టీచర్లకు డ్యూటీ, స్కూళ్లకు కీలక ఆదేశాలు!",
-      "link": "https://tv9telugu.com/career-jobs/telangana-schools-asked-to-complete-syllabus-by-december-ahead-of-census-1982930.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/11ZTqhRCCtx23pmindU0vNKLwCpRznTkx (1200x900)"
-      ],
-      "facebookError": "Meta Graph API error on /1340993485760400/photos: (#200) The permission(s) publish_actions are not available. It has been deprecated. If you want to provide a way for your app users to share content to Facebook, we encourage you to use our Sharing products instead.",
-      "instagramId": "18119042399139380",
-      "instagramCommentId": "17959627317036922",
-      "at": 1797583609605
     }
   ],
-  "failed": [
-    {
-      "id": "s_b18548fd",
-      "title": "తెలంగాణలో జనవరి 25 నుంచి ఇంటింటి జనగణన! 90 వేల టీచర్లకు డ్యూటీ, స్కూళ్లకు కీలక ఆదేశాలు!",
-      "errors": [
-        "Facebook: Meta Graph API error on /1340993485760400/photos: (#200) The permission(s) publish_actions are not available. It has been deprecated. If you want to provide a way for your app users to share content to Facebook, we encourage you to use our Sharing products instead."
-      ],
-      "partialSuccess": true,
-      "at": 1797583609605
-    }
-  ],
+  "failed": [],
   "blocked": []
 }

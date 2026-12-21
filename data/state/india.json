@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 89,
+  "lastSheetRow": 90,
   "seen": {
-    "s_1db3e672": 1797562042202,
     "s_e24f446b": 1797569244641,
     "s_d87f57bf": 1797573345231,
     "s_2db7443a": 1797576428542,
@@ -48,9 +47,32 @@
     "s_723a8fe0": 1797806793759,
     "s_bb8e9245": 1797810659818,
     "s_ea0b7a5d": 1797814033796,
-    "s_bd97812a": 1797821213212
+    "s_bd97812a": 1797821213212,
+    "s_feb7b923": 1797828433406
   },
   "published": [
+    {
+      "id": "s_feb7b923",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Bank Holidays Dec 21–27: Branches Shut Up to 4 Days for Christmas Week",
+      "link": "https://www.livemint.com/money/bank-holidays-this-week-sbi-hdfc-branches-to-be-shut-on-these-four-days-from-21-27-december-check-rbi-calendar-11797818409878.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1uiJrWgS_xLsv5wCv-t588pqysQL8iy13 (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143232937455582",
+      "instagramId": "17898786567434772",
+      "instagramCommentId": "17964159594012381",
+      "facebookCommentId": "122143232937455582_1857294795551670",
+      "at": 1797828433406
+    },
     {
       "id": "s_bd97812a",
       "channelId": "india",
@@ -1069,28 +1091,6 @@
       "instagramCommentId": "18139976491676135",
       "facebookCommentId": "122142550287455582_1145140548396507",
       "at": 1797569244641
-    },
-    {
-      "id": "s_1db3e672",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "India Unveils Climate Finance Rulebook to Guide $22.7T Net-Zero Investments",
-      "link": "https://www.livemint.com/news/india/india-climate-finance-taxonomy-green-investments-niti-aayog-11797526755046.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1EPTBgv5rWouTuU0W4SYd-M_rNJ-D-gKc (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142538113455582",
-      "instagramId": "18114626677937506",
-      "instagramCommentId": "18133529425977462",
-      "facebookCommentId": "122142538113455582_1022737950903356",
-      "at": 1797562042202
     }
   ],
   "failed": [],

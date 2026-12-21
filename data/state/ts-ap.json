@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 188,
   "seen": {
-    "s_8008d2c7": 1797562010022,
     "s_f127be23": 1797569214741,
     "s_17087af2": 1797573316947,
     "s_e35c63c5": 1797576393732,
@@ -54,9 +53,32 @@
     "s_6000bd11": 1797799604416,
     "s_316c4333": 1797810638923,
     "s_593dc7df": 1797814011220,
-    "s_15aa20be": 1797821189456
+    "s_15aa20be": 1797821189456,
+    "s_45e14825": 1797828405371
   },
   "published": [
+    {
+      "id": "s_45e14825",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "విద్యార్థులకు గుడ్ న్యూస్! క్రిస్మస్‌కు వరుసగా 3 రోజుల సెలవులు, ఏపీలో ఎలాగంటే!",
+      "link": "https://tv9telugu.com/telangana/christmas-holidays-2026-3-consecutive-days-off-for-telangana-students-check-ap-dates-1984808.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/17mYsL3HKC4PBCN5GJ0tnOG3-5xoHZyg7 (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127680505489140",
+      "instagramId": "17893802130477178",
+      "instagramCommentId": "17881977027572669",
+      "facebookCommentId": "122127680505489140_1652044910007126",
+      "at": 1797828405371
+    },
     {
       "id": "s_15aa20be",
       "channelId": "ts-ap",
@@ -867,28 +889,6 @@
       "facebookCommentId": "122127079563489140_1819278225969473",
       "instagramCommentId": "18107945777383008",
       "at": 1797569214741
-    },
-    {
-      "id": "s_8008d2c7",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తిరుమల వైకుంఠ ఏకాదశికి ఏర్పాట్లు పూర్తి! సామాన్య భక్తులకే 92% దర్శన సమయం!",
-      "link": "https://www.sakshi.com/telugu-news/andhra-pradesh/arrangements-complete-vaikuntha-ekadashi-tirumala-2990738",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Sakshi",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1okblCPx4FuVeERjI6YuaRGJGD7pVzpuh (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127067131489140",
-      "instagramId": "18576037108075354",
-      "instagramCommentId": "18131685725316047",
-      "facebookCommentId": "122127067131489140_4703726116615479",
-      "at": 1797562010022
     }
   ],
   "failed": [

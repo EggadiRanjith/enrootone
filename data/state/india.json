@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 95,
+  "lastSheetRow": 97,
   "seen": {
-    "s_c5d12297": 1797605214850,
     "s_a1ed3a37": 1797612474695,
     "s_73cad541": 1797619648884,
     "s_5c4ed808": 1797621360733,
@@ -47,9 +46,32 @@
     "s_2d3bccf0": 1797842832566,
     "s_ae18e0e": 1797850021462,
     "s_a350789a": 1797857223107,
-    "s_5a6d6d9": 1797864428221
+    "s_5a6d6d9": 1797864428221,
+    "s_3ad3851": 1797869560071
   },
   "published": [
+    {
+      "id": "s_3ad3851",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Jio Drops ₹198 Unlimited 5G Plan; Minimum Recharge Now Jumps to ₹349",
+      "link": "https://www.livemint.com/industry/telecom/jio-discontinues-198-prepaid-plan-with-unlimited-5g-subscribers-now-need-349-recharge-11797843006048.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1ZA4iqTLRxgAOY7x53_U664aaPg4Ocd3D (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143627113455582",
+      "instagramId": "18352087204253293",
+      "instagramCommentId": "18182987392456579",
+      "facebookCommentId": "122143627113455582_1797558777984655",
+      "at": 1797869560071
+    },
     {
       "id": "s_5a6d6d9",
       "channelId": "india",
@@ -1044,28 +1066,6 @@
       "instagramCommentId": "17984013987158465",
       "facebookCommentId": "122142728427455582_1204432919023568",
       "at": 1797612474695
-    },
-    {
-      "id": "s_c5d12297",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "SBI Hikes FD Rates Up to 30 bps & Launches 777-Day Sapta Nidhi Scheme at 7.35%",
-      "link": "https://m.economictimes.com/wealth/invest/sbi-hikes-fd-interest-rates-by-up-to-30-bps-from-today-december-15-2026-introduces-sapta-nidhi-777special-deposit-scheme/articleshow/136746952.cms",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Economic Times",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1XlYmQn_k1CRBsjbdd-VlgR-sgmcZpJ9E (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142710505455582",
-      "instagramId": "18620657974064843",
-      "instagramCommentId": "18077475842497037",
-      "facebookCommentId": "122142710505455582_1165228376093182",
-      "at": 1797605214850
     }
   ],
   "failed": [],

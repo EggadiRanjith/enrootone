@@ -1,10 +1,6 @@
 {
   "lastSheetRow": 188,
   "seen": {
-    "s_56d88416": 1797605185429,
-    "s_7b52d9ae": 1797605187120,
-    "s_fe96cb2d": 1797605189475,
-    "s_83702a53": 1797605190932,
     "s_ce360d8f": 1797612445296,
     "s_46cd48eb": 1797619621078,
     "s_2296ca0b": 1797621332608,
@@ -49,9 +45,32 @@
     "s_2d4a1374": 1797835587323,
     "s_6642b985": 1797850001460,
     "s_8b9bb8f": 1797857198004,
-    "s_365efed7": 1797864404951
+    "s_365efed7": 1797864404951,
+    "s_58bba698": 1797869531575
   },
   "published": [
+    {
+      "id": "s_58bba698",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "అమరావతి రైతులకు గుడ్ న్యూస్! TDR బాండ్ల కోసం ప్రత్యేక పోర్టల్, జనవరి 15 వరకు గడువు",
+      "link": "https://telugu.abplive.com/andhra-pradesh/amravati/apcrda-launches-dedicated-portal-for-amaravati-tdr-bonds-objections-open-till-january-15-266211",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: ABP Desam",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1LRs702hit7xZFmm0_S44xyj49kOgTqpU (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127790143489140",
+      "instagramId": "18430885198154615",
+      "instagramCommentId": "18137401240793641",
+      "facebookCommentId": "122127790143489140_1840332810567202",
+      "at": 1797869531575
+    },
     {
       "id": "s_365efed7",
       "channelId": "ts-ap",

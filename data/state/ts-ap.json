@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 187,
+  "lastSheetRow": 188,
   "seen": {
-    "s_d49b3ce8": 1797554784692,
     "s_8008d2c7": 1797562010022,
     "s_f127be23": 1797569214741,
     "s_17087af2": 1797573316947,
@@ -54,9 +53,32 @@
     "s_56632246": 1797797902923,
     "s_6000bd11": 1797799604416,
     "s_316c4333": 1797810638923,
-    "s_593dc7df": 1797814011220
+    "s_593dc7df": 1797814011220,
+    "s_15aa20be": 1797821189456
   },
   "published": [
+    {
+      "id": "s_15aa20be",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "నేటి నుంచే తెలంగాణ అసెంబ్లీ సమావేశాలు! హేట్ స్పీచ్ బిల్లు, 5 ఆర్డినెన్స్‌లు!",
+      "link": "https://tv9telugu.com/telangana/hyderabad/telangana-assembly-winter-session-begins-today-hate-speech-bill-and-five-key-ordinances-in-focus-1984766.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1ApZa77Sn8SL7y5tituvNFZSrpxQkk5IB (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127670329489140",
+      "instagramId": "18124531630996469",
+      "instagramCommentId": "18103622372215065",
+      "facebookCommentId": "122127670329489140_1040895528383295",
+      "at": 1797821189456
+    },
     {
       "id": "s_593dc7df",
       "channelId": "ts-ap",

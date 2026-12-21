@@ -1,8 +1,6 @@
 {
   "lastSheetRow": 188,
   "seen": {
-    "s_c4f8835b": 1797598017202,
-    "s_fa928a99": 1797600105930,
     "s_56d88416": 1797605185429,
     "s_7b52d9ae": 1797605187120,
     "s_fe96cb2d": 1797605189475,
@@ -50,9 +48,32 @@
     "s_45e14825": 1797828405371,
     "s_2d4a1374": 1797835587323,
     "s_6642b985": 1797850001460,
-    "s_8b9bb8f": 1797857198004
+    "s_8b9bb8f": 1797857198004,
+    "s_365efed7": 1797864404951
   },
   "published": [
+    {
+      "id": "s_365efed7",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "బీబీనగర్ ఎయిమ్స్ రోగులకు బిగ్ రిలీఫ్! ఇక గేటు వద్దకే ఓలా, ఉబర్ క్యాబ్స్, ర్యాపిడో బైక్స్",
+      "link": "https://tv9telugu.com/telangana/big-relief-for-patients-app-based-cabs-bikes-now-available-right-at-aiims-bibinagar-1985050.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1FQHoK3_ptHPCoGE6i_eX2x0U2XSf5ycX (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127774957489140",
+      "instagramId": "18192437809421470",
+      "instagramCommentId": "18133770106853436",
+      "facebookCommentId": "122127774957489140_1704398258046471",
+      "at": 1797864404951
+    },
     {
       "id": "s_8b9bb8f",
       "channelId": "ts-ap",
@@ -816,50 +837,6 @@
       "instagramCommentId": "18024068222974485",
       "facebookCommentId": "122127198357489140_2518343668576153",
       "at": 1797612445296
-    },
-    {
-      "id": "s_fa928a99",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "పోలవరం ప్రాజెక్టుపై బిగ్ అప్‌డేట్! ఆర్అండ్ఆర్‌కు రూ.9,018 కోట్లు, గడువులోగా పూర్తి",
-      "link": "https://telugu.abplive.com/andhra-pradesh/rajamundry/nimmala-ramanaidu-vows-to-complete-polavaram-project-on-schedule-rr-update-shared-266021",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: ABP Desam",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1QkQDDW30OH0kqBAmC9R9XE8dF9uzuE42 (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127159747489140",
-      "instagramId": "18046226078848951",
-      "instagramCommentId": "17902204074611695",
-      "facebookCommentId": "122127159747489140_2037250783611988",
-      "at": 1797600105931
-    },
-    {
-      "id": "s_c4f8835b",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణ నిరుద్యోగులకు తీపి కబురు! మున్సిపల్ శాఖలో 886 పోస్టులకు సర్కార్ గ్రీన్ సిగ్నల్",
-      "link": "https://tv9telugu.com/career-jobs/telangana-government-sanctions-886-municipal-jobs-tgpsc-recruitment-notification-expected-soon-1982870.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1mbEggedai3u-8JTBxNtwRefpycygXI4u (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127154425489140",
-      "instagramId": "17995265067096371",
-      "instagramCommentId": "18120299417105976",
-      "facebookCommentId": "122127154425489140_2393582408123823",
-      "at": 1797598017202
     }
   ],
   "failed": [],

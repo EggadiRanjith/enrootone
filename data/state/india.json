@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 93,
+  "lastSheetRow": 94,
   "seen": {
-    "s_363eac13": 1797590840970,
     "s_5c1b029f": 1797598044000,
     "s_a97d6621": 1797600128878,
     "s_c5d12297": 1797605214850,
@@ -48,9 +47,32 @@
     "s_6c3f30ff": 1797833863130,
     "s_6f78d7e3": 1797835610867,
     "s_2d3bccf0": 1797842832566,
-    "s_ae18e0e": 1797850021462
+    "s_ae18e0e": 1797850021462,
+    "s_a350789a": 1797857223107
   },
   "published": [
+    {
+      "id": "s_a350789a",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "RBI Grade A Jobs: Apply by Dec 24 for 40 Posts Paying ₹1.33L/Month",
+      "link": "https://www.rbi.org.in/scripts/Bs_viewcontent.aspx?Id=5241",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Reserve Bank of India (RBI)",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/11kVkCqFgQpY36cEAbhWVXNCxFPTNo_xL (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143588791455582",
+      "instagramId": "18132077257903801",
+      "instagramCommentId": "18086476454726875",
+      "facebookCommentId": "122143588791455582_1867472751060513",
+      "at": 1797857223107
+    },
     {
       "id": "s_ae18e0e",
       "channelId": "india",
@@ -1067,28 +1089,6 @@
       "instagramCommentId": "18113267084121109",
       "facebookCommentId": "122142688473455582_1195048956211179",
       "at": 1797598044000
-    },
-    {
-      "id": "s_363eac13",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "UP CM Kamal Yojana Opens Today: ₹20,000 Grant & ₹10L Interest-Free Loan for Women",
-      "link": "https://indianexpress.com/article/india/yogi-adityanath-launches-cm-kamal-yojana-for-women-entrepreneurs-how-to-apply-online-documents-required-procedure-timeline-features-11005512/",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Indian Express",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1lUeRJRGU-Msrlj7_MKKtSe8XY9M_plnI (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142608091455582",
-      "instagramId": "17870917992679837",
-      "instagramCommentId": "18127963895515618",
-      "facebookCommentId": "122142608091455582_1711185007211330",
-      "at": 1797590840970
     }
   ],
   "failed": [],

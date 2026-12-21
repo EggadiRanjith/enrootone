@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 188,
   "seen": {
-    "s_c620cf00": 1797590810335,
     "s_c4f8835b": 1797598017202,
     "s_fa928a99": 1797600105930,
     "s_56d88416": 1797605185429,
@@ -50,9 +49,30 @@
     "s_15aa20be": 1797821189456,
     "s_45e14825": 1797828405371,
     "s_2d4a1374": 1797835587323,
-    "s_6642b985": 1797850001460
+    "s_6642b985": 1797850001460,
+    "s_8b9bb8f": 1797857198004
   },
   "published": [
+    {
+      "id": "s_8b9bb8f",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ యువతకు పోలీసుల అలర్ట్! న్యూఇయర్ 'స్ట్రేంజర్స్ పార్టీ'లతో జాగ్రత్త!",
+      "link": "https://tv9telugu.com/telangana/hyderabad-new-year-party-scams-police-warn-youth-against-strangers-parties-1984993.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/12Dmrg1bmAkTPdwFwfdHmltc1CGW6TOfB (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127752595489140",
+      "instagramId": "18139510273689662",
+      "at": 1797857198004
+    },
     {
       "id": "s_6642b985",
       "channelId": "ts-ap",
@@ -840,28 +860,6 @@
       "instagramCommentId": "18120299417105976",
       "facebookCommentId": "122127154425489140_2393582408123823",
       "at": 1797598017202
-    },
-    {
-      "id": "s_c620cf00",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "మట్టి లేకుండానే 3 సెంట్లలో 300 టవర్ల సాగు! లండన్ చదువు తర్వాత ఏపీ యువకుడి అద్భుతం",
-      "link": "https://tv9telugu.com/andhra-pradesh/young-farmer-vertical-hydroponic-farming-west-godavari-1983036.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1hut3GB6OovkLBeSEYW7I9meDFqYerd3_ (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127131763489140",
-      "instagramId": "18580020577079847",
-      "instagramCommentId": "18083918081404848",
-      "facebookCommentId": "122127131763489140_1943356417039145",
-      "at": 1797590810335
     }
   ],
   "failed": [],

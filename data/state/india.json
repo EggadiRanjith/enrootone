@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 99,
+  "lastSheetRow": 103,
   "seen": {
-    "s_5c4ed808": 1797621360733,
     "s_36efca9": 1797626833906,
     "s_92b6b160": 1797634040968,
     "s_2d06e99b": 1797638049410,
@@ -69,9 +68,32 @@
     "s_875fa6de": 1797871630637,
     "s_24e9df6a": 1797871632210,
     "s_5e618aa1": 1797871634917,
-    "s_b0a46a77": 1797878881531
+    "s_b0a46a77": 1797878881531,
+    "s_47e2b051": 1797886034251
   },
   "published": [
+    {
+      "id": "s_47e2b051",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "IAF Inducts Made-in-India HTT-40 'Ankur' Trainer Aircraft Today at Tambaram",
+      "link": "https://machinetools.economictimes.indiatimes.com/news/capacity-expansion-order/iaf-set-to-induct-hal-built-htt-40-at-tambaram-on-december-22/136917374",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Economic Times",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1CAKz8VMDUxWYwSVicAmmI---Vb6eFVJ4 (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143658727455582",
+      "instagramId": "18085058549742598",
+      "instagramCommentId": "18135974392865808",
+      "facebookCommentId": "122143658727455582_1021118867276899",
+      "at": 1797886034251
+    },
     {
       "id": "s_b0a46a77",
       "channelId": "india",
@@ -1042,28 +1064,6 @@
       "facebookId": "1298533613339134_122142753483455582",
       "instagramId": "18358125943266668",
       "at": 1797626833907
-    },
-    {
-      "id": "s_5c4ed808",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "India Beat Bangladesh by 55 Runs to Reach U-19 Women's T20 Asia Cup Final",
-      "link": "https://sports.ndtv.com/cricket/india-crush-bangladesh-by-55-runs-to-reach-u-19-womens-t20-asia-cup-final-12484243",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: NDTV Sports",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/18jSkFYRMTdbeXsU9NsfEBMSTgeNrRDgi (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142744921455582",
-      "instagramId": "18664702978063107",
-      "instagramCommentId": "17928043746225701",
-      "facebookCommentId": "122142744921455582_1787211669044109",
-      "at": 1797621360733
     }
   ],
   "failed": [],

@@ -1,9 +1,6 @@
 {
   "lastSheetRow": 192,
   "seen": {
-    "s_46cd48eb": 1797619621078,
-    "s_2296ca0b": 1797621332608,
-    "s_5f567960": 1797621334227,
     "s_11a03f03": 1797626810557,
     "s_d599d647": 1797634016235,
     "s_67092422": 1797638022342,
@@ -48,9 +45,30 @@
     "s_58bba698": 1797869531575,
     "s_90699c98": 1797871585197,
     "s_229666ba": 1797871587951,
-    "s_98aceb4d": 1797878856120
+    "s_98aceb4d": 1797878856120,
+    "s_30e51b6f": 1797886005350
   },
   "published": [
+    {
+      "id": "s_30e51b6f",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "2029 నాటికి డ్రగ్స్ రహిత తెలంగాణ! 4 ప్రత్యేక కోర్టులు, 2017 కేసుపై మళ్లీ విచారణ",
+      "link": "https://telugu.abplive.com/telangana/hyderabad-cm-revanth-reddy-orders-reinvestigation-into-2017-hyderabad-drugs-case-by-eagle-force-266214",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: ABP Desam",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1cjGqOQ9PyyEZAns6mW75RavJ_bFj34eC (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127844821489140",
+      "instagramId": "17917965960571250",
+      "at": 1797886005350
+    },
     {
       "id": "s_98aceb4d",
       "channelId": "ts-ap",
@@ -836,28 +854,6 @@
       "instagramCommentId": "17980203138175493",
       "facebookCommentId": "122127231969489140_1465047445793979",
       "at": 1797626810557
-    },
-    {
-      "id": "s_46cd48eb",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్ వాసులకు గుడ్ న్యూస్! రూ.530 కోట్లతో మియాపూర్–ఆల్విన్ ఫ్లైఓవర్ పనులు షురూ",
-      "link": "https://tv9telugu.com/telangana/hyderabad/hyderabad-allwyn-colony-miyapur-flyover-construction-begins-1983213.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "backdrop_only",
-      "mediaCredit": "",
-      "mediaAudit": [
-        "Using text-first / studio editorial backdrop (no verified image passed)"
-      ],
-      "facebookId": "1340993485760400_122127211503489140",
-      "instagramId": "18144278998712586",
-      "instagramCommentId": "17921122497513796",
-      "facebookCommentId": "122127211503489140_1887131815641094",
-      "at": 1797619621078
     }
   ],
   "failed": [],

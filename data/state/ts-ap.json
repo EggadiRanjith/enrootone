@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 192,
+  "lastSheetRow": 194,
   "seen": {
-    "s_11a03f03": 1797626810557,
     "s_d599d647": 1797634016235,
     "s_67092422": 1797638022342,
     "s_e35ebd5b": 1797641200706,
@@ -46,9 +45,32 @@
     "s_90699c98": 1797871585197,
     "s_229666ba": 1797871587951,
     "s_98aceb4d": 1797878856120,
-    "s_30e51b6f": 1797886005350
+    "s_30e51b6f": 1797886005350,
+    "s_af4c8c97": 1797893214598
   },
   "published": [
+    {
+      "id": "s_af4c8c97",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ వాసులకు అలర్ట్! డిసెంబర్ 23న 30+ ప్రాంతాల్లో 10 గంటలు తాగునీటి సరఫరా బంద్",
+      "link": "https://tv9telugu.com/telangana/hyderabad/hyderabad-water-supply-disruption-on-december-23-full-list-of-affected-areas-1985221.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1iGPJJ6Olz_XrWHajqJQ9OyKzDusFiYFb (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127862821489140",
+      "instagramId": "18084005516736967",
+      "instagramCommentId": "17880694683586863",
+      "facebookCommentId": "122127862821489140_2401989850615907",
+      "at": 1797893214598
+    },
     {
       "id": "s_30e51b6f",
       "channelId": "ts-ap",
@@ -832,28 +854,6 @@
       "instagramCommentId": "18140609461736924",
       "facebookCommentId": "122127244239489140_1166038959618151",
       "at": 1797634016235
-    },
-    {
-      "id": "s_11a03f03",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "కరువుపై తెలంగాణ రూ.10 వేల కోట్ల యాక్షన్ ప్లాన్! జనవరి 15 నుంచి 16 వారాల నీటి పొదుపు",
-      "link": "https://tv9telugu.com/telangana/telangana-prepares-rs-10000-crore-action-plan-to-tackle-el-nino-water-shortage-1983411.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1yuSO8gpuqdmpFPixJsA8eUjIbQP0N97c (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127231969489140",
-      "instagramId": "18116116730339999",
-      "instagramCommentId": "17980203138175493",
-      "facebookCommentId": "122127231969489140_1465047445793979",
-      "at": 1797626810557
     }
   ],
   "failed": [],

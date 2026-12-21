@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 194,
+  "lastSheetRow": 196,
   "seen": {
-    "s_d599d647": 1797634016235,
     "s_67092422": 1797638022342,
     "s_e35ebd5b": 1797641200706,
     "s_9ae2b060": 1797648380777,
@@ -46,9 +45,32 @@
     "s_229666ba": 1797871587951,
     "s_98aceb4d": 1797878856120,
     "s_30e51b6f": 1797886005350,
-    "s_af4c8c97": 1797893214598
+    "s_af4c8c97": 1797893214598,
+    "s_28c5517f": 1797894976228
   },
   "published": [
+    {
+      "id": "s_28c5517f",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ పోలీస్ అభ్యర్థులకు అలర్ట్! ఎస్సై, కానిస్టేబుల్ రాత పరీక్షల తేదీలు మార్పు",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126232868",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1pTTiQOp0GgIcZnFvGIn_HGXXGQEm4_YV (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127866391489140",
+      "instagramId": "18204972256387947",
+      "instagramCommentId": "18653618641040871",
+      "facebookCommentId": "122127866391489140_2043635516333458",
+      "at": 1797894976228
+    },
     {
       "id": "s_af4c8c97",
       "channelId": "ts-ap",
@@ -832,28 +854,6 @@
       "instagramCommentId": "18180723112409937",
       "facebookCommentId": "122127250581489140_2400453334052319",
       "at": 1797638022342
-    },
-    {
-      "id": "s_d599d647",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీ పెన్షన్‌దారులకు అలర్ట్! జనవరి 1 నుంచి 9.34 లక్షల మందికి బ్యాంకు+నగదు చెల్లింపు",
-      "link": "https://tv9telugu.com/andhra-pradesh/ap-ntr-bharosa-pension-update-new-payment-system-from-january-2027-1983428.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/13xR5vttRznY4T_Ye2RwSMVYoHvDkQsKt (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127244239489140",
-      "instagramId": "17898849393437471",
-      "instagramCommentId": "18140609461736924",
-      "facebookCommentId": "122127244239489140_1166038959618151",
-      "at": 1797634016235
     }
   ],
   "failed": [],

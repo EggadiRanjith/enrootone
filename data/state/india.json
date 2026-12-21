@@ -47,9 +47,32 @@
     "s_ea0b7a5d": 1797814033796,
     "s_bd97812a": 1797821213212,
     "s_feb7b923": 1797828433406,
-    "s_6c3f30ff": 1797833863130
+    "s_6c3f30ff": 1797833863130,
+    "s_6f78d7e3": 1797835610867
   },
   "published": [
+    {
+      "id": "s_6f78d7e3",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "India and EU Sign Historic Free Trade Pact Opening 99% Exports to Zero-Duty Access",
+      "link": "https://www.aninews.in/news/world/europe/india-eu-sign-landmark-fta-in-presence-of-pm-modi-eu-leaders-costa-von-der-leyen20261216204729/",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: ANI",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/12Pc5IkYuv-ifw0c0ppmPSN3n83oVYaji (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143245543455582",
+      "instagramId": "18085817753371684",
+      "instagramCommentId": "18063313664803847",
+      "facebookCommentId": "122143245543455582_1690860372590227",
+      "at": 1797835610867
+    },
     {
       "id": "s_6c3f30ff",
       "channelId": "india",

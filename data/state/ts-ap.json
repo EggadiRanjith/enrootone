@@ -1,8 +1,6 @@
 {
   "lastSheetRow": 188,
   "seen": {
-    "s_f127be23": 1797569214741,
-    "s_17087af2": 1797573316947,
     "s_e35c63c5": 1797576393732,
     "s_51032993": 1797576396154,
     "s_fa5ba987": 1797576398632,
@@ -54,9 +52,30 @@
     "s_316c4333": 1797810638923,
     "s_593dc7df": 1797814011220,
     "s_15aa20be": 1797821189456,
-    "s_45e14825": 1797828405371
+    "s_45e14825": 1797828405371,
+    "s_2d4a1374": 1797835587323
   },
   "published": [
+    {
+      "id": "s_2d4a1374",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "ఏపీ రైతులకు సైంటిస్టుల అలర్ట్! పొలాల్లో పారాచూట్ పెట్టెలు కనిపిస్తే తాకొద్దు!",
+      "link": "https://tv9telugu.com/andhra-pradesh/tifr-to-launch-10-giant-balloons-in-2027-giant-scientific-balloons-may-land-in-ap-fields-1984913.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1ROys52uR_gr0KuDz5R8iXjr4D1O8RVPN (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127693897489140",
+      "instagramId": "18133730899895692",
+      "at": 1797835587323
+    },
     {
       "id": "s_45e14825",
       "channelId": "ts-ap",
@@ -845,50 +864,6 @@
       "instagramId": "18119042399139380",
       "instagramCommentId": "17959627317036922",
       "at": 1797583609605
-    },
-    {
-      "id": "s_17087af2",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీ 10వ తరగతికి స్పెషల్ ప్లాన్! 2.30 లక్షల ‘బ్లూమింగ్ స్టార్స్’కు ప్రత్యేక క్లాసులు!",
-      "link": "https://tv9telugu.com/career-jobs/ap-ssc-exams-2027-special-focus-on-2-30-lakh-students-under-blooming-stars-programme-1982885.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/15d5af7YP1qKpryy2mHuGy6NI8fF9eTXZ (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127089319489140",
-      "instagramId": "18129692723293521",
-      "facebookCommentId": "122127089319489140_2214497902788523",
-      "instagramCommentId": "18033231551773269",
-      "at": 1797573316947
-    },
-    {
-      "id": "s_f127be23",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణ యువతకు గుడ్ న్యూస్! ఇక పురుషులకూ ప్రభుత్వ నర్సింగ్ ఉద్యోగాలు.. జీవో 190 జారీ!",
-      "link": "https://www.sakshi.com/telugu-news/telangana/telangana-opens-nursing-service-posts-men-2990754",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Sakshi",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/15PsjqfRNiwsPynpxV15eKtHOnB1DWevM (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127079563489140",
-      "instagramId": "18120453743111143",
-      "facebookCommentId": "122127079563489140_1819278225969473",
-      "instagramCommentId": "18107945777383008",
-      "at": 1797569214741
     }
   ],
   "failed": [

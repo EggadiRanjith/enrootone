@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 193,
+  "lastSheetRow": 195,
   "seen": {
     "s_188fd118": 1797634094553,
     "s_8733f0d9": 1797638378372,
@@ -12,9 +12,33 @@
     "s_90699c98": 1797864523736,
     "s_229666ba": 1797870126040,
     "s_ce8a02f4": 1797878910372,
-    "s_ed23cd53": 1797886144935
+    "s_ed23cd53": 1797886144935,
+    "s_86373709": 1797893329673
   },
   "published": [
+    {
+      "id": "s_86373709",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "అసెంబ్లీలో ప్రజా సమస్యలపై పోరాటం! ఎర్రవెల్లిలో బీఆర్ఎస్ ఎమ్మెల్యేలతో కేసీఆర్ కీలక భేటీ",
+      "link": "sheet://row-195",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (27125 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797859280/enrootone/"
+      ],
+      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
+      "facebookId": "1687873856167951",
+      "instagramId": "17904676701613074",
+      "instagramCommentId": "18112366517325434",
+      "facebookCommentId": "1687873856167951_1474157554922675",
+      "at": 1797893329673
+    },
     {
       "id": "s_ed23cd53",
       "channelId": "ts-ap",
@@ -289,6 +313,15 @@
     }
   ],
   "failed": [
+    {
+      "id": "s_86373709",
+      "title": "అసెంబ్లీలో ప్రజా సమస్యలపై పోరాటం! ఎర్రవెల్లిలో బీఆర్ఎస్ ఎమ్మెల్యేలతో కేసీఆర్ కీలక భేటీ",
+      "errors": [
+        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
+      ],
+      "partialSuccess": true,
+      "at": 1797893329673
+    },
     {
       "id": "s_ed23cd53",
       "title": "భీమవరంలో గడ్డితో వైఎస్ జగన్ భారీ చిత్రం! పుట్టినరోజు వేడుకల్లో వినూత్న గ్రాస్ ఆర్ట్",

@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 195,
+  "lastSheetRow": 197,
   "seen": {
-    "s_188fd118": 1797634094553,
     "s_8733f0d9": 1797638378372,
     "s_d39adbd5": 1797641296547,
     "s_692954c3": 1797655755490,
@@ -13,9 +12,33 @@
     "s_229666ba": 1797870126040,
     "s_ce8a02f4": 1797878910372,
     "s_ed23cd53": 1797886144935,
-    "s_86373709": 1797893329673
+    "s_86373709": 1797893329673,
+    "s_2075e26b": 1797895237963
   },
   "published": [
+    {
+      "id": "s_2075e26b",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "వైకుంఠ ఏకాదశి వేళ తిరుమల శ్రీవారి సేవలో సింగర్ సునీత! వేదపండితుల ఆశీర్వచనం",
+      "link": "sheet://row-197",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (55273 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797859313/enrootone/"
+      ],
+      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
+      "facebookId": "1556657839608225",
+      "instagramId": "17888953977527140",
+      "instagramCommentId": "17902504677614939",
+      "facebookCommentId": "1556657839608225_1482437996780865",
+      "at": 1797895237963
+    },
     {
       "id": "s_86373709",
       "channelId": "ts-ap",
@@ -289,30 +312,18 @@
       "instagramCommentId": "18102056315124831",
       "facebookCommentId": "1503433955257598_2633129383875002",
       "at": 1797638378373
-    },
-    {
-      "id": "s_188fd118",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "కదులుతున్న స్కూల్ వ్యాన్ నుంచి పడిన 8 ఏళ్ల బాలిక: బస్సు కింద పడకుండా తృటిలో సేఫ్",
-      "link": "sheet://row-168",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (1684 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797579750/enrootone/"
-      ],
-      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
-      "facebookId": "1727337992448760",
-      "instagramId": "18098705444695755",
-      "at": 1797634094553
     }
   ],
   "failed": [
+    {
+      "id": "s_2075e26b",
+      "title": "వైకుంఠ ఏకాదశి వేళ తిరుమల శ్రీవారి సేవలో సింగర్ సునీత! వేదపండితుల ఆశీర్వచనం",
+      "errors": [
+        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
+      ],
+      "partialSuccess": true,
+      "at": 1797895237963
+    },
     {
       "id": "s_86373709",
       "title": "అసెంబ్లీలో ప్రజా సమస్యలపై పోరాటం! ఎర్రవెల్లిలో బీఆర్ఎస్ ఎమ్మెల్యేలతో కేసీఆర్ కీలక భేటీ",
@@ -420,15 +431,6 @@
       ],
       "partialSuccess": true,
       "at": 1797638378373
-    },
-    {
-      "id": "s_188fd118",
-      "title": "కదులుతున్న స్కూల్ వ్యాన్ నుంచి పడిన 8 ఏళ్ల బాలిక: బస్సు కింద పడకుండా తృటిలో సేఫ్",
-      "errors": [
-        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
-      ],
-      "partialSuccess": true,
-      "at": 1797634094553
     }
   ],
   "blocked": []

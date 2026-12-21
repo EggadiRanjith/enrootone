@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 90,
+  "lastSheetRow": 91,
   "seen": {
-    "s_e24f446b": 1797569244641,
-    "s_d87f57bf": 1797573345231,
     "s_2db7443a": 1797576428542,
     "s_d9f923a9": 1797583637859,
     "s_363eac13": 1797590840970,
@@ -48,9 +46,32 @@
     "s_bb8e9245": 1797810659818,
     "s_ea0b7a5d": 1797814033796,
     "s_bd97812a": 1797821213212,
-    "s_feb7b923": 1797828433406
+    "s_feb7b923": 1797828433406,
+    "s_6c3f30ff": 1797833863130
   },
   "published": [
+    {
+      "id": "s_6c3f30ff",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Lockheed Eyes India C-130J Plant in ₹1 Lakh Cr Battle for 60 IAF Planes",
+      "link": "https://www.hindustantimes.com/india-news/lockheed-eyes-c-130j-production-in-india-as-iaf-launches-rs-1-lakh-crore-aircraft-hunt-101797775526235.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Hindustan Times",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/19YTUkTB_18HZOsYkgmpUj85AuwSbH2MR (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143242381455582",
+      "instagramId": "18086794799354278",
+      "instagramCommentId": "17984349843144875",
+      "facebookCommentId": "122143242381455582_1583428870472434",
+      "at": 1797833863130
+    },
     {
       "id": "s_feb7b923",
       "channelId": "india",
@@ -1047,50 +1068,6 @@
       "instagramCommentId": "18122357924006998",
       "facebookCommentId": "122142567549455582_4796791027314409",
       "at": 1797576428542
-    },
-    {
-      "id": "s_d87f57bf",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "6 Days Left: RBI Grade A Hiring 40 Officers at ₹1.33 Lakh Pay; Apply by Dec 24",
-      "link": "https://indianexpress.com/article/education/rbi-grade-a-notification-2026-27-apply-for-rbi-40-grade-a-officer-vacancies-10991164/",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Indian Express",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1sjWxnDlmDeEUvV9hZ_Im-WKx63-WEcfF (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142559689455582",
-      "instagramId": "18424237774086143",
-      "instagramCommentId": "18112402310204827",
-      "facebookCommentId": "122142559689455582_1194082469821004",
-      "at": 1797573345231
-    },
-    {
-      "id": "s_e24f446b",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Centre Launches B.E.T.I. Drive With Amazon Saheli to Boost Women's Skills & Jobs",
-      "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350922",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: PIB",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1IrcPmUNrvrWmm1tN7t83IUrBJMFo3-et (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142550287455582",
-      "instagramId": "18138366430747154",
-      "instagramCommentId": "18139976491676135",
-      "facebookCommentId": "122142550287455582_1145140548396507",
-      "at": 1797569244641
     }
   ],
   "failed": [],

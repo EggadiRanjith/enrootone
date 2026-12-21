@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 191,
+  "lastSheetRow": 193,
   "seen": {
-    "s_2296ca0b": 1797619708829,
-    "s_9ae2b060": 1797621692286,
     "s_188fd118": 1797634094553,
     "s_8733f0d9": 1797638378372,
     "s_d39adbd5": 1797641296547,
@@ -13,9 +11,33 @@
     "s_d49b3ce8": 1797814059498,
     "s_90699c98": 1797864523736,
     "s_229666ba": 1797870126040,
-    "s_ce8a02f4": 1797878910372
+    "s_ce8a02f4": 1797878910372,
+    "s_ed23cd53": 1797886144935
   },
   "published": [
+    {
+      "id": "s_ed23cd53",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "భీమవరంలో గడ్డితో వైఎస్ జగన్ భారీ చిత్రం! పుట్టినరోజు వేడుకల్లో వినూత్న గ్రాస్ ఆర్ట్",
+      "link": "sheet://row-193",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (8362 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797859271/enrootone/"
+      ],
+      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
+      "facebookId": "1171515032132529",
+      "instagramId": "18116742113266840",
+      "instagramCommentId": "18122956406020582",
+      "facebookCommentId": "1171515032132529_1731735425335687",
+      "at": 1797886144935
+    },
     {
       "id": "s_ce8a02f4",
       "channelId": "ts-ap",
@@ -264,55 +286,18 @@
       "facebookId": "1727337992448760",
       "instagramId": "18098705444695755",
       "at": 1797634094553
-    },
-    {
-      "id": "s_9ae2b060",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "చిన్న వయసులోనే అదుర్స్ డాన్స్! మట్టిలో మాణిక్యంలా మెరిసిన చిన్నారి వీడియో వైరల్",
-      "link": "sheet://row-164",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (7789 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797533260/enrootone/"
-      ],
-      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
-      "facebookId": "1553551396608088",
-      "instagramId": "18105393995649264",
-      "instagramCommentId": "18580746421072901",
-      "facebookCommentId": "1553551396608088_1183523907374244",
-      "at": 1797621692286
-    },
-    {
-      "id": "s_2296ca0b",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "విభజన గాయం ఇంకా మానలేదు! ఏపీ అసెంబ్లీలో డిప్యూటీ సీఎం పవన్ కళ్యాణ్ భావోద్వేగ వ్యాఖ్యలు",
-      "link": "sheet://row-162",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (8607 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797533203/enrootone/"
-      ],
-      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
-      "facebookId": "1212095864844659",
-      "instagramId": "18487726573115514",
-      "instagramCommentId": "18512948401103489",
-      "facebookCommentId": "1212095864844659_2567964657028634",
-      "at": 1797619708829
     }
   ],
   "failed": [
+    {
+      "id": "s_ed23cd53",
+      "title": "భీమవరంలో గడ్డితో వైఎస్ జగన్ భారీ చిత్రం! పుట్టినరోజు వేడుకల్లో వినూత్న గ్రాస్ ఆర్ట్",
+      "errors": [
+        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
+      ],
+      "partialSuccess": true,
+      "at": 1797886144935
+    },
     {
       "id": "s_ce8a02f4",
       "title": "బ్లడ్ బ్యాంక్‌కు 2 వేల గజాల స్థలం ఇచ్చింది ఆయనే! సీఎం చంద్రబాబుపై చిరంజీవి భావోద్వేగం",
@@ -411,24 +396,6 @@
       ],
       "partialSuccess": true,
       "at": 1797634094553
-    },
-    {
-      "id": "s_9ae2b060",
-      "title": "చిన్న వయసులోనే అదుర్స్ డాన్స్! మట్టిలో మాణిక్యంలా మెరిసిన చిన్నారి వీడియో వైరల్",
-      "errors": [
-        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
-      ],
-      "partialSuccess": true,
-      "at": 1797621692286
-    },
-    {
-      "id": "s_2296ca0b",
-      "title": "విభజన గాయం ఇంకా మానలేదు! ఏపీ అసెంబ్లీలో డిప్యూటీ సీఎం పవన్ కళ్యాణ్ భావోద్వేగ వ్యాఖ్యలు",
-      "errors": [
-        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
-      ],
-      "partialSuccess": true,
-      "at": 1797619708829
     }
   ],
   "blocked": []

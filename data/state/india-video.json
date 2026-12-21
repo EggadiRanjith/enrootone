@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 100,
+  "lastSheetRow": 102,
   "seen": {
-    "s_24e9df6a": 1797619918254,
-    "s_763a1415": 1797621870302,
     "s_4a96ee6a": 1797634192688,
     "s_c6d5a9ef": 1797638598468,
     "s_b0da78f4": 1797648757376,
@@ -16,9 +14,30 @@
     "s_390ce410": 1797706078999,
     "s_518259df": 1797864645286,
     "s_1a456458": 1797870303359,
-    "s_f2ab0bca": 1797879059581
+    "s_f2ab0bca": 1797879059581,
+    "s_9ff1c042": 1797886249699
   },
   "published": [
+    {
+      "id": "s_9ff1c042",
+      "channelId": "india",
+      "regionHint": "andhra-pradesh",
+      "title": "36-Foot Hanuman Statue Removed for Andhra Road Widening; New Idol Planned",
+      "link": "sheet://row-102",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (2029 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797859324/enrootone/"
+      ],
+      "facebookId": "4533079780266272",
+      "instagramId": "17902368633654525",
+      "at": 1797886249699
+    },
     {
       "id": "s_f2ab0bca",
       "channelId": "india",
@@ -322,50 +341,6 @@
       "instagramCommentId": "18094522577263856",
       "facebookCommentId": "1111974915228471_1436667578675182",
       "at": 1797634192688
-    },
-    {
-      "id": "s_763a1415",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "‘Jai Jagannath’ Echoes in Toronto as 30,000+ Join PM Modi Diaspora Event",
-      "link": "sheet://row-56",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (6509 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532965/enrootone/"
-      ],
-      "facebookId": "1147113461476550",
-      "instagramId": "17921274528510474",
-      "instagramCommentId": "18391607392224769",
-      "facebookCommentId": "1147113461476550_1841374770314666",
-      "at": 1797621870302
-    },
-    {
-      "id": "s_24e9df6a",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "JP Nadda Contrasts Vajpayee & Rahul Gandhi, Accuses Congress of Obstruction",
-      "link": "sheet://row-54",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (24056 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532950/enrootone/"
-      ],
-      "facebookId": "30699296292992438",
-      "instagramId": "17917497813580587",
-      "instagramCommentId": "18150782845587174",
-      "facebookCommentId": "30699296292992438_1183746220680224",
-      "at": 1797619918254
     }
   ],
   "failed": [],

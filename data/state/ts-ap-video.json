@@ -1,11 +1,6 @@
 {
   "lastSheetRow": 172,
   "seen": {
-    "s_cff517b3": 1797520685826,
-    "s_e6333e59": 1797535685916,
-    "s_e427d20c": 1797536913251,
-    "s_37f68f47": 1797540617056,
-    "s_d49b3ce8": 1797551911747,
     "s_fa5ba987": 1797562311724,
     "s_51032993": 1797569406436,
     "s_e35c63c5": 1797573544598,
@@ -22,9 +17,33 @@
     "s_692954c3": 1797655755490,
     "s_4417d0fd": 1797659447148,
     "s_f2fc4bb6": 1797670189873,
-    "s_1455ad16": 1797677279372
+    "s_1455ad16": 1797677279372,
+    "s_d49b3ce8": 1797814059498
   },
   "published": [
+    {
+      "id": "s_d49b3ce8",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "చంద్రబాబు నిజమైన పెర్ఫార్మర్! అమరావతి వేదికగా కేంద్ర మంత్రి ప్రహ్లాద్ జోషి ప్రశంస!",
+      "link": "sheet://row-134",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "backdrop_only",
+      "mediaCredit": "",
+      "mediaAudit": [
+        "Using text-first / studio editorial backdrop (no verified image passed)"
+      ],
+      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
+      "facebookId": "29802542886043247",
+      "instagramId": "18130913170909247",
+      "instagramCommentId": "18019747253978498",
+      "facebookCommentId": "29802542886043247_1720505576355517",
+      "at": 1797814059498
+    },
     {
       "id": "s_1455ad16",
       "channelId": "ts-ap",
@@ -416,129 +435,18 @@
       "instagramCommentId": "18028054001720016",
       "facebookCommentId": "1032838443232655_1157690263536157",
       "at": 1797562311724
-    },
-    {
-      "id": "s_d49b3ce8",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "చంద్రబాబు నిజమైన పెర్ఫార్మర్! అమరావతి వేదికగా కేంద్ర మంత్రి ప్రహ్లాద్ జోషి ప్రశంస!",
-      "link": "sheet://row-146",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (15733 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532657/enrootone/"
-      ],
-      "youtubeId": "-300WXX7CSo",
-      "youtubeUrl": "https://youtube.com/shorts/-300WXX7CSo",
-      "facebookId": "29076166442065572",
-      "instagramId": "18085897208721569",
-      "instagramCommentId": "17907148260376649",
-      "facebookCommentId": "29076166442065572_2036332704021456",
-      "at": 1797551911747
-    },
-    {
-      "id": "s_37f68f47",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "విశాఖలో అంతర్జాతీయ WOFA సదస్సు! ‘సర్టిఫైడ్ ఇన్ ఇండియా’ గ్లోబల్ బ్రాండ్ కావాలి!",
-      "link": "sheet://row-144",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (33700 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532647/enrootone/"
-      ],
-      "youtubeId": "JqJacmb3zyc",
-      "youtubeUrl": "https://youtube.com/shorts/JqJacmb3zyc",
-      "facebookId": "1166578169307773",
-      "instagramId": "17933306799184255",
-      "instagramCommentId": "18089395805354236",
-      "facebookCommentId": "1166578169307773_1509407068052511",
-      "at": 1797540617056
-    },
-    {
-      "id": "s_e427d20c",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "మధుర బాంకే బిహారీ ఆలయంలో రాహుల్ గాంధీ ప్రత్యేక పూజలు! యూపీలో రాజకీయ హీట్!",
-      "link": "sheet://row-142",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (11393 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532636/enrootone/"
-      ],
-      "youtubeId": "iQciO_fPoMM",
-      "youtubeUrl": "https://youtube.com/shorts/iQciO_fPoMM",
-      "facebookId": "1824464282171971",
-      "instagramId": "18127905146515511",
-      "instagramCommentId": "18207338041379302",
-      "facebookCommentId": "1824464282171971_1857536885450358",
-      "at": 1797536913251
-    },
-    {
-      "id": "s_e6333e59",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "రెండున్నరేళ్లకే అద్భుత జ్ఞాపకశక్తి! దేశ రాష్ట్రాల రాజధానులన్నీ గడగడా చెప్పిన చిన్నారి!",
-      "link": "sheet://row-140",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (18892 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797531478/enrootone/"
-      ],
-      "youtubeId": "O7Xq-fFHVWE",
-      "youtubeUrl": "https://youtube.com/shorts/O7Xq-fFHVWE",
-      "facebookId": "2330194404215405",
-      "instagramId": "18357395974253387",
-      "instagramCommentId": "18162360088518799",
-      "facebookCommentId": "2330194404215405_2448999448970854",
-      "at": 1797535685916
-    },
-    {
-      "id": "s_cff517b3",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "బాలయ్య ‘దాదా’ ట్రైలర్ మాస్ విధ్వంసం! డిసెంబర్ 24న థియేటర్లలోకి గోపీచంద్ మలినేని మూవీ!",
-      "link": "sheet://row-137",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (2400 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797519918/enrootone/"
-      ],
-      "youtubeId": "R1Nd1-wT4VY",
-      "youtubeUrl": "https://youtube.com/shorts/R1Nd1-wT4VY",
-      "facebookId": "1775984820711271",
-      "instagramId": "18125082301753085",
-      "instagramCommentId": "17949068826085603",
-      "facebookCommentId": "1775984820711271_2244959666278960",
-      "at": 1797520685826
     }
   ],
   "failed": [
+    {
+      "id": "s_d49b3ce8",
+      "title": "చంద్రబాబు నిజమైన పెర్ఫార్మర్! అమరావతి వేదికగా కేంద్ర మంత్రి ప్రహ్లాద్ జోషి ప్రశంస!",
+      "errors": [
+        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
+      ],
+      "partialSuccess": true,
+      "at": 1797814059498
+    },
     {
       "id": "s_1455ad16",
       "title": "దక్షిణేశ్వర్ కాళీ ఆలయంలో రజనీకాంత్ పూజలు! ప్రైవేట్ జెట్ వద్దని ఎకానమీ క్లాస్ ప్రయాణం",

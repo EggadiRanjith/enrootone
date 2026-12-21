@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 189,
+  "lastSheetRow": 191,
   "seen": {
-    "s_5f567960": 1797612789280,
     "s_2296ca0b": 1797619708829,
     "s_9ae2b060": 1797621692286,
     "s_188fd118": 1797634094553,
@@ -13,9 +12,33 @@
     "s_1455ad16": 1797677279372,
     "s_d49b3ce8": 1797814059498,
     "s_90699c98": 1797864523736,
-    "s_229666ba": 1797870126040
+    "s_229666ba": 1797870126040,
+    "s_ce8a02f4": 1797878910372
   },
   "published": [
+    {
+      "id": "s_ce8a02f4",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "బ్లడ్ బ్యాంక్‌కు 2 వేల గజాల స్థలం ఇచ్చింది ఆయనే! సీఎం చంద్రబాబుపై చిరంజీవి భావోద్వేగం",
+      "link": "sheet://row-191",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (2569 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797859257/enrootone/"
+      ],
+      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
+      "facebookId": "1728912762155191",
+      "instagramId": "18003203877114483",
+      "instagramCommentId": "18086164211374788",
+      "facebookCommentId": "1728912762155191_1178706701287186",
+      "at": 1797878910372
+    },
     {
       "id": "s_229666ba",
       "channelId": "ts-ap",
@@ -287,32 +310,18 @@
       "instagramCommentId": "18512948401103489",
       "facebookCommentId": "1212095864844659_2567964657028634",
       "at": 1797619708829
-    },
-    {
-      "id": "s_5f567960",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "మాంఝీ డైలాగ్‌తో సీఎం యోగి వార్నింగ్! బరేలీలో 50 వేల విద్యార్థులకు ట్యాబ్లెట్ల పంపిణీ",
-      "link": "sheet://row-160",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (17543 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797533023/enrootone/"
-      ],
-      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
-      "facebookId": "1787396235668778",
-      "instagramId": "17915928930305116",
-      "instagramCommentId": "18082777832568015",
-      "facebookCommentId": "1787396235668778_3132071630467422",
-      "at": 1797612789280
     }
   ],
   "failed": [
+    {
+      "id": "s_ce8a02f4",
+      "title": "బ్లడ్ బ్యాంక్‌కు 2 వేల గజాల స్థలం ఇచ్చింది ఆయనే! సీఎం చంద్రబాబుపై చిరంజీవి భావోద్వేగం",
+      "errors": [
+        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
+      ],
+      "partialSuccess": true,
+      "at": 1797878910372
+    },
     {
       "id": "s_229666ba",
       "title": "రూ.500 చలానా తప్పించుకునే యత్నం! కదులుతున్న కారు స్టీరింగ్ పట్టుకున్న ట్రాఫిక్ పోలీస్",
@@ -420,15 +429,6 @@
       ],
       "partialSuccess": true,
       "at": 1797619708829
-    },
-    {
-      "id": "s_5f567960",
-      "title": "మాంఝీ డైలాగ్‌తో సీఎం యోగి వార్నింగ్! బరేలీలో 50 వేల విద్యార్థులకు ట్యాబ్లెట్ల పంపిణీ",
-      "errors": [
-        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
-      ],
-      "partialSuccess": true,
-      "at": 1797612789280
     }
   ],
   "blocked": []

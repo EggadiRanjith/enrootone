@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 98,
+  "lastSheetRow": 100,
   "seen": {
-    "s_875fa6de": 1797613044941,
     "s_24e9df6a": 1797619918254,
     "s_763a1415": 1797621870302,
     "s_4a96ee6a": 1797634192688,
@@ -16,9 +15,32 @@
     "s_7e26eb05": 1797698982808,
     "s_390ce410": 1797706078999,
     "s_518259df": 1797864645286,
-    "s_1a456458": 1797870303359
+    "s_1a456458": 1797870303359,
+    "s_f2ab0bca": 1797879059581
   },
   "published": [
+    {
+      "id": "s_f2ab0bca",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "PM Modi Arrives for Day 2 of BJP National Executive Meet in Delhi",
+      "link": "sheet://row-100",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (29847 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797859295/enrootone/"
+      ],
+      "facebookId": "1195333769671195",
+      "instagramId": "17904589191476745",
+      "instagramCommentId": "17949404403089604",
+      "facebookCommentId": "1195333769671195_1980524012927452",
+      "at": 1797879059581
+    },
     {
       "id": "s_1a456458",
       "channelId": "india",
@@ -344,28 +366,6 @@
       "instagramCommentId": "18150782845587174",
       "facebookCommentId": "30699296292992438_1183746220680224",
       "at": 1797619918254
-    },
-    {
-      "id": "s_875fa6de",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Piyush Goyal Rules Out Dairy & Farm Concessions in India-US Trade Deal",
-      "link": "sheet://row-52",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (6964 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797532925/enrootone/"
-      ],
-      "facebookId": "1747909210241644",
-      "instagramId": "18141978907787093",
-      "instagramCommentId": "17910149634349610",
-      "facebookCommentId": "1747909210241644_1659980985173551",
-      "at": 1797613044941
     }
   ],
   "failed": [],

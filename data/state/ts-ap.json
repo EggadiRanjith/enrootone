@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 186,
+  "lastSheetRow": 187,
   "seen": {
-    "s_c144e48e": 1797551600700,
     "s_d49b3ce8": 1797554784692,
     "s_8008d2c7": 1797562010022,
     "s_f127be23": 1797569214741,
@@ -54,9 +53,32 @@
     "s_cb42f883": 1797792408702,
     "s_56632246": 1797797902923,
     "s_6000bd11": 1797799604416,
-    "s_316c4333": 1797810638923
+    "s_316c4333": 1797810638923,
+    "s_593dc7df": 1797814011220
   },
   "published": [
+    {
+      "id": "s_593dc7df",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ యువతకు 94 వేల ఉద్యోగాలు! జనవరిలో ఏఐ ఆధారిత 'నైపుణ్యం' పోర్టల్ ప్రారంభం!",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126231559",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1k3v9v_n_PupcOaGTYHuxwWFTPYYwOtTJ (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127658893489140",
+      "instagramId": "18010869239793707",
+      "instagramCommentId": "18157611487535759",
+      "facebookCommentId": "122127658893489140_1687185436210380",
+      "at": 1797814011220
+    },
     {
       "id": "s_316c4333",
       "channelId": "ts-ap",
@@ -845,28 +867,6 @@
       "instagramCommentId": "18131685725316047",
       "facebookCommentId": "122127067131489140_4703726116615479",
       "at": 1797562010022
-    },
-    {
-      "id": "s_c144e48e",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్‌లో 2027 న్యూ ఇయర్ వేడుకలకు కొత్త రూల్స్! అర్ధరాత్రి 1 గంట వరకే అనుమతి!",
-      "link": "https://www.sakshi.com/telugu-news/telangana/hyderabad-police-impose-restrictions-new-year-2027-celebrations-2990167",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Sakshi",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1CySp74EcydYoytQABbkvE2Y8DLaXk6yR (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127046581489140",
-      "instagramId": "18123323005969620",
-      "instagramCommentId": "18109641740636532",
-      "facebookCommentId": "122127046581489140_1546970800667953",
-      "at": 1797551600700
     }
   ],
   "failed": [

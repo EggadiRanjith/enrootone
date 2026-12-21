@@ -1,11 +1,6 @@
 {
   "lastSheetRow": 88,
   "seen": {
-    "s_d97afe4a": 1797551635439,
-    "s_397a0fd6": 1797554790825,
-    "s_33d505c": 1797554792614,
-    "s_28f0eb7a": 1797554794471,
-    "s_a811ec3a": 1797554797655,
     "s_1db3e672": 1797562042202,
     "s_e24f446b": 1797569244641,
     "s_d87f57bf": 1797573345231,
@@ -51,9 +46,30 @@
     "s_fc59f5d5": 1797797928617,
     "s_2ed0fef6": 1797799629684,
     "s_723a8fe0": 1797806793759,
-    "s_bb8e9245": 1797810659818
+    "s_bb8e9245": 1797810659818,
+    "s_ea0b7a5d": 1797814033796
   },
   "published": [
+    {
+      "id": "s_ea0b7a5d",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "NEET UG 2027 May Offer Choice Between Paper and Computer Mode; Dates Due by Jan-End",
+      "link": "https://indianexpress.com/article/education/nilekani-led-committee-likely-to-suggest-hybrid-mode-for-neet-2027-11009152/",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Indian Express",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1ZwBX-cvMtG_iFB9X1TK7dEOT3uGZmD0Z (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143209579455582",
+      "instagramId": "18208207450378054",
+      "at": 1797814033796
+    },
     {
       "id": "s_bb8e9245",
       "channelId": "india",
@@ -1052,28 +1068,6 @@
       "instagramCommentId": "18133529425977462",
       "facebookCommentId": "122142538113455582_1022737950903356",
       "at": 1797562042202
-    },
-    {
-      "id": "s_d97afe4a",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "IMD Warns of Dense Fog Across North India for 5 Days; Flights & Trains Hit",
-      "link": "https://www.livemint.com/news/india/dense-fog-likely-to-disrupt-transport-across-north-india-over-next-5-days-imd-11797518540932.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1nrD14jlQkfom100fm3WgPKy1xYeTvchF (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142516057455582",
-      "instagramId": "18272704303307587",
-      "instagramCommentId": "18197856154394883",
-      "facebookCommentId": "122142516057455582_2322170641895299",
-      "at": 1797551635439
     }
   ],
   "failed": [],

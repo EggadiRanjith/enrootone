@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 196,
+  "lastSheetRow": 198,
   "seen": {
-    "s_67092422": 1797638022342,
     "s_e35ebd5b": 1797641200706,
     "s_9ae2b060": 1797648380777,
     "s_8733f0d9": 1797648383068,
@@ -46,9 +45,32 @@
     "s_98aceb4d": 1797878856120,
     "s_30e51b6f": 1797886005350,
     "s_af4c8c97": 1797893214598,
-    "s_28c5517f": 1797894976228
+    "s_28c5517f": 1797894976228,
+    "s_770a252e": 1797900408207
   },
   "published": [
+    {
+      "id": "s_770a252e",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ భూగర్భ విద్యుత్ కేబుళ్లకు రూ.5,756 కోట్లు! ఏకంగా రూ.1,705 కోట్ల పెంపు",
+      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126233075",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1iCXL8Qjuxqranqtj9HvTgqiL_qqloKp7 (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127875979489140",
+      "instagramId": "18039642992672437",
+      "instagramCommentId": "18014475710782211",
+      "facebookCommentId": "122127875979489140_4184646261843491",
+      "at": 1797900408207
+    },
     {
       "id": "s_28c5517f",
       "channelId": "ts-ap",
@@ -832,28 +854,6 @@
       "instagramCommentId": "18197836390406366",
       "facebookCommentId": "122127259071489140_1828394285120783",
       "at": 1797641200706
-    },
-    {
-      "id": "s_67092422",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణ ఫీల్డ్ అసిస్టెంట్లకు శుభవార్త! జనవరి 1 నుంచి ఒకే హోదా, రూ.12,670 వేతనం",
-      "link": "https://www.eenadu.net/telugu-news/telangana/good-news-from-the-telangana-government-for-field-assistants/1801/126230537",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Eenadu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/10USrrdvkUxQXQCVdcYlqN0cHVxCU7vkO (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127250581489140",
-      "instagramId": "18106672730674906",
-      "instagramCommentId": "18180723112409937",
-      "facebookCommentId": "122127250581489140_2400453334052319",
-      "at": 1797638022342
     }
   ],
   "failed": [],

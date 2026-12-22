@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 104,
+  "lastSheetRow": 105,
   "seen": {
-    "s_2d06e99b": 1797638049410,
     "s_84695e6c": 1797641227183,
     "s_8b40ad64": 1797648411969,
     "s_b819bdfc": 1797655631870,
@@ -71,9 +70,32 @@
     "s_bc5c7b88": 1797893237796,
     "s_f2ab0bca": 1797894983539,
     "s_9ff1c042": 1797894985630,
-    "s_f3f6ca0": 1797894988260
+    "s_f3f6ca0": 1797894988260,
+    "s_a4cb1ec2": 1797900433040
   },
   "published": [
+    {
+      "id": "s_a4cb1ec2",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "NEET UG 2026: NTA Refunds ₹294.83 Crore to 19.32 Lakh Students After Re-Exam",
+      "link": "https://indianexpress.com/article/education/nta-refunds-rs-294-crore-neet-ug-2026-re-exam-application-fees-paper-leak-cancellation-lok-sabha-winter-session-11014943/",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Indian Express",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1W_an0TjpDkrF4M-XGMNb56VBhVHWQSfH (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143680483455582",
+      "instagramId": "18081778901735707",
+      "instagramCommentId": "18107375852639186",
+      "facebookCommentId": "122143680483455582_1905198250667576",
+      "at": 1797900433040
+    },
     {
       "id": "s_bc5c7b88",
       "channelId": "india",
@@ -1026,26 +1048,6 @@
       "instagramCommentId": "18002031312101324",
       "facebookCommentId": "122142779511455582_1694896988692794",
       "at": 1797641227183
-    },
-    {
-      "id": "s_2d06e99b",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Bombay HC Shields Shreya Ghoshal From AI Voice Cloning & Deepfake Misuse",
-      "link": "https://www.indiatoday.in/india/story/shreya-ghoshal-ai-voice-cloning-bombay-high-court-interim-injunction-3064486-2026-12-18",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: India Today",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1K3XmmrwPsfqK3VUQs7TDZ-ZThp0ThvDU (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142773373455582",
-      "instagramId": "17979955608159168",
-      "at": 1797638049411
     }
   ],
   "failed": [],

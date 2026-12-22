@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 199,
+  "lastSheetRow": 200,
   "seen": {
-    "s_1455ad16": 1797684407643,
-    "s_f2fc4bb6": 1797684409857,
     "s_b0ed257d": 1797691618055,
     "s_5faeb8a7": 1797698812495,
     "s_a6e74f9a": 1797700706591,
@@ -48,9 +46,32 @@
     "s_9d5d7d6b": 1797929182909,
     "s_8094945d": 1797929184731,
     "s_70b4894b": 1797936406257,
-    "s_16616078": 1797943603320
+    "s_16616078": 1797943603320,
+    "s_51a95557": 1797950806798
   },
   "published": [
+    {
+      "id": "s_51a95557",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణలో 68.10 లక్షల ఓట్లు తగ్గాయి! తుది ఓటర్ల జాబితా విడుదల, మీ జిల్లా లెక్కలివే",
+      "link": "https://www.10tv.in/telugu-news/telangana/telangana-sir-process-completed-68-lakh-voters-reduced-sh-1173229.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: 10TV",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/13NYEX5jRbqSmtpAu-Vup-bTKrVsLQLG7 (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127991083489140",
+      "instagramId": "17885185959548555",
+      "instagramCommentId": "18093919724276538",
+      "facebookCommentId": "122127991083489140_2257376545155521",
+      "at": 1797950806798
+    },
     {
       "id": "s_16616078",
       "channelId": "ts-ap",

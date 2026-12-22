@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 107,
   "seen": {
-    "s_30abaea7": 1797684433697,
     "s_52473998": 1797691647201,
     "s_f2451e37": 1797698840143,
     "s_67a7740": 1797700734782,
@@ -75,9 +74,32 @@
     "s_4dcfa965": 1797929193899,
     "s_2acc732c": 1797929195504,
     "s_d170b0ce": 1797936434197,
-    "s_810116e4": 1797943626294
+    "s_810116e4": 1797943626294,
+    "s_f3050835": 1797950832831
   },
   "published": [
+    {
+      "id": "s_f3050835",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "CUET PG 2027 Registration Opens: Apply by Jan 11 at nta.gov.in; Exams March 2",
+      "link": "https://indianexpress.com/article/education/cuet-pg-2027-application-out-nta-gov-in-steps-register-eligibility-criteria-registration-fee-exam-date-11015901/",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Indian Express",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/11TZxkh6G_biujEkzeTzwD-5wxTJPqZI_ (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143966563455582",
+      "instagramId": "18483299983140604",
+      "instagramCommentId": "17947614189387399",
+      "facebookCommentId": "122143966563455582_1679082060897998",
+      "at": 1797950832831
+    },
     {
       "id": "s_810116e4",
       "channelId": "india",
@@ -1006,28 +1028,6 @@
       "facebookCommentId": "122142931437455582_2296696117564734",
       "instagramCommentId": "18033129713872290",
       "at": 1797691647201
-    },
-    {
-      "id": "s_30abaea7",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Delhi Hikes Residential Circle Rates Up to 20% After 12 Years; Offices Get Relief",
-      "link": "https://indianexpress.com/article/delhi/delhi-circle-rates-hike-commercial-industrial-rates-cut-explained-11007603/",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Indian Express",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1qnNwOZ3OxJpNeUpOEGqrQkcalyHuq9xM (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142894345455582",
-      "instagramId": "17922874971254112",
-      "instagramCommentId": "18087169010359534",
-      "facebookCommentId": "122142894345455582_1935422287440285",
-      "at": 1797684433697
     }
   ],
   "failed": [],

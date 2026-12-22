@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 202,
+  "lastSheetRow": 204,
   "seen": {
-    "s_5faeb8a7": 1797698812495,
-    "s_a6e74f9a": 1797700706591,
     "s_b20fb513": 1797713232216,
     "s_46153d9e": 1797716489219,
     "s_871730d1": 1797727630741,
@@ -47,9 +45,32 @@
     "s_70b4894b": 1797936406257,
     "s_16616078": 1797943603320,
     "s_51a95557": 1797950806798,
-    "s_b721376f": 1797958020626
+    "s_b721376f": 1797958020626,
+    "s_96f16897": 1797965234852
   },
   "published": [
+    {
+      "id": "s_96f16897",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "రైలు ప్రయాణికులకు బిగ్ అలర్ట్! డిసెంబర్ 26–28 మధ్య 14 రోజువారీ రైళ్లు రద్దు",
+      "link": "https://www.eenadu.net/telugu-news/telangana/sc-railway-temporarily-cancelled-14-daily-trains/1801/126233337",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1yDossPruokdjaQqOwxKDHpKfX5LU6emO (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128035879489140",
+      "instagramId": "17884100028633464",
+      "instagramCommentId": "18122424869015651",
+      "facebookCommentId": "122128035879489140_1192163313569176",
+      "at": 1797965234852
+    },
     {
       "id": "s_b721376f",
       "channelId": "ts-ap",
@@ -811,50 +832,6 @@
       "instagramCommentId": "18210495856378143",
       "facebookCommentId": "122127458679489140_1835446977671443",
       "at": 1797713232216
-    },
-    {
-      "id": "s_a6e74f9a",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీ గ్రామీణాభివృద్ధిలో మార్పులు! 48 విభాగాల ప్రక్షాళన, ఉప్పాడకు రూ.323 కోట్ల సీ వాల్",
-      "link": "https://tv9telugu.com/andhra-pradesh/ap-deputy-cm-pawan-kalyan-announces-major-rural-development-reforms-focuses-on-pithapuram-development-1984047.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1thLfHkxOSf2edWxqsbAJVH7xn4uO3jXh (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127425823489140",
-      "instagramId": "18140893444638258",
-      "instagramCommentId": "18112186196130548",
-      "facebookCommentId": "122127425823489140_2207483156643731",
-      "at": 1797700706592
-    },
-    {
-      "id": "s_5faeb8a7",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణ టెట్ అభ్యర్థులకు అలర్ట్! జనవరి 3 నుంచి 7 వరకు 10 సెషన్లలో ఆన్‌లైన్ పరీక్షలు",
-      "link": "https://tv9telugu.com/career-jobs/telangana-tg-tet-january-2027-exam-schedule-released-check-dates-timings-and-shifts-1983891.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1xT8KiDMFs7xkpdchu0n2Gm_xYL-DXOS0 (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127420819489140",
-      "instagramId": "18141224080731985",
-      "instagramCommentId": "18119112916865576",
-      "facebookCommentId": "122127420819489140_2061859121867767",
-      "at": 1797698812495
     }
   ],
   "failed": [],

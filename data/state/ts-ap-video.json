@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 201,
+  "lastSheetRow": 203,
   "seen": {
     "s_d49b3ce8": 1797814059498,
     "s_90699c98": 1797864523736,
@@ -13,9 +13,37 @@
     "s_595c94c5": 1797922224376,
     "s_9d5d7d6b": 1797923338750,
     "s_50b175c3": 1797940810196,
-    "s_67c07aef": 1797951013666
+    "s_67c07aef": 1797951013666,
+    "s_84fed2f7": 1797958270793
   },
   "published": [
+    {
+      "id": "s_84fed2f7",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "షాబాద్‌లో 300 ఎకరాల కేటాయింపుపై కవిత ఫైర్! వడ్డెర కుటుంబాలకు సాయం ఏదని సూటి ప్రశ్న",
+      "link": "sheet://row-203",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (33107 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797859491/enrootone/"
+      ],
+      "youtubeId": "ctVkG0Zetr8",
+      "youtubeUrl": "https://youtube.com/shorts/ctVkG0Zetr8",
+      "facebookId": "122128016829489140",
+      "facebookVideoId": "1563672779145322",
+      "facebookPostId": "122128016829489140",
+      "facebookPermalink": "/reel/1563672779145322/",
+      "facebookVideoStatus": "ready",
+      "instagramId": "18139740886771407",
+      "instagramCommentId": "18087807488766497",
+      "at": 1797958270794
+    },
     {
       "id": "s_67c07aef",
       "channelId": "ts-ap",

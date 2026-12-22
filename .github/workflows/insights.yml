@@ -1,0 +1,43 @@
+name: EnrootOne 30-Day Insights & Diagnostics
+
+on:
+  workflow_dispatch:
+
+jobs:
+  insights:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Fetch 30-Day FB, IG & YouTube Insights
+        env:
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_FB_PAGE_ID: ${{ secrets.META_FB_PAGE_ID }}
+          META_PAGE_ACCESS_TOKEN_TSAP: ${{ secrets.META_PAGE_ACCESS_TOKEN_TSAP }}
+          META_IG_USER_ID_TSAP: ${{ secrets.META_IG_USER_ID_TSAP }}
+          META_FB_PAGE_ID_TSAP: ${{ secrets.META_FB_PAGE_ID_TSAP }}
+          META_PAGE_ACCESS_TOKEN_INDIA: ${{ secrets.META_PAGE_ACCESS_TOKEN_INDIA }}
+          META_IG_USER_ID_INDIA: ${{ secrets.META_IG_USER_ID_INDIA }}
+          META_FB_PAGE_ID_INDIA: ${{ secrets.META_FB_PAGE_ID_INDIA }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_ID_INDIA: ${{ secrets.YOUTUBE_CLIENT_ID_INDIA }}
+          YOUTUBE_CLIENT_SECRET_INDIA: ${{ secrets.YOUTUBE_CLIENT_SECRET_INDIA }}
+          YOUTUBE_REFRESH_TOKEN_INDIA: ${{ secrets.YOUTUBE_REFRESH_TOKEN_INDIA }}
+        run: node scripts/fetch_insights.mjs
+
+      - name: Upload 30-Day Insights JSON
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: enrootone-insights-30d
+          path: out/insights-30d.json
+          retention-days: 14

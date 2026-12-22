@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { buildCloudStockQuery, buildOpenAiImagePrompt, canonicalizeStoryUrl, decodeHtmlEntities, extractArticleFromHtml, extractCloudinaryPosterUrl, filterFreshCandidates, getImageDimensions, isPostSubmodeEnabled, isSimilarTitle, isTsApRelevantStory, loadChannelConfig, parseCsvRows, parseFeedTimestamp, parseHashtagList, pickBalancedBatch, rankStoriesByImportance, resolveStoryMediaNode, sheetRowsToStories } from '../src/automation/collect.mjs';
 import { classifyTonePolicy, loadBrowserMatcherContext, polishStoryWithSafeAI } from '../src/automation/ai_polish.mjs';
 import { assessCoverInfo, runQualityGate, shouldHoldForHumanApproval } from '../src/automation/gatekeeper.mjs';
-import { postFacebookFirstComment, postInstagramFirstComment, publishFacebookSinglePhoto, resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
+import { postFacebookFirstComment, postInstagramFirstComment, publishFacebookReel, publishFacebookSinglePhoto, resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 import { extractCloudinaryAssetFromUrl } from '../src/automation/storage_host.mjs';
 import { buildYoutubeShortTitle, isYoutubeConfigured, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
 import { computeAdaptiveVideoMediaBox, fitCompactHook, resolveVideoShowcaseMode } from '../src/video/layout_policy.mjs';
@@ -1260,6 +1260,68 @@ assert.equal(boxNone.mode, 'none');
     assert.ok(calls[1].url.endsWith('/page_1/photos'));
     assert.ok(calls[1].body.includes('published=true'));
     assert.ok(calls[1].body.includes('slide-01.png'));
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+}
+
+// 28. Facebook Page Video Reels API (START -> UPLOAD -> FINISH -> status verification)
+{
+  const autopostSrc = fs.readFileSync(path.join(REPO_ROOT, 'scripts/autopost.mjs'), 'utf8');
+  assert.ok(autopostSrc.includes('publishFacebookReel('), 'autopost.mjs must call publishFacebookReel for video mode');
+
+  const origFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url, init = {}) => {
+    const u = String(url);
+    calls.push({ url: u, method: init.method || 'GET', headers: init.headers || {}, body: init.body });
+    if (u.includes('fields=access_token')) {
+      return { ok: true, json: async () => ({ access_token: 'page-tok-reels' }) };
+    }
+    if (u.endsWith('/page_1/video_reels')) {
+      const bodyStr = String(init.body || '');
+      if (bodyStr.includes('upload_phase=start')) {
+        return { ok: true, json: async () => ({ video_id: 'vid_777', upload_url: 'https://rupload.facebook.com/video-upload/v21.0/vid_777' }) };
+      }
+      if (bodyStr.includes('upload_phase=finish')) {
+        assert.ok(bodyStr.includes('video_id=vid_777'));
+        assert.ok(bodyStr.includes('video_state=PUBLISHED'));
+        return { ok: true, json: async () => ({ success: true, post_id: 'page_1_reel_888' }) };
+      }
+    }
+    if (u.startsWith('https://rupload.facebook.com/video-upload/')) {
+      assert.equal(init.headers?.Authorization, 'OAuth page-tok-reels');
+      assert.equal(init.headers?.offset, '0');
+      assert.equal(init.headers?.file_size, '8');
+      return { ok: true, json: async () => ({ success: true }) };
+    }
+    if (u.includes('/vid_777?fields=status,permalink_url,published')) {
+      return {
+        ok: true,
+        json: async () => ({
+          published: true,
+          permalink_url: 'https://www.facebook.com/reel/888',
+          status: { video_status: 'ready', processing_phase: { status: 'complete' } }
+        })
+      };
+    }
+    throw new Error(`Unexpected fetch URL in FB Reel test: ${u}`);
+  };
+  try {
+    const reelRes = await publishFacebookReel({
+      fbPageId: 'page_1',
+      accessToken: 'sys-tok',
+      videoUrl: 'https://cdn.example.com/clip.mp4',
+      file: { fileName: 'clip.mp4', buffer: Buffer.from('mp4bytes') },
+      caption: 'Reel caption #EnrootOne'
+    });
+    assert.equal(reelRes.id, 'page_1_reel_888');
+    assert.equal(reelRes.videoId, 'vid_777');
+    assert.equal(reelRes.postId, 'page_1_reel_888');
+    assert.equal(reelRes.status, 'ready');
+    assert.equal(reelRes.published, true);
+    assert.equal(reelRes.permalinkUrl, 'https://www.facebook.com/reel/888');
+    assert.equal(calls.length, 5);
   } finally {
     globalThis.fetch = origFetch;
   }

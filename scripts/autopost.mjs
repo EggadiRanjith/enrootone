@@ -17,7 +17,7 @@ import { classifyTonePolicy, polishStoryWithSafeAI } from '../src/automation/ai_
 import { createBatchRenderer, removeDirSafe } from '../src/automation/render_carousel.mjs';
 import { CLIP_DURATION_FRAMES, createVideoRenderer } from '../src/automation/render_video.mjs';
 import { destroyCloudinaryAssets, destroySourceCloudinaryVideo, isCloudinaryConfigured, uploadTempPngsToCloudinary, uploadTempVideoToCloudinary } from '../src/automation/storage_host.mjs';
-import { postFacebookFirstComment, postInstagramFirstComment, publishFacebookCarousel, publishFacebookSinglePhoto, publishFacebookVideo, publishInstagramCarousel, publishInstagramReel, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
+import { postFacebookFirstComment, postInstagramFirstComment, publishFacebookCarousel, publishFacebookReel, publishFacebookSinglePhoto, publishFacebookVideo, publishInstagramCarousel, publishInstagramReel, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 import { isYoutubeConfigured, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
 import {
   loadPendingQueue,
@@ -249,8 +249,23 @@ async function publishItemWithChecks({
 
     if (fbPageId) {
       if (mode === 'video') {
-        publishTasks.push(
-          publishFacebookVideo({
+        const useFbReelsApi = channel?.fbReelsEnabled !== false;
+        const fbVideoTask = useFbReelsApi
+          ? publishFacebookReel({
+            fbPageId,
+            accessToken,
+            videoUrl: publicUrls[0],
+            file: files[0],
+            caption: item.socialCaption
+          }).then(fbRes => {
+            publishedResults.facebookId = fbRes.id;
+            publishedResults.facebookVideoId = fbRes.videoId;
+            publishedResults.facebookPostId = fbRes.postId;
+            publishedResults.facebookPermalink = fbRes.permalinkUrl;
+            publishedResults.facebookVideoStatus = fbRes.status;
+            console.log(`  Published Facebook Reel: postId=${fbRes.postId} videoId=${fbRes.videoId} status=${fbRes.status}${fbRes.permalinkUrl ? ` url=${fbRes.permalinkUrl}` : ''}`);
+          })
+          : publishFacebookVideo({
             fbPageId,
             accessToken,
             videoUrl: publicUrls[0],
@@ -259,10 +274,12 @@ async function publishItemWithChecks({
           }).then(fbRes => {
             publishedResults.facebookId = fbRes.id;
             console.log(`  Published Facebook Video ID: ${fbRes.id}`);
-          }).catch(err => {
+          });
+        publishTasks.push(
+          fbVideoTask.catch(err => {
             publishedResults.facebookError = err.message;
             platformErrors.push(`Facebook: ${err.message}`);
-            console.error(`  Facebook Video publish FAILED: ${err.message}`);
+            console.error(`  Facebook ${useFbReelsApi ? 'Reel' : 'Video'} publish FAILED: ${err.message}`);
           })
         );
       } else {

@@ -193,6 +193,108 @@ export async function publishInstagramReel({ igUserId, accessToken, videoUrl, ca
   return { id: published.id };
 }
 
+async function verifyFacebookVideoStatus({ videoId, pageToken, maxWaitMs = 90000 }) {
+  const started = Date.now();
+  let lastPayload = {};
+  while (Date.now() - started < maxWaitMs) {
+    const res = await fetch(
+      `${GRAPH_BASE}/${encodeURIComponent(videoId)}?fields=status,permalink_url,published&access_token=${encodeURIComponent(pageToken)}`,
+      { signal: AbortSignal.timeout(15000) }
+    );
+    const payload = await res.json().catch(() => ({}));
+    lastPayload = payload;
+    if (res.ok && !payload.error) {
+      const st = payload.status || {};
+      const videoStatus = String(st.video_status || '').toLowerCase();
+      const procStatus = String(st.processing_phase?.status || '').toLowerCase();
+      const pubStatus = String(st.publishing_phase?.status || '').toLowerCase();
+      if (videoStatus === 'error' || procStatus === 'error' || pubStatus === 'error') {
+        throw new Error(`Facebook Reel processing failed (${videoId}): ${JSON.stringify(st)}`);
+      }
+      if (videoStatus === 'ready' || (procStatus === 'complete' && (payload.published === true || pubStatus === 'complete'))) {
+        return {
+          videoStatus: st.video_status || 'ready',
+          published: Boolean(payload.published ?? true),
+          permalinkUrl: payload.permalink_url ? String(payload.permalink_url) : ''
+        };
+      }
+    }
+    await new Promise(r => setTimeout(r, 4000));
+  }
+  const fallbackSt = lastPayload?.status || {};
+  return {
+    videoStatus: fallbackSt.video_status || 'processing_timeout',
+    published: Boolean(lastPayload?.published),
+    permalinkUrl: lastPayload?.permalink_url ? String(lastPayload.permalink_url) : ''
+  };
+}
+
+/**
+ * Publishes an explicit Facebook Page Reel via Meta's 3-step video_reels protocol:
+ * START -> UPLOAD (binary buffer preferred, HTTPS file_url fallback) -> FINISH -> Status Verification.
+ */
+export async function publishFacebookReel({ fbPageId, accessToken, videoUrl, file, caption }) {
+  const pageToken = await resolvePageAccessToken(fbPageId, accessToken);
+
+  // 1. START phase
+  const startRes = await graphPost(`/${encodeURIComponent(fbPageId)}/video_reels`, {
+    upload_phase: 'start',
+    access_token: pageToken
+  });
+  const videoId = String(startRes.video_id || '').trim();
+  const uploadUrl = String(startRes.upload_url || '').trim();
+  if (!videoId || !uploadUrl) {
+    throw new Error(`Facebook Reel START failed: missing video_id or upload_url (${JSON.stringify(startRes)})`);
+  }
+
+  // 2. UPLOAD phase (prefer direct binary upload to rupload.facebook.com so remote URL cleanup never races)
+  const hasBuffer = Boolean(file?.buffer && file.buffer.length > 0);
+  if (!hasBuffer && (!videoUrl || !/^https:\/\//i.test(videoUrl))) {
+    throw new Error('Facebook Reel UPLOAD requires either a binary MP4 buffer or a public HTTPS videoUrl.');
+  }
+  const uploadHeaders = hasBuffer
+    ? {
+      Authorization: `OAuth ${pageToken}`,
+      offset: '0',
+      file_size: String(file.buffer.length)
+    }
+    : {
+      Authorization: `OAuth ${pageToken}`,
+      file_url: videoUrl
+    };
+  const uploadRes = await fetch(uploadUrl, {
+    method: 'POST',
+    headers: uploadHeaders,
+    body: hasBuffer ? file.buffer : undefined,
+    signal: AbortSignal.timeout(90000)
+  });
+  const uploadPayload = await uploadRes.json().catch(() => ({}));
+  if (!uploadRes.ok || uploadPayload?.error || uploadPayload?.success === false) {
+    throw new Error(`Facebook Reel UPLOAD failed (${uploadRes.status}): ${uploadPayload?.error?.message || uploadPayload?.debug_info?.message || JSON.stringify(uploadPayload)}`);
+  }
+
+  // 3. FINISH phase (explicit PUBLISHED Reel state)
+  const finishRes = await graphPost(`/${encodeURIComponent(fbPageId)}/video_reels`, {
+    upload_phase: 'finish',
+    video_id: videoId,
+    video_state: 'PUBLISHED',
+    description: caption,
+    access_token: pageToken
+  });
+  const postId = String(finishRes.post_id || '').trim();
+
+  // 4. VERIFY processing & published state + permalink
+  const verification = await verifyFacebookVideoStatus({ videoId, pageToken, maxWaitMs: 90000 });
+  return {
+    id: postId || videoId,
+    videoId,
+    postId: postId || videoId,
+    permalinkUrl: verification.permalinkUrl,
+    status: verification.videoStatus,
+    published: verification.published
+  };
+}
+
 export async function publishFacebookVideo({ fbPageId, accessToken, videoUrl, file, caption }) {
   const pageToken = await resolvePageAccessToken(fbPageId, accessToken);
   if (videoUrl && /^https:\/\//i.test(videoUrl)) {

@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 108,
   "seen": {
-    "s_7c65cf9": 1797677406969,
     "s_507a70e9": 1797684547634,
     "s_d91f4274": 1797691812879,
     "s_7e26eb05": 1797698982808,
@@ -16,15 +15,15 @@
     "s_480741f7": 1797914955098,
     "s_a46590a2": 1797922374801,
     "s_4dcfa965": 1797923460421,
-    "s_b353a045": 1797936620899
+    "s_74aff39c": 1797940889766
   },
   "published": [
     {
-      "id": "s_b353a045",
+      "id": "s_74aff39c",
       "channelId": "india",
       "regionHint": "telangana",
-      "title": "PM Modi Arrives at Parliament for Winter Session as 7 Key Bills Take Centre Stage",
-      "link": "sheet://row-97",
+      "title": "Chhattisgarh Removes Intelligence Chief & Collector After Assembly Protest Breach",
+      "link": "sheet://row-99",
       "presetId": "post-001",
       "mode": "video",
       "slides": 1,
@@ -33,13 +32,11 @@
       "mediaSource": "cloudinary_video",
       "mediaCredit": "Video: EnrootOne Desk",
       "mediaAudit": [
-        "Cloudinary video READY (5943 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797861215/enrootone/"
+        "Cloudinary video READY (3941 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797861296/enrootone/"
       ],
-      "facebookId": "1203850585513185",
-      "instagramId": "18113563538358637",
-      "instagramCommentId": "17896879821619594",
-      "facebookCommentId": "1203850585513185_2234409494091286",
-      "at": 1797936620899
+      "facebookId": "1526906716028966",
+      "instagramId": "18485997340139699",
+      "at": 1797940889766
     },
     {
       "id": "s_4dcfa965",
@@ -338,26 +335,6 @@
       "instagramCommentId": "18136970461845573",
       "facebookCommentId": "1202384868894614_2082287012475984",
       "at": 1797684547634
-    },
-    {
-      "id": "s_7c65cf9",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Nayanthara and Vignesh Shivan Offer Prayers at Annamalaiyar Temple Amid Fan Rush",
-      "link": "sheet://row-70",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (10254 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797579767/enrootone/"
-      ],
-      "facebookId": "1179716394779171",
-      "instagramId": "18077335631788471",
-      "at": 1797677406969
     }
   ],
   "failed": [],

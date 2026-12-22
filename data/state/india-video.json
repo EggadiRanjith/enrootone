@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 108,
   "seen": {
-    "s_9ce18932": 1797670426969,
     "s_7c65cf9": 1797677406969,
     "s_507a70e9": 1797684547634,
     "s_d91f4274": 1797691812879,
@@ -16,9 +15,32 @@
     "s_b2f43b84": 1797907762558,
     "s_480741f7": 1797914955098,
     "s_a46590a2": 1797922374801,
-    "s_4dcfa965": 1797923460421
+    "s_4dcfa965": 1797923460421,
+    "s_b353a045": 1797936620899
   },
   "published": [
+    {
+      "id": "s_b353a045",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "PM Modi Arrives at Parliament for Winter Session as 7 Key Bills Take Centre Stage",
+      "link": "sheet://row-97",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (5943 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797861215/enrootone/"
+      ],
+      "facebookId": "1203850585513185",
+      "instagramId": "18113563538358637",
+      "instagramCommentId": "17896879821619594",
+      "facebookCommentId": "1203850585513185_2234409494091286",
+      "at": 1797936620899
+    },
     {
       "id": "s_4dcfa965",
       "channelId": "india",
@@ -336,28 +358,6 @@
       "facebookId": "1179716394779171",
       "instagramId": "18077335631788471",
       "at": 1797677406969
-    },
-    {
-      "id": "s_9ce18932",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Congress Shares Rally Clip Claiming ‘Informers Inside CBI, ED & IT’",
-      "link": "sheet://row-68",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (28902 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797533300/enrootone/"
-      ],
-      "facebookId": "2787224121734302",
-      "instagramId": "17971191924227256",
-      "instagramCommentId": "18224968606344578",
-      "facebookCommentId": "2787224121734302_1844069296867176",
-      "at": 1797670426969
     }
   ],
   "failed": [],

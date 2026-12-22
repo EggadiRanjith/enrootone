@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 204,
+  "lastSheetRow": 206,
   "seen": {
     "s_b20fb513": 1797713232216,
     "s_46153d9e": 1797716489219,
@@ -46,9 +46,32 @@
     "s_16616078": 1797943603320,
     "s_51a95557": 1797950806798,
     "s_b721376f": 1797958020626,
-    "s_96f16897": 1797965234852
+    "s_96f16897": 1797965234852,
+    "s_c676777d": 1797969843299
   },
   "published": [
+    {
+      "id": "s_c676777d",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ నిరుద్యోగులకు శుభవార్త! సచివాలయ ఏఎస్‌వో డైరెక్ట్ రిక్రూట్‌మెంట్ కోటా 75%కి పెంపు",
+      "link": "https://www.10tv.in/telugu-news/andhra-pradesh/ap-government-increased-secretariat-asos-jobs-quota-to-75-percent-sn-1172909.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: 10TV",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1lvkfIeneEtZWq78DD8u9tk6aucql8Jcj (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128049127489140",
+      "instagramId": "18134806444881281",
+      "instagramCommentId": "17893241670624982",
+      "facebookCommentId": "122128049127489140_1850309049522981",
+      "at": 1797969843300
+    },
     {
       "id": "s_96f16897",
       "channelId": "ts-ap",

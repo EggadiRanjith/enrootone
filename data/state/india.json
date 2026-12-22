@@ -73,9 +73,30 @@
     "s_810116e4": 1797943626294,
     "s_f3050835": 1797950832831,
     "s_629b6346": 1797958049751,
-    "s_680e5ee8": 1797965264639
+    "s_680e5ee8": 1797965264639,
+    "s_14e94e71": 1797969868982
   },
   "published": [
+    {
+      "id": "s_14e94e71",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Three Tankers Hit by Projectiles in West Asia; All 35 Indian Seafarers Safe",
+      "link": "https://indianexpress.com/article/india/35-indian-seafarers-safe-projectiles-strike-tankers-strait-of-hormuz-iraq-gulf-of-oman-west-asia-sarbananda-sonowal-11016877/",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Indian Express",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1-Ye0hG0zcSw6vXzOuHxoO6GuMQKudk_3 (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144006727455582",
+      "instagramId": "18135442183697307",
+      "at": 1797969868982
+    },
     {
       "id": "s_680e5ee8",
       "channelId": "india",

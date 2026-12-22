@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 199,
   "seen": {
-    "s_1455ad16": 1797677279372,
     "s_d49b3ce8": 1797814059498,
     "s_90699c98": 1797864523736,
     "s_229666ba": 1797870126040,
@@ -13,15 +12,15 @@
     "s_8094945d": 1797914884244,
     "s_595c94c5": 1797922224376,
     "s_9d5d7d6b": 1797923338750,
-    "s_b2b8f6e": 1797936481232
+    "s_50b175c3": 1797940810196
   },
   "published": [
     {
-      "id": "s_b2b8f6e",
+      "id": "s_50b175c3",
       "channelId": "ts-ap",
       "regionHint": "telangana",
-      "title": "అర్ధరాత్రి ఊళ్లోకి దూసుకొచ్చిన ఆడ సింహం! 4 సెకన్ల ముందే పసిగట్టి పరుగెత్తిన ఆవు",
-      "link": "sheet://row-197",
+      "title": "రూ.12 వేల కోట్ల చర్లపల్లి డ్రగ్స్ ల్యాబ్! అసెంబ్లీలో సబితా ఇంద్రారెడ్డి ఘాటు ప్రశ్నలు",
+      "link": "sheet://row-199",
       "presetId": "post-001",
       "mode": "video",
       "slides": 1,
@@ -30,12 +29,13 @@
       "mediaSource": "cloudinary_video",
       "mediaCredit": "Video: EnrootOne Desk",
       "mediaAudit": [
-        "Cloudinary video READY (2792 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797859425/enrootone/"
+        "Cloudinary video READY (5925 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797859438/enrootone/"
       ],
-      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
-      "facebookId": "2236810440550324",
-      "instagramId": "18161277913540784",
-      "at": 1797936481232
+      "youtubeId": "1m-r0M7Vn9I",
+      "youtubeUrl": "https://youtube.com/shorts/1m-r0M7Vn9I",
+      "facebookId": "1959611498355587",
+      "instagramId": "18342986803263096",
+      "at": 1797940810196
     },
     {
       "id": "s_9d5d7d6b",
@@ -287,29 +287,6 @@
       "instagramCommentId": "18019747253978498",
       "facebookCommentId": "29802542886043247_1720505576355517",
       "at": 1797814059498
-    },
-    {
-      "id": "s_1455ad16",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "దక్షిణేశ్వర్ కాళీ ఆలయంలో రజనీకాంత్ పూజలు! ప్రైవేట్ జెట్ వద్దని ఎకానమీ క్లాస్ ప్రయాణం",
-      "link": "sheet://row-172",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (5822 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797579965/enrootone/"
-      ],
-      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
-      "facebookId": "4557241801185331",
-      "instagramId": "17922128886499376",
-      "instagramCommentId": "18116143106163688",
-      "facebookCommentId": "4557241801185331_2669923003435351",
-      "at": 1797677279372
     }
   ],
   "failed": [
@@ -420,15 +397,6 @@
       ],
       "partialSuccess": true,
       "at": 1797814059498
-    },
-    {
-      "id": "s_1455ad16",
-      "title": "దక్షిణేశ్వర్ కాళీ ఆలయంలో రజనీకాంత్ పూజలు! ప్రైవేట్ జెట్ వద్దని ఎకానమీ క్లాస్ ప్రయాణం",
-      "errors": [
-        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
-      ],
-      "partialSuccess": true,
-      "at": 1797677279372
     }
   ],
   "blocked": []

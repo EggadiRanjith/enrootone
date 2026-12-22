@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 107,
   "seen": {
-    "s_52473998": 1797691647201,
     "s_f2451e37": 1797698840143,
     "s_67a7740": 1797700734782,
     "s_13757a74": 1797706025636,
@@ -75,9 +74,32 @@
     "s_2acc732c": 1797929195504,
     "s_d170b0ce": 1797936434197,
     "s_810116e4": 1797943626294,
-    "s_f3050835": 1797950832831
+    "s_f3050835": 1797950832831,
+    "s_629b6346": 1797958049751
   },
   "published": [
+    {
+      "id": "s_629b6346",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "SEBI Cuts SME IPO Entry to ₹1 Lakh & Approves Single-Share Trading on Exchanges",
+      "link": "https://www.livemint.com/market/stock-market-news/sebi-resets-sme-ipo-rules-1-lakh-minimum-application-single-share-trading-eligibility-what-changes-for-investors-11797946707000.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1X5ZXS8YCQW-ufgKIUrUpS37k2K2LJvGh (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143984659455582",
+      "instagramId": "17883108837567132",
+      "instagramCommentId": "17930109468462896",
+      "facebookCommentId": "122143984659455582_1663176545544643",
+      "at": 1797958049751
+    },
     {
       "id": "s_f3050835",
       "channelId": "india",
@@ -1006,28 +1028,6 @@
       "facebookId": "1298533613339134_122142945909455582",
       "instagramId": "18113909036186648",
       "at": 1797698840143
-    },
-    {
-      "id": "s_52473998",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Pathirana Hits Record ₹28 Crore as IPL 2027 Auction Sees ₹223.20 Crore Splurge",
-      "link": "https://sports.ndtv.com/ipl-2027/ipl-auction-2027-live-updates-today-sold-unsold-players-list-most-expensive-player-csk-rcb-mi-kkr-team-wise-purse-price-live-12470224",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: NDTV Sports",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1ufN1w8sGSdIbG6D3HOJ6FuQ2W6-5NnWm (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142931437455582",
-      "instagramId": "18070835081795179",
-      "facebookCommentId": "122142931437455582_2296696117564734",
-      "instagramCommentId": "18033129713872290",
-      "at": 1797691647201
     }
   ],
   "failed": [],

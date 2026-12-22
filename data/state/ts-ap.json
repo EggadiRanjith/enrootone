@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 200,
+  "lastSheetRow": 202,
   "seen": {
-    "s_b0ed257d": 1797691618055,
     "s_5faeb8a7": 1797698812495,
     "s_a6e74f9a": 1797700706591,
     "s_b20fb513": 1797713232216,
@@ -47,9 +46,32 @@
     "s_8094945d": 1797929184731,
     "s_70b4894b": 1797936406257,
     "s_16616078": 1797943603320,
-    "s_51a95557": 1797950806798
+    "s_51a95557": 1797950806798,
+    "s_b721376f": 1797958020626
   },
   "published": [
+    {
+      "id": "s_b721376f",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఏపీ మహిళలకు అలర్ట్! దీపం 2.0 మూడో ఉచిత గ్యాస్ సిలిండర్ బుకింగ్, మార్చి 31 గడువు",
+      "link": "https://tv9telugu.com/andhra-pradesh/ap-deepam-2-0-scheme-third-free-lpg-cylinder-booking-deadline-march-31-2027-1985635.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1lIyGMXdCLhnjLAuJ9vdiOaFmgiIKgebo (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128016247489140",
+      "instagramId": "18111601484342219",
+      "instagramCommentId": "18136480192927534",
+      "facebookCommentId": "122128016247489140_1749397189890313",
+      "at": 1797958020626
+    },
     {
       "id": "s_51a95557",
       "channelId": "ts-ap",
@@ -833,28 +855,6 @@
       "instagramCommentId": "18119112916865576",
       "facebookCommentId": "122127420819489140_2061859121867767",
       "at": 1797698812495
-    },
-    {
-      "id": "s_b0ed257d",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "ఏపీ ప్రభుత్వ స్కూళ్లలో ‘ఆహ్లాద్’! 13–18 ఏళ్ల విద్యార్థుల మానసిక ఆరోగ్యానికి పరీక్ష",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/the-government-has-also-focused-on-the-mental-health-of-students-in-government-schools/1799/126230806",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Eenadu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1zKYaOTSoitCUZkc4GON5nLm9iYMrTk4G (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127404991489140",
-      "instagramId": "17948276220383877",
-      "instagramCommentId": "18123588053069744",
-      "facebookCommentId": "122127404991489140_1512772714276798",
-      "at": 1797691618055
     }
   ],
   "failed": [],

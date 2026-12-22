@@ -34,10 +34,33 @@ jobs:
           YOUTUBE_REFRESH_TOKEN_INDIA: ${{ secrets.YOUTUBE_REFRESH_TOKEN_INDIA }}
         run: node scripts/fetch_insights.mjs
 
-      - name: Upload 30-Day Insights JSON
+      - name: Run Deep Meta Page/Reels/Video Diagnostics (ts-ap & india)
+        if: always()
+        env:
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          META_FB_PAGE_ID: ${{ secrets.META_FB_PAGE_ID }}
+          META_PAGE_ACCESS_TOKEN_TSAP: ${{ secrets.META_PAGE_ACCESS_TOKEN_TSAP }}
+          META_FB_PAGE_ID_TSAP: ${{ secrets.META_FB_PAGE_ID_TSAP }}
+          META_PAGE_ACCESS_TOKEN_INDIA: ${{ secrets.META_PAGE_ACCESS_TOKEN_INDIA }}
+          META_FB_PAGE_ID_INDIA: ${{ secrets.META_FB_PAGE_ID_INDIA }}
+          META_DIAGNOSTICS_DAYS: "30"
+          META_DIAGNOSTICS_POST_LIMIT: "50"
+        run: |
+          TSAP_PID="${META_FB_PAGE_ID_TSAP:-$META_FB_PAGE_ID}"
+          TSAP_TOK="${META_PAGE_ACCESS_TOKEN_TSAP:-$META_PAGE_ACCESS_TOKEN}"
+          if [ -n "$TSAP_PID" ] && [ -n "$TSAP_TOK" ]; then
+            META_FB_PAGE_ID="$TSAP_PID" META_PAGE_ACCESS_TOKEN="$TSAP_TOK" node scripts/meta_diagnostics.mjs || true
+          fi
+          if [ -n "$META_FB_PAGE_ID_INDIA" ] && [ -n "$META_PAGE_ACCESS_TOKEN_INDIA" ]; then
+            META_FB_PAGE_ID="$META_FB_PAGE_ID_INDIA" META_PAGE_ACCESS_TOKEN="$META_PAGE_ACCESS_TOKEN_INDIA" node scripts/meta_diagnostics.mjs || true
+          fi
+
+      - name: Upload 30-Day Insights & Diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: enrootone-insights-30d
-          path: out/insights-30d.json
+          path: |
+            out/insights-30d.json
+            out/meta-diagnostics
           retention-days: 14

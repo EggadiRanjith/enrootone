@@ -45,10 +45,10 @@ async function fetchFacebook30d({ fbPageId, accessToken }) {
 
   const pageMetrics = {};
   for (const metric of [
-    'page_impressions_unique',
-    'page_post_engagements',
     'page_views_total',
+    'page_post_engagements',
     'page_video_views',
+    'page_daily_follows_unique',
     'page_follows'
   ]) {
     try {
@@ -72,17 +72,52 @@ async function fetchFacebook30d({ fbPageId, accessToken }) {
       limit: 20,
       access_token: pageToken
     });
-    recentPosts = (postsRes?.data || []).map(p => ({
-      id: p.id,
-      createdTime: p.created_time,
-      permalink: p.permalink_url || '',
-      title: String(p.message || '').split('\n')[0].slice(0, 80),
-      reactions: p.reactions?.summary?.total_count || 0,
-      comments: p.comments?.summary?.total_count || 0,
-      shares: p.shares?.count || 0
+    recentPosts = await Promise.all((postsRes?.data || []).map(async p => {
+      let postReach = null;
+      let postImpressions = null;
+      try {
+        const pi = await graphGet(`/${encodeURIComponent(p.id)}/insights`, {
+          metric: 'post_impressions_unique,post_impressions',
+          access_token: pageToken
+        });
+        for (const item of pi?.data || []) {
+          if (item.name === 'post_impressions_unique') postReach = item?.values?.[0]?.value ?? 0;
+          if (item.name === 'post_impressions') postImpressions = item?.values?.[0]?.value ?? 0;
+        }
+      } catch (_) {}
+      return {
+        id: p.id,
+        createdTime: p.created_time,
+        permalink: p.permalink_url || '',
+        title: String(p.message || '').split('\n')[0].slice(0, 80),
+        reach: postReach,
+        impressions: postImpressions,
+        reactions: p.reactions?.summary?.total_count || 0,
+        comments: p.comments?.summary?.total_count || 0,
+        shares: p.shares?.count || 0
+      };
     }));
   } catch (err) {
     recentPosts = [{ error: err.message }];
+  }
+
+  let recentReels = [];
+  try {
+    const reelsRes = await graphGet(`/${encodeURIComponent(fbPageId)}/video_reels`, {
+      fields: 'id,created_time,permalink_url,description,views,length,status',
+      limit: 20,
+      access_token: pageToken
+    });
+    recentReels = (reelsRes?.data || []).map(v => ({
+      id: v.id,
+      createdTime: v.created_time,
+      permalink: v.permalink_url ? `https://www.facebook.com${v.permalink_url}` : '',
+      title: String(v.description || '').split('\n')[0].slice(0, 80),
+      views: v.views ?? 0,
+      status: v.status?.video_status || ''
+    }));
+  } catch (err) {
+    recentReels = [{ error: err.message }];
   }
 
   let recentVideos = [];
@@ -124,6 +159,7 @@ async function fetchFacebook30d({ fbPageId, accessToken }) {
     pageInfo,
     pageMetrics30d: pageMetrics,
     recentPosts,
+    recentReels,
     recentVideos
   };
 }
@@ -144,19 +180,30 @@ async function fetchInstagram30d({ igUserId, accessToken }) {
   }
 
   const accountMetrics = {};
-  for (const metric of ['reach', 'profile_views']) {
-    try {
-      const m = await graphGet(`/${encodeURIComponent(igUserId)}/insights`, {
-        metric,
-        period: 'day',
-        since,
-        until,
-        access_token: accessToken
-      });
-      accountMetrics[metric] = sumInsightValues(m?.data?.[0]);
-    } catch (err) {
-      accountMetrics[metric] = `ERR: ${err.message}`;
-    }
+  try {
+    const m = await graphGet(`/${encodeURIComponent(igUserId)}/insights`, {
+      metric: 'reach',
+      period: 'day',
+      since,
+      until,
+      access_token: accessToken
+    });
+    accountMetrics.reach = sumInsightValues(m?.data?.[0]);
+  } catch (err) {
+    accountMetrics.reach = `ERR: ${err.message}`;
+  }
+  try {
+    const pv = await graphGet(`/${encodeURIComponent(igUserId)}/insights`, {
+      metric: 'profile_views',
+      period: 'day',
+      metric_type: 'total_value',
+      since,
+      until,
+      access_token: accessToken
+    });
+    accountMetrics.profile_views = pv?.data?.[0]?.total_value?.value ?? sumInsightValues(pv?.data?.[0]);
+  } catch (err) {
+    accountMetrics.profile_views = `ERR: ${err.message}`;
   }
 
   let recentMedia = [];
@@ -264,10 +311,22 @@ function buildMarkdownSummary(report) {
       lines.push('- **Facebook:** Not configured');
     } else {
       lines.push(`- **Facebook Page:** ${fb.pageInfo?.name || fb.pageInfo?.id || 'Unknown'} | Followers: **${fb.pageInfo?.followers_count ?? 'N/A'}** | Fans: **${fb.pageInfo?.fan_count ?? 'N/A'}**`);
-      lines.push(`  - 30d Reach (\`page_impressions_unique\`): **${fb.pageMetrics30d?.page_impressions_unique ?? 'N/A'}** | Engagement: **${fb.pageMetrics30d?.page_post_engagements ?? 'N/A'}** | Video Views: **${fb.pageMetrics30d?.page_video_views ?? 'N/A'}**`);
+      lines.push(`  - 30d Page Views: **${fb.pageMetrics30d?.page_views_total ?? 'N/A'}** | Engagement: **${fb.pageMetrics30d?.page_post_engagements ?? 'N/A'}** | Video Views: **${fb.pageMetrics30d?.page_video_views ?? 'N/A'}** | New Follows: **${fb.pageMetrics30d?.page_daily_follows_unique ?? 'N/A'}**`);
+      if (Array.isArray(fb.recentPosts) && fb.recentPosts.length && !fb.recentPosts[0]?.error) {
+        lines.push(`  - **Recent FB Feed Posts (${fb.recentPosts.length}):**`);
+        for (const p of fb.recentPosts.slice(0, 15)) {
+          lines.push(`    - ${p.createdTime?.slice(0, 10) || ''} | reach=${p.reach ?? 'N/A'} impr=${p.impressions ?? 'N/A'} react=${p.reactions} comm=${p.comments} shares=${p.shares} | ${p.title}`);
+        }
+      }
+      if (Array.isArray(fb.recentReels) && fb.recentReels.length && !fb.recentReels[0]?.error) {
+        lines.push(`  - **Recent FB Explicit Reels (${fb.recentReels.length}):**`);
+        for (const r of fb.recentReels.slice(0, 15)) {
+          lines.push(`    - ${r.createdTime?.slice(0, 10) || ''} | views=**${r.views}** status=${r.status} | ${r.title}`);
+        }
+      }
       if (Array.isArray(fb.recentVideos) && fb.recentVideos.length && !fb.recentVideos[0]?.error) {
-        lines.push('  - **Recent FB Videos/Reels (Top 5):**');
-        for (const v of fb.recentVideos.slice(0, 5)) {
+        lines.push(`  - **Recent FB Videos (${fb.recentVideos.length}):**`);
+        for (const v of fb.recentVideos.slice(0, 15)) {
           lines.push(`    - ${v.createdTime?.slice(0, 10) || ''} | views=**${v.views}** (unique=${v.uniqueViews ?? 'N/A'}) | avgWatchMs=${v.avgWatchMs ?? 'N/A'} | ${v.title}`);
         }
       }
@@ -279,8 +338,8 @@ function buildMarkdownSummary(report) {
     } else {
       lines.push(`- **Instagram:** @${ig.profile?.username || 'Unknown'} | Followers: **${ig.profile?.followers_count ?? 'N/A'}** | 30d Reach: **${ig.accountMetrics30d?.reach ?? 'N/A'}** | Profile Views: **${ig.accountMetrics30d?.profile_views ?? 'N/A'}**`);
       if (Array.isArray(ig.recentMedia) && ig.recentMedia.length && !ig.recentMedia[0]?.error) {
-        lines.push('  - **Recent IG Media (Top 5):**');
-        for (const m of ig.recentMedia.slice(0, 5)) {
+        lines.push(`  - **Recent IG Media (${ig.recentMedia.length}):**`);
+        for (const m of ig.recentMedia.slice(0, 15)) {
           lines.push(`    - ${m.timestamp?.slice(0, 10) || ''} [${m.type}] | reach=**${m.reach ?? 'N/A'}** views=**${m.views ?? 'N/A'}** likes=${m.likes} saved=${m.saved ?? 0} shares=${m.shares ?? 0} | ${m.title}`);
         }
       }

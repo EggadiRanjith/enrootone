@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 197,
+  "lastSheetRow": 199,
   "seen": {
-    "s_8733f0d9": 1797638378372,
-    "s_d39adbd5": 1797641296547,
     "s_692954c3": 1797655755490,
     "s_4417d0fd": 1797659447148,
     "s_f2fc4bb6": 1797670189873,
@@ -13,9 +11,31 @@
     "s_ce8a02f4": 1797878910372,
     "s_ed23cd53": 1797886144935,
     "s_86373709": 1797893329673,
-    "s_2075e26b": 1797895237963
+    "s_2075e26b": 1797895237963,
+    "s_f4356ec8": 1797907704710
   },
   "published": [
+    {
+      "id": "s_f4356ec8",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "రంగంపేటలో 36 అడుగుల ఆంజనేయ స్వామి విగ్రహం తొలగింపు! క్లారిటీ ఇచ్చిన అధికారులు",
+      "link": "sheet://row-199",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (2029 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797859324/enrootone/"
+      ],
+      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
+      "facebookId": "2690773558027293",
+      "instagramId": "18091686662714041",
+      "at": 1797907704710
+    },
     {
       "id": "s_2075e26b",
       "channelId": "ts-ap",
@@ -268,53 +288,18 @@
       "instagramCommentId": "17963967051012298",
       "facebookCommentId": "4729336993991109_3474870866057547",
       "at": 1797655755490
-    },
-    {
-      "id": "s_d39adbd5",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "అరుణాచలంలో నయనతార–విఘ్నేశ్ శివన్ ప్రత్యేక పూజలు! ఆలయంలో ఫ్యాన్స్ సందడి వైరల్",
-      "link": "sheet://row-170",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (10254 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797579766/enrootone/"
-      ],
-      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
-      "facebookId": "1112315621830276",
-      "instagramId": "18124902997970714",
-      "at": 1797641296547
-    },
-    {
-      "id": "s_8733f0d9",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "2019లోనే కూటమి కోసం పవన్ ఢిల్లీ బాట! అమరావతి రైతులపై నాదెండ్ల మనోహర్ వ్యాఖ్యలు",
-      "link": "sheet://row-166",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (6699 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797533348/enrootone/"
-      ],
-      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
-      "facebookId": "1503433955257598",
-      "instagramId": "18351367993188552",
-      "instagramCommentId": "18102056315124831",
-      "facebookCommentId": "1503433955257598_2633129383875002",
-      "at": 1797638378373
     }
   ],
   "failed": [
+    {
+      "id": "s_f4356ec8",
+      "title": "రంగంపేటలో 36 అడుగుల ఆంజనేయ స్వామి విగ్రహం తొలగింపు! క్లారిటీ ఇచ్చిన అధికారులు",
+      "errors": [
+        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
+      ],
+      "partialSuccess": true,
+      "at": 1797907704710
+    },
     {
       "id": "s_2075e26b",
       "title": "వైకుంఠ ఏకాదశి వేళ తిరుమల శ్రీవారి సేవలో సింగర్ సునీత! వేదపండితుల ఆశీర్వచనం",
@@ -413,24 +398,6 @@
       ],
       "partialSuccess": true,
       "at": 1797655755490
-    },
-    {
-      "id": "s_d39adbd5",
-      "title": "అరుణాచలంలో నయనతార–విఘ్నేశ్ శివన్ ప్రత్యేక పూజలు! ఆలయంలో ఫ్యాన్స్ సందడి వైరల్",
-      "errors": [
-        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
-      ],
-      "partialSuccess": true,
-      "at": 1797641296547
-    },
-    {
-      "id": "s_8733f0d9",
-      "title": "2019లోనే కూటమి కోసం పవన్ ఢిల్లీ బాట! అమరావతి రైతులపై నాదెండ్ల మనోహర్ వ్యాఖ్యలు",
-      "errors": [
-        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
-      ],
-      "partialSuccess": true,
-      "at": 1797638378373
     }
   ],
   "blocked": []

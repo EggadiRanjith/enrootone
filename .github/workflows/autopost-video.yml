@@ -2,8 +2,8 @@ name: EnrootOne Video Reels Auto-Post (IG & FB)
 
 on:
   schedule:
-    # Every 2 hours on even IST hours at :15 (00:45, 02:45, ..., 22:45 UTC = 6:15 AM, 8:15 AM, ..., 4:15 AM IST)
-    - cron: "45 0,2,4,6,8,10,12,14,16,18,20,22 * * *"
+    # Even IST hours at :15 (6:15 AM to 10:15 PM IST), staggered 1h from Image Carousel and skipping overnight hours
+    - cron: "45 0,2,4,6,8,10,12,14,16 * * *"
   workflow_dispatch:
     inputs:
       channel:

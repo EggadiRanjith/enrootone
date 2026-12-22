@@ -1,9 +1,6 @@
 {
   "lastSheetRow": 199,
   "seen": {
-    "s_30e48821": 1797655610111,
-    "s_8df677a7": 1797659044969,
-    "s_4417d0fd": 1797662770224,
     "s_692954c3": 1797662772812,
     "s_337056d6": 1797670036641,
     "s_a02d9492": 1797677209175,
@@ -47,9 +44,32 @@
     "s_2075e26b": 1797907593313,
     "s_f4356ec8": 1797907595144,
     "s_ce8a02f4": 1797907596752,
-    "s_2d781482": 1797914794308
+    "s_2d781482": 1797914794308,
+    "s_df2f21ce": 1797921996838
   },
   "published": [
+    {
+      "id": "s_df2f21ce",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "గ్లోబల్ క్వాంటం హబ్‌గా అమరావతి! 29 సంస్థలతో ఒప్పందాలు, 2027 ఫిబ్రవరి 3న ప్రారంభం",
+      "link": "https://tv9telugu.com/andhra-pradesh/ap-signs-agreements-with-29-companies-cm-chandrababu-naidu-says-amaravati-to-become-global-quantum-hub-1985425.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1ZoBmOX3Snwh7tIdjSrpM7eOgGU29HKho (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127920109489140",
+      "instagramId": "17996958420020004",
+      "instagramCommentId": "17960522730323056",
+      "facebookCommentId": "122127920109489140_1976300690017128",
+      "at": 1797921996838
+    },
     {
       "id": "s_2d781482",
       "channelId": "ts-ap",
@@ -811,50 +831,6 @@
       "instagramCommentId": "18124206358958147",
       "facebookCommentId": "122127331887489140_1928605514790806",
       "at": 1797670036641
-    },
-    {
-      "id": "s_8df677a7",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "కర్నూలు ట్రిపుల్ ఐటీ విద్యార్థుల అద్భుతం! 18 భాషల్లో ఉచిత సేవలందించే ‘మమత’ ఏఐ డాక్టర్",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126230857",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Eenadu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1YZxm_1j9-JZRgJmt_J4_unbli9-VdaEy (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127302745489140",
-      "instagramId": "18085952045730501",
-      "instagramCommentId": "18165356656503193",
-      "facebookCommentId": "122127302745489140_1715694363685349",
-      "at": 1797659044969
-    },
-    {
-      "id": "s_30e48821",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణ విద్యార్థులకు గుడ్ న్యూస్! 2027–28 నుంచి జిల్లాకో యంగ్ ఇండియా సమీకృత గురుకులం",
-      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126231102",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Eenadu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/17q3IqbwYKtrbx1_p6RScUp50fza0gyhb (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127298545489140",
-      "instagramId": "18345111421260463",
-      "instagramCommentId": "17972250771213834",
-      "facebookCommentId": "122127298545489140_1490185646561292",
-      "at": 1797655610111
     }
   ],
   "failed": [],

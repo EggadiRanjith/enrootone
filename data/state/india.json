@@ -1,9 +1,6 @@
 {
   "lastSheetRow": 107,
   "seen": {
-    "s_b819bdfc": 1797655631870,
-    "s_d6d13421": 1797659072162,
-    "s_ca995bb": 1797662794866,
     "s_949716aa": 1797670065700,
     "s_c451806d": 1797677235809,
     "s_30abaea7": 1797684433697,
@@ -71,9 +68,30 @@
     "s_f3f6ca0": 1797894988260,
     "s_a4cb1ec2": 1797900433040,
     "s_d721daa3": 1797907619514,
-    "s_576f3d0b": 1797914813686
+    "s_576f3d0b": 1797914813686,
+    "s_dfc98158": 1797922019555
   },
   "published": [
+    {
+      "id": "s_dfc98158",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Bombay HC Bars Homeopaths From Practicing Allopathy; 800 Clearances Halted",
+      "link": "https://indianexpress.com/article/cities/mumbai/homeopaths-can-no-longer-practice-allopathy-bombay-hc-law-11015307/",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Indian Express",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1H6S9fRRvMAoLu_RqBGgsFLWniVqnsAYS (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143739595455582",
+      "instagramId": "18368991997223324",
+      "at": 1797922019555
+    },
     {
       "id": "s_576f3d0b",
       "channelId": "india",
@@ -982,70 +1000,6 @@
       "instagramCommentId": "18121510379038084",
       "facebookCommentId": "122142859347455582_2688963821574675",
       "at": 1797670065700
-    },
-    {
-      "id": "s_ca995bb",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "₹7 Platform Fee on ₹112 Order: Court Orders Flipkart to Pay Customer ₹30,007",
-      "link": "https://www.livemint.com/news/india/man-buys-rs-112-flower-pots-on-flipkart-website-charges-platform-fee-court-orders-rs-7-refund-rs-30-000-payout-11797615180583.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1qYX5QEUmih54FgNfNs4rN_mPysgbToVE (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142841935455582",
-      "instagramId": "18104883626093078",
-      "at": 1797662794866
-    },
-    {
-      "id": "s_d6d13421",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Maruti Suzuki Cars to Cost Up to ₹30,000 More From Jan 2027 in 5th Hike in 8 Months",
-      "link": "https://www.livemint.com/companies/maruti-suzuki-cars-to-get-costlier-fifth-price-hike-in-8-months-select-models-to-cost-up-to-30-000-more-from-jan-2027-11797341421550.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1a0UGdOeWKDUK9w1XheimzsFODKQPyS4w (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142823737455582",
-      "instagramId": "18103236818423268",
-      "instagramCommentId": "18082708457735585",
-      "facebookCommentId": "122142823737455582_1177351471354398",
-      "at": 1797659072162
-    },
-    {
-      "id": "s_b819bdfc",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "India and US Navies Sign Landmark Submarine Rescue Pact in Washington",
-      "link": "https://indianexpress.com/article/india/india-us-navies-sign-pact-for-submarine-rescue-assistance-11012135/",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Indian Express",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1R1xNxmMv8qMP42nG0tGdYwaSVSVkKDD_ (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142808737455582",
-      "instagramId": "18443551612196372",
-      "facebookCommentId": "122142808737455582_2377553456333844",
-      "instagramCommentId": "18138155251856583",
-      "at": 1797655631870
     }
   ],
   "failed": [],

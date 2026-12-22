@@ -12,9 +12,33 @@
     "s_ed23cd53": 1797886144935,
     "s_86373709": 1797893329673,
     "s_2075e26b": 1797895237963,
-    "s_f4356ec8": 1797907704710
+    "s_f4356ec8": 1797907704710,
+    "s_8094945d": 1797914884244
   },
   "published": [
+    {
+      "id": "s_8094945d",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "లగ్జరీ కారు వద్దు.. పూలతో అలంకరించిన జేసీబీలో నవదంపతుల వెరైటీ పెళ్లి ఊరేగింపు!",
+      "link": "sheet://row-191",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (2795 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797859335/enrootone/"
+      ],
+      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
+      "facebookId": "1701152941480399",
+      "instagramId": "17919605871563562",
+      "instagramCommentId": "18063216926565638",
+      "facebookCommentId": "1701152941480399_2074926843071324",
+      "at": 1797914884244
+    },
     {
       "id": "s_f4356ec8",
       "channelId": "ts-ap",
@@ -291,6 +315,15 @@
     }
   ],
   "failed": [
+    {
+      "id": "s_8094945d",
+      "title": "లగ్జరీ కారు వద్దు.. పూలతో అలంకరించిన జేసీబీలో నవదంపతుల వెరైటీ పెళ్లి ఊరేగింపు!",
+      "errors": [
+        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
+      ],
+      "partialSuccess": true,
+      "at": 1797914884244
+    },
     {
       "id": "s_f4356ec8",
       "title": "రంగంపేటలో 36 అడుగుల ఆంజనేయ స్వామి విగ్రహం తొలగింపు! క్లారిటీ ఇచ్చిన అధికారులు",

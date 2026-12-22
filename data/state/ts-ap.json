@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 207,
+  "lastSheetRow": 208,
   "seen": {
-    "s_b20fb513": 1797713232216,
-    "s_46153d9e": 1797716489219,
     "s_871730d1": 1797727630741,
     "s_42ddbf2f": 1797729976526,
     "s_51cecc42": 1797741998815,
@@ -53,9 +51,32 @@
     "s_67c07aef": 1797972388377,
     "s_c2145314": 1797972390077,
     "s_e50725be": 1797972391521,
-    "s_b2b8f6e": 1797972393128
+    "s_b2b8f6e": 1797972393128,
+    "s_c653266": 1797979605176
   },
   "published": [
+    {
+      "id": "s_c653266",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "తెలంగాణ క్రీడాకారులకు బంపర్ ఆఫర్! ఒలింపిక్ పతకం సాధిస్తే రూ.6 కోట్ల నజరానా",
+      "link": "https://tv9telugu.com/telangana/khelo-india-youth-games-2026-conclude-in-hyderabad-president-murmu-praises-athletes-1986012.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1_ZgU8x8DO3V3BPA1ptYeompSwbZ56oh5 (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128066587489140",
+      "instagramId": "17970838896211317",
+      "instagramCommentId": "18586356802078946",
+      "facebookCommentId": "122128066587489140_4260863387539278",
+      "at": 1797979605176
+    },
     {
       "id": "s_c676777d",
       "channelId": "ts-ap",
@@ -817,50 +838,6 @@
       "facebookCommentId": "122127478815489140_1738951947599919",
       "instagramCommentId": "17904087960398967",
       "at": 1797727630741
-    },
-    {
-      "id": "s_46153d9e",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీ రేషన్ కార్డుదారులకు సంక్రాంతి కానుక! జనవరి 1 నుంచి రూ.250కే 3 నిత్యావసర సరుకులు",
-      "link": "https://tv9telugu.com/andhra-pradesh/ap-ration-card-holders-three-essential-commodities-for-rs-250-from-january-2027-1983702.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1yi1Os_QB2r_o4dcb9SqpZvNcJ1BP2gWm (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127463623489140",
-      "instagramId": "18024132401993060",
-      "instagramCommentId": "18144261262729209",
-      "facebookCommentId": "122127463623489140_1892431275543977",
-      "at": 1797716489220
-    },
-    {
-      "id": "s_b20fb513",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్ ఆటో డ్రైవర్లకు సొంతిళ్లు! రూ.211 కోట్లతో 2,000 ఫ్లాట్లు, వచ్చే వారం దరఖాస్తు",
-      "link": "https://tv9telugu.com/telangana/hyderabad-auto-drivers-indiramma-housing-check-details-as-registrations-open-next-week-1983833.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1zfo9UwfLD5sFvMZMIb0r9r4j2b0cdG1t (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127458679489140",
-      "instagramId": "17969933088253161",
-      "instagramCommentId": "18210495856378143",
-      "facebookCommentId": "122127458679489140_1835446977671443",
-      "at": 1797713232216
     }
   ],
   "failed": [],

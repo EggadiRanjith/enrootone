@@ -1,9 +1,6 @@
 {
   "lastSheetRow": 107,
   "seen": {
-    "s_d07736ae": 1797713261812,
-    "s_82bd97fa": 1797716515930,
-    "s_22d0b2c7": 1797720396173,
     "s_79fed4a0": 1797727652910,
     "s_4e21db1e": 1797730001694,
     "s_6aa12433": 1797734799409,
@@ -77,9 +74,32 @@
     "s_14e94e71": 1797969868982,
     "s_74aff39c": 1797972398399,
     "s_9f3a2cee": 1797972399959,
-    "s_b353a045": 1797972401632
+    "s_b353a045": 1797972401632,
+    "s_7e439b52": 1797979629655
   },
   "published": [
+    {
+      "id": "s_7e439b52",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "India Beat Sri Lanka by 5 Wickets in Rajkot; Axar's 4/26 & Abhishek's 48 Lead",
+      "link": "https://indianexpress.com/article/sports/cricket/ind-vs-sl-1st-t20i-live-cricket-score-india-vs-sri-lanka-match-scorecard-rajkot-11016504/",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Indian Express",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1o45PQHXsQqqC1uQqB8KxsTABGewVl47Q (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144025771455582",
+      "instagramId": "17918326452484908",
+      "instagramCommentId": "18610692919068434",
+      "facebookCommentId": "122144025771455582_1605399074677401",
+      "at": 1797979629655
+    },
     {
       "id": "s_14e94e71",
       "channelId": "india",
@@ -943,71 +963,6 @@
       "facebookId": "1298533613339134_122142992433455582",
       "instagramId": "18112464362257760",
       "at": 1797727652910
-    },
-    {
-      "id": "s_22d0b2c7",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "DRDO Plans 11 New Machines in Hyderabad to Test Jet Engine Metals Up to 1,200°C",
-      "link": "https://www.livemint.com/news/india/indias-big-push-for-indigenous-aero-engines-11-machines-to-test-materials-at-extreme-temperatures-11797691484987.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1iFOb13iovfGkTvqncqAL_wNdMCduHaxU (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142982053455582",
-      "instagramId": "18107091359437327",
-      "instagramCommentId": "18143073286644069",
-      "facebookCommentId": "122142982053455582_1868203740987431",
-      "at": 1797720396173
-    },
-    {
-      "id": "s_82bd97fa",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Maharashtra Loan Recovery Law: ₹15 Lakh Fine, Up to 10 Years Jail for Harassment",
-      "link": "https://www.livemint.com/news/india/loan-recovery-harassment-may-cost-lenders-15-lakh-and-10-years-in-jail-under-maharashtras-new-law-11797688183774.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1KQvgK52pp7wASdDCc553FmrWoR_4gS7F (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142976719455582",
-      "instagramId": "18023261969952166",
-      "at": 1797716515930
-    },
-    {
-      "id": "s_d07736ae",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "New Plastic ₹10 Note? RBI Calls Viral Video Fake, Says No Polymer Notes Issued",
-      "link": "https://www.livemint.com/news/india/rbi-warns-against-fake-10-plastic-note-video-has-india-really-issued-new-polymer-currency-11797689531741.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image_scraped",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image REJECTED (Letterboxed screenshot or ticker-bordered capture): https://lh3.googleusercontent.com/d/1z0B97TMnaPp8KH7D0ux1aoPgMiUkvMcx",
-        "Own article scrape OK: https://www.livemint.com/lm-img/img/2026/12/19/600x338/rbi_fake_notes_17 (1200x676)"
-      ],
-      "facebookId": "1298533613339134_122142971733455582",
-      "instagramId": "17957779848313243",
-      "instagramCommentId": "18076170641685240",
-      "facebookCommentId": "122142971733455582_30172684408991752",
-      "at": 1797713261812
     }
   ],
   "failed": [],

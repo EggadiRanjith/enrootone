@@ -1,10 +1,6 @@
 {
-  "lastSheetRow": 198,
+  "lastSheetRow": 199,
   "seen": {
-    "s_e35ebd5b": 1797641200706,
-    "s_9ae2b060": 1797648380777,
-    "s_8733f0d9": 1797648383068,
-    "s_188fd118": 1797648385125,
     "s_d39adbd5": 1797648386923,
     "s_30e48821": 1797655610111,
     "s_8df677a7": 1797659044969,
@@ -46,7 +42,12 @@
     "s_30e51b6f": 1797886005350,
     "s_af4c8c97": 1797893214598,
     "s_28c5517f": 1797894976228,
-    "s_770a252e": 1797900408207
+    "s_770a252e": 1797900408207,
+    "s_ed23cd53": 1797907589433,
+    "s_86373709": 1797907591431,
+    "s_2075e26b": 1797907593313,
+    "s_f4356ec8": 1797907595144,
+    "s_ce8a02f4": 1797907596752
   },
   "published": [
     {
@@ -832,28 +833,6 @@
       "instagramCommentId": "17972250771213834",
       "facebookCommentId": "122127298545489140_1490185646561292",
       "at": 1797655610111
-    },
-    {
-      "id": "s_e35ebd5b",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీ డీఎస్సీ–2026 హాల్ టికెట్లు విడుదల! డిసెంబర్ 26 నుంచి 1.25 లక్షల మందికి పరీక్షలు",
-      "link": "https://www.sakshi.com/telugu-news/andhra-pradesh/ap-dsc-2026-hall-tickets-released-online-2991635",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Sakshi",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1_vljVwYeZue_qwqjCx50NcMIFgtUWL8l (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127259071489140",
-      "instagramId": "18101583971129448",
-      "instagramCommentId": "18197836390406366",
-      "facebookCommentId": "122127259071489140_1828394285120783",
-      "at": 1797641200706
     }
   ],
   "failed": [],

@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 107,
   "seen": {
-    "s_8b40ad64": 1797648411969,
     "s_b819bdfc": 1797655631870,
     "s_d6d13421": 1797659072162,
     "s_ca995bb": 1797662794866,
@@ -71,9 +70,30 @@
     "s_9ff1c042": 1797894985630,
     "s_f3f6ca0": 1797894988260,
     "s_a4cb1ec2": 1797900433040,
-    "s_d721daa3": 1797907619514
+    "s_d721daa3": 1797907619514,
+    "s_576f3d0b": 1797914813686
   },
   "published": [
+    {
+      "id": "s_576f3d0b",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "India Bars Foreigners & OCI Holders From Protests; ₹50,000 Fine Rule Set",
+      "link": "https://indianexpress.com/article/india/centre-bars-foreigners-from-joining-protests-agitating-against-state-oci-card-holders-face-restrictions-too-11015721/",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Indian Express",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1-rdWuDMX4nOxlodER6xMzKu8ntx_CwHG (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143727733455582",
+      "instagramId": "18136849825826497",
+      "at": 1797914813686
+    },
     {
       "id": "s_d721daa3",
       "channelId": "india",
@@ -1026,28 +1046,6 @@
       "facebookCommentId": "122142808737455582_2377553456333844",
       "instagramCommentId": "18138155251856583",
       "at": 1797655631870
-    },
-    {
-      "id": "s_8b40ad64",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Centre to Summon Meta Over WhatsApp Banning Rival AI Agents After Muse Launch",
-      "link": "https://timesofindia.indiatimes.com/technology/tech-news/government-to-call-meta-over-whatsapp-banning-rival-ai-agents-it-minister-ashwini-vaishnaw/articleshow/136851321.cms",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Times of India",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1uTtUmilm6buziYXrjrvaH-AeF7y7Eoja (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142794691455582",
-      "instagramId": "18122124020018357",
-      "instagramCommentId": "18506753854108610",
-      "facebookCommentId": "122142794691455582_1235220489169063",
-      "at": 1797648411969
     }
   ],
   "failed": [],

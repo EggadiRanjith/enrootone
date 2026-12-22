@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 199,
   "seen": {
-    "s_d39adbd5": 1797648386923,
     "s_30e48821": 1797655610111,
     "s_8df677a7": 1797659044969,
     "s_4417d0fd": 1797662770224,
@@ -47,9 +46,32 @@
     "s_86373709": 1797907591431,
     "s_2075e26b": 1797907593313,
     "s_f4356ec8": 1797907595144,
-    "s_ce8a02f4": 1797907596752
+    "s_ce8a02f4": 1797907596752,
+    "s_2d781482": 1797914794308
   },
   "published": [
+    {
+      "id": "s_2d781482",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "రైతులకు సర్కార్ గుడ్ న్యూస్! కూరగాయల పందిళ్ల సాగుకు అర ఎకరానికి రూ.1,38,900 సాయం",
+      "link": "https://tv9telugu.com/telangana/government-subsidy-for-vegetable-farming-farmers-to-get-rs-1-38-lakh-for-trellis-cultivation-viksit-bharat-vb-g-ram-g-scheme-1985473.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1U0mEFMpxsJxG7MGC1Tg5dpR9arXFkTOJ (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127907863489140",
+      "instagramId": "18476380117136868",
+      "instagramCommentId": "17962121145289384",
+      "facebookCommentId": "122127907863489140_1199189716392190",
+      "at": 1797914794308
+    },
     {
       "id": "s_770a252e",
       "channelId": "ts-ap",

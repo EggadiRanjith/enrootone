@@ -133,29 +133,65 @@ async function tryFields(endpoint, fieldSets) {
   return { error: lastError };
 }
 
+function formatMetricItem(item) {
+  return {
+    name: item.name,
+    period: item.period,
+    title: item.title,
+    description: item.description,
+    values: item.values || [],
+    total_value: item.total_value || null,
+    breakdowns: item.breakdowns || null
+  };
+}
+
+async function mapLimit(items, limit, fn) {
+  if (!items.length) return [];
+  const results = new Array(items.length);
+  let idx = 0;
+  async function worker() {
+    while (idx < items.length) {
+      const i = idx++;
+      results[i] = await fn(items[i], i);
+    }
+  }
+  await Promise.all(
+    Array.from({ length: Math.min(Math.max(1, limit), items.length) }, worker)
+  );
+  return results;
+}
+
 async function readMetricSeries(endpoint, metric, params = {}) {
   const result = await get(endpoint, { metric, ...params }, { allowError: true });
   if (result.__error) return { status: 'unavailable', error: result.__error };
   return {
     status: 'ok',
-    data: (result.data || []).map(item => ({
-      name: item.name,
-      period: item.period,
-      title: item.title,
-      description: item.description,
-      values: item.values || [],
-      total_value: item.total_value || null,
-      breakdowns: item.breakdowns || null
-    }))
+    data: (result.data || []).map(formatMetricItem)
   };
 }
 
 async function readMetrics(endpoint, metrics, params = {}) {
-  const out = {};
-  for (const metric of metrics) {
-    out[metric] = await readMetricSeries(endpoint, metric, params);
+  if (!metrics.length) return {};
+  const batch = await get(endpoint, { metric: metrics.join(','), ...params }, { allowError: true });
+  if (!batch.__error) {
+    const byName = new Map();
+    for (const item of batch.data || []) {
+      const list = byName.get(item.name) || [];
+      list.push(formatMetricItem(item));
+      byName.set(item.name, list);
+    }
+    const out = {};
+    for (const metric of metrics) {
+      out[metric] = { status: 'ok', data: byName.get(metric) || [] };
+    }
+    return out;
   }
-  return out;
+  // Fallback in parallel so one deprecated/permission-gated metric never hides all others.
+  const entries = await mapLimit(metrics, 8, async metric => [
+    metric,
+    await readMetricSeries(endpoint, metric, params)
+  ]);
+  return Object.fromEntries(entries);
 }
 
 const PAGE_METRICS = [
@@ -213,6 +249,13 @@ const POST_METRICS = [
   'post_video_social_actions'
 ];
 
+function isVideoPost(item) {
+  const attachments = item?.attachments?.data || [];
+  return attachments.some(a =>
+    a?.media_type === 'video' || String(a?.type || '').toLowerCase().includes('video')
+  );
+}
+
 async function inspectMediaObject(kind, item) {
   const id = item.id;
   const out = {
@@ -230,12 +273,55 @@ async function inspectMediaObject(kind, item) {
     insights: {}
   };
 
-  const insightMetrics = kind === 'post' ? POST_METRICS : VIDEO_METRICS;
-  out.insights = await readMetrics(`/${encodeURIComponent(id)}/video_insights`, insightMetrics);
   if (kind === 'post') {
-    out.postInsights = await readMetrics(`/${encodeURIComponent(id)}/insights`, POST_METRICS);
+    const hasVideo = isVideoPost(item);
+    const postMetrics = hasVideo
+      ? POST_METRICS
+      : POST_METRICS.filter(m => !m.startsWith('post_video_'));
+    const [videoInsights, postInsights] = await Promise.all([
+      hasVideo
+        ? readMetrics(`/${encodeURIComponent(id)}/video_insights`, POST_METRICS)
+        : Promise.resolve({ status: 'skipped_non_video' }),
+      readMetrics(`/${encodeURIComponent(id)}/insights`, postMetrics)
+    ]);
+    out.insights = videoInsights;
+    out.postInsights = postInsights;
+    return out;
   }
+
+  out.insights = await readMetrics(`/${encodeURIComponent(id)}/video_insights`, VIDEO_METRICS);
   return out;
+}
+
+async function collectEdgeItems(edge, fieldSets, errorArea) {
+  const firstPage = await tryFields(`/${encodeURIComponent(PAGE_ID)}/${edge}`, fieldSets);
+  if (!firstPage.data?.data) {
+    if (firstPage.error) recordError(errorArea, firstPage.error);
+    return { items: [], pagination: { error: firstPage.error || null } };
+  }
+  const items = [...firstPage.data.data];
+  let next = firstPage.data.paging?.next || null;
+  let pages = 1;
+  while (next && items.length < LIMIT && pages < 100) {
+    const pageData = await get(next, {}, { allowError: true });
+    if (pageData.__error) {
+      recordError(`${edge}_pagination`, pageData.__error);
+      break;
+    }
+    items.push(...(pageData.data || []));
+    next = pageData.paging?.next || null;
+    pages++;
+  }
+  const sliced = items.slice(0, LIMIT);
+  return {
+    items: sliced,
+    pagination: {
+      count: sliced.length,
+      fieldsUsed: firstPage.fieldsUsed,
+      pages,
+      truncatedAtLimit: Boolean(next) || items.length > LIMIT
+    }
+  };
 }
 
 async function main() {
@@ -288,73 +374,27 @@ async function main() {
     pages: postsResult.pages,
     truncatedAtLimit: postsResult.truncated
   };
-  for (const post of postsResult.data) {
-    report.posts.push(await inspectMediaObject('post', post));
-  }
+  report.posts = await mapLimit(postsResult.data, 10, post => inspectMediaObject('post', post));
 
-  const reelsFields = await tryFields(`/${encodeURIComponent(PAGE_ID)}/video_reels`, [
+  const mediaFieldSets = [
     'id,created_time,permalink_url,description,views,length,status',
     'id,created_time,permalink_url,description,length,status',
     'id,created_time,permalink_url,description'
-  ]);
-  if (reelsFields.data?.data) {
-    report.reelsPagination = { count: reelsFields.data.data.length, fieldsUsed: reelsFields.fieldsUsed };
-    for (const reel of reelsFields.data.data) {
-      report.reels.push(await inspectMediaObject('reel', reel));
-    }
-    let next = reelsFields.data.paging?.next || null;
-    let pages = 1;
-    while (next && report.reels.length < LIMIT && pages < 100) {
-      const pageData = await get(next, {}, { allowError: true });
-      if (pageData.__error) {
-        recordError('reels_pagination', pageData.__error);
-        break;
-      }
-      for (const reel of pageData.data || []) {
-        if (report.reels.length >= LIMIT) break;
-        report.reels.push(await inspectMediaObject('reel', reel));
-      }
-      next = pageData.paging?.next || null;
-      pages++;
-    }
-    report.reelsPagination.pages = pages;
-    report.reelsPagination.truncatedAtLimit = Boolean(next);
-  } else {
-    report.reelsPagination = { error: reelsFields.error || null };
-    if (reelsFields.error) recordError('video_reels_edge', reelsFields.error);
-  }
+  ];
 
-  const videosFields = await tryFields(`/${encodeURIComponent(PAGE_ID)}/videos`, [
-    'id,created_time,permalink_url,description,views,length,status',
-    'id,created_time,permalink_url,description,length,status',
-    'id,created_time,permalink_url,description'
+  const [reelsCollected, videosCollected] = await Promise.all([
+    collectEdgeItems('video_reels', mediaFieldSets, 'video_reels_edge'),
+    collectEdgeItems('videos', mediaFieldSets, 'videos_edge')
   ]);
-  if (videosFields.data?.data) {
-    report.videosPagination = { count: videosFields.data.data.length, fieldsUsed: videosFields.fieldsUsed };
-    for (const video of videosFields.data.data) {
-      report.videos.push(await inspectMediaObject('video', video));
-    }
-    let next = videosFields.data.paging?.next || null;
-    let pages = 1;
-    while (next && report.videos.length < LIMIT && pages < 100) {
-      const pageData = await get(next, {}, { allowError: true });
-      if (pageData.__error) {
-        recordError('videos_pagination', pageData.__error);
-        break;
-      }
-      for (const video of pageData.data || []) {
-        if (report.videos.length >= LIMIT) break;
-        report.videos.push(await inspectMediaObject('video', video));
-      }
-      next = pageData.paging?.next || null;
-      pages++;
-    }
-    report.videosPagination.pages = pages;
-    report.videosPagination.truncatedAtLimit = Boolean(next);
-  } else {
-    report.videosPagination = { error: videosFields.error || null };
-    if (videosFields.error) recordError('videos_edge', videosFields.error);
-  }
+  report.reelsPagination = reelsCollected.pagination;
+  report.videosPagination = videosCollected.pagination;
+
+  const [reels, videos] = await Promise.all([
+    mapLimit(reelsCollected.items, 10, reel => inspectMediaObject('reel', reel)),
+    mapLimit(videosCollected.items, 10, video => inspectMediaObject('video', video))
+  ]);
+  report.reels = reels;
+  report.videos = videos;
 
   report.interpretation = {
     apiPublishingProof: 'Compare these IDs with EnrootOne publish logs; this collector cannot infer upload method by itself.',

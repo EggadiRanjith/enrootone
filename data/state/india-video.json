@@ -15,9 +15,35 @@
     "s_480741f7": 1797914955098,
     "s_a46590a2": 1797922374801,
     "s_4dcfa965": 1797923460421,
-    "s_74aff39c": 1797940889766
+    "s_74aff39c": 1797940889766,
+    "s_9f3a2cee": 1797943704116
   },
   "published": [
+    {
+      "id": "s_9f3a2cee",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Arijit Singh Surprises School Students in Jiaganj With Unplanned Singing Visit",
+      "link": "sheet://row-101",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (7384 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797861610/enrootone/"
+      ],
+      "facebookId": "122143946199455582",
+      "facebookVideoId": "1919365559497688",
+      "facebookPostId": "122143946199455582",
+      "facebookPermalink": "/reel/1919365559497688/",
+      "facebookVideoStatus": "ready",
+      "instagramId": "18064970279556176",
+      "instagramCommentId": "18238712392324995",
+      "at": 1797943704116
+    },
     {
       "id": "s_74aff39c",
       "channelId": "india",

@@ -1,8 +1,6 @@
 {
   "lastSheetRow": 108,
   "seen": {
-    "s_d8250151": 1797656002191,
-    "s_35bb629f": 1797659715363,
     "s_9ce18932": 1797670426969,
     "s_7c65cf9": 1797677406969,
     "s_507a70e9": 1797684547634,
@@ -16,9 +14,30 @@
     "s_f3f6ca0": 1797893475995,
     "s_2acc732c": 1797900691819,
     "s_b2f43b84": 1797907762558,
-    "s_480741f7": 1797914955098
+    "s_480741f7": 1797914955098,
+    "s_a46590a2": 1797922374801
   },
   "published": [
+    {
+      "id": "s_a46590a2",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Unclaimed Bag Sparks Bomb Scare on Kolkata's Park Street Ahead of Christmas",
+      "link": "sheet://row-93",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (19045 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797859457/enrootone/"
+      ],
+      "facebookId": "1245350611484113",
+      "instagramId": "17925886017462684",
+      "at": 1797922374801
+    },
     {
       "id": "s_480741f7",
       "channelId": "india",
@@ -316,50 +335,6 @@
       "instagramCommentId": "18224968606344578",
       "facebookCommentId": "2787224121734302_1844069296867176",
       "at": 1797670426969
-    },
-    {
-      "id": "s_35bb629f",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Priyanka Gandhi Targets Centre on Farm Tariffs at Saharanpur UP Rally",
-      "link": "sheet://row-66",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (24660 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797533111/enrootone/"
-      ],
-      "facebookId": "930556166745278",
-      "instagramId": "18151156600578373",
-      "instagramCommentId": "18144682456723725",
-      "facebookCommentId": "930556166745278_1531358962244631",
-      "at": 1797659715363
-    },
-    {
-      "id": "s_d8250151",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "41,424 UP Home Guard Jobs in One Go: Rajnath Singh Praises CM Yogi",
-      "link": "sheet://row-64",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (56456 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797533042/enrootone/"
-      ],
-      "facebookId": "1965483031524427",
-      "instagramId": "18137059963827064",
-      "instagramCommentId": "18341587027263179",
-      "facebookCommentId": "1965483031524427_1219998610707259",
-      "at": 1797656002191
     }
   ],
   "failed": [],

@@ -1,8 +1,6 @@
 {
   "lastSheetRow": 199,
   "seen": {
-    "s_692954c3": 1797655755490,
-    "s_4417d0fd": 1797659447148,
     "s_f2fc4bb6": 1797670189873,
     "s_1455ad16": 1797677279372,
     "s_d49b3ce8": 1797814059498,
@@ -13,9 +11,33 @@
     "s_86373709": 1797893329673,
     "s_2075e26b": 1797895237963,
     "s_f4356ec8": 1797907704710,
-    "s_8094945d": 1797914884244
+    "s_8094945d": 1797914884244,
+    "s_595c94c5": 1797922224376
   },
   "published": [
+    {
+      "id": "s_595c94c5",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "గోవింద నామస్మరణతో మార్మోగుతున్న తిరుమల! నేటి నుంచి టోకెన్ లేకుండానే వైకుంఠ ద్వార దర్శనం",
+      "link": "sheet://row-193",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (55997 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797859353/enrootone/"
+      ],
+      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
+      "facebookId": "1012214355302209",
+      "instagramId": "18142588744745944",
+      "instagramCommentId": "18088406744537727",
+      "facebookCommentId": "1012214355302209_2533829523693101",
+      "at": 1797922224376
+    },
     {
       "id": "s_8094945d",
       "channelId": "ts-ap",
@@ -266,55 +288,18 @@
       "instagramCommentId": "17882743728565578",
       "facebookCommentId": "1139674728690634_29853684604263686",
       "at": 1797670189873
-    },
-    {
-      "id": "s_4417d0fd",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "బీహార్ గ్రామస్తుల ప్రేమకు కన్నీళ్లు పెట్టుకున్న డచ్ బైకర్! ఆత్మీయ వీడ్కోలు వైరల్",
-      "link": "sheet://row-168",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (42691 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797579794/enrootone/"
-      ],
-      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
-      "facebookId": "2106575360045799",
-      "instagramId": "17977188858197233",
-      "instagramCommentId": "18111909182343314",
-      "facebookCommentId": "2106575360045799_1344703864449153",
-      "at": 1797659447148
-    },
-    {
-      "id": "s_692954c3",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "శబరిమలలో పోటెత్తిన అయ్యప్ప భక్తులు! 10 గంటలకు పైగా దర్శనం, స్పాట్ బుకింగ్‌పై ఆంక్షలు",
-      "link": "sheet://row-166",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (7893 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797579779/enrootone/"
-      ],
-      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
-      "facebookId": "4729336993991109",
-      "instagramId": "18137636077814317",
-      "instagramCommentId": "17963967051012298",
-      "facebookCommentId": "4729336993991109_3474870866057547",
-      "at": 1797655755490
     }
   ],
   "failed": [
+    {
+      "id": "s_595c94c5",
+      "title": "గోవింద నామస్మరణతో మార్మోగుతున్న తిరుమల! నేటి నుంచి టోకెన్ లేకుండానే వైకుంఠ ద్వార దర్శనం",
+      "errors": [
+        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
+      ],
+      "partialSuccess": true,
+      "at": 1797922224376
+    },
     {
       "id": "s_8094945d",
       "title": "లగ్జరీ కారు వద్దు.. పూలతో అలంకరించిన జేసీబీలో నవదంపతుల వెరైటీ పెళ్లి ఊరేగింపు!",
@@ -413,24 +398,6 @@
       ],
       "partialSuccess": true,
       "at": 1797670189873
-    },
-    {
-      "id": "s_4417d0fd",
-      "title": "బీహార్ గ్రామస్తుల ప్రేమకు కన్నీళ్లు పెట్టుకున్న డచ్ బైకర్! ఆత్మీయ వీడ్కోలు వైరల్",
-      "errors": [
-        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
-      ],
-      "partialSuccess": true,
-      "at": 1797659447148
-    },
-    {
-      "id": "s_692954c3",
-      "title": "శబరిమలలో పోటెత్తిన అయ్యప్ప భక్తులు! 10 గంటలకు పైగా దర్శనం, స్పాట్ బుకింగ్‌పై ఆంక్షలు",
-      "errors": [
-        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
-      ],
-      "partialSuccess": true,
-      "at": 1797655755490
     }
   ],
   "blocked": []

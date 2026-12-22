@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 107,
   "seen": {
-    "s_949716aa": 1797670065700,
     "s_c451806d": 1797677235809,
     "s_30abaea7": 1797684433697,
     "s_52473998": 1797691647201,
@@ -75,9 +74,32 @@
     "s_b2f43b84": 1797929190619,
     "s_a46590a2": 1797929192010,
     "s_4dcfa965": 1797929193899,
-    "s_2acc732c": 1797929195504
+    "s_2acc732c": 1797929195504,
+    "s_d170b0ce": 1797936434197
   },
   "published": [
+    {
+      "id": "s_d170b0ce",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "PM Modi Transfers ₹10,000 First Instalment to 1 Crore UP Women Under CM Kamal",
+      "link": "https://www.livemint.com/money/uttar-pradesh-cm-kamal-yojana-pm-modi-yogi-adityanath-first-instalment-date-time-december-22-varanasi-11797899858500.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1YqqkBKtGIV7ETFwZPityYKX_ygbEX6_L (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143771047455582",
+      "instagramId": "18031617191934023",
+      "instagramCommentId": "18106345052075979",
+      "facebookCommentId": "122143771047455582_989229117387004",
+      "at": 1797936434197
+    },
     {
       "id": "s_5a1d80fd",
       "channelId": "india",
@@ -1006,28 +1028,6 @@
       "instagramCommentId": "18652671556055521",
       "facebookCommentId": "122142878577455582_1519278300153599",
       "at": 1797677235809
-    },
-    {
-      "id": "s_949716aa",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Credit Card Alert: Key Fee & Reward Changes From Jan 2027 Across 5 Banks",
-      "link": "https://www.livemint.com/money/credit-card-users-alert-check-revised-fees-user-rewards-and-benefits-across-banks-from-january-2027-heres-what-changes-11797600297516.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1SGj5d4b_lNy54xzazghWQBS-yHn0VGvM (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122142859347455582",
-      "instagramId": "17968082106254261",
-      "instagramCommentId": "18121510379038084",
-      "facebookCommentId": "122142859347455582_2688963821574675",
-      "at": 1797670065700
     }
   ],
   "failed": [],

@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 199,
   "seen": {
-    "s_337056d6": 1797670036641,
     "s_a02d9492": 1797677209175,
     "s_1455ad16": 1797684407643,
     "s_f2fc4bb6": 1797684409857,
@@ -48,9 +47,32 @@
     "s_c571cc43": 1797922950605,
     "s_595c94c5": 1797929180755,
     "s_9d5d7d6b": 1797929182909,
-    "s_8094945d": 1797929184731
+    "s_8094945d": 1797929184731,
+    "s_70b4894b": 1797936406257
   },
   "published": [
+    {
+      "id": "s_70b4894b",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్‌లో రూ.416 కోట్లతో కొత్త 6-లేన్ ఫ్లైఓవర్! ఈ 3 జంక్షన్లలో ట్రాఫిక్‌కు చెక్",
+      "link": "https://tv9telugu.com/telangana/hyderabad-six-lane-flyover-416-crore-project-to-connect-three-junctions-1985555.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1BAdwhD4f5kCGHIP0CPzuPBks2f1c_-Av (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127952731489140",
+      "instagramId": "18353535325255640",
+      "instagramCommentId": "18135203554867955",
+      "facebookCommentId": "122127952731489140_4710525362516389",
+      "at": 1797936406257
+    },
     {
       "id": "s_c571cc43",
       "channelId": "ts-ap",
@@ -834,28 +856,6 @@
       "instagramCommentId": "18225867916351727",
       "facebookCommentId": "122127362541489140_2052270958772540",
       "at": 1797677209175
-    },
-    {
-      "id": "s_337056d6",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "బెంగళూరును దాటేసిన హైదరాబాద్! జీసీసీ ఆఫీస్ లీజింగ్‌లో 47% వాటాతో దేశంలోనే నంబర్ వన్",
-      "link": "https://tv9telugu.com/telangana/hyderabad-beats-bengaluru-in-global-capability-centres-office-leasing-secures-47-share-in-q3-2026-1983558.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1IdY3IB81YOom82OvR1ugXJKFzXZcNJIN (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127331887489140",
-      "instagramId": "18087506918650820",
-      "instagramCommentId": "18124206358958147",
-      "facebookCommentId": "122127331887489140_1928605514790806",
-      "at": 1797670036641
     }
   ],
   "failed": [],

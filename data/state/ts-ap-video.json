@@ -12,9 +12,33 @@
     "s_2075e26b": 1797895237963,
     "s_f4356ec8": 1797907704710,
     "s_8094945d": 1797914884244,
-    "s_595c94c5": 1797922224376
+    "s_595c94c5": 1797922224376,
+    "s_9d5d7d6b": 1797923338750
   },
   "published": [
+    {
+      "id": "s_9d5d7d6b",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "అవకాశాలు ఇవ్వలేకపోయినా మూడు పూటలా అన్నం పెడతా! కడపలో కిరణ్ అబ్బవరం ఎమోషనల్ స్పీచ్",
+      "link": "sheet://row-195",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (27327 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797859364/enrootone/"
+      ],
+      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
+      "facebookId": "1488542642704143",
+      "instagramId": "18126472267983066",
+      "instagramCommentId": "17921774895551641",
+      "facebookCommentId": "1488542642704143_2661575341025444",
+      "at": 1797923338750
+    },
     {
       "id": "s_595c94c5",
       "channelId": "ts-ap",
@@ -291,6 +315,15 @@
     }
   ],
   "failed": [
+    {
+      "id": "s_9d5d7d6b",
+      "title": "అవకాశాలు ఇవ్వలేకపోయినా మూడు పూటలా అన్నం పెడతా! కడపలో కిరణ్ అబ్బవరం ఎమోషనల్ స్పీచ్",
+      "errors": [
+        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
+      ],
+      "partialSuccess": true,
+      "at": 1797923338750
+    },
     {
       "id": "s_595c94c5",
       "title": "గోవింద నామస్మరణతో మార్మోగుతున్న తిరుమల! నేటి నుంచి టోకెన్ లేకుండానే వైకుంఠ ద్వార దర్శనం",

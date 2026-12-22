@@ -15,9 +15,32 @@
     "s_2acc732c": 1797900691819,
     "s_b2f43b84": 1797907762558,
     "s_480741f7": 1797914955098,
-    "s_a46590a2": 1797922374801
+    "s_a46590a2": 1797922374801,
+    "s_4dcfa965": 1797923460421
   },
   "published": [
+    {
+      "id": "s_4dcfa965",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "President Murmu Presents 13 Gold Medals at EFLU Convocation in Hyderabad",
+      "link": "sheet://row-95",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (3371 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797859510/enrootone/"
+      ],
+      "facebookId": "1685713143196559",
+      "instagramId": "18096471281228412",
+      "instagramCommentId": "17910921168605056",
+      "facebookCommentId": "1685713143196559_1161925749884627",
+      "at": 1797923460421
+    },
     {
       "id": "s_a46590a2",
       "channelId": "india",

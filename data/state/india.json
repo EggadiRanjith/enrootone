@@ -69,9 +69,32 @@
     "s_a4cb1ec2": 1797900433040,
     "s_d721daa3": 1797907619514,
     "s_576f3d0b": 1797914813686,
-    "s_dfc98158": 1797922019555
+    "s_dfc98158": 1797922019555,
+    "s_5a1d80fd": 1797922976674
   },
   "published": [
+    {
+      "id": "s_5a1d80fd",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "ISRO Tests Gaganyaan Splashdown Floats Ahead of 2027 Human Spaceflight",
+      "link": "https://indianexpress.com/article/india/isro-gaganyaan-crew-module-uprighting-system-cmus-splashdown-test-2027-11015223/",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Indian Express",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1wsOjQnnckzikQfHTqNhpePHBrcwRALuY (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122143741713455582",
+      "instagramId": "18427945975159083",
+      "instagramCommentId": "18005129382018190",
+      "facebookCommentId": "122143741713455582_2692724077855391",
+      "at": 1797922976674
+    },
     {
       "id": "s_dfc98158",
       "channelId": "india",

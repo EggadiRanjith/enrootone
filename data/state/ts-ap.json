@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 199,
   "seen": {
-    "s_692954c3": 1797662772812,
     "s_337056d6": 1797670036641,
     "s_a02d9492": 1797677209175,
     "s_1455ad16": 1797684407643,
@@ -45,9 +44,32 @@
     "s_f4356ec8": 1797907595144,
     "s_ce8a02f4": 1797907596752,
     "s_2d781482": 1797914794308,
-    "s_df2f21ce": 1797921996838
+    "s_df2f21ce": 1797921996838,
+    "s_c571cc43": 1797922950605
   },
   "published": [
+    {
+      "id": "s_c571cc43",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "సామాన్యులకు బిగ్ రిలీఫ్! తెలుగు రాష్ట్రాల్లో భారీగా పడిపోయిన టమాటా, ఉల్లి ధరలు",
+      "link": "https://tv9telugu.com/andhra-pradesh/vegetable-prices-today-in-hyderabad-and-vijayawada-tomato-onion-rates-1985507.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1zwPGxFZJuqG9x5DAofVM5q6oj-s0rZuY (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122127921885489140",
+      "instagramId": "18011767571847457",
+      "instagramCommentId": "18655971067028379",
+      "facebookCommentId": "122127921885489140_29574976428820000",
+      "at": 1797922950605
+    },
     {
       "id": "s_df2f21ce",
       "channelId": "ts-ap",

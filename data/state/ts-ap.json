@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 213,
+  "lastSheetRow": 214,
   "seen": {
-    "s_1f82b617": 1797756313262,
     "s_c8da444e": 1797763596263,
     "s_45328246": 1797770804981,
     "s_71a2505": 1797778017861,
@@ -53,9 +52,32 @@
     "s_53f3f41b": 1797994024870,
     "s_95057445": 1798001224330,
     "s_4201ab5": 1798008397988,
-    "s_c959223e": 1798012479607
+    "s_c959223e": 1798012479607,
+    "s_f83650e9": 1798022796944
   },
   "published": [
+    {
+      "id": "s_f83650e9",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ నిమ్స్ అరుదైన రికార్డు! ఏడాదిలో 201 ఉచిత కిడ్నీ మార్పిడి శస్త్రచికిత్సలు!",
+      "link": "https://tv9telugu.com/telangana/telangana-nims-sets-new-renal-transplant-benchmark-201-free-surgeries-1986264.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/13LFsUnVT_BYZZE0O8zh1o-vJpRBDFgiQ (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128156197489140",
+      "instagramId": "18162661225526381",
+      "instagramCommentId": "18492186385113700",
+      "facebookCommentId": "122128156197489140_1533289525382495",
+      "at": 1798022796944
+    },
     {
       "id": "s_c959223e",
       "channelId": "ts-ap",
@@ -837,28 +859,6 @@
       "instagramCommentId": "17912837775405618",
       "facebookCommentId": "122127544359489140_3064962637189194",
       "at": 1797763596263
-    },
-    {
-      "id": "s_1f82b617",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తిరుమల భక్తులకు రైల్వే గుడ్ న్యూస్! వైకుంఠ ఏకాదశికి హైదరాబాద్ నుంచి ప్రత్యేక రైళ్లు",
-      "link": "https://tv9telugu.com/telangana/tirupati-special-trains-for-vaikunta-ekadasi-2026-full-schedule-and-stops-1984161.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1ThxL-gMFyaGHiqootEyBoLadsgkPVYBp (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127526617489140",
-      "instagramId": "17999237651848201",
-      "instagramCommentId": "18123607958084700",
-      "facebookCommentId": "122127526617489140_1686989309832816",
-      "at": 1797756313262
     }
   ],
   "failed": [],

@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 108,
+  "lastSheetRow": 109,
   "seen": {
-    "s_20f87a9c": 1797756402989,
     "s_38240670": 1797763619534,
     "s_f200b152": 1797770827267,
     "s_9e5e5618": 1797778043194,
@@ -75,9 +74,32 @@
     "s_9433a89a": 1797994047954,
     "s_2952eaad": 1798001251211,
     "s_8d505f0b": 1798008422551,
-    "s_a0d3520b": 1798012502642
+    "s_a0d3520b": 1798012502642,
+    "s_25309f83": 1798022821862
   },
   "published": [
+    {
+      "id": "s_25309f83",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "SEBI's 8 New KYC Rules Start Tomorrow: Demat & Mutual Fund Onboarding Eased",
+      "link": "https://www.livemint.com/money/personal-finance/opening-multiple-demat-or-mutual-fund-accounts-sebi-simplifies-kyc-norms-8-key-changes-for-investors-from-24-december-11795659284549.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1YwdIlrI_m6qbAeohyWXlLzxgeclJrilA (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144125401455582",
+      "instagramId": "17928422613222892",
+      "instagramCommentId": "17983880028156224",
+      "facebookCommentId": "122144125401455582_974180112298241",
+      "at": 1798022821862
+    },
     {
       "id": "s_a0d3520b",
       "channelId": "india",
@@ -941,28 +963,6 @@
       "instagramCommentId": "18134120347857014",
       "facebookCommentId": "122143076859455582_2096179201090218",
       "at": 1797763619534
-    },
-    {
-      "id": "s_20f87a9c",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "UIDAI Orders Post-Quantum Security Upgrade for Aadhaar by Jan 15; No User Action Needed",
-      "link": "https://www.livemint.com/money/uidai-moves-to-shield-aadhaar-authentication-from-future-quantum-cyberattacks-sets-jan-15-deadline-what-did-it-say-11797330160868.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1iqsa0fhcFskYbtyzzDFk9q0wqmiRYRqG (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143062921455582",
-      "instagramId": "17986292859130671",
-      "instagramCommentId": "18117783803244268",
-      "facebookCommentId": "122143062921455582_4648446032034396",
-      "at": 1797756402989
     }
   ],
   "failed": [],

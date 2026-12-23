@@ -9,7 +9,8 @@ import { assessCoverInfo, runQualityGate, shouldHoldForHumanApproval } from '../
 import { postFacebookFirstComment, postInstagramFirstComment, publishFacebookReel, publishFacebookSinglePhoto, resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 import { extractCloudinaryAssetFromUrl } from '../src/automation/storage_host.mjs';
 import { buildYoutubeShortTitle, isYoutubeConfigured, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
-import { computeAdaptiveVideoMediaBox, fitCompactHook, resolveVideoShowcaseMode } from '../src/video/layout_policy.mjs';
+import { computeAdaptiveVideoMediaBox, computeCenterFocusTransform, fitCompactHook, interpolateFocusX, resolveVideoMastheadVisibility, resolveVideoShowcaseMode } from '../src/video/layout_policy.mjs';
+import { computeCenterFocusKeyframesFromRgb } from '../src/automation/render_video.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -1467,6 +1468,55 @@ assert.equal(boxNone.mode, 'none');
   } finally {
     globalThis.fetch = origFetch;
   }
+}
+
+// 30. Full 9:16 Center-Focus Cinema Reels & Automatic Masthead Visibility Policy
+{
+  const portraitPan = computeCenterFocusTransform({ srcWidth: 1080, srcHeight: 1920, outWidth: 1080, outHeight: 1920, focusX: 0.50 });
+  assert.equal(portraitPan.scaledW, 1080);
+  assert.equal(portraitPan.scaledH, 1920);
+  assert.equal(portraitPan.translateX, 0);
+
+  const wideCenter = computeCenterFocusTransform({ srcWidth: 1280, srcHeight: 720, outWidth: 1080, outHeight: 1920, focusX: 0.50 });
+  assert.equal(wideCenter.scaledH, 1920);
+  assert.ok(wideCenter.scaledW > 3000);
+  assert.ok(wideCenter.translateX < 0 && wideCenter.translateX >= -wideCenter.maxPanX);
+
+  const squareLeft = computeCenterFocusTransform({ srcWidth: 1080, srcHeight: 1080, outWidth: 1080, outHeight: 1920, focusX: 0.25 });
+  assert.equal(squareLeft.scaledH, 1920);
+  assert.equal(squareLeft.translateX, 0, 'Left boundary clamp must prevent black edge gaps');
+
+  assert.equal(interpolateFocusX(1.5, [{ tSec: 0, xFrac: 0.4 }, { tSec: 2, xFrac: 0.6 }]), 0.55);
+  assert.equal(interpolateFocusX(0, null), 0.50);
+
+  // Synthetic RGB saliency test: strong vertical edge stripe on right side (~x=120 of 160) should pull focus gently toward right while staying damped
+  const w = 160, h = 90;
+  const rgb = Buffer.alloc(w * h * 3, 20);
+  for (let y = 20; y < 65; y++) {
+    for (let x = 115; x <= 125; x++) {
+      const idx = (y * w + x) * 3;
+      rgb[idx] = 240;
+      rgb[idx + 1] = 240;
+      rgb[idx + 2] = 240;
+    }
+  }
+  const kf = computeCenterFocusKeyframesFromRgb({ rawRgb: rgb, frameW: w, frameH: h, sampleFps: 1 });
+  assert.equal(kf.length, 1);
+  assert.ok(kf[0].xFrac > 0.50 && kf[0].xFrac <= 0.66, `Center-anchored focus must drift mildly (got ${kf[0].xFrac})`);
+
+  // Masthead policy: raw viral CCTV/temple clips hide large title; breaking/policy keep title
+  assert.equal(resolveVideoMastheadVisibility({ category: 'TRENDING', headline: '4 సెకన్ల ముందే సింహాన్ని పసిగట్టి పరుగెత్తిన ఆవు! షాకింగ్ CCTV', hasVideo: true }), false);
+  assert.equal(resolveVideoMastheadVisibility({ category: 'SPOTLIGHT', headline: 'తిరుమల శ్రీవారి సన్నిధిలో సింగర్ సునీత!', hasVideo: true }), false);
+  assert.equal(resolveVideoMastheadVisibility({ category: 'BREAKING', headline: 'Red Alert: Flash floods hit coastal districts', hasVideo: true }), true);
+  assert.equal(resolveVideoMastheadVisibility({ category: 'TRENDING', headline: 'SEBI mandates 100% insurance for gold ETF vaults', hasVideo: true }), true);
+  assert.equal(resolveVideoMastheadVisibility({ category: 'TRENDING', headline: 'Viral stadium clip', hasVideo: true, showCategoryMasthead: true }), true);
+
+  // Instant fallback preservation: LegacyBoxedReelComposition & channel videoLayoutStyle switch
+  assert.equal(tsapCfg.videoLayoutStyle, 'cinema-9x16');
+  assert.equal(indiaCfg.videoLayoutStyle, 'cinema-9x16');
+  assert.ok(fs.existsSync(path.join(REPO_ROOT, 'src/video/LegacyBoxedReelComposition.jsx')), 'Legacy boxed fallback composition must stay preserved');
+  assert.ok(fs.readFileSync(path.join(REPO_ROOT, 'src/video/NewsReelComposition.jsx'), 'utf8').includes('legacy-boxed'));
+  assert.ok(fs.readFileSync(path.join(REPO_ROOT, 'src/studio/admin.js'), 'utf8').includes('videoLayoutStyle'));
 }
 
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, sheet, and reach tests passed.');

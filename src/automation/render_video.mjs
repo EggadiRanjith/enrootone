@@ -14,9 +14,92 @@ const execFileAsync = promisify(execFile);
 
 const DEFAULT_FPS = 30;
 const VIDEO_INCIDENT_FPS = 24;
-const MAX_INCIDENT_CLIP_SEC = 178; // Fits IG Reels (<=15m), FB Video, AND YouTube Shorts (<=3m)
+const MAX_INCIDENT_CLIP_SEC = Math.max(15, Number(process.env.MAX_REEL_SECONDS) || 58); // Optimal IG/FB Reels & YT Shorts completion cap
 // 93 frames @ 30fps = 3.10s (strictly satisfies Meta IG Reels >= 3.0s minimum without rounding failures)
 export const CLIP_DURATION_FRAMES = 93;
+
+/**
+ * Computes damped center-biased horizontal focus keyframes from sampled 160x90 RGB frames.
+ * Anchors tightly to center (0.50) and drifts smoothly toward strong off-center subject/motion.
+ */
+export function computeCenterFocusKeyframesFromRgb({
+  rawRgb,
+  frameW = 160,
+  frameH = 90,
+  sampleFps = 1
+}) {
+  const frameBytes = frameW * frameH * 3;
+  const frameCount = Math.floor((rawRgb?.length || 0) / frameBytes);
+  if (frameCount < 1) return [{ tSec: 0, xFrac: 0.50 }];
+
+  const yStart = Math.max(0, Math.floor(frameH * 0.16));
+  const yEnd = Math.min(frameH, Math.floor(frameH * 0.78));
+  const rawTargets = [];
+
+  for (let f = 0; f < frameCount; f++) {
+    const base = f * frameBytes;
+    const prevBase = (f - 1) * frameBytes;
+    let sumWeightedX = 0;
+    let sumWeights = 0;
+
+    for (let x = 1; x < frameW - 1; x++) {
+      const xNorm = x / (frameW - 1);
+      // Strong center preference keeps balanced wide scenes dead center
+      const centerPrior = 1.0 - 0.55 * Math.pow(xNorm - 0.50, 2);
+      let colEnergy = 0;
+      for (let y = yStart; y < yEnd; y++) {
+        const idx = base + (y * frameW + x) * 3;
+        const leftIdx = base + (y * frameW + (x - 1)) * 3;
+        const lum = 0.299 * rawRgb[idx] + 0.587 * rawRgb[idx + 1] + 0.114 * rawRgb[idx + 2];
+        const lumL = 0.299 * rawRgb[leftIdx] + 0.587 * rawRgb[leftIdx + 1] + 0.114 * rawRgb[leftIdx + 2];
+        const edge = Math.abs(lum - lumL);
+        let motion = 0;
+        if (f > 0) {
+          const pIdx = prevBase + (y * frameW + x) * 3;
+          const pLum = 0.299 * rawRgb[pIdx] + 0.587 * rawRgb[pIdx + 1] + 0.114 * rawRgb[pIdx + 2];
+          motion = Math.abs(lum - pLum) * 1.8;
+        }
+        colEnergy += edge + motion;
+      }
+      const w = colEnergy * centerPrior;
+      sumWeightedX += xNorm * w;
+      sumWeights += w;
+    }
+
+    const centroid = sumWeights > 0 ? sumWeightedX / sumWeights : 0.50;
+    // Center-anchored pull: 50% detected centroid + 50% dead center, clamped [0.34, 0.66]
+    const damped = Math.max(0.34, Math.min(0.66, 0.50 * centroid + 0.50 * 0.50));
+    rawTargets.push({ tSec: Number((f / sampleFps).toFixed(2)), xFrac: damped });
+  }
+
+  const smoothed = [];
+  let acc = rawTargets[0].xFrac;
+  for (let i = 0; i < rawTargets.length; i++) {
+    acc = i === 0 ? rawTargets[i].xFrac : (0.68 * acc + 0.32 * rawTargets[i].xFrac);
+    smoothed.push({ tSec: rawTargets[i].tSec, xFrac: Number(acc.toFixed(4)) });
+  }
+  return smoothed;
+}
+
+async function analyzeVideoCenterFocus(filePath, { width = 1280, height = 720, repoRoot = process.cwd() } = {}) {
+  const aspect = (Number(width) || 1280) / Math.max(1, Number(height) || 720);
+  if (aspect <= 1.05) return [{ tSec: 0, xFrac: 0.50 }];
+  try {
+    const ffmpeg = await findCompositorBinary(repoRoot, 'ffmpeg');
+    const { stdout } = await execFileAsync(ffmpeg, [
+      '-v', 'error',
+      '-i', filePath,
+      '-vf', 'fps=1,scale=160:90',
+      '-f', 'rawvideo',
+      '-pix_fmt', 'rgb24',
+      '-'
+    ], { encoding: 'buffer', maxBuffer: 16 * 1024 * 1024, timeout: 12000 });
+    if (Buffer.isBuffer(stdout) && stdout.length >= 160 * 90 * 3) {
+      return computeCenterFocusKeyframesFromRgb({ rawRgb: stdout, frameW: 160, frameH: 90, sampleFps: 1 });
+    }
+  } catch (_) {}
+  return [{ tSec: 0, xFrac: 0.50 }];
+}
 
 async function findCompositorBinary(repoRoot, exeName) {
   const isWin = process.platform === 'win32';
@@ -237,8 +320,10 @@ export async function createVideoRenderer(repoRoot) {
     cardData,
     outDir,
     durationFrames = CLIP_DURATION_FRAMES,
-    incidentVideoPath = ''
+    incidentVideoPath = '',
+    videoLayoutStyle = ''
   }) {
+    const resolvedLayoutStyle = String(videoLayoutStyle || process.env.VIDEO_LAYOUT_STYLE || 'cinema-9x16').trim().toLowerCase() || 'cinema-9x16';
     await fs.mkdir(outDir, { recursive: true });
     const tpl = templates.find(t => t.id === presetId) || templates[0] || {};
     const fullBody = (cardData.slides || [])
@@ -267,12 +352,21 @@ export async function createVideoRenderer(repoRoot) {
     let targetFrames = durationFrames;
 
     let normalizedCfrPath = '';
+    let focusKeyframes = null;
     if (incidentVideoPath) {
       normalizedCfrPath = await normalizeIncidentVideoToCfr(incidentVideoPath, outDir, repoRoot);
       const meta = await probeVideoMeta(normalizedCfrPath, repoRoot);
       videoWidth = meta.width;
       videoHeight = meta.height;
       hasIncidentAudio = meta.hasAudio;
+      const isLegacyBoxed = resolvedLayoutStyle === 'legacy-boxed' || resolvedLayoutStyle === 'boxed' || resolvedLayoutStyle === 'old';
+      focusKeyframes = isLegacyBoxed
+        ? null
+        : await analyzeVideoCenterFocus(normalizedCfrPath, {
+          width: videoWidth,
+          height: videoHeight,
+          repoRoot
+        });
       const safeDur = Math.max(3.1, (meta.durationSeconds || 10) - 0.08);
       const clippedSec = Math.min(MAX_INCIDENT_CLIP_SEC, safeDur);
       targetFps = VIDEO_INCIDENT_FPS;
@@ -298,6 +392,8 @@ export async function createVideoRenderer(repoRoot) {
         videoWidth,
         videoHeight,
         hasIncidentAudio,
+        focusKeyframes,
+        videoLayoutStyle: resolvedLayoutStyle,
         style: tpl.style || {},
         photoPalette: tpl.photoPalette || []
       };

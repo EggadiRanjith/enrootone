@@ -701,7 +701,8 @@ async function run() {
               cardData: polished.cardData,
               outDir: storyDir,
               durationFrames: videoFrames,
-              incidentVideoPath
+              incidentVideoPath,
+              videoLayoutStyle: process.env.VIDEO_LAYOUT_STYLE || channel.videoLayoutStyle || 'cinema-9x16'
             });
             console.log(`  Rendered ${files[0]?.durationSeconds || 3.1}s MP4 video -> ${files[0]?.filePath}`);
           } else if (batchRenderer) {

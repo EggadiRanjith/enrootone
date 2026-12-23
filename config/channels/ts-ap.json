@@ -25,6 +25,7 @@
   "imageStatusColumn": "status",
   "videoStatusColumn": "video_status",
   "postMode": "carousel",
+  "videoLayoutStyle": "cinema-9x16",
   "fixedTemplate": "post-001",
   "preferredTemplates": [
     "post-001"

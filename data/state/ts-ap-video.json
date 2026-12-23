@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 222,
+  "lastSheetRow": 224,
   "seen": {
     "s_d49b3ce8": 1797814059498,
     "s_90699c98": 1797864523736,
@@ -18,9 +18,41 @@
     "s_c2145314": 1797965347590,
     "s_e50725be": 1797968463670,
     "s_5026e3f5": 1798046788858,
-    "s_e4662284": 1798051878379
+    "s_e4662284": 1798051878379,
+    "s_9501a8d9": 1798052785861
   },
   "published": [
+    {
+      "id": "s_9501a8d9",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "geo": "Hyderabad, Telangana",
+      "beat": "Public Policy & Current Affairs",
+      "audience": "General News Audience",
+      "title": "సింగపూర్‌లో భారత డప్పు వాయించి డ్యాన్స్ చేసిన ఐషోస్పీడ్! వైరల్ అవుతున్న ఎనర్జీ వీడియో",
+      "link": "sheet://row-224",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (69508 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1798048794/enrootone/"
+      ],
+      "youtubeId": "JpshrL3qX7k",
+      "youtubeUrl": "https://youtube.com/shorts/JpshrL3qX7k",
+      "facebookId": "122128237785489140",
+      "facebookVideoId": "1945409086826562",
+      "facebookPostId": "122128237785489140",
+      "facebookPermalink": "/reel/1945409086826562/",
+      "facebookVideoStatus": "ready",
+      "instagramId": "18028118801722656",
+      "instagramCommentId": "18066531377649064",
+      "facebookCommentId": "1945409086826562_2574725702937286",
+      "at": 1798052785861
+    },
     {
       "id": "s_e4662284",
       "channelId": "ts-ap",

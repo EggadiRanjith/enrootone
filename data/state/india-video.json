@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 117,
+  "lastSheetRow": 119,
   "seen": {
     "s_518259df": 1797864645286,
     "s_1a456458": 1797870303359,
@@ -14,9 +14,39 @@
     "s_74aff39c": 1797940889766,
     "s_9f3a2cee": 1797943704116,
     "s_6a490f4a": 1798045250207,
-    "s_50983fdb": 1798052047074
+    "s_50983fdb": 1798052047074,
+    "s_49d277fb": 1798053031167
   },
   "published": [
+    {
+      "id": "s_49d277fb",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "New Delhi, Delhi",
+      "beat": "Public Policy & Current Affairs",
+      "audience": "General News Audience",
+      "title": "Dimple Yadav Targets BJP Ahead of 2027 UP Polls Over Pre-Poll Cash Promises",
+      "link": "sheet://row-119",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (58961 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1798048591/enrootone/"
+      ],
+      "facebookId": "122144202057455582",
+      "facebookVideoId": "1220738147059642",
+      "facebookPostId": "122144202057455582",
+      "facebookPermalink": "/reel/1220738147059642/",
+      "facebookVideoStatus": "ready",
+      "instagramId": "18147018082722719",
+      "instagramCommentId": "17877087834648820",
+      "facebookCommentId": "1220738147059642_1019865584073515",
+      "at": 1798053031167
+    },
     {
       "id": "s_50983fdb",
       "channelId": "india",

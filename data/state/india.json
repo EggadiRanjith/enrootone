@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 109,
+  "lastSheetRow": 110,
   "seen": {
-    "s_38240670": 1797763619534,
     "s_f200b152": 1797770827267,
     "s_9e5e5618": 1797778043194,
     "s_cfe64d0c": 1797778316749,
@@ -75,9 +74,30 @@
     "s_2952eaad": 1798001251211,
     "s_8d505f0b": 1798008422551,
     "s_a0d3520b": 1798012502642,
-    "s_25309f83": 1798022821862
+    "s_25309f83": 1798022821862,
+    "s_a3bf6f1f": 1798030047677
   },
   "published": [
+    {
+      "id": "s_a3bf6f1f",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Sahara Refund Update: ₹10,659 Crore Returned to 49.38 Lakh Depositors",
+      "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353215",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Press Information Bureau (PIB)",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1XtRTtBg5XabQiZ_N0Vf1s6VqinR7SkXp (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144145363455582",
+      "instagramId": "18114931076628712",
+      "at": 1798030047677
+    },
     {
       "id": "s_25309f83",
       "channelId": "india",
@@ -941,28 +961,6 @@
       "instagramCommentId": "18059095280811523",
       "facebookCommentId": "122143097073455582_1164936026387040",
       "at": 1797770827267
-    },
-    {
-      "id": "s_38240670",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "UPI SMS Alert Rules Change From Jan 2027: 4 Bank Settings to Update Now",
-      "link": "https://www.livemint.com/money/personal-finance/upi-alert-rules-change-from-january-why-bank-customers-must-update-these-4-settings-to-track-transactions-11797754608183.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1ceqdYXhITLfOYpq2UmyEv3XIyKB44dfC (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143076859455582",
-      "instagramId": "18111585059571927",
-      "instagramCommentId": "18134120347857014",
-      "facebookCommentId": "122143076859455582_2096179201090218",
-      "at": 1797763619534
     }
   ],
   "failed": [],

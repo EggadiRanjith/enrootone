@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 214,
+  "lastSheetRow": 216,
   "seen": {
-    "s_c8da444e": 1797763596263,
     "s_45328246": 1797770804981,
     "s_71a2505": 1797778017861,
     "s_a3b8b469": 1797785206642,
@@ -53,9 +52,32 @@
     "s_95057445": 1798001224330,
     "s_4201ab5": 1798008397988,
     "s_c959223e": 1798012479607,
-    "s_f83650e9": 1798022796944
+    "s_f83650e9": 1798022796944,
+    "s_f559abd0": 1798030008186
   },
   "published": [
+    {
+      "id": "s_f559abd0",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "యాదాద్రిలో దేవుడిలా వచ్చిన పశువుల డాక్టర్! సీపీఆర్ చేసి 16 ఏళ్ల బాలుడి ప్రాణం కాపాడారు!",
+      "link": "https://tv9telugu.com/telangana/veterinary-doctor-turns-lifesaver-performs-cpr-to-rescue-collapsed-16-year-old-boy-in-yadadri-1986435.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1wDf7RNo1L3SdaQbAs80wWVfOxUrJaROh (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128178139489140",
+      "instagramId": "18168094672496294",
+      "instagramCommentId": "18347897530275302",
+      "facebookCommentId": "122128178139489140_1691141152450583",
+      "at": 1798030008186
+    },
     {
       "id": "s_f83650e9",
       "channelId": "ts-ap",
@@ -837,28 +859,6 @@
       "instagramCommentId": "17922307353509459",
       "facebookCommentId": "122127564567489140_1562948538998727",
       "at": 1797770804981
-    },
-    {
-      "id": "s_c8da444e",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్‌లో నెయ్యి, నూనె కల్తీ! రూ.60.72 లక్షల సరుకు సీజ్, 2 లైసెన్సులు సస్పెండ్",
-      "link": "https://tv9telugu.com/telangana/food-safety-crackdown-18303-kg-of-oil-and-ghee-products-seized-two-licenses-suspended-in-hyderabad-1984295.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1tO1Owyc9xsz5F908iswB9I8kfiTFiVEF (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127544359489140",
-      "instagramId": "18114965951459012",
-      "instagramCommentId": "17912837775405618",
-      "facebookCommentId": "122127544359489140_3064962637189194",
-      "at": 1797763596263
     }
   ],
   "failed": [],

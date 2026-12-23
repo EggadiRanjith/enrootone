@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 110,
+  "lastSheetRow": 112,
   "seen": {
-    "s_f200b152": 1797770827267,
     "s_9e5e5618": 1797778043194,
     "s_cfe64d0c": 1797778316749,
     "s_321899e": 1797785233107,
@@ -75,9 +74,32 @@
     "s_8d505f0b": 1798008422551,
     "s_a0d3520b": 1798012502642,
     "s_25309f83": 1798022821862,
-    "s_a3bf6f1f": 1798030047677
+    "s_a3bf6f1f": 1798030047677,
+    "s_6185d0d": 1798037260073
   },
   "published": [
+    {
+      "id": "s_6185d0d",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "SEBI Grade A 2026: 184 Officer Posts Announced With ₹1.93 Lakh Monthly Pay",
+      "link": "https://testbook.com/news/sebi-grade-a-notification-2026-27-out/",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Testbook",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1D0V_PX3Dssz5usPUgb5IaEnjwYoj9S9D (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144167755455582",
+      "instagramId": "18142102972643370",
+      "instagramCommentId": "18120377741038960",
+      "facebookCommentId": "122144167755455582_1069344776187681",
+      "at": 1798037260073
+    },
     {
       "id": "s_a3bf6f1f",
       "channelId": "india",
@@ -939,28 +961,6 @@
       "instagramCommentId": "18042561644903082",
       "facebookCommentId": "122143117533455582_30607344285520812",
       "at": 1797778043194
-    },
-    {
-      "id": "s_f200b152",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Home Loan Rates Start at 7.40% in December 2026: 5 Lowest Lenders Compared",
-      "link": "https://www.livemint.com/money/personal-finance/home-loan-rates-december-2026-compare-36-banks-and-hfcs-offering-starting-rates-from-7-40-to-indian-homebuyers-today-11797747171710.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1pyaWrZhhl-KerSKkGZhSrXJirShvVtTO (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143097073455582",
-      "instagramId": "18101816270695914",
-      "instagramCommentId": "18059095280811523",
-      "facebookCommentId": "122143097073455582_1164936026387040",
-      "at": 1797770827267
     }
   ],
   "failed": [],

@@ -53,9 +53,32 @@
     "s_f559abd0": 1798030008186,
     "s_1d2a6dde": 1798037237405,
     "s_a5f90537": 1798044444208,
-    "s_6727ab23": 1798044967695
+    "s_6727ab23": 1798044967695,
+    "s_140a7cc5": 1798051613773
   },
   "published": [
+    {
+      "id": "s_140a7cc5",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "80 ఏళ్ల తర్వాత ఆ ఊరికి తొలిసారి ఆర్టీసీ బస్సు! థింసా నృత్యాలతో విద్యార్థుల సంబరాలు!",
+      "link": "https://tv9telugu.com/andhra-pradesh/bus-service-to-kalyanapulova-village-after-80-years-and-students-celebrate-with-dhimsa-dance-1986298.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1wb1rm4LweNqK6h3sGs0MphaT7QeaOce0 (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128232247489140",
+      "instagramId": "17982303612137988",
+      "instagramCommentId": "18106215191647547",
+      "facebookCommentId": "122128232247489140_1086303604480557",
+      "at": 1798051613773
+    },
     {
       "id": "s_6727ab23",
       "channelId": "ts-ap",

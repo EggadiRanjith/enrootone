@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 113,
+  "lastSheetRow": 116,
   "seen": {
     "s_71d8f535": 1797792437697,
     "s_fc59f5d5": 1797797928617,
@@ -74,9 +74,32 @@
     "s_a3bf6f1f": 1798030047677,
     "s_6185d0d": 1798037260073,
     "s_85360d6b": 1798044468166,
-    "s_114a12bf": 1798044992218
+    "s_114a12bf": 1798044992218,
+    "s_6bb357d5": 1798051645145
   },
   "published": [
+    {
+      "id": "s_6bb357d5",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "PM Surya Ghar Reaches 75 Lakh Homes; ₹39,522 Cr Released in Solar Subsidies",
+      "link": "https://www.business-standard.com/economy/news/pm-surya-ghar-scheme-covers-7-5-mn-households-with-6-4-mn-installations-126122301089_1.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Business Standard",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1jyj5WLp-jTNOZK3Y6Q2-hXEt4MuhiCTs (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144199801455582",
+      "instagramId": "17957061561051606",
+      "instagramCommentId": "18197402500407266",
+      "facebookCommentId": "122144199801455582_1491287893202071",
+      "at": 1798051645145
+    },
     {
       "id": "s_114a12bf",
       "channelId": "india",

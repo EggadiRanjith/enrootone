@@ -68,7 +68,12 @@ async function waitForIgContainer(containerId, token, maxWaitMs = 60000) {
   throw new Error(`Timed out waiting for IG container ${containerId}`);
 }
 
-export async function publishInstagramCarousel({ igUserId, accessToken, imageUrls, altTexts = [], caption }) {
+function isLocationParamError(err) {
+  const msg = String(err?.message || '').toLowerCase();
+  return msg.includes('location_id') || msg.includes('invalid_location') || msg.includes('place') || msg.includes('(#100)');
+}
+
+export async function publishInstagramCarousel({ igUserId, accessToken, imageUrls, altTexts = [], caption, locationId = '' }) {
   if (!Array.isArray(imageUrls) || imageUrls.length < 2) {
     throw new Error('Instagram carousel requires at least 2 public HTTPS image URLs.');
   }
@@ -86,12 +91,24 @@ export async function publishInstagramCarousel({ igUserId, accessToken, imageUrl
     return child.id;
   }));
 
-  const carousel = await graphPost(`/${encodeURIComponent(igUserId)}/media`, {
+  const cleanLocationId = String(locationId || '').trim();
+  const carouselParams = {
     media_type: 'CAROUSEL',
     children: children.join(','),
     caption,
     access_token: accessToken
-  });
+  };
+  if (cleanLocationId) carouselParams.location_id = cleanLocationId;
+
+  let carousel;
+  try {
+    carousel = await graphPost(`/${encodeURIComponent(igUserId)}/media`, carouselParams);
+  } catch (err) {
+    if (!cleanLocationId || !isLocationParamError(err)) throw err;
+    console.warn(`  IG carousel location_id (${cleanLocationId}) rejected, retrying without location_id: ${err.message}`);
+    delete carouselParams.location_id;
+    carousel = await graphPost(`/${encodeURIComponent(igUserId)}/media`, carouselParams);
+  }
   await waitForIgContainer(carousel.id, accessToken);
 
   const published = await graphPost(`/${encodeURIComponent(igUserId)}/media_publish`, {
@@ -115,24 +132,46 @@ export async function resolvePageAccessToken(fbPageId, accessToken) {
   return token;
 }
 
-export async function publishFacebookSinglePhoto({ fbPageId, accessToken, file, publicImageUrl, caption }) {
+export async function publishFacebookSinglePhoto({ fbPageId, accessToken, file, publicImageUrl, caption, placeId = '' }) {
   const pageToken = await resolvePageAccessToken(fbPageId, accessToken);
+  const cleanPlaceId = String(placeId || '').trim();
   if (publicImageUrl) {
-    const res = await graphPost(`/${encodeURIComponent(fbPageId)}/photos`, {
+    const params = {
       url: publicImageUrl,
       message: caption,
       published: 'true',
       access_token: pageToken
-    });
+    };
+    if (cleanPlaceId) params.place = cleanPlaceId;
+    try {
+      const res = await graphPost(`/${encodeURIComponent(fbPageId)}/photos`, params);
+      return { id: res.post_id || res.id, photoId: res.id };
+    } catch (err) {
+      if (!cleanPlaceId || !isLocationParamError(err)) throw err;
+      console.warn(`  FB photo place (${cleanPlaceId}) rejected, retrying without place: ${err.message}`);
+      delete params.place;
+      const res = await graphPost(`/${encodeURIComponent(fbPageId)}/photos`, params);
+      return { id: res.post_id || res.id, photoId: res.id };
+    }
+  }
+  const makeForm = (withPlace) => {
+    const form = new FormData();
+    form.append('source', new Blob([file.buffer], { type: 'image/png' }), file.fileName || 'slide-01.png');
+    form.append('message', caption);
+    form.append('published', 'true');
+    if (withPlace && cleanPlaceId) form.append('place', cleanPlaceId);
+    form.append('access_token', pageToken);
+    return form;
+  };
+  try {
+    const res = await graphPost(`/${encodeURIComponent(fbPageId)}/photos`, makeForm(true), true);
+    return { id: res.post_id || res.id, photoId: res.id };
+  } catch (err) {
+    if (!cleanPlaceId || !isLocationParamError(err)) throw err;
+    console.warn(`  FB photo place (${cleanPlaceId}) rejected, retrying without place: ${err.message}`);
+    const res = await graphPost(`/${encodeURIComponent(fbPageId)}/photos`, makeForm(false), true);
     return { id: res.post_id || res.id, photoId: res.id };
   }
-  const form = new FormData();
-  form.append('source', new Blob([file.buffer], { type: 'image/png' }), file.fileName || 'slide-01.png');
-  form.append('message', caption);
-  form.append('published', 'true');
-  form.append('access_token', pageToken);
-  const res = await graphPost(`/${encodeURIComponent(fbPageId)}/photos`, form, true);
-  return { id: res.post_id || res.id, photoId: res.id };
 }
 
 export async function publishFacebookCarousel({ fbPageId, accessToken, files, publicImageUrls, caption }) {
@@ -169,10 +208,11 @@ export async function publishFacebookCarousel({ fbPageId, accessToken, files, pu
   return { id: post.id };
 }
 
-export async function publishInstagramReel({ igUserId, accessToken, videoUrl, caption, thumbOffsetMs = 0 }) {
+export async function publishInstagramReel({ igUserId, accessToken, videoUrl, caption, thumbOffsetMs = 0, locationId = '' }) {
   if (!videoUrl || !/^https:\/\//i.test(videoUrl)) {
     throw new Error('Instagram Reel requires a public HTTPS video URL.');
   }
+  const cleanLocationId = String(locationId || '').trim();
   const params = {
     media_type: 'REELS',
     video_url: videoUrl,
@@ -183,7 +223,17 @@ export async function publishInstagramReel({ igUserId, accessToken, videoUrl, ca
   if (Number.isFinite(thumbOffsetMs) && thumbOffsetMs > 0) {
     params.thumb_offset = String(Math.round(thumbOffsetMs));
   }
-  const container = await graphPost(`/${encodeURIComponent(igUserId)}/media`, params);
+  if (cleanLocationId) params.location_id = cleanLocationId;
+
+  let container;
+  try {
+    container = await graphPost(`/${encodeURIComponent(igUserId)}/media`, params);
+  } catch (err) {
+    if (!cleanLocationId || !isLocationParamError(err)) throw err;
+    console.warn(`  IG Reel location_id (${cleanLocationId}) rejected, retrying without location_id: ${err.message}`);
+    delete params.location_id;
+    container = await graphPost(`/${encodeURIComponent(igUserId)}/media`, params);
+  }
   await waitForIgContainer(container.id, accessToken, 120000);
 
   const published = await graphPost(`/${encodeURIComponent(igUserId)}/media_publish`, {
@@ -233,7 +283,7 @@ async function verifyFacebookVideoStatus({ videoId, pageToken, maxWaitMs = 90000
  * Publishes an explicit Facebook Page Reel via Meta's 3-step video_reels protocol:
  * START -> UPLOAD (binary buffer preferred, HTTPS file_url fallback) -> FINISH -> Status Verification.
  */
-export async function publishFacebookReel({ fbPageId, accessToken, videoUrl, file, caption }) {
+export async function publishFacebookReel({ fbPageId, accessToken, videoUrl, file, caption, title = '', placeId = '' }) {
   const pageToken = await resolvePageAccessToken(fbPageId, accessToken);
 
   // 1. START phase
@@ -273,14 +323,28 @@ export async function publishFacebookReel({ fbPageId, accessToken, videoUrl, fil
     throw new Error(`Facebook Reel UPLOAD failed (${uploadRes.status}): ${uploadPayload?.error?.message || uploadPayload?.debug_info?.message || JSON.stringify(uploadPayload)}`);
   }
 
-  // 3. FINISH phase (explicit PUBLISHED Reel state)
-  const finishRes = await graphPost(`/${encodeURIComponent(fbPageId)}/video_reels`, {
+  // 3. FINISH phase (explicit PUBLISHED Reel state + title + optional place)
+  const cleanTitle = String(title || '').replace(/\s+/g, ' ').trim().slice(0, 240);
+  const cleanPlaceId = String(placeId || '').trim();
+  const finishParams = {
     upload_phase: 'finish',
     video_id: videoId,
     video_state: 'PUBLISHED',
     description: caption,
     access_token: pageToken
-  });
+  };
+  if (cleanTitle) finishParams.title = cleanTitle;
+  if (cleanPlaceId) finishParams.place = cleanPlaceId;
+
+  let finishRes;
+  try {
+    finishRes = await graphPost(`/${encodeURIComponent(fbPageId)}/video_reels`, finishParams);
+  } catch (err) {
+    if (!cleanPlaceId || !isLocationParamError(err)) throw err;
+    console.warn(`  FB Reel place (${cleanPlaceId}) rejected on FINISH, retrying without place: ${err.message}`);
+    delete finishParams.place;
+    finishRes = await graphPost(`/${encodeURIComponent(fbPageId)}/video_reels`, finishParams);
+  }
   const postId = String(finishRes.post_id || '').trim();
 
   // 4. VERIFY processing & published state + permalink
@@ -323,11 +387,12 @@ export async function postInstagramFirstComment({ mediaId, accessToken, message 
   return { id: res.id };
 }
 
-export async function postFacebookFirstComment({ postId, fbPageId, accessToken, message }) {
+export async function postFacebookFirstComment({ postId, videoId = '', fbPageId, accessToken, message }) {
   const cleanMsg = String(message || '').trim();
-  if (!postId || !cleanMsg) return null;
+  const targetId = String(videoId || postId || '').trim();
+  if (!targetId || !cleanMsg) return null;
   const pageToken = await resolvePageAccessToken(fbPageId, accessToken);
-  const res = await graphPost(`/${encodeURIComponent(postId)}/comments`, {
+  const res = await graphPost(`/${encodeURIComponent(targetId)}/comments`, {
     message: cleanMsg,
     access_token: pageToken
   }, false, 0);

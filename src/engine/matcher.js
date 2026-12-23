@@ -480,6 +480,46 @@
     });
   }
 
+  const GEO_PLACES = [
+    // Telangana cities & districts
+    { code: 'hyderabad', city: 'Hyderabad', state: 'Telangana', country: 'IN', lat: 17.385, lng: 78.4867, cityTag: '#Hyderabad', stateTag: '#Telangana', terms: ['hyderabad', 'secunderabad', 'ghmc', 'hitec', 'cyberabad', 'gachibowli', 'shamshabad', 'charminar', 'musi', 'jubilee hills', 'banjara hills', 'kukatpally', 'హైదరాబాద్', 'సికింద్రాబాద్', 'శంషాబాద్', 'చార్మినార్', 'మూసీ'] },
+    { code: 'warangal', city: 'Warangal', state: 'Telangana', country: 'IN', lat: 17.9689, lng: 79.5941, cityTag: '#Warangal', stateTag: '#Telangana', terms: ['warangal', 'hanamkonda', 'kazipet', 'వరంగల్', 'హనుమకొండ'] },
+    { code: 'karimnagar', city: 'Karimnagar', state: 'Telangana', country: 'IN', lat: 18.4386, lng: 79.1288, cityTag: '#Karimnagar', stateTag: '#Telangana', terms: ['karimnagar', 'కరీంనగర్'] },
+    { code: 'nizamabad', city: 'Nizamabad', state: 'Telangana', country: 'IN', lat: 18.6725, lng: 78.0941, cityTag: '#Nizamabad', stateTag: '#Telangana', terms: ['nizamabad', 'నిజామాబాద్'] },
+    { code: 'khammam', city: 'Khammam', state: 'Telangana', country: 'IN', lat: 17.2473, lng: 80.1514, cityTag: '#Khammam', stateTag: '#Telangana', terms: ['khammam', 'bhadradri', 'kothagudem', 'ఖమ్మం', 'భద్రాద్రి'] },
+    { code: 'nalgonda', city: 'Nalgonda', state: 'Telangana', country: 'IN', lat: 17.0575, lng: 79.269, cityTag: '#Nalgonda', stateTag: '#Telangana', terms: ['nalgonda', 'yadadri', 'munugode', 'నల్గొండ', 'యాదాద్రి', 'మునుగోడు'] },
+    { code: 'mahabubnagar', city: 'Mahabubnagar', state: 'Telangana', country: 'IN', lat: 16.7488, lng: 78.0035, cityTag: '#Mahabubnagar', stateTag: '#Telangana', terms: ['mahabubnagar', 'nagarkurnool', 'మహబూబ్'] },
+    { code: 'adilabad', city: 'Adilabad', state: 'Telangana', country: 'IN', lat: 19.6641, lng: 78.532, cityTag: '#Adilabad', stateTag: '#Telangana', terms: ['adilabad', 'mancherial', 'ఆదిలాబాద్'] },
+    { code: 'siddipet', city: 'Siddipet', state: 'Telangana', country: 'IN', lat: 18.1019, lng: 78.852, cityTag: '#Siddipet', stateTag: '#Telangana', terms: ['siddipet', 'gajwel', 'erravelli', 'సిద్దిపేట', 'ఎర్రవెల్లి'] },
+    { code: 'sangareddy', city: 'Sangareddy', state: 'Telangana', country: 'IN', lat: 17.6194, lng: 78.0816, cityTag: '#Sangareddy', stateTag: '#Telangana', terms: ['sangareddy', 'zaheerabad', 'patancheru', 'సంగారెడ్డి', 'జహీరాబాద్'] },
+    // Andhra Pradesh cities & districts
+    { code: 'tirupati', city: 'Tirupati', state: 'Andhra Pradesh', country: 'IN', lat: 13.6288, lng: 79.4192, cityTag: '#Tirupati', stateTag: '#AndhraPradesh', terms: ['tirupati', 'tirumala', 'ttd', 'తిరుపతి', 'తిరుమల', 'టీటీడీ'] },
+    { code: 'amaravati', city: 'Amaravati', state: 'Andhra Pradesh', country: 'IN', lat: 16.573, lng: 80.3575, cityTag: '#Amaravati', stateTag: '#AndhraPradesh', terms: ['amaravati', 'crda', 'అమరావతి'] },
+    { code: 'vijayawada', city: 'Vijayawada', state: 'Andhra Pradesh', country: 'IN', lat: 16.5062, lng: 80.648, cityTag: '#Vijayawada', stateTag: '#AndhraPradesh', terms: ['vijayawada', 'bezawada', 'విజయవాడ'] },
+    { code: 'visakhapatnam', city: 'Visakhapatnam', state: 'Andhra Pradesh', country: 'IN', lat: 17.6868, lng: 83.2185, cityTag: '#Visakhapatnam', stateTag: '#AndhraPradesh', terms: ['visakhapatnam', 'vizag', 'araku', 'విశాఖ', 'వైజాగ్'] },
+    { code: 'guntur', city: 'Guntur', state: 'Andhra Pradesh', country: 'IN', lat: 16.3067, lng: 80.4365, cityTag: '#Guntur', stateTag: '#AndhraPradesh', terms: ['guntur', 'mangalagiri', 'గుంటూరు', 'మంగళగిరి'] },
+    { code: 'kurnool', city: 'Kurnool', state: 'Andhra Pradesh', country: 'IN', lat: 15.8281, lng: 78.0373, cityTag: '#Kurnool', stateTag: '#AndhraPradesh', terms: ['kurnool', 'nandyal', 'కర్నూలు'] },
+    { code: 'nellore', city: 'Nellore', state: 'Andhra Pradesh', country: 'IN', lat: 14.4426, lng: 79.9865, cityTag: '#Nellore', stateTag: '#AndhraPradesh', terms: ['nellore', 'sricity', 'నెల్లూరు'] },
+    { code: 'rajahmundry', city: 'Rajahmundry', state: 'Andhra Pradesh', country: 'IN', lat: 17.0005, lng: 81.804, cityTag: '#Rajahmundry', stateTag: '#AndhraPradesh', terms: ['rajahmundry', 'east godavari', 'kakinada', 'bhimavaram', 'రాజమండ్రి', 'కాకినాడ', 'భీమవరం'] },
+    { code: 'kadapa', city: 'Kadapa', state: 'Andhra Pradesh', country: 'IN', lat: 14.4673, lng: 78.8242, cityTag: '#Kadapa', stateTag: '#AndhraPradesh', terms: ['kadapa', 'cuddapah', 'కడప'] },
+    { code: 'anantapur', city: 'Anantapur', state: 'Andhra Pradesh', country: 'IN', lat: 14.6819, lng: 77.6006, cityTag: '#Anantapur', stateTag: '#AndhraPradesh', terms: ['anantapur', 'అనంతపురం'] },
+    // Pan-India metros & states
+    { code: 'mumbai', city: 'Mumbai', state: 'Maharashtra', country: 'IN', lat: 19.076, lng: 72.8777, cityTag: '#Mumbai', stateTag: '#Maharashtra', terms: ['mumbai', 'maharashtra', 'sebi', 'rbi', 'sensex', 'nifty', 'bse', 'nse', 'pune', 'nagpur', 'ముంబై', 'మహారాష్ట్ర'] },
+    { code: 'delhi-ncr', city: 'New Delhi', state: 'Delhi', country: 'IN', lat: 28.6139, lng: 77.209, cityTag: '#NewDelhi', stateTag: '#Delhi', terms: ['new delhi', 'delhi', 'parliament', 'lok sabha', 'rajya sabha', 'supreme court', 'niti aayog', 'noida', 'gurugram', 'rashtrapati', 'ఢిల్లీ', 'పార్లమెంట్', 'సుప్రీంకోర్టు'] },
+    { code: 'bengaluru', city: 'Bengaluru', state: 'Karnataka', country: 'IN', lat: 12.9716, lng: 77.5946, cityTag: '#Bengaluru', stateTag: '#Karnataka', terms: ['bengaluru', 'bangalore', 'isro', 'karnataka', 'mysuru', 'బెంగళూరు', 'కర్ణాటక'] },
+    { code: 'chennai', city: 'Chennai', state: 'Tamil Nadu', country: 'IN', lat: 13.0827, lng: 80.2707, cityTag: '#Chennai', stateTag: '#TamilNadu', terms: ['chennai', 'tamil nadu', 'coimbatore', 'madurai', 'చెన్నై', 'తమిళనాడు'] },
+    { code: 'kolkata', city: 'Kolkata', state: 'West Bengal', country: 'IN', lat: 22.5726, lng: 88.3639, cityTag: '#Kolkata', stateTag: '#WestBengal', terms: ['kolkata', 'west bengal', 'park street', 'howrah', 'singur', 'jiaganj', 'కోల్‌కతా', 'పశ్చిమ బెంగాల్'] },
+    { code: 'ahmedabad', city: 'Ahmedabad', state: 'Gujarat', country: 'IN', lat: 23.0225, lng: 72.5714, cityTag: '#Gujarat', stateTag: '#Gujarat', terms: ['ahmedabad', 'gujarat', 'surat', 'gandhinagar', 'vadodara', 'rajkot', 'గుజరాత్'] },
+    { code: 'kochi', city: 'Kochi', state: 'Kerala', country: 'IN', lat: 9.9312, lng: 76.2673, cityTag: '#Kerala', stateTag: '#Kerala', terms: ['kochi', 'kerala', 'thiruvananthapuram', 'sabarimala', 'kozhikode', 'కొచ్చి', 'కేరళ', 'శబరిమల'] },
+    { code: 'lucknow', city: 'Lucknow', state: 'Uttar Pradesh', country: 'IN', lat: 26.8467, lng: 80.9462, cityTag: '#UttarPradesh', stateTag: '#UttarPradesh', terms: ['lucknow', 'uttar pradesh', 'ayodhya', 'varanasi', 'vrindavan', 'kanpur', 'prayagraj', 'అయోధ్య'] },
+    { code: 'jaipur', city: 'Jaipur', state: 'Rajasthan', country: 'IN', lat: 26.9124, lng: 75.7873, cityTag: '#Rajasthan', stateTag: '#Rajasthan', terms: ['jaipur', 'rajasthan', 'udaipur', 'jodhpur', 'రాజస్థాన్'] },
+    { code: 'bhubaneswar', city: 'Bhubaneswar', state: 'Odisha', country: 'IN', lat: 20.2961, lng: 85.8245, cityTag: '#Odisha', stateTag: '#Odisha', terms: ['bhubaneswar', 'odisha', 'puri', 'cuttack', 'ఒడిశా'] },
+    { code: 'patna', city: 'Patna', state: 'Bihar', country: 'IN', lat: 25.5941, lng: 85.1376, cityTag: '#Bihar', stateTag: '#Bihar', terms: ['patna', 'bihar', 'బీహార్'] },
+    { code: 'chandigarh', city: 'Chandigarh', state: 'Punjab & Haryana', country: 'IN', lat: 30.7333, lng: 76.7794, cityTag: '#Chandigarh', stateTag: '#Punjab', terms: ['chandigarh', 'punjab', 'haryana', 'faridabad', 'ludhiana', 'పంజాబ్', 'హర్యానా'] },
+    { code: 'chhattisgarh', city: 'Raipur', state: 'Chhattisgarh', country: 'IN', lat: 21.2514, lng: 81.6296, cityTag: '#Chhattisgarh', stateTag: '#Chhattisgarh', terms: ['chhattisgarh', 'raipur', 'ఛత్తీస్‌గఢ్'] },
+    { code: 'meghalaya', city: 'Shillong', state: 'Meghalaya', country: 'IN', lat: 25.5788, lng: 91.8933, cityTag: '#Meghalaya', stateTag: '#NortheastIndia', terms: ['meghalaya', 'shillong', 'guwahati', 'assam', 'మేఘాలయ', 'అస్సాం'] }
+  ];
+
   const CITY_TAGS = [
     [/\b(?:hyderabad|secunderabad|ghmc|hitec|cyberabad)\b|హైదరాబాద్|సికింద్రాబాద్/i, '#Hyderabad'],
     [/\bwarangal\b|వరంగల్/i, '#Warangal'],
@@ -491,10 +531,19 @@
     [/\bkarimnagar\b|కరీంనగర్/i, '#Karimnagar'],
     [/\bnizamabad\b|నిజామాబాద్/i, '#Nizamabad'],
     [/\bkhammam\b|ఖమ్మం/i, '#Khammam'],
+    [/\bnalgonda\b|నల్గొండ/i, '#Nalgonda'],
     [/\bguntur\b|గుంటూరు/i, '#Guntur'],
     [/\bkurnool\b|కర్నూలు/i, '#Kurnool'],
     [/\bnellore\b|నెల్లూరు/i, '#Nellore'],
-    [/\brajahmundry\b|రాజమండ్రి/i, '#Rajahmundry']
+    [/\brajahmundry\b|రాజమండ్రి/i, '#Rajahmundry'],
+    [/\bkadapa\b|కడప/i, '#Kadapa'],
+    [/\bmumbai\b|ముంబై/i, '#Mumbai'],
+    [/\b(?:new delhi|delhi|parliament)\b|ఢిల్లీ|పార్లమెంట్/i, '#NewDelhi'],
+    [/\b(?:bengaluru|bangalore)\b|బెంగళూరు/i, '#Bengaluru'],
+    [/\bchennai\b|చెన్నై/i, '#Chennai'],
+    [/\bkolkata\b|కోల్‌కతా/i, '#Kolkata'],
+    [/\b(?:ahmedabad|gujarat)\b|గుజరాత్/i, '#Gujarat'],
+    [/\b(?:kochi|kerala|sabarimala)\b|కేరళ/i, '#Kerala']
   ];
 
   const TSAP_TOPIC_TAGS = [
@@ -641,19 +690,179 @@
     };
   }
 
-  function buildSocialCaption({ story = {}, cardData = {}, region = {}, channel = null, aiLead = '', isSensitive = false } = {}) {
+  function classifyAudienceAndBeat(fullText = '', { isTelugu = true, isSensitive = false } = {}) {
+    const src = String(fullText || '');
+    if (isSensitive) {
+      return {
+        beat: 'Breaking & Civic Safety',
+        audience: isTelugu ? 'స్థానిక ప్రజలు & ప్రయాణికులు' : 'Local Residents & Commuters',
+        beatEn: 'Breaking & Civic Safety',
+        audienceEn: 'Local Residents & Commuters'
+      };
+    }
+    if (/\b(?:farmer|rythu|paddy|irrigation|crop|urea|fertilizer|agriculture)\b|రైతు|వరి|పంట|ఎరువు|సాగు/i.test(src)) {
+      return {
+        beat: 'Agriculture & Farmers',
+        audience: isTelugu ? 'తెలుగు రాష్ట్రాల రైతులు' : 'Farmers & Rural Households',
+        beatEn: 'Agriculture & Farmers',
+        audienceEn: 'Farmers & Rural Households'
+      };
+    }
+    if (/\b(?:job|recruitment|dsc|tgpsc|appsc|upsc|ssc|neet|jee|cuet|exam|hall ticket|vacancies|salary|placement|campus)\b|ఉద్యోగ|నిరుద్యోగ|నోటిఫికేషన్|పరీక్ష|హాల్ టికెట్|గ్రూప్/i.test(src)) {
+      return {
+        beat: 'Jobs, Exams & Careers',
+        audience: isTelugu ? 'విద్యార్థులు & ఉద్యోగార్థులు' : 'Students & Job Seekers',
+        beatEn: 'Jobs, Exams & Careers',
+        audienceEn: 'Students & Job Seekers'
+      };
+    }
+    if (/\b(?:rbi|sebi|repo|inflation|gst|tax|budget|gdp|rupee|nifty|sensex|ipo|demat|gold|etf|upi|bank|refund|lakh|crore)\b|రూ\.|కోట్లు|జీఎస్టీ|బ్యాంక్|యూపీఐ|పెట్టుబడులు/i.test(src)) {
+      return {
+        beat: 'Finance, Tax & Economy',
+        audience: isTelugu ? 'వ్యాపారులు & సామాన్య ప్రజలు' : 'Investors, Taxpayers & Savers',
+        beatEn: 'Finance, Tax & Economy',
+        audienceEn: 'Investors, Taxpayers & Savers'
+      };
+    }
+    if (/\b(?:metro|tgsrtc|tsrtc|apsrtc|rtc|traffic|bus|train|railway|vande bharat|highway|expressway|airport|flight|flyover)\b|మెట్రో|ఆర్టీసీ|ట్రాఫిక్|బస్సు|రైలు|ఫ్లైఓవర్/i.test(src)) {
+      return {
+        beat: 'Transit, Rail & Commute',
+        audience: isTelugu ? 'రోజువారీ ప్రయాణికులు' : 'Daily Commuters & Travelers',
+        beatEn: 'Transit, Rail & Commute',
+        audienceEn: 'Daily Commuters & Travelers'
+      };
+    }
+    if (/\b(?:temple|tirumala|ttd|darshan|vaikuntha|sabarimala|devotees|ayyappa|festival)\b|తిరుమల|టీటీడీ|దర్శనం|ఆలయం|భక్తు|పండుగ|వైకుంఠ/i.test(src)) {
+      return {
+        beat: 'Devotional & Heritage',
+        audience: isTelugu ? 'భక్తులు & కుటుంబాలు' : 'Pilgrims, Devotees & Families',
+        beatEn: 'Devotional & Heritage',
+        audienceEn: 'Pilgrims, Devotees & Families'
+      };
+    }
+    if (/\b(?:hospital|health|doctor|medical|kidney|transplant|cpr|dengue|virus|water supply)\b|ఆసుపత్రి|వైద్య|డాక్టర్|ఆరోగ్య|కిడ్నీ|మంచినీ|నల్లా/i.test(src)) {
+      return {
+        beat: 'Health & Civic Utilities',
+        audience: isTelugu ? 'ప్రజలు & కుటుంబాలు' : 'Citizens & Families',
+        beatEn: 'Health & Civic Utilities',
+        audienceEn: 'Citizens & Families'
+      };
+    }
+    if (/\b(?:isro|gaganyaan|ai|artificial intelligence|tech|quantum|startup|semiconductor|ev|pixel|iphone|cyber)\b|ఏఐ|టెక్|క్వాంటం|సైబర్/i.test(src)) {
+      return {
+        beat: 'Tech, Space & Innovation',
+        audience: isTelugu ? 'టెక్ యువత & విద్యార్థులు' : 'Tech Professionals & Students',
+        beatEn: 'Tech, Space & Innovation',
+        audienceEn: 'Tech Professionals & Students'
+      };
+    }
+    if (/\b(?:cricket|ipl|srh|bcci|olympic|khelo india|match|kohli|rohit|medal)\b|క్రికెట్|మ్యాచ్|ఒలింపిక్|పతకం/i.test(src)) {
+      return {
+        beat: 'Sports & Athletics',
+        audience: isTelugu ? 'క్రీడాభిమానులు' : 'Cricket & Sports Fans',
+        beatEn: 'Sports & Athletics',
+        audienceEn: 'Cricket & Sports Fans'
+      };
+    }
+    if (/\b(?:cinema|tollywood|movie|trailer|actor|singer|arijit|balayya|vijay|chiranjeevi|keerthy)\b|సినిమా|టాలీవుడ్|ట్రైలర్|హీరో|సింగర్/i.test(src)) {
+      return {
+        beat: 'Entertainment & Viral',
+        audience: isTelugu ? 'సినిమా & వైరల్ ప్రేక్షకులు' : 'Entertainment & Viral Viewers',
+        beatEn: 'Entertainment & Viral',
+        audienceEn: 'Entertainment & Viral Viewers'
+      };
+    }
+    return {
+      beat: 'Regional & Public Policy',
+      audience: isTelugu ? 'తెలుగు ప్రజలు' : 'Indian News Readers',
+      beatEn: 'Public Policy & Current Affairs',
+      audienceEn: 'General News Audience'
+    };
+  }
+
+  function detectLocationAndSignals({ story = {}, cardData = {}, region = null, channel = null, envLocationIds = null, isSensitive = false } = {}) {
+    const resolvedRegion = region || detectRegion(story, channel);
+    const bodyText = Array.isArray(cardData.slides) ? cardData.slides.map(s => s.body || '').join(' ') : '';
+    const leadText = `${cardData.headline || story.title || ''} ${String(story.snippet || '').slice(0, 260)}`.toLowerCase();
+    const fullText = `${leadText} ${String(cardData.summary || '').toLowerCase()} ${bodyText.toLowerCase()} ${String(story.regionHint || '').toLowerCase()}`;
+    const isTelugu = /[\u0C00-\u0C7F]/.test(`${cardData.headline || story.title || ''} ${cardData.summary || ''} ${bodyText}`) || channel?.id === 'ts-ap';
+
+    // Match headline/lead first so secondary mentions later in body don't override story city
+    let matchedPlace = GEO_PLACES.find(p => (p.terms || []).some(t => hasTopicTerm(leadText, t)))
+      || GEO_PLACES.find(p => (p.terms || []).some(t => hasTopicTerm(fullText, t)))
+      || null;
+
+    if (!matchedPlace) {
+      if (resolvedRegion.code === 'andhra-pradesh') {
+        matchedPlace = GEO_PLACES.find(p => p.code === 'amaravati');
+      } else if (resolvedRegion.code === 'telangana' || resolvedRegion.code === 'ts-ap' || channel?.id === 'ts-ap') {
+        matchedPlace = GEO_PLACES.find(p => p.code === 'hyderabad');
+      } else {
+        matchedPlace = GEO_PLACES.find(p => p.code === 'delhi-ncr');
+      }
+    }
+
+    const isNationalFallback = !GEO_PLACES.some(p => (p.terms || []).some(t => hasTopicTerm(fullText, t))) && channel?.id && channel.id !== 'ts-ap';
+    const city = isNationalFallback ? '' : matchedPlace.city;
+    const state = isNationalFallback ? 'India' : matchedPlace.state;
+    const country = channel?.defaultCountry || 'IN';
+    const locationDisplay = city && state && state !== 'India' && city !== state
+      ? `${city}, ${state}`
+      : (city || state || 'India');
+
+    const geoCode = isNationalFallback ? 'india' : matchedPlace.code;
+    const cfgLocMap = channel?.locationPageIds || {};
+    const envLocMap = envLocationIds && typeof envLocationIds === 'object' ? envLocationIds : {};
+    const locationPageId = String(
+      envLocMap[geoCode]
+      || cfgLocMap[geoCode]
+      || envLocMap[resolvedRegion.code]
+      || cfgLocMap[resolvedRegion.code]
+      || channel?.defaultLocationPageId
+      || ''
+    ).trim();
+
+    const beatInfo = classifyAudienceAndBeat(`${cardData.headline || story.title || ''} ${cardData.summary || ''} ${bodyText} ${story.snippet || ''}`, {
+      isTelugu,
+      isSensitive
+    });
+
+    return {
+      geoCode,
+      city: city || (state === 'India' ? 'New Delhi' : state),
+      state,
+      country,
+      locationDisplay,
+      latitude: matchedPlace.lat,
+      longitude: matchedPlace.lng,
+      cityTag: isNationalFallback ? '#India' : matchedPlace.cityTag,
+      stateTag: isNationalFallback ? '#IndiaNews' : matchedPlace.stateTag,
+      locationPageId,
+      language: String(channel?.defaultLanguage || (isTelugu ? 'te' : 'en')).trim(),
+      audioLanguage: String(channel?.defaultAudioLanguage || (isTelugu ? 'te' : 'en-IN')).trim(),
+      isTelugu,
+      ...beatInfo
+    };
+  }
+
+  function buildSocialCaption({ story = {}, cardData = {}, region = {}, locationSignals = null, channel = null, aiLead = '', isSensitive = false } = {}) {
     const bodyText = (cardData.slides || []).map(s => s.body || '').join(' ');
     const fullText = `${cardData.headline || ''} ${cardData.summary || ''} ${bodyText} ${story.snippet || ''}`;
+    const sig = locationSignals || detectLocationAndSignals({ story, cardData, region, channel, isSensitive });
     const autoTags = extractSocialHashtags(region, fullText, channel);
     const customTags = Array.isArray(story.customHashtags) ? story.customHashtags.filter(t => /^#/.test(t)) : [];
-    const tags = customTags.length
-      ? [...new Set([...customTags, ...(customTags.includes('#EnrootOne') ? [] : ['#EnrootOne'])])].slice(0, 8)
-      : autoTags;
+    const brandTag = customTags.find(t => /^#enroot(?:one|india)$/i.test(t)) || '#EnrootOne';
+    const candidateTags = customTags.length
+      ? [...new Set([...customTags, sig.cityTag].filter(Boolean))]
+      : [...new Set([sig.cityTag, ...autoTags].filter(Boolean))];
+    const nonBrandTags = candidateTags.filter(t => t.toLowerCase() !== brandTag.toLowerCase()).slice(0, 5);
+    const tags = [...nonBrandTags, brandTag];
     const keywords = extractSearchKeywords(fullText, region, channel);
     const handle = channel?.brandHandle || `@${channel?.postingBrand || channel?.brandName || 'enrootone.telugu.news'}`;
     const publisher = story.publisher || cardData.source || channel?.brandName || 'EnrootOne';
     const creditPart = cardData.imageCredit ? ` | ${cardData.imageCredit}` : '';
-    const isTelugu = /[\u0C00-\u0C7F]/.test(fullText) || channel?.id === 'ts-ap';
+    const isTelugu = sig.isTelugu;
+    const locationLine = `📍 ${sig.locationDisplay}, India | ${sig.beatEn}`;
 
     const curatedDesc = String(story.customCaption || '')
       .replace(/https?:\/\/\S+/gi, '')
@@ -662,7 +871,7 @@
       .trim();
     const minCustomCapLen = story.videoUrl ? 12 : 40;
     if (curatedDesc && curatedDesc.length >= minCustomCapLen) {
-      const curatedLines = [curatedDesc, '', `Credits: Source ${publisher}${creditPart}`];
+      const curatedLines = [curatedDesc, '', locationLine, `Credits: Source ${publisher}${creditPart}`];
       if (keywords.length) curatedLines.push(`Keywords: ${keywords.join(', ')}`);
       if (tags.length) curatedLines.push(tags.join(' '));
       return curatedLines.join('\n').trim();
@@ -681,10 +890,102 @@
     const lines = [hookLine];
     if (mainNarrative) lines.push('', mainNarrative);
     if (engagementLine) lines.push('', engagementLine);
-    lines.push('', `Credits: Source ${publisher}${creditPart}`);
+    lines.push('', locationLine);
+    lines.push(`Credits: Source ${publisher}${creditPart}`);
     if (keywords.length) lines.push(`Keywords: ${keywords.join(', ')}`);
     if (tags.length) lines.push(tags.join(' '));
     return lines.join('\n').trim();
+  }
+
+  function buildPlatformCaptions({ story = {}, cardData = {}, region = {}, locationSignals = null, channel = null, aiLead = '', isSensitive = false } = {}) {
+    const resolvedRegion = region || detectRegion(story, channel);
+    const sig = locationSignals || detectLocationAndSignals({ story, cardData, region: resolvedRegion, channel, isSensitive });
+    const bodyText = (cardData.slides || []).map(s => s.body || '').join(' ');
+    const fullText = `${cardData.headline || ''} ${cardData.summary || ''} ${bodyText} ${story.snippet || ''}`;
+    const igCaption = buildSocialCaption({ story, cardData, region: resolvedRegion, locationSignals: sig, channel, aiLead, isSensitive });
+
+    const publisher = story.publisher || cardData.source || channel?.brandName || 'EnrootOne';
+    const creditPart = cardData.imageCredit ? ` | ${cardData.imageCredit}` : '';
+    const customTags = Array.isArray(story.customHashtags) ? story.customHashtags.filter(t => /^#/.test(t)) : [];
+    const autoTags = extractSocialHashtags(resolvedRegion, fullText, channel);
+    const fbTags = [...new Set([
+      sig.cityTag,
+      sig.stateTag,
+      ...(customTags.length ? customTags : autoTags),
+      '#EnrootOne'
+    ].filter(Boolean))].slice(0, 3);
+
+    const curatedDesc = String(story.customCaption || '')
+      .replace(/https?:\/\/\S+/gi, '')
+      .replace(/#[A-Za-z0-9_\u0C00-\u0C7F]+/g, '')
+      .replace(/\s+\n/g, '\n')
+      .trim();
+    const minCustomCapLen = story.videoUrl ? 12 : 40;
+    const headlineText = String(cardData.headline || story.title || '').trim();
+    const mainNarrative = String(aiLead || '').trim() || String(cardData.summary || '').trim();
+    const { engagementLine } = pickBeatEngagement(fullText, {
+      isSensitive,
+      handle: channel?.brandName || (sig.isTelugu ? 'EnrootOne Telugu' : 'EnrootOne India'),
+      isTelugu: sig.isTelugu
+    });
+
+    const fbBodyLines = (curatedDesc && curatedDesc.length >= minCustomCapLen)
+      ? [curatedDesc]
+      : [
+        headlineText,
+        ...(mainNarrative ? ['', mainNarrative] : []),
+        ...(engagementLine ? ['', engagementLine] : [])
+      ];
+    const facebook = [
+      ...fbBodyLines,
+      '',
+      `📍 ${sig.locationDisplay}, India · ${sig.beatEn}`,
+      `Credits: Source ${publisher}${creditPart}`,
+      fbTags.join(' ')
+    ].filter(Boolean).join('\n').trim();
+
+    // YouTube Shorts SEO: entity + place title <= 100 chars, clean description, focused tags
+    const cleanHead = headlineText.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
+    const ytBase = (sig.city && !cleanHead.toLowerCase().includes(sig.city.toLowerCase()) && cleanHead.length + sig.city.length + 12 <= 100)
+      ? `${sig.city}: ${cleanHead}`
+      : cleanHead;
+    const ytSuffix = ' #Shorts';
+    const youtubeTitle = (ytBase + ytSuffix).length <= 100
+      ? (/#shorts\b/i.test(ytBase) ? ytBase : `${ytBase}${ytSuffix}`)
+      : `${ytBase.slice(0, 100 - ytSuffix.length - 1).trimEnd()}…${ytSuffix}`;
+
+    const ytBodyText = (curatedDesc && curatedDesc.length >= minCustomCapLen)
+      ? curatedDesc
+      : `${headlineText}${mainNarrative ? `\n\n${mainNarrative}` : ''}`;
+    const ytHashLine = [...new Set([sig.cityTag, sig.stateTag, sig.isTelugu ? '#TeluguNews' : '#IndiaNews', '#Shorts', '#EnrootOne'].filter(Boolean))].join(' ');
+    const youtubeDescription = [
+      ytBodyText,
+      '',
+      `📍 Location: ${sig.locationDisplay}, India`,
+      `Category: ${sig.beatEn} | Audience: ${sig.audienceEn}`,
+      `Source: ${publisher}${creditPart}`,
+      ytHashLine
+    ].join('\n').slice(0, 4800).trim();
+
+    const youtubeTags = [...new Set([
+      sig.city,
+      sig.state,
+      'India',
+      'India News',
+      sig.isTelugu ? 'Telugu News' : 'Breaking News',
+      sig.beatEn,
+      ...[...customTags, ...autoTags].map(t => t.replace(/^#+/, '').trim()),
+      'Shorts'
+    ].filter(Boolean))];
+
+    return {
+      instagram: igCaption,
+      facebook,
+      youtubeTitle,
+      youtubeDescription,
+      youtubeTags,
+      locationSignals: sig
+    };
   }
 
   window.ENROOTONE_MATCHER = {
@@ -693,6 +994,8 @@
     fitCompleteSentences,
     assessCoverInfo,
     detectRegion,
+    detectLocationAndSignals,
+    classifyAudienceAndBeat,
     formatIstDate,
     pickPreset,
     explainPresetMatch,
@@ -702,6 +1005,7 @@
     extractSearchKeywords,
     pickBeatEngagement,
     buildSocialCaption,
+    buildPlatformCaptions,
     buildCardDataForStory
   };
 })();

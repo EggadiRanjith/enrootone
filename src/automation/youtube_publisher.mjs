@@ -1,5 +1,5 @@
 const OAUTH_TOKEN_URL = 'https://oauth2.googleapis.com/token';
-const YOUTUBE_RESUMABLE_UPLOAD_URL = 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status';
+const YOUTUBE_RESUMABLE_UPLOAD_BASE = 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable';
 
 export function resolveYoutubeCredentials(env = process.env, channel = null) {
   const prefix = String(channel?.envPrefix || 'TSAP').trim().toUpperCase();
@@ -82,6 +82,10 @@ export async function publishYoutubeShort({
   description = '',
   hashtags = [],
   categoryId = '25',
+  defaultLanguage = '',
+  defaultAudioLanguage = '',
+  location = null,
+  recordingDate = '',
   privacyStatus,
   clientId,
   clientSecret,
@@ -110,8 +114,42 @@ export async function publishYoutubeShort({
   const safeDesc = String(description || '').replace(/[<>]/g, '').trim().slice(0, 4800);
   const tags = buildYoutubeTags(hashtags);
 
+  const lang = String(defaultLanguage || channel?.defaultLanguage || (channel?.id === 'india' ? 'en' : 'te')).trim();
+  const audioLang = String(defaultAudioLanguage || channel?.defaultAudioLanguage || (lang === 'en' ? 'en-IN' : lang)).trim();
+  const snippet = {
+    title: safeTitle,
+    description: safeDesc,
+    tags,
+    categoryId: String(categoryId || '25')
+  };
+  if (lang) snippet.defaultLanguage = lang;
+  if (audioLang) snippet.defaultAudioLanguage = audioLang;
+
+  const recordingDetails = {};
+  const lat = Number(location?.latitude);
+  const lng = Number(location?.longitude);
+  if (Number.isFinite(lat) && Number.isFinite(lng) && lat !== 0 && lng !== 0) {
+    recordingDetails.location = { latitude: lat, longitude: lng };
+  }
+  if (recordingDate) {
+    const dt = new Date(recordingDate);
+    if (!Number.isNaN(dt.getTime()) && dt.getTime() <= Date.now() + 3600000) {
+      recordingDetails.recordingDate = dt.toISOString();
+    }
+  }
+  const hasRecordingDetails = Object.keys(recordingDetails).length > 0;
+  const parts = hasRecordingDetails ? 'snippet,status,recordingDetails' : 'snippet,status';
+  const payloadBody = {
+    snippet,
+    status: {
+      privacyStatus: statusMode,
+      selfDeclaredMadeForKids: false
+    }
+  };
+  if (hasRecordingDetails) payloadBody.recordingDetails = recordingDetails;
+
   // Step 1: Initiate resumable upload session
-  const initRes = await fetch(YOUTUBE_RESUMABLE_UPLOAD_URL, {
+  const initRes = await fetch(`${YOUTUBE_RESUMABLE_UPLOAD_BASE}&part=${parts}`, {
     method: 'POST',
     headers: {
       Authorization: `Bearer ${accessToken}`,
@@ -119,18 +157,7 @@ export async function publishYoutubeShort({
       'X-Upload-Content-Length': String(file.buffer.length),
       'X-Upload-Content-Type': 'video/mp4'
     },
-    body: JSON.stringify({
-      snippet: {
-        title: safeTitle,
-        description: safeDesc,
-        tags,
-        categoryId: String(categoryId || '25')
-      },
-      status: {
-        privacyStatus: statusMode,
-        selfDeclaredMadeForKids: false
-      }
-    }),
+    body: JSON.stringify(payloadBody),
     signal: AbortSignal.timeout(20000)
   });
 

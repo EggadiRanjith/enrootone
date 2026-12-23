@@ -121,15 +121,17 @@ function validatePublishConfig({ accessToken, igUserId, fbPageId }, channel, mod
 
 function buildCarouselAltTexts(item, slideCount) {
   const card = item?.cardData || {};
+  const sig = item?.locationSignals;
   const headline = String(card.headline || item?.story?.title || '').trim();
   const summary = String(card.summary || '').trim();
   const brand = String(card.brandBadge || channelBrandFallback(item)).trim();
-  const out = [`${headline} — ${summary} | ${brand}`.slice(0, 900)];
+  const geoSuffix = sig?.locationDisplay ? ` | ${sig.locationDisplay}, India (${sig.beatEn || 'News'})` : '';
+  const out = [`${headline} — ${summary}${geoSuffix} | ${brand}`.slice(0, 900)];
   const slides = Array.isArray(card.slides) ? card.slides : [];
   for (let i = 1; i < slideCount; i++) {
     const s = slides[i - 1] || {};
     const excerpt = String(s.body || '').replace(/\s+/g, ' ').trim().slice(0, 520);
-    out.push(`${headline} | ${excerpt} | ${brand}`.slice(0, 900));
+    out.push(`${headline} | ${excerpt}${geoSuffix} | ${brand}`.slice(0, 900));
   }
   return out;
 }
@@ -205,6 +207,11 @@ async function publishItemWithChecks({
       console.log(`  Uploaded ${publicUrls.length} temporary ${mode === 'video' ? 'MP4 video' : 'PNGs'} to Cloudinary.`);
     }
 
+    const igCaption = item.platformCaptions?.instagram || item.socialCaption;
+    const fbCaption = item.platformCaptions?.facebook || item.socialCaption;
+    const locSignals = item.locationSignals || null;
+    const locationPageId = String(locSignals?.locationPageId || '').trim();
+
     const publishTasks = [];
     if (igUserId) {
       if (mode === 'video') {
@@ -215,8 +222,9 @@ async function publishItemWithChecks({
             igUserId,
             accessToken,
             videoUrl: publicUrls[0],
-            caption: item.socialCaption,
-            thumbOffsetMs
+            caption: igCaption,
+            thumbOffsetMs,
+            locationId: locationPageId
           }).then(igRes => {
             publishedResults.instagramId = igRes.id;
             console.log(`  Published Instagram Reel ID: ${igRes.id}`);
@@ -234,7 +242,8 @@ async function publishItemWithChecks({
             accessToken,
             imageUrls: publicUrls,
             altTexts,
-            caption: item.socialCaption
+            caption: igCaption,
+            locationId: locationPageId
           }).then(igRes => {
             publishedResults.instagramId = igRes.id;
             console.log(`  Published Instagram Carousel ID: ${igRes.id}`);
@@ -256,7 +265,9 @@ async function publishItemWithChecks({
             accessToken,
             videoUrl: publicUrls[0],
             file: files[0],
-            caption: item.socialCaption
+            caption: fbCaption,
+            title: item.cardData?.headline || item.story?.title || '',
+            placeId: locationPageId
           }).then(fbRes => {
             publishedResults.facebookId = fbRes.id;
             publishedResults.facebookVideoId = fbRes.videoId;
@@ -270,7 +281,7 @@ async function publishItemWithChecks({
             accessToken,
             videoUrl: publicUrls[0],
             file: files[0],
-            caption: item.socialCaption
+            caption: fbCaption
           }).then(fbRes => {
             publishedResults.facebookId = fbRes.id;
             console.log(`  Published Facebook Video ID: ${fbRes.id}`);
@@ -289,7 +300,8 @@ async function publishItemWithChecks({
             accessToken,
             file: files[0],
             publicImageUrl: publicUrls[0],
-            caption: item.socialCaption
+            caption: fbCaption,
+            placeId: locationPageId
           }).then(fbRes => {
             publishedResults.facebookId = fbRes.id;
             console.log(`  Published Facebook Single Photo Post ID: ${fbRes.id}`);
@@ -303,12 +315,19 @@ async function publishItemWithChecks({
     }
 
     if (mode === 'video' && isYoutubeConfigured(process.env, channel)) {
+      const ytLocation = (locSignals && Number.isFinite(locSignals.latitude) && Number.isFinite(locSignals.longitude))
+        ? { latitude: locSignals.latitude, longitude: locSignals.longitude }
+        : null;
       publishTasks.push(
         publishYoutubeShort({
           file: files[0],
-          title: item.cardData.headline || item.story.title,
-          description: item.socialCaption,
-          hashtags: item.story.customHashtags,
+          title: item.platformCaptions?.youtubeTitle || item.cardData.headline || item.story.title,
+          description: item.platformCaptions?.youtubeDescription || item.socialCaption,
+          hashtags: item.platformCaptions?.youtubeTags || item.story.customHashtags,
+          defaultLanguage: locSignals?.language || channel?.defaultLanguage || '',
+          defaultAudioLanguage: locSignals?.audioLanguage || channel?.defaultAudioLanguage || '',
+          location: ytLocation,
+          recordingDate: item.story?.publishedAt || '',
           channel
         }).then(ytRes => {
           publishedResults.youtubeId = ytRes.id;
@@ -347,6 +366,7 @@ async function publishItemWithChecks({
         commentTasks.push(
           postFacebookFirstComment({
             postId: publishedResults.facebookId,
+            videoId: publishedResults.facebookVideoId || '',
             fbPageId,
             accessToken,
             message: firstCommentText
@@ -370,6 +390,9 @@ async function publishItemWithChecks({
         id: item.story.id,
         channelId,
         regionHint: item.story.regionHint,
+        geo: locSignals?.locationDisplay || '',
+        beat: locSignals?.beatEn || '',
+        audience: locSignals?.audienceEn || '',
         title: item.cardData.headline,
         link: item.story.link,
         presetId: item.preset.id,
@@ -719,7 +742,18 @@ async function run() {
         if (flags.dryRun) {
           await fs.mkdir(storyDir, { recursive: true });
           await fs.writeFile(path.join(storyDir, 'caption.txt'), polished.socialCaption, 'utf8');
-          await fs.writeFile(path.join(storyDir, 'card.json'), JSON.stringify({ channel: channel.id, preset: polished.preset.id, cardData: polished.cardData, firstComment: polished.firstComment || '' }, null, 2), 'utf8');
+          await fs.writeFile(path.join(storyDir, 'card.json'), JSON.stringify({
+            channel: channel.id,
+            preset: polished.preset.id,
+            cardData: polished.cardData,
+            locationSignals: polished.locationSignals || null,
+            platformCaptions: polished.platformCaptions || null,
+            firstComment: polished.firstComment || ''
+          }, null, 2), 'utf8');
+          if (polished.locationSignals) {
+            const s = polished.locationSignals;
+            console.log(`  [DRY-RUN] Geo & Audience Signals: ${s.locationDisplay}, ${s.country} (${s.latitude}, ${s.longitude}) | Beat: ${s.beatEn} | Audience: ${s.audienceEn} | Lang: ${s.language}`);
+          }
           console.log('  [DRY-RUN] Caption preview:\n  ' + polished.socialCaption.replace(/\n/g, '\n  '));
           if (polished.firstComment) console.log(`  [DRY-RUN] First comment poll: ${polished.firstComment}`);
           succeededCount += 1;
@@ -746,6 +780,8 @@ async function run() {
             preset: polished.preset,
             cardData: leanPendingCard,
             socialCaption: polished.socialCaption,
+            platformCaptions: polished.platformCaptions || null,
+            locationSignals: polished.locationSignals || null,
             firstComment: polished.firstComment || '',
             aiUsed: polished.aiUsed
           });

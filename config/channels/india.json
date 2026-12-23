@@ -12,6 +12,10 @@
     "code": "india",
     "label": "INDIA"
   },
+  "defaultLanguage": "en",
+  "defaultAudioLanguage": "en-IN",
+  "defaultCountry": "IN",
+  "locationPageIds": {},
   "automationEnabled": true,
   "autoPostEnabled": true,
   "carouselEnabled": true,
@@ -39,22 +43,72 @@
     {
       "code": "delhi-ncr",
       "label": "NEW DELHI",
-      "terms": ["delhi", "new delhi", "parliament", "supreme court", "rbi", "niti aayog", "noida", "gurugram"]
+      "terms": ["delhi", "new delhi", "parliament", "lok sabha", "rajya sabha", "supreme court", "niti aayog", "noida", "gurugram", "rashtrapati"]
     },
     {
       "code": "mumbai",
       "label": "MUMBAI",
-      "terms": ["mumbai", "maharashtra", "sensex", "nifty", "sebi", "bse", "nse", "pune"]
+      "terms": ["mumbai", "maharashtra", "sensex", "nifty", "sebi", "rbi", "bse", "nse", "pune", "nagpur"]
     },
     {
       "code": "bengaluru",
       "label": "BENGALURU",
-      "terms": ["bengaluru", "bangalore", "isro", "karnataka", "startup", "semiconductor"]
+      "terms": ["bengaluru", "bangalore", "isro", "karnataka", "mysuru"]
     },
     {
       "code": "chennai",
       "label": "CHENNAI",
       "terms": ["chennai", "tamil nadu", "coimbatore", "madurai"]
+    },
+    {
+      "code": "kolkata",
+      "label": "KOLKATA",
+      "terms": ["kolkata", "west bengal", "howrah", "singur", "park street", "jiaganj"]
+    },
+    {
+      "code": "hyderabad",
+      "label": "HYDERABAD",
+      "terms": ["hyderabad", "telangana", "secunderabad", "cyberabad"]
+    },
+    {
+      "code": "amaravati",
+      "label": "ANDHRA PRADESH",
+      "terms": ["amaravati", "vijayawada", "visakhapatnam", "vizag", "tirupati", "tirumala", "andhra pradesh"]
+    },
+    {
+      "code": "ahmedabad",
+      "label": "GUJARAT",
+      "terms": ["ahmedabad", "gujarat", "surat", "gandhinagar", "vadodara", "rajkot"]
+    },
+    {
+      "code": "kochi",
+      "label": "KERALA",
+      "terms": ["kochi", "kerala", "thiruvananthapuram", "sabarimala", "kozhikode"]
+    },
+    {
+      "code": "lucknow",
+      "label": "UTTAR PRADESH",
+      "terms": ["lucknow", "uttar pradesh", "ayodhya", "varanasi", "vrindavan", "kanpur", "prayagraj"]
+    },
+    {
+      "code": "jaipur",
+      "label": "RAJASTHAN",
+      "terms": ["jaipur", "rajasthan", "udaipur", "jodhpur"]
+    },
+    {
+      "code": "bhubaneswar",
+      "label": "ODISHA",
+      "terms": ["bhubaneswar", "odisha", "puri", "cuttack"]
+    },
+    {
+      "code": "patna",
+      "label": "BIHAR",
+      "terms": ["patna", "bihar"]
+    },
+    {
+      "code": "chandigarh",
+      "label": "PUNJAB & HARYANA",
+      "terms": ["chandigarh", "punjab", "haryana", "faridabad", "ludhiana"]
     }
   ],
   "topicTags": [
@@ -77,7 +131,6 @@
   "baseHashtags": [
     "#IndiaNews",
     "#BreakingNews",
-    "#NewDelhi",
     "#EnrootOne"
   ]
 }

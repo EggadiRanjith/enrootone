@@ -12,6 +12,10 @@
     "code": "telangana",
     "label": "TELANGANA"
   },
+  "defaultLanguage": "te",
+  "defaultAudioLanguage": "te",
+  "defaultCountry": "IN",
+  "locationPageIds": {},
   "automationEnabled": true,
   "autoPostEnabled": true,
   "carouselEnabled": true,

@@ -1327,4 +1327,146 @@ assert.equal(boxNone.mode, 'none');
   }
 }
 
+// 29. Granular Geo/Beat/Audience Signal Engine & Platform-Specific Payloads (IG / FB / YouTube)
+{
+  const tirupatiStory = sheetRowsToStories([{
+    _rowNumber: 60,
+    headline: 'నేటి నుంచి తిరుమలలో టోకెన్ లేకుండానే వైకుంఠ ద్వార దర్శనం!',
+    full_article: 'తిరుమల శ్రీవారి ఆలయంలో భక్తుల రద్దీ దృష్ట్యా టీటీడీ ప్రత్యేక ఏర్పాట్లు చేసింది.\n\nభక్తులు నేరుగా క్యూలైన్ల ద్వారా దర్శనం పొందేలా అధికారులు మార్పులు చేశారు.',
+    published_at: new Date(Date.now() - 3600000).toISOString(),
+    status: 'READY'
+  }])[0];
+  const tirupatiPolished = await polishStoryWithSafeAI(tirupatiStory, { imageUrl: '', sourceKind: 'none', credit: '' }, REPO_ROOT, tsapCfg);
+  assert.equal(tirupatiPolished.locationSignals.city, 'Tirupati');
+  assert.equal(tirupatiPolished.locationSignals.state, 'Andhra Pradesh');
+  assert.equal(tirupatiPolished.locationSignals.language, 'te');
+  assert.equal(tirupatiPolished.locationSignals.beatEn, 'Devotional & Heritage');
+  assert.ok(tirupatiPolished.platformCaptions.instagram.includes('📍 Tirupati, Andhra Pradesh, India'));
+  assert.ok(tirupatiPolished.platformCaptions.instagram.includes('Keywords:'));
+  assert.ok(!tirupatiPolished.platformCaptions.facebook.includes('Keywords:'), 'FB caption must omit IG Keywords block');
+  assert.ok(tirupatiPolished.platformCaptions.facebook.includes('📍 Tirupati, Andhra Pradesh, India'));
+  const fbHashMatches = tirupatiPolished.platformCaptions.facebook.match(/#[A-Za-z0-9_\u0C00-\u0C7F]+/g) || [];
+  assert.ok(fbHashMatches.length >= 1 && fbHashMatches.length <= 3, `FB hashtags must be compact (got ${fbHashMatches.length})`);
+  assert.ok(tirupatiPolished.platformCaptions.youtubeTitle.endsWith('#Shorts'));
+  assert.ok(tirupatiPolished.platformCaptions.youtubeDescription.includes('📍 Location: Tirupati, Andhra Pradesh, India'));
+  assert.ok(tirupatiPolished.platformCaptions.youtubeTags.includes('Tirupati'));
+
+  const kolkataStory = sheetRowsToStories([{
+    _rowNumber: 61,
+    headline: 'Bomb squad sweeps Kolkata Park Street after unattended bag scare',
+    full_article: 'Kolkata police and bomb disposal units cordoned off a stretch of Park Street late evening after an unattended bag was spotted near a busy café.\n\nSecurity personnel cleared the area safely within forty minutes and restored normal traffic movement.',
+    published_at: new Date(Date.now() - 3600000).toISOString(),
+    status: 'READY'
+  }])[0];
+  const kolkataPolished = await polishStoryWithSafeAI(kolkataStory, { imageUrl: '', sourceKind: 'none', credit: '' }, REPO_ROOT, indiaCfg);
+  assert.equal(kolkataPolished.locationSignals.city, 'Kolkata');
+  assert.equal(kolkataPolished.locationSignals.state, 'West Bengal');
+  assert.equal(kolkataPolished.locationSignals.language, 'en');
+  assert.equal(kolkataPolished.locationSignals.audioLanguage, 'en-IN');
+  assert.ok(!kolkataPolished.platformCaptions.instagram.includes('#NewDelhi'), 'Kolkata story must not be mislabeled #NewDelhi');
+  assert.ok(kolkataPolished.platformCaptions.instagram.includes('#Kolkata'));
+
+  // YouTube recordingDetails + defaultLanguage verification
+  const origFetch = globalThis.fetch;
+  let capturedYtUrl = '';
+  let capturedYtBody = null;
+  globalThis.fetch = async (url, init = {}) => {
+    const sUrl = String(url);
+    if (sUrl.includes('oauth2.googleapis.com/token')) {
+      return { ok: true, status: 200, async text() { return JSON.stringify({ access_token: 'tok_yt' }); } };
+    }
+    if (sUrl.includes('upload/youtube/v3/videos')) {
+      capturedYtUrl = sUrl;
+      capturedYtBody = JSON.parse(init.body || '{}');
+      return {
+        ok: true,
+        status: 200,
+        headers: { get: k => (k.toLowerCase() === 'location' ? 'https://upload.youtube.test/geo1' : null) },
+        async text() { return ''; }
+      };
+    }
+    if (sUrl === 'https://upload.youtube.test/geo1') {
+      return { ok: true, status: 200, async text() { return JSON.stringify({ id: 'yt_geo_1' }); } };
+    }
+    throw new Error(`Unexpected URL in geo YouTube test: ${sUrl}`);
+  };
+  try {
+    const validMp4 = Buffer.alloc(12000, 1);
+    const ytGeoRes = await publishYoutubeShort({
+      file: { fileName: 'clip.mp4', buffer: validMp4 },
+      title: kolkataPolished.platformCaptions.youtubeTitle,
+      description: kolkataPolished.platformCaptions.youtubeDescription,
+      hashtags: kolkataPolished.platformCaptions.youtubeTags,
+      defaultLanguage: kolkataPolished.locationSignals.language,
+      defaultAudioLanguage: kolkataPolished.locationSignals.audioLanguage,
+      location: { latitude: kolkataPolished.locationSignals.latitude, longitude: kolkataPolished.locationSignals.longitude },
+      recordingDate: kolkataStory.publishedAt,
+      clientId: 'cid',
+      clientSecret: 'csec',
+      refreshToken: 'rtok',
+      channel: indiaCfg
+    });
+    assert.equal(ytGeoRes.id, 'yt_geo_1');
+    assert.ok(capturedYtUrl.includes('part=snippet,status,recordingDetails'));
+    assert.equal(capturedYtBody?.snippet?.defaultLanguage, 'en');
+    assert.equal(capturedYtBody?.snippet?.defaultAudioLanguage, 'en-IN');
+    assert.equal(capturedYtBody?.recordingDetails?.location?.latitude, 22.5726);
+    assert.equal(capturedYtBody?.recordingDetails?.location?.longitude, 88.3639);
+    assert.ok(capturedYtBody?.recordingDetails?.recordingDate);
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+
+  // Instagram Reel location_id safe fallback + FB Reel title + videoId comment fix
+  const { publishInstagramReel } = await import('../src/automation/meta_publisher.mjs');
+  const igCalls = [];
+  globalThis.fetch = async (url, init = {}) => {
+    const sUrl = String(url);
+    const bodyStr = String(init.body || '');
+    igCalls.push({ url: sUrl, body: bodyStr });
+    if (sUrl.endsWith('/ig_1/media')) {
+      if (bodyStr.includes('location_id=bad_loc')) {
+        return { ok: false, status: 400, json: async () => ({ error: { message: 'INSTAGRAM_PLATFORM_API__INVALID_LOCATION_ID' } }) };
+      }
+      return { ok: true, status: 200, json: async () => ({ id: 'ig_cont_1' }) };
+    }
+    if (sUrl.includes('/ig_cont_1?fields=status_code')) {
+      return { ok: true, status: 200, json: async () => ({ status_code: 'FINISHED' }) };
+    }
+    if (sUrl.endsWith('/ig_1/media_publish')) {
+      return { ok: true, status: 200, json: async () => ({ id: 'ig_pub_1' }) };
+    }
+    if (sUrl.includes('fields=access_token')) {
+      return { ok: true, status: 200, json: async () => ({ access_token: 'page_tok_cmt' }) };
+    }
+    if (sUrl.endsWith('/vid_node_99/comments')) {
+      return { ok: true, status: 200, json: async () => ({ id: 'fb_cmt_99' }) };
+    }
+    throw new Error(`Unexpected URL in IG fallback test: ${sUrl}`);
+  };
+  try {
+    const igLocRes = await publishInstagramReel({
+      igUserId: 'ig_1',
+      accessToken: 'tok_1',
+      videoUrl: 'https://cdn.example.com/reel.mp4',
+      caption: 'Test Reel',
+      locationId: 'bad_loc'
+    });
+    assert.equal(igLocRes.id, 'ig_pub_1');
+    assert.ok(igCalls.some(c => c.body.includes('location_id=bad_loc')));
+    assert.ok(igCalls.some(c => c.url.endsWith('/ig_1/media') && !c.body.includes('location_id=')), 'Must retry cleanly without bad location_id');
+
+    const fbReelCmt = await postFacebookFirstComment({
+      postId: '122144188155455582',
+      videoId: 'vid_node_99',
+      fbPageId: 'page_1',
+      accessToken: 'sys_tok',
+      message: 'What do you think?'
+    });
+    assert.equal(fbReelCmt.id, 'fb_cmt_99');
+  } finally {
+    globalThis.fetch = origFetch;
+  }
+}
+
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, sheet, and reach tests passed.');

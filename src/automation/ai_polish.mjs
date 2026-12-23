@@ -56,9 +56,20 @@ export async function loadBrowserMatcherContext(repoRoot) {
   };
 }
 
-export function buildDeterministicCaption(story, cardData, region, channel = null, MATCHER = null, isSensitive = false) {
+function parseEnvLocationIds(env = process.env) {
+  const raw = String(env?.META_LOCATION_IDS_JSON || '').trim();
+  if (!raw) return {};
+  try {
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? parsed : {};
+  } catch (_) {
+    return {};
+  }
+}
+
+export function buildDeterministicCaption(story, cardData, region, channel = null, MATCHER = null, isSensitive = false, locationSignals = null) {
   if (MATCHER?.buildSocialCaption) {
-    return MATCHER.buildSocialCaption({ story, cardData, region, channel, isSensitive });
+    return MATCHER.buildSocialCaption({ story, cardData, region, locationSignals, channel, isSensitive });
   }
   const creditPart = cardData.imageCredit ? ` | ${cardData.imageCredit}` : '';
   const postingBrand = channel?.postingBrand || channel?.brandName || 'enrootone.telugu.news';
@@ -83,7 +94,15 @@ export async function polishStoryWithSafeAI(story, media, repoRoot, channel = nu
   const region = MATCHER.detectRegion(story, channel);
   const tone = classifyTonePolicy(story, channel);
   const isSensitive = tone.mode === 'STRICT_FACTUAL';
-  const socialCaption = buildDeterministicCaption(story, cardData, region, channel, MATCHER, isSensitive);
+  const envLocationIds = parseEnvLocationIds(process.env);
+  const locationSignals = MATCHER?.detectLocationAndSignals
+    ? MATCHER.detectLocationAndSignals({ story, cardData, region, channel, envLocationIds, isSensitive })
+    : null;
+  const platformCaptions = MATCHER?.buildPlatformCaptions
+    ? MATCHER.buildPlatformCaptions({ story, cardData, region, locationSignals, channel, isSensitive })
+    : null;
+  const socialCaption = platformCaptions?.instagram
+    || buildDeterministicCaption(story, cardData, region, channel, MATCHER, isSensitive, locationSignals);
   const fullStoryText = `${cardData.headline || ''} ${cardData.summary || ''} ${(cardData.slides || []).map(s => s.body || '').join(' ')}`;
   const isTelugu = /[\u0C00-\u0C7F]/.test(fullStoryText) || channel?.id === 'ts-ap';
   const fallbackQuestion = MATCHER?.pickBeatEngagement?.(fullStoryText, { isSensitive, isTelugu })?.commentQuestion || '';
@@ -95,6 +114,8 @@ export async function polishStoryWithSafeAI(story, media, repoRoot, channel = nu
     preset,
     cardData,
     socialCaption,
+    platformCaptions,
+    locationSignals,
     firstComment,
     aiUsed: false,
     toneMode: tone.mode,

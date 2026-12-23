@@ -1,9 +1,6 @@
 {
-  "lastSheetRow": 112,
+  "lastSheetRow": 113,
   "seen": {
-    "s_9e5e5618": 1797778043194,
-    "s_cfe64d0c": 1797778316749,
-    "s_321899e": 1797785233107,
     "s_71d8f535": 1797792437697,
     "s_fc59f5d5": 1797797928617,
     "s_2ed0fef6": 1797799629684,
@@ -75,9 +72,53 @@
     "s_a0d3520b": 1798012502642,
     "s_25309f83": 1798022821862,
     "s_a3bf6f1f": 1798030047677,
-    "s_6185d0d": 1798037260073
+    "s_6185d0d": 1798037260073,
+    "s_85360d6b": 1798044468166,
+    "s_114a12bf": 1798044992218
   },
   "published": [
+    {
+      "id": "s_114a12bf",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Rajya Sabha Passes Anti-Doping Bill: Up to 10 Years Jail for Drug Suppliers",
+      "link": "https://www.siasat.com/rajya-sabha-passes-bill-amending-national-anti-doping-act-3606941/",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Siasat Daily (PTI)",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1HL8xjvi_3OO4hclySpyQsmETbTs7tEyG (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144187651455582",
+      "instagramId": "17939505864147729",
+      "instagramCommentId": "18084674144733264",
+      "facebookCommentId": "122144187651455582_1160403649962267",
+      "at": 1798044992218
+    },
+    {
+      "id": "s_85360d6b",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "New Bus Safety Rules From April 2027: 3-Stage Checks & Video Proof Mandatory",
+      "link": "https://www.business-standard.com/india-news/new-bus-safety-rules-three-stage-checks-video-proof-registration-april-2027-126122300494_1.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Business Standard",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1jQNKe357SXbbNmRYe-8VHrzjXP5nbZWX (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144186379455582",
+      "instagramId": "17983104372153243",
+      "at": 1798044468166
+    },
     {
       "id": "s_6185d0d",
       "channelId": "india",
@@ -895,72 +936,6 @@
       "facebookCommentId": "122143149663455582_2267080464156251",
       "instagramCommentId": "18474960490187439",
       "at": 1797792437697
-    },
-    {
-      "id": "s_321899e",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "IBPS Clerk Mains Admit Card 2026 Out for 11,663 Posts; Dec 27 Exam",
-      "link": "https://www.ndtvprofit.com/education/ibps-clerk-main-admit-card-2026-released-exam-to-be-held-on-december-27-check-how-to-download-12490327",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: NDTV Profit",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1UH8WOC8mjj2Ko3c_0yS_NqFsZAlDAfXw (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143134525455582",
-      "instagramId": "18204600649390309",
-      "instagramCommentId": "18022074527971885",
-      "facebookCommentId": "122143134525455582_1530490522272766",
-      "at": 1797785233108
-    },
-    {
-      "id": "s_cfe64d0c",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Infosys Raises Mandatory Office Stay From 3.5 to 6 Hours a Day Starting Jan 1",
-      "link": "https://timesofindia.indiatimes.com/business/india-business/infosys-tightens-hybrid-work-norms-raises-daily-office-hours-to-six/articleshow/136769013.cms",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Times of India",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1VviEXvOuiw91epVGsG2_QFvNkFEPX2JY (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143118409455582",
-      "instagramId": "18115811813526521",
-      "instagramCommentId": "18118292201580183",
-      "facebookCommentId": "122143118409455582_3557323507781668",
-      "at": 1797778316749
-    },
-    {
-      "id": "s_9e5e5618",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "UP Clears ₹2,268 Cr Kanpur Metro Loop Line & Lucknow Phase 1B Land",
-      "link": "https://www.livemint.com/industry/infrastructure/kanpur-lucknow-metro-expansion-up-clears-rs-2-268-crore-loop-line-free-land-transfer-at-8-locations-details-here-11797748769243.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1iH9Pj7HKobsz-rojTQR1NngiG7x7gvZ9 (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143117533455582",
-      "instagramId": "17948220990391237",
-      "instagramCommentId": "18042561644903082",
-      "facebookCommentId": "122143117533455582_30607344285520812",
-      "at": 1797778043194
     }
   ],
   "failed": [],

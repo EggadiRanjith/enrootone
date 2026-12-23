@@ -1,10 +1,6 @@
 {
-  "lastSheetRow": 108,
+  "lastSheetRow": 114,
   "seen": {
-    "s_507a70e9": 1797684547634,
-    "s_d91f4274": 1797691812879,
-    "s_7e26eb05": 1797698982808,
-    "s_390ce410": 1797706078999,
     "s_518259df": 1797864645286,
     "s_1a456458": 1797870303359,
     "s_f2ab0bca": 1797879059581,
@@ -16,9 +12,35 @@
     "s_a46590a2": 1797922374801,
     "s_4dcfa965": 1797923460421,
     "s_74aff39c": 1797940889766,
-    "s_9f3a2cee": 1797943704116
+    "s_9f3a2cee": 1797943704116,
+    "s_6a490f4a": 1798045250207
   },
   "published": [
+    {
+      "id": "s_6a490f4a",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "CM Vijay Shares Heartwarming Moment With Child at TVK Equality Christmas",
+      "link": "sheet://row-114",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (4163 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1798044551/enrootone/"
+      ],
+      "facebookId": "122144188155455582",
+      "facebookVideoId": "1488740949365032",
+      "facebookPostId": "122144188155455582",
+      "facebookPermalink": "/reel/1488740949365032/",
+      "facebookVideoStatus": "ready",
+      "instagramId": "18032061293931179",
+      "instagramCommentId": "17903831655397938",
+      "at": 1798045250207
+    },
     {
       "id": "s_9f3a2cee",
       "channelId": "india",
@@ -273,94 +295,6 @@
       "facebookId": "2631764167338188",
       "instagramId": "18021405797978676",
       "at": 1797864645286
-    },
-    {
-      "id": "s_390ce410",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Superstar Rajinikanth Visits Dakshineswar Kali Temple Ahead of KIFF 2026 in Kolkata",
-      "link": "sheet://row-78",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (5822 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797579964/enrootone/"
-      ],
-      "facebookId": "1102642489462002",
-      "instagramId": "18180586765454352",
-      "facebookCommentId": "1102642489462002_2029305748046761",
-      "instagramCommentId": "18103817246693849",
-      "at": 1797706078999
-    },
-    {
-      "id": "s_7e26eb05",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Keerthy Suresh and Krithi Shetty Light Up January 12 Vidudala Press Meet in Style",
-      "link": "sheet://row-76",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (53977 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797579840/enrootone/"
-      ],
-      "facebookId": "2188860165171858",
-      "instagramId": "18375999856243872",
-      "instagramCommentId": "17900388699684104",
-      "facebookCommentId": "2188860165171858_2240217016897888",
-      "at": 1797698982808
-    },
-    {
-      "id": "s_d91f4274",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Dutch Biker Meike Breaks Down in Tears After Bihar Villagers' Warm Farewell",
-      "link": "sheet://row-74",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (42691 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797579813/enrootone/"
-      ],
-      "facebookId": "4665370647040440",
-      "instagramId": "18041608259906790",
-      "instagramCommentId": "17950374501383237",
-      "facebookCommentId": "4665370647040440_1194370073550969",
-      "at": 1797691812879
-    },
-    {
-      "id": "s_507a70e9",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Sabarimala Darshan Wait Crosses 10 Hours as Nearly 1 Lakh Pilgrims Arrive Daily",
-      "link": "sheet://row-72",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "cloudinary_video",
-      "mediaCredit": "Video: EnrootOne Desk",
-      "mediaAudit": [
-        "Cloudinary video READY (7893 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797579778/enrootone/"
-      ],
-      "facebookId": "1202384868894614",
-      "instagramId": "18397234555233853",
-      "instagramCommentId": "18136970461845573",
-      "facebookCommentId": "1202384868894614_2082287012475984",
-      "at": 1797684547634
     }
   ],
   "failed": [],

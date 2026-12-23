@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 107,
+  "lastSheetRow": 108,
   "seen": {
-    "s_193276c8": 1797749247177,
     "s_20f87a9c": 1797756402989,
     "s_38240670": 1797763619534,
     "s_f200b152": 1797770827267,
@@ -75,9 +74,32 @@
     "s_e5b22346": 1797986833600,
     "s_9433a89a": 1797994047954,
     "s_2952eaad": 1798001251211,
-    "s_8d505f0b": 1798008422551
+    "s_8d505f0b": 1798008422551,
+    "s_a0d3520b": 1798012502642
   },
   "published": [
+    {
+      "id": "s_a0d3520b",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Google Pixel 11 Prices Hiked Up to ₹15,000 in India From January 1, 2027",
+      "link": "https://www.livemint.com/technology/google-pixel-11-series-prices-hiked-by-up-to-15-000-in-india-check-new-rates-from-january-1-11797935724569.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1pDChb0GLqniFOuyeD8Y1-dAnvZffQXah (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144100639455582",
+      "instagramId": "18339934336302236",
+      "instagramCommentId": "18123671894054905",
+      "facebookCommentId": "122144100639455582_1050459217360350",
+      "at": 1798012502642
+    },
     {
       "id": "s_8d505f0b",
       "channelId": "india",
@@ -941,28 +963,6 @@
       "instagramCommentId": "18117783803244268",
       "facebookCommentId": "122143062921455582_4648446032034396",
       "at": 1797756402989
-    },
-    {
-      "id": "s_193276c8",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "India's Direct Tax Collections Jump 12.16% to ₹19.07 Lakh Crore; Refunds Surge 23.8%",
-      "link": "https://www.livemint.com/money/personal-finance/direct-tax-collections-in-fy27-net-receipts-climb-12-16-to-19-07-lakh-crore-while-refunds-surge-238-11797741521888.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1xQGbWfmm0DvyJs5dX86advl3wk__VHCr (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143046319455582",
-      "instagramId": "18129152453059267",
-      "instagramCommentId": "18108036503535360",
-      "facebookCommentId": "122143046319455582_4583290761999427",
-      "at": 1797749247177
     }
   ],
   "failed": [],

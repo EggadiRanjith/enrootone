@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 212,
+  "lastSheetRow": 213,
   "seen": {
-    "s_f696d9ee": 1797749221743,
     "s_1f82b617": 1797756313262,
     "s_c8da444e": 1797763596263,
     "s_45328246": 1797770804981,
@@ -53,9 +52,30 @@
     "s_2cfc5b05": 1797986806434,
     "s_53f3f41b": 1797994024870,
     "s_95057445": 1798001224330,
-    "s_4201ab5": 1798008397988
+    "s_4201ab5": 1798008397988,
+    "s_c959223e": 1798012479607
   },
   "published": [
+    {
+      "id": "s_c959223e",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "నాసిరకం ఎరువులు అమ్మిన వ్యాపారికి షాక్! రైతుకు రూ.1.86 లక్షల పరిహారం చెల్లించాలని తీర్పు",
+      "link": "https://tv9telugu.com/andhra-pradesh/kurnool-consumer-commission-orders-rs-1-86-lakh-compensation-for-farmer-over-substandard-fertilizers-1986221.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1hpF5m8DktgWSOmUvxm5NY8ZgrgHdohBR (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128132797489140",
+      "instagramId": "18139403098815821",
+      "at": 1798012479607
+    },
     {
       "id": "s_4201ab5",
       "channelId": "ts-ap",
@@ -839,28 +859,6 @@
       "instagramCommentId": "18123607958084700",
       "facebookCommentId": "122127526617489140_1686989309832816",
       "at": 1797756313262
-    },
-    {
-      "id": "s_f696d9ee",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "ఏపీ, తెలంగాణకు ఐఎండీ అలర్ట్! బంగాళాఖాతంలో వాయుగుండం, 5 రోజులు చలి, పొగమంచు తీవ్రత",
-      "link": "https://tv9telugu.com/andhra-pradesh/imd-weather-update-low-pressure-area-over-bay-of-bengal-forecast-for-ap-and-telangana-1984105.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1yQv5xU6sL5FxIPdTweAmj6QgDjXPAKSz (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127511995489140",
-      "instagramId": "18117438029204596",
-      "instagramCommentId": "18082859837744252",
-      "facebookCommentId": "122127511995489140_1321350546835275",
-      "at": 1797749221743
     }
   ],
   "failed": [],

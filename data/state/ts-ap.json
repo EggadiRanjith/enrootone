@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 208,
+  "lastSheetRow": 209,
   "seen": {
     "s_871730d1": 1797727630741,
     "s_42ddbf2f": 1797729976526,
@@ -52,9 +52,32 @@
     "s_c2145314": 1797972390077,
     "s_e50725be": 1797972391521,
     "s_b2b8f6e": 1797972393128,
-    "s_c653266": 1797979605176
+    "s_c653266": 1797979605176,
+    "s_2cfc5b05": 1797986806434
   },
   "published": [
+    {
+      "id": "s_2cfc5b05",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "అమరావతి ఐకానిక్ అసెంబ్లీ రికార్డు! 68 గంటల్లో 21,370 క్యూబిక్ మీటర్ల కాంక్రీట్ పోరింగ్",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/construction-of-the-iconic-assembly-building-in-amaravati/1701/126233321",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/14QhiPWkTmh4EnobuafgyQq9B8UTQawpC (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128078617489140",
+      "instagramId": "18119360615133116",
+      "instagramCommentId": "17901974190683279",
+      "facebookCommentId": "122128078617489140_1700087014984773",
+      "at": 1797986806434
+    },
     {
       "id": "s_c653266",
       "channelId": "ts-ap",

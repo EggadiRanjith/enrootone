@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 118,
   "seen": {
-    "s_fc59f5d5": 1797797928617,
     "s_2ed0fef6": 1797799629684,
     "s_723a8fe0": 1797806793759,
     "s_bb8e9245": 1797810659818,
@@ -75,9 +74,35 @@
     "s_85360d6b": 1798044468166,
     "s_114a12bf": 1798044992218,
     "s_6bb357d5": 1798051645145,
-    "s_a6103819": 1798052615532
+    "s_a6103819": 1798052615532,
+    "s_919a68af": 1798058840723
   },
   "published": [
+    {
+      "id": "s_919a68af",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "Mumbai, Maharashtra",
+      "beat": "Jobs, Exams & Careers",
+      "audience": "Students & Job Seekers",
+      "title": "CAT 2026 Result Declared: 12 Candidates Score 100 Percentile, 24 Hit 99.99",
+      "link": "https://www.indiatoday.in/education-today/story/cat-result-2026-declared-12-candidates-secure-100-percentile-24-score-9999-iim-indore-3067465-2026-12-23",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: India Today",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1cblOKr8Lli_JIiFnVQpfxuwD8kvAsolB (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144211993455582",
+      "instagramId": "18142518715638677",
+      "instagramCommentId": "18082740812742100",
+      "facebookCommentId": "122144211993455582_1734283424974176",
+      "at": 1798058840723
+    },
     {
       "id": "s_a6103819",
       "channelId": "india",
@@ -940,28 +965,6 @@
       "instagramCommentId": "18000963522065738",
       "facebookCommentId": "122143163193455582_1808629933577881",
       "at": 1797799629684
-    },
-    {
-      "id": "s_fc59f5d5",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Parliament Winter Session Begins Dec 21: 3 GST Bills, Bank Reforms Listed",
-      "link": "https://m.economictimes.com/news/politics-and-nation/parliaments-winter-session-begins-tomorrow-gst-overhaul-corporate-law-changes-on-agenda-what-to-expect/articleshow/136896979.cms",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Economic Times",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1xtzqgmBr8p7cCkjzm4mvZ9cNmbQFfygt (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143160139455582",
-      "instagramId": "18157725856547378",
-      "instagramCommentId": "18151921072571535",
-      "facebookCommentId": "122143160139455582_1660402695886794",
-      "at": 1797797928617
     }
   ],
   "failed": [],

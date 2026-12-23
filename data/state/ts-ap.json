@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 223,
   "seen": {
-    "s_56632246": 1797797902923,
     "s_6000bd11": 1797799604416,
     "s_316c4333": 1797810638923,
     "s_593dc7df": 1797814011220,
@@ -54,9 +53,35 @@
     "s_a5f90537": 1798044444208,
     "s_6727ab23": 1798044967695,
     "s_140a7cc5": 1798051613773,
-    "s_763513d8": 1798052583020
+    "s_763513d8": 1798052583020,
+    "s_4db8e0ea": 1798058809318
   },
   "published": [
+    {
+      "id": "s_4db8e0ea",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "geo": "Hyderabad, Telangana",
+      "beat": "Agriculture & Farmers",
+      "audience": "Farmers & Rural Households",
+      "title": "హైదరాబాద్ మెట్రో ఫేజ్-2 జాప్యంతో ఏటా రూ.2 వేల కోట్ల భారం! కేంద్ర మంత్రికి సీఎం విజ్ఞప్తి",
+      "link": "https://tv9telugu.com/telangana/cm-revanth-reddy-urges-centre-to-fast-track-hyderabad-metro-phase-2-approvals-1986725.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1ZISNnreyJ5zQGs2EfcdgUsSlXqGj-Vq6 (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128255545489140",
+      "instagramId": "18098634365495658",
+      "instagramCommentId": "18145262905527167",
+      "facebookCommentId": "122128255545489140_1545988447446374",
+      "at": 1798058809318
+    },
     {
       "id": "s_763513d8",
       "channelId": "ts-ap",
@@ -865,26 +890,6 @@
       "instagramCommentId": "18194897680417675",
       "facebookCommentId": "122127627711489140_2623733518092950",
       "at": 1797799604416
-    },
-    {
-      "id": "s_56632246",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "కష్టాల్లో ఉన్న కుటుంబానికి ఊరంతా అండ! నిజామాబాద్ పల్లెలో రూ.5 లక్షల సాయంతో మానవత్వం",
-      "link": "https://tv9telugu.com/telangana/village-stands-by-fire-hit-family-donates-rs-5-lakh-in-financial-aid-1984532.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1Osl24EEVFx6vmS7FTnaCJFw39a2FNoK0 (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127624309489140",
-      "instagramId": "17899494024616976",
-      "at": 1797797902923
     }
   ],
   "failed": [],

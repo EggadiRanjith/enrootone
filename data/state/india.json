@@ -74,9 +74,32 @@
     "s_7e439b52": 1797979629655,
     "s_e5b22346": 1797986833600,
     "s_9433a89a": 1797994047954,
-    "s_2952eaad": 1798001251211
+    "s_2952eaad": 1798001251211,
+    "s_8d505f0b": 1798008422551
   },
   "published": [
+    {
+      "id": "s_8d505f0b",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Gujarat Makes AI Learning Compulsory for All First-Year College Students",
+      "link": "https://indianexpress.com/article/education/gujarat-makes-ai-foundation-learning-compulsory-for-all-first-year-students-in-colleges-universities-11016564/",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Indian Express",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1dnVS2--oc6zRPnYZP_5hUhIdDJO14XUj (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144092389455582",
+      "instagramId": "17975123372965615",
+      "instagramCommentId": "18006291015010202",
+      "facebookCommentId": "122144092389455582_1704175108075297",
+      "at": 1798008422551
+    },
     {
       "id": "s_2952eaad",
       "channelId": "india",

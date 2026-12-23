@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 211,
+  "lastSheetRow": 212,
   "seen": {
-    "s_51cecc42": 1797741998815,
     "s_f696d9ee": 1797749221743,
     "s_1f82b617": 1797756313262,
     "s_c8da444e": 1797763596263,
@@ -53,9 +52,32 @@
     "s_c653266": 1797979605176,
     "s_2cfc5b05": 1797986806434,
     "s_53f3f41b": 1797994024870,
-    "s_95057445": 1798001224330
+    "s_95057445": 1798001224330,
+    "s_4201ab5": 1798008397988
   },
   "published": [
+    {
+      "id": "s_4201ab5",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్ వాసులకు అలర్ట్! రాత్రిలోపు నల్లా కనెక్షన్ కట్ అంటూ ఫేక్ ఎస్ఎంఎస్ మోసాలు",
+      "link": "https://tv9telugu.com/telangana/hyderabad/hyderabad-water-board-alert-beware-of-fake-sms-messages-threatening-water-connection-disconnection-1986177.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1sJ_riYnCiKgVo2Fq75RQv3c8bxTLPW0c (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128119999489140",
+      "instagramId": "18004610081823381",
+      "instagramCommentId": "18251883769314845",
+      "facebookCommentId": "122128119999489140_29671007802508417",
+      "at": 1798008397988
+    },
     {
       "id": "s_95057445",
       "channelId": "ts-ap",
@@ -839,28 +861,6 @@
       "instagramCommentId": "18082859837744252",
       "facebookCommentId": "122127511995489140_1321350546835275",
       "at": 1797749221743
-    },
-    {
-      "id": "s_51cecc42",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణ రైతులకు రూ.945 కోట్ల సబ్సిడీ! సూక్ష్మసేద్యం పరిమితి ఎత్తివేత, విత్తన మేళాలు",
-      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126231679",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Eenadu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/12-ymH3K9onrJ23dRcquil5GqqouP18Lh (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127498297489140",
-      "instagramId": "17998219209075646",
-      "instagramCommentId": "18103569530420245",
-      "facebookCommentId": "122127498297489140_2224589534821597",
-      "at": 1797741998815
     }
   ],
   "failed": [],

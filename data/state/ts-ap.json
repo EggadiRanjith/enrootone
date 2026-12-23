@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 219,
+  "lastSheetRow": 223,
   "seen": {
-    "s_cb42f883": 1797792408702,
     "s_56632246": 1797797902923,
     "s_6000bd11": 1797799604416,
     "s_316c4333": 1797810638923,
@@ -54,9 +53,35 @@
     "s_1d2a6dde": 1798037237405,
     "s_a5f90537": 1798044444208,
     "s_6727ab23": 1798044967695,
-    "s_140a7cc5": 1798051613773
+    "s_140a7cc5": 1798051613773,
+    "s_763513d8": 1798052583020
   },
   "published": [
+    {
+      "id": "s_763513d8",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "geo": "Amaravati, Andhra Pradesh",
+      "beat": "Agriculture & Farmers",
+      "audience": "Farmers & Rural Households",
+      "title": "ఏపీ రేషన్ కార్డుదారులకు సంక్రాంతి కానుక! జనవరి 1 నుంచి రూ.250కే 3 నిత్యావసర సరుకులు",
+      "link": "https://tv9telugu.com/andhra-pradesh/ap-sankranti-gift-2027-3-essential-commodities-for-just-rs-250-to-ration-card-holders-1986119.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1VWauWgQcm_rTdRsBYKQf-_fnEImbvBXQ (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128237239489140",
+      "instagramId": "18122223349816277",
+      "instagramCommentId": "18123111572324019",
+      "facebookCommentId": "122128237239489140_2181402789131392",
+      "at": 1798052583020
+    },
     {
       "id": "s_140a7cc5",
       "channelId": "ts-ap",
@@ -860,28 +885,6 @@
       "facebookId": "1340993485760400_122127624309489140",
       "instagramId": "17899494024616976",
       "at": 1797797902923
-    },
-    {
-      "id": "s_cb42f883",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "ఏపీ వైద్యారోగ్యంలో 6 మిషన్లు! 60 నిమిషాల్లో గుండెపోటు వైద్యం, గుంటూరులో mRNA ట్రయల్స్",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126231573",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Eenadu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1wOl00yzoECnsYChj-qeoUU4uLE8iFr4e (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127615921489140",
-      "instagramId": "18240270088325897",
-      "instagramCommentId": "18136344187697816",
-      "facebookCommentId": "122127615921489140_1565120345440627",
-      "at": 1797792408702
     }
   ],
   "failed": [],

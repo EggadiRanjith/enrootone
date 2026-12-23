@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 116,
+  "lastSheetRow": 118,
   "seen": {
-    "s_71d8f535": 1797792437697,
     "s_fc59f5d5": 1797797928617,
     "s_2ed0fef6": 1797799629684,
     "s_723a8fe0": 1797806793759,
@@ -75,9 +74,35 @@
     "s_6185d0d": 1798037260073,
     "s_85360d6b": 1798044468166,
     "s_114a12bf": 1798044992218,
-    "s_6bb357d5": 1798051645145
+    "s_6bb357d5": 1798051645145,
+    "s_a6103819": 1798052615532
   },
   "published": [
+    {
+      "id": "s_a6103819",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "India",
+      "beat": "Finance, Tax & Economy",
+      "audience": "Investors, Taxpayers & Savers",
+      "title": "Bank of India Launches 700-Day Samriddhi FD With Rates Going Up to 7.8%",
+      "link": "https://www.business-standard.com/finance/personal-finance/bank-of-india-fd-rates-revised-new-700-day-samriddhi-fd-offers-up-to-7-8-126122300493_1.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Business Standard",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1VEMu3-9Zq0M11fzwC1d-KtMn1-P8Y7la (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144201385455582",
+      "instagramId": "17983406121158688",
+      "instagramCommentId": "18154661023701562",
+      "facebookCommentId": "122144201385455582_1179305574466116",
+      "at": 1798052615532
+    },
     {
       "id": "s_6bb357d5",
       "channelId": "india",
@@ -937,28 +962,6 @@
       "instagramCommentId": "18151921072571535",
       "facebookCommentId": "122143160139455582_1660402695886794",
       "at": 1797797928617
-    },
-    {
-      "id": "s_71d8f535",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "India U-19 Women Win Asia Cup by 65 Runs, Refuse Trophy From Mohsin Naqvi",
-      "link": "https://sports.ndtv.com/cricket/indian-womens-u-19-cricket-team-refuses-to-accept-asia-cup-trophy-from-mohsin-naqvi-12490766",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 2,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: NDTV Sports",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1JJMTGwWoxgvJ2-51JHn5EitbBf6vnYVf (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143149663455582",
-      "instagramId": "17973445386194453",
-      "facebookCommentId": "122143149663455582_2267080464156251",
-      "instagramCommentId": "18474960490187439",
-      "at": 1797792437697
     }
   ],
   "failed": [],

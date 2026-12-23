@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 112,
+  "lastSheetRow": 113,
   "seen": {
     "s_71d8f535": 1797792437697,
     "s_fc59f5d5": 1797797928617,
@@ -73,9 +73,32 @@
     "s_25309f83": 1798022821862,
     "s_a3bf6f1f": 1798030047677,
     "s_6185d0d": 1798037260073,
-    "s_85360d6b": 1798044468166
+    "s_85360d6b": 1798044468166,
+    "s_114a12bf": 1798044992218
   },
   "published": [
+    {
+      "id": "s_114a12bf",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "Rajya Sabha Passes Anti-Doping Bill: Up to 10 Years Jail for Drug Suppliers",
+      "link": "https://www.siasat.com/rajya-sabha-passes-bill-amending-national-anti-doping-act-3606941/",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Siasat Daily (PTI)",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1HL8xjvi_3OO4hclySpyQsmETbTs7tEyG (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144187651455582",
+      "instagramId": "17939505864147729",
+      "instagramCommentId": "18084674144733264",
+      "facebookCommentId": "122144187651455582_1160403649962267",
+      "at": 1798044992218
+    },
     {
       "id": "s_85360d6b",
       "channelId": "india",

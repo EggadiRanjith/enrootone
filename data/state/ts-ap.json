@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 218,
+  "lastSheetRow": 219,
   "seen": {
     "s_cb42f883": 1797792408702,
     "s_56632246": 1797797902923,
@@ -52,9 +52,32 @@
     "s_f83650e9": 1798022796944,
     "s_f559abd0": 1798030008186,
     "s_1d2a6dde": 1798037237405,
-    "s_a5f90537": 1798044444208
+    "s_a5f90537": 1798044444208,
+    "s_6727ab23": 1798044967695
   },
   "published": [
+    {
+      "id": "s_6727ab23",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "title": "ఉత్తరాంధ్రకు బంపర్ గిఫ్ట్! విజయనగరంలో రూ.5,194 కోట్ల స్టీల్ ప్లాంట్, 7 వేల ఉద్యోగాలు",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/cm-chandrababu-visited-lakkavarapukota-in-vizianagaram-district/1701/126233952",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/18E9XsjPm-ONoEkf0-Lpiz0iDHRBl4oT- (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128215417489140",
+      "instagramId": "17884533606554886",
+      "instagramCommentId": "17943339318407821",
+      "facebookCommentId": "122128215417489140_1872819623919157",
+      "at": 1798044967695
+    },
     {
       "id": "s_a5f90537",
       "channelId": "ts-ap",

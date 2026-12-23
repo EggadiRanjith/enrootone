@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 224,
+  "lastSheetRow": 226,
   "seen": {
     "s_d49b3ce8": 1797814059498,
     "s_90699c98": 1797864523736,
@@ -19,9 +19,41 @@
     "s_e50725be": 1797968463670,
     "s_5026e3f5": 1798046788858,
     "s_e4662284": 1798051878379,
-    "s_9501a8d9": 1798052785861
+    "s_9501a8d9": 1798052785861,
+    "s_5e5759d8": 1798066077335
   },
   "published": [
+    {
+      "id": "s_5e5759d8",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "geo": "Hyderabad, Telangana",
+      "beat": "Tech, Space & Innovation",
+      "audience": "Tech Professionals & Students",
+      "title": "ఇంట్లో అదుపు తప్పిన 'హౌస్‌కీపర్' రోబో! వస్తువులను తన్నుతూ హంగామా చేసిన వైరల్ వీడియో",
+      "link": "sheet://row-226",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (1131 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1798050478/enrootone/"
+      ],
+      "youtubeId": "xNM-qy9SR5Y",
+      "youtubeUrl": "https://youtube.com/shorts/xNM-qy9SR5Y",
+      "facebookId": "122128272213489140",
+      "facebookVideoId": "1726749779172869",
+      "facebookPostId": "122128272213489140",
+      "facebookPermalink": "/reel/1726749779172869/",
+      "facebookVideoStatus": "ready",
+      "instagramId": "18036824333879974",
+      "instagramCommentId": "18091172240709476",
+      "facebookCommentId": "1726749779172869_1693170905645027",
+      "at": 1798066077335
+    },
     {
       "id": "s_9501a8d9",
       "channelId": "ts-ap",

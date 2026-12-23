@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 119,
+  "lastSheetRow": 121,
   "seen": {
     "s_518259df": 1797864645286,
     "s_1a456458": 1797870303359,
@@ -15,9 +15,39 @@
     "s_9f3a2cee": 1797943704116,
     "s_6a490f4a": 1798045250207,
     "s_50983fdb": 1798052047074,
-    "s_49d277fb": 1798053031167
+    "s_49d277fb": 1798053031167,
+    "s_f44b9dfb": 1798066175279
   },
   "published": [
+    {
+      "id": "s_f44b9dfb",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "New Delhi, Delhi",
+      "beat": "Public Policy & Current Affairs",
+      "audience": "General News Audience",
+      "title": "Rahul Gandhi Says Fearful Members Free to Leave Congress for BJP or RSS",
+      "link": "sheet://row-121",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (2237 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1798048600/enrootone/"
+      ],
+      "facebookId": "122144224167455582",
+      "facebookVideoId": "1806950783733770",
+      "facebookPostId": "122144224167455582",
+      "facebookPermalink": "/reel/1806950783733770/",
+      "facebookVideoStatus": "ready",
+      "instagramId": "18668313415008582",
+      "instagramCommentId": "18118341626624367",
+      "facebookCommentId": "1806950783733770_1160001996844330",
+      "at": 1798066175279
+    },
     {
       "id": "s_49d277fb",
       "channelId": "india",

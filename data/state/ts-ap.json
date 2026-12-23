@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 216,
+  "lastSheetRow": 218,
   "seen": {
-    "s_71a2505": 1797778017861,
-    "s_a3b8b469": 1797785206642,
     "s_cb42f883": 1797792408702,
     "s_56632246": 1797797902923,
     "s_6000bd11": 1797799604416,
@@ -53,9 +51,32 @@
     "s_c959223e": 1798012479607,
     "s_f83650e9": 1798022796944,
     "s_f559abd0": 1798030008186,
-    "s_1d2a6dde": 1798037237405
+    "s_1d2a6dde": 1798037237405,
+    "s_a5f90537": 1798044444208
   },
   "published": [
+    {
+      "id": "s_a5f90537",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "ఆస్తి పన్ను బకాయిదారులకు బంపర్ ఆఫర్! 90% వడ్డీ మాఫీతో ఓటీఎస్ పథకం, మార్చి 31 వరకు గడువు!",
+      "link": "https://www.sakshi.com/telugu-news/telangana/telangana-announces-90pc-interest-waiver-property-tax-arrears-under-ots",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Sakshi",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1oB3aLoteeDr2YEB_Y0DMLNyLIzID6pb- (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128213821489140",
+      "instagramId": "18257111239310150",
+      "instagramCommentId": "18133271050892146",
+      "facebookCommentId": "122128213821489140_1738265437933680",
+      "at": 1798044444208
+    },
     {
       "id": "s_1d2a6dde",
       "channelId": "ts-ap",
@@ -815,50 +836,6 @@
       "instagramCommentId": "18136344187697816",
       "facebookCommentId": "122127615921489140_1565120345440627",
       "at": 1797792408702
-    },
-    {
-      "id": "s_a3b8b469",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్ వాహనదారులకు అలర్ట్! డిసెంబర్ 21, 22న నగరంలో ట్రాఫిక్ ఆంక్షలు, ఈ రూట్లు చూడండి",
-      "link": "https://tv9telugu.com/telangana/hyderabad/presidents-visit-to-hyderabad-traffic-restrictions-in-place-for-two-days-1984486.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1ylJrIf3o9bEHp9-9QUuSLwJMjhc3Y1GX (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127600987489140",
-      "instagramId": "18088864700378011",
-      "instagramCommentId": "18093361553294855",
-      "facebookCommentId": "122127600987489140_3117862571891818",
-      "at": 1797785206642
-    },
-    {
-      "id": "s_71a2505",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలుగు రాష్ట్రాల్లో బొగ్గు కొరత! 68 థర్మల్ ప్లాంట్లలో నిల్వలు డౌన్, 50 రేకులు కావాలి",
-      "link": "https://tv9telugu.com/telangana/power-crisis-looms-severe-coal-rake-shortage-hits-telangana-and-ap-thermal-plants-1984331.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/18cRo9WpqYx2WVuPmEDjXEnkbySddR1P4 (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127583101489140",
-      "instagramId": "18150585529597418",
-      "instagramCommentId": "18706026397025850",
-      "facebookCommentId": "122127583101489140_2346401632877927",
-      "at": 1797778017861
     }
   ],
   "failed": [],

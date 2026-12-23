@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 209,
+  "lastSheetRow": 210,
   "seen": {
-    "s_871730d1": 1797727630741,
-    "s_42ddbf2f": 1797729976526,
     "s_51cecc42": 1797741998815,
     "s_f696d9ee": 1797749221743,
     "s_1f82b617": 1797756313262,
@@ -53,9 +51,32 @@
     "s_e50725be": 1797972391521,
     "s_b2b8f6e": 1797972393128,
     "s_c653266": 1797979605176,
-    "s_2cfc5b05": 1797986806434
+    "s_2cfc5b05": 1797986806434,
+    "s_53f3f41b": 1797994024870
   },
   "published": [
+    {
+      "id": "s_53f3f41b",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "title": "హైదరాబాద్–వరంగల్ కారిడార్ రద్దు! జహీరాబాద్‌లో రూ.2,360 కోట్లతో మెగా పారిశ్రామిక హబ్",
+      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126233797",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/17ck-G4y2gFFSP0IBy1pTWRHgWbRZGltx (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128096611489140",
+      "instagramId": "18112237658327198",
+      "instagramCommentId": "17922179676261027",
+      "facebookCommentId": "122128096611489140_1715400886854148",
+      "at": 1797994024870
+    },
     {
       "id": "s_2cfc5b05",
       "channelId": "ts-ap",
@@ -817,50 +838,6 @@
       "instagramCommentId": "18103569530420245",
       "facebookCommentId": "122127498297489140_2224589534821597",
       "at": 1797741998815
-    },
-    {
-      "id": "s_42ddbf2f",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణ పల్లెలకు హైస్పీడ్ ఇంటర్నెట్! రూ.3,189 కోట్లతో 12,769 గ్రామ పంచాయతీల అనుసంధానం",
-      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126231694",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Eenadu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1vM2tHKsCuC9whMR0x0oCg1JymTVOgIto (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127481821489140",
-      "instagramId": "17977232580187791",
-      "instagramCommentId": "18511351345102295",
-      "facebookCommentId": "122127481821489140_2635701856942222",
-      "at": 1797729976526
-    },
-    {
-      "id": "s_871730d1",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీలో భూ యజమానులకు గుడ్ న్యూస్! ఈ నెల నుంచే ఆటో మ్యుటేషన్, ఇంటికే పోస్టులో అడంగల్",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126231715",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Eenadu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1StjWQPZhwfYVJ7V8vtuKuD9V7rkTujfQ (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127478815489140",
-      "instagramId": "18141809479639650",
-      "facebookCommentId": "122127478815489140_1738951947599919",
-      "instagramCommentId": "17904087960398967",
-      "at": 1797727630741
     }
   ],
   "failed": [],

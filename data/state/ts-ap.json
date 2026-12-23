@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 223,
+  "lastSheetRow": 225,
   "seen": {
-    "s_6000bd11": 1797799604416,
     "s_316c4333": 1797810638923,
     "s_593dc7df": 1797814011220,
     "s_15aa20be": 1797821189456,
@@ -54,9 +53,35 @@
     "s_6727ab23": 1798044967695,
     "s_140a7cc5": 1798051613773,
     "s_763513d8": 1798052583020,
-    "s_4db8e0ea": 1798058809318
+    "s_4db8e0ea": 1798058809318,
+    "s_4856cf2f": 1798066005401
   },
   "published": [
+    {
+      "id": "s_4856cf2f",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "geo": "Hyderabad, Telangana",
+      "beat": "Agriculture & Farmers",
+      "audience": "Farmers & Rural Households",
+      "title": "తెలంగాణపై సూపర్ ఎల్‌నినో పంజా! 31 జిల్లాల్లో 365 మండలాల్లో కరువు, రూ.30 వేల కోట్ల వినతి",
+      "link": "https://tv9telugu.com/telangana/telangana-assembly-heats-up-over-drought-crisis-bhatti-vikramarka-and-harish-rao-clash-1986683.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/19lz6hHtI0h4st4duVXePWABBuHnK8Vt6 (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128271709489140",
+      "instagramId": "18659045473039923",
+      "instagramCommentId": "18158810120409455",
+      "facebookCommentId": "122128271709489140_1191834283702717",
+      "at": 1798066005401
+    },
     {
       "id": "s_4db8e0ea",
       "channelId": "ts-ap",
@@ -868,28 +893,6 @@
       "facebookCommentId": "122127653505489140_1188221053587982",
       "instagramCommentId": "17984086682918410",
       "at": 1797810638923
-    },
-    {
-      "id": "s_6000bd11",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "నాన్‌వెజ్ ప్రియులకు షాక్! రూ.290కి చేరిన చికెన్, రూ.96కి డజన్ గుడ్లు!",
-      "link": "https://tv9telugu.com/andhra-pradesh/chicken-prices-today-hyderabad-vijayawada-and-karimnagar-rates-on-december-20-1984078.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/12pJKjX7_0UXMIxDjmrwi7O2Lr6wGrWe3 (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127627711489140",
-      "instagramId": "18161420770525458",
-      "instagramCommentId": "18194897680417675",
-      "facebookCommentId": "122127627711489140_2623733518092950",
-      "at": 1797799604416
     }
   ],
   "failed": [],

@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 118,
+  "lastSheetRow": 120,
   "seen": {
-    "s_2ed0fef6": 1797799629684,
-    "s_723a8fe0": 1797806793759,
     "s_bb8e9245": 1797810659818,
     "s_ea0b7a5d": 1797814033796,
     "s_bd97812a": 1797821213212,
@@ -75,9 +73,35 @@
     "s_114a12bf": 1798044992218,
     "s_6bb357d5": 1798051645145,
     "s_a6103819": 1798052615532,
-    "s_919a68af": 1798058840723
+    "s_919a68af": 1798058840723,
+    "s_be752e89": 1798066028604
   },
   "published": [
+    {
+      "id": "s_be752e89",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "New Delhi, Delhi",
+      "beat": "Transit, Rail & Commute",
+      "audience": "Daily Commuters & Travelers",
+      "title": "Gaganyaan Crewed Mission Set for 2028; First Uncrewed Launch in Q1 2027",
+      "link": "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2353829&reg=48&lang=1",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Press Information Bureau (PIB)",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1wN2CTcRMQwQqTK5Q6xLV2s6lP2TA3gPL (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144223927455582",
+      "instagramId": "18115891142181752",
+      "instagramCommentId": "18120540587120277",
+      "facebookCommentId": "122144223927455582_4632349930310013",
+      "at": 1798066028604
+    },
     {
       "id": "s_919a68af",
       "channelId": "india",
@@ -921,50 +945,6 @@
       "facebookId": "1298533613339134_122143184691455582",
       "instagramId": "18131321066475528",
       "at": 1797810659818
-    },
-    {
-      "id": "s_723a8fe0",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "RBI to Inject ₹1 Lakh Crore Into Banks on Dec 21 Amid ₹3.06L Cr Deficit",
-      "link": "https://www.livemint.com/money/rbi-vrr-auction-rbi-to-inject-1-lakh-crore-into-banking-system-on-december-21-to-ease-cash-shortage-11797778196676.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/16K5dNwMb-LZJbvWB5ccpSEfRbMSsAyKs (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143174611455582",
-      "instagramId": "18141872638570690",
-      "instagramCommentId": "18141342961660279",
-      "facebookCommentId": "122143174611455582_2998818800505151",
-      "at": 1797806793759
-    },
-    {
-      "id": "s_2ed0fef6",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Sensex Tanks 1,500 Points in Two Days as Nifty Slips Near 25,500; 5 Reasons Behind Fall",
-      "link": "https://www.livemint.com/market/stock-market-news/stock-market-crash-nifty-near-25-500-sensex-tanks-1500-points-in-two-days-why-is-market-down-today-5-reasons-11797479626537.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1gneEJbrPBVaiTE5jVCOPGdqc1VmstzOt (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143163193455582",
-      "instagramId": "17954241570379387",
-      "instagramCommentId": "18000963522065738",
-      "facebookCommentId": "122143163193455582_1808629933577881",
-      "at": 1797799629684
     }
   ],
   "failed": [],

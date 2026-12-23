@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 114,
+  "lastSheetRow": 117,
   "seen": {
     "s_518259df": 1797864645286,
     "s_1a456458": 1797870303359,
@@ -13,9 +13,34 @@
     "s_4dcfa965": 1797923460421,
     "s_74aff39c": 1797940889766,
     "s_9f3a2cee": 1797943704116,
-    "s_6a490f4a": 1798045250207
+    "s_6a490f4a": 1798045250207,
+    "s_50983fdb": 1798052047074
   },
   "published": [
+    {
+      "id": "s_50983fdb",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "title": "MEA Confirms 63 Indians Recruited Into Russian Army Have Died; 122 Still There",
+      "link": "sheet://row-117",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (4002 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1798048574/enrootone/"
+      ],
+      "facebookId": "122144200665455582",
+      "facebookVideoId": "1964152967901871",
+      "facebookPostId": "122144200665455582",
+      "facebookPermalink": "/reel/1964152967901871/",
+      "facebookVideoStatus": "ready",
+      "instagramId": "18472824451191398",
+      "at": 1798052047074
+    },
     {
       "id": "s_6a490f4a",
       "channelId": "india",

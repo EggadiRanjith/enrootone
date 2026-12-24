@@ -1,21 +1,6 @@
 {
-  "lastSheetRow": 133,
+  "lastSheetRow": 134,
   "seen": {
-    "s_5a6d6d9": 1797864428221,
-    "s_3ad3851": 1797869560071,
-    "s_b0da78f4": 1797871594102,
-    "s_d8250151": 1797871596054,
-    "s_dcc2c5bd": 1797871598173,
-    "s_763a1415": 1797871601176,
-    "s_4a96ee6a": 1797871602912,
-    "s_c6d5a9ef": 1797871604538,
-    "s_35bb629f": 1797871606417,
-    "s_9ce18932": 1797871607774,
-    "s_7c65cf9": 1797871609411,
-    "s_507a70e9": 1797871611104,
-    "s_d91f4274": 1797871612546,
-    "s_7e26eb05": 1797871613840,
-    "s_390ce410": 1797871615288,
     "s_518259df": 1797871617093,
     "s_1a456458": 1797871618805,
     "s_9cef0c68": 1797871620986,
@@ -87,9 +72,35 @@
     "s_1abfe442": 1798109220471,
     "s_c1234c8f": 1798109222552,
     "s_cb31c35a": 1798116436670,
-    "s_b749fd69": 1798123630148
+    "s_b749fd69": 1798123630148,
+    "s_4d3434ac": 1798130838432
   },
   "published": [
+    {
+      "id": "s_4d3434ac",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "Hyderabad, Telangana",
+      "beat": "Finance, Tax & Economy",
+      "audience": "Investors, Taxpayers & Savers",
+      "title": "Cabinet Clears ₹10,287 Cr Hyderabad–Vijayawada 6-Lane NH-65: 4.5 Hours Down to 3",
+      "link": "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2354581&reg=1&lang=1",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Press Information Bureau (PIB)",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1jGPTPsBpVFoxcO25Htc-m3xLRS3IOPrb (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144467695455582",
+      "instagramId": "17928804177524032",
+      "instagramCommentId": "17904624189615338",
+      "facebookCommentId": "122144467695455582_1205648421990219",
+      "at": 1798130838432
+    },
     {
       "id": "s_b749fd69",
       "channelId": "india",
@@ -897,50 +908,6 @@
       "facebookId": "1298533613339134_122143645761455582",
       "instagramId": "18143457151652029",
       "at": 1797878881531
-    },
-    {
-      "id": "s_3ad3851",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Jio Drops ₹198 Unlimited 5G Plan; Minimum Recharge Now Jumps to ₹349",
-      "link": "https://www.livemint.com/industry/telecom/jio-discontinues-198-prepaid-plan-with-unlimited-5g-subscribers-now-need-349-recharge-11797843006048.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1ZA4iqTLRxgAOY7x53_U664aaPg4Ocd3D (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143627113455582",
-      "instagramId": "18352087204253293",
-      "instagramCommentId": "18182987392456579",
-      "facebookCommentId": "122143627113455582_1797558777984655",
-      "at": 1797869560071
-    },
-    {
-      "id": "s_5a6d6d9",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Pilots' Body Urges DGCA to Keep SpiceJet Grounded Till Dues Are Paid",
-      "link": "https://m.economictimes.com/industry/transportation/airlines-/-aviation/spicejet-crisis-pilots-body-asks-dgca-to-block-flight-restart-until-staffs-salary-dues-are-cleared/articleshow/136918214.cms",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Economic Times",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1h7hDq2TfzD0PAkSFvtOn1D7EnQrCZOsl (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143608903455582",
-      "instagramId": "18111381737147210",
-      "instagramCommentId": "17922693864512351",
-      "facebookCommentId": "122143608903455582_988249160829083",
-      "at": 1797864428221
     }
   ],
   "failed": [],

@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 245,
+  "lastSheetRow": 246,
   "seen": {
-    "s_365efed7": 1797864404951,
-    "s_58bba698": 1797869531575,
     "s_90699c98": 1797871585197,
     "s_229666ba": 1797871587951,
     "s_98aceb4d": 1797878856120,
@@ -78,9 +76,35 @@
     "s_938b6414": 1798102008174,
     "s_817dc94f": 1798109212261,
     "s_ca5e4877": 1798116411977,
-    "s_eca30035": 1798123605722
+    "s_eca30035": 1798123605722,
+    "s_9a2bd7a9": 1798130812992
   },
   "published": [
+    {
+      "id": "s_9a2bd7a9",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "geo": "Hyderabad, Telangana",
+      "beat": "Agriculture & Farmers",
+      "audience": "Farmers & Rural Households",
+      "title": "సంక్రాంతికి గుడ్ న్యూస్! అదనపు ఛార్జీ లేకుండా ఏపీఎస్ఆర్టీసీ 7,554 ప్రత్యేక బస్సులు",
+      "link": "https://tv9telugu.com/andhra-pradesh/sankranti-2027-apsrtc-to-run-7554-special-buses-at-regular-fares-1987162.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1IBlTxFLE-Ps1BQcF03w3SXIOVbYTmfzp (1152x864)"
+      ],
+      "facebookId": "1340993485760400_122128420089489140",
+      "instagramId": "17924654478467526",
+      "instagramCommentId": "18126490151295141",
+      "facebookCommentId": "122128420089489140_1966070324768168",
+      "at": 1798130812992
+    },
     {
       "id": "s_eca30035",
       "channelId": "ts-ap",
@@ -923,50 +947,6 @@
       "instagramCommentId": "18131694019862695",
       "facebookCommentId": "122127819009489140_1541279039069108",
       "at": 1797878856120
-    },
-    {
-      "id": "s_58bba698",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "అమరావతి రైతులకు గుడ్ న్యూస్! TDR బాండ్ల కోసం ప్రత్యేక పోర్టల్, జనవరి 15 వరకు గడువు",
-      "link": "https://telugu.abplive.com/andhra-pradesh/amravati/apcrda-launches-dedicated-portal-for-amaravati-tdr-bonds-objections-open-till-january-15-266211",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: ABP Desam",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1LRs702hit7xZFmm0_S44xyj49kOgTqpU (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127790143489140",
-      "instagramId": "18430885198154615",
-      "instagramCommentId": "18137401240793641",
-      "facebookCommentId": "122127790143489140_1840332810567202",
-      "at": 1797869531575
-    },
-    {
-      "id": "s_365efed7",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "బీబీనగర్ ఎయిమ్స్ రోగులకు బిగ్ రిలీఫ్! ఇక గేటు వద్దకే ఓలా, ఉబర్ క్యాబ్స్, ర్యాపిడో బైక్స్",
-      "link": "https://tv9telugu.com/telangana/big-relief-for-patients-app-based-cabs-bikes-now-available-right-at-aiims-bibinagar-1985050.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1FQHoK3_ptHPCoGE6i_eX2x0U2XSf5ycX (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127774957489140",
-      "instagramId": "18192437809421470",
-      "instagramCommentId": "18133770106853436",
-      "facebookCommentId": "122127774957489140_1704398258046471",
-      "at": 1797864404951
     }
   ],
   "failed": [],

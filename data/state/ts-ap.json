@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 244,
+  "lastSheetRow": 245,
   "seen": {
-    "s_8b9bb8f": 1797857198004,
     "s_365efed7": 1797864404951,
     "s_58bba698": 1797869531575,
     "s_90699c98": 1797871585197,
@@ -78,9 +77,35 @@
     "s_f258f64c": 1798102006867,
     "s_938b6414": 1798102008174,
     "s_817dc94f": 1798109212261,
-    "s_ca5e4877": 1798116411977
+    "s_ca5e4877": 1798116411977,
+    "s_eca30035": 1798123605722
   },
   "published": [
+    {
+      "id": "s_eca30035",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "geo": "Hyderabad, Telangana",
+      "beat": "Finance, Tax & Economy",
+      "audience": "Investors, Taxpayers & Savers",
+      "title": "ఇక 3 గంటల్లోనే హైదరాబాద్‌–విజయవాడ! రూ.10,287 కోట్లతో NH-65 ఆరు లేన్లకు కేంద్రం ఓకే",
+      "link": "https://tv9telugu.com/telangana/hyderabad-vijayawada-highway-expansion-centre-approves-rs-10287-crore-six-lane-nh-65-project-says-minister-kishan-reddy-1987098.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/17I-psooUVbnD6uuJwdHf4O_FKYfSdpNy (1152x864)"
+      ],
+      "facebookId": "1340993485760400_122128403841489140",
+      "instagramId": "18384596065211512",
+      "instagramCommentId": "18397155712226207",
+      "facebookCommentId": "122128403841489140_1189948373450102",
+      "at": 1798123605722
+    },
     {
       "id": "s_ca5e4877",
       "channelId": "ts-ap",
@@ -942,26 +967,6 @@
       "instagramCommentId": "18133770106853436",
       "facebookCommentId": "122127774957489140_1704398258046471",
       "at": 1797864404951
-    },
-    {
-      "id": "s_8b9bb8f",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్ యువతకు పోలీసుల అలర్ట్! న్యూఇయర్ 'స్ట్రేంజర్స్ పార్టీ'లతో జాగ్రత్త!",
-      "link": "https://tv9telugu.com/telangana/hyderabad-new-year-party-scams-police-warn-youth-against-strangers-parties-1984993.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/12Dmrg1bmAkTPdwFwfdHmltc1CGW6TOfB (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127752595489140",
-      "instagramId": "18139510273689662",
-      "at": 1797857198004
     }
   ],
   "failed": [],

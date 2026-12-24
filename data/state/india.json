@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 132,
+  "lastSheetRow": 133,
   "seen": {
-    "s_a350789a": 1797857223107,
     "s_5a6d6d9": 1797864428221,
     "s_3ad3851": 1797869560071,
     "s_b0da78f4": 1797871594102,
@@ -87,9 +86,35 @@
     "s_449c560e": 1798109218846,
     "s_1abfe442": 1798109220471,
     "s_c1234c8f": 1798109222552,
-    "s_cb31c35a": 1798116436670
+    "s_cb31c35a": 1798116436670,
+    "s_b749fd69": 1798123630148
   },
   "published": [
+    {
+      "id": "s_b749fd69",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "Mumbai, Maharashtra",
+      "beat": "Finance, Tax & Economy",
+      "audience": "Investors, Taxpayers & Savers",
+      "title": "India's First Telecom Manufacturing Zone Breaks Ground in Gwalior: ₹5,000 Cr Push",
+      "link": "https://www.hindustantimes.com/business/indias-first-telecom-manufacturing-zone-set-for-groundbreaking-in-gwalior-101798103710154.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Hindustan Times",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1AUrYz1vf5tsv_KzD8R55fWMobrfIg_cZ (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144421699455582",
+      "instagramId": "18132250213985491",
+      "instagramCommentId": "18442014895151212",
+      "facebookCommentId": "122144421699455582_3723265344488856",
+      "at": 1798123630148
+    },
     {
       "id": "s_cb31c35a",
       "channelId": "india",
@@ -916,28 +941,6 @@
       "instagramCommentId": "17922693864512351",
       "facebookCommentId": "122143608903455582_988249160829083",
       "at": 1797864428221
-    },
-    {
-      "id": "s_a350789a",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "RBI Grade A Jobs: Apply by Dec 24 for 40 Posts Paying ₹1.33L/Month",
-      "link": "https://www.rbi.org.in/scripts/Bs_viewcontent.aspx?Id=5241",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Reserve Bank of India (RBI)",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/11kVkCqFgQpY36cEAbhWVXNCxFPTNo_xL (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143588791455582",
-      "instagramId": "18132077257903801",
-      "instagramCommentId": "18086476454726875",
-      "facebookCommentId": "122143588791455582_1867472751060513",
-      "at": 1797857223107
     }
   ],
   "failed": [],

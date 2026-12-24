@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 127,
+  "lastSheetRow": 130,
   "seen": {
     "s_518259df": 1797864645286,
     "s_1a456458": 1797870303359,
@@ -23,9 +23,95 @@
     "s_6e1cd661": 1798094974799,
     "s_fd818ba4": 1798095989191,
     "s_c5dd013e": 1798096067208,
-    "s_1c40ad2": 1798096317228
+    "s_1c40ad2": 1798096317228,
+    "s_449c560e": 1798101539666,
+    "s_1abfe442": 1798101771964,
+    "s_c1234c8f": 1798102017713
   },
   "published": [
+    {
+      "id": "s_c1234c8f",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "New Delhi, Delhi",
+      "beat": "Breaking & Civic Safety",
+      "audience": "Local Residents & Commuters",
+      "title": "Woman Dies After Jumping From Gurugram High-Rise Fire; 3 Children Rescued",
+      "link": "sheet://row-128",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (4143 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1798097761/enrootone/"
+      ],
+      "facebookId": "122144295201455582",
+      "facebookVideoId": "1530897495606389",
+      "facebookPostId": "122144295201455582",
+      "facebookPermalink": "/reel/1530897495606389/",
+      "facebookVideoStatus": "ready",
+      "instagramId": "18101492504445044",
+      "at": 1798102017713
+    },
+    {
+      "id": "s_1abfe442",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "New Delhi, Delhi",
+      "beat": "Public Policy & Current Affairs",
+      "audience": "General News Audience",
+      "title": "Rahul Gandhi Says Those Who 'Sold Out, Bowed Down or Fled in Fear' Are Traitors",
+      "link": "sheet://row-130",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (16178 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1798099667/enrootone/"
+      ],
+      "facebookId": "122144294787455582",
+      "facebookVideoId": "1216901644069180",
+      "facebookPostId": "122144294787455582",
+      "facebookPermalink": "/reel/1216901644069180/",
+      "facebookVideoStatus": "ready",
+      "instagramId": "18122252084043063",
+      "instagramCommentId": "18075925895787165",
+      "facebookCommentId": "1216901644069180_40813205781659977",
+      "at": 1798101771964
+    },
+    {
+      "id": "s_449c560e",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "Jaipur, Rajasthan",
+      "beat": "Public Policy & Current Affairs",
+      "audience": "General News Audience",
+      "title": "Tension at Barmer Collectorate Over Anti-Encroachment Drive; Police Use Force",
+      "link": "sheet://row-129",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (12757 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1798098126/enrootone/"
+      ],
+      "facebookId": "122144294001455582",
+      "facebookVideoId": "2422360258540607",
+      "facebookPostId": "122144294001455582",
+      "facebookPermalink": "/reel/2422360258540607/",
+      "facebookVideoStatus": "ready",
+      "instagramId": "18123005206790437",
+      "at": 1798101539666
+    },
     {
       "id": "s_1c40ad2",
       "channelId": "india",

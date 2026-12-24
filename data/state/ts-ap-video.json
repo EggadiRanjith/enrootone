@@ -39,9 +39,131 @@
     "s_43a227d3": 1798098861138,
     "s_ed367915": 1798098993522,
     "s_facbd994": 1798099124505,
-    "s_dc194971": 1798099285711
+    "s_dc194971": 1798099285711,
+    "s_f258f64c": 1798100854618,
+    "s_938b6414": 1798100953009,
+    "s_f65a707b": 1798101152499,
+    "s_7a9aed1e": 1798101305217
   },
   "published": [
+    {
+      "id": "s_7a9aed1e",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "geo": "Hyderabad, Telangana",
+      "beat": "Jobs, Exams & Careers",
+      "audience": "Students & Job Seekers",
+      "title": "సింగరేణి ఆవిర్భావ దినోత్సవం: బొగ్గు గని కార్మికులకు కల్వకుంట్ల కవిత ప్రత్యేక శుభాకాంక్షలు",
+      "link": "sheet://row-240",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (5774 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1798097923/enrootone/"
+      ],
+      "youtubeError": "YouTube resumable init failed: The user has exceeded the number of videos they may upload.",
+      "facebookId": "122128347117489140",
+      "facebookVideoId": "1492730262430559",
+      "facebookPostId": "122128347117489140",
+      "facebookPermalink": "/reel/1492730262430559/",
+      "facebookVideoStatus": "ready",
+      "instagramId": "18150026038699218",
+      "instagramCommentId": "18148686721721215",
+      "facebookCommentId": "1492730262430559_2200382894204283",
+      "at": 1798101305217
+    },
+    {
+      "id": "s_f65a707b",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "geo": "Hyderabad, Telangana",
+      "beat": "Public Policy & Current Affairs",
+      "audience": "General News Audience",
+      "title": "బైబిల్, భగవద్గీత చదివా.. ఇప్పుడు ఖురాన్ అధ్యయనం చేస్తున్నా: కల్వకుంట్ల కవిత వ్యాఖ్యలు",
+      "link": "sheet://row-239",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (15119 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1798097595/enrootone/"
+      ],
+      "youtubeError": "YouTube resumable init failed: The user has exceeded the number of videos they may upload.",
+      "facebookId": "122128346619489140",
+      "facebookVideoId": "1031830053317014",
+      "facebookPostId": "122128346619489140",
+      "facebookPermalink": "/reel/1031830053317014/",
+      "facebookVideoStatus": "ready",
+      "instagramId": "18133363810957348",
+      "instagramCommentId": "18166716403504565",
+      "facebookCommentId": "1031830053317014_1306888228321132",
+      "at": 1798101152499
+    },
+    {
+      "id": "s_938b6414",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "geo": "Hyderabad, Telangana",
+      "beat": "Public Policy & Current Affairs",
+      "audience": "General News Audience",
+      "title": "కేసీఆర్‌పై ప్రముఖ జానపద గాయకుడు దిలీప్ దేవ్‌గన్ కొత్త పాట! రికార్డింగ్ వీడియో వైరల్",
+      "link": "sheet://row-242",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (2644 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1798099640/enrootone/"
+      ],
+      "youtubeError": "YouTube resumable init failed: The user has exceeded the number of videos they may upload.",
+      "facebookId": "122128345839489140",
+      "facebookVideoId": "1802604471435635",
+      "facebookPostId": "122128345839489140",
+      "facebookPermalink": "/reel/1802604471435635/",
+      "facebookVideoStatus": "ready",
+      "instagramId": "18126236849070142",
+      "instagramCommentId": "18124282750999657",
+      "facebookCommentId": "1802604471435635_1845880396697765",
+      "at": 1798100953009
+    },
+    {
+      "id": "s_f258f64c",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "geo": "Jaipur, Rajasthan",
+      "beat": "Public Policy & Current Affairs",
+      "audience": "General News Audience",
+      "title": "బార్మర్ కలెక్టరేట్ వద్ద ఉద్రిక్తత: భూఆక్రమణల తొలగింపుపై నిరసన, పోలీసుల లాఠీచార్జ్",
+      "link": "sheet://row-241",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (12757 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1798098127/enrootone/"
+      ],
+      "youtubeError": "YouTube resumable init failed: The user has exceeded the number of videos they may upload.",
+      "facebookId": "122128345311489140",
+      "facebookVideoId": "1203287632265382",
+      "facebookPostId": "122128345311489140",
+      "facebookPermalink": "/reel/1203287632265382/",
+      "facebookVideoStatus": "ready",
+      "instagramId": "17975631659961374",
+      "at": 1798100854618
+    },
     {
       "id": "s_dc194971",
       "channelId": "ts-ap",
@@ -1111,6 +1233,42 @@
     }
   ],
   "failed": [
+    {
+      "id": "s_7a9aed1e",
+      "title": "సింగరేణి ఆవిర్భావ దినోత్సవం: బొగ్గు గని కార్మికులకు కల్వకుంట్ల కవిత ప్రత్యేక శుభాకాంక్షలు",
+      "errors": [
+        "YouTube: YouTube resumable init failed: The user has exceeded the number of videos they may upload."
+      ],
+      "partialSuccess": true,
+      "at": 1798101305217
+    },
+    {
+      "id": "s_f65a707b",
+      "title": "బైబిల్, భగవద్గీత చదివా.. ఇప్పుడు ఖురాన్ అధ్యయనం చేస్తున్నా: కల్వకుంట్ల కవిత వ్యాఖ్యలు",
+      "errors": [
+        "YouTube: YouTube resumable init failed: The user has exceeded the number of videos they may upload."
+      ],
+      "partialSuccess": true,
+      "at": 1798101152499
+    },
+    {
+      "id": "s_938b6414",
+      "title": "కేసీఆర్‌పై ప్రముఖ జానపద గాయకుడు దిలీప్ దేవ్‌గన్ కొత్త పాట! రికార్డింగ్ వీడియో వైరల్",
+      "errors": [
+        "YouTube: YouTube resumable init failed: The user has exceeded the number of videos they may upload."
+      ],
+      "partialSuccess": true,
+      "at": 1798100953009
+    },
+    {
+      "id": "s_f258f64c",
+      "title": "బార్మర్ కలెక్టరేట్ వద్ద ఉద్రిక్తత: భూఆక్రమణల తొలగింపుపై నిరసన, పోలీసుల లాఠీచార్జ్",
+      "errors": [
+        "YouTube: YouTube resumable init failed: The user has exceeded the number of videos they may upload."
+      ],
+      "partialSuccess": true,
+      "at": 1798100854618
+    },
     {
       "id": "s_dc194971",
       "title": "కేటీఆర్ కుటుంబంపై వ్యాఖ్యలకు మాధవిలత కౌంటర్! ఆధారాలు లేకుండా ఆరోపణలు సరికాదంటూ మండిపాటు",

@@ -142,7 +142,7 @@
   }
 
   function normalizeData(raw = {}) {
-    const merged = { ...DEFAULT_DATA, ...(window.PRESSROOM_INPUT || {}), ...(window.ENROOTONE_INPUT || {}), ...raw };
+    const merged = { ...DEFAULT_DATA, ...(window.ENROOTONE_INPUT || {}), ...raw };
     const DESIGN = globalThis.ENROOTONE_DESIGN;
     const slidesRaw = Array.isArray(merged.slides) && merged.slides.length ? merged.slides : DEFAULT_DATA.slides;
     const headlineClean = clampText(merged.headline || DEFAULT_DATA.headline, LIMITS.headline);
@@ -1962,5 +1962,4 @@
     downloadCarouselZip,
     createCarouselController
   };
-  window.PRESSROOM_ENGINE = window.ENROOTONE_ENGINE;
 })();

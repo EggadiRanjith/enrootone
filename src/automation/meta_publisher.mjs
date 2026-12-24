@@ -387,14 +387,34 @@ export async function postInstagramFirstComment({ mediaId, accessToken, message 
   return { id: res.id };
 }
 
-export async function postFacebookFirstComment({ postId, videoId = '', fbPageId, accessToken, message }) {
+export async function postFacebookFirstComment({ postId, videoId = '', fbPageId = '', accessToken, message }) {
   const cleanMsg = String(message || '').trim();
-  const targetId = String(videoId || postId || '').trim();
-  if (!targetId || !cleanMsg) return null;
+  const cleanVideoId = String(videoId || '').trim();
+  const cleanPostId = String(postId || '').trim();
+  const cleanPageId = String(fbPageId || '').trim();
+  if ((!cleanVideoId && !cleanPostId) || !cleanMsg) return null;
+
+  const hasUnderscore = cleanPostId.includes('_');
+  const compoundPostId = (cleanPostId && cleanPageId && !cleanPostId.startsWith(`${cleanPageId}_`))
+    ? `${cleanPageId}_${cleanPostId}`
+    : cleanPostId;
+  const orderedPostIds = hasUnderscore
+    ? [cleanPostId, compoundPostId]
+    : [compoundPostId, cleanPostId];
+  const targetCandidates = [...new Set([cleanVideoId, ...orderedPostIds].filter(Boolean))];
   const pageToken = await resolvePageAccessToken(fbPageId, accessToken);
-  const res = await graphPost(`/${encodeURIComponent(targetId)}/comments`, {
-    message: cleanMsg,
-    access_token: pageToken
-  }, false, 0);
-  return { id: res.id };
+
+  let lastErr = null;
+  for (const targetId of targetCandidates) {
+    try {
+      const res = await graphPost(`/${encodeURIComponent(targetId)}/comments`, {
+        message: cleanMsg,
+        access_token: pageToken
+      }, false, 0);
+      return { id: res.id, targetId };
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr;
 }

@@ -6,34 +6,17 @@ import {
   enrichStoryFromArticlePage,
   loadChannelConfig,
   loadState,
+  normalizeChannelId,
   rankStoriesByImportance,
   resolveStoryMediaNode
-} from '../src/automation/collect.mjs';
-import { loadBrowserMatcherContext } from '../src/automation/ai_polish.mjs';
+} from '../src/automation/sheet_collector.mjs';
+import { loadEditorialContext } from '../src/automation/story_formatter.mjs';
 import { createBatchRenderer } from '../src/automation/render_carousel.mjs';
-import { runQualityGate } from '../src/automation/gatekeeper.mjs';
-import { resolveChannelCredentials } from './autopost.mjs';
+import { runQualityGate } from '../src/automation/quality_gate.mjs';
+import { loadLocalEnv, resolveChannelCredentials } from '../src/automation/env_loader.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
-
-async function loadLocalEnv(envPath) {
-  try {
-    const raw = await fs.readFile(envPath, 'utf8');
-    for (const line of raw.split(/\r?\n/)) {
-      const trimmed = line.trim();
-      if (!trimmed || trimmed.startsWith('#')) continue;
-      const eq = trimmed.indexOf('=');
-      if (eq <= 0) continue;
-      const key = trimmed.slice(0, eq).trim();
-      let val = trimmed.slice(eq + 1).trim();
-      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-        val = val.slice(1, -1);
-      }
-      if (!(key in process.env)) process.env[key] = val;
-    }
-  } catch (_) {}
-}
 
 function parseArgs(argv) {
   const opts = {
@@ -52,11 +35,11 @@ function parseArgs(argv) {
 async function main() {
   await loadLocalEnv(path.join(REPO_ROOT, '.env'));
   const opts = parseArgs(process.argv.slice(2));
-  const targetChannels = opts.channel === 'all' ? ['ts-ap'] : [opts.channel];
-  const { MATCHER, TEMPLATES } = await loadBrowserMatcherContext(REPO_ROOT);
+  const targetChannels = opts.channel === 'all' ? ['telugu', 'india'] : [normalizeChannelId(opts.channel)];
+  const { EDITORIAL, TEMPLATES } = await loadEditorialContext(REPO_ROOT);
 
   console.log('=== EnrootOne Automation & Template Diagnostic ===');
-  console.log(`Media/Sync: Sheet=${process.env.SHEET_WEBHOOK_URL ? 'WEBHOOK' : 'CSV'} | Cloudinary=${process.env.CLOUDINARY_CLOUD_NAME ? 'SET' : 'unset'} | Pexels=${process.env.PEXELS_API_KEY ? 'SET' : 'unset'}`);
+  console.log(`Media/Sync: Sheet=${process.env.SHEET_WEBHOOK_URL ? 'WEBHOOK' : 'CSV'} | Cloudinary=${process.env.CLOUDINARY_CLOUD_NAME ? 'SET' : 'unset'}`);
   console.log(`Templates loaded: ${TEMPLATES.length} (${TEMPLATES.map(t => t.id).join(', ')})`);
 
   const report = { generatedAt: new Date().toISOString(), channels: {} };
@@ -104,8 +87,8 @@ async function main() {
           const verifyVisualFn = renderer ? (url, vOpts) => renderer.inspectImageSuitability(url, vOpts) : null;
           const media = await resolveStoryMediaNode(story, { allowStockFallback: true, verifyVisualFn });
           const imgNote = media.imageUrl ? `VERIFIED (${media.sourceKind})` : 'backdrop/text-first';
-          const match = MATCHER.explainPresetMatch(story, TEMPLATES, Boolean(media.imageUrl));
-          const cardData = MATCHER.buildCardDataForStory(story, media, ch);
+          const match = EDITORIAL.explainPresetMatch(story, TEMPLATES, Boolean(media.imageUrl));
+          const cardData = EDITORIAL.buildCardDataForStory(story, media, ch);
           const slideLengths = cardData.slides.map(s => s.body.length);
           const gate = runQualityGate({
             story,

@@ -1,13 +1,5 @@
 (function () {
-  window.PRESSROOM_POSTURES = [
-    {
-      "id": "all",
-      "label": "Fixed Editorial Carousel",
-      "count": 1
-    }
-  ];
-  window.PRESSROOM_PRESET_FILES = ["post-001"];
-  window.PRESSROOM_TEMPLATES = [
+  window.ENROOTONE_TEMPLATES = [
     {
       "id": "post-001",
       "number": "001",

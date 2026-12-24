@@ -2,13 +2,14 @@ const OAUTH_TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const YOUTUBE_RESUMABLE_UPLOAD_BASE = 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable';
 
 export function resolveYoutubeCredentials(env = process.env, channel = null) {
-  const prefix = String(channel?.envPrefix || 'TSAP').trim().toUpperCase();
-  const isDefault = !channel || channel?.id === 'ts-ap';
+  const prefix = String(channel?.envPrefix || 'TELUGU').trim().toUpperCase();
+  const isTeluguDefault = !channel || channel?.id === 'telugu' || channel?.id === 'ts-ap';
+  const legacyPrefix = isTeluguDefault ? 'TSAP' : '';
   return {
-    clientId: String(env[`YOUTUBE_CLIENT_ID_${prefix}`] || env.YOUTUBE_CLIENT_ID || '').trim(),
-    clientSecret: String(env[`YOUTUBE_CLIENT_SECRET_${prefix}`] || env.YOUTUBE_CLIENT_SECRET || '').trim(),
-    refreshToken: String(env[`YOUTUBE_REFRESH_TOKEN_${prefix}`] || (isDefault ? env.YOUTUBE_REFRESH_TOKEN : '') || '').trim(),
-    privacyStatus: String(env[`YOUTUBE_PRIVACY_STATUS_${prefix}`] || env.YOUTUBE_PRIVACY_STATUS || 'public').trim().toLowerCase() || 'public'
+    clientId: String(env[`YOUTUBE_CLIENT_ID_${prefix}`] || (legacyPrefix ? env[`YOUTUBE_CLIENT_ID_${legacyPrefix}`] : '') || env.YOUTUBE_CLIENT_ID || '').trim(),
+    clientSecret: String(env[`YOUTUBE_CLIENT_SECRET_${prefix}`] || (legacyPrefix ? env[`YOUTUBE_CLIENT_SECRET_${legacyPrefix}`] : '') || env.YOUTUBE_CLIENT_SECRET || '').trim(),
+    refreshToken: String(env[`YOUTUBE_REFRESH_TOKEN_${prefix}`] || (legacyPrefix ? env[`YOUTUBE_REFRESH_TOKEN_${legacyPrefix}`] : '') || (isTeluguDefault ? env.YOUTUBE_REFRESH_TOKEN : '') || '').trim(),
+    privacyStatus: String(env[`YOUTUBE_PRIVACY_STATUS_${prefix}`] || (legacyPrefix ? env[`YOUTUBE_PRIVACY_STATUS_${legacyPrefix}`] : '') || env.YOUTUBE_PRIVACY_STATUS || 'public').trim().toLowerCase() || 'public'
   };
 }
 

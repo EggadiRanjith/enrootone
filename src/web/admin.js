@@ -10,11 +10,11 @@
   const WORKFLOW_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}/actions/workflows/autopost.yml`;
   const VIDEO_WORKFLOW_API = `https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/actions/workflows/autopost-video.yml`;
   const VIDEO_WORKFLOW_URL = `https://github.com/${REPO_OWNER}/${REPO_NAME}/actions/workflows/autopost-video.yml`;
-  const ROOT_PREFIX = (document.querySelector('script[src*="src/studio/"]')?.getAttribute('src') || '').startsWith('../') ? '../' : '';
+  const ROOT_PREFIX = (document.querySelector('script[src*="src/web/"]')?.getAttribute('src') || '').startsWith('../') ? '../' : '';
 
   const CHANNEL_PAGES = {
-    'ts-ap': { title: 'Telugu (TS & AP)', page: 'card.html' },
-    'india': { title: 'India News (English)', page: 'card.html' }
+    'telugu': { title: 'Telugu News', page: 'preview.html' },
+    'india': { title: 'India News (English)', page: 'preview.html' }
   };
 
   const lockSection = document.getElementById('admin-lock');
@@ -263,7 +263,7 @@
       const failedBanner = failedList.length
         ? `<p class="admin-action-msg warn" role="status">${failedList.length} recent failure(s): ${escHtml(failedList[0]?.errors?.[0] || failedList[0]?.title || 'Check Actions log')}</p>`
         : '';
-      const meta = CHANNEL_PAGES[id] || { title: id.toUpperCase(), page: 'card.html' };
+      const meta = CHANNEL_PAGES[id] || { title: id.toUpperCase(), page: 'preview.html' };
       const sheetHref = cfg.sheetId ? `https://docs.google.com/spreadsheets/d/${encodeURIComponent(cfg.sheetId)}/edit` : '';
       const c = cfg.constraints || {};
       const autoOn = cfg.automationEnabled === true;
@@ -271,7 +271,6 @@
       const carouselOn = cfg.carouselEnabled !== false;
       const staticVideoOn = cfg.staticVideoEnabled !== false;
       const incidentVideoOn = cfg.incidentVideoEnabled !== false;
-      const cinemaModeOn = String(cfg.videoLayoutStyle || 'cinema-9x16').toLowerCase() !== 'legacy-boxed';
 
       const pendingHtml = pendingList.length
         ? `<div class="admin-pending-box">
@@ -377,18 +376,6 @@
                 <span class="admin-switch-text">${incidentVideoOn ? 'ON' : 'OFF'}</span>
               </label>
             </div>
-
-            <div class="admin-toggle-row compact">
-              <div>
-                <b class="admin-toggle-title">9:16 Cinema Reels Style</b>
-                <p class="admin-toggle-sub">${cinemaModeOn ? 'Full-screen 9:16 center-focus cinema layout' : 'Old Boxed Editorial Card fallback layout'}</p>
-              </div>
-              <label class="admin-switch">
-                <input type="checkbox" class="ch-cinema-toggle" ${cinemaModeOn ? 'checked' : ''}>
-                <span class="admin-switch-slider"></span>
-                <span class="admin-switch-text">${cinemaModeOn ? '9:16' : 'OLD'}</span>
-              </label>
-            </div>
           </div>
 
           <div class="admin-constraints-grid">
@@ -431,7 +418,6 @@
     const carouselChk = card.querySelector('.ch-carousel-toggle');
     const staticVideoChk = card.querySelector('.ch-static-video-toggle');
     const incidentVideoChk = card.querySelector('.ch-incident-video-toggle');
-    const cinemaChk = card.querySelector('.ch-cinema-toggle');
     const saveBtn = card.querySelector('.ch-save-btn');
     const runBtn = card.querySelector('.ch-run-btn');
     const runVideoBtn = card.querySelector('.ch-run-video-btn');
@@ -473,12 +459,6 @@
         markDirty();
       });
     });
-    cinemaChk?.addEventListener('change', () => {
-      cinemaChk.parentElement.querySelector('.admin-switch-text').textContent = cinemaChk.checked ? '9:16' : 'OLD';
-      const sub = cinemaChk.closest('.admin-toggle-row')?.querySelector('.admin-toggle-sub');
-      if (sub) sub.textContent = cinemaChk.checked ? 'Full-screen 9:16 center-focus cinema layout' : 'Old Boxed Editorial Card fallback layout';
-      markDirty();
-    });
     card.querySelectorAll('.admin-constraints-grid input, .admin-checks-row input').forEach(inp => {
       inp.addEventListener('change', markDirty);
     });
@@ -494,7 +474,6 @@
       cfg.carouselEnabled = Boolean(carouselChk?.checked);
       cfg.staticVideoEnabled = Boolean(staticVideoChk?.checked);
       cfg.incidentVideoEnabled = Boolean(incidentVideoChk?.checked);
-      cfg.videoLayoutStyle = cinemaChk?.checked === false ? 'legacy-boxed' : 'cinema-9x16';
       cfg.constraints = {
         ...cfg.constraints,
         minSlideChars: minSlide,
@@ -625,7 +604,7 @@
       }
       await putRepoJson(`data/pending/${id}.json`, pendingShas, id, nextList, commitMsg, token);
       channelPending[id] = nextList;
-      renderChannelCards(['ts-ap', 'india']);
+      renderChannelCards(['telugu', 'india']);
       return true;
     }
 
@@ -658,7 +637,7 @@
   }
 
   async function loadHub() {
-    const ids = ['ts-ap', 'india'];
+    const ids = ['telugu', 'india'];
     await Promise.all([
       loadMasterWorkflow(),
       Promise.all(ids.map(async id => {

@@ -1,6 +1,6 @@
 {
-  "id": "ts-ap",
-  "envPrefix": "TSAP",
+  "id": "telugu",
+  "envPrefix": "TELUGU",
   "postingBrand": "enrootone.telugu.news",
   "brandSuffix": "telugu.news",
   "brandName": "enrootone.telugu.news",
@@ -25,7 +25,6 @@
   "imageStatusColumn": "status",
   "videoStatusColumn": "video_status",
   "postMode": "carousel",
-  "videoLayoutStyle": "cinema-9x16",
   "fixedTemplate": "post-001",
   "preferredTemplates": [
     "post-001"

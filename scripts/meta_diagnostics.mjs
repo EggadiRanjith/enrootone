@@ -15,29 +15,28 @@
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadLocalEnv } from '../src/automation/env_loader.mjs';
 import { resolvePageAccessToken } from '../src/automation/meta_publisher.mjs';
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const REPO_ROOT = path.resolve(__dirname, '..');
 const VERSION = process.env.META_GRAPH_VERSION || 'v21.0';
 const BASE = `https://graph.facebook.com/${VERSION}`;
-const PAGE_ID = (process.env.META_FB_PAGE_ID || '').trim();
-const RAW_TOKEN = (process.env.META_PAGE_ACCESS_TOKEN || '').trim();
+let PAGE_ID = '';
+let RAW_TOKEN = '';
 const DAYS = Math.max(1, Number(process.env.META_DIAGNOSTICS_DAYS || 30));
 const LIMIT = Math.min(100, Math.max(1, Number(process.env.META_DIAGNOSTICS_POST_LIMIT || 100)));
 const OUT = process.env.META_DIAGNOSTICS_OUT || 'out/meta-diagnostics';
 const TIMEOUT_MS = 25000;
 
-if (!PAGE_ID || !RAW_TOKEN) {
-  console.error('Missing META_FB_PAGE_ID or META_PAGE_ACCESS_TOKEN.');
-  process.exit(2);
-}
-
-let TOKEN = RAW_TOKEN;
+let TOKEN = '';
 const now = new Date();
 const since = Math.floor((now.getTime() - DAYS * 86400000) / 1000);
 const report = {
   generatedAt: now.toISOString(),
   graphApiVersion: VERSION,
-  pageId: PAGE_ID,
+  pageId: '',
   windowDays: DAYS,
   permissionsAndApi: {},
   page: {},
@@ -325,6 +324,14 @@ async function collectEdgeItems(edge, fieldSets, errorArea) {
 }
 
 async function main() {
+  await loadLocalEnv(path.join(REPO_ROOT, '.env'));
+  PAGE_ID = String(process.env.META_FB_PAGE_ID || process.env.META_FB_PAGE_ID_TELUGU || process.env.META_FB_PAGE_ID_TSAP || '').trim();
+  RAW_TOKEN = String(process.env.META_PAGE_ACCESS_TOKEN || process.env.META_PAGE_ACCESS_TOKEN_TELUGU || process.env.META_PAGE_ACCESS_TOKEN_TSAP || '').trim();
+  if (!PAGE_ID || !RAW_TOKEN) {
+    console.error('Missing META_FB_PAGE_ID or META_PAGE_ACCESS_TOKEN.');
+    process.exit(2);
+  }
+  report.pageId = PAGE_ID;
   TOKEN = await resolvePageAccessToken(PAGE_ID, RAW_TOKEN);
   console.log(`EnrootOne Meta diagnostics: Page ${PAGE_ID}, ${DAYS} days, Graph ${VERSION}`);
 

@@ -100,10 +100,51 @@ export function isValidArticleImage(url) {
  * and, when a story is provided in video mode, whether its sub-type (3.1s static
  * vs Cloudinary incident video) is enabled. Defaults to true when flags are omitted.
  */
+export function parseKeywordList(raw) {
+  const seen = new Set();
+  const out = [];
+  for (const part of String(raw || '').split(/[,;|\r\n]+/)) {
+    const clean = decodeHtmlEntities(part).replace(/^#+/, '').replace(/\s+/g, ' ').trim();
+    if (!clean) continue;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push(clean);
+    if (out.length >= 10) break;
+  }
+  return out;
+}
+
+export function normalizeFormatTarget(raw) {
+  const clean = String(raw || '').trim().toUpperCase().replace(/[^A-Z_]+/g, '_');
+  if (clean === 'CAROUSEL' || clean === 'CAROUSEL_ONLY' || clean === 'IMAGE' || clean === 'IMAGE_ONLY') return 'CAROUSEL_ONLY';
+  if (clean === 'REEL' || clean === 'REEL_ONLY' || clean === 'VIDEO' || clean === 'VIDEO_ONLY' || clean === 'SHORT') return 'REEL_ONLY';
+  if (clean === 'BOTH' || clean === 'ALL') return 'BOTH';
+  if (clean === 'HOLD') return 'HOLD';
+  if (clean === 'SKIP' || clean === 'NONE' || clean === 'NA') return 'SKIP';
+  return 'AUTO';
+}
+
+export function parsePriorityRank(raw) {
+  const clean = String(raw || '').trim().toUpperCase();
+  if (!clean) return 3;
+  if (/^(?:1|P1|1[-_ ]?URGENT|URGENT|BREAKING)/.test(clean)) return 1;
+  if (/^(?:2|P2|2[-_ ]?HIGH|HIGH)/.test(clean)) return 2;
+  if (/^(?:4|P4|4[-_ ]?FILLER|FILLER|LOW)/.test(clean)) return 4;
+  return 3;
+}
+
 export function isPostSubmodeEnabled(channelCfg = {}, postMode = 'carousel', story = null) {
   const carouselOn = channelCfg?.carouselEnabled !== false;
   const staticVideoOn = channelCfg?.staticVideoEnabled !== false;
   const incidentVideoOn = channelCfg?.incidentVideoEnabled !== false;
+
+  if (story) {
+    const fmt = normalizeFormatTarget(story.formatTarget);
+    if (fmt === 'HOLD' || fmt === 'SKIP') return false;
+    if (postMode === 'carousel' && fmt === 'REEL_ONLY') return false;
+    if (postMode === 'video' && fmt === 'CAROUSEL_ONLY') return false;
+  }
 
   if (postMode === 'carousel') return carouselOn;
   if (story) {
@@ -508,28 +549,56 @@ export function sheetRowsToStories(rows = [], { sinceRow = 1, hasExactRowNumber 
       : decodeHtmlEntities(rawFirstCommentCell).replace(/https?:\/\/\S+/gi, '').replace(/\s+/g, ' ').trim().slice(0, 260);
 
     const rawCategory = cleanSheetField(row.category || row.editorial_category || row.section || '');
+    const rawKickerTitle = decodeHtmlEntities(cleanSheetField(row.kicker_title || row.kicker || row.masthead_title || '')).replace(/\s+/g, ' ').trim();
+    const hideHeaderTitle = /^NO[-_\s]?TITLE$/i.test(rawKickerTitle);
+    const effectiveCategory = rawCategory || (!hideHeaderTitle ? rawKickerTitle : '');
+    const highlightWords = decodeHtmlEntities(cleanSheetField(row.highlight_words || row.highlight || '')).replace(/\s+/g, ' ').trim().slice(0, 60);
+    const ytTitle = decodeHtmlEntities(cleanSheetField(row.yt_title || row.youtube_title || row.reel_title || '')).replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 100);
+    const sheetLocation = decodeHtmlEntities(cleanSheetField(row.location || row.city || row.district || '')).replace(/\s+/g, ' ').trim().slice(0, 60);
+    const beat = decodeHtmlEntities(cleanSheetField(row.beat || row.topic_beat || '')).replace(/\s+/g, ' ').trim().slice(0, 60);
+    const customKeywords = parseKeywordList(cleanSheetField(row.keywords || row.search_keywords || ''));
+    const viralityAngle = cleanSheetField(row.virality_angle || row.angle || row.tone_mode || '').toUpperCase().replace(/[^A-Z_]+/g, '_');
+    const formatTarget = normalizeFormatTarget(cleanSheetField(row.format_target || ''));
+    const priority = cleanSheetField(row.priority || '');
+    const priorityRank = parsePriorityRank(priority);
+    const abVariant = cleanSheetField(row.ab_variant || row.ab_test_tag || row.experiment_variant || '').slice(0, 48);
+    const createdAtRaw = cleanSheetField(row.created_at || row.published_at || row.timestamp || '');
+    const parsedCreatedAt = parseFeedTimestamp(createdAtRaw);
 
     out.push({
       id: hashString((videoUrl ? `video::${videoUrl}::` : '') + (link || title)),
       title,
       link: link || `sheet://row-${rowNum || hashString(title)}`,
       publisher,
-      publishedAt: new Date().toISOString(),
+      publishedAt: parsedCreatedAt || new Date().toISOString(),
+      hasExplicitTimestamp: Boolean(parsedCreatedAt),
       snippet: fullArticle.slice(0, 2400),
       rssParagraphs: paragraphs,
       imageUrl: rawImages[0] || '',
       secondaryImageUrl: rawImages[1] || '',
       imageCandidates: rawImages,
       videoUrl,
-      category: rawCategory,
+      category: effectiveCategory,
+      kicker: rawKickerTitle,
+      hideHeaderTitle,
+      highlightWords,
+      ytTitle,
+      sheetLocation,
+      beat,
       customCaption,
       customHashtags: rawHashtags,
+      customKeywords,
+      viralityAngle,
+      formatTarget,
+      priority,
+      priorityRank,
+      abVariant,
       firstComment,
       suppressFirstComment,
       sheetRow: rowNum,
       hasExactRowNumber,
       statusField: statusKey,
-      regionHint: inferRegionHintFromText(`${title} ${fullArticle}`),
+      regionHint: inferRegionHintFromText(`${sheetLocation} ${title} ${fullArticle}`),
       sourceType: 'sheet_curator'
     });
   }
@@ -999,16 +1068,22 @@ export function filterFreshCandidates(rawItems, {
     return unique;
 }
 
-export async function loadChannelConfig(repoRoot, channelId = 'ts-ap') {
-  const safeId = String(channelId || 'ts-ap').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '').replace(/\.{2,}/g, '');
-  const primary = path.join(repoRoot, 'config', 'channels', `${safeId}.json`);
+export function normalizeChannelId(channelId = 'telugu') {
+  const safeId = String(channelId || 'telugu').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '').replace(/\.{2,}/g, '');
+  if (!safeId || safeId === 'ts-ap') return 'telugu';
+  return safeId;
+}
+
+export async function loadChannelConfig(repoRoot, channelId = 'telugu') {
+  const normalizedId = normalizeChannelId(channelId);
+  const primary = path.join(repoRoot, 'config', 'channels', `${normalizedId}.json`);
   return JSON.parse(await fs.readFile(primary, 'utf8'));
 }
 
-const TSAP_RELEVANCE_RE = /\b(?:telangana|hyderabad|warangal|karimnagar|nizamabad|khammam|nalgonda|mahabubnagar|adilabad|secunderabad|siddipet|kaleshwaram|andhra|amaravati|vijayawada|visakhapatnam|vizag|tirupati|kurnool|guntur|rajahmundry|kakinada|nellore|polavaram|revanth|chandrababu|lokesh|kcr|ktr|jagan|pawan|tsrtc|apsrtc|tspdcl|hmws|ghmc|ttd)\b|[\u0C00-\u0C7F]/i;
+const TELUGU_RELEVANCE_RE = /\b(?:telangana|hyderabad|warangal|karimnagar|nizamabad|khammam|nalgonda|mahabubnagar|adilabad|secunderabad|siddipet|kaleshwaram|andhra|amaravati|vijayawada|visakhapatnam|vizag|tirupati|kurnool|guntur|rajahmundry|kakinada|nellore|polavaram|revanth|chandrababu|lokesh|kcr|ktr|jagan|pawan|tsrtc|apsrtc|tspdcl|hmws|ghmc|ttd)\b|[\u0C00-\u0C7F]/i;
 
-export function isTsApRelevantStory(story) {
-  return TSAP_RELEVANCE_RE.test(`${story?.title || ''} ${story?.snippet || ''} ${(story?.rssParagraphs || []).slice(0, 2).join(' ')}`);
+export function isTeluguRelevantStory(story) {
+  return TELUGU_RELEVANCE_RE.test(`${story?.title || ''} ${story?.snippet || ''} ${(story?.rssParagraphs || []).slice(0, 2).join(' ')}`);
 }
 
 export async function collectSheetStories({ sheetId = '', webhookUrl = '', sinceRow = 1, statusField = 'status' } = {}) {

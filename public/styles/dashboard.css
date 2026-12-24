@@ -1507,13 +1507,6 @@ body.gallery-page main.gallery-main {
   --edition-line: #ded3c8;
 }
 
-.edition-tsap {
-  --edition-accent: #ad342b;
-  --edition-ink: #20221f;
-  --edition-tint: #f5eee7;
-  --edition-line: #decfc4;
-}
-
 .edition-page .header {
   border-bottom-color: var(--edition-line);
 }

@@ -25,7 +25,6 @@
   "imageStatusColumn": "status",
   "videoStatusColumn": "video_status",
   "postMode": "carousel",
-  "videoLayoutStyle": "cinema-9x16",
   "videoDurationSeconds": 3.1,
   "aiImagePrimary": false,
   "aiImageModel": "gpt-image-2.5-flare",

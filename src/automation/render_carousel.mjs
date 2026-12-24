@@ -49,13 +49,27 @@ function startStaticServer(repoRoot) {
       font-style: normal;
       font-display: swap;
     }
+    @font-face {
+      font-family: 'Noto Sans Telugu';
+      src: url('/public/fonts/NotoSansTelugu-VariableFont_wdth,wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Anek Telugu';
+      src: url('/public/fonts/AnekTelugu-VariableFont_wdth,wght.ttf') format('truetype');
+      font-weight: 100 800;
+      font-style: normal;
+      font-display: swap;
+    }
   </style>
 </head>
 <body>
   <canvas id="c" width="1080" height="1350"></canvas>
   <script src="/src/engine/design_tokens.js"></script>
-  <script src="/src/engine/registry.js"></script>
-  <script src="/src/engine/renderer.js"></script>
+  <script src="/src/engine/theme_preset.js"></script>
+  <script src="/src/engine/carousel_canvas.js"></script>
 </body>
 </html>`);
           return;
@@ -261,8 +275,8 @@ export async function createBatchRenderer(repoRoot) {
   async function renderOne({ presetId, cardData, outDir }) {
     await fs.mkdir(outDir, { recursive: true });
     const dataUrls = await page.evaluate(async ({ targetId, rawData }) => {
-      const ENGINE = window.PRESSROOM_ENGINE;
-      const TEMPLATES = window.PRESSROOM_TEMPLATES || [];
+      const ENGINE = window.ENROOTONE_ENGINE;
+      const TEMPLATES = window.ENROOTONE_TEMPLATES || [];
       const tpl = TEMPLATES.find(t => t.id === targetId) || TEMPLATES[0];
       const normalized = ENGINE.normalizeData(rawData);
       const total = 1 + normalized.slides.length;

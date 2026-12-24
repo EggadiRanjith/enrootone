@@ -1,43 +1,43 @@
 # EnrootOne
 
-Editorial newsroom automation & multi-channel carousel engine (`EnrootOne` on web; `enrootone.<vertical>.news` across automated social channels).
+Zero-touch multi-channel newsroom rendering & publishing automation for **`enrootone.telugu.news`** (`telugu`) and **`enrootone.india.news`** (`india`).
 
 ## Directory Structure
 
 ```text
-├── .github/workflows/       # GitHub Actions (autopost schedule + GitHub Pages deploy)
-├── config/
-│   └── channels/            # Channel registry + per-vertical RSS & brand configs (ts-ap, india, usa, world)
-│       └── niches/          # Starter blueprints for future verticals (finance.template.json, health.template.json)
+├── .agents/skills/          # Chat slash agents (/growth, /audit, /queue, /ab-test, /boost-hooks, /preview-check, /setup-check)
+├── .github/workflows/       # Scheduled IG/FB Carousel, Video Reels, Insights & GitHub Pages workflows
+├── config/channels/         # Independent channel configs (`telugu.json`, `india.json`)
 ├── data/
-│   ├── pending/             # Gatekeeper holds awaiting manual approval (when REQUIRE_APPROVAL=true)
-│   └── state/               # Seen, published & failed story ledgers per channel
-├── public/                  # Static website & studio pages (index, admin, desk, templates, card) + CSS
-├── scripts/                 # CLI runners (`autopost.mjs`, `inspect.mjs`, `build_pages.mjs`)
+│   ├── growth/              # Cross-chat growth history, active A/B experiments & proven learnings
+│   ├── pending/             # Gatekeeper holds awaiting Admin approval
+│   └── state/               # Seen, published, and failed ledgers per channel & mode
+├── public/                  # Static website (`index`, `admin`, `preview`, `privacy`, `data-deletion`), CSS & bundled fonts
+├── scripts/                 # CLI runners (`autopost.mjs`, `growth_snapshot.mjs`, `resolve_meta_locations.mjs`, `fetch_insights.mjs`, `meta_diagnostics.mjs`, `health_check.mjs`, `build_pages.mjs`)
 ├── src/
-│   ├── automation/          # Collector, Lean OpenAI/Gemini polish, gatekeeper, Playwright renderer & Meta API
-│   ├── engine/              # Shared 1080×1920 canvas renderer, story matcher, media filter & 18 presets
-│   ├── integrations/        # Optional Google Apps Script CORS RSS relay (`relay/Code.gs`)
-│   └── studio/              # Client controllers for admin, desk, gallery, and standalone card views
-├── tests/                   # Automated verification suite (`automation.test.mjs`)
+│   ├── automation/          # Sheet collector, story formatter, reach router, quality gate, renderers & Meta/YouTube publishers
+│   ├── engine/              # Fixed `post-001` carousel canvas renderer, design tokens & editorial engine
+│   ├── integrations/relay/  # Google Apps Script Sheet API & auto-archiver (`Code.gs`)
+│   ├── video/               # Remotion 9:16 center-focused Cinema Reel composition (`NewsReelComposition.jsx`, `layout_policy.mjs`)
+│   └── web/                 # Client controllers for Admin Center (`admin.js`) and Carousel Preview (`preview.js`)
+├── tests/                   # Offline verification suite (`automation.test.mjs`)
 ├── .env.example             # Local environment configuration template
-└── package.json             # Root scripts (`test`, `inspect`, `dry-run`, `post`, `build:pages`)
+├── GEMINI.md                # Workspace telemetry, security & editorial rules
+└── package.json             # Scripts (`test`, `health`, `growth`, `growth:full`, `locations`, `dry-run`, `post`, `build:pages`)
 ```
 
 ## Quick Commands
 
 ```bash
-npm install
+npm ci
 npx playwright install chromium
 
-npm test                                # Run offline collector, matcher, gatekeeper & niche tests
-npm run inspect -- --live --save        # Probe live RSS feeds, image suitability & slide density
-npm run dry-run -- --channel=usa        # Render real 1080x1920 PNG slides locally into ./out/
-npm run build:pages                     # Assemble clean static `_site/` artifact for GitHub Pages
+npm test                                      # Run offline test suite
+npm run health -- --live --save               # Probe Sheet READY queue & config health
+npm run growth                                # Fast 7-day insights + Sheet queue score (reads .env)
+npm run growth:full                           # Deep 30-day insights refresh
+npm run locations -- --write                  # Resolve Meta city Place IDs from .env
+npm run dry-run -- --channel=telugu           # Render Carousel PNGs locally without publishing
+node scripts/autopost.mjs --channel=india --mode=video --dry-run
+npm run build:pages                           # Build `_site/` for GitHub Pages
 ```
-
-## Expanding to a New Niche (Finance, Health, etc.)
-
-1. Copy [finance.template.json](config/channels/niches/finance.template.json) or [health.template.json](config/channels/niches/health.template.json) to `config/channels/<niche-id>.json` and configure `postingBrand`, `preferredTemplates`, `extraAiRule`, and RSS `feeds`.
-2. Add `"<niche-id>"` to `activeChannels` in [config/channels/registry.json](config/channels/registry.json).
-3. Add optional `META_PAGE_ACCESS_TOKEN_<ENV_PREFIX>`, `META_IG_USER_ID_<ENV_PREFIX>`, and `META_FB_PAGE_ID_<ENV_PREFIX>` secrets in GitHub Actions. Both the scheduler workflow and the admin dashboard load channels dynamically from `registry.json`.

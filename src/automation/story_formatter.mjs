@@ -6,7 +6,7 @@ const SENSITIVE_RE = /\b(accident|crash|dead|death|killed|murder|suicide|arrest|
 const ENGAGING_RE = /\b(scheme|welfare|scholarship|metro|inaugurat|launch|festival|temple|heritage|cricket|match|organ|jeevandan|job|recruitment|budget)\b|(?:పథకం|మెట్రో|శుభవార్త|పండుగ|ఆలయం|క్రికెట్|అవయవ|ఉద్యోగాలు)/i;
 
 export function classifyTonePolicy(story, channel = null) {
-  if (channel?.toneOverride === 'STRICT_FACTUAL') {
+  if (channel?.toneOverride === 'STRICT_FACTUAL' || story?.viralityAngle === 'STRICT_FACTUAL') {
     return {
       mode: 'STRICT_FACTUAL',
       guidance: 'Strict dignified newsroom accuracy. Zero exaggeration or unverified claims.'
@@ -19,7 +19,7 @@ export function classifyTonePolicy(story, channel = null) {
       guidance: 'Strict dignified newsroom tone. Zero exaggeration or clickbait.'
     };
   }
-  if (ENGAGING_RE.test(text)) {
+  if (ENGAGING_RE.test(text) || story?.viralityAngle === 'EMOTIONAL_HUMAN' || story?.viralityAngle === 'LOCAL_PRIDE') {
     return {
       mode: 'ENGAGING_HUMAN',
       guidance: 'Warm citizen-first tone highlighting public benefit.'
@@ -31,9 +31,9 @@ export function classifyTonePolicy(story, channel = null) {
   };
 }
 
-export async function loadBrowserMatcherContext(repoRoot) {
+export async function loadEditorialContext(repoRoot) {
   const ctx = {
-    window: { location: { search: '' }, PRESSROOM_TEMPLATES: [] },
+    window: { location: { search: '' }, ENROOTONE_TEMPLATES: [] },
     document: { createElement: () => ({ getContext: () => ({}) }) },
     Intl,
     URLSearchParams,
@@ -42,17 +42,17 @@ export async function loadBrowserMatcherContext(repoRoot) {
   vm.createContext(ctx);
   for (const rel of [
     'src/engine/design_tokens.js',
-    'src/engine/registry.js',
-    'src/engine/renderer.js',
-    'src/engine/matcher.js'
+    'src/engine/theme_preset.js',
+    'src/engine/carousel_canvas.js',
+    'src/engine/editorial_engine.js'
   ]) {
     const code = await fs.readFile(path.join(repoRoot, rel), 'utf8');
     vm.runInContext(code, ctx, { filename: rel });
   }
   return {
-    ENGINE: ctx.window.ENROOTONE_ENGINE || ctx.window.PRESSROOM_ENGINE,
-    MATCHER: ctx.window.ENROOTONE_MATCHER,
-    TEMPLATES: ctx.window.PRESSROOM_TEMPLATES
+    ENGINE: ctx.window.ENROOTONE_ENGINE,
+    EDITORIAL: ctx.window.ENROOTONE_EDITORIAL,
+    TEMPLATES: ctx.window.ENROOTONE_TEMPLATES
   };
 }
 
@@ -67,9 +67,9 @@ function parseEnvLocationIds(env = process.env) {
   }
 }
 
-export function buildDeterministicCaption(story, cardData, region, channel = null, MATCHER = null, isSensitive = false, locationSignals = null) {
-  if (MATCHER?.buildSocialCaption) {
-    return MATCHER.buildSocialCaption({ story, cardData, region, locationSignals, channel, isSensitive });
+export function buildDeterministicCaption(story, cardData, region, channel = null, EDITORIAL = null, isSensitive = false, locationSignals = null) {
+  if (EDITORIAL?.buildSocialCaption) {
+    return EDITORIAL.buildSocialCaption({ story, cardData, region, locationSignals, channel, isSensitive });
   }
   const creditPart = cardData.imageCredit ? ` | ${cardData.imageCredit}` : '';
   const postingBrand = channel?.postingBrand || channel?.brandName || 'enrootone.telugu.news';
@@ -86,26 +86,26 @@ export function buildDeterministicCaption(story, cardData, region, channel = nul
   ].join('\n');
 }
 
-// Pure zero-API deterministic card & caption builder (Gemini Scheduler curates copy in Google Sheet)
-export async function polishStoryWithSafeAI(story, media, repoRoot, channel = null) {
-  const { MATCHER, TEMPLATES } = await loadBrowserMatcherContext(repoRoot);
-  const preset = MATCHER.pickPreset(story, TEMPLATES, Boolean(media.imageUrl), channel);
-  const cardData = MATCHER.buildCardDataForStory(story, media, channel);
-  const region = MATCHER.detectRegion(story, channel);
+// Pure zero-API deterministic card & caption builder (curated copy arrives in Google Sheet)
+export async function formatStoryForPublish(story, media, repoRoot, channel = null) {
+  const { EDITORIAL, TEMPLATES } = await loadEditorialContext(repoRoot);
+  const preset = EDITORIAL.pickPreset(story, TEMPLATES, Boolean(media.imageUrl), channel);
+  const cardData = EDITORIAL.buildCardDataForStory(story, media, channel);
+  const region = EDITORIAL.detectRegion(story, channel);
   const tone = classifyTonePolicy(story, channel);
   const isSensitive = tone.mode === 'STRICT_FACTUAL';
   const envLocationIds = parseEnvLocationIds(process.env);
-  const locationSignals = MATCHER?.detectLocationAndSignals
-    ? MATCHER.detectLocationAndSignals({ story, cardData, region, channel, envLocationIds, isSensitive })
+  const locationSignals = EDITORIAL?.detectLocationAndSignals
+    ? EDITORIAL.detectLocationAndSignals({ story, cardData, region, channel, envLocationIds, isSensitive })
     : null;
-  const platformCaptions = MATCHER?.buildPlatformCaptions
-    ? MATCHER.buildPlatformCaptions({ story, cardData, region, locationSignals, channel, isSensitive })
+  const platformCaptions = EDITORIAL?.buildPlatformCaptions
+    ? EDITORIAL.buildPlatformCaptions({ story, cardData, region, locationSignals, channel, isSensitive })
     : null;
   const socialCaption = platformCaptions?.instagram
-    || buildDeterministicCaption(story, cardData, region, channel, MATCHER, isSensitive, locationSignals);
+    || buildDeterministicCaption(story, cardData, region, channel, EDITORIAL, isSensitive, locationSignals);
   const fullStoryText = `${cardData.headline || ''} ${cardData.summary || ''} ${(cardData.slides || []).map(s => s.body || '').join(' ')}`;
-  const isTelugu = /[\u0C00-\u0C7F]/.test(fullStoryText) || channel?.id === 'ts-ap';
-  const fallbackQuestion = MATCHER?.pickBeatEngagement?.(fullStoryText, { isSensitive, isTelugu })?.commentQuestion || '';
+  const isTelugu = /[\u0C00-\u0C7F]/.test(fullStoryText) || !channel?.id || channel.id === 'telugu' || channel.id === 'ts-ap';
+  const fallbackQuestion = EDITORIAL?.pickBeatEngagement?.(fullStoryText, { isSensitive, isTelugu })?.commentQuestion || '';
   const firstComment = (story?.suppressFirstComment || isSensitive)
     ? ''
     : (String(story?.firstComment || '').trim() || fallbackQuestion);

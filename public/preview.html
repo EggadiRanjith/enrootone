@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f2f1ed">
-  <meta name="description" content="Standalone single-template carousel studio and PNG exporter.">
-  <title>Single Template | EnrootOne</title>
+  <meta name="description" content="EnrootOne carousel preview and PNG exporter.">
+  <title>Carousel Preview | EnrootOne</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Inter:wght@400;500;600;700;800&family=Newsreader:wght@600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Oswald:wght@700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
@@ -24,10 +24,17 @@
       font-style: normal;
       font-display: swap;
     }
+    @font-face {
+      font-family: 'Noto Sans Telugu';
+      src: url('fonts/NotoSansTelugu-VariableFont_wdth,wght.ttf') format('truetype');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
   </style>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161614'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23f7f7f5'%3EE%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles/site.css?v=v2-20261209">
-  <link rel="stylesheet" href="styles/studio.css?v=v2-20261209">
+  <link rel="stylesheet" href="styles/dashboard.css?v=v2-20261209">
 </head>
 <body class="gallery-page">
   <header class="header">
@@ -38,8 +45,8 @@
   <main class="gallery-main">
     <section class="solo-banner">
       <div>
-        <span class="eyebrow"><i></i> FIXED CAROUSEL TEMPLATE</span>
-        <p class="solo-note">Loaded from <code id="preset-path">src/engine/registry.js</code>. Pass <code>?imageUrl=...&amp;headline=...</code> or set <code>window.ENROOTONE_INPUT</code>.</p>
+        <span class="eyebrow"><i></i> CAROUSEL PREVIEW</span>
+        <p class="solo-note">Loaded from <code id="preset-path">src/engine/theme_preset.js</code>. Pass <code>?imageUrl=...&amp;headline=...</code> or set <code>window.ENROOTONE_INPUT</code>.</p>
       </div>
     </section>
 
@@ -72,14 +79,14 @@
     </section>
 
     <footer>
-      <span>ENROOTONE · SINGLE TEMPLATE MODE</span>
+      <span>ENROOTONE · CAROUSEL PREVIEW</span>
       <span>1080 × 1350 PNG · Strict length bounds</span>
     </footer>
   </main>
 
   <script src="../src/engine/design_tokens.js?v=v2-20261209" defer></script>
-  <script src="../src/engine/renderer.js?v=v2-20261209" defer></script>
-  <script src="../src/engine/registry.js?v=v2-20261209" defer></script>
-  <script src="../src/studio/single.js?v=v2-20261209" defer></script>
+  <script src="../src/engine/carousel_canvas.js?v=v2-20261209" defer></script>
+  <script src="../src/engine/theme_preset.js?v=v2-20261209" defer></script>
+  <script src="../src/web/preview.js?v=v2-20261209" defer></script>
 </body>
 </html>

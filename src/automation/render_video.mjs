@@ -8,7 +8,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { bundle } from '@remotion/bundler';
 import { renderMedia, renderStill, selectComposition } from '@remotion/renderer';
-import { getImageDimensions } from './collect.mjs';
+import { getImageDimensions } from './sheet_collector.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -101,6 +101,119 @@ async function analyzeVideoCenterFocus(filePath, { width = 1280, height = 720, r
   return [{ tSec: 0, xFrac: 0.50 }];
 }
 
+/**
+ * Picks a safe leading skip offset [0..5s] to trim silent/static CCTV lead-ins without
+ * ever cutting active speech at t=0 or trimming clips under 10s.
+ */
+export function computeSmartHookStartSec({
+  rawRgb = null,
+  frameW = 160,
+  frameH = 90,
+  sampleFps = 1,
+  durationSeconds = 10,
+  hasAudio = true,
+  leadingSilenceSec = 0
+} = {}) {
+  const dur = Number(durationSeconds) || 0;
+  if (dur < 10.0) return 0;
+
+  if (hasAudio) {
+    const silent = Number(leadingSilenceSec) || 0;
+    if (silent < 1.5) return 0;
+    const trim = Math.min(5, Number((silent - 0.3).toFixed(2)));
+    return (dur - trim >= 8.0 && trim >= 0.8) ? trim : 0;
+  }
+
+  const frameBytes = frameW * frameH * 3;
+  const frameCount = Math.floor((rawRgb?.length || 0) / frameBytes);
+  if (frameCount < 3) return 0;
+
+  const yStart = Math.max(0, Math.floor(frameH * 0.15));
+  const yEnd = Math.min(frameH, Math.floor(frameH * 0.80));
+  const motionScores = [0];
+  for (let f = 1; f < frameCount; f++) {
+    const base = f * frameBytes;
+    const prevBase = (f - 1) * frameBytes;
+    let diffSum = 0;
+    for (let y = yStart; y < yEnd; y += 2) {
+      for (let x = 0; x < frameW; x += 2) {
+        const idx = base + (y * frameW + x) * 3;
+        const pIdx = prevBase + (y * frameW + x) * 3;
+        const lum = 0.299 * rawRgb[idx] + 0.587 * rawRgb[idx + 1] + 0.114 * rawRgb[idx + 2];
+        const pLum = 0.299 * rawRgb[pIdx] + 0.587 * rawRgb[pIdx + 1] + 0.114 * rawRgb[pIdx + 2];
+        diffSum += Math.abs(lum - pLum);
+      }
+    }
+    motionScores.push(diffSum);
+  }
+
+  const peakWindow = motionScores.slice(1, Math.min(motionScores.length, Math.round(8 * sampleFps) + 1));
+  const peakMotion = peakWindow.length ? Math.max(...peakWindow) : 0;
+  if (peakMotion <= 150) return 0;
+
+  const maxSkipIdx = Math.min(motionScores.length - 2, Math.floor(5 * sampleFps));
+  let firstActiveIdx = 0;
+  for (let i = 1; i <= maxSkipIdx; i++) {
+    if (motionScores[i] >= peakMotion * 0.38) {
+      firstActiveIdx = i;
+      break;
+    }
+  }
+  if (firstActiveIdx <= 1) return 0;
+  const staticLead = motionScores.slice(1, firstActiveIdx).every(m => m < peakMotion * 0.22);
+  if (!staticLead) return 0;
+
+  const candidateSec = Number(((firstActiveIdx - 0.5) / sampleFps).toFixed(2));
+  return (candidateSec >= 0.8 && candidateSec <= 5.0 && dur - candidateSec >= 8.0) ? candidateSec : 0;
+}
+
+async function detectLeadingSilenceSeconds(filePath, repoRoot) {
+  try {
+    const ffmpeg = await findCompositorBinary(repoRoot, 'ffmpeg');
+    const { stderr } = await execFileAsync(ffmpeg, [
+      '-ss', '0',
+      '-t', '7',
+      '-i', filePath,
+      '-af', 'silencedetect=noise=-30dB:d=1.2',
+      '-f', 'null',
+      '-'
+    ], { timeout: 12000 });
+    const startMatch = String(stderr || '').match(/silence_start:\s*([0-9.]+)/);
+    const endMatch = String(stderr || '').match(/silence_end:\s*([0-9.]+)/);
+    if (startMatch && endMatch && Number(startMatch[1]) <= 0.35) {
+      return Number(endMatch[1]) || 0;
+    }
+  } catch (_) {}
+  return 0;
+}
+
+async function detectSmartClipStartSec(rawPath, { durationSeconds = 10, hasAudio = true, repoRoot = process.cwd() } = {}) {
+  if (process.env.DISABLE_SMART_HOOK_TRIM === 'true' || durationSeconds < 10.0) {
+    return 0;
+  }
+  if (hasAudio) {
+    const leadingSilenceSec = await detectLeadingSilenceSeconds(rawPath, repoRoot);
+    return computeSmartHookStartSec({ durationSeconds, hasAudio: true, leadingSilenceSec });
+  }
+  try {
+    const ffmpeg = await findCompositorBinary(repoRoot, 'ffmpeg');
+    const { stdout } = await execFileAsync(ffmpeg, [
+      '-v', 'error',
+      '-ss', '0',
+      '-t', '8',
+      '-i', rawPath,
+      '-vf', 'fps=1,scale=160:90',
+      '-f', 'rawvideo',
+      '-pix_fmt', 'rgb24',
+      '-'
+    ], { encoding: 'buffer', maxBuffer: 8 * 1024 * 1024, timeout: 10000 });
+    if (Buffer.isBuffer(stdout) && stdout.length >= 160 * 90 * 3) {
+      return computeSmartHookStartSec({ rawRgb: stdout, frameW: 160, frameH: 90, sampleFps: 1, durationSeconds, hasAudio: false });
+    }
+  } catch (_) {}
+  return 0;
+}
+
 async function findCompositorBinary(repoRoot, exeName) {
   const isWin = process.platform === 'win32';
   const binFile = isWin ? `${exeName}.exe` : exeName;
@@ -149,55 +262,46 @@ async function encodeStillImageToLoopMp4({ stillPngPath, outMp4Path, durationSec
   ], { timeout: 45000 });
 }
 
-async function normalizeIncidentVideoToCfr(rawPath, outDir, repoRoot) {
+async function normalizeIncidentVideoToCfr(rawPath, outDir, repoRoot, { startSec = 0, maxClipSec = MAX_INCIDENT_CLIP_SEC, hasAudio = true } = {}) {
   const ffmpeg = await findCompositorBinary(repoRoot, 'ffmpeg');
   const cfrPath = path.join(outDir, 'incident_cfr.mp4');
-  try {
-    await execFileAsync(ffmpeg, [
-      '-y',
-      '-i', rawPath,
-      '-t', String(MAX_INCIDENT_CLIP_SEC),
-      '-r', String(VIDEO_INCIDENT_FPS),
-      '-fps_mode', 'cfr',
-      '-g', '12',
-      '-keyint_min', '12',
-      '-sc_threshold', '0',
-      '-c:v', 'libx264',
-      '-preset', 'ultrafast',
-      '-crf', '20',
-      '-pix_fmt', 'yuv420p',
-      '-c:a', 'aac',
-      '-ar', '44100',
-      '-ac', '2',
-      '-movflags', '+faststart',
-      cfrPath
-    ], { timeout: 60000 });
-    return cfrPath;
-  } catch (_) {
-    // Retry without audio mapping in case source video is silent
+  const seekArgs = startSec >= 0.5 ? ['-ss', startSec.toFixed(2)] : [];
+  const videoBaseArgs = [
+    '-y',
+    ...seekArgs,
+    '-i', rawPath,
+    '-t', String(maxClipSec),
+    '-r', String(VIDEO_INCIDENT_FPS),
+    '-fps_mode', 'cfr',
+    '-g', '12',
+    '-keyint_min', '12',
+    '-sc_threshold', '0',
+    '-c:v', 'libx264',
+    '-preset', 'ultrafast',
+    '-crf', '20',
+    '-pix_fmt', 'yuv420p'
+  ];
+
+  const audioProfiles = hasAudio
+    ? [
+      ['-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-ar', '44100', '-ac', '2'],
+      ['-c:a', 'aac', '-ar', '44100', '-ac', '2'],
+      ['-an']
+    ]
+    : [['-an']];
+
+  for (const audioArgs of audioProfiles) {
     try {
       await execFileAsync(ffmpeg, [
-        '-y',
-        '-i', rawPath,
-        '-t', String(MAX_INCIDENT_CLIP_SEC),
-        '-r', String(VIDEO_INCIDENT_FPS),
-        '-fps_mode', 'cfr',
-        '-g', '12',
-        '-keyint_min', '12',
-        '-sc_threshold', '0',
-        '-c:v', 'libx264',
-        '-preset', 'ultrafast',
-        '-crf', '20',
-        '-pix_fmt', 'yuv420p',
-        '-an',
+        ...videoBaseArgs,
+        ...audioArgs,
         '-movflags', '+faststart',
         cfrPath
       ], { timeout: 60000 });
       return cfrPath;
-    } catch (_) {
-      return rawPath;
-    }
+    } catch (_) {}
   }
+  return rawPath;
 }
 
 export async function probeVideoMeta(filePath, repoRoot = process.cwd()) {
@@ -279,12 +383,12 @@ async function serveLocalVideoFile(filePath) {
   };
 }
 
-function loadTemplatesFromRegistry(repoRoot) {
-  return fs.readFile(path.join(repoRoot, 'src/engine/registry.js'), 'utf8').then(code => {
+function loadEditorialPresets(repoRoot) {
+  return fs.readFile(path.join(repoRoot, 'src/engine/theme_preset.js'), 'utf8').then(code => {
     const ctx = { window: {} };
     vm.createContext(ctx);
     vm.runInContext(code, ctx);
-    return ctx.window.PRESSROOM_TEMPLATES || [];
+    return ctx.window.ENROOTONE_TEMPLATES || [];
   });
 }
 
@@ -298,7 +402,7 @@ function findLocalChromeExecutable() {
 }
 
 export async function createVideoRenderer(repoRoot) {
-  const templates = await loadTemplatesFromRegistry(repoRoot);
+  const templates = await loadEditorialPresets(repoRoot);
   const entryPoint = path.join(repoRoot, 'src/video/index.jsx');
   const bundleTmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'enrootone-remotion-bundle-'));
   const serveUrl = await bundle({
@@ -321,9 +425,8 @@ export async function createVideoRenderer(repoRoot) {
     outDir,
     durationFrames = CLIP_DURATION_FRAMES,
     incidentVideoPath = '',
-    videoLayoutStyle = ''
+    maxClipSeconds = MAX_INCIDENT_CLIP_SEC
   }) {
-    const resolvedLayoutStyle = String(videoLayoutStyle || process.env.VIDEO_LAYOUT_STYLE || 'cinema-9x16').trim().toLowerCase() || 'cinema-9x16';
     await fs.mkdir(outDir, { recursive: true });
     const tpl = templates.find(t => t.id === presetId) || templates[0] || {};
     const fullBody = (cardData.slides || [])
@@ -353,22 +456,31 @@ export async function createVideoRenderer(repoRoot) {
 
     let normalizedCfrPath = '';
     let focusKeyframes = null;
+    let hookTrimSec = 0;
+    const capSec = Math.max(15, Math.min(MAX_INCIDENT_CLIP_SEC, Number(maxClipSeconds) || MAX_INCIDENT_CLIP_SEC));
     if (incidentVideoPath) {
-      normalizedCfrPath = await normalizeIncidentVideoToCfr(incidentVideoPath, outDir, repoRoot);
+      const rawMeta = await probeVideoMeta(incidentVideoPath, repoRoot);
+      hookTrimSec = await detectSmartClipStartSec(incidentVideoPath, {
+        durationSeconds: rawMeta.durationSeconds,
+        hasAudio: rawMeta.hasAudio,
+        repoRoot
+      });
+      normalizedCfrPath = await normalizeIncidentVideoToCfr(incidentVideoPath, outDir, repoRoot, {
+        startSec: hookTrimSec,
+        maxClipSec: capSec,
+        hasAudio: rawMeta.hasAudio
+      });
       const meta = await probeVideoMeta(normalizedCfrPath, repoRoot);
       videoWidth = meta.width;
       videoHeight = meta.height;
       hasIncidentAudio = meta.hasAudio;
-      const isLegacyBoxed = resolvedLayoutStyle === 'legacy-boxed' || resolvedLayoutStyle === 'boxed' || resolvedLayoutStyle === 'old';
-      focusKeyframes = isLegacyBoxed
-        ? null
-        : await analyzeVideoCenterFocus(normalizedCfrPath, {
-          width: videoWidth,
-          height: videoHeight,
-          repoRoot
-        });
+      focusKeyframes = await analyzeVideoCenterFocus(normalizedCfrPath, {
+        width: videoWidth,
+        height: videoHeight,
+        repoRoot
+      });
       const safeDur = Math.max(3.1, (meta.durationSeconds || 10) - 0.08);
-      const clippedSec = Math.min(MAX_INCIDENT_CLIP_SEC, safeDur);
+      const clippedSec = Math.min(capSec, safeDur);
       targetFps = VIDEO_INCIDENT_FPS;
       targetFrames = Math.max(Math.round(3.1 * targetFps), Math.floor(clippedSec * targetFps) - 1);
       videoServer = await serveLocalVideoFile(normalizedCfrPath);
@@ -393,7 +505,6 @@ export async function createVideoRenderer(repoRoot) {
         videoHeight,
         hasIncidentAudio,
         focusKeyframes,
-        videoLayoutStyle: resolvedLayoutStyle,
         style: tpl.style || {},
         photoPalette: tpl.photoPalette || []
       };
@@ -465,6 +576,7 @@ export async function createVideoRenderer(repoRoot) {
         filePath,
         buffer,
         durationSeconds: Number((targetFrames / targetFps).toFixed(2)),
+        hookTrimSec,
         mimeType: 'video/mp4'
       }];
     } finally {

@@ -1,4 +1,4 @@
-name: Deploy EnrootOne Static Site (GitHub Pages)
+name: EnrootOne — Static Website (GitHub Pages)
 
 on:
   push:

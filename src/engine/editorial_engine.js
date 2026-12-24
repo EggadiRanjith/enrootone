@@ -1,6 +1,10 @@
 (() => {
-  const ENGINE = window.PRESSROOM_ENGINE;
+  const ENGINE = window.ENROOTONE_ENGINE;
   const LIMITS = ENGINE.LIMITS;
+
+  function isTeluguChannel(channel) {
+    return !channel || !channel.id || channel.id === 'telugu' || channel.id === 'ts-ap';
+  }
 
   // A cover is the first editorial promise. Do not create a publishable card
   // from a headline plus a thin one-line summary.
@@ -115,8 +119,9 @@
   }
 
   function detectRegion(story, channel = null) {
-    const text = `${story.title || ''} ${story.snippet || ''} ${story.regionHint || ''}`.toLowerCase();
-    if (channel && channel.id && channel.id !== 'ts-ap') {
+    const loc = String(story.sheetLocation || '').trim();
+    const text = `${loc} ${story.title || ''} ${story.snippet || ''} ${story.regionHint || ''}`.toLowerCase();
+    if (!isTeluguChannel(channel)) {
       for (const rule of channel.regionRules || []) {
         if ((rule.terms || []).some(t => hasTopicTerm(text, t))) {
           return { code: rule.code, label: rule.label };
@@ -124,10 +129,10 @@
       }
       return channel.defaultRegion || { code: channel.id, label: String(channel.id).toUpperCase() };
     }
-    const leadText = `${story.title || ''} ${String(story.snippet || '').slice(0, 260)}`.toLowerCase();
+    const leadText = `${loc} ${story.title || ''} ${String(story.snippet || '').slice(0, 260)}`.toLowerCase();
     const isTS = TELANGANA_TERMS.some(t => hasTopicTerm(leadText, t)) || story.regionHint === 'telangana';
     const isAP = AP_TERMS.some(t => hasTopicTerm(leadText, t)) || story.regionHint === 'andhra-pradesh';
-    if (isTS && isAP) return { code: 'ts-ap', label: 'TELANGANA · AP' };
+    if (isTS && isAP) return { code: 'telugu-states', label: 'TELANGANA · AP' };
     if (story.regionHint === 'andhra-pradesh' && isAP) return { code: 'andhra-pradesh', label: 'ANDHRA PRADESH' };
     if (isAP) return { code: 'andhra-pradesh', label: 'ANDHRA PRADESH' };
     return { code: 'telangana', label: 'TELANGANA' };
@@ -546,11 +551,11 @@
     [/\b(?:kochi|kerala|sabarimala)\b|కేరళ/i, '#Kerala']
   ];
 
-  const TSAP_TOPIC_TAGS = [
+  const TELUGU_TOPIC_TAGS = [
     [/\b(?:tgsrtc|tsrtc|apsrtc|rtc|mahalakshmi)\b|ఆర్టీసీ|మహాలక్ష్మి/i, '#TGSRTC'],
     [/\bmahalakshmi\b|మహాలక్ష్మి/i, '#MahalakshmiScheme'],
     [/\bmetro\b|మెట్రో/i, '#HyderabadMetro'],
-    [/\b(?:job|recruitment|dsc|tgpsc|appsc|vacancies|notification)\b|ఉద్యోగాలు|నోటిఫికేషన్/i, '#TSAPJobs'],
+    [/\b(?:job|recruitment|dsc|tgpsc|appsc|vacancies|notification)\b|ఉద్యోగాలు|నోటిఫికేషన్/i, '#TeluguJobs'],
     [/\brevanth\b|రేవంత్/i, '#RevanthReddy'],
     [/\b(?:chandrababu|lokesh)\b|చంద్రబాబు|లోకేష్/i, '#ChandrababuNaidu'],
     [/\b(?:farmer|rythu|paddy|irrigation)\b|రైతు|వరి|పంట/i, '#Farmers'],
@@ -564,7 +569,7 @@
 
   function extractSocialHashtags(region = {}, fullText = '', channel = null) {
     const text = String(fullText || '');
-    if (channel && Array.isArray(channel.baseHashtags) && channel.baseHashtags.length && channel.id !== 'ts-ap') {
+    if (channel && Array.isArray(channel.baseHashtags) && channel.baseHashtags.length && !isTeluguChannel(channel)) {
       const base = [...channel.baseHashtags];
       for (const rule of channel.topicTags || []) {
         try {
@@ -576,27 +581,36 @@
 
     const tags = region.code === 'andhra-pradesh'
       ? ['#AndhraPradesh', '#APNews', '#TeluguNews']
-      : (region.code === 'ts-ap' ? ['#Telangana', '#AndhraPradesh', '#TeluguNews'] : ['#Telangana', '#TelanganaNews', '#TeluguNews']);
+      : ((region.code === 'telugu-states' || region.code === 'ts-ap') ? ['#Telangana', '#AndhraPradesh', '#TeluguNews'] : ['#Telangana', '#TelanganaNews', '#TeluguNews']);
 
     for (const [re, tag] of CITY_TAGS) {
       if (re.test(text)) tags.push(tag);
     }
-    for (const [re, tag] of TSAP_TOPIC_TAGS) {
+    for (const [re, tag] of TELUGU_TOPIC_TAGS) {
       if (re.test(text)) tags.push(tag);
     }
     tags.push('#EnrootOne');
     return [...new Set(tags)].slice(0, 8);
   }
 
-  function extractSearchKeywords(fullText = '', region = {}, channel = null) {
+  function extractSearchKeywords(fullText = '', region = {}, channel = null, customKeywords = []) {
+    const merged = [];
+    const seen = new Set();
+    const pushKw = (raw) => {
+      const clean = String(raw || '').replace(/^#/, '').replace(/\s+/g, ' ').trim();
+      if (!clean || /^Enroot\s*One$/i.test(clean)) return;
+      const key = clean.toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      merged.push(clean);
+    };
+    for (const k of Array.isArray(customKeywords) ? customKeywords : []) pushKw(k);
+    if (region.label) pushKw(region.label);
     const tags = extractSocialHashtags(region, fullText, channel);
-    const cleanWords = tags
-      .map(t => t.replace(/^#/, '').replace(/([a-z])([A-Z])/g, '$1 $2').trim())
-      .filter(w => w && !/^Enroot\s*One$/i.test(w));
-    if (region.label && !cleanWords.some(w => w.toLowerCase() === region.label.toLowerCase())) {
-      cleanWords.unshift(region.label);
+    for (const t of tags) {
+      pushKw(t.replace(/^#/, '').replace(/([a-z])([A-Z])/g, '$1 $2').trim());
     }
-    return [...new Set(cleanWords)].slice(0, 6);
+    return merged.slice(0, 8);
   }
 
   function pickBeatEngagement(fullText = '', { isSensitive = false, handle = '@enrootone.telugu.news', isTelugu = true } = {}) {
@@ -783,30 +797,47 @@
   function detectLocationAndSignals({ story = {}, cardData = {}, region = null, channel = null, envLocationIds = null, isSensitive = false } = {}) {
     const resolvedRegion = region || detectRegion(story, channel);
     const bodyText = Array.isArray(cardData.slides) ? cardData.slides.map(s => s.body || '').join(' ') : '';
+    const sheetLocRaw = String(story.sheetLocation || '').trim();
+    const sheetLocLower = sheetLocRaw.toLowerCase();
     const leadText = `${cardData.headline || story.title || ''} ${String(story.snippet || '').slice(0, 260)}`.toLowerCase();
-    const fullText = `${leadText} ${String(cardData.summary || '').toLowerCase()} ${bodyText.toLowerCase()} ${String(story.regionHint || '').toLowerCase()}`;
-    const isTelugu = /[\u0C00-\u0C7F]/.test(`${cardData.headline || story.title || ''} ${cardData.summary || ''} ${bodyText}`) || channel?.id === 'ts-ap';
+    const fullText = `${sheetLocLower} ${leadText} ${String(cardData.summary || '').toLowerCase()} ${bodyText.toLowerCase()} ${String(story.regionHint || '').toLowerCase()}`;
+    const isTelugu = /[\u0C00-\u0C7F]/.test(`${cardData.headline || story.title || ''} ${cardData.summary || ''} ${bodyText}`) || isTeluguChannel(channel);
 
-    // Match headline/lead first so secondary mentions later in body don't override story city
-    let matchedPlace = GEO_PLACES.find(p => (p.terms || []).some(t => hasTopicTerm(leadText, t)))
-      || GEO_PLACES.find(p => (p.terms || []).some(t => hasTopicTerm(fullText, t)))
-      || null;
+    // Explicit Sheet location takes top priority, followed by headline/lead, then body
+    let matchedPlace = sheetLocLower
+      ? (GEO_PLACES.find(p =>
+        p.city.toLowerCase() === sheetLocLower
+        || p.state.toLowerCase() === sheetLocLower
+        || p.code === sheetLocLower
+        || (p.terms || []).some(t => hasTopicTerm(sheetLocLower, t))
+      ) || null)
+      : null;
+
+    if (!matchedPlace) {
+      matchedPlace = GEO_PLACES.find(p => (p.terms || []).some(t => hasTopicTerm(leadText, t)))
+        || GEO_PLACES.find(p => (p.terms || []).some(t => hasTopicTerm(fullText, t)))
+        || null;
+    }
 
     if (!matchedPlace) {
       if (resolvedRegion.code === 'andhra-pradesh') {
         matchedPlace = GEO_PLACES.find(p => p.code === 'amaravati');
-      } else if (resolvedRegion.code === 'telangana' || resolvedRegion.code === 'ts-ap' || channel?.id === 'ts-ap') {
+      } else if (resolvedRegion.code === 'telangana' || resolvedRegion.code === 'telugu-states' || resolvedRegion.code === 'ts-ap' || isTeluguChannel(channel)) {
         matchedPlace = GEO_PLACES.find(p => p.code === 'hyderabad');
       } else {
         matchedPlace = GEO_PLACES.find(p => p.code === 'delhi-ncr');
       }
     }
 
-    const isNationalFallback = !GEO_PLACES.some(p => (p.terms || []).some(t => hasTopicTerm(fullText, t))) && channel?.id && channel.id !== 'ts-ap';
-    const city = isNationalFallback ? '' : matchedPlace.city;
+    const hasGeoMention = Boolean(sheetLocLower) || GEO_PLACES.some(p => (p.terms || []).some(t => hasTopicTerm(fullText, t)));
+    const isNationalFallback = !hasGeoMention && !isTeluguChannel(channel);
+    const customCity = sheetLocRaw && !/^(?:telangana|andhra pradesh|ap|ts|india)$/i.test(sheetLocLower) && sheetLocRaw.length <= 28
+      ? sheetLocRaw
+      : '';
+    const city = isNationalFallback ? '' : (customCity || matchedPlace.city);
     const state = isNationalFallback ? 'India' : matchedPlace.state;
     const country = channel?.defaultCountry || 'IN';
-    const locationDisplay = city && state && state !== 'India' && city !== state
+    const locationDisplay = city && state && state !== 'India' && city.toLowerCase() !== state.toLowerCase()
       ? `${city}, ${state}`
       : (city || state || 'India');
 
@@ -826,6 +857,13 @@
       isTelugu,
       isSensitive
     });
+    if (story.beat) {
+      beatInfo.beatEn = String(story.beat).trim();
+    }
+
+    const cleanCustomTag = customCity && !GEO_PLACES.some(p => p.city.toLowerCase() === customCity.toLowerCase())
+      ? `#${customCity.replace(/[^A-Za-z0-9\u0C00-\u0C7F]+/g, '')}`
+      : '';
 
     return {
       geoCode,
@@ -835,7 +873,7 @@
       locationDisplay,
       latitude: matchedPlace.lat,
       longitude: matchedPlace.lng,
-      cityTag: isNationalFallback ? '#India' : matchedPlace.cityTag,
+      cityTag: isNationalFallback ? '#India' : (cleanCustomTag || matchedPlace.cityTag),
       stateTag: isNationalFallback ? '#IndiaNews' : matchedPlace.stateTag,
       locationPageId,
       language: String(channel?.defaultLanguage || (isTelugu ? 'te' : 'en')).trim(),
@@ -857,7 +895,7 @@
       : [...new Set([sig.cityTag, ...autoTags].filter(Boolean))];
     const nonBrandTags = candidateTags.filter(t => t.toLowerCase() !== brandTag.toLowerCase()).slice(0, 5);
     const tags = [...nonBrandTags, brandTag];
-    const keywords = extractSearchKeywords(fullText, region, channel);
+    const keywords = extractSearchKeywords(fullText, region, channel, story.customKeywords);
     const handle = channel?.brandHandle || `@${channel?.postingBrand || channel?.brandName || 'enrootone.telugu.news'}`;
     const publisher = story.publisher || cardData.source || channel?.brandName || 'EnrootOne';
     const creditPart = cardData.imageCredit ? ` | ${cardData.imageCredit}` : '';
@@ -871,8 +909,9 @@
       .trim();
     const minCustomCapLen = story.videoUrl ? 12 : 40;
     if (curatedDesc && curatedDesc.length >= minCustomCapLen) {
+      const hasEmbeddedKeywords = /(?:^|\n)Keywords:/im.test(curatedDesc);
       const curatedLines = [curatedDesc, '', locationLine, `Credits: Source ${publisher}${creditPart}`];
-      if (keywords.length) curatedLines.push(`Keywords: ${keywords.join(', ')}`);
+      if (!hasEmbeddedKeywords && keywords.length) curatedLines.push(`Keywords: ${keywords.join(', ')}`);
       if (tags.length) curatedLines.push(tags.join(' '));
       return curatedLines.join('\n').trim();
     }
@@ -944,9 +983,13 @@
       fbTags.join(' ')
     ].filter(Boolean).join('\n').trim();
 
-    // YouTube Shorts SEO: entity + place title <= 100 chars, clean description, focused tags
-    const cleanHead = headlineText.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
-    const ytBase = (sig.city && !cleanHead.toLowerCase().includes(sig.city.toLowerCase()) && cleanHead.length + sig.city.length + 12 <= 100)
+    // YouTube Shorts & FB Reel SEO: prefer explicit Sheet ytTitle when supplied
+    const explicitYtTitle = String(story.ytTitle || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
+    const fbReelTitle = explicitYtTitle
+      ? explicitYtTitle.replace(/\s*#shorts\b/gi, '').trim().slice(0, 240)
+      : headlineText;
+    const cleanHead = (explicitYtTitle || headlineText).replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
+    const ytBase = (!explicitYtTitle && sig.city && !cleanHead.toLowerCase().includes(sig.city.toLowerCase()) && cleanHead.length + sig.city.length + 12 <= 100)
       ? `${sig.city}: ${cleanHead}`
       : cleanHead;
     const ytSuffix = ' #Shorts';
@@ -968,6 +1011,7 @@
     ].join('\n').slice(0, 4800).trim();
 
     const youtubeTags = [...new Set([
+      ...(Array.isArray(story.customKeywords) ? story.customKeywords : []),
       sig.city,
       sig.state,
       'India',
@@ -981,6 +1025,7 @@
     return {
       instagram: igCaption,
       facebook,
+      facebookReelTitle: fbReelTitle,
       youtubeTitle,
       youtubeDescription,
       youtubeTags,
@@ -988,7 +1033,7 @@
     };
   }
 
-  window.ENROOTONE_MATCHER = {
+  window.ENROOTONE_EDITORIAL = {
     cleanHeadline,
     fitCleanHeadline,
     fitCompleteSentences,

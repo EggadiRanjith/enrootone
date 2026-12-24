@@ -8,17 +8,19 @@ import {
   isPostSubmodeEnabled,
   loadChannelConfig,
   loadState,
+  normalizeChannelId,
   pickBalancedBatch,
-  rankStoriesByImportance,
   resolveStoryMediaNode,
   saveState
-} from '../src/automation/collect.mjs';
-import { classifyTonePolicy, polishStoryWithSafeAI } from '../src/automation/ai_polish.mjs';
+} from '../src/automation/sheet_collector.mjs';
+import { pickChannelMaxReelSeconds, rankStoriesForReach, shouldPublishToFacebookFeed } from '../src/automation/reach_router.mjs';
+import { classifyTonePolicy, formatStoryForPublish } from '../src/automation/story_formatter.mjs';
 import { createBatchRenderer, removeDirSafe } from '../src/automation/render_carousel.mjs';
 import { CLIP_DURATION_FRAMES, createVideoRenderer } from '../src/automation/render_video.mjs';
-import { destroyCloudinaryAssets, destroySourceCloudinaryVideo, isCloudinaryConfigured, uploadTempPngsToCloudinary, uploadTempVideoToCloudinary } from '../src/automation/storage_host.mjs';
+import { destroyCloudinaryAssets, destroySourceCloudinaryVideo, isCloudinaryConfigured, uploadTempPngsToCloudinary, uploadTempVideoToCloudinary } from '../src/automation/cloudinary_host.mjs';
 import { postFacebookFirstComment, postInstagramFirstComment, publishFacebookCarousel, publishFacebookReel, publishFacebookSinglePhoto, publishFacebookVideo, publishInstagramCarousel, publishInstagramReel, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 import { isYoutubeConfigured, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
+import { loadLocalEnv, resolveChannelCredentials, resolveChannelSheetSource } from '../src/automation/env_loader.mjs';
 import {
   loadPendingQueue,
   notifyTelegramApproval,
@@ -26,33 +28,15 @@ import {
   runQualityGate,
   savePendingQueue,
   shouldHoldForHumanApproval
-} from '../src/automation/gatekeeper.mjs';
+} from '../src/automation/quality_gate.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const OUT_ROOT = path.join(REPO_ROOT, 'out');
 
-async function loadLocalEnvIfPresent(envPath) {
-  try {
-    const raw = await fs.readFile(envPath, 'utf8');
-    for (const line of raw.split(/\r?\n/)) {
-      const trimmed = line.trim();
-      if (!trimmed || trimmed.startsWith('#')) continue;
-      const eq = trimmed.indexOf('=');
-      if (eq <= 0) continue;
-      const key = trimmed.slice(0, eq).trim();
-      let val = trimmed.slice(eq + 1).trim();
-      if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
-        val = val.slice(1, -1);
-      }
-      if (!(key in process.env)) process.env[key] = val;
-    }
-  } catch (_) {}
-}
-
 function parseFlags(argv) {
   const flags = {
-    channelId: process.env.CHANNEL_ID?.trim() || 'ts-ap',
+    channelId: normalizeChannelId(process.env.CHANNEL_ID || 'telugu'),
     dryRun: argv.includes('--dry-run'),
     skipRender: argv.includes('--skip-render'),
     carouselOnly: argv.includes('--carousel'),
@@ -61,7 +45,7 @@ function parseFlags(argv) {
     approveId: process.env.APPROVE_ID?.trim() || ''
   };
   for (const arg of argv) {
-    if (arg.startsWith('--channel=')) flags.channelId = arg.slice(10).trim();
+    if (arg.startsWith('--channel=')) flags.channelId = normalizeChannelId(arg.slice(10));
     if (arg.startsWith('--mode=')) flags.mode = arg.slice(7).trim();
     if (arg.startsWith('--max=')) flags.maxPosts = Math.max(1, Number(arg.slice(6)) || 1);
     if (arg.startsWith('--approve=')) flags.approveId = arg.slice(10).trim();
@@ -69,24 +53,7 @@ function parseFlags(argv) {
   return flags;
 }
 
-export function resolveChannelCredentials(channel) {
-  const prefix = channel?.envPrefix || 'TSAP';
-  const isDefault = channel?.id === 'ts-ap';
-  return {
-    accessToken: (process.env[`META_PAGE_ACCESS_TOKEN_${prefix}`] || (isDefault ? process.env.META_PAGE_ACCESS_TOKEN : '') || '').trim(),
-    igUserId: (process.env[`META_IG_USER_ID_${prefix}`] || (isDefault ? process.env.META_IG_USER_ID : '') || '').trim(),
-    fbPageId: (process.env[`META_FB_PAGE_ID_${prefix}`] || (isDefault ? process.env.META_FB_PAGE_ID : '') || '').trim()
-  };
-}
-
-export function resolveChannelSheetSource(channel, env = process.env) {
-  const prefix = String(channel?.envPrefix || 'TSAP').trim().toUpperCase();
-  const isDefault = !channel || channel?.id === 'ts-ap';
-  return {
-    sheetId: String(channel?.sheetId || env[`SHEET_ID_${prefix}`] || (isDefault ? env.SHEET_ID : '') || '').trim(),
-    webhookUrl: String(env[`SHEET_WEBHOOK_URL_${prefix}`] || (isDefault ? env.SHEET_WEBHOOK_URL : '') || '').trim()
-  };
-}
+export { resolveChannelCredentials, resolveChannelSheetSource };
 
 async function cleanupOldOutputDirs(dirPath = OUT_ROOT) {
   try {
@@ -108,11 +75,11 @@ function buildRetrySkipSet(failedList, maxRetries = 2) {
 }
 
 function validatePublishConfig({ accessToken, igUserId, fbPageId }, channel, mode = 'carousel') {
-  const prefix = channel?.envPrefix || 'TSAP';
+  const prefix = channel?.envPrefix || 'TELUGU';
   const ytOnlyReady = mode === 'video' && isYoutubeConfigured(process.env, channel) && !accessToken && !igUserId && !fbPageId;
   if (ytOnlyReady) return;
   if (!accessToken || (!igUserId && !fbPageId)) {
-    throw new Error(`Failure check [${channel?.id || 'ts-ap'}]: Missing META_PAGE_ACCESS_TOKEN_${prefix} or target IG/FB ID.`);
+    throw new Error(`Failure check [${channel?.id || 'telugu'}]: Missing META_PAGE_ACCESS_TOKEN_${prefix} or target IG/FB ID.`);
   }
   if (igUserId && !isCloudinaryConfigured()) {
     throw new Error('Failure check: Instagram publishing requires CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET.');
@@ -125,34 +92,76 @@ function buildCarouselAltTexts(item, slideCount) {
   const headline = String(card.headline || item?.story?.title || '').trim();
   const summary = String(card.summary || '').trim();
   const brand = String(card.brandBadge || channelBrandFallback(item)).trim();
+  const kwList = Array.isArray(item?.story?.customKeywords) ? item.story.customKeywords.slice(0, 4).join(', ') : '';
+  const kwSuffix = kwList ? ` | Keywords: ${kwList}` : '';
   const geoSuffix = sig?.locationDisplay ? ` | ${sig.locationDisplay}, India (${sig.beatEn || 'News'})` : '';
-  const out = [`${headline} — ${summary}${geoSuffix} | ${brand}`.slice(0, 900)];
+  const out = [`${headline} — ${summary}${geoSuffix}${kwSuffix} | ${brand}`.slice(0, 900)];
   const slides = Array.isArray(card.slides) ? card.slides : [];
   for (let i = 1; i < slideCount; i++) {
     const s = slides[i - 1] || {};
     const excerpt = String(s.body || '').replace(/\s+/g, ' ').trim().slice(0, 520);
-    out.push(`${headline} | ${excerpt}${geoSuffix} | ${brand}`.slice(0, 900));
+    out.push(`${headline} | ${excerpt}${geoSuffix}${kwSuffix} | ${brand}`.slice(0, 900));
   }
   return out;
 }
 
-async function notifySheetStatus(story, status, statusField = 'status', webhookOverride = '') {
+function formatIstStamp(ms = Date.now()) {
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Kolkata',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    }).formatToParts(new Date(ms));
+    const map = {};
+    for (const p of parts) map[p.type] = p.value;
+    return `${map.year}-${map.month}-${map.day} ${map.hour}:${map.minute}`;
+  } catch (_) {
+    return new Date(ms).toISOString().slice(0, 16).replace('T', ' ');
+  }
+}
+
+export function formatLiveLinks(publishedResults = {}) {
+  const parts = [];
+  if (publishedResults.instagramId) parts.push(`IG:id=${publishedResults.instagramId}`);
+  if (publishedResults.facebookPermalink) {
+    const fb = String(publishedResults.facebookPermalink).trim();
+    parts.push(`FB:${fb.startsWith('http') ? fb : `https://www.facebook.com${fb}`}`);
+  } else if (publishedResults.facebookPostId || publishedResults.facebookId) {
+    parts.push(`FB:id=${publishedResults.facebookPostId || publishedResults.facebookId}`);
+  }
+  if (publishedResults.youtubeUrl) parts.push(`YT:${publishedResults.youtubeUrl}`);
+  return parts.join(' | ').slice(0, 480);
+}
+
+async function notifySheetStatus(story, status, statusField = 'status', webhookOverride = '', meta = {}) {
   const hook = String(webhookOverride || '').trim();
   if (!hook || story?.sourceType !== 'sheet_curator') return;
   const col = statusField || story.statusField || 'status';
+  const payload = {
+    action: 'markStatus',
+    rowNumber: story.sheetRow || null,
+    articleUrl: story.link,
+    headline: story.title,
+    status,
+    statusColumn: col
+  };
+  if (meta?.reason) payload.decisionReason = String(meta.reason).slice(0, 240);
+  if (meta?.postedAt) payload.postedAt = String(meta.postedAt).slice(0, 40);
+  if (meta?.liveLinks) payload.liveLinks = String(meta.liveLinks).slice(0, 480);
+  if (meta?.companionColumn && meta?.companionStatus) {
+    payload.companionColumn = String(meta.companionColumn);
+    payload.companionStatus = String(meta.companionStatus);
+  }
   try {
     const res = await fetch(hook, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       signal: AbortSignal.timeout(10000),
-      body: JSON.stringify({
-        action: 'markStatus',
-        rowNumber: story.sheetRow || null,
-        articleUrl: story.link,
-        headline: story.title,
-        status,
-        statusColumn: col
-      })
+      body: JSON.stringify(payload)
     });
     if (!res.ok) {
       console.warn(`  Sheet status sync warning (${status}): HTTP ${res.status}`);
@@ -266,7 +275,7 @@ async function publishItemWithChecks({
             videoUrl: publicUrls[0],
             file: files[0],
             caption: fbCaption,
-            title: item.cardData?.headline || item.story?.title || '',
+            title: item.platformCaptions?.facebookReelTitle || item.cardData?.headline || item.story?.title || '',
             placeId: locationPageId
           }).then(fbRes => {
             publishedResults.facebookId = fbRes.id;
@@ -294,23 +303,28 @@ async function publishItemWithChecks({
           })
         );
       } else {
-        publishTasks.push(
-          publishFacebookSinglePhoto({
-            fbPageId,
-            accessToken,
-            file: files[0],
-            publicImageUrl: publicUrls[0],
-            caption: fbCaption,
-            placeId: locationPageId
-          }).then(fbRes => {
-            publishedResults.facebookId = fbRes.id;
-            console.log(`  Published Facebook Single Photo Post ID: ${fbRes.id}`);
-          }).catch(err => {
-            publishedResults.facebookError = err.message;
-            platformErrors.push(`Facebook: ${err.message}`);
-            console.error(`  Facebook publish FAILED: ${err.message}`);
-          })
-        );
+        const fbFeedGate = shouldPublishToFacebookFeed({ story: item.story, channel, mode });
+        if (!fbFeedGate.allow) {
+          console.log(`  Facebook Single Photo skipped cleanly: ${fbFeedGate.reason}`);
+        } else {
+          publishTasks.push(
+            publishFacebookSinglePhoto({
+              fbPageId,
+              accessToken,
+              file: files[0],
+              publicImageUrl: publicUrls[0],
+              caption: fbCaption,
+              placeId: locationPageId
+            }).then(fbRes => {
+              publishedResults.facebookId = fbRes.id;
+              console.log(`  Published Facebook Single Photo Post ID: ${fbRes.id}`);
+            }).catch(err => {
+              publishedResults.facebookError = err.message;
+              platformErrors.push(`Facebook: ${err.message}`);
+              console.error(`  Facebook publish FAILED: ${err.message}`);
+            })
+          );
+        }
       }
     }
 
@@ -396,8 +410,19 @@ async function publishItemWithChecks({
         title: item.cardData.headline,
         link: item.story.link,
         presetId: item.preset.id,
+        category: item.cardData.category || '',
+        kicker: item.story.kicker || '',
+        sheetLocation: item.story.sheetLocation || '',
+        viralityAngle: item.story.viralityAngle || '',
+        priority: item.story.priority || '',
+        formatTarget: item.story.formatTarget || '',
+        abVariant: item.story.abVariant || '',
         mode,
         slides: files.length,
+        durationSeconds: files[0]?.durationSeconds || null,
+        hookTrimSec: files[0]?.hookTrimSec || 0,
+        headlineLength: String(item.cardData.headline || '').length,
+        istHour: Number(new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', hour12: false })),
         isIncidentVideo: mode === 'video' && Boolean(item.story?.videoUrl),
         aiUsed: item.media?.sourceKind === 'ai_openai' || Boolean(item.aiUsed),
         mediaSource: item.media?.sourceKind || (item.cardData?.imageUrl ? 'news_image' : 'backdrop_only'),
@@ -434,7 +459,7 @@ async function publishItemWithChecks({
 }
 
 async function run() {
-  await loadLocalEnvIfPresent(path.join(REPO_ROOT, '.env'));
+  await loadLocalEnv(path.join(REPO_ROOT, '.env'));
   const flags = parseFlags(process.argv.slice(2));
   const channel = await loadChannelConfig(REPO_ROOT, flags.channelId);
   const c = channel.constraints || {};
@@ -498,40 +523,70 @@ async function run() {
       throw new Error(`Approval failure [${channel.id}]: story "${flags.approveId}" not found in pending queue (${pendingQueue.length} pending).`);
     }
     if (!flags.dryRun) {
-      validatePublishConfig({ accessToken, igUserId, fbPageId }, channel);
-      await verifyMetaAccessToken(accessToken);
+      validatePublishConfig({ accessToken, igUserId, fbPageId }, channel, postMode);
+      if (accessToken) await verifyMetaAccessToken(accessToken);
     }
 
     const storyDir = path.join(outChannelRoot, target.id);
-    const renderer = flags.skipRender ? null : await createBatchRenderer(REPO_ROOT);
+    const renderer = (!flags.skipRender && postMode !== 'video') ? await createBatchRenderer(REPO_ROOT) : null;
+    const vidRenderer = (!flags.skipRender && postMode === 'video') ? await createVideoRenderer(REPO_ROOT) : null;
+    let incidentVideoPath = '';
     try {
       const renderCard = { ...target.cardData };
-      if (renderCard.imageUrl && !renderCard.imageUrl.startsWith('data:')) {
+      if (postMode === 'video' && target.story?.videoUrl && !flags.skipRender) {
+        const downloaded = await downloadIncidentVideo(target.story.videoUrl, storyDir);
+        if (downloaded?.filePath) incidentVideoPath = downloaded.filePath;
+      }
+      if (!incidentVideoPath && renderCard.imageUrl && !renderCard.imageUrl.startsWith('data:')) {
         const refreshedMedia = await resolveStoryMediaNode(target.story || {});
         if (refreshedMedia.imageUrl) renderCard.imageUrl = refreshedMedia.imageUrl;
       }
-      const files = renderer
-        ? await renderer.renderOne({ presetId: target.preset.id, cardData: renderCard, outDir: storyDir })
-        : [];
+      let files = [];
+      if (vidRenderer) {
+        files = await vidRenderer.renderVideoOne({
+          presetId: target.preset.id,
+          cardData: renderCard,
+          outDir: storyDir,
+          durationFrames: videoFrames,
+          incidentVideoPath,
+          maxClipSeconds: pickChannelMaxReelSeconds(channel, process.env)
+        });
+      } else if (renderer) {
+        files = await renderer.renderOne({ presetId: target.preset.id, cardData: renderCard, outDir: storyDir });
+      }
       const gate = runQualityGate({
         story: target.story,
         cardData: target.cardData,
         socialCaption: target.socialCaption,
         files,
-        skipRender: flags.skipRender
+        skipRender: flags.skipRender,
+        constraints: c,
+        mode: postMode
       });
       if (!gate.passed) {
         throw new Error(`Gatekeeper blocked approved story [${target.id}]: ${gate.reasons.join('; ')}`);
       }
       if (!flags.dryRun) {
-        await publishItemWithChecks({ channelId: channel.id, item: target, files, accessToken, igUserId, fbPageId, state, statePath });
+        await publishItemWithChecks({
+          channelId: channel.id,
+          channel,
+          item: target,
+          files,
+          mode: postMode,
+          accessToken,
+          igUserId,
+          fbPageId,
+          state,
+          statePath
+        });
         pendingQueue = pendingQueue.filter(p => p.id !== target.id);
         await savePendingQueue(pendingPath, pendingQueue);
       } else {
-        console.log(`[DRY-RUN][${channel.id}] Approved story [${target.id}] passed gatekeeper (${files.length} PNGs).`);
+        console.log(`[DRY-RUN][${channel.id}] Approved story [${target.id}] passed gatekeeper (${files.length} asset(s)).`);
       }
     } finally {
       if (renderer) await renderer.close();
+      if (vidRenderer) await vidRenderer.close();
       if (!keepLocal) await removeDirSafe(storyDir);
     }
     return;
@@ -579,13 +634,18 @@ async function run() {
 
   const targetCount = Math.min(freshPool.length, maxPosts);
   const useChronologicalOnly = process.env.CHRONOLOGICAL_ONLY === 'true';
-  const rankedPool = useChronologicalOnly ? freshPool : rankStoriesByImportance(freshPool);
+  let learnings = null;
+  try {
+    learnings = JSON.parse(await fs.readFile(path.join(REPO_ROOT, 'data', 'growth', 'learnings.json'), 'utf8'));
+  } catch (_) {}
+  const rankedPool = useChronologicalOnly ? freshPool : rankStoriesForReach(freshPool, { channel, learnings });
   const candidatePool = useBalanced
     ? pickBalancedBatch(rankedPool, rankedPool.length, state)
     : rankedPool;
   console.log(`[${channel.id}] (${channel.postingBrand || channel.brandName}) Draining up to ${targetCount} READY stories (${freshPool.length} queued, mode=${postMode}, dryRun=${flags.dryRun}).`);
 
-  const batchRenderer = flags.skipRender ? null : await createBatchRenderer(REPO_ROOT);
+  const needsBatchRenderer = !flags.skipRender && candidatePool.some(s => !s.videoUrl);
+  const batchRenderer = needsBatchRenderer ? await createBatchRenderer(REPO_ROOT) : null;
   const videoRenderer = (!flags.skipRender && postMode === 'video') ? await createVideoRenderer(REPO_ROOT) : null;
   let failureCount = 0;
   let succeededCount = 0;
@@ -604,7 +664,9 @@ async function run() {
             state.seen[rawStory.id] = Date.now();
             advanceSheetCursor(state, rawStory);
             await saveState(statePath, state);
-            await notifySheetStatus(rawStory, 'SKIPPED', statusField, channelWebhookUrl);
+            await notifySheetStatus(rawStory, 'SKIPPED', statusField, channelWebhookUrl, {
+              reason: 'Skipped carousel: video_url provided (handled by video workflow)'
+            });
           }
           continue;
         }
@@ -626,7 +688,9 @@ async function run() {
             state.seen[story.id] = Date.now();
             advanceSheetCursor(state, story);
             await saveState(statePath, state);
-            await notifySheetStatus(story, 'SKIPPED', statusField, channelWebhookUrl);
+            await notifySheetStatus(story, 'SKIPPED', statusField, channelWebhookUrl, {
+              reason: `Skipped: insufficient source text (${rawSourceChars} < 420 chars)`
+            });
           }
           continue;
         }
@@ -669,7 +733,7 @@ async function run() {
           console.log(`  Media Gate: ${auditLine}`);
         }
 
-        const polished = await polishStoryWithSafeAI(story, media, REPO_ROOT, channel);
+        const polished = await formatStoryForPublish(story, media, REPO_ROOT, channel);
         console.log(`  Template: ${polished.preset.id} (${polished.preset.name}) | Tone: ${polished.toneMode} | Mode: Direct Sheet (0 API calls)`);
 
         // Reject thin covers on text/carousel/card runs; incident video clips with minimal text bypass text minimums cleanly.
@@ -688,7 +752,9 @@ async function run() {
             state.seen[story.id] = Date.now();
             advanceSheetCursor(state, story);
             await saveState(statePath, state);
-            await notifySheetStatus(story, 'SKIPPED', statusField, channelWebhookUrl);
+            await notifySheetStatus(story, 'SKIPPED', statusField, channelWebhookUrl, {
+              reason: `Skipped cover gate: ${coverGate.reasons.join('; ')}`
+            });
           }
           continue;
         }
@@ -702,9 +768,10 @@ async function run() {
               outDir: storyDir,
               durationFrames: videoFrames,
               incidentVideoPath,
-              videoLayoutStyle: process.env.VIDEO_LAYOUT_STYLE || channel.videoLayoutStyle || 'cinema-9x16'
+              maxClipSeconds: pickChannelMaxReelSeconds(channel, process.env)
             });
-            console.log(`  Rendered ${files[0]?.durationSeconds || 3.1}s MP4 video -> ${files[0]?.filePath}`);
+            const trimNote = files[0]?.hookTrimSec > 0 ? ` (hook-trimmed ${files[0].hookTrimSec}s intro)` : '';
+            console.log(`  Rendered ${files[0]?.durationSeconds || 3.1}s MP4 video${trimNote} -> ${files[0]?.filePath}`);
           } else if (batchRenderer) {
             files = await batchRenderer.renderOne({ presetId: polished.preset.id, cardData: polished.cardData, outDir: storyDir });
             console.log(`  Rendered ${files.length} PNG slides -> ${storyDir}`);
@@ -733,7 +800,9 @@ async function run() {
             state.seen[story.id] = Date.now();
             advanceSheetCursor(state, story);
             await saveState(statePath, state);
-            await notifySheetStatus(story, 'SKIPPED', statusField, channelWebhookUrl);
+            await notifySheetStatus(story, 'SKIPPED', statusField, channelWebhookUrl, {
+              reason: `Skipped quality gate: ${gate.reasons.join('; ')}`
+            });
           }
           if (!isSparseOnly) failureCount += 1;
           continue;
@@ -805,7 +874,7 @@ async function run() {
         }
 
         validatePublishConfig({ accessToken, igUserId, fbPageId }, channel, postMode);
-        await publishItemWithChecks({
+        const pubRes = await publishItemWithChecks({
           channelId: channel.id,
           channel,
           item: { story, media, ...polished },
@@ -825,7 +894,21 @@ async function run() {
         }
         advanceSheetCursor(state, story);
         await saveState(statePath, state);
-        await notifySheetStatus(story, 'POSTED', statusField, channelWebhookUrl);
+        const publishedPlatforms = [
+          pubRes?.instagramId ? 'IG' : '',
+          pubRes?.facebookId ? 'FB' : '',
+          pubRes?.youtubeId ? 'YT' : ''
+        ].filter(Boolean).join('+');
+        const markImageVideoNa = postMode === 'carousel'
+          && !story.videoUrl
+          && channel?.staticVideoEnabled === false
+          && channel?.videoStatusColumn;
+        await notifySheetStatus(story, 'POSTED', statusField, channelWebhookUrl, {
+          reason: `Published ${publishedPlatforms || postMode}${story.abVariant ? ` [${story.abVariant}]` : ''}`,
+          postedAt: formatIstStamp(),
+          liveLinks: formatLiveLinks(pubRes || {}),
+          ...(markImageVideoNa ? { companionColumn: channel.videoStatusColumn, companionStatus: 'N/A' } : {})
+        });
         succeededCount += 1;
 
         if (succeededCount < targetCount && idx < candidatePool.length - 1 && postDelayMs > 0) {
@@ -840,7 +923,10 @@ async function run() {
           succeededCount += 1;
           if (!flags.dryRun) {
             advanceSheetCursor(state, rawStory);
-            await notifySheetStatus(rawStory, 'POSTED', statusField, channelWebhookUrl);
+            await notifySheetStatus(rawStory, 'POSTED', statusField, channelWebhookUrl, {
+              reason: `Partial publish (${err.message.slice(0, 140)})`,
+              postedAt: formatIstStamp()
+            });
           }
         }
         console.error(`  Story [${rawStory.id}] FAILED:`, err.message);
@@ -852,6 +938,14 @@ async function run() {
             at: Date.now()
           });
           await saveState(statePath, state);
+        }
+        if (!flags.dryRun && !err.partialSuccess) {
+          const failCountForStory = state.failed.filter(f => f?.id === rawStory.id).length;
+          if (failCountForStory >= maxRetries) {
+            await notifySheetStatus(rawStory, 'FAILED', statusField, channelWebhookUrl, {
+              reason: `FAILED (${failCountForStory}x): ${err.message.slice(0, 180)}`
+            });
+          }
         }
       } finally {
         if (!keepLocal) {

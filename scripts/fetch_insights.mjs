@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { loadLocalEnv, resolveChannelCredentials } from '../src/automation/env_loader.mjs';
 import { resolvePageAccessToken } from '../src/automation/meta_publisher.mjs';
 import { isYoutubeConfigured, refreshYoutubeAccessToken, resolveYoutubeCredentials } from '../src/automation/youtube_publisher.mjs';
 
@@ -33,46 +34,38 @@ async function fetchFacebook30d({ fbPageId, accessToken }) {
   const since = Math.floor((Date.now() - 30 * 24 * 3600 * 1000) / 1000);
   const until = Math.floor(Date.now() / 1000);
 
-  let pageInfo = {};
-  try {
-    pageInfo = await graphGet(`/${encodeURIComponent(fbPageId)}`, {
-      fields: 'id,name,fan_count,followers_count,link',
-      access_token: pageToken
-    });
-  } catch (err) {
-    pageInfo = { error: err.message };
-  }
-
-  const pageMetrics = {};
-  for (const metric of [
+  const pageMetricList = [
     'page_views_total',
     'page_post_engagements',
     'page_video_views',
     'page_daily_follows_unique',
     'page_follows'
-  ]) {
-    try {
-      const m = await graphGet(`/${encodeURIComponent(fbPageId)}/insights`, {
-        metric,
-        period: 'day',
-        since,
-        until,
-        access_token: pageToken
-      });
-      pageMetrics[metric] = sumInsightValues(m?.data?.[0]);
-    } catch (err) {
-      pageMetrics[metric] = `ERR: ${err.message}`;
-    }
-  }
+  ];
 
-  let recentPosts = [];
-  try {
-    const postsRes = await graphGet(`/${encodeURIComponent(fbPageId)}/published_posts`, {
+  const [pageInfo, pageMetricPairs, recentPosts, recentReels, recentVideos] = await Promise.all([
+    graphGet(`/${encodeURIComponent(fbPageId)}`, {
+      fields: 'id,name,fan_count,followers_count,link',
+      access_token: pageToken
+    }).catch(err => ({ error: err.message })),
+    Promise.all(pageMetricList.map(async metric => {
+      try {
+        const m = await graphGet(`/${encodeURIComponent(fbPageId)}/insights`, {
+          metric,
+          period: 'day',
+          since,
+          until,
+          access_token: pageToken
+        });
+        return [metric, sumInsightValues(m?.data?.[0])];
+      } catch (err) {
+        return [metric, `ERR: ${err.message}`];
+      }
+    })),
+    graphGet(`/${encodeURIComponent(fbPageId)}/published_posts`, {
       fields: 'id,created_time,permalink_url,message,shares,reactions.summary(true),comments.summary(true)',
       limit: 20,
       access_token: pageToken
-    });
-    recentPosts = await Promise.all((postsRes?.data || []).map(async p => {
+    }).then(postsRes => Promise.all((postsRes?.data || []).map(async p => {
       let postReach = null;
       let postImpressions = null;
       try {
@@ -96,38 +89,24 @@ async function fetchFacebook30d({ fbPageId, accessToken }) {
         comments: p.comments?.summary?.total_count || 0,
         shares: p.shares?.count || 0
       };
-    }));
-  } catch (err) {
-    recentPosts = [{ error: err.message }];
-  }
-
-  let recentReels = [];
-  try {
-    const reelsRes = await graphGet(`/${encodeURIComponent(fbPageId)}/video_reels`, {
+    }))).catch(err => [{ error: err.message }]),
+    graphGet(`/${encodeURIComponent(fbPageId)}/video_reels`, {
       fields: 'id,created_time,permalink_url,description,views,length,status',
       limit: 20,
       access_token: pageToken
-    });
-    recentReels = (reelsRes?.data || []).map(v => ({
+    }).then(reelsRes => (reelsRes?.data || []).map(v => ({
       id: v.id,
       createdTime: v.created_time,
       permalink: v.permalink_url ? `https://www.facebook.com${v.permalink_url}` : '',
       title: String(v.description || '').split('\n')[0].slice(0, 80),
       views: v.views ?? 0,
       status: v.status?.video_status || ''
-    }));
-  } catch (err) {
-    recentReels = [{ error: err.message }];
-  }
-
-  let recentVideos = [];
-  try {
-    const vidsRes = await graphGet(`/${encodeURIComponent(fbPageId)}/videos`, {
+    }))).catch(err => [{ error: err.message }]),
+    graphGet(`/${encodeURIComponent(fbPageId)}/videos`, {
       fields: 'id,created_time,permalink_url,description,views,length,status',
       limit: 20,
       access_token: pageToken
-    });
-    recentVideos = await Promise.all((vidsRes?.data || []).map(async v => {
+    }).then(vidsRes => Promise.all((vidsRes?.data || []).map(async v => {
       let videoInsights = {};
       try {
         const vi = await graphGet(`/${encodeURIComponent(v.id)}/video_insights`, {
@@ -149,10 +128,9 @@ async function fetchFacebook30d({ fbPageId, accessToken }) {
         uniqueViews: videoInsights.total_video_views_unique ?? null,
         avgWatchMs: videoInsights.total_video_avg_time_watched ?? null
       };
-    }));
-  } catch (err) {
-    recentVideos = [{ error: err.message }];
-  }
+    }))).catch(err => [{ error: err.message }])
+  ]);
+  const pageMetrics = Object.fromEntries(pageMetricPairs);
 
   return {
     configured: true,
@@ -169,51 +147,31 @@ async function fetchInstagram30d({ igUserId, accessToken }) {
   const since = Math.floor((Date.now() - 30 * 24 * 3600 * 1000) / 1000);
   const until = Math.floor(Date.now() / 1000);
 
-  let profile = {};
-  try {
-    profile = await graphGet(`/${encodeURIComponent(igUserId)}`, {
+  const [profile, reachVal, profileViewsVal, recentMedia] = await Promise.all([
+    graphGet(`/${encodeURIComponent(igUserId)}`, {
       fields: 'id,username,followers_count,media_count',
       access_token: accessToken
-    });
-  } catch (err) {
-    profile = { error: err.message };
-  }
-
-  const accountMetrics = {};
-  try {
-    const m = await graphGet(`/${encodeURIComponent(igUserId)}/insights`, {
+    }).catch(err => ({ error: err.message })),
+    graphGet(`/${encodeURIComponent(igUserId)}/insights`, {
       metric: 'reach',
       period: 'day',
       since,
       until,
       access_token: accessToken
-    });
-    accountMetrics.reach = sumInsightValues(m?.data?.[0]);
-  } catch (err) {
-    accountMetrics.reach = `ERR: ${err.message}`;
-  }
-  try {
-    const pv = await graphGet(`/${encodeURIComponent(igUserId)}/insights`, {
+    }).then(m => sumInsightValues(m?.data?.[0])).catch(err => `ERR: ${err.message}`),
+    graphGet(`/${encodeURIComponent(igUserId)}/insights`, {
       metric: 'profile_views',
       period: 'day',
       metric_type: 'total_value',
       since,
       until,
       access_token: accessToken
-    });
-    accountMetrics.profile_views = pv?.data?.[0]?.total_value?.value ?? sumInsightValues(pv?.data?.[0]);
-  } catch (err) {
-    accountMetrics.profile_views = `ERR: ${err.message}`;
-  }
-
-  let recentMedia = [];
-  try {
-    const mediaRes = await graphGet(`/${encodeURIComponent(igUserId)}/media`, {
+    }).then(pv => pv?.data?.[0]?.total_value?.value ?? sumInsightValues(pv?.data?.[0])).catch(err => `ERR: ${err.message}`),
+    graphGet(`/${encodeURIComponent(igUserId)}/media`, {
       fields: 'id,media_type,media_product_type,timestamp,permalink,caption,like_count,comments_count',
       limit: 20,
       access_token: accessToken
-    });
-    recentMedia = await Promise.all((mediaRes?.data || []).map(async m => {
+    }).then(mediaRes => Promise.all((mediaRes?.data || []).map(async m => {
       const insights = {};
       const wanted = m.media_product_type === 'REELS'
         ? 'reach,views,saved,shares'
@@ -237,10 +195,12 @@ async function fetchInstagram30d({ igUserId, accessToken }) {
         comments: m.comments_count || 0,
         ...insights
       };
-    }));
-  } catch (err) {
-    recentMedia = [{ error: err.message }];
-  }
+    }))).catch(err => [{ error: err.message }])
+  ]);
+  const accountMetrics = {
+    reach: reachVal,
+    profile_views: profileViewsVal
+  };
 
   return {
     configured: true,
@@ -362,14 +322,11 @@ function buildMarkdownSummary(report) {
 }
 
 async function main() {
+  await loadLocalEnv(path.join(REPO_ROOT, '.env'));
   const report = { generatedAt: new Date().toISOString(), channels: {} };
-  for (const chId of ['ts-ap', 'india']) {
+  const channelEntries = await Promise.all(['telugu', 'india'].map(async (chId) => {
     const cfg = JSON.parse(await fs.readFile(path.join(REPO_ROOT, 'config/channels', `${chId}.json`), 'utf8'));
-    const prefix = cfg.envPrefix || 'TSAP';
-    const isDefault = chId === 'ts-ap';
-    const accessToken = String(process.env[`META_PAGE_ACCESS_TOKEN_${prefix}`] || (isDefault ? process.env.META_PAGE_ACCESS_TOKEN : '') || '').trim();
-    const igUserId = String(process.env[`META_IG_USER_ID_${prefix}`] || (isDefault ? process.env.META_IG_USER_ID : '') || '').trim();
-    const fbPageId = String(process.env[`META_FB_PAGE_ID_${prefix}`] || (isDefault ? process.env.META_FB_PAGE_ID : '') || '').trim();
+    const { accessToken, igUserId, fbPageId } = resolveChannelCredentials(cfg);
 
     const [facebook, instagram, youtube] = await Promise.all([
       fetchFacebook30d({ fbPageId, accessToken }),
@@ -377,13 +334,14 @@ async function main() {
       fetchYoutubeSummary(cfg)
     ]);
 
-    report.channels[chId] = {
+    return [chId, {
       postingBrand: cfg.postingBrand,
       facebook,
       instagram,
       youtube
-    };
-  }
+    }];
+  }));
+  report.channels = Object.fromEntries(channelEntries);
 
   await fs.mkdir(path.join(REPO_ROOT, 'out'), { recursive: true });
   await fs.writeFile(path.join(REPO_ROOT, 'out/insights-30d.json'), JSON.stringify(report, null, 2), 'utf8');

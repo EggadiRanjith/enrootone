@@ -6,7 +6,6 @@ import {
   interpolateFocusX,
   resolveVideoMastheadVisibility
 } from './layout_policy.mjs';
-import { LegacyBoxedReelComposition } from './LegacyBoxedReelComposition.jsx';
 import perandoryFontUrl from '../../public/fonts/Perandory-Condensed.ttf';
 import playfairFontUrl from '../../public/fonts/PlayfairDisplay-VariableFont_wght.ttf';
 import anekTeluguFontUrl from '../../public/fonts/AnekTelugu-VariableFont_wdth,wght.ttf';
@@ -84,41 +83,6 @@ const CINEMA_THEMES = {
   SPOTLIGHT: { accent: '#c084fc', mastTail: 5 }
 };
 
-/**
- * Preserved export mapped to the EnrootOne editorial category palette.
- */
-export function resolveEmotionPalette(text = '', fallbackStyle = {}, opts = {}) {
-  const DESIGN = globalThis.ENROOTONE_DESIGN;
-  const cat = DESIGN?.classifyEditorialCategory
-    ? DESIGN.classifyEditorialCategory({
-      category: opts.category || fallbackStyle?.category || '',
-      kicker: opts.kicker || '',
-      headline: opts.headline || text,
-      summary: opts.summary || '',
-      body: text
-    })
-    : 'TRENDING';
-  const pal = DESIGN?.resolveCategoryPalette
-    ? DESIGN.resolveCategoryPalette(cat, opts.seed || text)
-    : {
-      id: 'trending-cinema',
-      category: 'TRENDING',
-      bg: '#06090f',
-      surface: '#0f172a',
-      ink: '#ffffff',
-      mastheadColor: '#f8fafc',
-      accent: '#60a5fa',
-      muted: '#cbd5e1',
-      border: '#1e293b',
-      dark: true
-    };
-  return {
-    ...pal,
-    mood: pal.category,
-    line: pal.border
-  };
-}
-
 function estimateWrappedLines(text, maxWidthPx, fontSize, isTelugu) {
   const clean = String(text || '').replace(/\s+/g, ' ').trim();
   if (!clean) return 1;
@@ -139,7 +103,7 @@ function estimateWrappedLines(text, maxWidthPx, fontSize, isTelugu) {
   return lines;
 }
 
-const CinemaReelComposition = ({
+export const NewsReelComposition = ({
   storyId = '',
   category = '',
   brandSuffix = 'telugu.news',
@@ -452,12 +416,4 @@ const CinemaReelComposition = ({
       </div>
     </AbsoluteFill>
   );
-};
-
-export const NewsReelComposition = (props) => {
-  const styleMode = String(props?.videoLayoutStyle || 'cinema-9x16').trim().toLowerCase();
-  if (styleMode === 'legacy-boxed' || styleMode === 'boxed' || styleMode === 'old') {
-    return <LegacyBoxedReelComposition {...props} />;
-  }
-  return <CinemaReelComposition {...props} />;
 };

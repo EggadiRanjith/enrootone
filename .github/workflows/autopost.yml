@@ -1,13 +1,14 @@
-name: EnrootOne Image Carousel Auto-Post (IG & FB)
+name: EnrootOne — Image Carousel Auto-Post
 
 on:
   schedule:
-    # Odd IST hours at :15 (7:15 AM to 9:15 PM IST), staggered 1h from Video Reels to avoid IG/FB feed collision
-    - cron: "45 1,3,5,7,9,11,13,15 * * *"
+    # Peak IST Carousel waves: 7:15 AM, 1:15 PM, 7:15 PM IST (01:45, 07:45, 13:45 UTC)
+    # 45-100m safe buffer after Gemini waves & 2.5-3h clear from Video Reels; Night Off 10:00 PM-7:14 AM IST
+    - cron: "45 1,7,13 * * *"
   workflow_dispatch:
     inputs:
       channel:
-        description: "Channel ID (ts-ap, india, or leave blank for all enabled channels)"
+        description: "Channel ID (telugu, india, or leave blank for all enabled channels)"
         required: false
         type: string
         default: ""
@@ -39,6 +40,7 @@ concurrency:
 jobs:
   autopost:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -47,12 +49,17 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: "npm"
 
       - name: Check automation switch & Sheet READY queue
         id: check
         env:
           SHEET_ID: ${{ secrets.SHEET_ID }}
           SHEET_WEBHOOK_URL: ${{ secrets.SHEET_WEBHOOK_URL }}
+          SHEET_ID_TELUGU: ${{ secrets.SHEET_ID_TELUGU }}
+          SHEET_WEBHOOK_URL_TELUGU: ${{ secrets.SHEET_WEBHOOK_URL_TELUGU }}
+          SHEET_ID_TSAP: ${{ secrets.SHEET_ID_TSAP }}
+          SHEET_WEBHOOK_URL_TSAP: ${{ secrets.SHEET_WEBHOOK_URL_TSAP }}
           SHEET_ID_INDIA: ${{ secrets.SHEET_ID_INDIA }}
           SHEET_WEBHOOK_URL_INDIA: ${{ secrets.SHEET_WEBHOOK_URL_INDIA }}
           INPUT_CHANNEL: ${{ github.event.inputs.channel }}
@@ -62,36 +69,36 @@ jobs:
         run: |
           node --input-type=module -e "
             import fs from 'node:fs/promises';
-            import { collectUnseenStories, isPostSubmodeEnabled, loadState } from './src/automation/collect.mjs';
+            import { collectUnseenStories, isPostSubmodeEnabled, loadState, normalizeChannelId } from './src/automation/sheet_collector.mjs';
             const reqCh = String(process.env.INPUT_CHANNEL || '').trim().toLowerCase();
-            const candidates = reqCh && reqCh !== 'all' ? [reqCh] : ['ts-ap', 'india'];
+            const candidates = reqCh && reqCh !== 'all' ? [normalizeChannelId(reqCh)] : ['telugu', 'india'];
             const hasApproveId = Boolean(String(process.env.INPUT_APPROVE_ID || '').trim());
             const isManualBypass = process.env.INPUT_DRY_RUN === 'true'
               || process.env.INPUT_FORCE_RUN === 'true'
               || hasApproveId;
-            const active = [];
-            for (const chId of candidates) {
+            const checked = await Promise.all(candidates.map(async (chId) => {
               let cfg;
               try {
                 cfg = JSON.parse(await fs.readFile('config/channels/' + chId + '.json', 'utf8'));
               } catch (_) {
                 console.log('[' + chId + '] Skipped: config/channels/' + chId + '.json not found.');
-                continue;
+                return null;
               }
               const prefix = String(cfg.envPrefix || chId).toUpperCase().replace(/[^A-Z0-9]/g, '');
-              const sheetId = String(process.env['SHEET_ID_' + prefix] || (chId === 'ts-ap' ? process.env.SHEET_ID : '') || cfg.sheetId || '').trim();
-              const webhookUrl = String(process.env['SHEET_WEBHOOK_URL_' + prefix] || (chId === 'ts-ap' ? process.env.SHEET_WEBHOOK_URL : '') || cfg.sheetWebhookUrl || '').trim();
+              const legacyPrefix = chId === 'telugu' ? 'TSAP' : '';
+              const sheetId = String(process.env['SHEET_ID_' + prefix] || (legacyPrefix ? process.env['SHEET_ID_' + legacyPrefix] : '') || (chId === 'telugu' ? process.env.SHEET_ID : '') || cfg.sheetId || '').trim();
+              const webhookUrl = String(process.env['SHEET_WEBHOOK_URL_' + prefix] || (legacyPrefix ? process.env['SHEET_WEBHOOK_URL_' + legacyPrefix] : '') || (chId === 'telugu' ? process.env.SHEET_WEBHOOK_URL : '') || cfg.sheetWebhookUrl || '').trim();
               if (!sheetId && !webhookUrl) {
                 console.log('[' + chId + '] Skipped: no Sheet ID or Webhook URL configured.');
-                continue;
+                return null;
               }
               if (!hasApproveId && !isPostSubmodeEnabled(cfg, 'carousel')) {
                 console.log('[' + chId + '] Stopped at initial check: Carousel posting (carouselEnabled=false) is OFF in Admin.');
-                continue;
+                return null;
               }
               if (!isManualBypass && cfg.automationEnabled !== true) {
                 console.log('[' + chId + '] Skipped cleanly: automationEnabled=false in config/channels/' + chId + '.json.');
-                continue;
+                return null;
               }
               if (!isManualBypass) {
                 const state = await loadState('data/state/' + chId + '.json', 72);
@@ -110,28 +117,34 @@ jobs:
                 const runnable = (res.stories || []).filter(s => isPostSubmodeEnabled(cfg, 'carousel', s));
                 if (res.sourceOk && runnable.length === 0) {
                   console.log('[' + chId + '] Fast skip (~4s): 0 unseen READY rows in Google Sheet.');
-                  continue;
+                  return null;
                 }
                 console.log('[' + chId + '] Proceeding: found ' + runnable.length + ' unseen READY row(s) (sourceOk=' + res.sourceOk + ').');
               } else {
                 console.log('[' + chId + '] Proceeding (manual bypass).');
               }
-              active.push(chId);
-            }
+              return chId;
+            }));
+            const active = checked.filter(Boolean);
             const shouldRun = active.length > 0;
             await fs.appendFile(process.env.GITHUB_OUTPUT, 'run=' + (shouldRun ? 'true' : 'false') + '\nchannels=' + active.join(',') + '\n');
           "
 
       - name: Install automation dependencies
         if: steps.check.outputs.run == 'true'
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
-      - name: Install Playwright Chromium & Telugu fonts
+      - name: Cache Playwright Chromium
         if: steps.check.outputs.run == 'true'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends fonts-noto-core
-          npx playwright install chromium
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Playwright Chromium
+        if: steps.check.outputs.run == 'true' && steps.pw-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium
 
       - name: Run EnrootOne Auto-Publisher
         if: steps.check.outputs.run == 'true'
@@ -140,6 +153,9 @@ jobs:
           META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
           META_FB_PAGE_ID: ${{ secrets.META_FB_PAGE_ID }}
+          META_PAGE_ACCESS_TOKEN_TELUGU: ${{ secrets.META_PAGE_ACCESS_TOKEN_TELUGU }}
+          META_IG_USER_ID_TELUGU: ${{ secrets.META_IG_USER_ID_TELUGU }}
+          META_FB_PAGE_ID_TELUGU: ${{ secrets.META_FB_PAGE_ID_TELUGU }}
           META_PAGE_ACCESS_TOKEN_TSAP: ${{ secrets.META_PAGE_ACCESS_TOKEN_TSAP }}
           META_IG_USER_ID_TSAP: ${{ secrets.META_IG_USER_ID_TSAP }}
           META_FB_PAGE_ID_TSAP: ${{ secrets.META_FB_PAGE_ID_TSAP }}
@@ -153,10 +169,15 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           SHEET_ID: ${{ secrets.SHEET_ID }}
           SHEET_WEBHOOK_URL: ${{ secrets.SHEET_WEBHOOK_URL }}
+          SHEET_ID_TELUGU: ${{ secrets.SHEET_ID_TELUGU }}
+          SHEET_WEBHOOK_URL_TELUGU: ${{ secrets.SHEET_WEBHOOK_URL_TELUGU }}
+          SHEET_ID_TSAP: ${{ secrets.SHEET_ID_TSAP }}
+          SHEET_WEBHOOK_URL_TSAP: ${{ secrets.SHEET_WEBHOOK_URL_TSAP }}
           SHEET_ID_INDIA: ${{ secrets.SHEET_ID_INDIA }}
           SHEET_WEBHOOK_URL_INDIA: ${{ secrets.SHEET_WEBHOOK_URL_INDIA }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+          META_LOCATION_IDS_JSON: ${{ secrets.META_LOCATION_IDS_JSON }}
           SKIP_IF_UNCONFIGURED: "true"
           MAX_POSTS_PER_RUN: ${{ github.event.inputs.max_posts }}
           MAX_STORY_RETRIES: "2"
@@ -169,15 +190,17 @@ jobs:
           APPROVE_ID: ${{ github.event.inputs.approve_id }}
         run: |
           IFS=',' read -ra CH_LIST <<< "$CHANNELS"
+          CH_FAIL=0
           for ch in "${CH_LIST[@]}"; do
             [ -z "$ch" ] && continue
             echo "=== Running carousel autopost for channel: $ch ==="
             if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-              node scripts/autopost.mjs --channel="$ch" --mode=carousel --dry-run
+              node scripts/autopost.mjs --channel="$ch" --mode=carousel --dry-run || CH_FAIL=1
             else
-              node scripts/autopost.mjs --channel="$ch" --mode=carousel
+              node scripts/autopost.mjs --channel="$ch" --mode=carousel || CH_FAIL=1
             fi
           done
+          exit $CH_FAIL
 
       - name: Commit ledger and pending queue
         if: always() && steps.check.outputs.run == 'true' && github.event.inputs.dry_run != 'true'

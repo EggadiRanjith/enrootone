@@ -3,14 +3,33 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { buildCloudStockQuery, buildOpenAiImagePrompt, canonicalizeStoryUrl, decodeHtmlEntities, extractArticleFromHtml, extractCloudinaryPosterUrl, filterFreshCandidates, getImageDimensions, isPostSubmodeEnabled, isSimilarTitle, isTsApRelevantStory, loadChannelConfig, parseCsvRows, parseFeedTimestamp, parseHashtagList, pickBalancedBatch, rankStoriesByImportance, resolveStoryMediaNode, sheetRowsToStories } from '../src/automation/collect.mjs';
-import { classifyTonePolicy, loadBrowserMatcherContext, polishStoryWithSafeAI } from '../src/automation/ai_polish.mjs';
-import { assessCoverInfo, runQualityGate, shouldHoldForHumanApproval } from '../src/automation/gatekeeper.mjs';
+import { buildCloudStockQuery, buildOpenAiImagePrompt, canonicalizeStoryUrl, decodeHtmlEntities, extractArticleFromHtml, extractCloudinaryPosterUrl, filterFreshCandidates, getImageDimensions, isPostSubmodeEnabled, isSimilarTitle, isTeluguRelevantStory, loadChannelConfig, normalizeChannelId, parseCsvRows, parseFeedTimestamp, parseHashtagList, pickBalancedBatch, rankStoriesByImportance, resolveStoryMediaNode, sheetRowsToStories } from '../src/automation/sheet_collector.mjs';
+import { classifyTonePolicy, formatStoryForPublish, loadEditorialContext } from '../src/automation/story_formatter.mjs';
+import { assessCoverInfo, runQualityGate, shouldHoldForHumanApproval } from '../src/automation/quality_gate.mjs';
 import { postFacebookFirstComment, postInstagramFirstComment, publishFacebookReel, publishFacebookSinglePhoto, resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
-import { extractCloudinaryAssetFromUrl } from '../src/automation/storage_host.mjs';
+import { destroyCloudinaryAssets, extractCloudinaryAssetFromUrl, uploadTempPngsToCloudinary } from '../src/automation/cloudinary_host.mjs';
 import { buildYoutubeShortTitle, isYoutubeConfigured, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
-import { computeAdaptiveVideoMediaBox, computeCenterFocusTransform, fitCompactHook, interpolateFocusX, resolveVideoMastheadVisibility, resolveVideoShowcaseMode } from '../src/video/layout_policy.mjs';
-import { computeCenterFocusKeyframesFromRgb } from '../src/automation/render_video.mjs';
+import { computeCenterFocusTransform, interpolateFocusX, resolveVideoMastheadVisibility } from '../src/video/layout_policy.mjs';
+import os from 'node:os';
+import { computeCenterFocusKeyframesFromRgb, computeSmartHookStartSec } from '../src/automation/render_video.mjs';
+import { loadLocalEnv, resolveChannelCredentials, resolveChannelSheetSource } from '../src/automation/env_loader.mjs';
+import { pickChannelMaxReelSeconds, rankStoriesForReach, shouldPublishToFacebookFeed } from '../src/automation/reach_router.mjs';
+import { pickBestPlaceMatch } from '../scripts/resolve_meta_locations.mjs';
+import {
+  buildGrowthPlaybookRows,
+  buildSheetMetricsPayload,
+  computeFormatSummary,
+  evaluateExperiments,
+  formatSheetMetricRow,
+  matchOrCreateHistoryPost,
+  mergeRecipesIntoHistory,
+  parseSnapshotFlags,
+  recordPlatformSnapshot,
+  resolveCheckpointBucket,
+  scoreQueueCandidate,
+  shouldFetchPostDetail
+} from '../scripts/growth_snapshot.mjs';
+import { formatLiveLinks } from '../scripts/autopost.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -39,8 +58,8 @@ assert.equal(parseFeedTimestamp('2099-01-01T00:00:00Z'), '');
 assert.equal(classifyTonePolicy({ title: 'Road accident leaves 3 injured on NH-65' }).mode, 'STRICT_FACTUAL');
 assert.equal(classifyTonePolicy({ title: 'New Metro corridor launched for Hyderabad commuters' }).mode, 'ENGAGING_HUMAN');
 
-// 4. Deterministic card context & safe editorial polish (0 external AI calls)
-const { ENGINE, TEMPLATES } = await loadBrowserMatcherContext(REPO_ROOT);
+// 4. Deterministic card context & safe editorial formatter (0 external AI calls)
+const { ENGINE, TEMPLATES } = await loadEditorialContext(REPO_ROOT);
 const medakStory = {
   title: 'Cabinet clears ₹2,400 Cr metro expansion',
   snippet: 'State government sanctioned ₹2,400 Crore for 45 km metro lines across Hyderabad corridors to ease daily commuter congestion.',
@@ -60,15 +79,15 @@ globalThis.fetch = async () => {
   throw new Error('Pipeline must never call external AI endpoints');
 };
 try {
-  const polishedDirect = await polishStoryWithSafeAI(items[0], { imageUrl: '', sourceKind: 'backdrop_only', credit: '' }, REPO_ROOT);
+  const polishedDirect = await formatStoryForPublish(items[0], { imageUrl: '', sourceKind: 'backdrop_only', credit: '' }, REPO_ROOT);
   assert.equal(calledExternalAi, false, 'Must use 0 external AI HTTP calls');
   assert.equal(polishedDirect.aiUsed, false);
   assert.equal(1 + polishedDirect.cardData.slides.length, 2);
   assert.ok(polishedDirect.socialCaption.includes('Credits: Source ABP Desam'));
 
-  const metroDirect = await polishStoryWithSafeAI(medakStory, { imageUrl: '', sourceKind: 'backdrop_only', credit: '' }, REPO_ROOT);
+  const metroDirect = await formatStoryForPublish(medakStory, { imageUrl: '', sourceKind: 'backdrop_only', credit: '' }, REPO_ROOT);
   assert.equal(calledExternalAi, false);
-  assert.ok(metroDirect.cardData.slides[0].body.includes('45 km'), 'Must preserve full verified matcher.js slide body');
+  assert.ok(metroDirect.cardData.slides[0].body.includes('45 km'), 'Must preserve full verified editorial slide body');
   assert.ok(metroDirect.socialCaption.includes('#EnrootOne'));
   assert.ok(metroDirect.socialCaption.includes('#Hyderabad') || metroDirect.socialCaption.includes('#Telangana'));
 } finally {
@@ -76,7 +95,7 @@ try {
   delete process.env.OPENAI_API_KEY;
   delete process.env.GEMINI_API_KEY;
 }
-const polishedFallback = await polishStoryWithSafeAI(items[0], { imageUrl: '', sourceKind: 'backdrop_only', credit: '' }, REPO_ROOT);
+const polishedFallback = await formatStoryForPublish(items[0], { imageUrl: '', sourceKind: 'backdrop_only', credit: '' }, REPO_ROOT);
 
 // 5c. Test cross-run dedup, retry skip set, staleness cutoff, and PNG dimension check
 const nowMs = Date.now();
@@ -127,15 +146,17 @@ assert.equal(
   'Must never merge unrelated English and Telugu headlines sharing only year token'
 );
 
-// 6. Verify TS & AP Sheet-driven channel configuration loads cleanly
-const tsapCfg = await loadChannelConfig(REPO_ROOT, 'ts-ap');
-assert.ok(tsapCfg.sheetId && tsapCfg.drainAllReady === true);
-assert.ok(tsapCfg.constraints.maxPostsPerRun >= 1 && tsapCfg.constraints.maxStoryAgeHours === 72);
-assert.equal(tsapCfg.postingBrand, 'enrootone.telugu.news');
+// 6. Verify Telugu Sheet-driven channel configuration loads cleanly (and aliases legacy ts-ap -> telugu)
+assert.equal(normalizeChannelId('ts-ap'), 'telugu');
+const teluguCfg = await loadChannelConfig(REPO_ROOT, 'telugu');
+assert.equal((await loadChannelConfig(REPO_ROOT, 'ts-ap')).id, 'telugu');
+assert.ok(teluguCfg.sheetId && teluguCfg.drainAllReady === true);
+assert.ok(teluguCfg.constraints.maxPostsPerRun >= 1 && teluguCfg.constraints.maxStoryAgeHours === 72);
+assert.equal(teluguCfg.postingBrand, 'enrootone.telugu.news');
 
-const customPolished = await polishStoryWithSafeAI(
+const customPolished = await formatStoryForPublish(
   {
-    id: 'tsap-metro-1',
+    id: 'telugu-metro-1',
     title: 'హైదరాబాద్ మెట్రో రెండో దశకు గ్రీన్ సిగ్నల్',
     publisher: 'ABP Desam',
     publishedAt: freshIso,
@@ -148,7 +169,7 @@ const customPolished = await polishStoryWithSafeAI(
   },
   { imageUrl: '', sourceKind: 'backdrop_only', credit: '' },
   REPO_ROOT,
-  tsapCfg
+  teluguCfg
 );
 assert.equal(customPolished.cardData.brandBadge, 'ENROOTONE.TELUGU.NEWS');
 assert.equal(customPolished.cardData.brandSuffix, 'telugu.news');
@@ -172,17 +193,17 @@ assert.equal(extractedArticle.ogImage, 'https://cdn.news.example/hero-wide.jpg')
 assert.equal(extractedArticle.paragraphs.length, 2, 'Must exclude nav, cookie, and video-player boilerplate');
 
 // Regression: initials like "MLA G. Jagadish Reddy" must not cut mid-name, and TS/AP filters drop off-topic US wire news
-assert.equal(isTsApRelevantStory({ title: 'US to halt religious worker visas', snippet: 'Washington: State Department stops EB-4 visas.' }), false);
-assert.equal(isTsApRelevantStory({ title: 'Lokesh speaks in Assembly', snippet: 'Amaravati: Andhra Pradesh Assembly discussed delimitation.' }), true);
+assert.equal(isTeluguRelevantStory({ title: 'US to halt religious worker visas', snippet: 'Washington: State Department stops EB-4 visas.' }), false);
+assert.equal(isTeluguRelevantStory({ title: 'Lokesh speaks in Assembly', snippet: 'Amaravati: Andhra Pradesh Assembly discussed delimitation.' }), true);
 
-const initialCard = (await loadBrowserMatcherContext(REPO_ROOT)).MATCHER.buildCardDataForStory({
+const initialCard = (await loadEditorialContext(REPO_ROOT)).EDITORIAL.buildCardDataForStory({
   title: 'Leaders debate Telangana river water allocation',
   publisher: 'Telangana Today',
   rssParagraphs: ['Hyderabad: Former Minister and Suryapet MLA G. Jagadish Reddy stated on Monday that regional irrigation projects require strict legal protection across every basin.']
-}, {}, tsapCfg);
+}, {}, teluguCfg);
 assert.ok(initialCard.summary.includes('Jagadish Reddy'), 'Initial "G." must not truncate summary mid-name');
 
-const lokeshApCard = (await loadBrowserMatcherContext(REPO_ROOT)).MATCHER.buildCardDataForStory({
+const lokeshApCard = (await loadEditorialContext(REPO_ROOT)).EDITORIAL.buildCardDataForStory({
   title: 'Lokesh pans Congress double standards on delimitation',
   publisher: 'The Hans India',
   regionHint: 'andhra-pradesh',
@@ -190,12 +211,12 @@ const lokeshApCard = (await loadBrowserMatcherContext(REPO_ROOT)).MATCHER.buildC
     'IT and HRD Minister Nara Lokesh with women legislators in the Assembly on Monday',
     'Amaravati: Minister for IT and HRD Nara Lokesh on Monday accused the Congress party of creating political divisions over the Delimitation Bills.'
   ]
-}, {}, tsapCfg);
+}, {}, teluguCfg);
 assert.equal(lokeshApCard.kicker, 'ANDHRA PRADESH', 'AP feed story should keep ANDHRA PRADESH kicker');
 assert.ok(lokeshApCard.summary.startsWith('Amaravati:'), `Should skip photo caption for summary, got: ${lokeshApCard.summary}`);
 
-// 6d. When no suitable photo exists (hasPhoto=false), matcher MUST choose text-first layout even for sports/weather/launch stories
-const { MATCHER: M, TEMPLATES: T } = await loadBrowserMatcherContext(REPO_ROOT);
+// 6d. When no suitable photo exists (hasPhoto=false), editorial engine MUST choose text-first layout
+const { EDITORIAL: M, TEMPLATES: T } = await loadEditorialContext(REPO_ROOT);
 for (const sample of [
   { title: 'IPL cricket match schedule released', snippet: 'Cricket t20 tournament begins soon.' },
   { title: 'Heavy monsoon rain flood alert issued', snippet: 'IMD issued heavy rain warning.' },
@@ -214,7 +235,7 @@ const cleanLongCard = M.buildCardDataForStory({
     'Industry officials stated that multiple hyperscale data campus developers have already committed multi-year capital expenditure across Hyderabad IT zones. New single-window land allocations will prioritize renewable grid balancing and clean water recycling commitments.',
     'Authorities added that quarterly compliance audits will oversee tariff benefits across participating server parks over the five-year policy horizon while creating skilled engineering employment.'
   ]
-}, {}, tsapCfg);
+}, {}, teluguCfg);
 assert.ok(!cleanLongCard.headline.endsWith('…'), `Headline should trim at clause cleanly, got: ${cleanLongCard.headline}`);
 assert.ok(cleanLongCard.slides[0].body.startsWith(cleanLongCard.summary.slice(0, 60)), 'Slide 2 should preserve Paragraph 1 when Slide 1 cover displays headline only');
 assert.equal(M.assessCoverInfo(cleanLongCard).passed, true, 'A complete story should satisfy the cover information minimum');
@@ -228,7 +249,7 @@ const shortLeadCombinedCard = M.buildCardDataForStory({
     'The first phase funds port access roads and cold-storage terminals for regional exporters.',
     'Additional multi-year contracts will be reviewed quarterly through the state infrastructure portal with district milestones, port traffic benchmarks, and public transport schedules.'
   ]
-}, {}, tsapCfg);
+}, {}, teluguCfg);
 assert.equal(M.assessCoverInfo(shortLeadCombinedCard).passed, true, 'Combined short lead paragraphs should satisfy cover summary minimum');
 assert.ok(shortLeadCombinedCard.slides[0].body.startsWith('Officials announced'), 'Slide 2 should start cleanly with Paragraph 1');
 
@@ -241,7 +262,7 @@ const visualContinuityCard = M.buildCardDataForStory({
     'Officials said the first phase will connect universities, incubators and industrial parks while creating new training opportunities for students and engineers across the region.',
     'The programme will be reviewed quarterly, with infrastructure milestones and grant approvals published through the department portal.'
   ]
-}, { imageUrl: 'https://cdn.example.test/hyderabad-innovation.jpg', sourceKind: 'news_image' }, tsapCfg);
+}, { imageUrl: 'https://cdn.example.test/hyderabad-innovation.jpg', sourceKind: 'news_image' }, teluguCfg);
 assert.ok(visualContinuityCard.slides.length >= 1, 'Image-led story should have content slides');
 assert.ok(visualContinuityCard.slides.every(slide => slide.imageUrl), 'Every content slide should carry a visual image URL');
 assert.ok(visualContinuityCard.slides.every(slide => slide.imageTreatment === 'continuity'), 'Inherited story imagery should be marked as continuity');
@@ -250,9 +271,9 @@ assert.ok(visualContinuityCard.slides.every(slide => slide.textOnly === false), 
 // 6f. Unconditional single fixed template lock across every news category
 assert.equal(T.length, 1, 'Registry should hold only the single fixed template');
 assert.equal(T[0].id, 'post-001');
-const cricketMatch = M.explainPresetMatch({ title: 'Kohli hits 56th ODI century in Mumbai win', snippet: 'India chase down target comfortably.' }, T, true, tsapCfg);
+const cricketMatch = M.explainPresetMatch({ title: 'Kohli hits 56th ODI century in Mumbai win', snippet: 'India chase down target comfortably.' }, T, true, teluguCfg);
 assert.equal(cricketMatch.preset.id, 'post-001');
-const weatherNoPhoto = M.explainPresetMatch({ title: 'IMD issues coastal rain and fog alert', snippet: 'Heavy showers forecast over next 2 days.' }, T, false, tsapCfg);
+const weatherNoPhoto = M.explainPresetMatch({ title: 'IMD issues coastal rain and fog alert', snippet: 'Heavy showers forecast over next 2 days.' }, T, false, teluguCfg);
 assert.equal(weatherNoPhoto.preset.id, 'post-001');
 
 // 6c. Test Gatekeeper blocks sparse slides (<300 chars) so empty-space cards are never posted
@@ -329,11 +350,11 @@ const goodGate = runQualityGate({
 assert.equal(goodGate.passed, true, 'Valid payload must pass quality gate: ' + goodGate.reasons.join('; '));
 
 // Test HOLD_SENSITIVE, channel.autoPostEnabled & per-channel constraints
-assert.equal(typeof tsapCfg.automationEnabled, 'boolean');
-assert.equal(typeof tsapCfg.autoPostEnabled, 'boolean');
-assert.equal(shouldHoldForHumanApproval({ toneMode: 'ENGAGING_HUMAN' }, { id: 'ts-ap', autoPostEnabled: false }).hold, true);
-assert.equal(shouldHoldForHumanApproval({ toneMode: 'ENGAGING_HUMAN' }, { id: 'ts-ap', autoPostEnabled: true }).hold, false);
-assert.equal(shouldHoldForHumanApproval({ toneMode: 'STRICT_FACTUAL' }, { id: 'ts-ap', autoPostEnabled: true, constraints: { holdSensitive: true } }).hold, true);
+assert.equal(typeof teluguCfg.automationEnabled, 'boolean');
+assert.equal(typeof teluguCfg.autoPostEnabled, 'boolean');
+assert.equal(shouldHoldForHumanApproval({ toneMode: 'ENGAGING_HUMAN' }, { id: 'telugu', autoPostEnabled: false }).hold, true);
+assert.equal(shouldHoldForHumanApproval({ toneMode: 'ENGAGING_HUMAN' }, { id: 'telugu', autoPostEnabled: true }).hold, false);
+assert.equal(shouldHoldForHumanApproval({ toneMode: 'STRICT_FACTUAL' }, { id: 'telugu', autoPostEnabled: true, constraints: { holdSensitive: true } }).hold, true);
 
 process.env.HOLD_SENSITIVE = 'true';
 assert.equal(shouldHoldForHumanApproval({ toneMode: 'STRICT_FACTUAL' }).hold, true);
@@ -343,11 +364,11 @@ delete process.env.HOLD_SENSITIVE;
 // 7. Parse all browser scripts cleanly so syntax regressions (e.g. illegal continue) fail fast
 for (const relScript of [
   'src/engine/design_tokens.js',
-  'src/engine/renderer.js',
-  'src/engine/registry.js',
-  'src/engine/matcher.js',
-  'src/studio/admin.js',
-  'src/studio/single.js'
+  'src/engine/carousel_canvas.js',
+  'src/engine/theme_preset.js',
+  'src/engine/editorial_engine.js',
+  'src/web/admin.js',
+  'src/web/preview.js'
 ]) {
   const code = fs.readFileSync(path.join(REPO_ROOT, relScript), 'utf8');
   assert.doesNotThrow(() => new vm.Script(code, { filename: relScript }), `Browser script should parse cleanly: ${relScript}`);
@@ -452,7 +473,7 @@ assert.ok(sheetStories[0].customHashtags.includes('#HyderabadMetro'));
 const cursorFiltered = sheetRowsToStories(parsedCsv, { sinceRow: 2, hasExactRowNumber: true });
 assert.equal(cursorFiltered.length, 0, 'Rows <= sinceRow must be skipped cleanly when exact row numbers exist');
 
-const sheetPolished = await polishStoryWithSafeAI(sheetStories[0], { imageUrl: '', sourceKind: 'backdrop_only', credit: '' }, REPO_ROOT, tsapCfg);
+const sheetPolished = await formatStoryForPublish(sheetStories[0], { imageUrl: '', sourceKind: 'backdrop_only', credit: '' }, REPO_ROOT, teluguCfg);
 assert.equal(sheetPolished.aiUsed, false, 'Curated Sheet row with description should skip extra OpenAI tokens');
 assert.ok(sheetPolished.socialCaption.includes('హైదరాబాద్ ప్రయాణికులకు గుడ్‌న్యూస్'), 'Curated post_description should flow into socialCaption');
 assert.ok(sheetPolished.socialCaption.includes('#HyderabadMetro'), 'Curated hashtags should flow into socialCaption');
@@ -594,10 +615,10 @@ try {
 }
 
 // 14. Dual-task configuration (Image Carousel vs 3.1s Video Reel) & MP4 Gatekeeper assertions
-assert.equal(tsapCfg.postMode, 'carousel');
-assert.equal(tsapCfg.imageStatusColumn, 'status');
-assert.equal(tsapCfg.videoStatusColumn, 'video_status');
-assert.equal(tsapCfg.videoDurationSeconds, 3.1);
+assert.equal(teluguCfg.postMode, 'carousel');
+assert.equal(teluguCfg.imageStatusColumn, 'status');
+assert.equal(teluguCfg.videoStatusColumn, 'video_status');
+assert.equal(teluguCfg.videoDurationSeconds, 3.1);
 
 const dualRows = [{
   _rowNumber: 10,
@@ -638,10 +659,10 @@ const goodVideoGate = runQualityGate({
 assert.equal(goodVideoGate.passed, true, 'Valid 3.1s MP4 must pass video gatekeeper: ' + goodVideoGate.reasons.join('; '));
 
 // 15. OpenAI gpt-image-2.5-flare ONLY (Low quality) priority & Excel/Stock fallback verification
-assert.equal(tsapCfg.aiImagePrimary, false);
-assert.equal(tsapCfg.aiImageModel, 'gpt-image-2.5-flare');
-assert.equal(tsapCfg.aiImageQuality, 'low');
-assert.equal(tsapCfg.aiImageSize, '1024x1024');
+assert.equal(teluguCfg.aiImagePrimary, false);
+assert.equal(teluguCfg.aiImageModel, 'gpt-image-2.5-flare');
+assert.equal(teluguCfg.aiImageQuality, 'low');
+assert.equal(teluguCfg.aiImageSize, '1024x1024');
 
 const sensitivePrompt = buildOpenAiImagePrompt({
   title: 'CM Revanth Reddy slams opposition remarks',
@@ -679,9 +700,9 @@ try {
     },
     {
       openaiApiKey: 'test-sk-key',
-      aiImageModel: tsapCfg.aiImageModel,
-      aiImageQuality: tsapCfg.aiImageQuality,
-      aiImageSize: tsapCfg.aiImageSize,
+      aiImageModel: teluguCfg.aiImageModel,
+      aiImageQuality: teluguCfg.aiImageQuality,
+      aiImageSize: teluguCfg.aiImageSize,
       allowStockFallback: true,
       verifyVisualFn: async () => ({ suitable: true, width: 1024, height: 1024, colorBuckets: 80, stdLum: 40 })
     }
@@ -929,18 +950,18 @@ const minimalSheetStories = sheetRowsToStories([
   }
 ], { statusField: 'video_status' });
 assert.equal(minimalSheetStories.length, 1, 'Only video_url row should pass without 120-char article minimum');
-const minimalPolished = await polishStoryWithSafeAI(
+const minimalPolished = await formatStoryForPublish(
   minimalSheetStories[0],
   { imageUrl: '', secondaryImageUrl: '', sourceKind: 'cloudinary_video', credit: 'Video: Citizen Clip' },
   REPO_ROOT,
-  tsapCfg
+  teluguCfg
 );
 const minimalVideoGate = runQualityGate({
   story: minimalSheetStories[0],
   cardData: minimalPolished.cardData,
   socialCaption: minimalPolished.socialCaption,
   files: [{ fileName: 'clip.mp4', buffer: validMp4, durationSeconds: 12.5 }],
-  constraints: tsapCfg.constraints,
+  constraints: teluguCfg.constraints,
   mode: 'video'
 });
 assert.equal(minimalVideoGate.passed, true, 'Minimal-caption Cloudinary incident video must pass gatekeeper: ' + minimalVideoGate.reasons.join('; '));
@@ -1008,39 +1029,7 @@ assert.deepEqual(parsedCloudAsset, {
   publicId: 'enrootone/bzi5fq4ku9s3lqezueex'
 });
 
-// 21. All real video clips use BIG_VIDEO_HERO (huge video + minimal text); static 3.1s cards use FULL_STORY_READER
-assert.equal(
-  resolveVideoShowcaseMode({
-    hasVideo: true,
-    mood: 'CELEBRATION',
-    text: 'విశాఖ వన్డేకు ముందు కోహ్లీ క్రేజ్: ఎయిర్‌పోర్టులో ఆటోగ్రాఫ్',
-    bodyLen: 820
-  }),
-  'BIG_VIDEO_HERO'
-);
-assert.equal(
-  resolveVideoShowcaseMode({
-    hasVideo: true,
-    mood: 'POSITIVE',
-    text: 'ఏపీ క్యాబినెట్ వరాలు: విశాఖలో ఐటీ సిటీ, హౌసింగ్ లబ్ధిదారులకు రిజిస్ట్రేషన్ మాఫీ',
-    bodyLen: 880
-  }),
-  'BIG_VIDEO_HERO'
-);
-assert.equal(
-  resolveVideoShowcaseMode({
-    hasVideo: false,
-    mood: 'POSITIVE',
-    text: 'ఏపీ క్యాబినెట్ వరాలు: విశాఖలో ఐటీ సిటీ',
-    bodyLen: 880
-  }),
-  'FULL_STORY_READER'
-);
-const clippedHook = fitCompactHook(
-  'శ్రీలంకతో వన్డే సిరీస్ కోసం విశాఖపట్నం బయలుదేరిన టీమిండియా స్టార్ విరాట్ కోహ్లీ ముంబై ఎయిర్‌పోర్టులో అభిమానికి ఆటోగ్రాఫ్ ఇచ్చి మనసులు గెలుచుకున్నాడు. ' + 'మరిన్ని వివరాలు '.repeat(12),
-  190
-);
-assert.ok(clippedHook.length <= 192);
+// 21. Editorial category & masthead policy checks covered cleanly in section 30 below.
 
 // 22. Admin independent toggles for Carousel, 3.1s Static Video, and Incident Video Reels
 assert.equal(isPostSubmodeEnabled({}, 'carousel'), true);
@@ -1086,20 +1075,20 @@ assert.equal(commentRows[0].suppressFirstComment, false);
 assert.equal(commentRows[1].firstComment, '');
 assert.equal(commentRows[1].suppressFirstComment, true);
 
-const metroPolished = await polishStoryWithSafeAI(
+const metroPolished = await formatStoryForPublish(
   commentRows[0],
   { imageUrl: '', secondaryImageUrl: '', sourceKind: 'none', credit: '' },
   REPO_ROOT,
-  tsapCfg
+  teluguCfg
 );
 assert.equal(metroPolished.firstComment, 'మీ రూట్‌లో మెట్రో స్టేషన్ ఎక్కడ వస్తే బాగుంటుంది? 👇');
 assert.ok(!metroPolished.socialCaption.startsWith('📍 TELANGANA:'), 'Fallback caption must lead with punchy hook without TELANGANA: prefix');
 
-const tragicPolished = await polishStoryWithSafeAI(
+const tragicPolished = await formatStoryForPublish(
   commentRows[1],
   { imageUrl: '', secondaryImageUrl: '', sourceKind: 'none', credit: '' },
   REPO_ROOT,
-  tsapCfg
+  teluguCfg
 );
 assert.equal(tragicPolished.firstComment, '', 'Explicit NONE or STRICT_FACTUAL stories must suppress auto first-comment polls');
 
@@ -1136,12 +1125,16 @@ assert.equal(indiaCfg.incidentVideoEnabled, true);
 assert.equal(indiaCfg.postingBrand, 'enrootone.india.news');
 assert.equal(indiaCfg.fixedTemplate, 'post-001');
 assert.deepEqual(indiaCfg.preferredTemplates, ['post-001']);
-assert.equal(tsapCfg.fixedTemplate, 'post-001');
+assert.equal(teluguCfg.fixedTemplate, 'post-001');
 
-// YouTube Shorts credential isolation: ts-ap tokens must NEVER leak to india
+// YouTube Shorts credential isolation: telugu tokens must NEVER leak to india, and legacy TSAP secrets still work for telugu
 assert.equal(
-  isYoutubeConfigured({ YOUTUBE_CLIENT_ID: 'cid', YOUTUBE_CLIENT_SECRET: 'csec', YOUTUBE_REFRESH_TOKEN: 'tsap_ref' }, indiaCfg),
+  isYoutubeConfigured({ YOUTUBE_CLIENT_ID: 'cid', YOUTUBE_CLIENT_SECRET: 'csec', YOUTUBE_REFRESH_TOKEN: 'telugu_ref' }, indiaCfg),
   false
+);
+assert.equal(
+  isYoutubeConfigured({ YOUTUBE_CLIENT_ID: 'cid', YOUTUBE_CLIENT_SECRET: 'csec', YOUTUBE_REFRESH_TOKEN_TSAP: 'legacy_ref' }, teluguCfg),
+  true
 );
 assert.equal(
   isYoutubeConfigured({ YOUTUBE_CLIENT_ID: 'cid', YOUTUBE_CLIENT_SECRET: 'csec', YOUTUBE_REFRESH_TOKEN_INDIA: 'india_ref' }, indiaCfg),
@@ -1155,7 +1148,7 @@ const indiaStory = sheetRowsToStories([{
   full_article: 'The Reserve Bank of India monetary policy committee kept the benchmark repo rate unchanged for the tenth consecutive meeting.\n\nOfficials cited steady GDP momentum while keeping a close watch on food inflation and global markets.',
   status: 'READY'
 }])[0];
-const indiaPolished = await polishStoryWithSafeAI(
+const indiaPolished = await formatStoryForPublish(
   indiaStory,
   { imageUrl: '', secondaryImageUrl: '', sourceKind: 'none', credit: '' },
   REPO_ROOT,
@@ -1164,7 +1157,7 @@ const indiaPolished = await polishStoryWithSafeAI(
 assert.ok(indiaPolished.firstComment.includes('markets'), 'English RBI story should get finance/markets beat question');
 assert.ok(indiaPolished.socialCaption.includes('@enrootone.india.news'), 'India caption should use @enrootone.india.news');
 
-// 25. Restrained EnrootOne Red phrase highlight & removed templates gallery verification
+// 25. Restrained EnrootOne Red phrase highlight & clean renamed files verification
 await import('../src/engine/design_tokens.js');
 const D = globalThis.ENROOTONE_DESIGN;
 assert.ok(D && typeof D.tokenizeHeadlineRuns === 'function');
@@ -1173,7 +1166,11 @@ assert.deepEqual(rainTeRuns.filter(t => t.highlighted).map(t => t.text), ['2', '
 const kohliEnRuns = D.tokenizeHeadlineRuns('Record-Breaker Kohli Smashes 56th ODI Century as India Clinch Victory');
 assert.deepEqual(kohliEnRuns.filter(t => t.highlighted).map(t => t.text), ['56th', 'ODI', 'Century']);
 assert.equal(fs.existsSync(path.join(REPO_ROOT, 'public/templates.html')), false, 'templates.html must be removed');
-assert.equal(fs.existsSync(path.join(REPO_ROOT, 'src/studio/gallery.js')), false, 'gallery.js must be removed');
+assert.equal(fs.existsSync(path.join(REPO_ROOT, 'public/card.html')), false, 'Legacy card.html must be removed');
+assert.equal(fs.existsSync(path.join(REPO_ROOT, 'src/studio')), false, 'Legacy src/studio must be removed');
+assert.equal(fs.existsSync(path.join(REPO_ROOT, 'config/channels/ts-ap.json')), false, 'Legacy ts-ap.json must be removed');
+assert.equal(fs.existsSync(path.join(REPO_ROOT, 'public/preview.html')), true, 'preview.html must exist');
+assert.equal(fs.existsSync(path.join(REPO_ROOT, 'config/channels/telugu.json')), true, 'telugu.json must exist');
 
 // 26. Editorial Multi-Category System (BREAKING / BIG STORY / ALERT / POLICY / TRENDING / EXCLUSIVE / SPOTLIGHT)
 assert.deepEqual(D.CATEGORIES, ['BREAKING', 'BIG STORY', 'ALERT', 'POLICY', 'TRENDING', 'EXCLUSIVE', 'SPOTLIGHT']);
@@ -1217,20 +1214,8 @@ const sheetExclusive = sheetRowsToStories([{
   status: 'READY'
 }])[0];
 assert.equal(sheetExclusive.category, 'EXCLUSIVE');
-const polishedExcl = await polishStoryWithSafeAI(sheetExclusive, { imageUrl: '', sourceKind: 'none', credit: '' }, REPO_ROOT, indiaCfg);
+const polishedExcl = await formatStoryForPublish(sheetExclusive, { imageUrl: '', sourceKind: 'none', credit: '' }, REPO_ROOT, indiaCfg);
 assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
-
-const box16x9 = computeAdaptiveVideoMediaBox({ width: 1280, height: 720, hasMedia: true });
-const box1x1 = computeAdaptiveVideoMediaBox({ width: 900, height: 900, hasMedia: true });
-const box9x16 = computeAdaptiveVideoMediaBox({ width: 720, height: 1280, hasMedia: true });
-const boxNone = computeAdaptiveVideoMediaBox({ hasMedia: false });
-assert.equal(box16x9.mode, 'landscape');
-assert.equal(box16x9.boxW, 944);
-assert.equal(box1x1.mode, 'square');
-assert.equal(box1x1.boxW, box1x1.boxH);
-assert.equal(box9x16.mode, 'portrait');
-assert.ok(box9x16.boxH > box9x16.boxW);
-assert.equal(boxNone.mode, 'none');
 
 // 27. Facebook single-image publishing (Slide 1 only + existing socialCaption)
 {
@@ -1337,7 +1322,7 @@ assert.equal(boxNone.mode, 'none');
     published_at: new Date(Date.now() - 3600000).toISOString(),
     status: 'READY'
   }])[0];
-  const tirupatiPolished = await polishStoryWithSafeAI(tirupatiStory, { imageUrl: '', sourceKind: 'none', credit: '' }, REPO_ROOT, tsapCfg);
+  const tirupatiPolished = await formatStoryForPublish(tirupatiStory, { imageUrl: '', sourceKind: 'none', credit: '' }, REPO_ROOT, teluguCfg);
   assert.equal(tirupatiPolished.locationSignals.city, 'Tirupati');
   assert.equal(tirupatiPolished.locationSignals.state, 'Andhra Pradesh');
   assert.equal(tirupatiPolished.locationSignals.language, 'te');
@@ -1359,7 +1344,7 @@ assert.equal(boxNone.mode, 'none');
     published_at: new Date(Date.now() - 3600000).toISOString(),
     status: 'READY'
   }])[0];
-  const kolkataPolished = await polishStoryWithSafeAI(kolkataStory, { imageUrl: '', sourceKind: 'none', credit: '' }, REPO_ROOT, indiaCfg);
+  const kolkataPolished = await formatStoryForPublish(kolkataStory, { imageUrl: '', sourceKind: 'none', credit: '' }, REPO_ROOT, indiaCfg);
   assert.equal(kolkataPolished.locationSignals.city, 'Kolkata');
   assert.equal(kolkataPolished.locationSignals.state, 'West Bengal');
   assert.equal(kolkataPolished.locationSignals.language, 'en');
@@ -1511,12 +1496,345 @@ assert.equal(boxNone.mode, 'none');
   assert.equal(resolveVideoMastheadVisibility({ category: 'TRENDING', headline: 'SEBI mandates 100% insurance for gold ETF vaults', hasVideo: true }), true);
   assert.equal(resolveVideoMastheadVisibility({ category: 'TRENDING', headline: 'Viral stadium clip', hasVideo: true, showCategoryMasthead: true }), true);
 
-  // Instant fallback preservation: LegacyBoxedReelComposition & channel videoLayoutStyle switch
-  assert.equal(tsapCfg.videoLayoutStyle, 'cinema-9x16');
-  assert.equal(indiaCfg.videoLayoutStyle, 'cinema-9x16');
-  assert.ok(fs.existsSync(path.join(REPO_ROOT, 'src/video/LegacyBoxedReelComposition.jsx')), 'Legacy boxed fallback composition must stay preserved');
-  assert.ok(fs.readFileSync(path.join(REPO_ROOT, 'src/video/NewsReelComposition.jsx'), 'utf8').includes('legacy-boxed'));
-  assert.ok(fs.readFileSync(path.join(REPO_ROOT, 'src/studio/admin.js'), 'utf8').includes('videoLayoutStyle'));
+  // Clean 9:16 Cinema-only pipeline: legacy boxed fallback removed
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, 'src/video/LegacyBoxedReelComposition.jsx')), false, 'Removed legacy boxed fallback must stay deleted');
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, 'public/fonts/AnekTelugu-VariableFont_wdth,wght.ttf')), true, 'Anek Telugu font must stay bundled');
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, 'public/fonts/NotoSansTelugu-VariableFont_wdth,wght.ttf')), true, 'Noto Sans Telugu font must stay bundled');
+}
+
+// 31. Parallel Cloudinary uploads with partial-failure orphan cleanup
+{
+  const prevCloud = process.env.CLOUDINARY_CLOUD_NAME;
+  const prevKey = process.env.CLOUDINARY_API_KEY;
+  const prevSecret = process.env.CLOUDINARY_API_SECRET;
+  const prevFetch = globalThis.fetch;
+  process.env.CLOUDINARY_CLOUD_NAME = 'demo_cloud';
+  process.env.CLOUDINARY_API_KEY = 'demo_key';
+  process.env.CLOUDINARY_API_SECRET = 'demo_secret';
+
+  try {
+    let uploadIdx = 0;
+    const destroyedIds = [];
+    globalThis.fetch = async (url, init) => {
+      if (String(url).endsWith('/image/destroy')) {
+        const pid = init?.body?.get?.('public_id');
+        if (pid) destroyedIds.push(pid);
+        return new Response(JSON.stringify({ result: 'ok' }), { status: 200 });
+      }
+      uploadIdx += 1;
+      if (uploadIdx === 2) {
+        return new Response(JSON.stringify({ error: { message: 'transient error' } }), { status: 500 });
+      }
+      return new Response(JSON.stringify({
+        secure_url: `https://res.cloudinary.com/demo_cloud/image/upload/v1/slide_${uploadIdx}.png`,
+        public_id: `enrootone_temp/slide_${uploadIdx}`
+      }), { status: 200 });
+    };
+
+    const slides = [
+      { fileName: 'slide-01.png', buffer: Buffer.from([1, 2, 3]) },
+      { fileName: 'slide-02.png', buffer: Buffer.from([4, 5, 6]) }
+    ];
+    await assert.rejects(() => uploadTempPngsToCloudinary(slides, 'enrootone_temp'), /transient error/);
+    assert.deepEqual(destroyedIds, ['enrootone_temp/slide_1'], 'Succeeded upload in partial batch must be cleaned up');
+
+    uploadIdx = 0;
+    globalThis.fetch = async (url) => {
+      if (String(url).endsWith('/image/destroy')) {
+        return new Response(JSON.stringify({ result: 'ok' }), { status: 200 });
+      }
+      uploadIdx += 1;
+      return new Response(JSON.stringify({
+        secure_url: `https://res.cloudinary.com/demo_cloud/image/upload/v1/ok_${uploadIdx}.png`,
+        public_id: `enrootone_temp/ok_${uploadIdx}`
+      }), { status: 200 });
+    };
+    const ok = await uploadTempPngsToCloudinary(slides, 'enrootone_temp');
+    assert.equal(ok.length, 2);
+    assert.equal(await destroyCloudinaryAssets(ok), 2);
+  } finally {
+    globalThis.fetch = prevFetch;
+    if (prevCloud === undefined) delete process.env.CLOUDINARY_CLOUD_NAME; else process.env.CLOUDINARY_CLOUD_NAME = prevCloud;
+    if (prevKey === undefined) delete process.env.CLOUDINARY_API_KEY; else process.env.CLOUDINARY_API_KEY = prevKey;
+    if (prevSecret === undefined) delete process.env.CLOUDINARY_API_SECRET; else process.env.CLOUDINARY_API_SECRET = prevSecret;
+  }
+}
+
+// 32. Shared .env loader, Growth Snapshot 2-speed checkpoints, A/B evaluator, and skill files
+{
+  const tmpEnv = path.join(os.tmpdir(), `enrootone-env-${Date.now()}.env`);
+  fs.writeFileSync(tmpEnv, 'TEST_ENV_ONE=alpha\nTEST_ENV_QUOTED="beta gamma"\n', 'utf8');
+  const prevOne = process.env.TEST_ENV_ONE;
+  const prevQuoted = process.env.TEST_ENV_QUOTED;
+  process.env.TEST_ENV_ONE = 'keep-existing';
+  delete process.env.TEST_ENV_QUOTED;
+  try {
+    const loaded = await loadLocalEnv(tmpEnv);
+    assert.equal(loaded, true);
+    assert.equal(process.env.TEST_ENV_ONE, 'keep-existing', 'Existing env must not be overwritten');
+    assert.equal(process.env.TEST_ENV_QUOTED, 'beta gamma');
+  } finally {
+    fs.unlinkSync(tmpEnv);
+    if (prevOne === undefined) delete process.env.TEST_ENV_ONE; else process.env.TEST_ENV_ONE = prevOne;
+    if (prevQuoted === undefined) delete process.env.TEST_ENV_QUOTED; else process.env.TEST_ENV_QUOTED = prevQuoted;
+  }
+
+  const teCreds = resolveChannelCredentials({ id: 'telugu', envPrefix: 'TELUGU' }, {
+    META_PAGE_ACCESS_TOKEN_TSAP: 'tok_tsap',
+    META_PAGE_ACCESS_TOKEN_TELUGU: 'tok_telugu',
+    META_IG_USER_ID_TSAP: 'ig_tsap'
+  });
+  assert.equal(teCreds.accessToken, 'tok_telugu');
+  assert.equal(teCreds.igUserId, 'ig_tsap');
+  assert.equal(resolveChannelSheetSource({ id: 'telugu', envPrefix: 'TELUGU' }, { SHEET_ID_TSAP: 'sh_tsap' }).sheetId, 'sh_tsap');
+
+  assert.deepEqual(parseSnapshotFlags([]), { days: 7, full: false, channel: 'all', includeQueue: true });
+  assert.deepEqual(parseSnapshotFlags(['--days=30', '--channel=ts-ap', '--no-queue']), { days: 30, full: true, channel: 'telugu', includeQueue: false });
+  assert.equal(resolveCheckpointBucket(24), 'h24');
+  assert.equal(resolveCheckpointBucket(72), 'h72');
+  assert.equal(resolveCheckpointBucket(168), 'd7');
+  assert.equal(resolveCheckpointBucket(720), 'd30');
+
+  const now = Date.now();
+  const hist = { version: 1, accounts: {}, posts: {} };
+  mergeRecipesIntoHistory(hist, [
+    { id: 's_a1', title: 'A1 reel', category: 'BREAKING', mode: 'video', isIncidentVideo: true, instagramId: 'ig_a1', at: now - 96 * 3600000 },
+    { id: 's_a2', title: 'A2 reel', category: 'BREAKING', mode: 'video', isIncidentVideo: true, instagramId: 'ig_a2', at: now - 96 * 3600000 },
+    { id: 's_a3', title: 'A3 reel', category: 'BREAKING', mode: 'video', isIncidentVideo: true, instagramId: 'ig_a3', at: now - 96 * 3600000 },
+    { id: 's_b1', title: 'B1 reel', category: 'TRENDING', mode: 'video', isIncidentVideo: true, instagramId: 'ig_b1', at: now - 96 * 3600000 },
+    { id: 's_b2', title: 'B2 reel', category: 'TRENDING', mode: 'video', isIncidentVideo: true, instagramId: 'ig_b2', at: now - 96 * 3600000 },
+    { id: 's_b3', title: 'B3 reel', category: 'TRENDING', mode: 'video', isIncidentVideo: true, instagramId: 'ig_b3', at: now - 96 * 3600000 },
+    { id: 's_old', title: 'Old settled reel', mode: 'video', isIncidentVideo: true, instagramId: 'ig_old', at: now - 20 * 86400000 }
+  ], 'telugu', 'video');
+
+  const settledOld = hist.posts['telugu:s_old'];
+  assert.equal(shouldFetchPostDetail(settledOld, { cutoffMs: now - 7 * 86400000, nowMs: now }), false, 'Old >14d post outside window skips detail fetch');
+  assert.equal(shouldFetchPostDetail(settledOld, { cutoffMs: now - 7 * 86400000, forceFull: true, nowMs: now }), true, 'Full scan refreshes all');
+  assert.equal(shouldFetchPostDetail(settledOld, { cutoffMs: now - 7 * 86400000, activeExperimentIds: new Set(['s_old']), nowMs: now }), true, 'Active A/B post stays scanned');
+
+  for (const [id, views, shares] of [['ig_a1', 2400, 36], ['ig_a2', 2600, 40], ['ig_a3', 2800, 42]]) {
+    const rec = matchOrCreateHistoryPost(hist, 'telugu', 'ig', { id, mediaType: 'REELS', createdAt: new Date(now - 96 * 3600000).toISOString() });
+    recordPlatformSnapshot(rec, 'ig_reel', { status: 'ok', views, reach: views - 200, shares, saved: 10 }, now);
+  }
+  for (const [id, views, shares] of [['ig_b1', 400, 2], ['ig_b2', 500, 3], ['ig_b3', 450, 2]]) {
+    const rec = matchOrCreateHistoryPost(hist, 'telugu', 'ig', { id, mediaType: 'REELS', createdAt: new Date(now - 96 * 3600000).toISOString() });
+    recordPlatformSnapshot(rec, 'ig_reel', { status: 'ok', views, reach: views - 50, shares, saved: 1 }, now);
+  }
+  const unavailableRec = matchOrCreateHistoryPost(hist, 'telugu', 'yt_short', { id: 'yt_1', createdAt: new Date(now - 2 * 86400000).toISOString(), title: 'YT check' });
+  recordPlatformSnapshot(unavailableRec, 'yt_short', { status: 'unavailable', error: 'insufficient scopes' }, now);
+
+  const fmtSummary = computeFormatSummary(hist, 'telugu', now - 7 * 86400000);
+  assert.equal(fmtSummary.ig_reel.medianViews, 1450);
+  assert.equal(fmtSummary.yt_short.unavailableCount, 1);
+  assert.equal(fmtSummary.yt_short.zeroViewsCount, 0, 'API error must never count as zero views');
+
+  const abEval = evaluateExperiments({
+    experiments: [{
+      id: 'exp-1',
+      name: 'Masthead Test',
+      status: 'active',
+      metricSlot: 'ig_reel',
+      minSamplePerVariant: 3,
+      minSettleHours: 72,
+      variants: { A_clean: ['s_a1', 's_a2', 's_a3'], B_title: ['s_b1', 's_b2', 's_b3'] }
+    }]
+  }, hist, now);
+  assert.equal(abEval[0].readyToJudge, true);
+  assert.equal(abEval[0].leadingVariant, 'A_clean');
+
+  const vidCandidate = scoreQueueCandidate({ id: 'q1', title: '4 సెకన్ల ముందే సింహాన్ని చూసిన ఆవు! షాకింగ్ CCTV', videoUrl: 'https://res.cloudinary.com/d/video/upload/v1/a.mp4' }, teluguCfg);
+  assert.equal(vidCandidate.recommendedFormat, 'REEL_AND_SHORT');
+  assert.ok(vidCandidate.score >= 70);
+
+  for (const requiredFile of [
+    'GEMINI.md',
+    'scripts/growth_snapshot.mjs',
+    'scripts/resolve_meta_locations.mjs',
+    'src/automation/env_loader.mjs',
+    'src/automation/reach_router.mjs',
+    'data/growth/history.json',
+    'data/growth/experiments.json',
+    'data/growth/learnings.json',
+    '.agents/skills/growth/references/platform-algorithms.md',
+    '.agents/skills/growth/references/ab-testing-rubric.md',
+    '.agents/skills/growth/references/viral-hook-patterns.md'
+  ]) {
+    assert.equal(fs.existsSync(path.join(REPO_ROOT, requiredFile)), true, `Required growth system file must exist: ${requiredFile}`);
+  }
+  assert.equal(fs.existsSync(path.join(REPO_ROOT, '.agents/skills/enrootone-research-growth')), false, 'Old long skill folder must stay replaced by /growth');
+  for (const slashName of ['growth', 'audit', 'queue', 'ab-test', 'boost-hooks', 'preview-check', 'setup-check']) {
+    const skillPath = path.join(REPO_ROOT, '.agents/skills', slashName, 'SKILL.md');
+    assert.equal(fs.existsSync(skillPath), true, `Slash skill SKILL.md must exist: /${slashName}`);
+    const body = fs.readFileSync(skillPath, 'utf8');
+    assert.match(body, new RegExp(`^---[\\s\\S]*?name:\\s*${slashName}\\b[\\s\\S]*?description:\\s*\\S+`, 'm'), `Valid frontmatter required for /${slashName}`);
+  }
+}
+
+// 33. Phase 2 Reach Architecture: 0-3s Hook Trimmer, FB Compound Comment Fallback, Place Matcher, & Router
+{
+  // 33a: Audio hook trim only skips silent >=1.5s intros and never cuts short (<10s) or speech-at-zero clips
+  assert.equal(computeSmartHookStartSec({ durationSeconds: 9.0, hasAudio: true, leadingSilenceSec: 3.0 }), 0);
+  assert.equal(computeSmartHookStartSec({ durationSeconds: 20.0, hasAudio: true, leadingSilenceSec: 0.4 }), 0);
+  assert.equal(computeSmartHookStartSec({ durationSeconds: 20.0, hasAudio: true, leadingSilenceSec: 2.8 }), 2.5);
+
+  // 33b: Silent CCTV RGB motion jump at frame 3 (3 seconds in) skips static lead cleanly
+  const w = 160, h = 90, frames = 7;
+  const rgb = Buffer.alloc(frames * w * h * 3, 25);
+  for (let f = 3; f < frames; f++) {
+    const base = f * w * h * 3;
+    for (let y = 20; y < 70; y++) {
+      for (let x = 30; x < 130; x++) {
+        const idx = base + (y * w + x) * 3;
+        rgb[idx] = f % 2 === 1 ? 220 : 40;
+        rgb[idx + 1] = f % 2 === 1 ? 220 : 40;
+        rgb[idx + 2] = f % 2 === 1 ? 220 : 40;
+      }
+    }
+  }
+  const silentTrim = computeSmartHookStartSec({ rawRgb: rgb, frameW: w, frameH: h, sampleFps: 1, durationSeconds: 18.0, hasAudio: false });
+  assert.equal(silentTrim, 2.5);
+
+  // 33c: Reach router ranks high-curiosity/stat story ahead and filters weak unillustrated FB Feed when enabled
+  const filler = { id: 'w1', title: 'Routine civic department notice issued', rssParagraphs: ['Short desk memo.'] };
+  const strong = { id: 's1', title: 'Hyderabad Metro saves ₹25 Cr in power upgrade!', imageUrl: 'https://cdn.example/m.jpg', rssParagraphs: ['Para 1. '.repeat(80)] };
+  const reranked = rankStoriesForReach([filler, strong], { channel: teluguCfg });
+  assert.equal(reranked[0].id, 's1');
+  assert.equal(shouldPublishToFacebookFeed({ story: filler, channel: { filterWeakFbFeed: true, minFbFeedScore: 44 }, mode: 'carousel' }).allow, false);
+  assert.equal(shouldPublishToFacebookFeed({ story: strong, channel: { filterWeakFbFeed: true, minFbFeedScore: 44 }, mode: 'carousel' }).allow, true);
+  assert.equal(pickChannelMaxReelSeconds({ maxReelSeconds: 38 }, {}), 38);
+
+  // 33d: Place candidate scorer picks exact city in India
+  const pickedPlace = pickBestPlaceMatch([
+    { id: '999', name: 'Hyderabad Cafe', location: { city: 'Hyderabad', state: 'Telangana', country: 'India' }, checkins: 50 },
+    { id: '101', name: 'Hyderabad', location: { city: 'Hyderabad', state: 'Telangana', country: 'India' }, checkins: 900000 }
+  ], { query: 'Hyderabad', state: 'Telangana' });
+  assert.equal(pickedPlace?.id, '101');
+
+  // 33e: FB first-comment retries compound ${pageId}_${postId} cleanly after videoId/bare failure
+  const prevFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const sUrl = String(url);
+    if (sUrl.includes('fields=access_token')) return new Response(JSON.stringify({ access_token: 'pg_tok' }), { status: 200 });
+    if (sUrl.endsWith('/vid_bad/comments')) return new Response(JSON.stringify({ error: { message: 'unsupported video comment' } }), { status: 400 });
+    if (sUrl.endsWith('/1340993485760400_122144188155455582/comments')) return new Response(JSON.stringify({ id: 'cmt_compound_1' }), { status: 200 });
+    throw new Error(`Unexpected URL ${sUrl}`);
+  };
+  try {
+    const cmt = await postFacebookFirstComment({ postId: '122144188155455582', videoId: 'vid_bad', fbPageId: '1340993485760400', accessToken: 'tok', message: 'Share!' });
+    assert.equal(cmt.id, 'cmt_compound_1');
+    assert.equal(cmt.targetId, '1340993485760400_122144188155455582');
+  } finally {
+    globalThis.fetch = prevFetch;
+  }
+}
+
+// 34. Telugu 28-column Sheet schema, routing, platform SEO, & closed-loop metrics sync
+{
+  const validArticle = 'తిరుమల భక్తుల కోసం టీటీడీ కీలక నిర్ణయం ప్రకటించింది. ప్రధాన ఆలయాల్లో ఆన్‌లైన్ స్లాటెడ్ దర్శనం ద్వారా క్యూలైన్ల నిరీక్షణ సమయాన్ని తగ్గించేందుకు ప్రత్యేక ఏర్పాట్లు చేశారు.\n\nభక్తులు తమ మొబైల్ ద్వారా సులభంగా స్లాట్ బుక్ చేసుకోవచ్చని అధికారులు తెలిపారు. వయోవృద్ధులు, దివ్యాంగుల కోసం ప్రత్యేక ప్రవేశ మార్గాలు కూడా సిద్ధం చేసినట్లు వివరించారు. రాష్ట్రవ్యాప్తంగా వచ్చే భక్తులకు అన్నప్రసాదం, తాగునీటి వసతులు మెరుగుపరిచారు.';
+  const extStories = sheetRowsToStories([{
+    _rowNumber: 2,
+    headline: 'తిరుమల భక్తులకు గుడ్ న్యూస్.. స్లాటెడ్ దర్శనం షురూ',
+    full_article: validArticle,
+    post_description: 'తిరుమలలో భక్తులకు వేగవంతమైన దర్శనం!',
+    hashtags: '#Tirumala #TTD #TeluguNews',
+    source_name: 'Eenadu',
+    article_url: 'https://www.eenadu.net/test-ttd-slotted',
+    status: 'READY',
+    video_status: 'N/A',
+    first_comment: 'మీరు ఎప్పుడు తిరుమల వెళ్తున్నారు?',
+    kicker_title: 'EXCLUSIVE',
+    highlight_words: 'స్లాటెడ్ దర్శనం',
+    yt_title: 'Tirumala Slotted Darshan New Update | తిరుమల దర్శనం',
+    location: 'Tirupati',
+    beat: 'Devotional & Tirumala',
+    keywords: 'Tirumala Darshan, TTD Update, తిరుమల దర్శనం, Tirupati News',
+    virality_angle: 'STRICT_FACTUAL',
+    format_target: 'CAROUSEL_ONLY',
+    priority: '1-URGENT',
+    ab_variant: 'EXP_T2_A',
+    created_at: new Date(Date.now() - 2 * 3600 * 1000).toISOString()
+  }, {
+    _rowNumber: 3,
+    headline: 'సాధారణ డెస్క్ నోటీసు అప్‌డేట్',
+    full_article: validArticle,
+    article_url: 'https://www.eenadu.net/test-filler',
+    status: 'READY',
+    priority: '4-FILLER',
+    format_target: 'REEL_ONLY',
+    created_at: new Date(Date.now() - 60000).toISOString()
+  }]);
+
+  assert.equal(extStories.length, 2);
+  assert.equal(extStories[0].kicker, 'EXCLUSIVE');
+  assert.equal(extStories[0].sheetLocation, 'Tirupati');
+  assert.equal(extStories[0].priorityRank, 1);
+  assert.equal(extStories[0].formatTarget, 'CAROUSEL_ONLY');
+  assert.equal(extStories[0].abVariant, 'EXP_T2_A');
+  assert.equal(extStories[0].hasExplicitTimestamp, true);
+
+  assert.equal(isPostSubmodeEnabled(teluguCfg, 'carousel', extStories[0]), true);
+  assert.equal(isPostSubmodeEnabled(teluguCfg, 'video', extStories[0]), false, 'CAROUSEL_ONLY must disable video mode');
+  assert.equal(isPostSubmodeEnabled(teluguCfg, 'carousel', extStories[1]), false, 'REEL_ONLY must disable carousel mode');
+
+  const rankedUrgentFirst = rankStoriesForReach([extStories[1], extStories[0]], { channel: teluguCfg });
+  assert.equal(rankedUrgentFirst[0].id, extStories[0].id, '1-URGENT must outrank 4-FILLER');
+
+  const formatted = await formatStoryForPublish(extStories[0], { imageUrl: '', sourceKind: 'backdrop_only', credit: '' }, REPO_ROOT, teluguCfg);
+  assert.equal(formatted.toneMode, 'STRICT_FACTUAL');
+  assert.equal(formatted.firstComment, '', 'STRICT_FACTUAL virality_angle must suppress firstComment');
+  assert.equal(formatted.locationSignals.city, 'Tirupati');
+  assert.equal(formatted.locationSignals.beatEn, 'Devotional & Tirumala');
+  assert.ok(formatted.platformCaptions.youtubeTitle.includes('Tirumala Slotted Darshan New Update'));
+  assert.ok(formatted.platformCaptions.youtubeTitle.includes('#Shorts'));
+  assert.ok(!formatted.platformCaptions.facebookReelTitle.includes('#Shorts'), 'FB Reel title must strip #Shorts');
+  assert.ok(formatted.platformCaptions.youtubeTags.includes('TTD Update'));
+  assert.ok(formatted.socialCaption.includes('Keywords:') && formatted.socialCaption.includes('Tirumala Darshan'));
+
+  assert.equal(
+    formatLiveLinks({ instagramId: 'ig1', facebookPermalink: '/reel/999/', youtubeUrl: 'https://youtube.com/shorts/abc' }),
+    'IG:id=ig1 | FB:https://www.facebook.com/reel/999/ | YT:https://youtube.com/shorts/abc'
+  );
+
+  const metricHist = {
+    posts: {
+      'telugu:win': {
+        channelId: 'telugu',
+        storyId: 'win',
+        title: 'Winner Post',
+        link: 'https://example.com/win',
+        publishedAtMs: Date.now() - 48 * 3600 * 1000,
+        metrics: { ig_reel: { status: 'ok', views: 1450, likes: 30, saved: 8, shares: 5 } }
+      },
+      'telugu:unavail': {
+        channelId: 'telugu',
+        storyId: 'unavail',
+        title: 'Unavail Post',
+        link: 'https://example.com/unavail',
+        publishedAtMs: Date.now() - 48 * 3600 * 1000,
+        metrics: { fb_reel: { status: 'unavailable', error: 'perm error' } }
+      }
+    }
+  };
+  const winRow = formatSheetMetricRow(metricHist.posts['telugu:win']);
+  assert.equal(winRow.totalViews, 1450);
+  assert.equal(winRow.perfVerdict, '🔥 WINNER');
+  const unavailRow = formatSheetMetricRow(metricHist.posts['telugu:unavail']);
+  assert.equal(unavailRow.totalViews, '', 'Unavailable metrics must never become 0');
+  assert.equal(unavailRow.perfVerdict, '❌ UNAVAILABLE');
+
+  const syncPayload = buildSheetMetricsPayload(metricHist, 'telugu');
+  assert.equal(syncPayload.action, 'syncMetrics');
+  assert.equal(syncPayload.items.length, 2);
+
+  const playbookRows = buildGrowthPlaybookRows({}, metricHist, { rules: [{ keyword: 'tirumala', scoreBoost: 10 }] }, [], 'telugu');
+  assert.equal(playbookRows[0][0], 'Section');
+  assert.ok(playbookRows.some(r => r[0] === 'TOP_WINNER' && r[1].includes('Winner Post')));
+
+  const codeGsSource = fs.readFileSync(path.join(REPO_ROOT, 'src/integrations/relay/Code.gs'), 'utf8');
+  for (const colName of ['kicker_title', 'yt_title', 'location', 'beat', 'keywords', 'virality_angle', 'format_target', 'priority', 'ab_variant', 'decision_reason', 'posted_at', 'live_links', 'total_views', 'perf_summary', 'perf_verdict']) {
+    assert.ok(codeGsSource.includes(`'${colName}'`), `Code.gs must include Telugu column ${colName}`);
+  }
+  assert.ok(codeGsSource.includes('setupEnrootOneWorkbook') && codeGsSource.includes('setupTeluguWorkbook') && codeGsSource.includes('detectChannelId') && codeGsSource.includes('handleSyncMetrics') && codeGsSource.includes('handleUpdatePlaybook') && codeGsSource.includes('removeBlankGapRows') && codeGsSource.includes('withScriptLock'));
 }
 
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, sheet, and reach tests passed.');

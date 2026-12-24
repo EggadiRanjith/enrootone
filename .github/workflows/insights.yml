@@ -1,4 +1,4 @@
-name: EnrootOne 30-Day Insights & Diagnostics
+name: EnrootOne — 30-Day Insights & Diagnostics
 
 on:
   workflow_dispatch:
@@ -6,6 +6,7 @@ on:
 jobs:
   insights:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -20,6 +21,9 @@ jobs:
           META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
           META_FB_PAGE_ID: ${{ secrets.META_FB_PAGE_ID }}
+          META_PAGE_ACCESS_TOKEN_TELUGU: ${{ secrets.META_PAGE_ACCESS_TOKEN_TELUGU }}
+          META_IG_USER_ID_TELUGU: ${{ secrets.META_IG_USER_ID_TELUGU }}
+          META_FB_PAGE_ID_TELUGU: ${{ secrets.META_FB_PAGE_ID_TELUGU }}
           META_PAGE_ACCESS_TOKEN_TSAP: ${{ secrets.META_PAGE_ACCESS_TOKEN_TSAP }}
           META_IG_USER_ID_TSAP: ${{ secrets.META_IG_USER_ID_TSAP }}
           META_FB_PAGE_ID_TSAP: ${{ secrets.META_FB_PAGE_ID_TSAP }}
@@ -29,16 +33,24 @@ jobs:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_ID_TELUGU: ${{ secrets.YOUTUBE_CLIENT_ID_TELUGU }}
+          YOUTUBE_CLIENT_SECRET_TELUGU: ${{ secrets.YOUTUBE_CLIENT_SECRET_TELUGU }}
+          YOUTUBE_REFRESH_TOKEN_TELUGU: ${{ secrets.YOUTUBE_REFRESH_TOKEN_TELUGU }}
+          YOUTUBE_CLIENT_ID_TSAP: ${{ secrets.YOUTUBE_CLIENT_ID_TSAP }}
+          YOUTUBE_CLIENT_SECRET_TSAP: ${{ secrets.YOUTUBE_CLIENT_SECRET_TSAP }}
+          YOUTUBE_REFRESH_TOKEN_TSAP: ${{ secrets.YOUTUBE_REFRESH_TOKEN_TSAP }}
           YOUTUBE_CLIENT_ID_INDIA: ${{ secrets.YOUTUBE_CLIENT_ID_INDIA }}
           YOUTUBE_CLIENT_SECRET_INDIA: ${{ secrets.YOUTUBE_CLIENT_SECRET_INDIA }}
           YOUTUBE_REFRESH_TOKEN_INDIA: ${{ secrets.YOUTUBE_REFRESH_TOKEN_INDIA }}
         run: node scripts/fetch_insights.mjs
 
-      - name: Run Deep Meta Page/Reels/Video Diagnostics (ts-ap & india)
+      - name: Run Deep Meta Page/Reels/Video Diagnostics (telugu & india)
         if: always()
         env:
           META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
           META_FB_PAGE_ID: ${{ secrets.META_FB_PAGE_ID }}
+          META_PAGE_ACCESS_TOKEN_TELUGU: ${{ secrets.META_PAGE_ACCESS_TOKEN_TELUGU }}
+          META_FB_PAGE_ID_TELUGU: ${{ secrets.META_FB_PAGE_ID_TELUGU }}
           META_PAGE_ACCESS_TOKEN_TSAP: ${{ secrets.META_PAGE_ACCESS_TOKEN_TSAP }}
           META_FB_PAGE_ID_TSAP: ${{ secrets.META_FB_PAGE_ID_TSAP }}
           META_PAGE_ACCESS_TOKEN_INDIA: ${{ secrets.META_PAGE_ACCESS_TOKEN_INDIA }}
@@ -46,10 +58,10 @@ jobs:
           META_DIAGNOSTICS_DAYS: "30"
           META_DIAGNOSTICS_POST_LIMIT: "50"
         run: |
-          TSAP_PID="${META_FB_PAGE_ID_TSAP:-$META_FB_PAGE_ID}"
-          TSAP_TOK="${META_PAGE_ACCESS_TOKEN_TSAP:-$META_PAGE_ACCESS_TOKEN}"
-          if [ -n "$TSAP_PID" ] && [ -n "$TSAP_TOK" ]; then
-            META_FB_PAGE_ID="$TSAP_PID" META_PAGE_ACCESS_TOKEN="$TSAP_TOK" node scripts/meta_diagnostics.mjs || true
+          TELUGU_PID="${META_FB_PAGE_ID_TELUGU:-${META_FB_PAGE_ID_TSAP:-$META_FB_PAGE_ID}}"
+          TELUGU_TOK="${META_PAGE_ACCESS_TOKEN_TELUGU:-${META_PAGE_ACCESS_TOKEN_TSAP:-$META_PAGE_ACCESS_TOKEN}}"
+          if [ -n "$TELUGU_PID" ] && [ -n "$TELUGU_TOK" ]; then
+            META_FB_PAGE_ID="$TELUGU_PID" META_PAGE_ACCESS_TOKEN="$TELUGU_TOK" node scripts/meta_diagnostics.mjs || true
           fi
           if [ -n "$META_FB_PAGE_ID_INDIA" ] && [ -n "$META_PAGE_ACCESS_TOKEN_INDIA" ]; then
             META_FB_PAGE_ID="$META_FB_PAGE_ID_INDIA" META_PAGE_ACCESS_TOKEN="$META_PAGE_ACCESS_TOKEN_INDIA" node scripts/meta_diagnostics.mjs || true

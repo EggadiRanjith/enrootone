@@ -6,7 +6,11 @@
   "description": "Zero-touch headless renderer, Lean OpenAI/Gemini Polish, and Instagram/Facebook auto-publisher for EnrootOne",
   "scripts": {
     "test": "node tests/automation.test.mjs",
-    "inspect": "node scripts/inspect.mjs",
+    "health": "node scripts/health_check.mjs",
+    "growth": "node scripts/growth_snapshot.mjs",
+    "growth:full": "node scripts/growth_snapshot.mjs --days=30",
+    "growth:sync": "node scripts/growth_snapshot.mjs --sync-sheet",
+    "locations": "node scripts/resolve_meta_locations.mjs",
     "dry-run": "node scripts/autopost.mjs --dry-run",
     "post": "node scripts/autopost.mjs",
     "build:pages": "node scripts/build_pages.mjs"

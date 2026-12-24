@@ -21,9 +21,8 @@ export async function uploadTempPngsToCloudinary(files, folderTag = 'enrootone_t
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME.trim();
   const apiKey = process.env.CLOUDINARY_API_KEY.trim();
   const apiSecret = process.env.CLOUDINARY_API_SECRET.trim();
-  const uploaded = [];
 
-  for (const file of files) {
+  const results = await Promise.allSettled(files.map(async (file) => {
     const timestamp = Math.floor(Date.now() / 1000);
     const paramsToSign = { folder: folderTag, timestamp };
     const signature = signCloudinary(paramsToSign, apiSecret);
@@ -40,16 +39,23 @@ export async function uploadTempPngsToCloudinary(files, folderTag = 'enrootone_t
       body: form,
       signal: AbortSignal.timeout(25000)
     });
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
     if (!res.ok || !data.secure_url) {
       throw new Error(`Cloudinary upload failed: ${data?.error?.message || res.status}`);
     }
-    uploaded.push({
+    return {
       url: data.secure_url,
       publicId: data.public_id,
       fileName: file.fileName,
       resourceType: 'image'
-    });
+    };
+  }));
+
+  const uploaded = results.filter(r => r.status === 'fulfilled').map(r => r.value);
+  const firstFailure = results.find(r => r.status === 'rejected');
+  if (firstFailure) {
+    if (uploaded.length) await destroyCloudinaryAssets(uploaded).catch(() => 0);
+    throw firstFailure.reason;
   }
   return uploaded;
 }
@@ -126,10 +132,9 @@ export async function destroyCloudinaryAssets(uploaded) {
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME.trim();
   const apiKey = process.env.CLOUDINARY_API_KEY.trim();
   const apiSecret = process.env.CLOUDINARY_API_SECRET.trim();
-  let deleted = 0;
 
-  for (const item of uploaded) {
-    if (!item?.publicId) continue;
+  const counts = await Promise.all(uploaded.map(async (item) => {
+    if (!item?.publicId) return 0;
     const resType = item.resourceType === 'video' ? 'video' : 'image';
     try {
       const timestamp = Math.floor(Date.now() / 1000);
@@ -145,8 +150,10 @@ export async function destroyCloudinaryAssets(uploaded) {
         body: form,
         signal: AbortSignal.timeout(15000)
       });
-      if (res.ok) deleted += 1;
-    } catch (_) {}
-  }
-  return deleted;
+      return res.ok ? 1 : 0;
+    } catch (_) {
+      return 0;
+    }
+  }));
+  return counts.reduce((sum, n) => sum + n, 0);
 }

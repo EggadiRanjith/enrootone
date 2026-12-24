@@ -25,18 +25,7 @@ export const RemotionRoot = () => {
         videoWidth: 0,
         videoHeight: 0,
         hasIncidentAudio: true,
-        style: {
-          bg: '#faf7f0',
-          surface: '#ffffff',
-          ink: '#141619',
-          muted: '#525866',
-          accent: '#dc2626',
-          accentInk: '#ffffff',
-          line: '#e4ded2',
-          dark: false,
-          font: 'serif'
-        },
-        photoPalette: ['#111927', '#23395b', '#dc2626']
+        focusKeyframes: null
       }}
     />
   );

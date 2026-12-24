@@ -1,5 +1,5 @@
 (() => {
-  const ENGINE = window.PRESSROOM_ENGINE;
+  const ENGINE = window.ENROOTONE_ENGINE;
   const params = new URLSearchParams(window.location.search);
   const rawId = params.get('id') || 'post-001';
   const safeId = /^post-\d{3}$/.test(rawId) ? rawId : 'post-001';
@@ -13,7 +13,7 @@
     editorsEl: document.getElementById('slide-editors')
   });
 
-  const templates = window.PRESSROOM_TEMPLATES || [];
+  const templates = window.ENROOTONE_TEMPLATES || [];
   function loadPreset(id) {
     return templates.find(t => t.id === id) || templates[0] || null;
   }
@@ -25,7 +25,6 @@
   if (dlAll) dlAll.addEventListener('click', () => carousel.downloadAll());
 
   window.ENROOTONE_SET_DATA = nextInput => carousel.setData(nextInput);
-  window.PRESSROOM_SET_DATA = window.ENROOTONE_SET_DATA;
 
   async function init() {
     if (document.fonts?.load) {
@@ -57,7 +56,7 @@
     }
     document.title = `${tpl.number} · ${tpl.name} | EnrootOne`;
     const scriptTagEl = document.getElementById('preset-path');
-    if (scriptTagEl) scriptTagEl.textContent = `src/engine/registry.js (${tpl.id})`;
+    if (scriptTagEl) scriptTagEl.textContent = `src/engine/theme_preset.js (${tpl.id})`;
     carousel.open(tpl);
   }
 

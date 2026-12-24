@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 131,
+  "lastSheetRow": 132,
   "seen": {
-    "s_ae18e0e": 1797850021462,
     "s_a350789a": 1797857223107,
     "s_5a6d6d9": 1797864428221,
     "s_3ad3851": 1797869560071,
@@ -87,9 +86,35 @@
     "s_7c98691f": 1798102033289,
     "s_449c560e": 1798109218846,
     "s_1abfe442": 1798109220471,
-    "s_c1234c8f": 1798109222552
+    "s_c1234c8f": 1798109222552,
+    "s_cb31c35a": 1798116436670
   },
   "published": [
+    {
+      "id": "s_cb31c35a",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "New Delhi, Delhi",
+      "beat": "Finance, Tax & Economy",
+      "audience": "Investors, Taxpayers & Savers",
+      "title": "UPI MDR Charges Above ₹2,000 Stay on Hold: What Consumers & Merchants Should Know",
+      "link": "https://www.livemint.com/money/relief-for-merchants-upi-mdr-rollout-for-transactions-above-rs-2-000-put-on-hold-no-fresh-date-announced-yet-11798046480519.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/110wVmEoMOH6ajPWqfgEKb2iePSFu20Dk (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144348427455582",
+      "instagramId": "18139807861677403",
+      "instagramCommentId": "18206873329385577",
+      "facebookCommentId": "122144348427455582_1169814229089975",
+      "at": 1798116436670
+    },
     {
       "id": "s_7c98691f",
       "channelId": "india",
@@ -913,26 +938,6 @@
       "instagramCommentId": "18086476454726875",
       "facebookCommentId": "122143588791455582_1867472751060513",
       "at": 1797857223107
-    },
-    {
-      "id": "s_ae18e0e",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Centre Tables 3 GST Bills: No Officer Arrests, Lower ₹10,000 Penalty",
-      "link": "https://timesofindia.indiatimes.com/business/india-business/nirmala-sitharaman-introduces-3-gst-amendment-bills-in-lok-sabha-what-are-they/articleshow/136916386.cms",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Times of India",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/15TKrsP5sSSs2szczgHWodOq5cwmbbLtp (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143569075455582",
-      "instagramId": "17961819399340408",
-      "at": 1797850021463
     }
   ],
   "failed": [],

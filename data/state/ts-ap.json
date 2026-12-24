@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 243,
+  "lastSheetRow": 244,
   "seen": {
-    "s_6642b985": 1797850001460,
     "s_8b9bb8f": 1797857198004,
     "s_365efed7": 1797864404951,
     "s_58bba698": 1797869531575,
@@ -78,9 +77,35 @@
     "s_7a9aed1e": 1798102005095,
     "s_f258f64c": 1798102006867,
     "s_938b6414": 1798102008174,
-    "s_817dc94f": 1798109212261
+    "s_817dc94f": 1798109212261,
+    "s_ca5e4877": 1798116411977
   },
   "published": [
+    {
+      "id": "s_ca5e4877",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "geo": "Amaravati, Andhra Pradesh",
+      "beat": "Agriculture & Farmers",
+      "audience": "Farmers & Rural Households",
+      "title": "ఏపీకి రూ.1.20 లక్షల కోట్ల పెట్టుబడుల పండుగ! అనకాపల్లిలో 1,800 MW మెగా డేటా సెంటర్లు",
+      "link": "https://telugu.abplive.com/andhra-pradesh/ap-cabinet-meeting-december-24-2026-decisions-anakapalli-data-center-amaravati-266395",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: ABP Desam",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1LjzRKvZIbqADZOy0G2eTlSCGius-MO_l (1152x864)"
+      ],
+      "facebookId": "1340993485760400_122128384029489140",
+      "instagramId": "18142355038731127",
+      "instagramCommentId": "18405495079166055",
+      "facebookCommentId": "122128384029489140_1172200348749831",
+      "at": 1798116411977
+    },
     {
       "id": "s_817dc94f",
       "channelId": "ts-ap",
@@ -937,28 +962,6 @@
       "facebookId": "1340993485760400_122127752595489140",
       "instagramId": "18139510273689662",
       "at": 1797857198004
-    },
-    {
-      "id": "s_6642b985",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "కొండవీడు కోటలో 609 ఏళ్ల నాటి శాసనం! క్రీ.శ. 1417 రెడ్డి రాజుల కాలం నాటి ఆధారం వెలుగులోకి",
-      "link": "https://tv9telugu.com/andhra-pradesh/another-historic-inscription-discovered-at-kondaveedu-fort-in-andhra-pradesh-1984981.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1C0TRFVIdiJxmdFDbURxl3p9H-pa-cEFK (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127729597489140",
-      "instagramId": "17890632696505204",
-      "instagramCommentId": "18115884347225827",
-      "facebookCommentId": "122127729597489140_1715197613291582",
-      "at": 1797850001460
     }
   ],
   "failed": [],

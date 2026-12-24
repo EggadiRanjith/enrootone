@@ -1,8 +1,6 @@
 {
   "lastSheetRow": 124,
   "seen": {
-    "s_feb7b923": 1797828433406,
-    "s_6c3f30ff": 1797833863130,
     "s_6f78d7e3": 1797835610867,
     "s_2d3bccf0": 1797842832566,
     "s_ae18e0e": 1797850021462,
@@ -74,9 +72,35 @@
     "s_be752e89": 1798066028604,
     "s_e7c8ca5f": 1798073232386,
     "s_6039fbf1": 1798080506076,
-    "s_58e2337b": 1798087628933
+    "s_58e2337b": 1798087628933,
+    "s_70933d67": 1798094822828
   },
   "published": [
+    {
+      "id": "s_70933d67",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "India",
+      "beat": "Public Policy & Current Affairs",
+      "audience": "General News Audience",
+      "title": "CERT-In Issues High-Severity Alert for Apple iPhones, iPads, Macs and Watches",
+      "link": "https://www.livemint.com/technology/certin-issues-high-severity-warning-for-apple-users-iphones-ipads-macs-and-apple-watches-at-risk-11798020574097.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1GQkL59jq4Y6c1Z-pwylyBnQJ4P502Ddi (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144283273455582",
+      "instagramId": "18092077259311295",
+      "instagramCommentId": "18016660809110442",
+      "facebookCommentId": "122144283273455582_1487749204427483",
+      "at": 1798094822828
+    },
     {
       "id": "s_58e2337b",
       "channelId": "india",
@@ -914,50 +938,6 @@
       "instagramCommentId": "18063313664803847",
       "facebookCommentId": "122143245543455582_1690860372590227",
       "at": 1797835610867
-    },
-    {
-      "id": "s_6c3f30ff",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Lockheed Eyes India C-130J Plant in ₹1 Lakh Cr Battle for 60 IAF Planes",
-      "link": "https://www.hindustantimes.com/india-news/lockheed-eyes-c-130j-production-in-india-as-iaf-launches-rs-1-lakh-crore-aircraft-hunt-101797775526235.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Hindustan Times",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/19YTUkTB_18HZOsYkgmpUj85AuwSbH2MR (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143242381455582",
-      "instagramId": "18086794799354278",
-      "instagramCommentId": "17984349843144875",
-      "facebookCommentId": "122143242381455582_1583428870472434",
-      "at": 1797833863130
-    },
-    {
-      "id": "s_feb7b923",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Bank Holidays Dec 21–27: Branches Shut Up to 4 Days for Christmas Week",
-      "link": "https://www.livemint.com/money/bank-holidays-this-week-sbi-hdfc-branches-to-be-shut-on-these-four-days-from-21-27-december-check-rbi-calendar-11797818409878.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1uiJrWgS_xLsv5wCv-t588pqysQL8iy13 (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143232937455582",
-      "instagramId": "17898786567434772",
-      "instagramCommentId": "17964159594012381",
-      "facebookCommentId": "122143232937455582_1857294795551670",
-      "at": 1797828433406
     }
   ],
   "failed": [],

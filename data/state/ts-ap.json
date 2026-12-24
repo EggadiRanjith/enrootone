@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 229,
   "seen": {
-    "s_45e14825": 1797828405371,
     "s_2d4a1374": 1797835587323,
     "s_6642b985": 1797850001460,
     "s_8b9bb8f": 1797857198004,
@@ -54,9 +53,35 @@
     "s_4856cf2f": 1798066005401,
     "s_f9bf0d38": 1798073205044,
     "s_19c367c0": 1798080479382,
-    "s_6fa3c853": 1798087604043
+    "s_6fa3c853": 1798087604043,
+    "s_e34eed9a": 1798094799501
   },
   "published": [
+    {
+      "id": "s_e34eed9a",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "geo": "Hyderabad, Telangana",
+      "beat": "Agriculture & Farmers",
+      "audience": "Farmers & Rural Households",
+      "title": "వడ్ల నిల్వకు తెలంగాణ రూ.1,500 కోట్ల మాస్టర్ ప్లాన్! 20 ఆధునిక సైలోల నిర్మాణం",
+      "link": "https://tv9telugu.com/telangana/telangana-plans-rs-1500-crore-investment-to-build-20-modern-silos-for-paddy-storage-1986826.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1uF3aAHyWDHAJLXVyQ9o-3_AG79dts87d (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128329237489140",
+      "instagramId": "18169385815502846",
+      "instagramCommentId": "18110431541531983",
+      "facebookCommentId": "122128329237489140_2235016970425247",
+      "at": 1798094799501
+    },
     {
       "id": "s_6fa3c853",
       "channelId": "ts-ap",
@@ -880,28 +905,6 @@
       "facebookId": "1340993485760400_122127693897489140",
       "instagramId": "18133730899895692",
       "at": 1797835587323
-    },
-    {
-      "id": "s_45e14825",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "విద్యార్థులకు గుడ్ న్యూస్! క్రిస్మస్‌కు వరుసగా 3 రోజుల సెలవులు, ఏపీలో ఎలాగంటే!",
-      "link": "https://tv9telugu.com/telangana/christmas-holidays-2026-3-consecutive-days-off-for-telangana-students-check-ap-dates-1984808.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/17mYsL3HKC4PBCN5GJ0tnOG3-5xoHZyg7 (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127680505489140",
-      "instagramId": "17893802130477178",
-      "instagramCommentId": "17881977027572669",
-      "facebookCommentId": "122127680505489140_1652044910007126",
-      "at": 1797828405371
     }
   ],
   "failed": [],

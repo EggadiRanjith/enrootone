@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 122,
+  "lastSheetRow": 124,
   "seen": {
-    "s_ea0b7a5d": 1797814033796,
-    "s_bd97812a": 1797821213212,
     "s_feb7b923": 1797828433406,
     "s_6c3f30ff": 1797833863130,
     "s_6f78d7e3": 1797835610867,
@@ -74,9 +72,35 @@
     "s_a6103819": 1798052615532,
     "s_919a68af": 1798058840723,
     "s_be752e89": 1798066028604,
-    "s_e7c8ca5f": 1798073232386
+    "s_e7c8ca5f": 1798073232386,
+    "s_6039fbf1": 1798080506076
   },
   "published": [
+    {
+      "id": "s_6039fbf1",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "New Delhi, Delhi",
+      "beat": "Tech, Space & Innovation",
+      "audience": "Tech Professionals & Students",
+      "title": "IMD Issues Christmas Weather Alert: Snowfall in Hills, Rain in Delhi From Dec 25",
+      "link": "https://www.indiatoday.in/science/story/isro-insat-3ds-satellite-clouds-north-india-christmas-snowfall-imd-weather-forecast-3067437-2026-12-23",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: India Today",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/15npbYbx4mPuL58Hp8620Q8fHUtHLFDac (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144256429455582",
+      "instagramId": "18000610238840860",
+      "instagramCommentId": "18355911874284998",
+      "facebookCommentId": "122144256429455582_4547805618868003",
+      "at": 1798080506076
+    },
     {
       "id": "s_e7c8ca5f",
       "channelId": "india",
@@ -908,48 +932,6 @@
       "instagramCommentId": "17964159594012381",
       "facebookCommentId": "122143232937455582_1857294795551670",
       "at": 1797828433406
-    },
-    {
-      "id": "s_bd97812a",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "SEBI Board Meets Dec 22: ₹1 Lakh SME IPO Limit, Easier FPI Rules on Agenda",
-      "link": "https://www.livemint.com/market/stock-market-news/sebi-to-discuss-rs-1-lakh-sme-ipo-limit-easier-fpi-rules-and-2-other-market-reforms-at-dec-22-board-meet-11797789359047.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1-JXi2hySlfQS03cvIxSK0ObtbtR45zfT (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143223097455582",
-      "instagramId": "18138741163665583",
-      "instagramCommentId": "17969464722228931",
-      "facebookCommentId": "122143223097455582_1515527740462392",
-      "at": 1797821213212
-    },
-    {
-      "id": "s_ea0b7a5d",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "NEET UG 2027 May Offer Choice Between Paper and Computer Mode; Dates Due by Jan-End",
-      "link": "https://indianexpress.com/article/education/nilekani-led-committee-likely-to-suggest-hybrid-mode-for-neet-2027-11009152/",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Indian Express",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1ZwBX-cvMtG_iFB9X1TK7dEOT3uGZmD0Z (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143209579455582",
-      "instagramId": "18208207450378054",
-      "at": 1797814033796
     }
   ],
   "failed": [],

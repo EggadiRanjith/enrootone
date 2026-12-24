@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 227,
+  "lastSheetRow": 229,
   "seen": {
-    "s_593dc7df": 1797814011220,
-    "s_15aa20be": 1797821189456,
     "s_45e14825": 1797828405371,
     "s_2d4a1374": 1797835587323,
     "s_6642b985": 1797850001460,
@@ -54,9 +52,35 @@
     "s_763513d8": 1798052583020,
     "s_4db8e0ea": 1798058809318,
     "s_4856cf2f": 1798066005401,
-    "s_f9bf0d38": 1798073205044
+    "s_f9bf0d38": 1798073205044,
+    "s_19c367c0": 1798080479382
   },
   "published": [
+    {
+      "id": "s_19c367c0",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "geo": "Hyderabad, Telangana",
+      "beat": "Public Policy & Current Affairs",
+      "audience": "General News Audience",
+      "title": "జాతీయస్థాయిలో తెలంగాణ పోలీసుల సత్తా! ఆలిండియా డ్యూటీమీట్‌లో వరుసగా 4వసారి ఛాంపియన్",
+      "link": "https://www.eenadu.net/telugu-news/telangana/overall-championship-for-the-fourth-time-in-the-all-india-police-duty-meet/1899/126234447",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1e2rY1B9i8PRnvTR00GDMTjSAkPmB3C37 (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128304775489140",
+      "instagramId": "18103653764553267",
+      "instagramCommentId": "18135565051880951",
+      "facebookCommentId": "122128304775489140_2168225250473579",
+      "at": 1798080479382
+    },
     {
       "id": "s_f9bf0d38",
       "channelId": "ts-ap",
@@ -852,50 +876,6 @@
       "instagramCommentId": "17881977027572669",
       "facebookCommentId": "122127680505489140_1652044910007126",
       "at": 1797828405371
-    },
-    {
-      "id": "s_15aa20be",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "నేటి నుంచే తెలంగాణ అసెంబ్లీ సమావేశాలు! హేట్ స్పీచ్ బిల్లు, 5 ఆర్డినెన్స్‌లు!",
-      "link": "https://tv9telugu.com/telangana/hyderabad/telangana-assembly-winter-session-begins-today-hate-speech-bill-and-five-key-ordinances-in-focus-1984766.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1ApZa77Sn8SL7y5tituvNFZSrpxQkk5IB (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127670329489140",
-      "instagramId": "18124531630996469",
-      "instagramCommentId": "18103622372215065",
-      "facebookCommentId": "122127670329489140_1040895528383295",
-      "at": 1797821189456
-    },
-    {
-      "id": "s_593dc7df",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీ యువతకు 94 వేల ఉద్యోగాలు! జనవరిలో ఏఐ ఆధారిత 'నైపుణ్యం' పోర్టల్ ప్రారంభం!",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126231559",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Eenadu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1k3v9v_n_PupcOaGTYHuxwWFTPYYwOtTJ (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127658893489140",
-      "instagramId": "18010869239793707",
-      "instagramCommentId": "18157611487535759",
-      "facebookCommentId": "122127658893489140_1687185436210380",
-      "at": 1797814011220
     }
   ],
   "failed": [],

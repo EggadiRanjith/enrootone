@@ -20,18 +20,18 @@
     "s_bacc7d2f": 1798073499238,
     "s_fbc3db47": 1798080726592,
     "s_e84861b7": 1798087667338,
-    "s_cb424ab0": 1798094790593
+    "s_6e1cd661": 1798094974799
   },
   "published": [
     {
-      "id": "s_cb424ab0",
+      "id": "s_6e1cd661",
       "channelId": "india",
       "regionHint": "telangana",
-      "geo": "New Delhi, Delhi",
-      "beat": "Finance, Tax & Economy",
-      "audience": "Investors, Taxpayers & Savers",
-      "title": "Why Cancelling OTT Apps Takes So Many Steps? MP Demands One-Click Exit Rule",
-      "link": "sheet://row-122",
+      "geo": "India",
+      "beat": "Breaking & Civic Safety",
+      "audience": "Local Residents & Commuters",
+      "title": "36-Year-Old Businessman Dies After SUV Crashes Into Road Divider in Bhopal",
+      "link": "sheet://row-124",
       "presetId": "post-001",
       "mode": "video",
       "slides": 1,
@@ -40,17 +40,15 @@
       "mediaSource": "cloudinary_video",
       "mediaCredit": "Video: EnrootOne Desk",
       "mediaAudit": [
-        "Cloudinary video READY (24753 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1798048691/enrootone/"
+        "Cloudinary video READY (15577 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1798048781/enrootone/"
       ],
-      "facebookId": "122144283141455582",
-      "facebookVideoId": "1547956477393151",
-      "facebookPostId": "122144283141455582",
-      "facebookPermalink": "/reel/1547956477393151/",
+      "facebookId": "122144283807455582",
+      "facebookVideoId": "1834233674537908",
+      "facebookPostId": "122144283807455582",
+      "facebookPermalink": "/reel/1834233674537908/",
       "facebookVideoStatus": "ready",
-      "instagramId": "18094189430285487",
-      "instagramCommentId": "18129468403924847",
-      "facebookCommentId": "1547956477393151_1717216610007519",
-      "at": 1798094790593
+      "instagramId": "18130636919293939",
+      "at": 1798094974799
     },
     {
       "id": "s_e84861b7",

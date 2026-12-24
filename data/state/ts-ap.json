@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 225,
+  "lastSheetRow": 227,
   "seen": {
-    "s_316c4333": 1797810638923,
     "s_593dc7df": 1797814011220,
     "s_15aa20be": 1797821189456,
     "s_45e14825": 1797828405371,
@@ -54,9 +53,35 @@
     "s_140a7cc5": 1798051613773,
     "s_763513d8": 1798052583020,
     "s_4db8e0ea": 1798058809318,
-    "s_4856cf2f": 1798066005401
+    "s_4856cf2f": 1798066005401,
+    "s_f9bf0d38": 1798073205044
   },
   "published": [
+    {
+      "id": "s_f9bf0d38",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "geo": "Amaravati, Andhra Pradesh",
+      "beat": "Health & Civic Utilities",
+      "audience": "Citizens & Families",
+      "title": "ప్రభుత్వ వైద్య సేవల్లో దేశంలోనే ఏపీకి రెండో స్థానం! 6,319 ఆసుపత్రులకు NQAS గుర్తింపు",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126234355",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1y85wr19mMI5mk16eiF1nBj-a9FloVTxq (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128289403489140",
+      "instagramId": "18121519259037772",
+      "instagramCommentId": "17924249259546264",
+      "facebookCommentId": "122128289403489140_1205478328575495",
+      "at": 1798073205044
+    },
     {
       "id": "s_4856cf2f",
       "channelId": "ts-ap",
@@ -871,28 +896,6 @@
       "instagramCommentId": "18157611487535759",
       "facebookCommentId": "122127658893489140_1687185436210380",
       "at": 1797814011220
-    },
-    {
-      "id": "s_316c4333",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "రూపాయికే 50 గిరిజన జంటలకు పెళ్లి! హైదరాబాద్‌లో అరుదైన ప్రపంచ రికార్డు!",
-      "link": "https://tv9telugu.com/telangana/hyderabad/50-poor-tribal-couples-get-married-for-just-one-rupee-in-a-mass-wedding-enters-wonder-book-of-records-1984113.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1HphihME70SvIFKCu2p3SI77YJNokBLm8 (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127653505489140",
-      "instagramId": "18001112091113623",
-      "facebookCommentId": "122127653505489140_1188221053587982",
-      "instagramCommentId": "17984086682918410",
-      "at": 1797810638923
     }
   ],
   "failed": [],

@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 120,
+  "lastSheetRow": 122,
   "seen": {
-    "s_bb8e9245": 1797810659818,
     "s_ea0b7a5d": 1797814033796,
     "s_bd97812a": 1797821213212,
     "s_feb7b923": 1797828433406,
@@ -74,9 +73,35 @@
     "s_6bb357d5": 1798051645145,
     "s_a6103819": 1798052615532,
     "s_919a68af": 1798058840723,
-    "s_be752e89": 1798066028604
+    "s_be752e89": 1798066028604,
+    "s_e7c8ca5f": 1798073232386
   },
   "published": [
+    {
+      "id": "s_e7c8ca5f",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "New Delhi, Delhi",
+      "beat": "Finance, Tax & Economy",
+      "audience": "Investors, Taxpayers & Savers",
+      "title": "India Targets 100 GW Nuclear Power by 2047; Capacity to Hit 22 GW by 2031–32",
+      "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353840",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Press Information Bureau (PIB)",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1_8rSVaG4E49z1ndr1AQE0IMEMwEJGn7j (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144237481455582",
+      "instagramId": "18110950289650456",
+      "instagramCommentId": "18134185034489053",
+      "facebookCommentId": "122144237481455582_2242141626696390",
+      "at": 1798073232386
+    },
     {
       "id": "s_be752e89",
       "channelId": "india",
@@ -925,26 +950,6 @@
       "facebookId": "1298533613339134_122143209579455582",
       "instagramId": "18208207450378054",
       "at": 1797814033796
-    },
-    {
-      "id": "s_bb8e9245",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Japan Grants ₹6,624 Cr Loan for Delhi Metro Phase 5A: 3 Corridors, 13 Stations",
-      "link": "https://www.livemint.com/industry/infrastructure/japan-gives-india-6-624-crore-loan-for-delhi-metro-phase-5a-check-routes-stations-and-key-details-11797769738508.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1NK4N30Z4iRpMHCcSFGmHroyjtjca_mE7 (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143184691455582",
-      "instagramId": "18131321066475528",
-      "at": 1797810659818
     }
   ],
   "failed": [],

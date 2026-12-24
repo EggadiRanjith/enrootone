@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 229,
   "seen": {
-    "s_2d4a1374": 1797835587323,
     "s_6642b985": 1797850001460,
     "s_8b9bb8f": 1797857198004,
     "s_365efed7": 1797864404951,
@@ -54,9 +53,36 @@
     "s_f9bf0d38": 1798073205044,
     "s_19c367c0": 1798080479382,
     "s_6fa3c853": 1798087604043,
-    "s_e34eed9a": 1798094799501
+    "s_e34eed9a": 1798094799501,
+    "s_ae45d18d": 1798095687250,
+    "s_fd00a265": 1798095705488
   },
   "published": [
+    {
+      "id": "s_ae45d18d",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "geo": "Mumbai, Maharashtra",
+      "beat": "Agriculture & Farmers",
+      "audience": "Farmers & Rural Households",
+      "title": "కృష్ణా నదిని ఈది మళ్లీ ఏపీకి చేరిన 'ఎక్స్‌ప్లోరర్' పులి! మాచర్ల గ్రామస్తులకు అలర్ట్",
+      "link": "https://tv9telugu.com/andhra-pradesh/explorer-tiger-returns-from-telangana-to-ap-after-800-km-journey-across-four-states-forest-officials-alert-macherla-villagers-1986816.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1_r6G_3z5PdSfAwgEXjGPc24uXqxNX8Pg (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128330635489140",
+      "instagramId": "18136663873771431",
+      "instagramCommentId": "18137633830704017",
+      "facebookCommentId": "122128330635489140_1197503689904946",
+      "at": 1798095687250
+    },
     {
       "id": "s_e34eed9a",
       "channelId": "ts-ap",
@@ -885,26 +911,6 @@
       "instagramCommentId": "18115884347225827",
       "facebookCommentId": "122127729597489140_1715197613291582",
       "at": 1797850001460
-    },
-    {
-      "id": "s_2d4a1374",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "ఏపీ రైతులకు సైంటిస్టుల అలర్ట్! పొలాల్లో పారాచూట్ పెట్టెలు కనిపిస్తే తాకొద్దు!",
-      "link": "https://tv9telugu.com/andhra-pradesh/tifr-to-launch-10-giant-balloons-in-2027-giant-scientific-balloons-may-land-in-ap-fields-1984913.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1ROys52uR_gr0KuDz5R8iXjr4D1O8RVPN (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127693897489140",
-      "instagramId": "18133730899895692",
-      "at": 1797835587323
     }
   ],
   "failed": [],

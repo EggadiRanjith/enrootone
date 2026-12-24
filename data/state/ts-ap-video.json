@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 226,
+  "lastSheetRow": 228,
   "seen": {
     "s_d49b3ce8": 1797814059498,
     "s_90699c98": 1797864523736,
@@ -20,9 +20,41 @@
     "s_5026e3f5": 1798046788858,
     "s_e4662284": 1798051878379,
     "s_9501a8d9": 1798052785861,
-    "s_5e5759d8": 1798066077335
+    "s_5e5759d8": 1798066077335,
+    "s_333cd39d": 1798073303625
   },
   "published": [
+    {
+      "id": "s_333cd39d",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "geo": "Hyderabad, Telangana",
+      "beat": "Devotional & Heritage",
+      "audience": "Pilgrims, Devotees & Families",
+      "title": "మంచు కొండల్లో భారత సైనికుల కఠిన శిక్షణ! హిమాలయాల్లో జవాన్ల ధైర్యసాహసాలకు సెల్యూట్",
+      "link": "sheet://row-228",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (2673 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797861392/enrootone/"
+      ],
+      "youtubeId": "9-aqXdfbE4I",
+      "youtubeUrl": "https://youtube.com/shorts/9-aqXdfbE4I",
+      "facebookId": "122128289817489140",
+      "facebookVideoId": "2254741455452899",
+      "facebookPostId": "122128289817489140",
+      "facebookPermalink": "/reel/2254741455452899/",
+      "facebookVideoStatus": "ready",
+      "instagramId": "18137524447761883",
+      "instagramCommentId": "18348528808258113",
+      "facebookCommentId": "2254741455452899_1090260970755134",
+      "at": 1798073303626
+    },
     {
       "id": "s_5e5759d8",
       "channelId": "ts-ap",

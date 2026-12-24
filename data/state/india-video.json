@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 121,
+  "lastSheetRow": 123,
   "seen": {
     "s_518259df": 1797864645286,
     "s_1a456458": 1797870303359,
@@ -16,9 +16,39 @@
     "s_6a490f4a": 1798045250207,
     "s_50983fdb": 1798052047074,
     "s_49d277fb": 1798053031167,
-    "s_f44b9dfb": 1798066175279
+    "s_f44b9dfb": 1798066175279,
+    "s_bacc7d2f": 1798073499238
   },
   "published": [
+    {
+      "id": "s_bacc7d2f",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "New Delhi, Delhi",
+      "beat": "Tech, Space & Innovation",
+      "audience": "Tech Professionals & Students",
+      "title": "NSA Ajit Doval Says Humanity Is the Core of All Religions, Calls for Social Peace",
+      "link": "sheet://row-123",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (6699 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1798048608/enrootone/"
+      ],
+      "facebookId": "122144238747455582",
+      "facebookVideoId": "4589608977963981",
+      "facebookPostId": "122144238747455582",
+      "facebookPermalink": "/reel/4589608977963981/",
+      "facebookVideoStatus": "ready",
+      "instagramId": "17968800258254821",
+      "facebookCommentId": "4589608977963981_1610212004473093",
+      "instagramCommentId": "17922822735471552",
+      "at": 1798073499238
+    },
     {
       "id": "s_f44b9dfb",
       "channelId": "india",

@@ -18,9 +18,37 @@
     "s_49d277fb": 1798053031167,
     "s_f44b9dfb": 1798066175279,
     "s_bacc7d2f": 1798073499238,
-    "s_fbc3db47": 1798080726592
+    "s_fbc3db47": 1798080726592,
+    "s_e84861b7": 1798087667338
   },
   "published": [
+    {
+      "id": "s_e84861b7",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "Kolkata, West Bengal",
+      "beat": "Breaking & Civic Safety",
+      "audience": "Local Residents & Commuters",
+      "title": "3 Killed, 17 Injured After School Van Crushed Between Two Trucks in Bengal's Nadia",
+      "link": "sheet://row-120",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (1230 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1798048621/enrootone/"
+      ],
+      "facebookId": "122144268837455582",
+      "facebookVideoId": "4312921602174244",
+      "facebookPostId": "122144268837455582",
+      "facebookPermalink": "/reel/4312921602174244/",
+      "facebookVideoStatus": "ready",
+      "instagramId": "18133907878898437",
+      "at": 1798087667338
+    },
     {
       "id": "s_fbc3db47",
       "channelId": "india",

@@ -1,16 +1,6 @@
 {
   "lastSheetRow": 134,
   "seen": {
-    "s_518259df": 1797871617093,
-    "s_1a456458": 1797871618805,
-    "s_9cef0c68": 1797871620986,
-    "s_aa56f1f9": 1797871622707,
-    "s_866aab20": 1797871625052,
-    "s_a069c028": 1797871627237,
-    "s_66f03ae": 1797871628831,
-    "s_875fa6de": 1797871630637,
-    "s_24e9df6a": 1797871632210,
-    "s_5e618aa1": 1797871634917,
     "s_b0a46a77": 1797878881531,
     "s_47e2b051": 1797886034251,
     "s_bc5c7b88": 1797893237796,
@@ -73,9 +63,35 @@
     "s_c1234c8f": 1798109222552,
     "s_cb31c35a": 1798116436670,
     "s_b749fd69": 1798123630148,
-    "s_4d3434ac": 1798130838432
+    "s_4d3434ac": 1798130838432,
+    "s_a350789a": 1798131183187
   },
   "published": [
+    {
+      "id": "s_a350789a",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "Mumbai, Maharashtra",
+      "beat": "Jobs, Exams & Careers",
+      "audience": "Students & Job Seekers",
+      "title": "RBI Grade A 2026 Closes Today at 6 PM: 40 Officer Posts, ₹1.33 Lakh Monthly Pay",
+      "link": "https://www.rbi.org.in/scripts/Bs_viewcontent.aspx?Id=5241",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Reserve Bank of India (RBI)",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1VJfM1lqxggOzlJ5BYDzf1MkmBlThcqHN (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144468967455582",
+      "instagramId": "17997838824080036",
+      "instagramCommentId": "18021033992973110",
+      "facebookCommentId": "122144468967455582_2245773466358328",
+      "at": 1798131183187
+    },
     {
       "id": "s_4d3434ac",
       "channelId": "india",

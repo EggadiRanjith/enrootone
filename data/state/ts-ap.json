@@ -53,9 +53,35 @@
     "s_4db8e0ea": 1798058809318,
     "s_4856cf2f": 1798066005401,
     "s_f9bf0d38": 1798073205044,
-    "s_19c367c0": 1798080479382
+    "s_19c367c0": 1798080479382,
+    "s_6fa3c853": 1798087604043
   },
   "published": [
+    {
+      "id": "s_6fa3c853",
+      "channelId": "ts-ap",
+      "regionHint": "andhra-pradesh",
+      "geo": "Amaravati, Andhra Pradesh",
+      "beat": "Agriculture & Farmers",
+      "audience": "Farmers & Rural Households",
+      "title": "అమరావతి రైతులకు బ్యాంక్ లోన్ గుడ్ న్యూస్! ఇక 30 ఏళ్ల లింక్ డాక్యుమెంట్లు అవసరం లేదు",
+      "link": "https://tv9telugu.com/andhra-pradesh/amaravati-farmers-cm-chandrababu-orders-banks-to-provide-loans-without-30-year-link-documents-1986792.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1VhFzebpDxn5ojeDTOJ1BhLfaqgbrJlC0 (1200x900)"
+      ],
+      "facebookId": "1340993485760400_122128315353489140",
+      "instagramId": "18187518355427341",
+      "instagramCommentId": "17985761481134805",
+      "facebookCommentId": "122128315353489140_4172237246246214",
+      "at": 1798087604043
+    },
     {
       "id": "s_19c367c0",
       "channelId": "ts-ap",

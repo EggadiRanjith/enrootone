@@ -73,9 +73,35 @@
     "s_919a68af": 1798058840723,
     "s_be752e89": 1798066028604,
     "s_e7c8ca5f": 1798073232386,
-    "s_6039fbf1": 1798080506076
+    "s_6039fbf1": 1798080506076,
+    "s_58e2337b": 1798087628933
   },
   "published": [
+    {
+      "id": "s_58e2337b",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "India",
+      "beat": "Finance, Tax & Economy",
+      "audience": "Investors, Taxpayers & Savers",
+      "title": "Bank of India, Canara Bank to Change Cheque and SMS Alert Rules From Jan 1, 2027",
+      "link": "https://www.livemint.com/industry/banking/bank-of-india-canara-bank-to-change-cheque-sms-alert-rules-from-1-january-what-customers-should-know-11798043659196.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1MKihijwy4EL79U1Knsnwwwq9fBqfYWX5 (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144268747455582",
+      "instagramId": "17876728422645327",
+      "instagramCommentId": "18161481442476499",
+      "facebookCommentId": "122144268747455582_2452542232216861",
+      "at": 1798087628933
+    },
     {
       "id": "s_6039fbf1",
       "channelId": "india",

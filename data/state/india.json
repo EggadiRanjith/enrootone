@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 127,
+  "lastSheetRow": 131,
   "seen": {
     "s_2d3bccf0": 1797842832566,
     "s_ae18e0e": 1797850021462,
@@ -84,9 +84,35 @@
     "s_bacc7d2f": 1798095733134,
     "s_fbc3db47": 1798095734370,
     "s_e84861b7": 1798095736300,
-    "s_6a490f4a": 1798095737630
+    "s_6a490f4a": 1798095737630,
+    "s_7c98691f": 1798102033289
   },
   "published": [
+    {
+      "id": "s_7c98691f",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "Hyderabad, Telangana",
+      "beat": "Public Policy & Current Affairs",
+      "audience": "General News Audience",
+      "title": "Christmas Eve Supermoon 2026 Tonight: Biggest Full Moon Since 2018 — IST Times",
+      "link": "https://timesofindia.indiatimes.com/etimes/trending/bigger-brighter-closer-christmas-eves-cold-moon-will-be-the-biggest-and-brightest-supermoon-since-2018/articleshow/136909395.cms",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: The Times of India",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1VhRXv9ZOoagxGR6mDksdBkw04eKKBJJh (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144295483455582",
+      "instagramId": "18145130110533833",
+      "instagramCommentId": "17913498255329486",
+      "facebookCommentId": "122144295483455582_1195527730106124",
+      "at": 1798102033289
+    },
     {
       "id": "s_70933d67",
       "channelId": "india",

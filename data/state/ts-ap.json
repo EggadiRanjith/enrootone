@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 247,
+  "lastSheetRow": 248,
   "seen": {
-    "s_98aceb4d": 1797878856120,
     "s_30e51b6f": 1797886005350,
     "s_af4c8c97": 1797893214598,
     "s_28c5517f": 1797894976228,
@@ -76,9 +75,33 @@
     "s_ca5e4877": 1798116411977,
     "s_eca30035": 1798123605722,
     "s_9a2bd7a9": 1798130812992,
-    "s_be031f2e": 1798138026020
+    "s_be031f2e": 1798138026020,
+    "s_1062838f": 1798145204175
   },
   "published": [
+    {
+      "id": "s_1062838f",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "geo": "Hyderabad, Telangana",
+      "beat": "Jobs, Exams & Careers",
+      "audience": "Students & Job Seekers",
+      "title": "ఉయ్యూరులో రూ.4 కోట్ల నకిలీ ఉద్యోగాల మోసం గుట్టురట్టు: డీఆర్డీవో పేరుతో యువతకు టోకరా",
+      "link": "https://tv9telugu.com/andhra-pradesh/drdo-and-bel-job-scam-unemployed-youth-cheated-of-rs-4-crore-1987281.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1tn44gOzoS78Sf0l_aiL3NrtGsXG6dXtU (1152x864)"
+      ],
+      "facebookId": "1340993485760400_122128451049489140",
+      "instagramId": "18177480469482189",
+      "at": 1798145204175
+    },
     {
       "id": "s_be031f2e",
       "channelId": "ts-ap",
@@ -949,28 +972,6 @@
       "facebookId": "1340993485760400_122127844821489140",
       "instagramId": "17917965960571250",
       "at": 1797886005350
-    },
-    {
-      "id": "s_98aceb4d",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తిరుమల వైకుంఠ ఏకాదశి దర్శనంపై ఆరోపణలకు చెక్! సీసీటీవీ ఆధారాలతో అసలు సమయం వెల్లడి",
-      "link": "https://tv9telugu.com/andhra-pradesh/ttd-responds-to-vaikunta-ekadasi-darshan-allegations-reveals-cctv-footage-and-actual-waiting-time-1985281.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/13th9u18NIJ5w_pRSALnv6PTwkqC3OrOM (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127819009489140",
-      "instagramId": "18102387170243100",
-      "instagramCommentId": "18131694019862695",
-      "facebookCommentId": "122127819009489140_1541279039069108",
-      "at": 1797878856120
     }
   ],
   "failed": [],

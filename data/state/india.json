@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 134,
+  "lastSheetRow": 135,
   "seen": {
     "s_b0a46a77": 1797878881531,
     "s_47e2b051": 1797886034251,
@@ -64,9 +64,35 @@
     "s_cb31c35a": 1798116436670,
     "s_b749fd69": 1798123630148,
     "s_4d3434ac": 1798130838432,
-    "s_a350789a": 1798131183187
+    "s_a350789a": 1798131183187,
+    "s_650f04d3": 1798138051756
   },
   "published": [
+    {
+      "id": "s_650f04d3",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "Mumbai, Maharashtra",
+      "beat": "Agriculture & Farmers",
+      "audience": "Farmers & Rural Households",
+      "title": "5 Drought-Hit States Get 175 Days of Guaranteed Rural Work: +50 Days Added",
+      "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354713&reg=3&lang=1",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Press Information Bureau (PIB)",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1t76sJXt3KG4LksCeKqj67r4cSKMbh1zY (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144482275455582",
+      "instagramId": "17910688575605798",
+      "instagramCommentId": "18173791207417123",
+      "facebookCommentId": "122144482275455582_1507551381499892",
+      "at": 1798138051756
+    },
     {
       "id": "s_a350789a",
       "channelId": "india",

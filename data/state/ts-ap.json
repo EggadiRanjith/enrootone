@@ -1,8 +1,6 @@
 {
-  "lastSheetRow": 246,
+  "lastSheetRow": 247,
   "seen": {
-    "s_90699c98": 1797871585197,
-    "s_229666ba": 1797871587951,
     "s_98aceb4d": 1797878856120,
     "s_30e51b6f": 1797886005350,
     "s_af4c8c97": 1797893214598,
@@ -77,9 +75,35 @@
     "s_817dc94f": 1798109212261,
     "s_ca5e4877": 1798116411977,
     "s_eca30035": 1798123605722,
-    "s_9a2bd7a9": 1798130812992
+    "s_9a2bd7a9": 1798130812992,
+    "s_be031f2e": 1798138026020
   },
   "published": [
+    {
+      "id": "s_be031f2e",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "geo": "Hyderabad, Telangana",
+      "beat": "Agriculture & Farmers",
+      "audience": "Farmers & Rural Households",
+      "title": "తెలంగాణ రైతులకు గుడ్ న్యూస్! 1.96 లక్షల మంది ఖాతాల్లోకి రూ.2,002 కోట్ల ధాన్యం డబ్బులు",
+      "link": "https://www.10tv.in/telugu-news/telangana/telangana-government-releases-rs-2002-crore-for-paddy-procurement-good-news-to-farmers-hn-1174003.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: 10TV",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1RTdGf2YFR9iRIWHbe5KXv1pDqjwEu8Ot (1152x864)"
+      ],
+      "facebookId": "1340993485760400_122128436493489140",
+      "instagramId": "18054098936835726",
+      "instagramCommentId": "17948021889403266",
+      "facebookCommentId": "122128436493489140_2512900136153525",
+      "at": 1798138026020
+    },
     {
       "id": "s_9a2bd7a9",
       "channelId": "ts-ap",

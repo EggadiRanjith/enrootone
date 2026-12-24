@@ -1,7 +1,6 @@
 {
-  "lastSheetRow": 228,
+  "lastSheetRow": 230,
   "seen": {
-    "s_d49b3ce8": 1797814059498,
     "s_90699c98": 1797864523736,
     "s_229666ba": 1797870126040,
     "s_ce8a02f4": 1797878910372,
@@ -21,9 +20,39 @@
     "s_e4662284": 1798051878379,
     "s_9501a8d9": 1798052785861,
     "s_5e5759d8": 1798066077335,
-    "s_333cd39d": 1798073303625
+    "s_333cd39d": 1798073303625,
+    "s_fd00a265": 1798080588644
   },
   "published": [
+    {
+      "id": "s_fd00a265",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "geo": "Kochi, Kerala",
+      "beat": "Breaking & Civic Safety",
+      "audience": "Local Residents & Commuters",
+      "title": "ఎలుగుబంటి దాడి నుంచి వెంట్రుకవాసిలో తప్పించుకున్న వ్యక్తి! కొండపై ఉత్కంఠ వీడియో వైరల్",
+      "link": "sheet://row-230",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (19708 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1797861409/enrootone/"
+      ],
+      "youtubeId": "InJ7t85PGq8",
+      "youtubeUrl": "https://youtube.com/shorts/InJ7t85PGq8",
+      "facebookId": "122128305441489140",
+      "facebookVideoId": "1916203556395182",
+      "facebookPostId": "122128305441489140",
+      "facebookPermalink": "/reel/1916203556395182/",
+      "facebookVideoStatus": "ready",
+      "instagramId": "18103588595403913",
+      "at": 1798080588645
+    },
     {
       "id": "s_333cd39d",
       "channelId": "ts-ap",
@@ -527,29 +556,6 @@
       "instagramCommentId": "18510312220128452",
       "facebookCommentId": "1482742856766398_1204290749209017",
       "at": 1797864523736
-    },
-    {
-      "id": "s_d49b3ce8",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "చంద్రబాబు నిజమైన పెర్ఫార్మర్! అమరావతి వేదికగా కేంద్ర మంత్రి ప్రహ్లాద్ జోషి ప్రశంస!",
-      "link": "sheet://row-134",
-      "presetId": "post-001",
-      "mode": "video",
-      "slides": 1,
-      "isIncidentVideo": true,
-      "aiUsed": false,
-      "mediaSource": "backdrop_only",
-      "mediaCredit": "",
-      "mediaAudit": [
-        "Using text-first / studio editorial backdrop (no verified image passed)"
-      ],
-      "youtubeError": "YouTube OAuth refresh failed: Token has been expired or revoked.",
-      "facebookId": "29802542886043247",
-      "instagramId": "18130913170909247",
-      "instagramCommentId": "18019747253978498",
-      "facebookCommentId": "29802542886043247_1720505576355517",
-      "at": 1797814059498
     }
   ],
   "failed": [
@@ -651,15 +657,6 @@
       ],
       "partialSuccess": true,
       "at": 1797864523736
-    },
-    {
-      "id": "s_d49b3ce8",
-      "title": "చంద్రబాబు నిజమైన పెర్ఫార్మర్! అమరావతి వేదికగా కేంద్ర మంత్రి ప్రహ్లాద్ జోషి ప్రశంస!",
-      "errors": [
-        "YouTube: YouTube OAuth refresh failed: Token has been expired or revoked."
-      ],
-      "partialSuccess": true,
-      "at": 1797814059498
     }
   ],
   "blocked": []

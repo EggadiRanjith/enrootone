@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 123,
+  "lastSheetRow": 125,
   "seen": {
     "s_518259df": 1797864645286,
     "s_1a456458": 1797870303359,
@@ -17,9 +17,39 @@
     "s_50983fdb": 1798052047074,
     "s_49d277fb": 1798053031167,
     "s_f44b9dfb": 1798066175279,
-    "s_bacc7d2f": 1798073499238
+    "s_bacc7d2f": 1798073499238,
+    "s_fbc3db47": 1798080726592
   },
   "published": [
+    {
+      "id": "s_fbc3db47",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "New Delhi, Delhi",
+      "beat": "Finance, Tax & Economy",
+      "audience": "Investors, Taxpayers & Savers",
+      "title": "Piyush Goyal Says It Is 'Europe's Loss' If It Does Not Want Skilled Indian Talent",
+      "link": "sheet://row-125",
+      "presetId": "post-001",
+      "mode": "video",
+      "slides": 1,
+      "isIncidentVideo": true,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "mediaCredit": "Video: EnrootOne Desk",
+      "mediaAudit": [
+        "Cloudinary video READY (7140 KB): https://res.cloudinary.com/dyoh3o8x8/video/upload/v1798048615/enrootone/"
+      ],
+      "facebookId": "122144256939455582",
+      "facebookVideoId": "1129712846724413",
+      "facebookPostId": "122144256939455582",
+      "facebookPermalink": "/reel/1129712846724413/",
+      "facebookVideoStatus": "ready",
+      "instagramId": "18103838570543951",
+      "facebookCommentId": "1129712846724413_1182862200960153",
+      "instagramCommentId": "18156757393577999",
+      "at": 1798080726592
+    },
     {
       "id": "s_bacc7d2f",
       "channelId": "india",

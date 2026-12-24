@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 131,
   "seen": {
-    "s_2d3bccf0": 1797842832566,
     "s_ae18e0e": 1797850021462,
     "s_a350789a": 1797857223107,
     "s_5a6d6d9": 1797864428221,
@@ -85,7 +84,10 @@
     "s_fbc3db47": 1798095734370,
     "s_e84861b7": 1798095736300,
     "s_6a490f4a": 1798095737630,
-    "s_7c98691f": 1798102033289
+    "s_7c98691f": 1798102033289,
+    "s_449c560e": 1798109218846,
+    "s_1abfe442": 1798109220471,
+    "s_c1234c8f": 1798109222552
   },
   "published": [
     {
@@ -931,28 +933,6 @@
       "facebookId": "1298533613339134_122143569075455582",
       "instagramId": "17961819399340408",
       "at": 1797850021463
-    },
-    {
-      "id": "s_2d3bccf0",
-      "channelId": "india",
-      "regionHint": "andhra-pradesh",
-      "title": "India's First Made-in-India Quantum Chip Debuts in Amaravati With Exports",
-      "link": "https://www.livemint.com/technology/tech-news/quantum-leap-day-andhra-pradesh-chief-minister-chandrababu-naidu-to-introduce-first-made-in-india-quantum-chip-11797821060850.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1yIH8rGXv9iylpvtBKSzkOWDei3ZqVxhV (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143259505455582",
-      "instagramId": "18114208988571557",
-      "instagramCommentId": "17939525808144116",
-      "facebookCommentId": "122143259505455582_2218133162163666",
-      "at": 1797842832566
     }
   ],
   "failed": [],

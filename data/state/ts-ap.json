@@ -1,5 +1,5 @@
 {
-  "lastSheetRow": 242,
+  "lastSheetRow": 243,
   "seen": {
     "s_6642b985": 1797850001460,
     "s_8b9bb8f": 1797857198004,
@@ -77,9 +77,35 @@
     "s_f65a707b": 1798102002781,
     "s_7a9aed1e": 1798102005095,
     "s_f258f64c": 1798102006867,
-    "s_938b6414": 1798102008174
+    "s_938b6414": 1798102008174,
+    "s_817dc94f": 1798109212261
   },
   "published": [
+    {
+      "id": "s_817dc94f",
+      "channelId": "ts-ap",
+      "regionHint": "telangana",
+      "geo": "Hyderabad, Telangana",
+      "beat": "Jobs, Exams & Careers",
+      "audience": "Students & Job Seekers",
+      "title": "హైదరాబాద్ వాసులకు బిగ్ అలర్ట్! నేటి నుంచి డిసెంబర్ 31 వరకు రాత్రివేళ క్యాబ్ సేవలు బంద్",
+      "link": "https://tv9telugu.com/telangana/hyderabad/hyderabad-cab-strike-from-december-24-to-31-ola-uber-and-rapido-services-may-be-affected-1986866.html",
+      "presetId": "post-001",
+      "mode": "carousel",
+      "slides": 3,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: TV9 Telugu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/18xLuWiEV32R4IlLQvV59l-XZKy__8DnK (1152x864)"
+      ],
+      "facebookId": "1340993485760400_122128364175489140",
+      "instagramId": "18505208563098237",
+      "instagramCommentId": "18405572383200748",
+      "facebookCommentId": "122128364175489140_1027542889903433",
+      "at": 1798109212261
+    },
     {
       "id": "s_ae45d18d",
       "channelId": "ts-ap",

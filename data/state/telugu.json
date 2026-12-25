@@ -1,11 +1,6 @@
 {
   "lastSheetRow": 248,
   "seen": {
-    "s_595c94c5": 1797929180755,
-    "s_9d5d7d6b": 1797929182909,
-    "s_8094945d": 1797929184731,
-    "s_70b4894b": 1797936406257,
-    "s_16616078": 1797943603320,
     "s_51a95557": 1797950806798,
     "s_b721376f": 1797958020626,
     "s_96f16897": 1797965234852,
@@ -66,9 +61,48 @@
     "s_be031f2e": 1798138026020,
     "s_1062838f": 1798145204175,
     "s_42414b94": 1798163187967,
-    "s_ca013428": 1798184791945
+    "s_ca013428": 1798184791945,
+    "s_ddf929da": 1798206418675
   },
   "published": [
+    {
+      "id": "s_ddf929da",
+      "channelId": "telugu",
+      "regionHint": "andhra-pradesh",
+      "geo": "Tirupati, Andhra Pradesh",
+      "beat": "Tech & Industry",
+      "audience": "Farmers & Rural Households",
+      "title": "తిరుపతి స్పేస్ సిటీలో రూ.978 కోట్ల రాకెట్ హబ్! ఏటా 40 రాకెట్లు, 882 ఉద్యోగాలు",
+      "link": "https://telugu.abplive.com/andhra-pradesh/tirupati/ap-cm-chandrababu-lays-foundation-for-skyroot-aerospace-city-expans-campus-in-tirupati-district-266477",
+      "presetId": "post-001",
+      "category": "BIG STORY",
+      "kicker": "BIG STORY",
+      "sheetLocation": "Tirupati",
+      "viralityAngle": "LOCAL_PRIDE",
+      "priority": "2-HIGH",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": "",
+      "mode": "carousel",
+      "slides": 3,
+      "durationSeconds": null,
+      "hookTrimSec": 0,
+      "headlineLength": 77,
+      "istHour": 19,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "gemini_editorial",
+      "mediaCredit": "Illustrative Visual: EnrootOne Desk",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1AQZaOI2eb_ZE4U38NmvX0fMR2UisVGLV (1152x864)"
+      ],
+      "facebookId": "1340993485760400_122128561875489140",
+      "instagramId": "18084176240482477",
+      "instagramPermalink": "https://www.instagram.com/p/DhX6weQpWCH/",
+      "instagramCommentId": "18152016730584853",
+      "facebookCommentId": "122128561875489140_2158476351469967",
+      "instagramStoryId": "17979606789183092",
+      "at": 1798206418676
+    },
     {
       "id": "s_ca013428",
       "channelId": "telugu",
@@ -836,50 +870,6 @@
       "instagramCommentId": "18093919724276538",
       "facebookCommentId": "122127991083489140_2257376545155521",
       "at": 1797950806798
-    },
-    {
-      "id": "s_16616078",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "రక్త పరీక్షతోనే బ్రెయిన్ ట్యూమర్ గుర్తింపు! హార్వర్డ్ పరిశోధనలో గుంటూరు డాక్టర్ సత్తా",
-      "link": "https://tv9telugu.com/andhra-pradesh/liquid-biopsy-blood-test-detects-brain-tumors-dr-anudeep-ekulas-harvard-research-1985693.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1f4hYTye2Pdkb-pwWrHYsIb5U_ZKFRhF_ (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127967797489140",
-      "instagramId": "18105074735543881",
-      "instagramCommentId": "18214291657368593",
-      "facebookCommentId": "122127967797489140_1691846975652387",
-      "at": 1797943603320
-    },
-    {
-      "id": "s_70b4894b",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్‌లో రూ.416 కోట్లతో కొత్త 6-లేన్ ఫ్లైఓవర్! ఈ 3 జంక్షన్లలో ట్రాఫిక్‌కు చెక్",
-      "link": "https://tv9telugu.com/telangana/hyderabad-six-lane-flyover-416-crore-project-to-connect-three-junctions-1985555.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1BAdwhD4f5kCGHIP0CPzuPBks2f1c_-Av (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127952731489140",
-      "instagramId": "18353535325255640",
-      "instagramCommentId": "18135203554867955",
-      "facebookCommentId": "122127952731489140_4710525362516389",
-      "at": 1797936406257
     }
   ],
   "failed": [],

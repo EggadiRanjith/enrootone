@@ -89,6 +89,26 @@ function resolveCanonicalUrl(siteOrigin, relPath = '') {
   return cleanRel ? `${cleanBase}/${cleanRel}` : `${cleanBase}/`;
 }
 
+function resolveWebAssetUrl(rawUrl = '', { prefix = './', siteOrigin = '', absolute = false } = {}) {
+  const clean = String(rawUrl || '').trim();
+  if (!clean) return '';
+  if (/^https?:\/\//i.test(clean)) return clean;
+  const relPath = clean.replace(/^\/+/, '');
+  if (absolute) return resolveCanonicalUrl(siteOrigin, relPath);
+  return `${prefix}${relPath}`;
+}
+
+function renderVideoBadge(article = {}) {
+  if (article?.youtubeId) return '<span class="badge video">SHORTS</span>';
+  if (article?.mode === 'video') return '<span class="badge video">REEL</span>';
+  return '';
+}
+
+function extractInstagramReelEmbedUrl(rawUrl = '') {
+  const match = String(rawUrl || '').match(/https?:\/\/(?:www\.)?instagram\.com\/(?:reel|reels|p)\/([A-Za-z0-9_-]+)/i);
+  return match ? `https://www.instagram.com/reel/${match[1]}/embed/` : '';
+}
+
 function normalizeAdsenseClient(raw = '') {
   const clean = String(raw || '').trim();
   if (!clean) return '';
@@ -451,7 +471,7 @@ function renderHtmlShell({
 </html>\n`;
 }
 
-function renderThumbnailMarkup(article, eager = false) {
+function renderThumbnailMarkup(article, eager = false, { prefix = './' } = {}) {
   const safeHeadline = escapeHtml(article.headline);
   const isIndia = article.channelId === 'india';
   const editionTag = isIndia ? 'INDIA DESK' : 'TELUGU DESK';
@@ -463,9 +483,10 @@ function renderThumbnailMarkup(article, eager = false) {
     <div class="fallback-title">${displayTopic}</div>
     <div class="fallback-foot">${locText}</div>
   </div>`;
-  if (article.imageUrl) {
+  const imgSrc = resolveWebAssetUrl(article.imageUrl, { prefix });
+  if (imgSrc) {
     return `<div class="media-shimmer" style="width:100%;height:100%;position:relative">
-      <img class="media-img" src="${escapeHtml(article.imageUrl)}" alt="${safeHeadline}" loading="${eager ? 'eager' : 'lazy'}" decoding="async">
+      <img class="media-img" src="${escapeHtml(imgSrc)}" alt="${safeHeadline}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';">
       ${fallbackHtml.replace('class="card-thumb-fallback', 'style="display:none" class="card-thumb-fallback')}
     </div>`;
   }
@@ -483,13 +504,13 @@ function renderCardHtml(article, prefix) {
 
   return `<a class="news-card" lang="${escapeHtml(article.lang || 'en')}" href="${href}" data-channel="${escapeHtml(article.channelId)}" data-beat="${escapeHtml(article.beat)}" data-mode="${escapeHtml(article.mode)}">
   <div class="card-thumb">
-    ${renderThumbnailMarkup(article, false)}
+    ${renderThumbnailMarkup(article, false, { prefix })}
   </div>
   <div class="card-content">
     <div class="meta-row">
       <span class="${badgeCls}">${langLabel}</span>
       ${isGuide ? '<span class="badge guide">GUIDE</span>' : ''}
-      ${article.youtubeId ? '<span class="badge video">SHORTS</span>' : ''}
+      ${renderVideoBadge(article)}
       <span>${escapeHtml(article.beat || '')}</span>
     </div>
     <h3 class="card-title">${escapeHtml(article.headline)}</h3>
@@ -547,7 +568,7 @@ function renderBriefingItemHtml(article, prefix) {
   return `<a class="briefing-item" lang="${escapeHtml(article.lang || 'en')}" href="${href}">
   <div class="meta-row">
     <span class="${isIndia ? 'badge india' : 'badge'}">${isIndia ? 'INDIA' : 'తెలుగు'}</span>
-    ${article.youtubeId ? '<span class="badge video">SHORTS</span>' : ''}
+    ${renderVideoBadge(article)}
     <span>${escapeHtml(article.beat || '')}</span>
   </div>
   <h3>${escapeHtml(article.headline)}</h3>
@@ -652,12 +673,12 @@ function renderFeedPageHtml({
     const leadExcerpt = lead.metaDescription || lead.paragraphs?.[0] || '';
     const leadCardHtml = `<a class="hero-card" lang="${escapeHtml(lead.lang || 'en')}" href="${leadHref}">
       <div class="hero-media">
-        ${renderThumbnailMarkup(lead, true)}
+        ${renderThumbnailMarkup(lead, true, { prefix })}
       </div>
       <div class="hero-body">
         <div class="meta-row">
           <span class="${leadIsIn ? 'badge india' : 'badge'}">${leadIsIn ? 'INDIA' : 'తెలుగు'}</span>
-          ${lead.youtubeId ? '<span class="badge video">SHORTS</span>' : ''}
+          ${renderVideoBadge(lead)}
           <span>${escapeHtml(lead.beat || '')}</span>
         </div>
         <h2 class="hero-title">${escapeHtml(lead.headline)}</h2>
@@ -753,7 +774,7 @@ function renderFeedPageHtml({
     description: pageDesc,
     canonicalUrl: resolveCanonicalUrl(siteOrigin, relSelf),
     ogType: 'website',
-    ogImage: lead?.imageUrl || '',
+    ogImage: resolveWebAssetUrl(lead?.imageUrl || '', { siteOrigin, absolute: true }),
     ogLocale,
     prefix,
     buildVersion,
@@ -806,7 +827,7 @@ function renderArticlePageHtml({
     articleSection: article.beat || 'News',
     author: { '@type': 'Organization', name: deskName },
     publisher: { '@type': 'Organization', name: 'EnrootOne' },
-    ...(article.imageUrl ? { image: [article.imageUrl] } : {})
+    ...(article.imageUrl ? { image: [resolveWebAssetUrl(article.imageUrl, { siteOrigin, absolute: true })] } : {})
   };
 
   const jsonLdBlocks = [
@@ -833,6 +854,22 @@ function renderArticlePageHtml({
     });
   }
 
+  const igEmbedUrl = !article.youtubeId ? extractInstagramReelEmbedUrl(article.instagramUrl) : '';
+  const reelButtonsHtml = article.mode === 'video' && !article.youtubeId && (article.instagramUrl || article.facebookUrl)
+    ? `<section class="reel-callout" aria-label="${article.lang === 'te' ? 'వీడియో రీల్' : 'Video Reel'}">
+        <div class="reel-callout-head">
+          <span class="badge video">REEL</span>
+          <span>${article.lang === 'te' ? 'అధికారిక వీడియో రీల్ ఇక్కడ చూడండి' : 'Watch this report on Instagram &amp; Facebook Reels'}</span>
+        </div>
+        <div class="reel-callout-actions">
+          ${igEmbedUrl ? `<button type="button" class="reel-play-btn" id="play-ig-reel-btn" data-embed="${escapeHtml(igEmbedUrl)}" aria-expanded="false">&#9654; ${article.lang === 'te' ? 'వీడియో ఇక్కడే చూడండి' : 'Play Video Clip'}</button>` : ''}
+          ${article.instagramUrl ? `<a class="social-btn" href="${escapeHtml(article.instagramUrl)}" target="_blank" rel="noopener noreferrer">${article.lang === 'te' ? 'Instagram రీల్' : 'Watch on Instagram Reels'} &rarr;</a>` : ''}
+          ${article.facebookUrl ? `<a class="social-btn" href="${escapeHtml(article.facebookUrl)}" target="_blank" rel="noopener noreferrer">${article.lang === 'te' ? 'Facebook రీల్' : 'Watch on Facebook Reels'} &rarr;</a>` : ''}
+        </div>
+        ${igEmbedUrl ? `<div id="inline-reel-stage" class="reel-stage-wrap" hidden></div>` : ''}
+      </section>`
+    : '';
+
   const heroOrVideoHtml = article.youtubeId
     ? `<div class="video-stage">
         <div id="video-loader" class="video-loader" role="status">
@@ -841,9 +878,7 @@ function renderArticlePageHtml({
         </div>
         <iframe id="article-video-frame" src="https://www.youtube-nocookie.com/embed/${escapeHtml(article.youtubeId)}?rel=0" title="${escapeHtml(article.headline)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
       </div>`
-    : (article.imageUrl
-      ? `<figure class="article-hero">${renderThumbnailMarkup(article, true)}</figure>`
-      : '');
+    : `${article.imageUrl ? `<figure class="article-hero">${renderThumbnailMarkup(article, true, { prefix })}</figure>` : ''}${reelButtonsHtml}`;
 
   const highlightsHtml = Array.isArray(article.highlights) && article.highlights.length
     ? `<section class="highlights-box" aria-label="Key Highlights">
@@ -967,6 +1002,31 @@ function renderArticlePageHtml({
         }
       });
     })();
+    (function(){
+      var playBtn=document.getElementById('play-ig-reel-btn');
+      var stage=document.getElementById('inline-reel-stage');
+      if(!playBtn||!stage)return;
+      playBtn.addEventListener('click',function(){
+        var src=playBtn.getAttribute('data-embed');
+        if(!src)return;
+        var open=!stage.hasAttribute('hidden');
+        if(open){
+          stage.setAttribute('hidden','');
+          playBtn.setAttribute('aria-expanded','false');
+          playBtn.innerHTML='&#9654; ${article.lang === 'te' ? 'వీడియో ఇక్కడే చూడండి' : 'Play Video Clip'}';
+          return;
+        }
+        stage.removeAttribute('hidden');
+        playBtn.setAttribute('aria-expanded','true');
+        playBtn.textContent='${article.lang === 'te' ? 'వీడియో దాచు' : 'Hide Video Player'}';
+        if(!stage.querySelector('iframe')){
+          stage.innerHTML='<div class="video-stage"><div class="video-loader" role="status"><div class="spinner-ring" aria-hidden="true"></div><span>Loading Reel player…</span></div><iframe src="'+src.replace(/"/g,'&quot;')+'" title="${escapeHtml(article.headline).replace(/'/g, '')}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>';
+          var fr=stage.querySelector('iframe');
+          var ld=stage.querySelector('.video-loader');
+          if(fr&&ld){fr.addEventListener('load',function(){ld.setAttribute('hidden','');});}
+        }
+      });
+    })();
   </script>`;
 
   return renderHtmlShell({
@@ -975,7 +1035,7 @@ function renderArticlePageHtml({
     description: article.metaDescription || article.paragraphs?.[0] || article.headline,
     canonicalUrl,
     ogType: 'article',
-    ogImage: article.imageUrl || '',
+    ogImage: resolveWebAssetUrl(article.imageUrl || '', { siteOrigin, absolute: true }),
     ogLocale: isIndia ? 'en_IN' : 'te_IN',
     prefix,
     buildVersion,
@@ -1333,7 +1393,8 @@ export async function buildPagesBundle({
       'Disallow: /data/state/',
       'Disallow: /data/pending/',
       'Disallow: /data/growth/',
-      'Disallow: /data/web/',
+      'Allow: /data/web/media/',
+      'Disallow: /data/web/*.json',
       'Allow: /',
       `Sitemap: ${resolveCanonicalUrl(origin, 'sitemap.xml')}`,
       ''

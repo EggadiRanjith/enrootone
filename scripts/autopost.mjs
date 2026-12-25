@@ -16,12 +16,12 @@ import {
 import { pickChannelMaxReelSeconds, rankStoriesForReach, shouldPublishToFacebookFeed } from '../src/automation/reach_router.mjs';
 import { classifyTonePolicy, formatStoryForPublish } from '../src/automation/story_formatter.mjs';
 import { createBatchRenderer, removeDirSafe } from '../src/automation/render_carousel.mjs';
-import { CLIP_DURATION_FRAMES, createVideoRenderer } from '../src/automation/render_video.mjs';
+import { CLIP_DURATION_FRAMES, createVideoRenderer, extractVideoPosterJpeg } from '../src/automation/render_video.mjs';
 import { buildCloudinaryStoryImageUrl, destroyCloudinaryAssets, destroySourceCloudinaryVideo, isCloudinaryConfigured, uploadTempPngsToCloudinary, uploadTempVideoToCloudinary } from '../src/automation/cloudinary_host.mjs';
 import { getInstagramPermalink, postFacebookFirstComment, postInstagramFirstComment, publishFacebookCarousel, publishFacebookReel, publishFacebookSinglePhoto, publishFacebookVideo, publishInstagramCarousel, publishInstagramReel, publishInstagramStory, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 import { isYoutubeConfigured, postYoutubeFirstComment, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
 import { loadLocalEnv, resolveChannelCredentials, resolveChannelSheetSource } from '../src/automation/env_loader.mjs';
-import { buildSocialWebLinks, publishStoryToWebArchive, resolveWebSiteOrigin } from '../src/automation/web_publisher.mjs';
+import { buildSocialWebLinks, optimizeWebImageUrl, publishStoryToWebArchive, resolveWebSiteOrigin, saveWebArticlePosterFile } from '../src/automation/web_publisher.mjs';
 import {
   loadPendingQueue,
   notifyTelegramApproval,
@@ -208,6 +208,51 @@ function advanceSheetCursor(state, story) {
 
 function channelBrandFallback(item) {
   return item?.story?.publisher || 'EnrootOne';
+}
+
+async function prepareWebPosterForArchive({
+  repoRoot,
+  story,
+  media = null,
+  cardData = null,
+  pubRes = null,
+  mode = 'carousel',
+  files = [],
+  videoSourcePath = ''
+} = {}) {
+  const existing = optimizeWebImageUrl(
+    media?.resolvedImageUrl || '',
+    pubRes?.youtubeId || pubRes?.youtubeUrl || '',
+    story?.imageUrl || '',
+    cardData?.imageUrl || ''
+  );
+  if (existing.url) return '';
+
+  const safeId = String(story?.id || '').replace(/[^A-Za-z0-9_-]/g, '');
+  if (!safeId) return '';
+
+  if (mode === 'video') {
+    const srcVideo = videoSourcePath || files?.[0]?.filePath || '';
+    if (srcVideo) {
+      const absOut = path.join(repoRoot, 'data', 'web', 'media', `${safeId}.jpg`);
+      const ok = await extractVideoPosterJpeg({
+        videoPath: srcVideo,
+        outPath: absOut,
+        repoRoot,
+        durationSeconds: files?.[0]?.durationSeconds || 6
+      });
+      if (ok) return `data/web/media/${safeId}.jpg`;
+    }
+    return '';
+  }
+
+  const dataUrlCandidate = /^data:image\//i.test(String(media?.imageUrl || ''))
+    ? media.imageUrl
+    : (/^data:image\//i.test(String(cardData?.imageUrl || '')) ? cardData.imageUrl : '');
+  if (dataUrlCandidate) {
+    return saveWebArticlePosterFile({ repoRoot, storyId: safeId, dataUrl: dataUrlCandidate });
+  }
+  return '';
 }
 
 async function maybeRenderStoryCrosspostFile({ renderer, postMode, files, outDir, channel }) {
@@ -766,13 +811,21 @@ async function run() {
         });
         pendingQueue = pendingQueue.filter(p => p.id !== target.id);
         await savePendingQueue(pendingPath, pendingQueue);
+        const webPosterPath = await prepareWebPosterForArchive({
+          repoRoot: REPO_ROOT,
+          story: target.story,
+          cardData: target.cardData,
+          pubRes: approveRes,
+          mode: postMode,
+          files
+        });
         try {
           const webRes = await publishStoryToWebArchive({
             repoRoot: REPO_ROOT,
             story: target.story,
             cardData: target.cardData,
             polished: target,
-            pubRes: approveRes,
+            pubRes: { ...approveRes, ...(webPosterPath ? { webPosterPath } : {}) },
             channel,
             mode: postMode
           });
@@ -1077,7 +1130,7 @@ async function run() {
           console.log(`  GATEKEEPER HOLD [${story.id}]: ${holdCheck.reason}`);
           const leanPendingCard = {
             ...polished.cardData,
-            imageUrl: media.imageUrl ? (story.imageUrl || '') : '',
+            imageUrl: media.imageUrl ? (media.resolvedImageUrl || story.imageUrl || '') : '',
             slides: polished.cardData.slides.map(s => ({
               ...s,
               imageUrl: s.imageUrl && !String(s.imageUrl).startsWith('data:') ? s.imageUrl : ''
@@ -1140,6 +1193,16 @@ async function run() {
           state,
           statePath
         });
+        const webPosterPath = await prepareWebPosterForArchive({
+          repoRoot: REPO_ROOT,
+          story,
+          media,
+          cardData: polished.cardData,
+          pubRes,
+          mode: postMode,
+          files,
+          videoSourcePath: incidentVideoPath
+        });
         if (postMode === 'video' && story.videoUrl) {
           const deletedSrc = await destroySourceCloudinaryVideo(story.videoUrl);
           if (deletedSrc) {
@@ -1168,8 +1231,8 @@ async function run() {
             repoRoot: REPO_ROOT,
             story,
             cardData: polished.cardData,
-            polished,
-            pubRes,
+            polished: { ...polished, media },
+            pubRes: { ...pubRes, ...(webPosterPath ? { webPosterPath } : {}) },
             channel,
             mode: postMode
           });

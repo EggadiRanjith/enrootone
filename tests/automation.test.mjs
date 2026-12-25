@@ -13,7 +13,7 @@ import { buildYoutubeShortTitle, isYoutubeConfigured, postYoutubeFirstComment, p
 import { computeCenterFocusTransform, interpolateFocusX, resolveVideoMastheadVisibility } from '../src/video/layout_policy.mjs';
 import os from 'node:os';
 import fsPromises from 'node:fs/promises';
-import { appendStoryToWebArchive, buildSocialWebLinks, buildWebArticleRecord, buildWebArticleUrl, DEFAULT_WEB_ORIGIN, loadAllWebArticles, optimizeWebImageUrl, pruneExpiredWebShards, publishStoryToWebArchive, resolveWebSiteBasePath, resolveWebSiteOrigin, shouldPublishStoryToWeb } from '../src/automation/web_publisher.mjs';
+import { appendStoryToWebArchive, buildSocialWebLinks, buildWebArticleRecord, buildWebArticleUrl, DEFAULT_WEB_ORIGIN, loadAllWebArticles, optimizeWebImageUrl, pruneExpiredWebShards, publishStoryToWebArchive, resolveWebSiteBasePath, resolveWebSiteOrigin, saveWebArticlePosterFile, shouldPublishStoryToWeb } from '../src/automation/web_publisher.mjs';
 import { buildPagesBundle } from '../scripts/build_pages.mjs';
 import { computeCenterFocusKeyframesFromRgb, computeSmartHookStartSec } from '../src/automation/render_video.mjs';
 import { loadLocalEnv, resolveChannelCredentials, resolveChannelSheetSource } from '../src/automation/env_loader.mjs';
@@ -2885,6 +2885,128 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
   } finally {
     await storyRenderer.close();
     await fsPromises.rm(tmpStoryDir, { recursive: true, force: true });
+  }
+}
+
+// 45. Website article photo preservation: data:image URIs never overwrite Drive/resolved URLs, plus local video poster save & orphan pruning
+{
+  const testIndCfg45 = await loadChannelConfig(REPO_ROOT, 'india');
+  const curatedDriveStory = {
+    id: 'art-drive-1',
+    sourceType: 'sheet_curator',
+    title: 'RBI Orders ₹100 Daily Auto-Compensation For Failed UPI',
+    imageUrl: 'https://lh3.googleusercontent.com/d/16sX201wIxbSUsSthBXjQ1kGTBUI4czc_',
+    rssParagraphs: [
+      'The Reserve Bank of India issued digital payment protection directions mandating ₹100 automatic daily compensation for delayed failed UPI, ATM, and IMPS reversals nationwide.',
+      'Failed peer-to-peer transfers must reverse within T+1 working day while merchant and ATM failures carry strict settlement windows enforced across all commercial banks.',
+      'Customers do not need to file complaints manually because banks must credit delayed settlement compensation automatically and provide in-app dispute reference tracking numbers.'
+    ]
+  };
+  const builtFromDataUri = buildWebArticleRecord({
+    story: curatedDriveStory,
+    cardData: { headline: curatedDriveStory.title, imageUrl: 'data:image/jpeg;base64,/9j/4AAQSkZJRg==' },
+    polished: { locationSignals: { locationDisplay: 'Mumbai, Maharashtra' } },
+    channel: testIndCfg45,
+    mode: 'carousel'
+  });
+  assert.equal(builtFromDataUri.eligible, true);
+  assert.equal(
+    builtFromDataUri.record.imageUrl,
+    'https://lh3.googleusercontent.com/d/16sX201wIxbSUsSthBXjQ1kGTBUI4czc_=w1200',
+    'data:image URI in cardData must never shadow story.imageUrl Google Drive link'
+  );
+  assert.equal(builtFromDataUri.record.isDriveHosted, true);
+
+  const builtFromResolved = buildWebArticleRecord({
+    story: { ...curatedDriveStory, id: 'art-scraped-2', imageUrl: '' },
+    cardData: { headline: curatedDriveStory.title, imageUrl: 'data:image/jpeg;base64,/9j/4AAQSkZJRg==' },
+    polished: { media: { resolvedImageUrl: 'https://example.com/news-photo.jpg' } },
+    channel: testIndCfg45,
+    mode: 'carousel'
+  });
+  assert.equal(builtFromResolved.record.imageUrl, 'https://example.com/news-photo.jpg');
+
+  // Local video poster saving + relative prefix resolution + Reel link rendering + orphan cleanup
+  const tmpPosterRoot = await fsPromises.mkdtemp(path.join(os.tmpdir(), 'enrootone-poster-'));
+  try {
+    await Promise.all([
+      fsPromises.cp(path.join(REPO_ROOT, 'public'), path.join(tmpPosterRoot, 'public'), { recursive: true }),
+      fsPromises.cp(path.join(REPO_ROOT, 'src'), path.join(tmpPosterRoot, 'src'), { recursive: true }),
+      fsPromises.cp(path.join(REPO_ROOT, 'config'), path.join(tmpPosterRoot, 'config'), { recursive: true })
+    ]);
+    const fakeJpg = Buffer.alloc(6000, 0xff);
+    fakeJpg[0] = 0xff;
+    fakeJpg[1] = 0xd8;
+    const savedPosterRel = await saveWebArticlePosterFile({
+      repoRoot: tmpPosterRoot,
+      storyId: 'vid_poster_99',
+      imageBuffer: fakeJpg,
+      ext: 'jpg'
+    });
+    assert.equal(savedPosterRel, 'data/web/media/vid_poster_99.jpg');
+
+    const nowMs45 = Date.UTC(2026, 11, 25, 18, 0, 0);
+    const oldMs45 = nowMs45 - 400 * 86400000;
+    const oldOrphanPoster = await saveWebArticlePosterFile({
+      repoRoot: tmpPosterRoot,
+      storyId: 'vid_orphan_1',
+      imageBuffer: fakeJpg,
+      ext: 'jpg'
+    });
+    await publishStoryToWebArchive({
+      repoRoot: tmpPosterRoot,
+      story: {
+        id: 'vid_orphan_1',
+        sourceType: 'sheet_curator',
+        title: 'Old routine video story from last year',
+        rssParagraphs: curatedDriveStory.rssParagraphs,
+        publishedAt: new Date(oldMs45).toISOString()
+      },
+      pubRes: { webPosterPath: oldOrphanPoster },
+      channel: testIndCfg45,
+      mode: 'video',
+      nowMs: oldMs45
+    });
+    const vidRes45 = await publishStoryToWebArchive({
+      repoRoot: tmpPosterRoot,
+      story: {
+        id: 'vid_poster_99',
+        sourceType: 'sheet_curator',
+        title: 'India Freight Rail Record Video Report',
+        rssParagraphs: curatedDriveStory.rssParagraphs,
+        publishedAt: new Date(nowMs45).toISOString()
+      },
+      pubRes: {
+        webPosterPath: savedPosterRel,
+        instagramPermalink: 'https://www.instagram.com/reel/DemoReel123/',
+        facebookPermalink: '/reel/999888777/'
+      },
+      channel: testIndCfg45,
+      mode: 'video',
+      nowMs: nowMs45
+    });
+
+    await pruneExpiredWebShards({ repoRoot: tmpPosterRoot, maxAgeDays: 365, nowMs: nowMs45 });
+    assert.equal(fs.existsSync(path.join(tmpPosterRoot, 'data/web/media/vid_orphan_1.jpg')), false, 'Orphaned poster for pruned shard must be deleted');
+    assert.equal(fs.existsSync(path.join(tmpPosterRoot, 'data/web/media/vid_poster_99.jpg')), true, 'Active poster must remain');
+
+    const siteOut45 = path.join(tmpPosterRoot, '_site');
+    await buildPagesBundle({ repoRoot: tmpPosterRoot, siteDir: siteOut45, siteOrigin: 'https://enrootone.podu.dev' });
+    const [homeP45, inHubP45, artP45, robotsP45] = await Promise.all([
+      fsPromises.readFile(path.join(siteOut45, 'index.html'), 'utf8'),
+      fsPromises.readFile(path.join(siteOut45, 'in/index.html'), 'utf8'),
+      fsPromises.readFile(path.join(siteOut45, 'in', vidRes45.record.slug, 'index.html'), 'utf8'),
+      fsPromises.readFile(path.join(siteOut45, 'robots.txt'), 'utf8')
+    ]);
+    assert.ok(homeP45.includes('src="./data/web/media/vid_poster_99.jpg"') && homeP45.includes('badge video">REEL<'));
+    assert.ok(inHubP45.includes('src="../data/web/media/vid_poster_99.jpg"'));
+    assert.ok(artP45.includes('src="../../data/web/media/vid_poster_99.jpg"'));
+    assert.ok(artP45.includes('https://enrootone.podu.dev/data/web/media/vid_poster_99.jpg'));
+    assert.ok(artP45.includes('id="play-ig-reel-btn"') && artP45.includes('https://www.instagram.com/reel/DemoReel123/embed/'));
+    assert.ok(artP45.includes('Watch on Instagram Reels'));
+    assert.ok(robotsP45.includes('Allow: /data/web/media/'));
+  } finally {
+    await fsPromises.rm(tmpPosterRoot, { recursive: true, force: true });
   }
 }
 

@@ -983,6 +983,50 @@ button, a { -webkit-tap-highlight-color: transparent; }
   font-weight: 600;
 }
 .video-loader[hidden] { display: none; }
+.reel-callout {
+  margin: 0 0 24px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--paper-2, var(--surface));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.reel-callout-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.reel-callout-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.reel-play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.reel-play-btn:hover { opacity: 0.88; }
+.reel-stage-wrap {
+  margin-top: 4px;
+}
 .spinner-ring {
   width: 32px;
   height: 32px;

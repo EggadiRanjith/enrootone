@@ -707,6 +707,7 @@ async function verifyMediaCandidate(url, { credit, sourceKind, verifyVisualFn = 
     ? { minBytes: 24000, minWidth: 640, minHeight: 360, minRatio: 0.58, maxRatio: 2.15 }
     : { minBytes: 18000, minWidth: 520, minHeight: 300, minRatio: 0.5, maxRatio: 2.35 };
 
+  const normalizedUrl = normalizeGoogleDriveImageUrl(url);
   const dataUrl = await fetchImageAsDataUrl(url, fetchOpts);
   if (!dataUrl) {
     return { ok: false, reason: 'Failed download, size (<18KB), resolution, or aspect check' };
@@ -716,9 +717,9 @@ async function verifyMediaCandidate(url, { credit, sourceKind, verifyVisualFn = 
     if (!visual?.suitable) {
       return { ok: false, reason: visual?.reason || 'Visual suitability audit rejected image' };
     }
-    return { ok: true, dataUrl, credit, sourceKind, visual };
+    return { ok: true, url: normalizedUrl, dataUrl, credit, sourceKind, visual };
   }
-  return { ok: true, dataUrl, credit, sourceKind, visual: { suitable: true } };
+  return { ok: true, url: normalizedUrl, dataUrl, credit, sourceKind, visual: { suitable: true } };
 }
 
 const STRICT_VISUAL_BEAT_RE = /\b(?:accident|crash|dead|death|killed|murder|suicide|arrest|raid|court|verdict|bail|crime)\b|ప్రమాదం|మృతి|మరణ|హత్య|ఆత్మహత్య|అరెస్ట్|కోర్టు|తీర్పు/i;
@@ -816,6 +817,7 @@ export async function generateOpenAiImage(story, opts = {}) {
 
     return {
       ok: true,
+      url: remoteUrl && /^https?:\/\//i.test(remoteUrl) ? remoteUrl : '',
       dataUrl,
       credit: `Visual: AI Editorial (${model})`,
       sourceKind: 'ai_openai',
@@ -855,6 +857,7 @@ export async function resolveStoryMediaNode(story, opts = {}) {
         verificationLog.push(`Incident ${isFrame ? 'Cloudinary video frame' : 'Excel photo'} OK: ${url.slice(0, 72)}`);
         return {
           imageUrl: res.dataUrl,
+          resolvedImageUrl: res.url || '',
           secondaryImageUrl: '',
           sourceKind: res.sourceKind,
           credit: res.credit,
@@ -877,6 +880,7 @@ export async function resolveStoryMediaNode(story, opts = {}) {
         verificationLog.push(`OpenAI AI image OK (${aiRes.model || 'gpt-image'}): ${visual?.width || '?'}x${visual?.height || '?'}`);
         return {
           imageUrl: aiRes.dataUrl,
+          resolvedImageUrl: aiRes.url || '',
           secondaryImageUrl: '',
           sourceKind: aiRes.sourceKind || 'ai_openai',
           credit: aiRes.credit || 'Visual: AI Editorial',
@@ -917,6 +921,7 @@ export async function resolveStoryMediaNode(story, opts = {}) {
   if (verifiedGemini.length) {
     return {
       imageUrl: verifiedGemini[0].dataUrl,
+      resolvedImageUrl: verifiedGemini[0].url || '',
       secondaryImageUrl: verifiedGemini[1]?.dataUrl || '',
       sourceKind: verifiedGemini[0].sourceKind || 'news_image',
       credit: verifiedGemini[0].credit,
@@ -949,6 +954,7 @@ export async function resolveStoryMediaNode(story, opts = {}) {
     if (verifiedArticle.length) {
       return {
         imageUrl: verifiedArticle[0].dataUrl,
+        resolvedImageUrl: verifiedArticle[0].url || '',
         secondaryImageUrl: verifiedArticle[1]?.dataUrl || '',
         sourceKind: 'news_image_scraped',
         credit: verifiedArticle[0].credit,
@@ -981,6 +987,7 @@ export async function resolveStoryMediaNode(story, opts = {}) {
             verificationLog.push(`Own fallback VERIFIED (${candidate.sourceKind}): ${candidate.credit}`);
             return {
               imageUrl: res.dataUrl,
+              resolvedImageUrl: res.url || '',
               secondaryImageUrl: '',
               sourceKind: res.sourceKind,
               credit: res.credit,

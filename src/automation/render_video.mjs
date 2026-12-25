@@ -593,3 +593,36 @@ export async function createVideoRenderer(repoRoot) {
 
   return { renderVideoOne, close };
 }
+
+/**
+ * Extracts a crisp JPEG poster frame from an MP4 clip for permanent website article thumbnails.
+ */
+export async function extractVideoPosterJpeg({
+  videoPath,
+  outPath,
+  repoRoot = process.cwd(),
+  durationSeconds = 6
+} = {}) {
+  if (!videoPath || !outPath) return false;
+  await fs.mkdir(path.dirname(outPath), { recursive: true });
+  const ffmpeg = await findCompositorBinary(repoRoot, 'ffmpeg');
+  const primarySeek = Math.min(1.6, Math.max(0.25, (Number(durationSeconds) || 6) * 0.2));
+  for (const seekSec of [primarySeek, 0.05]) {
+    try {
+      await execFileAsync(ffmpeg, [
+        '-v', 'error',
+        '-y',
+        '-ss', seekSec.toFixed(2),
+        '-i', videoPath,
+        '-vframes', '1',
+        '-vf', "scale='min(1080,iw)':-2",
+        '-q:v', '3',
+        outPath
+      ], { timeout: 15000 });
+      const stat = await fs.stat(outPath).catch(() => null);
+      if (stat && stat.size >= 4096) return true;
+    } catch (_) {}
+  }
+  await fs.rm(outPath, { force: true }).catch(() => {});
+  return false;
+}

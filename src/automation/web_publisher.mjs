@@ -37,15 +37,23 @@ export function normalizeYoutubeId(youtubeIdOrUrl = '') {
 /**
  * Produces a lightweight discover-friendly cover URL without relying on deleted temp assets.
  */
-export function optimizeWebImageUrl(rawUrl = '', youtubeId = '') {
-  const candidate = normalizeGoogleDriveImageUrl(String(rawUrl || '').trim());
+export function optimizeWebImageUrl(rawUrl = '', youtubeId = '', ...extraCandidates) {
   const ytId = normalizeYoutubeId(youtubeId);
-  const driveMatch = candidate.match(/^(https:\/\/lh3\.googleusercontent\.com\/d\/[A-Za-z0-9_-]+)(?:=[a-zA-Z0-9_-]+)?$/i);
-  if (driveMatch) {
-    return { url: `${driveMatch[1]}=w1200`, isDriveHosted: true };
-  }
-  if (candidate && isValidArticleImage(candidate) && !/res\.cloudinary\.com\/[^/]+\/video\//i.test(candidate)) {
-    return { url: candidate, isDriveHosted: false };
+  const candidates = [rawUrl, ...extraCandidates];
+  for (const item of candidates) {
+    const raw = String(item || '').trim();
+    if (!raw || /^data:/i.test(raw)) continue;
+    if (/^data\/web\/media\/[A-Za-z0-9._-]+$/i.test(raw)) {
+      return { url: raw, isDriveHosted: false };
+    }
+    const candidate = normalizeGoogleDriveImageUrl(raw);
+    const driveMatch = candidate.match(/^(https:\/\/lh3\.googleusercontent\.com\/d\/[A-Za-z0-9_-]+)(?:=[a-zA-Z0-9_-]+)?$/i);
+    if (driveMatch) {
+      return { url: `${driveMatch[1]}=w1200`, isDriveHosted: true };
+    }
+    if (candidate && isValidArticleImage(candidate) && !/res\.cloudinary\.com\/[^/]+\/video\//i.test(candidate)) {
+      return { url: candidate, isDriveHosted: false };
+    }
   }
   if (ytId) {
     return { url: `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`, isDriveHosted: false };
@@ -316,7 +324,14 @@ export function buildWebArticleRecord({
       ? `https://www.facebook.com/${encodeURIComponent(String(pubRes.facebookPostId || pubRes.facebookId))}`
       : '');
 
-  const primaryImg = optimizeWebImageUrl(cardData?.imageUrl || story.imageUrl || '', youtubeId);
+  const localPoster = String(pubRes?.webPosterPath || '').trim();
+  const primaryImg = optimizeWebImageUrl(
+    localPoster,
+    youtubeId,
+    polished?.media?.resolvedImageUrl || '',
+    story.imageUrl || '',
+    cardData?.imageUrl || ''
+  );
   const { paragraphs, highlights, faqs } = parseWebBodyContent(story, cardData);
   const headline = String(cardData?.headline || story.title || '').trim();
   const seoTitle = String(story.seoTitle || story.ytTitle || headline).replace(/\s*#shorts\b/gi, '').trim().slice(0, 100) || headline;
@@ -420,6 +435,29 @@ export async function appendStoryToWebArchive({ repoRoot, record }) {
 }
 
 /**
+ * Saves an article's fallback binary image (data URI or local buffer) to `data/web/media/<id>.<ext>`.
+ */
+export async function saveWebArticlePosterFile({ repoRoot, storyId, imageBuffer = null, dataUrl = '', ext = 'jpg' } = {}) {
+  const safeId = String(storyId || '').replace(/[^A-Za-z0-9_-]/g, '');
+  if (!repoRoot || !safeId) return '';
+  let buf = Buffer.isBuffer(imageBuffer) ? imageBuffer : null;
+  let finalExt = ext;
+  if ((!buf || !buf.length) && /^data:image\/(jpe?g|png|webp);base64,/i.test(String(dataUrl || ''))) {
+    const m = String(dataUrl).match(/^data:image\/(jpe?g|png|webp);base64,(.+)$/i);
+    if (m) {
+      finalExt = m[1].toLowerCase() === 'png' ? 'png' : (m[1].toLowerCase() === 'webp' ? 'webp' : 'jpg');
+      buf = Buffer.from(m[2], 'base64');
+    }
+  }
+  if (!buf || buf.length < 4096) return '';
+  const relPath = `data/web/media/${safeId}.${finalExt}`;
+  const absPath = path.join(repoRoot, 'data', 'web', 'media', `${safeId}.${finalExt}`);
+  await fs.mkdir(path.dirname(absPath), { recursive: true });
+  await fs.writeFile(absPath, buf);
+  return relPath;
+}
+
+/**
  * Convenience pipeline helper called after social publishing completes.
  */
 export async function publishStoryToWebArchive({
@@ -494,6 +532,23 @@ export async function pruneExpiredWebShards({
 
     await fs.unlink(shardPath);
     removedFiles.push(entry.name);
+  }
+
+  // Prune orphaned local poster images in data/web/media/ no longer referenced by any remaining shard
+  if (removedFiles.length) {
+    const { articles: remaining } = await loadAllWebArticles({ repoRoot });
+    const referencedMedia = new Set(remaining.map(a => String(a?.imageUrl || '').replace(/\\/g, '/')));
+    const mediaDir = path.join(webDir, 'media');
+    try {
+      const mediaEntries = await fs.readdir(mediaDir, { withFileTypes: true });
+      for (const mEntry of mediaEntries) {
+        if (!mEntry.isFile()) continue;
+        const rel = `data/web/media/${mEntry.name}`;
+        if (!referencedMedia.has(rel)) {
+          await fs.unlink(path.join(mediaDir, mEntry.name)).catch(() => {});
+        }
+      }
+    } catch (_) {}
   }
 
   return { cutoffDateStr, removedFiles, preservedGuides };

@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 248,
   "seen": {
-    "s_51a95557": 1797950806798,
     "s_b721376f": 1797958020626,
     "s_96f16897": 1797965234852,
     "s_c676777d": 1797969843299,
@@ -62,9 +61,48 @@
     "s_1062838f": 1798145204175,
     "s_42414b94": 1798163187967,
     "s_ca013428": 1798184791945,
-    "s_ddf929da": 1798206418675
+    "s_ddf929da": 1798206418675,
+    "s_251c2d70": 1798212216287
   },
   "published": [
+    {
+      "id": "s_251c2d70",
+      "channelId": "telugu",
+      "regionHint": "telangana",
+      "geo": "Hyderabad, Telangana, Telangana",
+      "beat": "Metro & Transport",
+      "audience": "Investors, Taxpayers & Savers",
+      "title": "తెలంగాణకు రైల్వే బూస్ట్! రీజినల్ రింగ్ రైలు, హైస్పీడ్ కారిడార్లపై సీఎం భేటీ",
+      "link": "https://www.eenadu.net/telugu-news/telangana/cm-revanth-reddy-meets-railway-minister-ashwini-vaishnaw/1801/126235396",
+      "presetId": "post-001",
+      "category": "BIG STORY",
+      "kicker": "BIG STORY",
+      "sheetLocation": "Hyderabad, Telangana",
+      "viralityAngle": "SAVABLE_GUIDE",
+      "priority": "1-URGENT",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": "",
+      "mode": "carousel",
+      "slides": 3,
+      "durationSeconds": null,
+      "hookTrimSec": 0,
+      "headlineLength": 75,
+      "istHour": 20,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "gemini_editorial",
+      "mediaCredit": "Illustrative Visual: EnrootOne Desk",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1LZBZQY_s83kde5v4ay5Y17pHLFFN3VXo (1152x864)"
+      ],
+      "facebookId": "1340993485760400_122128577673489140",
+      "instagramId": "18115458623268584",
+      "instagramPermalink": "https://www.instagram.com/p/DhYF0ACpfYR/",
+      "instagramCommentId": "17925766482516274",
+      "facebookCommentId": "122128577673489140_1758932835590965",
+      "instagramStoryId": "17982622092158207",
+      "at": 1798212216287
+    },
     {
       "id": "s_ddf929da",
       "channelId": "telugu",
@@ -848,28 +886,6 @@
       "instagramCommentId": "18136480192927534",
       "facebookCommentId": "122128016247489140_1749397189890313",
       "at": 1797958020626
-    },
-    {
-      "id": "s_51a95557",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "తెలంగాణలో 68.10 లక్షల ఓట్లు తగ్గాయి! తుది ఓటర్ల జాబితా విడుదల, మీ జిల్లా లెక్కలివే",
-      "link": "https://www.10tv.in/telugu-news/telangana/telangana-sir-process-completed-68-lakh-voters-reduced-sh-1173229.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: 10TV",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/13NYEX5jRbqSmtpAu-Vup-bTKrVsLQLG7 (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127991083489140",
-      "instagramId": "17885185959548555",
-      "instagramCommentId": "18093919724276538",
-      "facebookCommentId": "122127991083489140_2257376545155521",
-      "at": 1797950806798
     }
   ],
   "failed": [],

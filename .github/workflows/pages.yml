@@ -25,6 +25,11 @@ jobs:
         with:
           node-version: "22"
       - name: Build static Pages bundle
+        env:
+          GA4_MEASUREMENT_ID: ${{ secrets.GA4_MEASUREMENT_ID }}
+          GSC_VERIFICATION: ${{ secrets.GSC_VERIFICATION }}
+          ADSENSE_PUB_ID: ${{ secrets.ADSENSE_PUB_ID }}
+          SITE_ORIGIN: ${{ vars.SITE_ORIGIN }}
         run: npm run build:pages
       - name: Setup Pages
         uses: actions/configure-pages@v5

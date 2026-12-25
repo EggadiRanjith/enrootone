@@ -2688,12 +2688,17 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
       repoRoot: tmpWebRoot,
       siteDir: tmpSite,
       siteOrigin: 'https://enrootone.com',
-      adsenseClient: 'ca-pub-1234567890123456'
+      adsenseClient: 'ca-pub-1234567890123456',
+      ga4MeasurementId: 'G-ENROOT1234',
+      gscVerification: 'verifyToken_1234567890'
     });
     assert.equal(buildRes.articleCount, 3);
 
-    const [homeHtml, adminHtml, robotsTxt, sitemapXml, rssXml, adsTxt, teVidHtml, inSensHtml] = await Promise.all([
+    const [homeHtml, jobsHtml, notFoundHtml, manifestJson, adminHtml, robotsTxt, sitemapXml, rssXml, adsTxt, teVidHtml, inSensHtml] = await Promise.all([
       fsPromises.readFile(path.join(tmpSite, 'index.html'), 'utf8'),
+      fsPromises.readFile(path.join(tmpSite, 'jobs', 'index.html'), 'utf8'),
+      fsPromises.readFile(path.join(tmpSite, '404.html'), 'utf8'),
+      fsPromises.readFile(path.join(tmpSite, 'site.webmanifest'), 'utf8'),
       fsPromises.readFile(path.join(tmpSite, 'admin.html'), 'utf8'),
       fsPromises.readFile(path.join(tmpSite, 'robots.txt'), 'utf8'),
       fsPromises.readFile(path.join(tmpSite, 'sitemap.xml'), 'utf8'),
@@ -2705,14 +2710,40 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
 
     assert.ok(homeHtml.includes('max-image-preview:large'));
     assert.ok(homeHtml.includes('tgpsc-otr-step-by-step-guide'));
+    assert.ok(homeHtml.includes('G-ENROOT1234') && homeHtml.includes('googletagmanager.com/gtag/js?id=G-ENROOT1234'), 'GA4 tag must render when configured');
+    assert.ok(homeHtml.includes('verifyToken_1234567890'), 'Search Console verification meta must render when configured');
+    assert.ok(homeHtml.includes('id="theme-toggle-btn"'), 'Responsive Light/Dark theme toggle must render');
+    assert.ok(homeHtml.includes('id="menu-toggle-btn"') && homeHtml.includes('id="mobile-nav-drawer"') && homeHtml.includes('nav-mobile-tabs'), 'Proper mobile header menu toggle and tabs must render');
+    assert.ok(
+      homeHtml.indexOf('href="./in/"') < homeHtml.indexOf('href="./te/"')
+      && homeHtml.indexOf('href="./te/"') < homeHtml.indexOf('href="./jobs/"'),
+      'Nav links must order Latest -> India (middle) -> Telugu -> Jobs'
+    );
+    assert.ok(jobsHtml.includes('Dedicated Job Notifications Hub') && jobsHtml.includes('Coming Soon') && jobsHtml.includes('mobile-tab active" href="../jobs/"'), 'Jobs hub must render clean empty launch state');
+    assert.ok(
+      homeHtml.includes('id="nav-progress-bar"')
+      && homeHtml.includes('id="offline-banner"')
+      && homeHtml.includes('id="ui-toast"')
+      && homeHtml.includes('id="back-to-top"'),
+      'Homepage must include nav loader, offline banner, toast, and back-to-top'
+    );
+    assert.equal(homeHtml.includes('filter-chip'), false, 'Homepage must keep feed uncluttered without category filter chip bar');
+    assert.ok(homeHtml.includes('Latest India &amp; National News') && homeHtml.includes('Telugu Regional News'), 'Option A homepage must feature India English top stage and dedicated Telugu shelf below');
+    assert.ok(homeHtml.indexOf('vijayawada-bypass-highway-rescue-update') < homeHtml.indexOf('Telugu Regional News'), 'English Lead story must appear above Telugu section on Latest');
+    assert.ok(notFoundHtml.includes('ERROR 404') && notFoundHtml.includes('Story or Page Not Found') && notFoundHtml.includes('noindex,follow'), '404.html error page must render cleanly');
+    const parsedManifest = JSON.parse(manifestJson);
+    assert.equal(parsedManifest.short_name, 'EnrootOne');
+    assert.ok(sitemapXml.includes('https://enrootone.com/jobs/'), 'Sitemap must include /jobs/ route');
     assert.ok(adminHtml.includes('noindex,nofollow'), '_site/admin.html must have noindex,nofollow meta');
     assert.ok(robotsTxt.includes('Disallow: /admin.html') && robotsTxt.includes('Sitemap: https://enrootone.com/sitemap.xml'));
     assert.ok(sitemapXml.includes('https://enrootone.com/in/vijayawada-bypass-highway-rescue-update/'));
     assert.ok(rssXml.includes('<rss version="2.0">'));
     assert.equal(adsTxt.trim(), 'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0');
 
-    assert.ok(teVidHtml.includes('NewsArticle') && teVidHtml.includes('FAQPage'));
+    assert.ok(teVidHtml.includes('NewsArticle') && teVidHtml.includes('FAQPage') && teVidHtml.includes('BreadcrumbList'));
+    assert.ok(teVidHtml.includes('id="video-loader"') && teVidHtml.includes('id="read-progress-fill"'), 'Video article must render player loader and read progress indicator');
     assert.ok(teVidHtml.includes('youtube-nocookie.com/embed/dQw4w9WgXcQ'));
+    assert.ok(teVidHtml.includes('api.whatsapp.com/send'), 'Article page must render WhatsApp share button');
     assert.ok(teVidHtml.includes('ca-pub-1234567890123456'), 'Non-sensitive article must allow AdSense when configured');
 
     assert.ok(inSensHtml.includes('data-sensitive="true"'));

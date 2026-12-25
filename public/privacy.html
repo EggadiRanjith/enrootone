@@ -1,127 +1,212 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
   <title>Privacy Policy — EnrootOne</title>
-  <style>
-    :root {
-      --bg: #f8f9fb;
-      --card: #ffffff;
-      --text: #111827;
-      --muted: #4b5563;
-      --border: #e5e7eb;
-      --accent: #ad342b;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      padding: 32px 16px;
-    }
-    main {
-      max-width: 780px;
-      margin: 0 auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 36px 28px;
-    }
-    .brand {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
-    h1 {
-      margin: 0 0 6px;
-      font-size: 28px;
-      line-height: 1.25;
-    }
-    .updated {
-      color: var(--muted);
-      font-size: 14px;
-      margin-bottom: 28px;
-    }
-    h2 {
-      font-size: 18px;
-      margin: 24px 0 8px;
-    }
-    p, li {
-      color: #1f2937;
-      font-size: 15px;
-    }
-    ul {
-      padding-left: 20px;
-      margin: 8px 0;
-    }
-    a { color: var(--accent); }
-    footer {
-      margin-top: 32px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--muted);
-    }
-  </style>
+  <meta name="description" content="Privacy policy describing how EnrootOne uses Meta Platform APIs, analytics, and data retention practices.">
+  <script>(function(){try{var t=localStorage.getItem('enrootone-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)t='dark';if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#101110');}}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500..700;1,6..72,500..700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2320221f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23f7f7f5'%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="alternate" type="application/rss+xml" title="EnrootOne RSS" href="./rss.xml">
+  <link rel="stylesheet" href="styles/news.css">
 </head>
 <body>
-  <main>
-    <div style="margin-bottom:14px;font-size:13px;"><a href="./" style="text-decoration:none;font-weight:600;">&larr; EnrootOne Newsroom</a></div>
-    <div class="brand">EnrootOne Media</div>
-    <h1>Privacy Policy</h1>
-    <div class="updated">Last updated: December 23, 2026</div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">E</span>
+        <span class="brand-name">EnrootOne</span>
+        <span class="brand-tag">Privacy Policy</span>
+      </a>
+      <div class="header-right">
+        <nav class="nav-links" aria-label="Main Navigation">
+          <a class="nav-pill" href="./">Latest</a>
+          <a class="nav-pill" href="./in/">India</a>
+          <a class="nav-pill" href="./te/">తెలుగు</a>
+          <a class="nav-pill" href="./jobs/">Jobs</a>
+          <a class="nav-pill" href="./about.html">About</a>
+          <a class="nav-pill" href="./editorial-policy.html">Editorial Policy</a>
+          <a class="nav-pill" href="./contact.html">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle Light or Dark reading theme" aria-pressed="false" title="Toggle theme">&#9790;</button>
+          <button type="button" id="menu-toggle-btn" class="icon-btn menu-toggle-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" title="Menu">&#9776;</button>
+        </div>
+      </div>
+    </div>
+    <nav class="nav-mobile-tabs" aria-label="Editions">
+      <a class="mobile-tab" href="./">Latest</a>
+      <a class="mobile-tab" href="./in/">India</a>
+      <a class="mobile-tab" href="./te/">తెలుగు</a>
+      <a class="mobile-tab" href="./jobs/">Jobs</a>
+    </nav>
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Menu" hidden>
+      <div class="container mobile-drawer-grid">
+        <a class="drawer-link" href="./">Latest Stories</a>
+        <a class="drawer-link" href="./in/">India (English)</a>
+        <a class="drawer-link" href="./te/">తెలుగు (TS &amp; AP)</a>
+        <a class="drawer-link" href="./jobs/">Jobs &amp; Alerts</a>
+        <a class="drawer-link" href="./about.html">About Newsroom</a>
+        <a class="drawer-link" href="./editorial-policy.html">Editorial Policy</a>
+        <a class="drawer-link" href="./contact.html">Contact Desk</a>
+        <a class="drawer-link" href="./terms.html">Terms of Use</a>
+        <a class="drawer-link active" href="./privacy.html">Privacy Policy</a>
+        <a class="drawer-link" href="./data-deletion.html">Data Deletion</a>
+        <a class="drawer-link" href="./rss.xml">RSS Feed</a>
+      </div>
+    </nav>
+  </header>
 
-    <p>
-      This Privacy Policy describes how <strong>EnrootOne</strong> (operating
-      <code>enrootone.telugu.news</code> and <code>enrootone.india.news</code>) uses
-      Meta Platform APIs (Facebook Graph API and Instagram Graph API) to publish and analyze
-      editorial news content on its owned and managed social media properties.
-    </p>
+  <main class="news-main">
+    <div class="container">
+      <article class="prose-card">
+        <span class="badge">ENROOTONE MEDIA</span>
+        <h1>Privacy Policy</h1>
+        <p class="prose-updated">Last updated: December 23, 2026</p>
 
-    <h2>1. Information We Access</h2>
-    <p>
-      EnrootOne accesses only the data strictly required to publish content and review Page/account
-      analytics for our own managed Facebook Pages and Instagram Professional accounts:
-    </p>
-    <ul>
-      <li>Page and Instagram account metadata (ID, name, follower counts).</li>
-      <li>Publishing permissions (<code>pages_manage_posts</code>, <code>instagram_content_publish</code>) to post news graphics, carousels, and Reels.</li>
-      <li>Engagement and insights metrics (<code>read_insights</code>, <code>pages_read_engagement</code>, <code>instagram_manage_insights</code>) to measure reach, views, and post performance.</li>
-    </ul>
+        <p>
+          This Privacy Policy describes how <strong>EnrootOne</strong> (operating
+          <code>enrootone.telugu.news</code> and <code>enrootone.india.news</code>) uses
+          Meta Platform APIs (Facebook Graph API and Instagram Graph API) to publish and analyze
+          editorial news content on its owned and managed social media properties.
+        </p>
 
-    <h2>2. Personal Data &amp; Third-Party Sharing</h2>
-    <ul>
-      <li>EnrootOne does <strong>not</strong> collect, sell, rent, or trade personal user data from Facebook or Instagram visitors.</li>
-      <li>EnrootOne does <strong>not</strong> store third-party user profiles, private messages, or personal contact details in external databases.</li>
-      <li>Aggregated, non-personal performance metrics are used solely for internal editorial diagnostics.</li>
-    </ul>
+        <h2>1. Information We Access</h2>
+        <p>
+          EnrootOne accesses only the data strictly required to publish content and review Page/account
+          analytics for our own managed Facebook Pages and Instagram Professional accounts:
+        </p>
+        <ul>
+          <li>Page and Instagram account metadata (ID, name, follower counts).</li>
+          <li>Publishing permissions (<code>pages_manage_posts</code>, <code>instagram_content_publish</code>) to post news graphics, carousels, and Reels.</li>
+          <li>Engagement and insights metrics (<code>read_insights</code>, <code>pages_read_engagement</code>, <code>instagram_manage_insights</code>) to measure reach, views, and post performance.</li>
+        </ul>
 
-    <h2>3. Data Retention &amp; Deletion</h2>
-    <p>
-      Access tokens and operational logs are stored securely in private repository secrets/workflows
-      solely for automated publishing by the Page owner. You may request removal of any Page-related
-      integration data at any time by following our
-      <a href="./data-deletion.html">Data Deletion Instructions</a>.
-    </p>
+        <h2>2. Personal Data &amp; Third-Party Sharing</h2>
+        <ul>
+          <li>EnrootOne does <strong>not</strong> collect, sell, rent, or trade personal user data from Facebook or Instagram visitors.</li>
+          <li>EnrootOne does <strong>not</strong> store third-party user profiles, private messages, or personal contact details in external databases.</li>
+          <li>Website pages may use aggregated, non-personal analytics (such as Google Analytics 4) strictly to measure readership trends and improve news coverage.</li>
+          <li>Aggregated, non-personal performance metrics are used solely for internal editorial diagnostics.</li>
+        </ul>
 
-    <h2>4. Contact</h2>
-    <p>
-      For privacy inquiries regarding EnrootOne (Meta App ID <code>2568851133608699</code>),
-      contact the Page administrator via
-      <a href="https://www.facebook.com/1340993485760400" target="_blank" rel="noopener">EnrootOne.Telugu.News</a>
-      or
-      <a href="https://www.facebook.com/1298533613339134" target="_blank" rel="noopener">EnrootOne Indian News</a>.
-    </p>
+        <h2>3. Data Retention &amp; Deletion</h2>
+        <p>
+          Access tokens and operational logs are stored securely in private repository secrets/workflows
+          solely for automated publishing by the Page owner. You may request removal of any Page-related
+          integration data at any time by following our
+          <a href="./data-deletion.html">Data Deletion Instructions</a>.
+        </p>
 
-    <footer>
-      &copy; 2026 EnrootOne. All rights reserved. &middot; <a href="./">Home</a> &middot; <a href="./about.html">About</a> &middot; <a href="./editorial-policy.html">Editorial Policy</a> &middot; <a href="./contact.html">Contact</a> &middot; <a href="./terms.html">Terms</a> &middot; <a href="./data-deletion.html">Data Deletion</a>
-    </footer>
+        <h2>4. Contact</h2>
+        <p>
+          For privacy inquiries regarding EnrootOne (Meta App ID <code>2568851133608699</code>),
+          contact the Page administrator via
+          <a href="https://www.facebook.com/1340993485760400" target="_blank" rel="noopener">EnrootOne.Telugu.News</a>
+          or
+          <a href="https://www.facebook.com/1298533613339134" target="_blank" rel="noopener">EnrootOne Indian News</a>.
+        </p>
+      </article>
+    </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="./">
+            <span class="brand-mark">E</span>
+            <span class="brand-name">EnrootOne</span>
+          </a>
+          <p class="footer-brand-copy">Independent bilingual digital newsroom delivering fast, verified reports across Telangana, Andhra Pradesh in Telugu and national India policy, economy &amp; tech updates in English.</p>
+          <div class="social-follow">
+            <a class="social-btn" href="https://www.facebook.com/1340993485760400" target="_blank" rel="noopener">Facebook Telugu</a>
+            <a class="social-btn" href="https://www.facebook.com/1298533613339134" target="_blank" rel="noopener">Facebook India</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>Editions &amp; Feeds</h3>
+          <ul>
+            <li><a href="./">Latest Stories</a></li>
+            <li><a href="./in/">India (English)</a></li>
+            <li><a href="./te/">తెలుగు (TS &amp; AP)</a></li>
+            <li><a href="./jobs/">Jobs &amp; Alerts</a></li>
+            <li><a href="./rss.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Newsroom &amp; Policy</h3>
+          <ul>
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="./editorial-policy.html">Editorial &amp; Fact-Check Policy</a></li>
+            <li><a href="./contact.html">Contact &amp; Corrections</a></li>
+            <li><a href="./terms.html">Terms of Use</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./data-deletion.html">Data Deletion</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 EnrootOne Media. Verified regional &amp; national journalism.</span>
+        <span>Built for mobile &amp; desktop speed</span>
+      </div>
+    </div>
+  </footer>
+  <script data-enrootone-ui="true">(function(){
+    var btn=document.getElementById('theme-toggle-btn');
+    function syncTheme(){
+      var d=document.documentElement.getAttribute('data-theme')==='dark';
+      if(btn){btn.innerHTML=d?'&#9728;':'&#9790;';btn.setAttribute('aria-pressed',d?'true':'false');}
+      var m=document.querySelector('meta[name="theme-color"]');
+      if(m)m.setAttribute('content',d?'#101110':'#f6f5f0');
+    }
+    syncTheme();
+    if(btn){
+      btn.addEventListener('click',function(){
+        var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+        if(next==='dark')document.documentElement.setAttribute('data-theme','dark');
+        else document.documentElement.removeAttribute('data-theme');
+        try{localStorage.setItem('enrootone-theme',next);}catch(e){}
+        syncTheme();
+      });
+    }
+    var menuBtn=document.getElementById('menu-toggle-btn');
+    var drawer=document.getElementById('mobile-nav-drawer');
+    var header=document.querySelector('.site-header');
+    if(menuBtn&&drawer){
+      function isOpen(){return !drawer.hasAttribute('hidden');}
+      function setDrawer(open,restoreFocus){
+        if(open)drawer.removeAttribute('hidden');
+        else drawer.setAttribute('hidden','');
+        menuBtn.setAttribute('aria-expanded',open?'true':'false');
+        menuBtn.innerHTML=open?'&#10005;':'&#9776;';
+        if(!open&&restoreFocus)menuBtn.focus();
+      }
+      menuBtn.addEventListener('click',function(){setDrawer(!isOpen(),false);});
+      var links=drawer.querySelectorAll('.drawer-link');
+      for(var i=0;i<links.length;i++){
+        links[i].addEventListener('click',function(){setDrawer(false,false);});
+      }
+      document.addEventListener('click',function(e){
+        if(isOpen()&&header&&!header.contains(e.target))setDrawer(false,false);
+      });
+      document.addEventListener('keydown',function(e){
+        if(e.key==='Escape'&&isOpen())setDrawer(false,true);
+      });
+      var mq=window.matchMedia?window.matchMedia('(min-width: 861px)'):null;
+      if(mq){
+        var onMedia=function(ev){if(ev.matches&&isOpen())setDrawer(false,false);};
+        if(mq.addEventListener)mq.addEventListener('change',onMedia);
+        else if(mq.addListener)mq.addListener(onMedia);
+      }
+      window.addEventListener('resize',function(){
+        if(window.innerWidth>860&&isOpen())setDrawer(false,false);
+      });
+    }
+  })();</script>
 </body>
 </html>

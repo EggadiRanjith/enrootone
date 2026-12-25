@@ -3,26 +3,62 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
   <title>Contact &amp; Corrections — EnrootOne</title>
   <meta name="description" content="Contact the EnrootOne editorial desk for corrections, news tips, copyright notices, or privacy inquiries.">
+  <script>(function(){try{var t=localStorage.getItem('enrootone-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)t='dark';if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#101110');}}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500..700;1,6..72,500..700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2320221f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23f7f7f5'%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="alternate" type="application/rss+xml" title="EnrootOne RSS" href="./rss.xml">
   <link rel="stylesheet" href="styles/news.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="./"><span class="brand-mark">E</span><span class="brand-name">EnrootOne</span><span class="brand-tag">Contact Desk</span></a>
-      <nav class="nav-links" aria-label="Main Navigation">
-        <a class="nav-pill" href="./">Home</a>
-        <a class="nav-pill" href="./te/">తెలుగు</a>
-        <a class="nav-pill" href="./in/">India</a>
-        <a class="nav-pill" href="./about.html">About</a>
-        <a class="nav-pill" href="./editorial-policy.html">Editorial Policy</a>
-        <a class="nav-pill active" href="./contact.html">Contact</a>
-      </nav>
+      <a class="brand" href="./">
+        <span class="brand-mark">E</span>
+        <span class="brand-name">EnrootOne</span>
+        <span class="brand-tag">Contact Desk</span>
+      </a>
+      <div class="header-right">
+        <nav class="nav-links" aria-label="Main Navigation">
+          <a class="nav-pill" href="./">Latest</a>
+          <a class="nav-pill" href="./in/">India</a>
+          <a class="nav-pill" href="./te/">తెలుగు</a>
+          <a class="nav-pill" href="./jobs/">Jobs</a>
+          <a class="nav-pill" href="./about.html">About</a>
+          <a class="nav-pill" href="./editorial-policy.html">Editorial Policy</a>
+          <a class="nav-pill active" href="./contact.html">Contact</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle Light or Dark reading theme" aria-pressed="false" title="Toggle theme">&#9790;</button>
+          <button type="button" id="menu-toggle-btn" class="icon-btn menu-toggle-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" title="Menu">&#9776;</button>
+        </div>
+      </div>
     </div>
+    <nav class="nav-mobile-tabs" aria-label="Editions">
+      <a class="mobile-tab" href="./">Latest</a>
+      <a class="mobile-tab" href="./in/">India</a>
+      <a class="mobile-tab" href="./te/">తెలుగు</a>
+      <a class="mobile-tab" href="./jobs/">Jobs</a>
+    </nav>
+    <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Menu" hidden>
+      <div class="container mobile-drawer-grid">
+        <a class="drawer-link" href="./">Latest Stories</a>
+        <a class="drawer-link" href="./in/">India (English)</a>
+        <a class="drawer-link" href="./te/">తెలుగు (TS &amp; AP)</a>
+        <a class="drawer-link" href="./jobs/">Jobs &amp; Alerts</a>
+        <a class="drawer-link" href="./about.html">About Newsroom</a>
+        <a class="drawer-link" href="./editorial-policy.html">Editorial Policy</a>
+        <a class="drawer-link active" href="./contact.html">Contact Desk</a>
+        <a class="drawer-link" href="./terms.html">Terms of Use</a>
+        <a class="drawer-link" href="./privacy.html">Privacy Policy</a>
+        <a class="drawer-link" href="./data-deletion.html">Data Deletion</a>
+        <a class="drawer-link" href="./rss.xml">RSS Feed</a>
+      </div>
+    </nav>
   </header>
 
   <main class="news-main">
@@ -48,17 +84,98 @@
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>&copy; 2026 EnrootOne Newsroom.</span>
-      <nav class="footer-links" aria-label="Footer Links">
-        <a href="./about.html">About</a>
-        <a href="./editorial-policy.html">Editorial Policy</a>
-        <a href="./contact.html">Contact</a>
-        <a href="./terms.html">Terms</a>
-        <a href="./privacy.html">Privacy Policy</a>
-        <a href="./data-deletion.html">Data Deletion</a>
-      </nav>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="./">
+            <span class="brand-mark">E</span>
+            <span class="brand-name">EnrootOne</span>
+          </a>
+          <p class="footer-brand-copy">Independent bilingual digital newsroom delivering fast, verified reports across Telangana, Andhra Pradesh in Telugu and national India policy, economy &amp; tech updates in English.</p>
+          <div class="social-follow">
+            <a class="social-btn" href="https://www.facebook.com/1340993485760400" target="_blank" rel="noopener">Facebook Telugu</a>
+            <a class="social-btn" href="https://www.facebook.com/1298533613339134" target="_blank" rel="noopener">Facebook India</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h3>Editions &amp; Feeds</h3>
+          <ul>
+            <li><a href="./">Latest Stories</a></li>
+            <li><a href="./in/">India (English)</a></li>
+            <li><a href="./te/">తెలుగు (TS &amp; AP)</a></li>
+            <li><a href="./jobs/">Jobs &amp; Alerts</a></li>
+            <li><a href="./rss.xml">RSS Feed</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Newsroom &amp; Policy</h3>
+          <ul>
+            <li><a href="./about.html">About Us</a></li>
+            <li><a href="./editorial-policy.html">Editorial &amp; Fact-Check Policy</a></li>
+            <li><a href="./contact.html">Contact &amp; Corrections</a></li>
+            <li><a href="./terms.html">Terms of Use</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./data-deletion.html">Data Deletion</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 EnrootOne Media. Verified regional &amp; national journalism.</span>
+        <span>Built for mobile &amp; desktop speed</span>
+      </div>
     </div>
   </footer>
+  <script data-enrootone-ui="true">(function(){
+    var btn=document.getElementById('theme-toggle-btn');
+    function syncTheme(){
+      var d=document.documentElement.getAttribute('data-theme')==='dark';
+      if(btn){btn.innerHTML=d?'&#9728;':'&#9790;';btn.setAttribute('aria-pressed',d?'true':'false');}
+      var m=document.querySelector('meta[name="theme-color"]');
+      if(m)m.setAttribute('content',d?'#101110':'#f6f5f0');
+    }
+    syncTheme();
+    if(btn){
+      btn.addEventListener('click',function(){
+        var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+        if(next==='dark')document.documentElement.setAttribute('data-theme','dark');
+        else document.documentElement.removeAttribute('data-theme');
+        try{localStorage.setItem('enrootone-theme',next);}catch(e){}
+        syncTheme();
+      });
+    }
+    var menuBtn=document.getElementById('menu-toggle-btn');
+    var drawer=document.getElementById('mobile-nav-drawer');
+    var header=document.querySelector('.site-header');
+    if(menuBtn&&drawer){
+      function isOpen(){return !drawer.hasAttribute('hidden');}
+      function setDrawer(open,restoreFocus){
+        if(open)drawer.removeAttribute('hidden');
+        else drawer.setAttribute('hidden','');
+        menuBtn.setAttribute('aria-expanded',open?'true':'false');
+        menuBtn.innerHTML=open?'&#10005;':'&#9776;';
+        if(!open&&restoreFocus)menuBtn.focus();
+      }
+      menuBtn.addEventListener('click',function(){setDrawer(!isOpen(),false);});
+      var links=drawer.querySelectorAll('.drawer-link');
+      for(var i=0;i<links.length;i++){
+        links[i].addEventListener('click',function(){setDrawer(false,false);});
+      }
+      document.addEventListener('click',function(e){
+        if(isOpen()&&header&&!header.contains(e.target))setDrawer(false,false);
+      });
+      document.addEventListener('keydown',function(e){
+        if(e.key==='Escape'&&isOpen())setDrawer(false,true);
+      });
+      var mq=window.matchMedia?window.matchMedia('(min-width: 861px)'):null;
+      if(mq){
+        var onMedia=function(ev){if(ev.matches&&isOpen())setDrawer(false,false);};
+        if(mq.addEventListener)mq.addEventListener('change',onMedia);
+        else if(mq.addListener)mq.addListener(onMedia);
+      }
+      window.addEventListener('resize',function(){
+        if(window.innerWidth>860&&isOpen())setDrawer(false,false);
+      });
+    }
+  })();</script>
 </body>
 </html>

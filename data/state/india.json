@@ -1,13 +1,6 @@
 {
   "lastSheetRow": 136,
   "seen": {
-    "s_480741f7": 1797929189240,
-    "s_b2f43b84": 1797929190619,
-    "s_a46590a2": 1797929192010,
-    "s_4dcfa965": 1797929193899,
-    "s_2acc732c": 1797929195504,
-    "s_d170b0ce": 1797936434197,
-    "s_810116e4": 1797943626294,
     "s_f3050835": 1797950832831,
     "s_629b6346": 1797958049751,
     "s_680e5ee8": 1797965264639,
@@ -57,9 +50,46 @@
     "s_650f04d3": 1798138051756,
     "s_92c4d4ab": 1798145229343,
     "s_d28fd32a": 1798163208855,
-    "s_871497fd": 1798184815086
+    "s_871497fd": 1798184815086,
+    "s_4db55e1c": 1798206450248
   },
   "published": [
+    {
+      "id": "s_4db55e1c",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "New Delhi, Delhi",
+      "beat": "Policy & Parliament",
+      "audience": "Local Residents & Commuters",
+      "title": "Lok Sabha Clears 3 GST 2.0 Bills: Arrest Powers Curbed, Threshold Raised to ₹5 Cr",
+      "link": "https://www.livemint.com/news/india/fm-says-centre-told-gst-officers-in-october-not-to-arrest-taxpayers-11798125205956.html",
+      "presetId": "post-001",
+      "category": "POLICY",
+      "kicker": "POLICY",
+      "sheetLocation": "New Delhi",
+      "viralityAngle": "SAVABLE_GUIDE",
+      "priority": "2-HIGH",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": "",
+      "mode": "carousel",
+      "slides": 3,
+      "durationSeconds": null,
+      "hookTrimSec": 0,
+      "headlineLength": 81,
+      "istHour": 19,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "gemini_editorial",
+      "mediaCredit": "Illustrative Visual: EnrootOne Desk",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1FWnZJy9sogh3OnMmKNqGyfJUnQlU8AKo (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144645043455582",
+      "instagramId": "18000307583843405",
+      "instagramPermalink": "https://www.instagram.com/p/DhX60uOhlVq/",
+      "instagramStoryId": "18233262076336518",
+      "at": 1798206450248
+    },
     {
       "id": "s_871497fd",
       "channelId": "india",
@@ -825,50 +855,6 @@
       "instagramCommentId": "17947614189387399",
       "facebookCommentId": "122143966563455582_1679082060897998",
       "at": 1797950832831
-    },
-    {
-      "id": "s_810116e4",
-      "channelId": "india",
-      "regionHint": "andhra-pradesh",
-      "title": "Andhra Village Student at IIT Madras Bags ₹2.25 Crore Offer From IMC Quant",
-      "link": "https://www.livemint.com/news/india/iit-madras-placement-andhra-village-student-vedmanvit-reddy-lands-2-25-crore-job-offer-from-imc-quant-11797925458439.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1JM3hZhMP4ZFV4fXVXYACYcxg0eYN4TbS (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143945947455582",
-      "instagramId": "18000063192026101",
-      "instagramCommentId": "18122910823805326",
-      "facebookCommentId": "122143945947455582_1203042292120734",
-      "at": 1797943626294
-    },
-    {
-      "id": "s_d170b0ce",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "PM Modi Transfers ₹10,000 First Instalment to 1 Crore UP Women Under CM Kamal",
-      "link": "https://www.livemint.com/money/uttar-pradesh-cm-kamal-yojana-pm-modi-yogi-adityanath-first-instalment-date-time-december-22-varanasi-11797899858500.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1YqqkBKtGIV7ETFwZPityYKX_ygbEX6_L (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143771047455582",
-      "instagramId": "18031617191934023",
-      "instagramCommentId": "18106345052075979",
-      "facebookCommentId": "122143771047455582_989229117387004",
-      "at": 1797936434197
     }
   ],
   "failed": [],

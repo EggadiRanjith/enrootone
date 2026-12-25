@@ -13,7 +13,7 @@ import { buildYoutubeShortTitle, isYoutubeConfigured, postYoutubeFirstComment, p
 import { computeCenterFocusTransform, interpolateFocusX, resolveVideoMastheadVisibility } from '../src/video/layout_policy.mjs';
 import os from 'node:os';
 import fsPromises from 'node:fs/promises';
-import { appendStoryToWebArchive, buildWebArticleRecord, loadAllWebArticles, optimizeWebImageUrl, pruneExpiredWebShards, publishStoryToWebArchive, shouldPublishStoryToWeb } from '../src/automation/web_publisher.mjs';
+import { appendStoryToWebArchive, buildSocialWebLinks, buildWebArticleRecord, buildWebArticleUrl, loadAllWebArticles, optimizeWebImageUrl, pruneExpiredWebShards, publishStoryToWebArchive, shouldPublishStoryToWeb } from '../src/automation/web_publisher.mjs';
 import { buildPagesBundle } from '../scripts/build_pages.mjs';
 import { computeCenterFocusKeyframesFromRgb, computeSmartHookStartSec } from '../src/automation/render_video.mjs';
 import { loadLocalEnv, resolveChannelCredentials, resolveChannelSheetSource } from '../src/automation/env_loader.mjs';
@@ -2752,6 +2752,66 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
   } finally {
     await fsPromises.rm(tmpWebRoot, { recursive: true, force: true });
   }
+}
+
+// 43. Automatic Facebook First Comment & YouTube Description article links (IG kept link-free)
+{
+  const testTelCfg = await loadChannelConfig(REPO_ROOT, 'telugu');
+  const testIndCfg = await loadChannelConfig(REPO_ROOT, 'india');
+
+  const curatedInStory = {
+    id: 'art-in-99',
+    sourceType: 'sheet_curator',
+    slug: 'rbi-repo-rate-cut-guide',
+    title: 'RBI Policy Update: Home loan EMIs and FD rates outlook',
+    rssParagraphs: [
+      'The Reserve Bank of India monetary policy committee reviewed benchmark borrowing costs and inflation trajectory across key urban and rural consumer sectors nationwide.',
+      'Economists expect balanced commercial bank liquidity conditions to support affordable housing borrowers, infrastructure investment, and small businesses throughout the fiscal year.',
+      'Borrowers on floating-rate repo-linked home and vehicle loans can monitor quarterly interest reset notices via their bank mobile portal directly.'
+    ]
+  };
+  const socialLinksIn = buildSocialWebLinks({
+    story: curatedInStory,
+    channel: testIndCfg,
+    youtubeDescription: 'Full RBI policy briefing.\n\nSource: RBI',
+    firstComment: 'Will your home loan EMI drop this quarter?',
+    toneMode: 'ENGAGING_HUMAN',
+    siteOrigin: 'https://eggadiranjith.github.io/enrootone'
+  });
+  assert.equal(socialLinksIn.isDirectArticle, true);
+  assert.equal(socialLinksIn.articleUrl, 'https://eggadiranjith.github.io/enrootone/in/rbi-repo-rate-cut-guide/');
+  assert.equal(socialLinksIn.igFirstComment, 'Will your home loan EMI drop this quarter?', 'Instagram comment must stay URL-free');
+  assert.ok(
+    socialLinksIn.fbFirstComment.includes('Will your home loan EMI drop this quarter?')
+    && socialLinksIn.fbFirstComment.includes('Read full report: https://eggadiranjith.github.io/enrootone/in/rbi-repo-rate-cut-guide/'),
+    'Facebook First Comment must include clickable direct article link'
+  );
+  assert.ok(
+    socialLinksIn.youtubeDescription.includes('Read full report: https://eggadiranjith.github.io/enrootone/in/rbi-repo-rate-cut-guide/'),
+    'YouTube description must include direct article link'
+  );
+
+  // Sensitive STRICT_FACTUAL post keeps neutral factual link and zero engagement bait
+  const sensLinks = buildSocialWebLinks({
+    story: { ...curatedInStory, viralityAngle: 'STRICT_FACTUAL' },
+    channel: testTelCfg,
+    youtubeDescription: 'Official safety update.',
+    firstComment: '',
+    toneMode: 'STRICT_FACTUAL',
+    siteOrigin: 'https://eggadiranjith.github.io/enrootone'
+  });
+  assert.equal(sensLinks.igFirstComment, '');
+  assert.equal(sensLinks.fbFirstComment, 'పూర్తి వివరాలు: https://eggadiranjith.github.io/enrootone/te/rbi-repo-rate-cut-guide/');
+  assert.equal(/[🔥😱🎉👇🤯🚨]/.test(sensLinks.fbFirstComment), false, 'STRICT_FACTUAL FB link comment must contain zero hype emojis');
+
+  // Thin video without full article falls back safely to edition hub URL (never 404 link)
+  const thinVideoTarget = buildWebArticleUrl({
+    story: { id: 'vid-short-1', sourceType: 'sheet_curator', title: 'Short clip', snippet: 'Short video update', videoUrl: 'https://res.cloudinary.com/demo/video/upload/v1/a.mp4' },
+    channel: testIndCfg,
+    siteOrigin: 'https://eggadiranjith.github.io/enrootone'
+  });
+  assert.equal(thinVideoTarget.isDirectArticle, false);
+  assert.equal(thinVideoTarget.url, 'https://eggadiranjith.github.io/enrootone/in/');
 }
 
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, sheet, and reach tests passed.');

@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { loadAllWebArticles } from '../src/automation/web_publisher.mjs';
+import { loadAllWebArticles, resolveWebSiteBasePath, resolveWebSiteOrigin } from '../src/automation/web_publisher.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_REPO_ROOT = path.resolve(__dirname, '..');
@@ -89,28 +89,6 @@ function resolveCanonicalUrl(siteOrigin, relPath = '') {
   return cleanRel ? `${cleanBase}/${cleanRel}` : `${cleanBase}/`;
 }
 
-async function resolveSiteOrigin(repoRoot, explicitOrigin = '') {
-  if (explicitOrigin) return explicitOrigin.replace(/\/+$/, '');
-  if (process.env.SITE_ORIGIN?.trim()) return process.env.SITE_ORIGIN.trim().replace(/\/+$/, '');
-  for (const cnameLoc of [path.join(repoRoot, 'public', 'CNAME'), path.join(repoRoot, 'CNAME')]) {
-    try {
-      const host = (await fs.readFile(cnameLoc, 'utf8')).trim().split(/\r?\n/)[0].trim();
-      if (host && /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(host)) {
-        return `https://${host}`;
-      }
-    } catch (_) {}
-  }
-  const ghRepo = String(process.env.GITHUB_REPOSITORY || '').trim();
-  if (ghRepo.includes('/')) {
-    const [owner, repo] = ghRepo.split('/');
-    if (repo.toLowerCase() === `${owner.toLowerCase()}.github.io`) {
-      return `https://${owner.toLowerCase()}.github.io`;
-    }
-    return `https://${owner.toLowerCase()}.github.io/${repo}`;
-  }
-  return 'https://eggadiranjith.github.io/enrootone';
-}
-
 function normalizeAdsenseClient(raw = '') {
   const clean = String(raw || '').trim();
   if (!clean) return '';
@@ -133,15 +111,6 @@ function normalizeGscVerification(raw = '') {
   const metaMatch = clean.match(/content=["']([A-Za-z0-9_-]{12,128})["']/i);
   if (metaMatch) return metaMatch[1];
   return /^[A-Za-z0-9_-]{12,128}$/.test(clean) ? clean : '';
-}
-
-function resolveSiteBasePath(siteOrigin) {
-  try {
-    const pathname = new URL(resolveCanonicalUrl(siteOrigin, '')).pathname || '/';
-    return pathname.endsWith('/') ? pathname : `${pathname}/`;
-  } catch (_) {
-    return '/';
-  }
 }
 
 function buildTopChromeHtml({ includeReadProgress = false } = {}) {
@@ -1031,7 +1000,7 @@ function renderNotFoundPageHtml({
   ga4Id = '',
   gscToken = ''
 }) {
-  const baseHref = resolveSiteBasePath(siteOrigin);
+  const baseHref = resolveWebSiteBasePath(siteOrigin);
   const picks = articles.slice(0, 4);
   const mainHtml = `<section class="empty-state" aria-label="Page Not Found">
     <span class="badge">ERROR 404</span>
@@ -1141,7 +1110,7 @@ export async function buildPagesBundle({
   gscVerification = ''
 } = {}) {
   const targetDir = siteDir || path.join(repoRoot, '_site');
-  const origin = await resolveSiteOrigin(repoRoot, siteOrigin);
+  const origin = await resolveWebSiteOrigin({ repoRoot, siteOrigin });
   const adInfo = normalizeAdsenseClient(adsenseClient || process.env.ADSENSE_PUB_ID || process.env.ADSENSE_CLIENT_ID || '');
   const activeAdClient = adInfo ? adInfo.client : '';
   const activeGa4Id = normalizeGa4MeasurementId(ga4MeasurementId || process.env.GA4_MEASUREMENT_ID || '');
@@ -1342,8 +1311,8 @@ export async function buildPagesBundle({
       name: 'EnrootOne Newsroom',
       short_name: 'EnrootOne',
       description: 'Verified Telugu & India bilingual digital newsroom.',
-      start_url: resolveSiteBasePath(origin),
-      scope: resolveSiteBasePath(origin),
+      start_url: resolveWebSiteBasePath(origin),
+      scope: resolveWebSiteBasePath(origin),
       display: 'standalone',
       background_color: '#f6f5f0',
       theme_color: '#b42318'

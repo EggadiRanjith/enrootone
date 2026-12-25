@@ -19,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: enrootone-insights
@@ -84,25 +85,41 @@ jobs:
           META_PAGE_ACCESS_TOKEN_INDIA: ${{ secrets.META_PAGE_ACCESS_TOKEN_INDIA }}
         run: node scripts/resolve_meta_locations.mjs --write
 
-      - name: Commit updated growth history & location IDs
+      - name: Commit updated growth history, pruned web shards & location IDs
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "enrootone-autopost-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/growth/history.json
+          if [ -d data/web ] || git ls-files data/web | grep -q .; then
+            git add -A data/web
+          fi
           if [ "${{ github.event.inputs.resolve_locations }}" = "true" ]; then
             git add config/channels/telugu.json config/channels/india.json
           fi
+          WEB_CHANGED=0
+          if git diff --cached --name-only -- data/web | grep -q .; then
+            WEB_CHANGED=1
+          fi
           if ! git diff --cached --quiet; then
             git commit -m "chore(growth): sync nightly analytics & optional locations [skip ci]"
+            PUSHED=0
             for attempt in 1 2 3; do
               git pull --rebase -X theirs --autostash origin main
               if git push; then
-                exit 0
+                PUSHED=1
+                break
               fi
               sleep 2
             done
-            exit 1
+            if [ "$PUSHED" != "1" ]; then
+              exit 1
+            fi
+            if [ "$WEB_CHANGED" = "1" ]; then
+              gh workflow run pages.yml || echo "Non-fatal: pages workflow dispatch skipped"
+            fi
           fi
 
       - name: Fetch 30-Day FB, IG & YouTube Insights

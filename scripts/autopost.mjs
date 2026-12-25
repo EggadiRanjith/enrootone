@@ -21,7 +21,7 @@ import { destroyCloudinaryAssets, destroySourceCloudinaryVideo, isCloudinaryConf
 import { getInstagramPermalink, postFacebookFirstComment, postInstagramFirstComment, publishFacebookCarousel, publishFacebookReel, publishFacebookSinglePhoto, publishFacebookVideo, publishInstagramCarousel, publishInstagramReel, publishInstagramStory, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 import { isYoutubeConfigured, postYoutubeFirstComment, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
 import { loadLocalEnv, resolveChannelCredentials, resolveChannelSheetSource } from '../src/automation/env_loader.mjs';
-import { publishStoryToWebArchive } from '../src/automation/web_publisher.mjs';
+import { buildSocialWebLinks, publishStoryToWebArchive, resolveWebSiteOrigin } from '../src/automation/web_publisher.mjs';
 import {
   loadPendingQueue,
   notifyTelegramApproval,
@@ -241,6 +241,15 @@ async function publishItemWithChecks({
     const fbCaption = item.platformCaptions?.facebook || item.socialCaption;
     const locSignals = item.locationSignals || null;
     const locationPageId = String(locSignals?.locationPageId || '').trim();
+    const siteOrigin = await resolveWebSiteOrigin({ repoRoot: REPO_ROOT });
+    const socialWebLinks = buildSocialWebLinks({
+      story: item.story,
+      channel,
+      youtubeDescription: item.platformCaptions?.youtubeDescription || item.socialCaption,
+      firstComment: item.firstComment || '',
+      toneMode: item.toneMode || '',
+      siteOrigin
+    });
 
     const publishTasks = [];
     if (igUserId) {
@@ -357,7 +366,7 @@ async function publishItemWithChecks({
         publishYoutubeShort({
           file: files[0],
           title: item.platformCaptions?.youtubeTitle || item.cardData.headline || item.story.title,
-          description: item.platformCaptions?.youtubeDescription || item.socialCaption,
+          description: socialWebLinks.youtubeDescription || item.platformCaptions?.youtubeDescription || item.socialCaption,
           hashtags: item.platformCaptions?.youtubeTags || item.story.customHashtags,
           defaultLanguage: locSignals?.language || channel?.defaultLanguage || '',
           defaultAudioLanguage: locSignals?.audioLanguage || channel?.defaultAudioLanguage || '',
@@ -404,6 +413,7 @@ async function publishItemWithChecks({
     }
 
     const firstCommentText = String(item.firstComment || '').trim();
+    const fbCommentText = String(socialWebLinks.fbFirstComment || firstCommentText).trim();
     if (firstCommentText) {
       if (publishedResults.instagramId && accessToken) {
         postEffects.push(
@@ -418,24 +428,6 @@ async function publishItemWithChecks({
             }
           }).catch(err => {
             console.warn(`  IG first comment skipped cleanly: ${err.message}`);
-          })
-        );
-      }
-      if (publishedResults.facebookId && fbPageId && accessToken) {
-        postEffects.push(
-          postFacebookFirstComment({
-            postId: publishedResults.facebookId,
-            videoId: publishedResults.facebookVideoId || '',
-            fbPageId,
-            accessToken,
-            message: firstCommentText
-          }).then(res => {
-            if (res?.id) {
-              publishedResults.facebookCommentId = res.id;
-              console.log(`  Posted FB first comment ID: ${res.id}`);
-            }
-          }).catch(err => {
-            console.warn(`  FB first comment skipped cleanly: ${err.message}`);
           })
         );
       }
@@ -455,6 +447,24 @@ async function publishItemWithChecks({
           })
         );
       }
+    }
+    if (fbCommentText && publishedResults.facebookId && fbPageId && accessToken) {
+      postEffects.push(
+        postFacebookFirstComment({
+          postId: publishedResults.facebookId,
+          videoId: publishedResults.facebookVideoId || '',
+          fbPageId,
+          accessToken,
+          message: fbCommentText
+        }).then(res => {
+          if (res?.id) {
+            publishedResults.facebookCommentId = res.id;
+            console.log(`  Posted FB first comment ID: ${res.id}`);
+          }
+        }).catch(err => {
+          console.warn(`  FB first comment skipped cleanly: ${err.message}`);
+        })
+      );
     }
     if (postEffects.length) await Promise.all(postEffects);
 

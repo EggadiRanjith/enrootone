@@ -7,6 +7,7 @@ import {
   normalizeGoogleDriveImageUrl
 } from './sheet_collector.mjs';
 
+export const DEFAULT_WEB_ORIGIN = 'https://eggadiranjith.github.io/enrootone';
 export const DEFAULT_WEB_RETENTION_DAYS = 365;
 export const MIN_WEB_ARTICLE_CHARS = 420;
 export const WEB_REL_DIR = path.join('data', 'web');
@@ -75,6 +76,114 @@ export function buildWebSlug(story = {}, id = '') {
   if (baseSource.length >= 12) return `${baseSource}-${suffix}`;
   if (baseSource.length >= 3) return `${baseSource}-news-${suffix}`;
   return `story-${suffix}`;
+}
+
+/**
+ * Resolves the canonical public website origin from explicit override, SITE_ORIGIN, CNAME, or GitHub Pages repo.
+ */
+export async function resolveWebSiteOrigin({ repoRoot = '', siteOrigin = '', env = process.env } = {}) {
+  if (siteOrigin) return String(siteOrigin).trim().replace(/\/+$/, '');
+  if (env?.SITE_ORIGIN?.trim()) return env.SITE_ORIGIN.trim().replace(/\/+$/, '');
+  if (repoRoot) {
+    for (const cnameLoc of [path.join(repoRoot, 'public', 'CNAME'), path.join(repoRoot, 'CNAME')]) {
+      try {
+        const host = (await fs.readFile(cnameLoc, 'utf8')).trim().split(/\r?\n/)[0].trim();
+        if (host && /^[a-z0-9.-]+\.[a-z]{2,}$/i.test(host)) {
+          return `https://${host}`;
+        }
+      } catch (_) {}
+    }
+  }
+  const ghRepo = String(env?.GITHUB_REPOSITORY || '').trim();
+  if (ghRepo.includes('/')) {
+    const [owner, repo] = ghRepo.split('/');
+    if (repo.toLowerCase() === `${owner.toLowerCase()}.github.io`) {
+      return `https://${owner.toLowerCase()}.github.io`;
+    }
+    return `https://${owner.toLowerCase()}.github.io/${repo}`;
+  }
+  return DEFAULT_WEB_ORIGIN;
+}
+
+export function resolveWebSiteBasePath(siteOrigin = DEFAULT_WEB_ORIGIN) {
+  try {
+    const pathname = new URL(String(siteOrigin || DEFAULT_WEB_ORIGIN).trim()).pathname || '/';
+    return pathname.endsWith('/') ? pathname : `${pathname}/`;
+  } catch (_) {
+    return '/';
+  }
+}
+
+/**
+ * Computes the live article permalink (or safe channel edition hub if the story will not generate an article page).
+ */
+export function buildWebArticleUrl({ story = {}, channel = null, siteOrigin = DEFAULT_WEB_ORIGIN } = {}) {
+  const cleanOrigin = String(siteOrigin || DEFAULT_WEB_ORIGIN).trim().replace(/\/+$/, '');
+  const channelId = normalizeChannelId(channel?.id || (story?.regionHint === 'india' ? 'india' : 'telugu'));
+  const seg = channelId === 'india' ? 'in' : 'te';
+  const hubUrl = `${cleanOrigin}/${seg}/`;
+  const gate = shouldPublishStoryToWeb(story);
+  if (!gate.eligible) {
+    return { url: hubUrl, hubUrl, isDirectArticle: false, channelId };
+  }
+  const id = String(story?.id || hashString(story?.link || story?.title || '')).trim();
+  const slug = buildWebSlug(story, id);
+  return {
+    url: `${hubUrl}${slug}/`,
+    hubUrl,
+    isDirectArticle: true,
+    channelId
+  };
+}
+
+/**
+ * Builds safe website links for Facebook First Comment and YouTube Description without adding URLs to IG captions.
+ */
+export function buildSocialWebLinks({
+  story = {},
+  channel = null,
+  youtubeDescription = '',
+  firstComment = '',
+  toneMode = '',
+  siteOrigin = DEFAULT_WEB_ORIGIN
+} = {}) {
+  const target = buildWebArticleUrl({ story, channel, siteOrigin });
+  const isIndia = target.channelId === 'india';
+  const isSensitive = toneMode === 'STRICT_FACTUAL' || String(story?.viralityAngle || '').toUpperCase() === 'STRICT_FACTUAL';
+  const cleanComment = String(firstComment || '').trim();
+
+  let fbLinkLine = '';
+  if (isSensitive) {
+    if (target.isDirectArticle) {
+      fbLinkLine = isIndia ? `Verified report: ${target.url}` : `పూర్తి వివరాలు: ${target.url}`;
+    }
+  } else {
+    fbLinkLine = isIndia
+      ? (target.isDirectArticle ? `Read full report: ${target.url}` : `More verified updates: ${target.url}`)
+      : (target.isDirectArticle ? `పూర్తి వార్త చదవండి: ${target.url}` : `మరిన్ని వార్తలు: ${target.url}`);
+  }
+
+  const fbFirstComment = [cleanComment, fbLinkLine].filter(Boolean).join('\n\n').trim();
+  const ytBase = String(youtubeDescription || '').trim();
+  let nextYoutubeDescription = ytBase;
+  if (ytBase && !ytBase.includes(target.url)) {
+    const ytLine = isSensitive
+      ? (target.isDirectArticle ? (isIndia ? `Verified report: ${target.url}` : `పూర్తి వివరాలు: ${target.url}`) : '')
+      : (isIndia
+        ? (target.isDirectArticle ? `Read full report: ${target.url}` : `More India news: ${target.url}`)
+        : (target.isDirectArticle ? `పూర్తి కథనం చదవండి: ${target.url}` : `మరిన్ని తెలుగు వార్తలు: ${target.url}`));
+    if (ytLine) {
+      nextYoutubeDescription = `${ytBase}\n\n${ytLine}`.slice(0, 4800).trim();
+    }
+  }
+
+  return {
+    articleUrl: target.url,
+    isDirectArticle: target.isDirectArticle,
+    igFirstComment: cleanComment,
+    fbFirstComment,
+    youtubeDescription: nextYoutubeDescription
+  };
 }
 
 /**

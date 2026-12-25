@@ -1,12 +1,6 @@
 {
   "lastSheetRow": 136,
   "seen": {
-    "s_47e2b051": 1797886034251,
-    "s_bc5c7b88": 1797893237796,
-    "s_f2ab0bca": 1797894983539,
-    "s_9ff1c042": 1797894985630,
-    "s_f3f6ca0": 1797894988260,
-    "s_a4cb1ec2": 1797900433040,
     "s_d721daa3": 1797907619514,
     "s_576f3d0b": 1797914813686,
     "s_dfc98158": 1797922019555,
@@ -65,9 +59,46 @@
     "s_4d3434ac": 1798130838432,
     "s_a350789a": 1798131183187,
     "s_650f04d3": 1798138051756,
-    "s_92c4d4ab": 1798145229343
+    "s_92c4d4ab": 1798145229343,
+    "s_d28fd32a": 1798163208855
   },
   "published": [
+    {
+      "id": "s_d28fd32a",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "New Delhi, Delhi",
+      "beat": "Policy & Parliament",
+      "audience": "Investors, Taxpayers & Savers",
+      "title": "EPFO Amnesty Scheme 2026 Extended 6 Months to June 28, 2027: What PF Trusts Get",
+      "link": "https://www.pib.gov.in/PressReleaseDetail.aspx?PRID=2354405&reg=24&lang=1",
+      "presetId": "post-001",
+      "category": "POLICY",
+      "kicker": "POLICY",
+      "sheetLocation": "New Delhi",
+      "viralityAngle": "SAVABLE_GUIDE",
+      "priority": "2-HIGH",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": "",
+      "mode": "carousel",
+      "slides": 3,
+      "durationSeconds": null,
+      "hookTrimSec": 0,
+      "headlineLength": 79,
+      "istHour": 7,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Press Information Bureau (PIB)",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/10_y8Aq3IclGHqprodBVVxUslaBhecet0 (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144533995455582",
+      "instagramId": "18067440167533786",
+      "instagramCommentId": "18126367820279687",
+      "facebookCommentId": "122144533995455582_1538314084858295",
+      "at": 1798163208855
+    },
     {
       "id": "s_92c4d4ab",
       "channelId": "india",
@@ -889,72 +920,6 @@
       "instagramCommentId": "18054725705836402",
       "facebookCommentId": "122143716369455582_2350183479065621",
       "at": 1797907619514
-    },
-    {
-      "id": "s_a4cb1ec2",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "NEET UG 2026: NTA Refunds ₹294.83 Crore to 19.32 Lakh Students After Re-Exam",
-      "link": "https://indianexpress.com/article/education/nta-refunds-rs-294-crore-neet-ug-2026-re-exam-application-fees-paper-leak-cancellation-lok-sabha-winter-session-11014943/",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Indian Express",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1W_an0TjpDkrF4M-XGMNb56VBhVHWQSfH (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143680483455582",
-      "instagramId": "18081778901735707",
-      "instagramCommentId": "18107375852639186",
-      "facebookCommentId": "122143680483455582_1905198250667576",
-      "at": 1797900433040
-    },
-    {
-      "id": "s_bc5c7b88",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Gold Loan Auctions: FM Sitharaman Urges Banks to Give Borrowers More Time",
-      "link": "https://www.livemint.com/money/gold-loan-auctions-give-borrowers-reasonable-time-finance-minister-sitharaman-urge-lenders-bank-asset-price-fall-11797836471184.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1bX9zD6UEnLsNNnALqckbJuIB2UxWOYVV (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143668027455582",
-      "instagramId": "18131042275934251",
-      "instagramCommentId": "18103937960101825",
-      "facebookCommentId": "122143668027455582_1737202327827878",
-      "at": 1797893237796
-    },
-    {
-      "id": "s_47e2b051",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "IAF Inducts Made-in-India HTT-40 'Ankur' Trainer Aircraft Today at Tambaram",
-      "link": "https://machinetools.economictimes.indiatimes.com/news/capacity-expansion-order/iaf-set-to-induct-hal-built-htt-40-at-tambaram-on-december-22/136917374",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Economic Times",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1CAKz8VMDUxWYwSVicAmmI---Vb6eFVJ4 (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143658727455582",
-      "instagramId": "18085058549742598",
-      "instagramCommentId": "18135974392865808",
-      "facebookCommentId": "122143658727455582_1021118867276899",
-      "at": 1797886034251
     }
   ],
   "failed": [],

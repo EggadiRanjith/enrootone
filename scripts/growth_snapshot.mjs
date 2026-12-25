@@ -17,6 +17,7 @@ import { loadLocalEnv, resolveChannelCredentials, resolveChannelSheetSource } fr
 import { scoreStoryReachPotential } from '../src/automation/reach_router.mjs';
 import { collectUnseenStories, loadChannelConfig, loadState, normalizeChannelId } from '../src/automation/sheet_collector.mjs';
 import { resolvePageAccessToken } from '../src/automation/meta_publisher.mjs';
+import { notifyTelegramNightlySummary } from '../src/automation/quality_gate.mjs';
 import { isYoutubeConfigured, refreshYoutubeAccessToken, resolveYoutubeCredentials } from '../src/automation/youtube_publisher.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -623,7 +624,7 @@ export function buildGrowthPlaybookRows(snapshotChannel = {}, history = {}, lear
       label,
       (primary !== null && primary !== undefined && primary >= 250) ? 'STRONG' : 'WATCH',
       valStr,
-      slot === 'ig_reel' ? 'Supply yt_title + location + NO_TITLE on viral raw clips.' : 'Keep >=420 chars + location + bilingual keywords.',
+      slot === 'ig_reel' ? 'Supply seo_title + location + NO_TITLE on viral raw clips.' : 'Keep >=420 chars + location + bilingual keywords.',
       nowIst
     ]);
   }
@@ -1118,6 +1119,8 @@ async function main() {
 
   console.log(`EnrootOne Growth Snapshot (${snapshot.scanMode}) -> ${outPath}`);
   const syncSheetFlag = process.argv.includes('--sync-sheet');
+  const archiveSheetFlag = process.argv.includes('--archive-sheet');
+  const archivedHooks = new Set();
   for (const [chId, ch] of Object.entries(snapshot.channels)) {
     const f = ch.formats;
     console.log(`\n[${chId}] ${ch.postingBrand} | locationPageIds=${ch.locationPageIdsCount}`);
@@ -1129,30 +1132,48 @@ async function main() {
       console.log(`  Sheet READY scored: ${ch.queue.readyCandidates.length} (Top: "${ch.queue.readyCandidates[0].title.slice(0, 60)}" [${ch.queue.readyCandidates[0].grade}/${ch.queue.readyCandidates[0].score}])`);
     }
 
-    if (syncSheetFlag) {
+    if (syncSheetFlag || archiveSheetFlag) {
       const cfg = await loadChannelConfig(REPO_ROOT, chId);
       const { webhookUrl } = resolveChannelSheetSource(cfg);
       if (!webhookUrl) {
-        console.warn(`  [${chId}] --sync-sheet skipped: missing SHEET_WEBHOOK_URL_${cfg.envPrefix}`);
+        console.warn(`  [${chId}] Sheet sync/archive skipped: missing SHEET_WEBHOOK_URL_${cfg.envPrefix}`);
         continue;
       }
-      const metricsPayload = buildSheetMetricsPayload(history, chId);
-      const playbookRows = buildGrowthPlaybookRows(ch, history, learnings, snapshot.experiments, chId);
-      for (const payload of [metricsPayload, { action: 'updatePlaybook', rows: playbookRows }]) {
+      if (syncSheetFlag) {
+        const metricsPayload = buildSheetMetricsPayload(history, chId);
+        const playbookRows = buildGrowthPlaybookRows(ch, history, learnings, snapshot.experiments, chId);
+        for (const payload of [metricsPayload, { action: 'updatePlaybook', rows: playbookRows }]) {
+          try {
+            const res = await fetch(webhookUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              signal: AbortSignal.timeout(15000),
+              body: JSON.stringify(payload)
+            });
+            const txt = await res.text();
+            console.log(`  [${chId}] Sheet ${payload.action}: HTTP ${res.status} ${txt.slice(0, 120)}`);
+          } catch (err) {
+            console.warn(`  [${chId}] Sheet ${payload.action} failed: ${err.message}`);
+          }
+        }
+      }
+      if (archiveSheetFlag && !archivedHooks.has(webhookUrl)) {
+        archivedHooks.add(webhookUrl);
         try {
-          const res = await fetch(webhookUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            signal: AbortSignal.timeout(15000),
-            body: JSON.stringify(payload)
-          });
-          const txt = await res.text();
-          console.log(`  [${chId}] Sheet ${payload.action}: HTTP ${res.status} ${txt.slice(0, 120)}`);
+          const sep = webhookUrl.includes('?') ? '&' : '?';
+          const archRes = await fetch(`${webhookUrl}${sep}action=archive`, { signal: AbortSignal.timeout(20000) });
+          const archTxt = await archRes.text();
+          console.log(`  [${chId}] Sheet archive cleanup: HTTP ${archRes.status} ${archTxt.slice(0, 120)}`);
         } catch (err) {
-          console.warn(`  [${chId}] Sheet ${payload.action} failed: ${err.message}`);
+          console.warn(`  [${chId}] Sheet archive cleanup failed: ${err.message}`);
         }
       }
     }
+  }
+
+  if (process.argv.includes('--notify-telegram')) {
+    const sent = await notifyTelegramNightlySummary(snapshot, process.env);
+    console.log(`Telegram nightly summary: ${sent ? 'sent' : 'skipped (missing TELEGRAM secrets)'}`);
   }
 }
 

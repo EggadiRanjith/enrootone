@@ -274,7 +274,10 @@ function readReadyRowsBottomUp(sinceRow, statusColName) {
       var hasVal = false;
       for (var c = 0; c < headers.length; c++) {
         if (!headers[c]) continue;
-        var val = String(values[i][c] || '').trim();
+        var rawCell = values[i][c];
+        var val = (rawCell instanceof Date && !isNaN(rawCell.getTime()))
+          ? Utilities.formatDate(rawCell, 'Asia/Kolkata', 'yyyy-MM-dd HH:mm')
+          : String(rawCell || '').trim();
         if (val) hasVal = true;
         obj[headers[c]] = val;
       }

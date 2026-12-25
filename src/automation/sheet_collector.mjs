@@ -885,11 +885,13 @@ export async function resolveStoryMediaNode(story, opts = {}) {
   ].filter(u => isValidArticleImage(u)))];
 
   // Stage 2: Re-check & verify every Excel / Sheet-provided image URL strictly
+  const isDriveGeneratedUrl = u => /^https?:\/\/(?:lh\d+\.googleusercontent\.com|drive\.google\.com|drive\.usercontent\.google\.com)\//i.test(String(u || '').trim());
   const verifiedGemini = [];
   for (const url of geminiUrls) {
+    const isDriveCover = isDriveGeneratedUrl(url);
     const res = await verifyMediaCandidate(url, {
-      credit: `News photo (${story.publisher || 'Publisher'})`,
-      sourceKind: 'news_image',
+      credit: isDriveCover ? 'Illustrative Visual: EnrootOne Desk' : `News photo (${story.publisher || 'Publisher'})`,
+      sourceKind: isDriveCover ? 'gemini_editorial' : 'news_image',
       verifyVisualFn,
       strictOwnFallback: false
     });
@@ -905,7 +907,7 @@ export async function resolveStoryMediaNode(story, opts = {}) {
     return {
       imageUrl: verifiedGemini[0].dataUrl,
       secondaryImageUrl: verifiedGemini[1]?.dataUrl || '',
-      sourceKind: 'news_image',
+      sourceKind: verifiedGemini[0].sourceKind || 'news_image',
       credit: verifiedGemini[0].credit,
       verificationLog
     };

@@ -24,6 +24,8 @@ import { loadLocalEnv, resolveChannelCredentials, resolveChannelSheetSource } fr
 import {
   loadPendingQueue,
   notifyTelegramApproval,
+  notifyTelegramError,
+  notifyTelegramPublished,
   assessCoverInfo,
   runQualityGate,
   savePendingQueue,
@@ -458,6 +460,29 @@ async function publishItemWithChecks({
   }
 }
 
+export function isAuthOrTokenError(errOrMessage) {
+  const msg = typeof errOrMessage === 'string' ? errOrMessage : (errOrMessage?.message || '');
+  return /token|oauth|expired|session|invalid_grant|permission|unauthorized/i.test(msg);
+}
+
+async function verifyMetaTokenOrNotify(accessToken, channel, postMode) {
+  try {
+    return await verifyMetaAccessToken(accessToken);
+  } catch (err) {
+    await notifyTelegramError({
+      channel,
+      mode: postMode,
+      stage: 'Meta Token Pre-Check',
+      errorMessage: err.message
+    });
+    throw err;
+  }
+}
+
+export function shouldAbortMissingIncidentVideo(postMode, story, downloaded, { skipRender = false } = {}) {
+  return postMode === 'video' && Boolean(story?.videoUrl) && !skipRender && !downloaded?.filePath;
+}
+
 /**
  * Compute per-run post count cap and inter-post cooldown from queue urgency and mode.
  * Video runs drain all READY clips up to maxVideoPostsPerRun; Carousels cap at 1 normally
@@ -558,7 +583,7 @@ async function run() {
       console.log(`Channel [${channel.id}] (${channel.postingBrand}): META_*_${channel.envPrefix} secrets not added yet — running live RSS/render/gatekeeper verification without posting.`);
     } else {
       validatePublishConfig({ accessToken, igUserId, fbPageId }, channel, postMode);
-      if (accessToken) await verifyMetaAccessToken(accessToken);
+      if (accessToken) await verifyMetaTokenOrNotify(accessToken, channel, postMode);
     }
   }
 
@@ -572,7 +597,7 @@ async function run() {
     }
     if (!flags.dryRun) {
       validatePublishConfig({ accessToken, igUserId, fbPageId }, channel, postMode);
-      if (accessToken) await verifyMetaAccessToken(accessToken);
+      if (accessToken) await verifyMetaTokenOrNotify(accessToken, channel, postMode);
     }
 
     const storyDir = path.join(outChannelRoot, target.id);
@@ -583,7 +608,11 @@ async function run() {
       const renderCard = { ...target.cardData };
       if (postMode === 'video' && target.story?.videoUrl && !flags.skipRender) {
         const downloaded = await downloadIncidentVideo(target.story.videoUrl, storyDir);
-        if (downloaded?.filePath) incidentVideoPath = downloaded.filePath;
+        if (downloaded?.filePath) {
+          incidentVideoPath = downloaded.filePath;
+        } else if (shouldAbortMissingIncidentVideo(postMode, target.story, downloaded, { skipRender: flags.skipRender })) {
+          throw new Error(`Incident video download failed (${target.story.videoUrl.slice(0, 72)}) — aborting static fallback so retry can recover`);
+        }
       }
       if (!incidentVideoPath && renderCard.imageUrl && !renderCard.imageUrl.startsWith('data:')) {
         const refreshedMedia = await resolveStoryMediaNode(target.story || {});
@@ -615,7 +644,7 @@ async function run() {
         throw new Error(`Gatekeeper blocked approved story [${target.id}]: ${gate.reasons.join('; ')}`);
       }
       if (!flags.dryRun) {
-        await publishItemWithChecks({
+        const approveRes = await publishItemWithChecks({
           channelId: channel.id,
           channel,
           item: target,
@@ -629,6 +658,21 @@ async function run() {
         });
         pendingQueue = pendingQueue.filter(p => p.id !== target.id);
         await savePendingQueue(pendingPath, pendingQueue);
+        const approvedPlatforms = [
+          approveRes?.instagramId ? 'IG' : '',
+          approveRes?.facebookId ? 'FB' : '',
+          approveRes?.youtubeId ? 'YT' : ''
+        ].filter(Boolean).join('+');
+        await notifyTelegramPublished({
+          channel,
+          mode: postMode,
+          story: target.story,
+          headline: target.cardData?.headline,
+          platforms: approvedPlatforms,
+          liveLinks: formatLiveLinks(approveRes || {}),
+          locationDisplay: target.locationSignals?.locationDisplay || '',
+          abVariant: target.story?.abVariant || ''
+        });
       } else {
         console.log(`[DRY-RUN][${channel.id}] Approved story [${target.id}] passed gatekeeper (${files.length} asset(s)).`);
       }
@@ -770,8 +814,8 @@ async function run() {
               credit: `Video: ${story.publisher || 'Eyewitness'}`,
               verificationLog: [`Cloudinary video READY (${Math.round(downloaded.bytes / 1024)} KB): ${downloaded.urlUsed.slice(0, 72)}`]
             };
-          } else {
-            console.warn(`  Incident video download failed (${story.videoUrl.slice(0, 72)}) — falling back to normal media pipeline.`);
+          } else if (shouldAbortMissingIncidentVideo(postMode, story, downloaded, { skipRender: flags.skipRender })) {
+            throw new Error(`Incident video download failed (${story.videoUrl.slice(0, 72)}) — aborting static fallback so retry can recover`);
           }
         }
 
@@ -966,6 +1010,16 @@ async function run() {
           liveLinks: formatLiveLinks(pubRes || {}),
           ...(markImageVideoNa ? { companionColumn: channel.videoStatusColumn, companionStatus: 'N/A' } : {})
         });
+        await notifyTelegramPublished({
+          channel,
+          mode: postMode,
+          story,
+          headline: polished.cardData?.headline,
+          platforms: publishedPlatforms,
+          liveLinks: formatLiveLinks(pubRes || {}),
+          locationDisplay: polished.locationSignals?.locationDisplay || '',
+          abVariant: story.abVariant || ''
+        });
         succeededCount += 1;
 
         if (succeededCount < targetCount && idx < candidatePool.length - 1 && postDelayMs > 0) {
@@ -984,6 +1038,13 @@ async function run() {
               reason: `Partial publish (${err.message.slice(0, 140)})`,
               postedAt: formatIstStamp()
             });
+            await notifyTelegramError({
+              channel,
+              mode: postMode,
+              stage: 'Partial Platform Error',
+              story: rawStory,
+              errorMessage: err.message
+            });
           }
         }
         console.error(`  Story [${rawStory.id}] FAILED:`, err.message);
@@ -998,6 +1059,15 @@ async function run() {
         }
         if (!flags.dryRun && !err.partialSuccess) {
           const failCountForStory = state.failed.filter(f => f?.id === rawStory.id).length;
+          if (failCountForStory >= maxRetries || isAuthOrTokenError(err)) {
+            await notifyTelegramError({
+              channel,
+              mode: postMode,
+              stage: isAuthOrTokenError(err) ? 'Auth / Token Error' : `Permanent Failure (${failCountForStory}x)`,
+              story: rawStory,
+              errorMessage: err.message
+            });
+          }
           if (failCountForStory >= maxRetries) {
             await notifySheetStatus(rawStory, 'FAILED', statusField, channelWebhookUrl, {
               reason: `FAILED (${failCountForStory}x): ${err.message.slice(0, 180)}`

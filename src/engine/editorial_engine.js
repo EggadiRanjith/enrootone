@@ -418,7 +418,9 @@
     if (mediaResult.sourceKind === 'cloudinary_video') {
       imageCredit = mediaResult.credit || `Video: ${story.publisher || 'Eyewitness'}`;
     } else if (imageUrl) {
-      if (mediaResult.sourceKind === 'ai_openai' || mediaResult.sourceKind === 'video_poster_frame') {
+      if (mediaResult.sourceKind === 'gemini_editorial') {
+        imageCredit = mediaResult.credit || 'Illustrative Visual: EnrootOne Desk';
+      } else if (mediaResult.sourceKind === 'ai_openai' || mediaResult.sourceKind === 'video_poster_frame') {
         imageCredit = mediaResult.credit || 'Visual: EnrootOne Desk';
       } else if (mediaResult.sourceKind === 'stock_pexels' || mediaResult.sourceKind === 'stock_wikipedia' || mediaResult.sourceKind === 'wikipedia_similar' || mediaResult.sourceKind === 'commons_similar') {
         imageCredit = mediaResult.credit || 'Illustrative photo: Wikimedia';

@@ -240,32 +240,122 @@ export async function savePendingQueue(pendingPath, items) {
   await fs.writeFile(pendingPath, JSON.stringify(items, null, 2) + '\n', 'utf8');
 }
 
-export async function notifyTelegramApproval({ story, preset, cardData, socialCaption, holdReason }) {
-  const botToken = process.env.TELEGRAM_BOT_TOKEN?.trim();
-  const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
-  if (!botToken || !chatId) return false;
-
-  const msg = [
-    `EnrootOne Gatekeeper Hold [${story.id}]`,
-    `Reason: ${holdReason}`,
-    `Template: ${preset.id} (${preset.name}) | Slides: ${1 + cardData.slides.length}`,
-    '',
-    `Headline: ${cardData.headline}`,
-    `Summary: ${cardData.summary}`,
-    '',
-    `Approve in GitHub Actions (approve_id=${story.id}) or run:`,
-    `node scripts/autopost.mjs --approve=${story.id}`
-  ].join('\n');
+export async function sendTelegramMessage(text, env = process.env) {
+  const botToken = String(env?.TELEGRAM_BOT_TOKEN || '').trim();
+  const chatId = String(env?.TELEGRAM_CHAT_ID || '').trim();
+  const bodyText = String(text || '').trim().slice(0, 3900);
+  if (!botToken || !chatId || !bodyText) return false;
 
   try {
     const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(botToken)}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chat_id: chatId, text: msg.slice(0, 3900) }),
+      body: JSON.stringify({
+        chat_id: chatId,
+        text: bodyText,
+        disable_web_page_preview: true
+      }),
       signal: AbortSignal.timeout(12000)
     });
     return res.ok;
   } catch (_) {
     return false;
   }
+}
+
+export async function notifyTelegramApproval({ story, preset, cardData, socialCaption, holdReason }) {
+  const msg = [
+    `⏳ EnrootOne Gatekeeper Hold [${story.id}]`,
+    `Reason: ${holdReason}`,
+    `Template: ${preset.id} (${preset.name}) | Slides: ${1 + (cardData?.slides?.length || 0)}`,
+    '',
+    `Headline: ${cardData?.headline || story?.title || ''}`,
+    `Summary: ${cardData?.summary || ''}`,
+    '',
+    `Approve in GitHub Actions (approve_id=${story.id}) or run:`,
+    `node scripts/autopost.mjs --approve=${story.id}`
+  ].join('\n');
+  return sendTelegramMessage(msg);
+}
+
+export async function notifyTelegramPublished({
+  channel = null,
+  mode = 'carousel',
+  story = null,
+  headline = '',
+  platforms = '',
+  liveLinks = '',
+  locationDisplay = '',
+  abVariant = ''
+} = {}) {
+  const brand = channel?.postingBrand || channel?.id || 'EnrootOne';
+  const modeLabel = mode === 'video' ? 'VIDEO REEL/SHORT' : 'CAROUSEL';
+  const titleText = String(headline || story?.title || story?.id || '').trim().slice(0, 180);
+  const metaParts = [
+    platforms || modeLabel,
+    locationDisplay || story?.sheetLocation || '',
+    abVariant ? `AB:${abVariant}` : ''
+  ].filter(Boolean);
+
+  const lines = [
+    `✅ EnrootOne ${brand} | ${modeLabel} LIVE`,
+    titleText,
+    metaParts.length ? metaParts.join(' · ') : '',
+    liveLinks ? `Links: ${liveLinks}` : ''
+  ].filter(Boolean);
+  return sendTelegramMessage(lines.join('\n'));
+}
+
+export async function notifyTelegramError({
+  channel = null,
+  mode = 'carousel',
+  stage = 'publish',
+  story = null,
+  errorMessage = ''
+} = {}) {
+  const brand = channel?.postingBrand || channel?.id || 'EnrootOne';
+  const errStr = String(errorMessage || 'Unknown error').trim().slice(0, 500);
+  const isTokenErr = /token|oauth|expired|session|invalid_grant|permission|unauthorized/i.test(errStr);
+  const header = isTokenErr
+    ? `🔑 EnrootOne ${brand} | TOKEN / AUTH ALERT (${mode})`
+    : `🚨 EnrootOne ${brand} | ERROR (${mode})`;
+  const storyLine = story?.title || story?.id
+    ? `Story: ${String(story.title || '').slice(0, 140)} [${story.id || ''}]`
+    : '';
+  const lines = [
+    header,
+    `Stage: ${stage}`,
+    storyLine,
+    `Details: ${errStr}`
+  ].filter(Boolean);
+  return sendTelegramMessage(lines.join('\n'));
+}
+
+export async function notifyTelegramNightlySummary(snapshot = {}, env = process.env) {
+  const lines = [`🌙 EnrootOne Nightly Sync (${snapshot.scanMode || 'daily'})`];
+  const tokenIssues = [];
+
+  for (const [chId, ch] of Object.entries(snapshot.channels || {})) {
+    const f = ch.formats || {};
+    const reelMed = f.ig_reel?.medianViews ?? 'N/A';
+    const carMed = f.ig_carousel?.medianReach ?? 'N/A';
+    const fbMed = f.fb_reel?.medianViews ?? 'N/A';
+    const ytViews = f.yt_short?.medianViews ?? 'N/A';
+    const queued = ch.queue?.readyCandidates?.length ?? 0;
+    lines.push(`[${chId}] IG Reel=${reelMed} | Carousel=${carMed} | FB=${fbMed} | YT=${ytViews} | READY=${queued}`);
+
+    const metaErrs = [
+      ...(ch.meta?.facebook?.errors || []).map(e => `${chId} FB: ${e}`),
+      ...(ch.meta?.instagram?.errors || []).map(e => `${chId} IG: ${e}`)
+    ];
+    if (ch.youtube?.status === 'unavailable' && ch.youtube?.error) {
+      metaErrs.push(`${chId} YT: ${ch.youtube.error}`);
+    }
+    tokenIssues.push(...metaErrs.slice(0, 3));
+  }
+
+  if (tokenIssues.length) {
+    lines.push('', `⚠️ API/Token warnings (${tokenIssues.length}):`, ...tokenIssues.slice(0, 4));
+  }
+  return sendTelegramMessage(lines.join('\n'), env);
 }

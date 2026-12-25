@@ -1,12 +1,33 @@
-name: EnrootOne — 30-Day Insights & Diagnostics
+name: EnrootOne — Nightly Growth Sync, Archive & Diagnostics
 
 on:
+  schedule:
+    # Nightly maintenance during overnight shutdown: 12:30 AM IST (19:00 UTC)
+    # Syncs IG/FB/YT metrics -> AD-AF, rebuilds Growth_Playbook, archives finished rows, and expires stale READY items.
+    - cron: "0 19 * * *"
   workflow_dispatch:
+    inputs:
+      days:
+        description: "Lookback days for growth snapshot (default 14, or 30 for full refresh)"
+        required: false
+        default: "14"
+      resolve_locations:
+        description: "Resolve Meta Place Page IDs and save to config/channels/*.json"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: enrootone-insights
+  cancel-in-progress: false
 
 jobs:
   insights:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -16,7 +37,77 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Sync Growth Metrics (AD-AF), Growth_Playbook & Archive Cleanup
+        env:
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+          META_FB_PAGE_ID: ${{ secrets.META_FB_PAGE_ID }}
+          META_PAGE_ACCESS_TOKEN_TELUGU: ${{ secrets.META_PAGE_ACCESS_TOKEN_TELUGU }}
+          META_IG_USER_ID_TELUGU: ${{ secrets.META_IG_USER_ID_TELUGU }}
+          META_FB_PAGE_ID_TELUGU: ${{ secrets.META_FB_PAGE_ID_TELUGU }}
+          META_PAGE_ACCESS_TOKEN_TSAP: ${{ secrets.META_PAGE_ACCESS_TOKEN_TSAP }}
+          META_IG_USER_ID_TSAP: ${{ secrets.META_IG_USER_ID_TSAP }}
+          META_FB_PAGE_ID_TSAP: ${{ secrets.META_FB_PAGE_ID_TSAP }}
+          META_PAGE_ACCESS_TOKEN_INDIA: ${{ secrets.META_PAGE_ACCESS_TOKEN_INDIA }}
+          META_IG_USER_ID_INDIA: ${{ secrets.META_IG_USER_ID_INDIA }}
+          META_FB_PAGE_ID_INDIA: ${{ secrets.META_FB_PAGE_ID_INDIA }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_ID_TELUGU: ${{ secrets.YOUTUBE_CLIENT_ID_TELUGU }}
+          YOUTUBE_CLIENT_SECRET_TELUGU: ${{ secrets.YOUTUBE_CLIENT_SECRET_TELUGU }}
+          YOUTUBE_REFRESH_TOKEN_TELUGU: ${{ secrets.YOUTUBE_REFRESH_TOKEN_TELUGU }}
+          YOUTUBE_CLIENT_ID_TSAP: ${{ secrets.YOUTUBE_CLIENT_ID_TSAP }}
+          YOUTUBE_CLIENT_SECRET_TSAP: ${{ secrets.YOUTUBE_CLIENT_SECRET_TSAP }}
+          YOUTUBE_REFRESH_TOKEN_TSAP: ${{ secrets.YOUTUBE_REFRESH_TOKEN_TSAP }}
+          YOUTUBE_CLIENT_ID_INDIA: ${{ secrets.YOUTUBE_CLIENT_ID_INDIA }}
+          YOUTUBE_CLIENT_SECRET_INDIA: ${{ secrets.YOUTUBE_CLIENT_SECRET_INDIA }}
+          YOUTUBE_REFRESH_TOKEN_INDIA: ${{ secrets.YOUTUBE_REFRESH_TOKEN_INDIA }}
+          SHEET_ID: ${{ secrets.SHEET_ID }}
+          SHEET_WEBHOOK_URL: ${{ secrets.SHEET_WEBHOOK_URL }}
+          SHEET_ID_TELUGU: ${{ secrets.SHEET_ID_TELUGU }}
+          SHEET_WEBHOOK_URL_TELUGU: ${{ secrets.SHEET_WEBHOOK_URL_TELUGU }}
+          SHEET_ID_TSAP: ${{ secrets.SHEET_ID_TSAP }}
+          SHEET_WEBHOOK_URL_TSAP: ${{ secrets.SHEET_WEBHOOK_URL_TSAP }}
+          SHEET_ID_INDIA: ${{ secrets.SHEET_ID_INDIA }}
+          SHEET_WEBHOOK_URL_INDIA: ${{ secrets.SHEET_WEBHOOK_URL_INDIA }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/growth_snapshot.mjs --days=${{ github.event.inputs.days || '14' }} --sync-sheet --archive-sheet --notify-telegram
+
+      - name: Resolve Meta Place Page IDs (when requested)
+        if: github.event_name == 'workflow_dispatch' && inputs.resolve_locations
+        env:
+          META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+          META_PAGE_ACCESS_TOKEN_TELUGU: ${{ secrets.META_PAGE_ACCESS_TOKEN_TELUGU }}
+          META_PAGE_ACCESS_TOKEN_TSAP: ${{ secrets.META_PAGE_ACCESS_TOKEN_TSAP }}
+          META_PAGE_ACCESS_TOKEN_INDIA: ${{ secrets.META_PAGE_ACCESS_TOKEN_INDIA }}
+        run: node scripts/resolve_meta_locations.mjs --write
+
+      - name: Commit updated growth history & location IDs
+        if: always()
+        run: |
+          git config user.name "enrootone-autopost-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/growth/history.json
+          if [ "${{ github.event.inputs.resolve_locations }}" = "true" ]; then
+            git add config/channels/telugu.json config/channels/india.json
+          fi
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(growth): sync nightly analytics & optional locations [skip ci]"
+            for attempt in 1 2 3; do
+              git pull --rebase -X theirs --autostash origin main
+              if git push; then
+                exit 0
+              fi
+              sleep 2
+            done
+            exit 1
+          fi
+
       - name: Fetch 30-Day FB, IG & YouTube Insights
+        if: always()
+        continue-on-error: true
         env:
           META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
           META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
@@ -73,6 +164,7 @@ jobs:
         with:
           name: enrootone-insights-30d
           path: |
+            out/growth-snapshot.json
             out/insights-30d.json
             out/meta-diagnostics
           retention-days: 14

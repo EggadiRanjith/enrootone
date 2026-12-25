@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { buildCloudStockQuery, buildOpenAiImagePrompt, canonicalizeStoryUrl, decodeHtmlEntities, extractArticleFromHtml, extractCloudinaryPosterUrl, filterFreshCandidates, getImageDimensions, isPostSubmodeEnabled, isSimilarTitle, isTeluguRelevantStory, loadChannelConfig, normalizeChannelId, parseCsvRows, parseFeedTimestamp, parseHashtagList, pickBalancedBatch, rankStoriesByImportance, resolveStoryMediaNode, resolveStoryTtlHours, sheetRowsToStories } from '../src/automation/sheet_collector.mjs';
 import { classifyTonePolicy, formatStoryForPublish, loadEditorialContext } from '../src/automation/story_formatter.mjs';
-import { assessCoverInfo, runQualityGate, shouldHoldForHumanApproval } from '../src/automation/quality_gate.mjs';
+import { assessCoverInfo, notifyTelegramError, notifyTelegramNightlySummary, notifyTelegramPublished, runQualityGate, shouldHoldForHumanApproval } from '../src/automation/quality_gate.mjs';
 import { postFacebookFirstComment, postInstagramFirstComment, publishFacebookReel, publishFacebookSinglePhoto, resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 import { destroyCloudinaryAssets, extractCloudinaryAssetFromUrl, uploadTempPngsToCloudinary } from '../src/automation/cloudinary_host.mjs';
 import { buildYoutubeShortTitle, isYoutubeConfigured, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
@@ -29,7 +29,7 @@ import {
   scoreQueueCandidate,
   shouldFetchPostDetail
 } from '../scripts/growth_snapshot.mjs';
-import { formatLiveLinks, resolveRunLimits } from '../scripts/autopost.mjs';
+import { formatLiveLinks, isAuthOrTokenError, resolveRunLimits, shouldAbortMissingIncidentVideo } from '../scripts/autopost.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -1965,6 +1965,125 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
   assert.equal(palnaduFmt.locationSignals.city, 'Palnadu');
   assert.equal(palnaduFmt.locationSignals.state, 'Andhra Pradesh');
   assert.equal(palnaduFmt.locationSignals.geoCode, 'palnadu');
+}
+
+// 36. Priority 1 fixes: Gemini Drive credit attribution, Cloudinary fail-closed guard, Code.gs Date norm, nightly sync workflow
+{
+  const teluguCfgP1 = await loadChannelConfig(REPO_ROOT, 'telugu');
+  const fakePng = Buffer.alloc(20000);
+  Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]).copy(fakePng, 0);
+  fakePng.writeUInt32BE(1152, 16);
+  fakePng.writeUInt32BE(864, 20);
+
+  const prevFetch = globalThis.fetch;
+  globalThis.fetch = async (url) => {
+    const sUrl = String(url);
+    if (sUrl.includes('lh3.googleusercontent.com/d/')) {
+      return new Response(fakePng, { status: 200, headers: { 'content-type': 'image/png' } });
+    }
+    throw new Error(`Unexpected fetch URL in Drive credit test: ${sUrl}`);
+  };
+  try {
+    const driveStory = {
+      id: 'drive-credit-1',
+      title: 'సిద్దిపేటలో కొత్త ఇరిగేషన్ ప్రాజెక్టుకు గ్రీన్ సిగ్నల్',
+      publisher: 'Eenadu',
+      imageUrl: 'https://lh3.googleusercontent.com/d/TEST_GEMINI_ID',
+      imageCandidates: ['https://lh3.googleusercontent.com/d/TEST_GEMINI_ID'],
+      rssParagraphs: [
+        'సిద్దిపేట జిల్లాలో రైతుల సాగునీటి కష్టాలను తీర్చేందుకు రాష్ట్ర ప్రభుత్వం కీలక నిర్ణయం తీసుకుంది.',
+        'రూ.420 కోట్ల వ్యయంతో కొత్త లిఫ్ట్ ఇరిగేషన్ కాలువ పనులను త్వరలోనే ప్రారంభించనున్నట్లు అధికారులు వెల్లడించారు.'
+      ]
+    };
+    const resolvedDrive = await resolveStoryMediaNode(driveStory, { allowAiImage: false });
+    assert.equal(resolvedDrive.sourceKind, 'gemini_editorial');
+    assert.equal(resolvedDrive.credit, 'Illustrative Visual: EnrootOne Desk');
+
+    const driveFormatted = await formatStoryForPublish(driveStory, resolvedDrive, REPO_ROOT, teluguCfgP1);
+    assert.ok(driveFormatted.socialCaption.includes('Illustrative Visual: EnrootOne Desk'), 'Gemini Drive cover must use EnrootOne illustrative credit');
+    assert.ok(!driveFormatted.socialCaption.includes('Photo: Eenadu'), 'Gemini Drive cover must never misattribute Photo credit to news publisher');
+  } finally {
+    globalThis.fetch = prevFetch;
+  }
+
+  // Fail-closed incident video guard prevents falling back to static card when videoUrl fails to download
+  assert.equal(shouldAbortMissingIncidentVideo('video', { videoUrl: 'https://res.cloudinary.com/demo/video/upload/clip.mp4' }, null, { skipRender: false }), true);
+  assert.equal(shouldAbortMissingIncidentVideo('video', { videoUrl: 'https://res.cloudinary.com/demo/video/upload/clip.mp4' }, { filePath: '/tmp/clip.mp4' }, { skipRender: false }), false);
+  assert.equal(shouldAbortMissingIncidentVideo('carousel', { videoUrl: 'https://res.cloudinary.com/demo/video/upload/clip.mp4' }, null, { skipRender: false }), false);
+  assert.equal(shouldAbortMissingIncidentVideo('video', { videoUrl: 'https://res.cloudinary.com/demo/video/upload/clip.mp4' }, null, { skipRender: true }), false);
+
+  // Code.gs Date cell normalization & nightly sync/archive GitHub workflow contract
+  const codeGsP1 = fs.readFileSync(path.join(REPO_ROOT, 'src/integrations/relay/Code.gs'), 'utf8');
+  assert.ok(codeGsP1.includes("Utilities.formatDate(rawCell, 'Asia/Kolkata', 'yyyy-MM-dd HH:mm')"), 'Code.gs readReadyRowsBottomUp must format Date cells in IST');
+
+  const insightsYml = fs.readFileSync(path.join(REPO_ROOT, '.github/workflows/insights.yml'), 'utf8');
+  assert.ok(insightsYml.includes('cron: "0 19 * * *"'), 'insights.yml must run scheduled nightly sync');
+  assert.ok(insightsYml.includes('--sync-sheet --archive-sheet'), 'insights.yml must trigger sheet metric sync & archive cleanup');
+  assert.ok(insightsYml.includes('--notify-telegram') && insightsYml.includes('resolve_locations'), 'insights.yml must wire Telegram nightly digest & optional location resolver');
+}
+
+// 37. Priority 2 #5 & #6: Telegram publish, token/error, and nightly summary alerts
+{
+  const prevTok = process.env.TELEGRAM_BOT_TOKEN;
+  const prevChat = process.env.TELEGRAM_CHAT_ID;
+  delete process.env.TELEGRAM_BOT_TOKEN;
+  delete process.env.TELEGRAM_CHAT_ID;
+  assert.equal(await notifyTelegramPublished({ headline: 'Test skipped' }), false, 'Missing Telegram env must fail silently with false');
+
+  process.env.TELEGRAM_BOT_TOKEN = 'bot_tok_test';
+  process.env.TELEGRAM_CHAT_ID = '123456';
+  const sentMessages = [];
+  const prevFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    if (String(url).includes('api.telegram.org/bot')) {
+      sentMessages.push(JSON.parse(init.body));
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    }
+    throw new Error(`Unexpected fetch URL ${url}`);
+  };
+  try {
+    const pubOk = await notifyTelegramPublished({
+      channel: { id: 'telugu', postingBrand: 'enrootone.telugu.news' },
+      mode: 'carousel',
+      headline: 'సిరిసిల్లలో కొత్త ఐటీ పార్కు పనులు ప్రారంభం',
+      platforms: 'IG+FB',
+      liveLinks: 'IG:id=123 | FB:id=456',
+      locationDisplay: 'Sircilla, Telangana',
+      abVariant: 'EXP_T1_A'
+    });
+    assert.equal(pubOk, true);
+    assert.ok(sentMessages[0].text.includes('CAROUSEL LIVE'));
+    assert.ok(sentMessages[0].text.includes('Sircilla, Telangana'));
+    assert.ok(sentMessages[0].text.includes('AB:EXP_T1_A'));
+
+    await notifyTelegramError({
+      channel: { id: 'india', postingBrand: 'enrootone.india.news' },
+      mode: 'video',
+      stage: 'Meta Token Pre-Check',
+      errorMessage: 'Error validating access token: Session has expired'
+    });
+    assert.ok(sentMessages[1].text.includes('TOKEN / AUTH ALERT'));
+
+    await notifyTelegramNightlySummary({
+      scanMode: 'quick_14d',
+      channels: {
+        telugu: {
+          formats: { ig_reel: { medianViews: 850 }, ig_carousel: { medianReach: 410 }, fb_reel: { medianViews: 520 }, yt_short: { medianViews: 600 } },
+          queue: { readyCandidates: [{ id: '1' }] },
+          meta: { facebook: { errors: [] }, instagram: { errors: [] } },
+          youtube: { status: 'unavailable', error: 'invalid_grant' }
+        }
+      }
+    });
+    assert.ok(sentMessages[2].text.includes('Nightly Sync') && sentMessages[2].text.includes('telugu YT: invalid_grant'));
+  } finally {
+    globalThis.fetch = prevFetch;
+    if (prevTok === undefined) delete process.env.TELEGRAM_BOT_TOKEN; else process.env.TELEGRAM_BOT_TOKEN = prevTok;
+    if (prevChat === undefined) delete process.env.TELEGRAM_CHAT_ID; else process.env.TELEGRAM_CHAT_ID = prevChat;
+  }
+
+  assert.equal(isAuthOrTokenError(new Error('YouTube OAuth refresh failed: invalid_grant')), true);
+  assert.equal(isAuthOrTokenError(new Error('HTTP 504 Gateway Timeout')), false);
 }
 
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, sheet, and reach tests passed.');

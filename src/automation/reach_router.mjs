@@ -56,9 +56,9 @@ export function scoreStoryReachPotential(story = {}, channelCfg = {}) {
     score += 6;
     notes.push('Clear regional city signal');
   }
-  if (story.ytTitle) {
+  if (story.seoTitle || story.ytTitle) {
     score += 4;
-    notes.push('SEO Shorts/Reel title supplied');
+    notes.push('SEO title supplied');
   }
   if (Array.isArray(story.customKeywords) && story.customKeywords.length >= 3) {
     score += 4;

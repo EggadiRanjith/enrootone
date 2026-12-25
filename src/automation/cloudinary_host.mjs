@@ -17,6 +17,16 @@ export function isCloudinaryConfigured() {
   );
 }
 
+export function buildCloudinaryStoryImageUrl(rawUrl = '') {
+  const clean = String(rawUrl || '').trim();
+  if (!clean) return '';
+  const match = clean.match(/^(https?:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(.+)$/i);
+  if (!match) return clean;
+  const [, prefix, rest] = match;
+  if (/w_1080,h_1920/i.test(rest)) return clean;
+  return `${prefix}c_fit,w_984,h_1230/c_pad,w_1080,h_1920,b_rgb:171917,f_png/${rest}`;
+}
+
 function isTransientUploadFailure(status, data) {
   if (status === 429 || status >= 500) return true;
   const msg = String(data?.error?.message || '').toLowerCase();

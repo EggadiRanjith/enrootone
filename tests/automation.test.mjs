@@ -7,13 +7,13 @@ import { buildCloudStockQuery, buildOpenAiImagePrompt, canonicalizeStoryUrl, dec
 import { classifyTonePolicy, formatStoryForPublish, loadEditorialContext } from '../src/automation/story_formatter.mjs';
 import { assessCoverInfo, notifyTelegramEmptyQueue, notifyTelegramError, notifyTelegramNightlySummary, notifyTelegramPublished, runQualityGate, shouldHoldForHumanApproval } from '../src/automation/quality_gate.mjs';
 import { checkMetaTokenHealth, getInstagramPermalink, postFacebookFirstComment, postInstagramFirstComment, publishFacebookReel, publishFacebookSinglePhoto, publishInstagramStory, resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
-import { evaluateEnglishFontProbe, evaluateTeluguFontProbe } from '../src/automation/render_carousel.mjs';
-import { destroyCloudinaryAssets, extractCloudinaryAssetFromUrl, uploadTempPngsToCloudinary, uploadTempVideoToCloudinary } from '../src/automation/cloudinary_host.mjs';
+import { createBatchRenderer, evaluateEnglishFontProbe, evaluateTeluguFontProbe } from '../src/automation/render_carousel.mjs';
+import { buildCloudinaryStoryImageUrl, destroyCloudinaryAssets, extractCloudinaryAssetFromUrl, uploadTempPngsToCloudinary, uploadTempVideoToCloudinary } from '../src/automation/cloudinary_host.mjs';
 import { buildYoutubeShortTitle, isYoutubeConfigured, postYoutubeFirstComment, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
 import { computeCenterFocusTransform, interpolateFocusX, resolveVideoMastheadVisibility } from '../src/video/layout_policy.mjs';
 import os from 'node:os';
 import fsPromises from 'node:fs/promises';
-import { appendStoryToWebArchive, buildSocialWebLinks, buildWebArticleRecord, buildWebArticleUrl, loadAllWebArticles, optimizeWebImageUrl, pruneExpiredWebShards, publishStoryToWebArchive, shouldPublishStoryToWeb } from '../src/automation/web_publisher.mjs';
+import { appendStoryToWebArchive, buildSocialWebLinks, buildWebArticleRecord, buildWebArticleUrl, DEFAULT_WEB_ORIGIN, loadAllWebArticles, optimizeWebImageUrl, pruneExpiredWebShards, publishStoryToWebArchive, resolveWebSiteBasePath, resolveWebSiteOrigin, shouldPublishStoryToWeb } from '../src/automation/web_publisher.mjs';
 import { buildPagesBundle } from '../scripts/build_pages.mjs';
 import { computeCenterFocusKeyframesFromRgb, computeSmartHookStartSec } from '../src/automation/render_video.mjs';
 import { loadLocalEnv, resolveChannelCredentials, resolveChannelSheetSource } from '../src/automation/env_loader.mjs';
@@ -2687,7 +2687,7 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
     const buildRes = await buildPagesBundle({
       repoRoot: tmpWebRoot,
       siteDir: tmpSite,
-      siteOrigin: 'https://enrootone.com',
+      siteOrigin: 'https://enrootone.podu.dev',
       adsenseClient: 'ca-pub-1234567890123456',
       ga4MeasurementId: 'G-ENROOT1234',
       gscVerification: 'verifyToken_1234567890'
@@ -2733,10 +2733,12 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
     assert.ok(notFoundHtml.includes('ERROR 404') && notFoundHtml.includes('Story or Page Not Found') && notFoundHtml.includes('noindex,follow'), '404.html error page must render cleanly');
     const parsedManifest = JSON.parse(manifestJson);
     assert.equal(parsedManifest.short_name, 'EnrootOne');
-    assert.ok(sitemapXml.includes('https://enrootone.com/jobs/'), 'Sitemap must include /jobs/ route');
+    assert.equal(parsedManifest.start_url, '/');
+    assert.equal(parsedManifest.scope, '/');
+    assert.ok(sitemapXml.includes('https://enrootone.podu.dev/jobs/'), 'Sitemap must include /jobs/ route');
     assert.ok(adminHtml.includes('noindex,nofollow'), '_site/admin.html must have noindex,nofollow meta');
-    assert.ok(robotsTxt.includes('Disallow: /admin.html') && robotsTxt.includes('Sitemap: https://enrootone.com/sitemap.xml'));
-    assert.ok(sitemapXml.includes('https://enrootone.com/in/vijayawada-bypass-highway-rescue-update/'));
+    assert.ok(robotsTxt.includes('Disallow: /admin.html') && robotsTxt.includes('Sitemap: https://enrootone.podu.dev/sitemap.xml'));
+    assert.ok(sitemapXml.includes('https://enrootone.podu.dev/in/vijayawada-bypass-highway-rescue-update/'));
     assert.ok(rssXml.includes('<rss version="2.0">'));
     assert.equal(adsTxt.trim(), 'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0');
 
@@ -2754,10 +2756,18 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
   }
 }
 
-// 43. Automatic Facebook First Comment & YouTube Description article links (IG kept link-free)
+// 43. Automatic Facebook First Comment & YouTube Description article links (IG kept link-free) + custom domain CNAME resolution
 {
   const testTelCfg = await loadChannelConfig(REPO_ROOT, 'telugu');
   const testIndCfg = await loadChannelConfig(REPO_ROOT, 'india');
+
+  assert.equal(DEFAULT_WEB_ORIGIN, 'https://enrootone.podu.dev');
+  assert.equal(resolveWebSiteBasePath('https://enrootone.podu.dev'), '/');
+  assert.equal(
+    await resolveWebSiteOrigin({ repoRoot: REPO_ROOT, env: { GITHUB_REPOSITORY: 'EggadiRanjith/enrootone' } }),
+    'https://enrootone.podu.dev',
+    'public/CNAME must resolve custom domain https://enrootone.podu.dev automatically'
+  );
 
   const curatedInStory = {
     id: 'art-in-99',
@@ -2776,18 +2786,18 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
     youtubeDescription: 'Full RBI policy briefing.\n\nSource: RBI',
     firstComment: 'Will your home loan EMI drop this quarter?',
     toneMode: 'ENGAGING_HUMAN',
-    siteOrigin: 'https://eggadiranjith.github.io/enrootone'
+    siteOrigin: 'https://enrootone.podu.dev'
   });
   assert.equal(socialLinksIn.isDirectArticle, true);
-  assert.equal(socialLinksIn.articleUrl, 'https://eggadiranjith.github.io/enrootone/in/rbi-repo-rate-cut-guide/');
+  assert.equal(socialLinksIn.articleUrl, 'https://enrootone.podu.dev/in/rbi-repo-rate-cut-guide/');
   assert.equal(socialLinksIn.igFirstComment, 'Will your home loan EMI drop this quarter?', 'Instagram comment must stay URL-free');
   assert.ok(
     socialLinksIn.fbFirstComment.includes('Will your home loan EMI drop this quarter?')
-    && socialLinksIn.fbFirstComment.includes('Read full report: https://eggadiranjith.github.io/enrootone/in/rbi-repo-rate-cut-guide/'),
+    && socialLinksIn.fbFirstComment.includes('Read full report: https://enrootone.podu.dev/in/rbi-repo-rate-cut-guide/'),
     'Facebook First Comment must include clickable direct article link'
   );
   assert.ok(
-    socialLinksIn.youtubeDescription.includes('Read full report: https://eggadiranjith.github.io/enrootone/in/rbi-repo-rate-cut-guide/'),
+    socialLinksIn.youtubeDescription.includes('Read full report: https://enrootone.podu.dev/in/rbi-repo-rate-cut-guide/'),
     'YouTube description must include direct article link'
   );
 
@@ -2798,20 +2808,84 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
     youtubeDescription: 'Official safety update.',
     firstComment: '',
     toneMode: 'STRICT_FACTUAL',
-    siteOrigin: 'https://eggadiranjith.github.io/enrootone'
+    siteOrigin: 'https://enrootone.podu.dev'
   });
   assert.equal(sensLinks.igFirstComment, '');
-  assert.equal(sensLinks.fbFirstComment, 'పూర్తి వివరాలు: https://eggadiranjith.github.io/enrootone/te/rbi-repo-rate-cut-guide/');
+  assert.equal(sensLinks.fbFirstComment, 'పూర్తి వివరాలు: https://enrootone.podu.dev/te/rbi-repo-rate-cut-guide/');
   assert.equal(/[🔥😱🎉👇🤯🚨]/.test(sensLinks.fbFirstComment), false, 'STRICT_FACTUAL FB link comment must contain zero hype emojis');
 
   // Thin video without full article falls back safely to edition hub URL (never 404 link)
   const thinVideoTarget = buildWebArticleUrl({
     story: { id: 'vid-short-1', sourceType: 'sheet_curator', title: 'Short clip', snippet: 'Short video update', videoUrl: 'https://res.cloudinary.com/demo/video/upload/v1/a.mp4' },
     channel: testIndCfg,
-    siteOrigin: 'https://eggadiranjith.github.io/enrootone'
+    siteOrigin: 'https://enrootone.podu.dev'
   });
   assert.equal(thinVideoTarget.isDirectArticle, false);
-  assert.equal(thinVideoTarget.url, 'https://eggadiranjith.github.io/enrootone/in/');
+  assert.equal(thinVideoTarget.url, 'https://enrootone.podu.dev/in/');
+}
+
+// 44. Instagram 9:16 Story cross-post frame & Cloudinary padding fallback (prevents 4:5 edge cropping)
+{
+  assert.equal(
+    buildCloudinaryStoryImageUrl('https://res.cloudinary.com/demo/image/upload/v1700/enrootone/india/s1/slide-01.png'),
+    'https://res.cloudinary.com/demo/image/upload/c_fit,w_984,h_1230/c_pad,w_1080,h_1920,b_rgb:171917,f_png/v1700/enrootone/india/s1/slide-01.png'
+  );
+  assert.equal(
+    buildCloudinaryStoryImageUrl('https://res.cloudinary.com/demo/image/upload/c_pad,w_1080,h_1920,b_rgb:171917/v1700/a.png'),
+    'https://res.cloudinary.com/demo/image/upload/c_pad,w_1080,h_1920,b_rgb:171917/v1700/a.png'
+  );
+  assert.equal(
+    buildCloudinaryStoryImageUrl('https://cdn.example.com/custom.png'),
+    'https://cdn.example.com/custom.png'
+  );
+  assert.equal(buildCloudinaryStoryImageUrl(''), '');
+
+  const autopostSrc = fs.readFileSync(path.join(REPO_ROOT, 'scripts/autopost.mjs'), 'utf8');
+  assert.ok(autopostSrc.includes('buildCloudinaryStoryImageUrl'), 'autopost.mjs must wire Cloudinary 9:16 padding fallback');
+  assert.ok(autopostSrc.includes('renderStoryFrame'), 'autopost.mjs must generate 9:16 Story PNG via renderStoryFrame');
+  assert.ok(autopostSrc.includes('storyCrosspostMediaUrl'), 'publishInstagramStory must receive 9:16 storyCrosspostMediaUrl');
+
+  const tmpStoryDir = await fsPromises.mkdtemp(path.join(os.tmpdir(), 'enrootone-story-9x16-'));
+  const storyRenderer = await createBatchRenderer(REPO_ROOT);
+  try {
+    const renderedSlides = await storyRenderer.renderOne({
+      presetId: 'alert-brief',
+      cardData: {
+        kicker: 'ALERT',
+        headline: 'FAILED UPI, ATM OR IMPS? RBI ORDERS ₹100 DAILY AUTO-COMPENSATION WITHOUT COMPLAINTS',
+        summary: 'Reserve Bank of India has issued new customer protection directions guaranteeing ₹100 per day automatic compensation when failed transactions are not reversed within stipulated timelines.',
+        source: 'ENROOTONE.INDIA.NEWS',
+        meta: 'NEW DELHI · BANKING DESK',
+        cta: 'SWIPE FOR FULL RULES →',
+        highlightWords: ['₹100'],
+        slides: [
+          {
+            type: 'point',
+            title: 'Key Rule',
+            body: 'Banks must credit failed ATM, UPI, or IMPS reversal funds automatically within T+1 to T+5 working days depending on payment rail.',
+            textOnly: true
+          }
+        ]
+      },
+      outDir: tmpStoryDir
+    });
+    assert.ok(renderedSlides.length >= 2);
+    const coverDims = getImageDimensions(renderedSlides[0].buffer);
+    assert.deepEqual(coverDims, { width: 1080, height: 1350 }, 'Feed carousel slide must keep exact 4:5 (1080x1350) layout');
+
+    const storyFrame = await storyRenderer.renderStoryFrame({
+      coverBuffer: renderedSlides[0].buffer,
+      outDir: tmpStoryDir,
+      footerLabel: 'FULL CAROUSEL BRIEFING ON OUR FEED'
+    });
+    assert.equal(storyFrame.fileName, 'story-9x16.png');
+    assert.ok(storyFrame.buffer.length > 20000);
+    const storyDims = getImageDimensions(storyFrame.buffer);
+    assert.deepEqual(storyDims, { width: 1080, height: 1920 }, 'IG Story frame must output exact 9:16 (1080x1920) dimensions');
+  } finally {
+    await storyRenderer.close();
+    await fsPromises.rm(tmpStoryDir, { recursive: true, force: true });
+  }
 }
 
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, sheet, and reach tests passed.');

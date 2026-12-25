@@ -7,7 +7,7 @@ import {
   normalizeGoogleDriveImageUrl
 } from './sheet_collector.mjs';
 
-export const DEFAULT_WEB_ORIGIN = 'https://eggadiranjith.github.io/enrootone';
+export const DEFAULT_WEB_ORIGIN = 'https://enrootone.podu.dev';
 export const DEFAULT_WEB_RETENTION_DAYS = 365;
 export const MIN_WEB_ARTICLE_CHARS = 420;
 export const WEB_REL_DIR = path.join('data', 'web');

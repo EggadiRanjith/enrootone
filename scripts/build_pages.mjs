@@ -84,7 +84,7 @@ function resolveArticleRelPath(article) {
 }
 
 function resolveCanonicalUrl(siteOrigin, relPath = '') {
-  const cleanBase = String(siteOrigin || 'https://eggadiranjith.github.io/enrootone').replace(/\/+$/, '');
+  const cleanBase = String(siteOrigin || 'https://enrootone.podu.dev').replace(/\/+$/, '');
   const cleanRel = String(relPath || '').replace(/^\/+/, '');
   return cleanRel ? `${cleanBase}/${cleanRel}` : `${cleanBase}/`;
 }

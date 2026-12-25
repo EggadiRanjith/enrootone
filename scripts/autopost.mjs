@@ -17,7 +17,7 @@ import { pickChannelMaxReelSeconds, rankStoriesForReach, shouldPublishToFacebook
 import { classifyTonePolicy, formatStoryForPublish } from '../src/automation/story_formatter.mjs';
 import { createBatchRenderer, removeDirSafe } from '../src/automation/render_carousel.mjs';
 import { CLIP_DURATION_FRAMES, createVideoRenderer } from '../src/automation/render_video.mjs';
-import { destroyCloudinaryAssets, destroySourceCloudinaryVideo, isCloudinaryConfigured, uploadTempPngsToCloudinary, uploadTempVideoToCloudinary } from '../src/automation/cloudinary_host.mjs';
+import { buildCloudinaryStoryImageUrl, destroyCloudinaryAssets, destroySourceCloudinaryVideo, isCloudinaryConfigured, uploadTempPngsToCloudinary, uploadTempVideoToCloudinary } from '../src/automation/cloudinary_host.mjs';
 import { getInstagramPermalink, postFacebookFirstComment, postInstagramFirstComment, publishFacebookCarousel, publishFacebookReel, publishFacebookSinglePhoto, publishFacebookVideo, publishInstagramCarousel, publishInstagramReel, publishInstagramStory, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 import { isYoutubeConfigured, postYoutubeFirstComment, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
 import { loadLocalEnv, resolveChannelCredentials, resolveChannelSheetSource } from '../src/automation/env_loader.mjs';
@@ -210,11 +210,30 @@ function channelBrandFallback(item) {
   return item?.story?.publisher || 'EnrootOne';
 }
 
+async function maybeRenderStoryCrosspostFile({ renderer, postMode, files, outDir, channel }) {
+  if (!renderer || typeof renderer.renderStoryFrame !== 'function') return null;
+  if (postMode === 'video' || !files?.[0]?.buffer || channel?.igStoryCrosspost === false) return null;
+  try {
+    const footerLabel = files.length > 1
+      ? 'FULL CAROUSEL BRIEFING ON OUR FEED'
+      : 'READ FULL BRIEFING ON OUR FEED';
+    return await renderer.renderStoryFrame({
+      coverBuffer: files[0].buffer,
+      outDir,
+      footerLabel
+    });
+  } catch (err) {
+    console.warn(`  9:16 Story frame render fallback active: ${err.message}`);
+    return null;
+  }
+}
+
 async function publishItemWithChecks({
   channelId,
   channel = null,
   item,
   files,
+  storyFile = null,
   mode = 'carousel',
   accessToken,
   igUserId,
@@ -228,13 +247,21 @@ async function publishItemWithChecks({
 
   try {
     let publicUrls = [];
+    let storyImageUrl = '';
     const needCloudMedia = Boolean(igUserId) || (Boolean(fbPageId) && isCloudinaryConfigured());
     if (needCloudMedia) {
+      const hasStoryPng = mode !== 'video' && Boolean(igUserId) && channel?.igStoryCrosspost !== false && Boolean(storyFile?.buffer);
+      const uploadFiles = hasStoryPng ? [...files, storyFile] : files;
       cloudUploads = mode === 'video'
         ? await uploadTempVideoToCloudinary(files[0], `enrootone/${channelId}/${item.story.id}`)
-        : await uploadTempPngsToCloudinary(files, `enrootone/${channelId}/${item.story.id}`);
-      publicUrls = cloudUploads.map(u => u.url);
-      console.log(`  Uploaded ${publicUrls.length} temporary ${mode === 'video' ? 'MP4 video' : 'PNGs'} to Cloudinary.`);
+        : await uploadTempPngsToCloudinary(uploadFiles, `enrootone/${channelId}/${item.story.id}`);
+      const slideUploads = hasStoryPng ? cloudUploads.slice(0, files.length) : cloudUploads;
+      const storyUpload = hasStoryPng ? cloudUploads[files.length] : null;
+      publicUrls = slideUploads.map(u => u.url);
+      if (mode !== 'video') {
+        storyImageUrl = storyUpload?.url || buildCloudinaryStoryImageUrl(publicUrls[0]);
+      }
+      console.log(`  Uploaded ${publicUrls.length} temporary ${mode === 'video' ? 'MP4 video' : 'PNGs'}${storyUpload ? ' (+ 9:16 Story PNG)' : ''} to Cloudinary.`);
     }
 
     const igCaption = item.platformCaptions?.instagram || item.socialCaption;
@@ -395,12 +422,13 @@ async function publishItemWithChecks({
           .catch(() => {})
       );
     }
-    if (publishedResults.instagramId && accessToken && publicUrls[0] && channel?.igStoryCrosspost !== false) {
+    const storyCrosspostMediaUrl = mode === 'video' ? publicUrls[0] : storyImageUrl;
+    if (publishedResults.instagramId && accessToken && storyCrosspostMediaUrl && channel?.igStoryCrosspost !== false) {
       postEffects.push(
         publishInstagramStory({
           igUserId,
           accessToken,
-          ...(mode === 'video' ? { videoUrl: publicUrls[0] } : { imageUrl: publicUrls[0] })
+          ...(mode === 'video' ? { videoUrl: storyCrosspostMediaUrl } : { imageUrl: storyCrosspostMediaUrl })
         }).then(sRes => {
           if (sRes?.id) {
             publishedResults.instagramStoryId = sRes.id;
@@ -716,11 +744,19 @@ async function run() {
         throw new Error(`Gatekeeper blocked approved story [${target.id}]: ${gate.reasons.join('; ')}`);
       }
       if (!flags.dryRun) {
+        const storyFile = await maybeRenderStoryCrosspostFile({
+          renderer,
+          postMode,
+          files,
+          outDir: storyDir,
+          channel
+        });
         const approveRes = await publishItemWithChecks({
           channelId: channel.id,
           channel,
           item: target,
           files,
+          storyFile,
           mode: postMode,
           accessToken,
           igUserId,
@@ -1010,6 +1046,13 @@ async function run() {
 
         if (flags.dryRun) {
           await fs.mkdir(storyDir, { recursive: true });
+          await maybeRenderStoryCrosspostFile({
+            renderer: batchRenderer,
+            postMode,
+            files,
+            outDir: storyDir,
+            channel
+          });
           await fs.writeFile(path.join(storyDir, 'caption.txt'), polished.socialCaption, 'utf8');
           await fs.writeFile(path.join(storyDir, 'card.json'), JSON.stringify({
             channel: channel.id,
@@ -1075,11 +1118,21 @@ async function run() {
         }
 
         validatePublishConfig({ accessToken, igUserId, fbPageId }, channel, postMode);
+        const storyFile = igUserId
+          ? await maybeRenderStoryCrosspostFile({
+            renderer: batchRenderer,
+            postMode,
+            files,
+            outDir: storyDir,
+            channel
+          })
+          : null;
         const pubRes = await publishItemWithChecks({
           channelId: channel.id,
           channel,
           item: { story, media, ...polished },
           files,
+          storyFile,
           mode: postMode,
           accessToken,
           igUserId,

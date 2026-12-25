@@ -428,18 +428,168 @@ export async function createBatchRenderer(repoRoot) {
     return files;
   }
 
+  async function renderStoryFrame({
+    coverBuffer,
+    outDir,
+    fileName = 'story-9x16.png',
+    footerLabel = 'READ FULL BRIEFING ON OUR FEED'
+  } = {}) {
+    if (!Buffer.isBuffer(coverBuffer) || !coverBuffer.length) {
+      throw new Error('renderStoryFrame requires a non-empty PNG coverBuffer');
+    }
+    await fs.mkdir(outDir, { recursive: true });
+    const coverDataUrl = `data:image/png;base64,${coverBuffer.toString('base64')}`;
+    const dataUrl = await page.evaluate(async ({ srcUrl, cueText }) => {
+      const loadImg = (url) => new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('Failed to decode cover PNG for 9:16 Story frame'));
+        img.src = url;
+      });
+      if (document.fonts?.load) {
+        await document.fonts.load('600 19px "Inter"', cueText || 'READ FULL BRIEFING ON OUR FEED').catch(() => {});
+      }
+      const img = await loadImg(srcUrl);
+      const W = 1080;
+      const H = 1920;
+      const storyCanvas = document.createElement('canvas');
+      storyCanvas.width = W;
+      storyCanvas.height = H;
+      const ctx = storyCanvas.getContext('2d');
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, '#141614');
+      bgGrad.addColorStop(0.5, '#1b1d1a');
+      bgGrad.addColorStop(1, '#121412');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      const radial = ctx.createRadialGradient(W / 2, 880, 120, W / 2, 880, 720);
+      radial.addColorStop(0, 'rgba(247, 245, 239, 0.06)');
+      radial.addColorStop(1, 'rgba(247, 245, 239, 0)');
+      ctx.fillStyle = radial;
+      ctx.fillRect(0, 0, W, H);
+
+      // Keep 4:5 card safely inside IG 9:16 vertical UI safe zones and 20:9 screen side margins
+      const maxCardW = 984;
+      const maxCardH = 1230;
+      const imgRatio = (img.naturalWidth || 1080) / Math.max(1, img.naturalHeight || 1350);
+      let cardW = maxCardW;
+      let cardH = Math.round(cardW / imgRatio);
+      if (cardH > maxCardH) {
+        cardH = maxCardH;
+        cardW = Math.round(cardH * imgRatio);
+      }
+      const cardX = Math.round((W - cardW) / 2);
+      const cardY = 276 + Math.round((maxCardH - cardH) / 2);
+      const radius = 14;
+
+      const traceRoundedRect = (x, y, w, h, r) => {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      };
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(0, 0, 0, 0.52)';
+      ctx.shadowBlur = 44;
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 18;
+      ctx.fillStyle = '#f7f5ef';
+      traceRoundedRect(cardX, cardY, cardW, cardH, radius);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.save();
+      traceRoundedRect(cardX, cardY, cardW, cardH, radius);
+      ctx.clip();
+      ctx.fillStyle = '#f7f5ef';
+      ctx.fillRect(cardX, cardY, cardW, cardH);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, cardX, cardY, cardW, cardH);
+      ctx.restore();
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(247, 245, 239, 0.22)';
+      ctx.lineWidth = 2;
+      traceRoundedRect(cardX, cardY, cardW, cardH, radius);
+      ctx.stroke();
+      ctx.restore();
+
+      if (cueText) {
+        const cleanCue = String(cueText).trim().toUpperCase();
+        ctx.save();
+        ctx.font = '600 19px "Inter", sans-serif';
+        ctx.textBaseline = 'middle';
+        const textWidth = ctx.measureText(cleanCue).width;
+        const dotGap = 14;
+        const dotRadius = 4.5;
+        const padX = 28;
+        const pillW = Math.min(860, Math.round(textWidth + padX * 2 + dotRadius * 2 + dotGap));
+        const pillH = 48;
+        const pillX = Math.round((W - pillW) / 2);
+        const pillY = Math.max(cardY + cardH + 46, 1554);
+
+        ctx.fillStyle = 'rgba(247, 245, 239, 0.07)';
+        traceRoundedRect(pillX, pillY, pillW, pillH, pillH / 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(247, 245, 239, 0.16)';
+        ctx.lineWidth = 1.5;
+        traceRoundedRect(pillX, pillY, pillW, pillH, pillH / 2);
+        ctx.stroke();
+
+        const dotCx = pillX + padX + dotRadius;
+        const midY = pillY + pillH / 2;
+        ctx.fillStyle = '#d9483b';
+        ctx.beginPath();
+        ctx.arc(dotCx, midY, dotRadius, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#e7e4da';
+        ctx.fillText(cleanCue, dotCx + dotRadius + dotGap, midY + 1);
+        ctx.restore();
+      }
+
+      return storyCanvas.toDataURL('image/png');
+    }, { srcUrl: coverDataUrl, cueText: footerLabel });
+
+    const b64 = dataUrl.replace(/^data:image\/png;base64,/, '');
+    const buffer = Buffer.from(b64, 'base64');
+    const filePath = path.join(outDir, fileName);
+    await fs.writeFile(filePath, buffer);
+    return { fileName, filePath, buffer };
+  }
+
   async function close() {
     await browser.close().catch(() => {});
     await new Promise(resolve => server.close(resolve));
   }
 
-  return { renderOne, inspectImageSuitability, close };
+  return { renderOne, renderStoryFrame, inspectImageSuitability, close };
 }
 
 export async function renderCarouselToPngs({ repoRoot, presetId, cardData, outDir }) {
   const renderer = await createBatchRenderer(repoRoot);
   try {
     return await renderer.renderOne({ presetId, cardData, outDir });
+  } finally {
+    await renderer.close();
+  }
+}
+
+export async function renderStoryFrameToPng({ repoRoot, coverBuffer, outDir, fileName = 'story-9x16.png', footerLabel = 'READ FULL BRIEFING ON OUR FEED' }) {
+  const renderer = await createBatchRenderer(repoRoot);
+  try {
+    return await renderer.renderStoryFrame({ coverBuffer, outDir, fileName, footerLabel });
   } finally {
     await renderer.close();
   }

@@ -1,10 +1,6 @@
 {
   "lastSheetRow": 248,
   "seen": {
-    "s_30e51b6f": 1797886005350,
-    "s_af4c8c97": 1797893214598,
-    "s_28c5517f": 1797894976228,
-    "s_770a252e": 1797900408207,
     "s_ed23cd53": 1797907589433,
     "s_86373709": 1797907591431,
     "s_2075e26b": 1797907593313,
@@ -76,9 +72,44 @@
     "s_eca30035": 1798123605722,
     "s_9a2bd7a9": 1798130812992,
     "s_be031f2e": 1798138026020,
-    "s_1062838f": 1798145204175
+    "s_1062838f": 1798145204175,
+    "s_42414b94": 1798163187967
   },
   "published": [
+    {
+      "id": "s_42414b94",
+      "channelId": "telugu",
+      "regionHint": "telangana",
+      "geo": "Palnadu, Telangana",
+      "beat": "Health & Civic",
+      "audience": "Local Residents & Commuters",
+      "title": "పల్నాడులో నిపా వైరస్ నిర్ధారణ కాలేదు: వదంతులు నమ్మొద్దన్న కలెక్టర్, వైద్య శాఖ",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/authorities-alert-on-the-spread-of-rumors-that-nipah-virus-was-the-cause-of-death-of-a-young-man/1799/126234943",
+      "presetId": "post-001",
+      "category": "ALERT",
+      "kicker": "ALERT",
+      "sheetLocation": "Palnadu",
+      "viralityAngle": "STRICT_FACTUAL",
+      "priority": "2-HIGH",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": "",
+      "mode": "carousel",
+      "slides": 3,
+      "durationSeconds": null,
+      "hookTrimSec": 0,
+      "headlineLength": 77,
+      "istHour": 7,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Eenadu",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1oMU4T3KlW8U5B6E72_noIawn-x0N4gyg (1152x864)"
+      ],
+      "facebookId": "1340993485760400_122128480905489140",
+      "instagramId": "17918175963595555",
+      "at": 1798163187967
+    },
     {
       "id": "s_1062838f",
       "channelId": "ts-ap",
@@ -886,92 +917,6 @@
       "instagramCommentId": "17962121145289384",
       "facebookCommentId": "122127907863489140_1199189716392190",
       "at": 1797914794308
-    },
-    {
-      "id": "s_770a252e",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్ భూగర్భ విద్యుత్ కేబుళ్లకు రూ.5,756 కోట్లు! ఏకంగా రూ.1,705 కోట్ల పెంపు",
-      "link": "https://www.eenadu.net/telugu-news/telangana/general/1899/126233075",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Eenadu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1iCXL8Qjuxqranqtj9HvTgqiL_qqloKp7 (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127875979489140",
-      "instagramId": "18039642992672437",
-      "instagramCommentId": "18014475710782211",
-      "facebookCommentId": "122127875979489140_4184646261843491",
-      "at": 1797900408207
-    },
-    {
-      "id": "s_28c5517f",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "ఏపీ పోలీస్ అభ్యర్థులకు అలర్ట్! ఎస్సై, కానిస్టేబుల్ రాత పరీక్షల తేదీలు మార్పు",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126232868",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Eenadu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1pTTiQOp0GgIcZnFvGIn_HGXXGQEm4_YV (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127866391489140",
-      "instagramId": "18204972256387947",
-      "instagramCommentId": "18653618641040871",
-      "facebookCommentId": "122127866391489140_2043635516333458",
-      "at": 1797894976228
-    },
-    {
-      "id": "s_af4c8c97",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్ వాసులకు అలర్ట్! డిసెంబర్ 23న 30+ ప్రాంతాల్లో 10 గంటలు తాగునీటి సరఫరా బంద్",
-      "link": "https://tv9telugu.com/telangana/hyderabad/hyderabad-water-supply-disruption-on-december-23-full-list-of-affected-areas-1985221.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1iGPJJ6Olz_XrWHajqJQ9OyKzDusFiYFb (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127862821489140",
-      "instagramId": "18084005516736967",
-      "instagramCommentId": "17880694683586863",
-      "facebookCommentId": "122127862821489140_2401989850615907",
-      "at": 1797893214598
-    },
-    {
-      "id": "s_30e51b6f",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "2029 నాటికి డ్రగ్స్ రహిత తెలంగాణ! 4 ప్రత్యేక కోర్టులు, 2017 కేసుపై మళ్లీ విచారణ",
-      "link": "https://telugu.abplive.com/telangana/hyderabad-cm-revanth-reddy-orders-reinvestigation-into-2017-hyderabad-drugs-case-by-eagle-force-266214",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: ABP Desam",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1cjGqOQ9PyyEZAns6mW75RavJ_bFj34eC (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122127844821489140",
-      "instagramId": "17917965960571250",
-      "at": 1797886005350
     }
   ],
   "failed": [],

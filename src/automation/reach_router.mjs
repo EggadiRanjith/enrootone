@@ -1,6 +1,7 @@
 import { isPostSubmodeEnabled, rankStoriesByImportance } from './sheet_collector.mjs';
 
 const CURIOSITY_RE = /[?!]|\b(?:know|check|why|how|alert|banned|cancelled|free|bonus|record|shocking|caught|watch|new rules|deadline)\b|(?:షాకింగ్|గుడ్ న్యూస్|అలర్ట్|రద్దు|ఉచిత|రికార్డు|చూశారా|తెలుసా)/i;
+const UTILITY_SHARE_RE = /\b(?:deadline|last date|how to apply|eligibility|apply online|free|fee|subsidy|payout|schedule|holidays|cut-?off)\b|(?:గడువు|చివరి తేదీ|అర్హత|దరఖాస్తు|ఉచిత|సబ్సిడీ|షెడ్యూల్|సెలవు)/i;
 const STAT_TRIGGER_RE = /(?:₹|Rs\.?|రూ\.?)\s*[\d,.]+|\d+\s*(?:%|కోట్ల?|లక్షల?|Crore|Lakh|Billion|Million)/i;
 const LOCATION_TRIGGER_RE = /\b(?:hyderabad|telangana|amaravati|vijayawada|tirupati|tirumala|delhi|mumbai|kolkata|bengaluru|chennai|gujarat|kerala)\b|హైదరాబాద్|తిరుమల|అమరావతి|విజయవాడ|వరంగల్/i;
 
@@ -8,13 +9,14 @@ const LOCATION_TRIGGER_RE = /\b(?:hyderabad|telangana|amaravati|vijayawada|tirup
  * Scores a candidate story [0..100] for cross-platform reach potential and recommends
  * its highest-leverage format without diluting Page engagement averages.
  */
-export function scoreStoryReachPotential(story = {}, channelCfg = {}) {
+export function scoreStoryReachPotential(story = {}, channelCfg = {}, nowMs = Date.now()) {
   const title = String(story.title || '').trim();
   const hasVideo = Boolean(story.videoUrl);
   const hasImg = Boolean(story.imageUrl);
   const textLen = (story.rssParagraphs || []).join(' ').trim().length || String(story.snippet || '').trim().length;
   const hasStats = STAT_TRIGGER_RE.test(title);
   const hasCuriosity = CURIOSITY_RE.test(title);
+  const hasUtility = UTILITY_SHARE_RE.test(`${title} ${story.snippet || ''}`);
   const hasLocation = Boolean(story.sheetLocation) || LOCATION_TRIGGER_RE.test(`${title} ${story.snippet || ''}`);
   const pRank = Number(story.priorityRank) || 3;
 
@@ -30,14 +32,31 @@ export function scoreStoryReachPotential(story = {}, channelCfg = {}) {
     score -= 10;
     notes.push('Priority 4-FILLER dampened');
   }
+
+  if (story.hasExplicitTimestamp && story.publishedAt) {
+    const ageH = (nowMs - Date.parse(story.publishedAt)) / 3600000;
+    if (Number.isFinite(ageH)) {
+      if (ageH <= 3) {
+        score += 14;
+        notes.push('Fresh breaking window (<3h)');
+      } else if (ageH <= 6) {
+        score += 8;
+        notes.push('Recent wave story (<6h)');
+      } else if (ageH > 30 && pRank >= 3) {
+        score -= 6;
+        notes.push('Aging non-urgent item (>30h)');
+      }
+    }
+  }
+
   if (hasVideo) {
     score += 18;
     notes.push('Has incident video (Reels/Shorts candidate)');
   } else if (hasImg) {
-    score += 8;
-    notes.push('Has custom/news photo');
+    score += 15;
+    notes.push('Has verified cover photo');
   } else {
-    score -= 12;
+    score -= 16;
     notes.push('No verified visual asset yet');
   }
 
@@ -48,6 +67,10 @@ export function scoreStoryReachPotential(story = {}, channelCfg = {}) {
     notes.push('Headline is flat — consider curiosity/impact framing');
   }
 
+  if (hasUtility) {
+    score += 10;
+    notes.push('High-save citizen utility / deadline trigger');
+  }
   if (hasStats) {
     score += 8;
     notes.push('Concrete numbers help Highlight & Saves');

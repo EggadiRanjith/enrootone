@@ -162,6 +162,7 @@
       brandSuffix: clampText(merged.brandSuffix || '', 24),
       imageUrl: String(merged.imageUrl || '').trim(),
       imageCredit: clampText(merged.imageCredit || '', LIMITS.imageCredit),
+      trimCornerWatermark: Boolean(merged.trimCornerWatermark),
       kicker: clampText(merged.kicker || DEFAULT_DATA.kicker, LIMITS.kicker),
       headline: headlineClean,
       summary: summaryClean,
@@ -345,7 +346,7 @@
     ctx.restore();
   }
 
-  function drawImageSlot(ctx, img, x, y, w, h, tpl, radius = 0) {
+  function drawImageSlot(ctx, img, x, y, w, h, tpl, radius = 0, opts = {}) {
     ctx.save();
     ctx.beginPath();
     if (typeof ctx.roundRect === 'function' && radius > 0) {
@@ -358,15 +359,19 @@
     if (img) {
       ctx.imageSmoothingEnabled = true;
       ctx.imageSmoothingQuality = 'high';
-      const imgRatio = img.width / img.height;
+      // Trim outer right/bottom 8% on Gemini-generated covers to remove any bottom-right sparkle watermark
+      const trimAiCorner = Boolean(opts?.trimCornerWatermark) && img.width >= 400 && img.height >= 300;
+      const effW = trimAiCorner ? Math.round(img.width * 0.92) : img.width;
+      const effH = trimAiCorner ? Math.round(img.height * 0.92) : img.height;
+      const imgRatio = effW / effH;
       const boxRatio = w / h;
       // Always render crisp full-bleed image without blur bars; bias vertical crop upward (0.24) to preserve faces/subjects
-      const scale = Math.max(w / img.width, h / img.height);
+      const scale = Math.max(w / effW, h / effH);
       const sw = w / scale;
       const sh = h / scale;
-      const sx = (img.width - sw) / 2;
-      const sy = imgRatio < boxRatio ? (img.height - sh) * 0.24 : (img.height - sh) / 2;
-      ctx.drawImage(img, sx, Math.max(0, sy), sw, sh, x, y, w, h);
+      const sx = (effW - sw) / 2;
+      const sy = imgRatio < boxRatio ? (effH - sh) * 0.24 : (effH - sh) / 2;
+      ctx.drawImage(img, Math.max(0, sx), Math.max(0, sy), sw, sh, x, y, w, h);
     } else {
       drawColoredPhotoSlot(ctx, x, y, w, h, tpl);
     }
@@ -1174,7 +1179,7 @@
       ...tpl,
       photoPalette: [palette.bg, palette.surface, palette.accent],
       style: { ...tpl?.style, accent: palette.accent }
-    }, 0);
+    }, 0, { trimCornerWatermark: Boolean(data.trimCornerWatermark) });
 
     // 5. Bold commanding headline + crisp 1-2 line lead deck below photograph
     const hl = slot.headlineLayout;
@@ -1235,7 +1240,7 @@
 
     if (hasSlideImage) {
       const stripH = 380;
-      drawImageSlot(ctx, slideImg, 0, 0, W, stripH, tpl, 0);
+      drawImageSlot(ctx, slideImg, 0, 0, W, stripH, tpl, 0, { trimCornerWatermark: Boolean(data.trimCornerWatermark) });
       drawGradient(ctx, 0, 0, W, 120, [
         [0, 'rgba(10,17,31,0.46)'],
         [1, 'rgba(10,17,31,0)']

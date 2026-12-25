@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 import { loadLocalEnv, resolveChannelCredentials, resolveChannelSheetSource } from '../src/automation/env_loader.mjs';
 import { scoreStoryReachPotential } from '../src/automation/reach_router.mjs';
 import { collectUnseenStories, loadChannelConfig, loadState, normalizeChannelId } from '../src/automation/sheet_collector.mjs';
-import { resolvePageAccessToken } from '../src/automation/meta_publisher.mjs';
+import { checkMetaTokenHealth, resolvePageAccessToken } from '../src/automation/meta_publisher.mjs';
 import { notifyTelegramNightlySummary } from '../src/automation/quality_gate.mjs';
 import { isYoutubeConfigured, refreshYoutubeAccessToken, resolveYoutubeCredentials } from '../src/automation/youtube_publisher.mjs';
 
@@ -701,10 +701,13 @@ function sumValues(metricObj) {
 
 async function fetchMetaChannelSnapshot({ cfg, fbPageId, igUserId, accessToken, history, days, cutoffMs, activeExperimentIds, forceFull }) {
   const result = {
+    tokenHealth: null,
     facebook: { configured: Boolean(fbPageId && accessToken), pageInfo: null, pageMetrics: {}, errors: [] },
     instagram: { configured: Boolean(igUserId && accessToken), profile: null, accountMetrics: {}, errors: [] }
   };
   if (!accessToken) return result;
+
+  result.tokenHealth = await checkMetaTokenHealth({ accessToken }).catch(() => null);
 
   const since = Math.floor((Date.now() - days * 86400000) / 1000);
   const until = Math.floor(Date.now() / 1000);
@@ -1086,24 +1089,45 @@ async function main() {
           configured: true,
           imageSourceOk: imgQ.sourceOk,
           videoSourceOk: vidQ.sourceOk,
+          carouselReadyCount: (imgQ.stories || []).length,
+          videoReadyCount: (vidQ.stories || []).length,
           readyCandidates: [...mergedMap.values()].sort((a, b) => b.score - a.score).slice(0, 15)
         };
       })()
     ]);
 
-    history.accounts[chId] = {
+    const accountStats = {
       updatedAt: snapshot.generatedAt,
       facebookFollowers: metaRes.facebook.pageInfo?.followers_count ?? null,
       instagramFollowers: metaRes.instagram.profile?.followers_count ?? null,
       youtubeSubscribers: ytRes.subscribers ?? null
     };
+    history.accounts[chId] = accountStats;
+
+    const topPostCandidate = Object.values(history?.posts || {})
+      .filter(p => p && p.channelId === chId && (p.publishedAtMs || 0) >= cutoffMs)
+      .map(p => ({ p, m: formatSheetMetricRow(p, nowMs) }))
+      .filter(x => Number.isFinite(Number(x.m.totalViews)) && Number(x.m.totalViews) > 0)
+      .sort((a, b) => Number(b.m.totalViews) - Number(a.m.totalViews))[0];
 
     snapshot.channels[chId] = {
       postingBrand: cfg.postingBrand,
       locationPageIdsCount: Object.keys(cfg.locationPageIds || {}).length,
+      accounts: accountStats,
       meta: metaRes,
       youtube: ytRes,
       formats: computeFormatSummary(history, chId, cutoffMs),
+      topPost: topPostCandidate ? {
+        title: String(topPostCandidate.p.title || '').trim(),
+        views: Number(topPostCandidate.m.totalViews),
+        formatType: topPostCandidate.p.formatType || '',
+        perfSummary: topPostCandidate.m.perfSummary || '',
+        permalink: topPostCandidate.p.metrics?.ig_reel?.permalink
+          || topPostCandidate.p.metrics?.ig_carousel?.permalink
+          || topPostCandidate.p.metrics?.fb_reel?.permalink
+          || topPostCandidate.p.metrics?.yt_short?.permalink
+          || ''
+      } : null,
       queue: queueRes
     };
   }

@@ -18,12 +18,13 @@ import { classifyTonePolicy, formatStoryForPublish } from '../src/automation/sto
 import { createBatchRenderer, removeDirSafe } from '../src/automation/render_carousel.mjs';
 import { CLIP_DURATION_FRAMES, createVideoRenderer } from '../src/automation/render_video.mjs';
 import { destroyCloudinaryAssets, destroySourceCloudinaryVideo, isCloudinaryConfigured, uploadTempPngsToCloudinary, uploadTempVideoToCloudinary } from '../src/automation/cloudinary_host.mjs';
-import { postFacebookFirstComment, postInstagramFirstComment, publishFacebookCarousel, publishFacebookReel, publishFacebookSinglePhoto, publishFacebookVideo, publishInstagramCarousel, publishInstagramReel, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
-import { isYoutubeConfigured, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
+import { getInstagramPermalink, postFacebookFirstComment, postInstagramFirstComment, publishFacebookCarousel, publishFacebookReel, publishFacebookSinglePhoto, publishFacebookVideo, publishInstagramCarousel, publishInstagramReel, publishInstagramStory, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
+import { isYoutubeConfigured, postYoutubeFirstComment, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
 import { loadLocalEnv, resolveChannelCredentials, resolveChannelSheetSource } from '../src/automation/env_loader.mjs';
 import {
   loadPendingQueue,
   notifyTelegramApproval,
+  notifyTelegramEmptyQueue,
   notifyTelegramError,
   notifyTelegramPublished,
   assessCoverInfo,
@@ -128,7 +129,11 @@ function formatIstStamp(ms = Date.now()) {
 
 export function formatLiveLinks(publishedResults = {}) {
   const parts = [];
-  if (publishedResults.instagramId) parts.push(`IG:id=${publishedResults.instagramId}`);
+  if (publishedResults.instagramPermalink) {
+    parts.push(`IG:${String(publishedResults.instagramPermalink).trim()}`);
+  } else if (publishedResults.instagramId) {
+    parts.push(`IG:id=${publishedResults.instagramId}`);
+  }
   if (publishedResults.facebookPermalink) {
     const fb = String(publishedResults.facebookPermalink).trim();
     parts.push(`FB:${fb.startsWith('http') ? fb : `https://www.facebook.com${fb}`}`);
@@ -137,6 +142,19 @@ export function formatLiveLinks(publishedResults = {}) {
   }
   if (publishedResults.youtubeUrl) parts.push(`YT:${publishedResults.youtubeUrl}`);
   return parts.join(' | ').slice(0, 480);
+}
+
+function resolvePlatformDirectUrls(pubRes = {}) {
+  const igUrl = pubRes?.instagramPermalink ? String(pubRes.instagramPermalink).trim() : '';
+  let fbUrl = '';
+  if (pubRes?.facebookPermalink) {
+    const fb = String(pubRes.facebookPermalink).trim();
+    fbUrl = fb.startsWith('http') ? fb : `https://www.facebook.com${fb}`;
+  } else if (pubRes?.facebookPostId || pubRes?.facebookId) {
+    fbUrl = `https://www.facebook.com/${encodeURIComponent(String(pubRes.facebookPostId || pubRes.facebookId))}`;
+  }
+  const ytUrl = pubRes?.youtubeUrl ? String(pubRes.youtubeUrl).trim() : '';
+  return { igUrl, fbUrl, ytUrl };
 }
 
 async function notifySheetStatus(story, status, statusField = 'status', webhookOverride = '', meta = {}) {
@@ -359,11 +377,35 @@ async function publishItemWithChecks({
 
     await Promise.all(publishTasks);
 
+    const postEffects = [];
+    if (publishedResults.instagramId && accessToken) {
+      postEffects.push(
+        getInstagramPermalink({ mediaId: publishedResults.instagramId, accessToken })
+          .then(url => { if (url) publishedResults.instagramPermalink = url; })
+          .catch(() => {})
+      );
+    }
+    if (publishedResults.instagramId && accessToken && publicUrls[0] && channel?.igStoryCrosspost !== false) {
+      postEffects.push(
+        publishInstagramStory({
+          igUserId,
+          accessToken,
+          ...(mode === 'video' ? { videoUrl: publicUrls[0] } : { imageUrl: publicUrls[0] })
+        }).then(sRes => {
+          if (sRes?.id) {
+            publishedResults.instagramStoryId = sRes.id;
+            console.log(`  Cross-posted Instagram Story ID: ${sRes.id}`);
+          }
+        }).catch(err => {
+          console.warn(`  IG Story cross-post skipped cleanly: ${err.message}`);
+        })
+      );
+    }
+
     const firstCommentText = String(item.firstComment || '').trim();
     if (firstCommentText) {
-      const commentTasks = [];
       if (publishedResults.instagramId && accessToken) {
-        commentTasks.push(
+        postEffects.push(
           postInstagramFirstComment({
             mediaId: publishedResults.instagramId,
             accessToken,
@@ -379,7 +421,7 @@ async function publishItemWithChecks({
         );
       }
       if (publishedResults.facebookId && fbPageId && accessToken) {
-        commentTasks.push(
+        postEffects.push(
           postFacebookFirstComment({
             postId: publishedResults.facebookId,
             videoId: publishedResults.facebookVideoId || '',
@@ -396,8 +438,24 @@ async function publishItemWithChecks({
           })
         );
       }
-      if (commentTasks.length) await Promise.all(commentTasks);
+      if (publishedResults.youtubeId) {
+        postEffects.push(
+          postYoutubeFirstComment({
+            videoId: publishedResults.youtubeId,
+            message: firstCommentText,
+            channel
+          }).then(res => {
+            if (res?.id) {
+              publishedResults.youtubeCommentId = res.id;
+              console.log(`  Posted YT first comment ID: ${res.id}`);
+            }
+          }).catch(err => {
+            console.warn(`  YT first comment skipped cleanly: ${err.message}`);
+          })
+        );
+      }
     }
+    if (postEffects.length) await Promise.all(postEffects);
 
     const anySucceeded = Boolean(publishedResults.instagramId || publishedResults.facebookId || publishedResults.youtubeId);
     if (anySucceeded) {
@@ -638,7 +696,10 @@ async function run() {
         files,
         skipRender: flags.skipRender,
         constraints: c,
-        mode: postMode
+        mode: postMode,
+        toneMode: target.toneMode || '',
+        firstComment: target.firstComment || '',
+        platformCaptions: target.platformCaptions || null
       });
       if (!gate.passed) {
         throw new Error(`Gatekeeper blocked approved story [${target.id}]: ${gate.reasons.join('; ')}`);
@@ -670,8 +731,12 @@ async function run() {
           headline: target.cardData?.headline,
           platforms: approvedPlatforms,
           liveLinks: formatLiveLinks(approveRes || {}),
+          ...resolvePlatformDirectUrls(approveRes || {}),
+          storyPublished: Boolean(approveRes?.instagramStoryId),
+          commentsPosted: [approveRes?.instagramCommentId, approveRes?.facebookCommentId, approveRes?.youtubeCommentId].filter(Boolean).length,
           locationDisplay: target.locationSignals?.locationDisplay || '',
-          abVariant: target.story?.abVariant || ''
+          abVariant: target.story?.abVariant || '',
+          photoBuffer: postMode !== 'video' ? files?.[0]?.buffer : null
         });
       } else {
         console.log(`[DRY-RUN][${channel.id}] Approved story [${target.id}] passed gatekeeper (${files.length} asset(s)).`);
@@ -720,6 +785,9 @@ async function run() {
     if (!flags.dryRun) {
       await saveState(statePath, state);
       await savePendingQueue(pendingPath, pendingQueue);
+      if (process.env.GITHUB_ACTIONS === 'true' && postMode === 'carousel' && sourceOk) {
+        await notifyTelegramEmptyQueue({ channel, mode: postMode });
+      }
     }
     return;
   }
@@ -886,7 +954,10 @@ async function run() {
           files,
           skipRender: flags.skipRender,
           constraints: c,
-          mode: postMode
+          mode: postMode,
+          toneMode: polished.toneMode,
+          firstComment: polished.firstComment,
+          platformCaptions: polished.platformCaptions
         });
         if (!gate.passed) {
           const isSparseOnly = gate.reasons.every(r => r.includes('content insufficient') || r.startsWith('Cover '));
@@ -962,7 +1033,8 @@ async function run() {
             preset: polished.preset,
             cardData: polished.cardData,
             socialCaption: polished.socialCaption,
-            holdReason: `[${channel.postingBrand || channel.id}] ${holdCheck.reason}`
+            holdReason: `[${channel.postingBrand || channel.id}] ${holdCheck.reason}`,
+            channel
           });
           succeededCount += 1;
           continue;
@@ -1017,8 +1089,13 @@ async function run() {
           headline: polished.cardData?.headline,
           platforms: publishedPlatforms,
           liveLinks: formatLiveLinks(pubRes || {}),
+          ...resolvePlatformDirectUrls(pubRes || {}),
+          storyPublished: Boolean(pubRes?.instagramStoryId),
+          commentsPosted: [pubRes?.instagramCommentId, pubRes?.facebookCommentId, pubRes?.youtubeCommentId].filter(Boolean).length,
           locationDisplay: polished.locationSignals?.locationDisplay || '',
-          abVariant: story.abVariant || ''
+          abVariant: story.abVariant || '',
+          photoBuffer: postMode !== 'video' ? files?.[0]?.buffer : null,
+          disableNotification: postMode === 'video' && succeededCount >= 1
         });
         succeededCount += 1;
 
@@ -1059,11 +1136,14 @@ async function run() {
         }
         if (!flags.dryRun && !err.partialSuccess) {
           const failCountForStory = state.failed.filter(f => f?.id === rawStory.id).length;
-          if (failCountForStory >= maxRetries || isAuthOrTokenError(err)) {
+          const isRenderGate = /tofu|font|glyph|blank|cors/i.test(err.message);
+          if (failCountForStory >= maxRetries || isAuthOrTokenError(err) || isRenderGate) {
             await notifyTelegramError({
               channel,
               mode: postMode,
-              stage: isAuthOrTokenError(err) ? 'Auth / Token Error' : `Permanent Failure (${failCountForStory}x)`,
+              stage: isAuthOrTokenError(err)
+                ? 'Auth / Token Error'
+                : (isRenderGate ? 'Render / Tofu Gatekeeper' : `Permanent Failure (${failCountForStory}x)`),
               story: rawStory,
               errorMessage: err.message
             });

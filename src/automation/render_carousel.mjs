@@ -31,37 +31,35 @@ function startStaticServer(repoRoot) {
 <html>
 <head>
   <meta charset="utf-8">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Inter:wght@400;500;600;700;800&family=Newsreader:wght@600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Oswald:wght@700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/public/fonts/english/fonts.css">
   <style>
     @font-face {
       font-family: 'Perandory';
       src: url('/public/fonts/Perandory-Condensed.ttf') format('truetype');
       font-weight: 400 900;
       font-style: normal;
-      font-display: swap;
+      font-display: block;
     }
     @font-face {
       font-family: 'Playfair Display';
       src: url('/public/fonts/PlayfairDisplay-VariableFont_wght.ttf') format('truetype');
       font-weight: 400 900;
       font-style: normal;
-      font-display: swap;
+      font-display: block;
     }
     @font-face {
       font-family: 'Noto Sans Telugu';
       src: url('/public/fonts/NotoSansTelugu-VariableFont_wdth,wght.ttf') format('truetype');
       font-weight: 100 900;
       font-style: normal;
-      font-display: swap;
+      font-display: block;
     }
     @font-face {
       font-family: 'Anek Telugu';
       src: url('/public/fonts/AnekTelugu-VariableFont_wdth,wght.ttf') format('truetype');
       font-weight: 100 800;
       font-style: normal;
-      font-display: swap;
+      font-display: block;
     }
   </style>
 </head>
@@ -121,31 +119,75 @@ async function launchBrowser() {
   }
 }
 
+export function evaluateEnglishFontProbe(probe = {}) {
+  if (!probe || typeof probe !== 'object') {
+    throw new Error('Gatekeeper BLOCKED: English font probe returned empty result.');
+  }
+  const required = [
+    ['perandory', 'Perandory'],
+    ['playfair', 'Playfair Display'],
+    ['inter800', 'Inter 800'],
+    ['inter500', 'Inter 500'],
+    ['newsreader', 'Newsreader'],
+    ['bodoni', 'Bodoni Moda']
+  ];
+  for (const [key, label] of required) {
+    if (probe[key] === false) {
+      throw new Error(`Gatekeeper BLOCKED: Local webfont "${label}" failed to load.`);
+    }
+  }
+  return true;
+}
+
+export function evaluateTeluguFontProbe(probe = {}) {
+  const weights = ['800', '500', '400'];
+  if (!probe || typeof probe !== 'object') {
+    throw new Error('Gatekeeper BLOCKED: Telugu font probe returned empty result.');
+  }
+  for (const w of weights) {
+    if (probe.fontChecks?.[w] === false) {
+      throw new Error(`Gatekeeper BLOCKED: "Noto Sans Telugu" weight ${w} failed unicode-range check for Telugu glyphs.`);
+    }
+  }
+  const { ta, ka, ma, notdef } = probe.signatures || {};
+  if (!ta || !ka || !ma || ta.inkPixels < 20 || ka.inkPixels < 20 || ma.inkPixels < 20) {
+    throw new Error('Gatekeeper BLOCKED: Telugu font rendered blank glyphs (0 ink pixels).');
+  }
+  if (
+    (notdef && (ta.hash === notdef.hash || ka.hash === notdef.hash || ma.hash === notdef.hash))
+    || (ta.hash === ka.hash && ka.hash === ma.hash)
+  ) {
+    throw new Error('Gatekeeper BLOCKED: Telugu glyphs rendered as missing-glyph tofu boxes (□).');
+  }
+  return true;
+}
+
 export async function createBatchRenderer(repoRoot) {
   const { server, port } = await startStaticServer(repoRoot);
   const browser = await launchBrowser();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1350 } });
   await page.goto(`http://127.0.0.1:${port}/__render_harness.html`, { waitUntil: 'networkidle', timeout: 25000 });
   await page.evaluate(async () => {
-    if (document.fonts?.ready) await document.fonts.ready;
     if (document.fonts?.load) {
       await Promise.allSettled([
-        document.fonts.load('400 180px "Perandory"'),
-        document.fonts.load('900 120px "Bodoni Moda"'),
-        document.fonts.load('400 120px "Bebas Neue"'),
-        document.fonts.load('700 120px "Playfair Display"'),
-        document.fonts.load('700 56px "Playfair Display"'),
-        document.fonts.load('700 48px "Oswald"'),
-        document.fonts.load('800 72px "Noto Sans Telugu"'),
-        document.fonts.load('500 36px "Noto Sans Telugu"'),
-        document.fonts.load('400 24px "Noto Sans Telugu"'),
-        document.fonts.load('800 72px "Inter"'),
-        document.fonts.load('500 36px "Inter"'),
-        document.fonts.load('400 24px "Inter"'),
-        document.fonts.load('700 48px "Plus Jakarta Sans"'),
-        document.fonts.load('700 48px "Newsreader"')
+        document.fonts.load('400 180px "Perandory"', 'BREAKING ALERT'),
+        document.fonts.load('900 120px "Bodoni Moda"', 'BREAKING ALERT'),
+        document.fonts.load('400 120px "Bebas Neue"', 'BREAKING ALERT'),
+        document.fonts.load('700 120px "Playfair Display"', 'POLICY EXCLUSIVE'),
+        document.fonts.load('700 56px "Playfair Display"', 'India News Update'),
+        document.fonts.load('700 48px "Oswald"', '0123456789'),
+        document.fonts.load('800 72px "Noto Sans Telugu"', 'తెలుగు అఆఇఈ కఖగఘ ప్రజా 0123'),
+        document.fonts.load('500 36px "Noto Sans Telugu"', 'తెలుగు అఆఇఈ కఖగఘ ప్రజా 0123'),
+        document.fonts.load('400 24px "Noto Sans Telugu"', 'తెలుగు అఆఇఈ కఖగఘ ప్రజా 0123'),
+        document.fonts.load('700 48px "Anek Telugu"', 'తెలుగు అఆఇఈ కఖగఘ ప్రజా 0123'),
+        document.fonts.load('800 72px "Inter"', 'BREAKING NEWS 0123'),
+        document.fonts.load('500 36px "Inter"', 'Daily briefing update'),
+        document.fonts.load('400 24px "Inter"', 'Credits Source'),
+        document.fonts.load('700 48px "Plus Jakarta Sans"', 'Headline'),
+        document.fonts.load('700 48px "Newsreader"', 'Editorial Report')
       ]);
     }
+    if (document.fonts?.ready) await document.fonts.ready;
   });
 
   async function inspectImageSuitability(dataUrl, opts = {}) {
@@ -274,27 +316,66 @@ export async function createBatchRenderer(repoRoot) {
 
   async function renderOne({ presetId, cardData, outDir }) {
     await fs.mkdir(outDir, { recursive: true });
-    const dataUrls = await page.evaluate(async ({ targetId, rawData }) => {
+    const evalRes = await page.evaluate(async ({ targetId, rawData }) => {
       const ENGINE = window.ENROOTONE_ENGINE;
       const TEMPLATES = window.ENROOTONE_TEMPLATES || [];
       const tpl = TEMPLATES.find(t => t.id === targetId) || TEMPLATES[0];
       const normalized = ENGINE.normalizeData(rawData);
       const total = 1 + normalized.slides.length;
       const canvas = document.getElementById('c');
-      const fontCtx = canvas.getContext('2d');
 
       const allText = `${normalized.headline} ${normalized.summary} ${normalized.slides.map(s => s.body).join(' ')}`;
+      const englishProbe = {
+        perandory: Boolean(document.fonts?.check?.('400 120px "Perandory"', 'BREAKING')),
+        playfair: Boolean(document.fonts?.check?.('700 56px "Playfair Display"', 'India News')),
+        inter800: Boolean(document.fonts?.check?.('800 48px "Inter"', 'BREAKING')),
+        inter500: Boolean(document.fonts?.check?.('500 28px "Inter"', 'Daily briefing')),
+        newsreader: Boolean(document.fonts?.check?.('700 48px "Newsreader"', 'Editorial')),
+        bodoni: Boolean(document.fonts?.check?.('900 120px "Bodoni Moda"', 'BIG STORY'))
+      };
+      let teluguProbe = null;
       if (/[\u0C00-\u0C7F]/.test(allText)) {
-        const hasWebFont = Boolean(
-          document.fonts?.check?.('800 48px "Noto Sans Telugu"')
-          || document.fonts?.check?.('500 36px "Noto Sans Telugu"')
-        );
-        fontCtx.font = '800 48px "Noto Sans Telugu", "Nirmala UI", "Gautami", sans-serif';
-        const teluguW = fontCtx.measureText('తెలుగు').width;
-        const missingW = fontCtx.measureText('\uFFFF\uFFFF\uFFFF\uFFFF\uFFFF\uFFFF').width;
-        if (!hasWebFont && Math.abs(teluguW - missingW) < 1) {
-          throw new Error('Telugu font missing in headless Chromium (install fonts-noto-core or check Google Fonts)');
+        if (document.fonts?.load) {
+          await Promise.allSettled([
+            document.fonts.load('800 48px "Noto Sans Telugu"', 'తెలుగు కమ'),
+            document.fonts.load('500 27px "Noto Sans Telugu"', 'తెలుగు కమ'),
+            document.fonts.load('400 24px "Noto Sans Telugu"', 'తెలుగు కమ')
+          ]);
         }
+        const fontChecks = {
+          '800': Boolean(document.fonts?.check?.('800 48px "Noto Sans Telugu"', 'తెలుగు')),
+          '500': Boolean(document.fonts?.check?.('500 27px "Noto Sans Telugu"', 'తెలుగు')),
+          '400': Boolean(document.fonts?.check?.('400 24px "Noto Sans Telugu"', 'తెలుగు'))
+        };
+        const probeCanvas = document.createElement('canvas');
+        probeCanvas.width = 120;
+        probeCanvas.height = 80;
+        const pctx = probeCanvas.getContext('2d');
+        const measureCharSig = (ch) => {
+          pctx.clearRect(0, 0, 120, 80);
+          pctx.fillStyle = '#111111';
+          pctx.font = '800 48px "Noto Sans Telugu"';
+          pctx.fillText(ch, 20, 56);
+          const data = pctx.getImageData(0, 0, 120, 80).data;
+          let inkPixels = 0;
+          let hash = 0;
+          for (let idx = 3; idx < data.length; idx += 4) {
+            if (data[idx] > 20) {
+              inkPixels += 1;
+              hash = (hash * 31 + idx) % 1000000007;
+            }
+          }
+          return { inkPixels, hash };
+        };
+        teluguProbe = {
+          fontChecks,
+          signatures: {
+            ta: measureCharSig('త'),
+            ka: measureCharSig('క'),
+            ma: measureCharSig('మ'),
+            notdef: measureCharSig('\uE001')
+          }
+        };
       }
       const out = [];
 
@@ -324,8 +405,16 @@ export async function createBatchRenderer(repoRoot) {
         }
         out.push(canvas.toDataURL('image/png'));
       }
-      return out;
+      return { out, teluguProbe, englishProbe };
     }, { targetId: presetId, rawData: cardData });
+
+    if (evalRes.englishProbe) {
+      evaluateEnglishFontProbe(evalRes.englishProbe);
+    }
+    if (evalRes.teluguProbe) {
+      evaluateTeluguFontProbe(evalRes.teluguProbe);
+    }
+    const dataUrls = evalRes.out;
 
     const files = [];
     for (let i = 0; i < dataUrls.length; i++) {

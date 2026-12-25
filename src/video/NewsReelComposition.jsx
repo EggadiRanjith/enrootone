@@ -24,43 +24,43 @@ function ensureEditorialFontsLoaded() {
         src: url('${perandoryFontUrl}') format('truetype');
         font-weight: 400 900;
         font-style: normal;
-        font-display: swap;
+        font-display: block;
       }
       @font-face {
         font-family: 'Playfair Display';
         src: url('${playfairFontUrl}') format('truetype');
         font-weight: 400 900;
         font-style: normal;
-        font-display: swap;
+        font-display: block;
       }
       @font-face {
         font-family: 'Anek Telugu';
         src: url('${anekTeluguFontUrl}') format('truetype');
         font-weight: 100 800;
         font-style: normal;
-        font-display: swap;
+        font-display: block;
       }
       @font-face {
         font-family: 'Noto Sans Telugu';
         src: url('${notoSansTeluguFontUrl}') format('truetype');
         font-weight: 100 900;
         font-style: normal;
-        font-display: swap;
+        font-display: block;
       }
     `;
     document.head?.appendChild(style);
   }
   if (!fontsLoadPromise) {
     fontsLoadPromise = (async () => {
-      if (document.fonts?.ready) await document.fonts.ready;
       if (document.fonts?.load) {
         await Promise.allSettled([
-          document.fonts.load('400 152px "Perandory"'),
-          document.fonts.load('800 54px "Playfair Display"'),
-          document.fonts.load('700 54px "Anek Telugu"'),
-          document.fonts.load('800 52px "Noto Sans Telugu"')
+          document.fonts.load('400 152px "Perandory"', 'BREAKING ALERT'),
+          document.fonts.load('800 54px "Playfair Display"', 'India News Update 0123'),
+          document.fonts.load('700 54px "Anek Telugu"', 'తెలుగు అఆఇఈ కఖగఘ ప్రజా 0123'),
+          document.fonts.load('800 52px "Noto Sans Telugu"', 'తెలుగు అఆఇఈ కఖగఘ ప్రజా 0123')
         ]);
       }
+      if (document.fonts?.ready) await document.fonts.ready;
     })();
   }
   return fontsLoadPromise;

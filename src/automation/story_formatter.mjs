@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
 
-const SENSITIVE_RE = /\b(accident|crash|dead|death|killed|murder|suicide|arrest|raid|nipah|virus|outbreak|flood|cyclone|court|verdict|bail|riot|fire|curfew)\b|(?:ప్రమాదం|మృతి|హత్య|ఆత్మహత్య|అరెస్ట్|నిపా|వరద|కోర్టు|అగ్ని)/i;
+const SENSITIVE_RE = /\b(accident|crash|dead|death|killed|murder|suicide|arrest|raid|nipah|virus|viral fever|dengue|outbreak|hospitalized|rape|assault|blast|stampede|poisoning|flood|cyclone|court|verdict|bail|riot|fire|curfew)\b|(?:ప్రమాదం|మృతి|మృతులు|క్షతగాత్రులు|హత్య|ఆత్మహత్య|అత్యాచారం|అరెస్ట్|నిపా|వైరల్\s*జ్వర|డెంగ్యూ|ఆసుపత్రిలో|విషప్రయోగం|వరద|కోర్టు|అగ్ని|కలకలం)/i;
 const ENGAGING_RE = /\b(scheme|welfare|scholarship|metro|inaugurat|launch|festival|temple|heritage|cricket|match|organ|jeevandan|job|recruitment|budget)\b|(?:పథకం|మెట్రో|శుభవార్త|పండుగ|ఆలయం|క్రికెట్|అవయవ|ఉద్యోగాలు)/i;
 
 export function classifyTonePolicy(story, channel = null) {

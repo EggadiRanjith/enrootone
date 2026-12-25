@@ -1,5 +1,6 @@
 const OAUTH_TOKEN_URL = 'https://oauth2.googleapis.com/token';
 const YOUTUBE_RESUMABLE_UPLOAD_BASE = 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable';
+const YOUTUBE_COMMENTS_URL = 'https://www.googleapis.com/youtube/v3/commentThreads?part=snippet';
 
 export function resolveYoutubeCredentials(env = process.env, channel = null) {
   const prefix = String(channel?.envPrefix || 'TELUGU').trim().toUpperCase();
@@ -193,4 +194,49 @@ export async function publishYoutubeShort({
     id: putJson.id,
     url: `https://youtube.com/shorts/${putJson.id}`
   };
+}
+
+export async function postYoutubeFirstComment({
+  videoId,
+  message,
+  clientId,
+  clientSecret,
+  refreshToken,
+  channel = null
+}) {
+  const cleanVid = String(videoId || '').trim();
+  const cleanMsg = String(message || '').trim();
+  if (!cleanVid || !cleanMsg) return null;
+
+  const creds = resolveYoutubeCredentials(process.env, channel);
+  const accessToken = await refreshYoutubeAccessToken({
+    clientId: clientId || creds.clientId,
+    clientSecret: clientSecret || creds.clientSecret,
+    refreshToken: refreshToken || creds.refreshToken
+  });
+
+  const res = await fetch(YOUTUBE_COMMENTS_URL, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      'Content-Type': 'application/json; charset=UTF-8'
+    },
+    body: JSON.stringify({
+      snippet: {
+        videoId: cleanVid,
+        topLevelComment: {
+          snippet: { textOriginal: cleanMsg.slice(0, 1000) }
+        }
+      }
+    }),
+    signal: AbortSignal.timeout(15000)
+  });
+  const text = await res.text();
+  let json = null;
+  try { json = JSON.parse(text); } catch (_) {}
+  if (!res.ok || !json?.id) {
+    const errMsg = json?.error?.message || text.slice(0, 180) || `HTTP ${res.status}`;
+    throw new Error(`YouTube first comment failed: ${errMsg}`);
+  }
+  return { id: json.id };
 }

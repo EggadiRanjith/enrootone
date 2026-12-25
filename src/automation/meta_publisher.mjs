@@ -6,6 +6,52 @@ function isTransientMetaStatus(status, payload) {
   return code === 1 || code === 2 || payload?.error?.is_transient === true;
 }
 
+export async function checkMetaTokenHealth({ accessToken }) {
+  const token = String(accessToken || '').trim();
+  if (!token) return { ok: false, error: 'Missing token' };
+  try {
+    const res = await fetch(
+      `${GRAPH_BASE}/debug_token?input_token=${encodeURIComponent(token)}&access_token=${encodeURIComponent(token)}`,
+      { signal: AbortSignal.timeout(12000) }
+    );
+    const payload = await res.json().catch(() => ({}));
+    const d = payload?.data;
+    if (!res.ok || payload?.error || !d) {
+      return { ok: false, error: payload?.error?.message || `HTTP ${res.status}` };
+    }
+    const rawExp = Number(d.data_access_expires_at || d.expires_at || 0);
+    if (!rawExp || rawExp === 0) {
+      return { ok: Boolean(d.is_valid !== false), expiresAtMs: null, daysRemaining: null, isExpiringSoon: false };
+    }
+    const expMs = rawExp * 1000;
+    const daysRemaining = Number(((expMs - Date.now()) / 86400000).toFixed(1));
+    return {
+      ok: Boolean(d.is_valid !== false) && daysRemaining > 0,
+      expiresAtMs: expMs,
+      daysRemaining,
+      isExpiringSoon: daysRemaining <= 7
+    };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+}
+
+export async function getInstagramPermalink({ mediaId, accessToken }) {
+  const cleanId = String(mediaId || '').trim();
+  const token = String(accessToken || '').trim();
+  if (!cleanId || !token) return '';
+  try {
+    const res = await fetch(
+      `${GRAPH_BASE}/${encodeURIComponent(cleanId)}?fields=permalink&access_token=${encodeURIComponent(token)}`,
+      { signal: AbortSignal.timeout(10000) }
+    );
+    const payload = await res.json().catch(() => ({}));
+    return (res.ok && payload?.permalink) ? String(payload.permalink).trim() : '';
+  } catch (_) {
+    return '';
+  }
+}
+
 export async function verifyMetaAccessToken(accessToken) {
   const token = String(accessToken || '').trim();
   if (!token) throw new Error('Failure check: META_PAGE_ACCESS_TOKEN is empty.');
@@ -375,6 +421,32 @@ export async function publishFacebookVideo({ fbPageId, accessToken, videoUrl, fi
   form.append('access_token', pageToken);
   const res = await graphPost(`/${encodeURIComponent(fbPageId)}/videos`, form, true);
   return { id: res.id };
+}
+
+export async function publishInstagramStory({ igUserId, accessToken, imageUrl = '', videoUrl = '' }) {
+  const cleanImg = String(imageUrl || '').trim();
+  const cleanVid = String(videoUrl || '').trim();
+  if (!igUserId || !accessToken) {
+    throw new Error('Instagram Story requires igUserId and accessToken.');
+  }
+  if ((!cleanImg && !cleanVid) || (cleanVid && !/^https:\/\//i.test(cleanVid)) || (!cleanVid && !/^https:\/\//i.test(cleanImg))) {
+    throw new Error('Instagram Story requires a public HTTPS imageUrl or videoUrl.');
+  }
+
+  const params = {
+    media_type: 'STORIES',
+    access_token: accessToken
+  };
+  if (cleanVid) params.video_url = cleanVid;
+  else params.image_url = cleanImg;
+
+  const container = await graphPost(`/${encodeURIComponent(igUserId)}/media`, params, false, 0);
+  await waitForIgContainer(container.id, accessToken, cleanVid ? 120000 : 60000);
+  const published = await graphPost(`/${encodeURIComponent(igUserId)}/media_publish`, {
+    creation_id: container.id,
+    access_token: accessToken
+  }, false, 0);
+  return { id: published.id };
 }
 
 export async function postInstagramFirstComment({ mediaId, accessToken, message }) {

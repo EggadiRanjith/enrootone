@@ -371,8 +371,19 @@ export function getImageDimensions(buf) {
   return null;
 }
 
+export function normalizeGoogleDriveImageUrl(rawUrl) {
+  const clean = String(rawUrl || '').trim();
+  if (!clean) return '';
+  const fileMatch = clean.match(/^https?:\/\/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]{10,})(?:[/?#]|$)/i);
+  if (fileMatch) return `https://lh3.googleusercontent.com/d/${fileMatch[1]}`;
+  const openOrUcMatch = clean.match(/^https?:\/\/drive\.google\.com\/(?:open|uc)\?[^#]*\bid=([A-Za-z0-9_-]{10,})/i);
+  if (openOrUcMatch) return `https://lh3.googleusercontent.com/d/${openOrUcMatch[1]}`;
+  return clean;
+}
+
 async function fetchImageAsDataUrl(url, opts = {}) {
-  if (!url || !isValidArticleImage(url)) return '';
+  const normalizedUrl = normalizeGoogleDriveImageUrl(url);
+  if (!normalizedUrl || !isValidArticleImage(normalizedUrl)) return '';
   const minBytes = Number(opts.minBytes) || 18000;
   const minW = Number(opts.minWidth) || 520;
   const minH = Number(opts.minHeight) || 300;
@@ -380,8 +391,8 @@ async function fetchImageAsDataUrl(url, opts = {}) {
   const maxRatio = Number(opts.maxRatio) || 2.35;
 
   const candidates = [
-    url,
-    `https://wsrv.nl/?url=${encodeURIComponent(url)}&w=1200&output=jpg`
+    normalizedUrl,
+    `https://wsrv.nl/?url=${encodeURIComponent(normalizedUrl)}&w=1200&output=jpg`
   ];
   for (const target of candidates) {
     try {
@@ -549,7 +560,7 @@ export function sheetRowsToStories(rows = [], { sinceRow = 1, hasExactRowNumber 
 
     const rawImages = cleanSheetField(row.image_url || row.images || '')
       .split(/[\r\n,]+/)
-      .map(s => s.trim())
+      .map(s => normalizeGoogleDriveImageUrl(s.trim()))
       .filter(u => u && !/^auto$/i.test(u) && isValidArticleImage(u));
 
     const rawHashtags = parseHashtagList(cleanSheetField(row.hashtags || ''));

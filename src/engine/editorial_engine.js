@@ -485,6 +485,7 @@
       brandSuffix: channel?.brandSuffix || '',
       imageUrl,
       imageCredit,
+      trimCornerWatermark: mediaResult.sourceKind === 'gemini_editorial',
       kicker: region.label,
       headline,
       summary: coverSummary,
@@ -646,6 +647,12 @@
     }
 
     if (!isTelugu) {
+      if (/\b(?:deadline|last date|how to apply|eligibility|subsidy|fee waiver|free registration|apply online|schedule)\b/i.test(src)) {
+        return {
+          commentQuestion: 'Tag someone eligible & did you apply yet? Comment below 👇',
+          engagementLine: `📌 Save before the deadline & share with anyone eligible — any questions? Ask below 👇 | Follow ${handle}`
+        };
+      }
       if (/\b(?:metro|rail|train|vande bharat|highway|expressway|airport|traffic|flight|indigo|air india)\b/i.test(src)) {
         return {
           commentQuestion: 'Will this upgrade actually cut commute time or is more capacity needed? 👇',
@@ -688,6 +695,12 @@
       };
     }
 
+    if (/\b(?:deadline|last date|eligibility|apply online|subsidy|fee|schedule|holidays)\b|గడువు|అర్హత|దరఖాస్తు|ఉచిత|సబ్సిడీ|షెడ్యూల్|సెలవు/i.test(src)) {
+      return {
+        commentQuestion: 'మీరు లేదా మీ కుటుంబంలో ఎవరైనా దీని కోసం దరఖాస్తు చేస్తున్నారా? 👇',
+        engagementLine: `📌 చివరి తేదీ దాటకముందే ఇప్పుడే Save చేసుకొని మీ వాళ్లకు షేర్ చేయండి 👇 | ${handle}`
+      };
+    }
     if (/\b(?:metro|tgsrtc|tsrtc|apsrtc|rtc|traffic|brts|bus|train)\b|మెట్రో|ఆర్టీసీ|ట్రాఫిక్|బస్సు|రైలు/i.test(src)) {
       return {
         commentQuestion: 'మీ రూట్‌లో రోజూ ట్రాఫిక్ ఎక్కువగా ఉండే చోటు ఏది? 👇',
@@ -914,6 +927,22 @@
     };
   }
 
+  function sanitizeStrictFactualCopy(text = '') {
+    return String(text || '')
+      .replace(/[🔥😱🎉🥳👇🤯🤣😂💥👏😍🤩🚨]/gu, '')
+      .replace(/!{2,}/g, '.')
+      .replace(/[ \t]{2,}/g, ' ')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
+
+  function formatMobileFoldCopy(text = '') {
+    const clean = String(text || '').trim();
+    if (!clean || clean.includes('\n')) return clean;
+    const m = clean.match(/^([^\n]{32,120}?[.!?])\s+(.{24,})$/);
+    return m ? `${m[1].trim()}\n\n${m[2].trim()}` : clean;
+  }
+
   function buildSocialCaption({ story = {}, cardData = {}, region = {}, locationSignals = null, channel = null, aiLead = '', isSensitive = false } = {}) {
     const bodyText = (cardData.slides || []).map(s => s.body || '').join(' ');
     const fullText = `${cardData.headline || ''} ${cardData.summary || ''} ${bodyText} ${story.snippet || ''}`;
@@ -933,15 +962,17 @@
     const isTelugu = sig.isTelugu;
     const locationLine = `📍 ${sig.locationDisplay}, India | ${sig.beatEn}`;
 
-    const curatedDesc = String(story.customCaption || '')
+    let curatedDesc = String(story.customCaption || '')
       .replace(/https?:\/\/\S+/gi, '')
       .replace(/#[A-Za-z0-9_\u0C00-\u0C7F]+/g, '')
       .replace(/\s+\n/g, '\n')
       .trim();
+    if (isSensitive && curatedDesc) curatedDesc = sanitizeStrictFactualCopy(curatedDesc);
     const minCustomCapLen = story.videoUrl ? 12 : 40;
     if (curatedDesc && curatedDesc.length >= minCustomCapLen) {
       const hasEmbeddedKeywords = /(?:^|\n)Keywords:/im.test(curatedDesc);
-      const curatedLines = [curatedDesc, '', locationLine, `Credits: Source ${publisher}${creditPart}`];
+      const foldedDesc = formatMobileFoldCopy(curatedDesc);
+      const curatedLines = [foldedDesc, '', locationLine, `Credits: Source ${publisher}${creditPart}`];
       if (!hasEmbeddedKeywords && keywords.length) curatedLines.push(`Keywords: ${keywords.join(', ')}`);
       if (tags.length) curatedLines.push(tags.join(' '));
       return curatedLines.join('\n').trim();
@@ -985,11 +1016,12 @@
       '#EnrootOne'
     ].filter(Boolean))].slice(0, 3);
 
-    const curatedDesc = String(story.customCaption || '')
+    let curatedDesc = String(story.customCaption || '')
       .replace(/https?:\/\/\S+/gi, '')
       .replace(/#[A-Za-z0-9_\u0C00-\u0C7F]+/g, '')
       .replace(/\s+\n/g, '\n')
       .trim();
+    if (isSensitive && curatedDesc) curatedDesc = sanitizeStrictFactualCopy(curatedDesc);
     const minCustomCapLen = story.videoUrl ? 12 : 40;
     const headlineText = String(cardData.headline || story.title || '').trim();
     const mainNarrative = String(aiLead || '').trim() || String(cardData.summary || '').trim();
@@ -1000,7 +1032,7 @@
     });
 
     const fbBodyLines = (curatedDesc && curatedDesc.length >= minCustomCapLen)
-      ? [curatedDesc]
+      ? [formatMobileFoldCopy(curatedDesc)]
       : [
         headlineText,
         ...(mainNarrative ? ['', mainNarrative] : []),
@@ -1031,9 +1063,15 @@
     const ytBodyText = (curatedDesc && curatedDesc.length >= minCustomCapLen)
       ? curatedDesc
       : `${headlineText}${mainNarrative ? `\n\n${mainNarrative}` : ''}`;
+    const ytSubCta = isSensitive
+      ? ''
+      : (sig.isTelugu
+        ? '🔔 ప్రతిరోజూ 60 సెకన్లలో స్వచ్ఛమైన తెలుగు వార్తల కోసం Subscribe చేసుకోండి.'
+        : '🔔 Subscribe for crisp 60-second verified India news updates.');
     const ytHashLine = [...new Set([sig.cityTag, sig.stateTag, sig.isTelugu ? '#TeluguNews' : '#IndiaNews', '#Shorts', '#EnrootOne'].filter(Boolean))].join(' ');
     const youtubeDescription = [
       ytBodyText,
+      ...(ytSubCta ? ['', ytSubCta] : []),
       '',
       `📍 Location: ${sig.locationDisplay}, India`,
       `Category: ${sig.beatEn} | Audience: ${sig.audienceEn}`,
@@ -1051,7 +1089,7 @@
       sig.beatEn,
       ...[...customTags, ...autoTags].map(t => t.replace(/^#+/, '').trim()),
       'Shorts'
-    ].filter(Boolean))];
+    ].filter(Boolean))].slice(0, 15);
 
     return {
       instagram: igCaption,

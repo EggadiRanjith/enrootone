@@ -3,17 +3,18 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { buildCloudStockQuery, buildOpenAiImagePrompt, canonicalizeStoryUrl, decodeHtmlEntities, extractArticleFromHtml, extractCloudinaryPosterUrl, filterFreshCandidates, getImageDimensions, isPostSubmodeEnabled, isSimilarTitle, isTeluguRelevantStory, loadChannelConfig, normalizeChannelId, parseCsvRows, parseFeedTimestamp, parseHashtagList, pickBalancedBatch, rankStoriesByImportance, resolveStoryMediaNode, resolveStoryTtlHours, sheetRowsToStories } from '../src/automation/sheet_collector.mjs';
+import { buildCloudStockQuery, buildOpenAiImagePrompt, canonicalizeStoryUrl, decodeHtmlEntities, extractArticleFromHtml, extractCloudinaryPosterUrl, filterFreshCandidates, getImageDimensions, isPostSubmodeEnabled, isSimilarTitle, isTeluguRelevantStory, loadChannelConfig, normalizeChannelId, normalizeGoogleDriveImageUrl, parseCsvRows, parseFeedTimestamp, parseHashtagList, pickBalancedBatch, rankStoriesByImportance, resolveStoryMediaNode, resolveStoryTtlHours, sheetRowsToStories } from '../src/automation/sheet_collector.mjs';
 import { classifyTonePolicy, formatStoryForPublish, loadEditorialContext } from '../src/automation/story_formatter.mjs';
-import { assessCoverInfo, notifyTelegramError, notifyTelegramNightlySummary, notifyTelegramPublished, runQualityGate, shouldHoldForHumanApproval } from '../src/automation/quality_gate.mjs';
-import { postFacebookFirstComment, postInstagramFirstComment, publishFacebookReel, publishFacebookSinglePhoto, resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
-import { destroyCloudinaryAssets, extractCloudinaryAssetFromUrl, uploadTempPngsToCloudinary } from '../src/automation/cloudinary_host.mjs';
-import { buildYoutubeShortTitle, isYoutubeConfigured, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
+import { assessCoverInfo, notifyTelegramEmptyQueue, notifyTelegramError, notifyTelegramNightlySummary, notifyTelegramPublished, runQualityGate, shouldHoldForHumanApproval } from '../src/automation/quality_gate.mjs';
+import { checkMetaTokenHealth, getInstagramPermalink, postFacebookFirstComment, postInstagramFirstComment, publishFacebookReel, publishFacebookSinglePhoto, publishInstagramStory, resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
+import { evaluateEnglishFontProbe, evaluateTeluguFontProbe } from '../src/automation/render_carousel.mjs';
+import { destroyCloudinaryAssets, extractCloudinaryAssetFromUrl, uploadTempPngsToCloudinary, uploadTempVideoToCloudinary } from '../src/automation/cloudinary_host.mjs';
+import { buildYoutubeShortTitle, isYoutubeConfigured, postYoutubeFirstComment, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
 import { computeCenterFocusTransform, interpolateFocusX, resolveVideoMastheadVisibility } from '../src/video/layout_policy.mjs';
 import os from 'node:os';
 import { computeCenterFocusKeyframesFromRgb, computeSmartHookStartSec } from '../src/automation/render_video.mjs';
 import { loadLocalEnv, resolveChannelCredentials, resolveChannelSheetSource } from '../src/automation/env_loader.mjs';
-import { pickChannelMaxReelSeconds, rankStoriesForReach, shouldPublishToFacebookFeed } from '../src/automation/reach_router.mjs';
+import { pickChannelMaxReelSeconds, rankStoriesForReach, scoreStoryReachPotential, shouldPublishToFacebookFeed } from '../src/automation/reach_router.mjs';
 import { pickBestPlaceMatch } from '../scripts/resolve_meta_locations.mjs';
 import {
   buildGrowthPlaybookRows,
@@ -1522,7 +1523,7 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
         return new Response(JSON.stringify({ result: 'ok' }), { status: 200 });
       }
       uploadIdx += 1;
-      if (uploadIdx === 2) {
+      if (uploadIdx >= 2) {
         return new Response(JSON.stringify({ error: { message: 'transient error' } }), { status: 500 });
       }
       return new Response(JSON.stringify({
@@ -2066,16 +2067,30 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
 
     await notifyTelegramNightlySummary({
       scanMode: 'quick_14d',
+      windowDays: 14,
       channels: {
         telugu: {
-          formats: { ig_reel: { medianViews: 850 }, ig_carousel: { medianReach: 410 }, fb_reel: { medianViews: 520 }, yt_short: { medianViews: 600 } },
-          queue: { readyCandidates: [{ id: '1' }] },
+          postingBrand: 'enrootone.telugu.news',
+          accounts: { instagramFollowers: 140, facebookFollowers: 85, youtubeSubscribers: null },
+          formats: {
+            ig_reel: { count: 4, medianViews: 850, totalSaved: 12, totalShares: 6, zeroViewsCount: 0, unavailableCount: 0 },
+            ig_carousel: { count: 3, medianReach: 410, totalSaved: 5, totalShares: 2, zeroReachCount: 0, unavailableCount: 0 },
+            fb_reel: { count: 2, medianViews: 520, medianAvgWatchMs: 4200, zeroViewsCount: 0, unavailableCount: 0 },
+            yt_short: { count: 0, medianViews: null, zeroViewsCount: 0, unavailableCount: 1 }
+          },
+          topPost: { title: 'తిరుమల భక్తులకు ముఖ్య సమాచారం', views: 1450 },
+          queue: { carouselReadyCount: 2, videoReadyCount: 1, readyCandidates: [{ id: '1' }] },
           meta: { facebook: { errors: [] }, instagram: { errors: [] } },
           youtube: { status: 'unavailable', error: 'invalid_grant' }
         }
       }
     });
-    assert.ok(sentMessages[2].text.includes('Nightly Sync') && sentMessages[2].text.includes('telugu YT: invalid_grant'));
+    assert.ok(sentMessages[2].text.includes('Daily Growth Report (14d)'));
+    assert.ok(sentMessages[2].text.includes('IG <b>140</b>') && sentMessages[2].text.includes('FB <b>85</b>'));
+    assert.ok(sentMessages[2].text.includes('IG Reels (4 posts): <b>850</b> median views · 12 saves · 6 shares'));
+    assert.ok(sentMessages[2].text.includes('YT Shorts: Unavailable'));
+    assert.ok(sentMessages[2].text.includes('<b>2</b> Carousels · <b>1</b> Videos'));
+    assert.ok(sentMessages[2].text.includes('telugu YT: invalid_grant'));
   } finally {
     globalThis.fetch = prevFetch;
     if (prevTok === undefined) delete process.env.TELEGRAM_BOT_TOKEN; else process.env.TELEGRAM_BOT_TOKEN = prevTok;
@@ -2084,6 +2099,448 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
 
   assert.equal(isAuthOrTokenError(new Error('YouTube OAuth refresh failed: invalid_grant')), true);
   assert.equal(isAuthOrTokenError(new Error('HTTP 504 Gateway Timeout')), false);
+}
+
+// 38. IG Story cross-post & YouTube Shorts first-comment poll
+{
+  const metaCalls = [];
+  const prevFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init = {}) => {
+    const sUrl = String(url);
+    metaCalls.push({ url: sUrl, method: init.method || 'GET', body: init.body ? String(init.body) : '' });
+    if (sUrl.endsWith('/ig_story_acct/media')) {
+      return new Response(JSON.stringify({ id: 'story_cont_1' }), { status: 200 });
+    }
+    if (sUrl.includes('/story_cont_1?fields=status_code')) {
+      return new Response(JSON.stringify({ status_code: 'FINISHED' }), { status: 200 });
+    }
+    if (sUrl.endsWith('/ig_story_acct/media_publish')) {
+      return new Response(JSON.stringify({ id: 'story_pub_1' }), { status: 200 });
+    }
+    if (sUrl === 'https://oauth2.googleapis.com/token') {
+      return new Response(JSON.stringify({ access_token: 'yt_tok_123' }), { status: 200 });
+    }
+    if (sUrl.startsWith('https://www.googleapis.com/youtube/v3/commentThreads')) {
+      return new Response(JSON.stringify({ id: 'yt_cmt_1' }), { status: 200 });
+    }
+    throw new Error(`Unexpected fetch URL in Test 38: ${sUrl}`);
+  };
+  try {
+    const storyRes = await publishInstagramStory({
+      igUserId: 'ig_story_acct',
+      accessToken: 'tok_ig',
+      imageUrl: 'https://res.cloudinary.com/demo/image/upload/slide1.png'
+    });
+    assert.equal(storyRes.id, 'story_pub_1');
+    const createCall = metaCalls.find(c => c.url.endsWith('/ig_story_acct/media'));
+    assert.ok(createCall.body.includes('media_type=STORIES') && createCall.body.includes('image_url='));
+    assert.ok(!createCall.body.includes('caption='), 'IG Stories must omit caption parameter');
+
+    const ytCmt = await postYoutubeFirstComment({
+      videoId: 'yt_short_99',
+      message: 'మీ అభిప్రాయం కామెంట్ చేయండి 👇',
+      clientId: 'cid',
+      clientSecret: 'csec',
+      refreshToken: 'rtok'
+    });
+    assert.equal(ytCmt.id, 'yt_cmt_1');
+    const ytCall = metaCalls.find(c => c.url.includes('commentThreads'));
+    const ytPayload = JSON.parse(ytCall.body);
+    assert.equal(ytPayload.snippet.videoId, 'yt_short_99');
+    assert.equal(ytPayload.snippet.topLevelComment.snippet.textOriginal, 'మీ అభిప్రాయం కామెంట్ చేయండి 👇');
+  } finally {
+    globalThis.fetch = prevFetch;
+  }
+}
+
+// 39. Telugu Tofu Box Pixel Gatekeeper, local font isolation, & Telegram Pro Alerts (sendPhoto, buttons, watchdogs, token health)
+{
+  // Reject tofu boxes where Telugu chars match .notdef hash or collapse to one glyph
+  assert.throws(() => evaluateTeluguFontProbe({
+    fontChecks: { '800': false, '500': true, '400': true },
+    signatures: { ta: { inkPixels: 900, hash: 1 }, ka: { inkPixels: 700, hash: 2 }, ma: { inkPixels: 800, hash: 3 }, notdef: { inkPixels: 369, hash: 9 } }
+  }), /unicode-range/);
+
+  assert.throws(() => evaluateTeluguFontProbe({
+    fontChecks: { '800': true, '500': true, '400': true },
+    signatures: { ta: { inkPixels: 369, hash: 99 }, ka: { inkPixels: 369, hash: 99 }, ma: { inkPixels: 369, hash: 99 }, notdef: { inkPixels: 369, hash: 99 } }
+  }), /tofu boxes/);
+
+  assert.throws(() => evaluateTeluguFontProbe({
+    fontChecks: { '800': true, '500': true, '400': true },
+    signatures: { ta: { inkPixels: 0, hash: 0 }, ka: { inkPixels: 600, hash: 2 }, ma: { inkPixels: 500, hash: 3 }, notdef: { inkPixels: 369, hash: 9 } }
+  }), /blank glyphs/);
+
+  assert.equal(evaluateTeluguFontProbe({
+    fontChecks: { '800': true, '500': true, '400': true },
+    signatures: { ta: { inkPixels: 931, hash: 101 }, ka: { inkPixels: 677, hash: 202 }, ma: { inkPixels: 812, hash: 303 }, notdef: { inkPixels: 369, hash: 999 } }
+  }), true);
+
+  const renderCarouselSrc = fs.readFileSync(path.join(REPO_ROOT, 'src/automation/render_carousel.mjs'), 'utf8');
+  assert.ok(!renderCarouselSrc.includes('Noto+Sans+Telugu'), 'Google Fonts CDN must not load Noto Sans Telugu subset over local TTF');
+  assert.ok(renderCarouselSrc.includes('font-display: block;') && renderCarouselSrc.includes('తెలుగు అఆఇఈ'));
+
+  const prevTok = process.env.TELEGRAM_BOT_TOKEN;
+  const prevChat = process.env.TELEGRAM_CHAT_ID;
+  const prevSrv = process.env.GITHUB_SERVER_URL;
+  const prevRepo = process.env.GITHUB_REPOSITORY;
+  const prevRun = process.env.GITHUB_RUN_ID;
+  process.env.TELEGRAM_BOT_TOKEN = 'bot_pro_test';
+  process.env.TELEGRAM_CHAT_ID = '987654';
+  process.env.GITHUB_SERVER_URL = 'https://github.com';
+  process.env.GITHUB_REPOSITORY = 'EggadiRanjith/enrootone';
+  process.env.GITHUB_RUN_ID = '555111';
+
+  const tgCalls = [];
+  const prevFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init = {}) => {
+    const sUrl = String(url);
+    if (sUrl.includes('/sendPhoto')) {
+      const form = init.body;
+      tgCalls.push({ kind: 'photo', caption: String(form.get('caption') || ''), replyMarkup: JSON.parse(String(form.get('reply_markup') || '{}')) });
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    }
+    if (sUrl.includes('/sendMessage')) {
+      tgCalls.push({ kind: 'message', payload: JSON.parse(String(init.body || '{}')) });
+      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+    }
+    if (sUrl.includes('/debug_token')) {
+      if (sUrl.includes('soon_tok')) {
+        return new Response(JSON.stringify({ data: { is_valid: true, data_access_expires_at: Math.floor((Date.now() + 4 * 86400000) / 1000) } }), { status: 200 });
+      }
+      return new Response(JSON.stringify({ data: { is_valid: true, expires_at: 0 } }), { status: 200 });
+    }
+    if (sUrl.includes('fields=permalink')) {
+      return new Response(JSON.stringify({ permalink: 'https://www.instagram.com/p/ABC123/' }), { status: 200 });
+    }
+    throw new Error(`Unexpected fetch URL in Test 39: ${sUrl}`);
+  };
+  try {
+    const fakeSlidePng = Buffer.alloc(1500, 1);
+    await notifyTelegramPublished({
+      channel: { id: 'telugu', sheetId: 'sheet_te_1' },
+      mode: 'carousel',
+      headline: 'పల్నాడులో కొత్త ఆసుపత్రి సేవలు ప్రారంభం',
+      igUrl: 'https://www.instagram.com/p/ABC123/',
+      fbUrl: 'https://www.facebook.com/123',
+      storyPublished: true,
+      commentsPosted: 2,
+      photoBuffer: fakeSlidePng
+    });
+    assert.equal(tgCalls[0].kind, 'photo');
+    assert.ok(tgCalls[0].caption.includes('IG ✓ · Story ✓ · FB ✓ · Comments:2'));
+    assert.equal(tgCalls[0].replyMarkup.inline_keyboard[0][0].text, '📸 Instagram');
+    assert.equal(tgCalls[0].replyMarkup.inline_keyboard[0][2].text, '📄 Open Sheet');
+
+    await notifyTelegramError({
+      channel: { id: 'telugu', sheetId: 'sheet_te_1' },
+      mode: 'carousel',
+      stage: 'Render / Tofu Gatekeeper',
+      errorMessage: 'Gatekeeper BLOCKED: Telugu glyphs rendered as missing-glyph tofu boxes'
+    });
+    assert.ok(tgCalls[1].payload.text.includes('RENDER / TOFU GATE BLOCKED'));
+    assert.equal(tgCalls[1].payload.reply_markup.inline_keyboard[0][0].url, 'https://github.com/EggadiRanjith/enrootone/actions/runs/555111');
+
+    await notifyTelegramEmptyQueue({ channel: { id: 'telugu', sheetId: 'sheet_te_1' }, mode: 'carousel' });
+    assert.equal(tgCalls[2].payload.disable_notification, true);
+    assert.ok(tgCalls[2].payload.text.includes('Queue Empty'));
+
+    const soonHealth = await checkMetaTokenHealth({ accessToken: 'soon_tok' });
+    assert.equal(soonHealth.ok, true);
+    assert.equal(soonHealth.isExpiringSoon, true);
+
+    const permHealth = await checkMetaTokenHealth({ accessToken: 'perm_tok' });
+    assert.equal(permHealth.isExpiringSoon, false);
+
+    const igPerma = await getInstagramPermalink({ mediaId: '1789', accessToken: 'perm_tok' });
+    assert.equal(igPerma, 'https://www.instagram.com/p/ABC123/');
+    assert.equal(formatLiveLinks({ instagramId: '1789', instagramPermalink: igPerma }), 'IG:https://www.instagram.com/p/ABC123/');
+  } finally {
+    globalThis.fetch = prevFetch;
+    if (prevTok === undefined) delete process.env.TELEGRAM_BOT_TOKEN; else process.env.TELEGRAM_BOT_TOKEN = prevTok;
+    if (prevChat === undefined) delete process.env.TELEGRAM_CHAT_ID; else process.env.TELEGRAM_CHAT_ID = prevChat;
+    if (prevSrv === undefined) delete process.env.GITHUB_SERVER_URL; else process.env.GITHUB_SERVER_URL = prevSrv;
+    if (prevRepo === undefined) delete process.env.GITHUB_REPOSITORY; else process.env.GITHUB_REPOSITORY = prevRepo;
+    if (prevRun === undefined) delete process.env.GITHUB_RUN_ID; else process.env.GITHUB_RUN_ID = prevRun;
+  }
+}
+
+// 40. Local English webfonts + gate, Drive share URL normalization, Gemini sparkle crop flag, & Cloudinary 502 retry
+{
+  assert.throws(() => evaluateEnglishFontProbe({
+    perandory: true,
+    playfair: true,
+    inter800: false,
+    inter500: true,
+    newsreader: true,
+    bodoni: true
+  }), /Inter 800/);
+  assert.equal(evaluateEnglishFontProbe({
+    perandory: true,
+    playfair: true,
+    inter800: true,
+    inter500: true,
+    newsreader: true,
+    bodoni: true
+  }), true);
+
+  const renderSrc = fs.readFileSync(path.join(REPO_ROOT, 'src/automation/render_carousel.mjs'), 'utf8');
+  assert.ok(renderSrc.includes('/public/fonts/english/fonts.css') && !renderSrc.includes('fonts.googleapis.com'));
+  assert.ok(fs.existsSync(path.join(REPO_ROOT, 'public/fonts/english/inter.woff2')));
+
+  assert.equal(
+    normalizeGoogleDriveImageUrl('https://drive.google.com/file/d/1gxZipCj1A5RmE4HbqjTCdjjHRLDmnoxI/view?usp=sharing'),
+    'https://lh3.googleusercontent.com/d/1gxZipCj1A5RmE4HbqjTCdjjHRLDmnoxI'
+  );
+  assert.equal(
+    normalizeGoogleDriveImageUrl('https://drive.google.com/open?id=1gxZipCj1A5RmE4HbqjTCdjjHRLDmnoxI'),
+    'https://lh3.googleusercontent.com/d/1gxZipCj1A5RmE4HbqjTCdjjHRLDmnoxI'
+  );
+  assert.equal(
+    normalizeGoogleDriveImageUrl('https://feeds.abplive.com/real-photo.jpg'),
+    'https://feeds.abplive.com/real-photo.jpg'
+  );
+
+  const teluguCfg40 = await loadChannelConfig(REPO_ROOT, 'telugu');
+  const gemFmt = await formatStoryForPublish({
+    id: 'gem-crop-1',
+    title: 'హైదరాబాద్ మెట్రో విస్తరణ పనులకు వేగం పెంపు',
+    snippet: 'మెట్రో ఫేజ్-2 కారిడార్లపై అధికారులు సమీక్ష నిర్వహించారు. ప్రయాణికులకు త్వరలోనే కొత్త రూట్లు అందుబాటులోకి రానున్నాయి.',
+    rssParagraphs: [
+      'హైదరాబాద్ నగరంలో ట్రాఫిక్ రద్దీని తగ్గించేందుకు మెట్రో రెండో దశ పనులను వేగవంతం చేశారు.',
+      'ఐటీ కారిడార్ మరియు పాతబస్తీ మార్గాల్లో స్టేషన్ల నిర్మాణ పనులపై ప్రత్యేక దృష్టి సారించినట్లు అధికారులు తెలిపారు.'
+    ]
+  }, { imageUrl: 'data:image/png;base64,iVBOR', sourceKind: 'gemini_editorial', credit: 'Illustrative Visual: EnrootOne Desk' }, REPO_ROOT, teluguCfg40);
+  assert.equal(gemFmt.cardData.trimCornerWatermark, true, 'Gemini Drive covers must enable corner watermark crop');
+
+  const newsFmt = await formatStoryForPublish({
+    id: 'news-nocrop-1',
+    title: 'హైదరాబాద్ మెట్రో విస్తరణ పనులకు వేగం పెంపు',
+    snippet: 'మెట్రో ఫేజ్-2 కారిడార్లపై అధికారులు సమీక్ష నిర్వహించారు. ప్రయాణికులకు త్వరలోనే కొత్త రూట్లు అందుబాటులోకి రానున్నాయి.',
+    rssParagraphs: [
+      'హైదరాబాద్ నగరంలో ట్రాఫిక్ రద్దీని తగ్గించేందుకు మెట్రో రెండో దశ పనులను వేగవంతం చేశారు.',
+      'ఐటీ కారిడార్ మరియు పాతబస్తీ మార్గాల్లో స్టేషన్ల నిర్మాణ పనులపై ప్రత్యేక దృష్టి సారించినట్లు అధికారులు తెలిపారు.'
+    ]
+  }, { imageUrl: 'data:image/png;base64,iVBOR', sourceKind: 'news_image', credit: 'Photo: Eenadu' }, REPO_ROOT, teluguCfg40);
+  assert.equal(newsFmt.cardData.trimCornerWatermark, false, 'Real publisher photos must never apply AI corner crop');
+
+  // Cloudinary 502 HTML gateway retry recovery
+  const prevCloud = process.env.CLOUDINARY_CLOUD_NAME;
+  const prevKey = process.env.CLOUDINARY_API_KEY;
+  const prevSec = process.env.CLOUDINARY_API_SECRET;
+  const prevFetch = globalThis.fetch;
+  process.env.CLOUDINARY_CLOUD_NAME = 'demo_cloud';
+  process.env.CLOUDINARY_API_KEY = 'key_1';
+  process.env.CLOUDINARY_API_SECRET = 'sec_1';
+  let cloudAttempt = 0;
+  globalThis.fetch = async (url) => {
+    if (String(url).includes('/video/upload')) {
+      cloudAttempt += 1;
+      if (cloudAttempt === 1) {
+        return new Response('<html>502 Bad Gateway</html>', { status: 502, headers: { 'content-type': 'text/html' } });
+      }
+      return new Response(JSON.stringify({ secure_url: 'https://res.cloudinary.com/demo_cloud/video/upload/v1/ok.mp4', public_id: 'ok' }), { status: 200 });
+    }
+    throw new Error(`Unexpected URL ${url}`);
+  };
+  try {
+    const upRes = await uploadTempVideoToCloudinary({ buffer: Buffer.alloc(1200, 1), fileName: 'clip.mp4', mimeType: 'video/mp4' }, 'test_folder');
+    assert.equal(cloudAttempt, 2, 'Cloudinary transient 502 must retry once automatically');
+    assert.equal(upRes[0].url, 'https://res.cloudinary.com/demo_cloud/video/upload/v1/ok.mp4');
+  } finally {
+    globalThis.fetch = prevFetch;
+    if (prevCloud === undefined) delete process.env.CLOUDINARY_CLOUD_NAME; else process.env.CLOUDINARY_CLOUD_NAME = prevCloud;
+    if (prevKey === undefined) delete process.env.CLOUDINARY_API_KEY; else process.env.CLOUDINARY_API_KEY = prevKey;
+    if (prevSec === undefined) delete process.env.CLOUDINARY_API_SECRET; else process.env.CLOUDINARY_API_SECRET = prevSec;
+  }
+}
+
+// 41. Safety gate hardening (STRICT_FACTUAL, PII, inline hashtags, ellipsis, emoji overload, yt_title) & viral reach scoring
+{
+  const testTelCfg = loadChannelConfig(REPO_ROOT, 'telugu');
+  const testIndCfg = loadChannelConfig(REPO_ROOT, 'india');
+
+  // 41a. Expanded SENSITIVE_RE coverage in Telugu and English
+  const teSensitive = {
+    title: 'పల్నాడులో వైరల్ జ్వర కలకలం: 17 మంది ఆసుపత్రిలో చేరిక',
+    description: 'ప్రభుత్వ ఆసుపత్రిలో ప్రత్యేక వార్డు ఏర్పాటు చేసిన అధికారులు.',
+    beat: 'Health & Civic',
+  };
+  const enSensitive = {
+    title: '12 hospitalized with viral fever in Palnadu; samples sent to Pune NIV',
+    description: 'Health teams deployed for containment.',
+    beat: 'Health & Civic',
+  };
+  assert.equal(classifyTonePolicy(teSensitive, testTelCfg).mode, 'STRICT_FACTUAL', 'Telugu viral fever/hospitalization story must trigger STRICT_FACTUAL');
+  assert.equal(classifyTonePolicy(enSensitive, testIndCfg).mode, 'STRICT_FACTUAL', 'English hospitalized/viral fever story must trigger STRICT_FACTUAL');
+
+  // 41b. STRICT_FACTUAL hype emoji scrubbing & empty firstComment + normal mobile fold break & Shorts subscribe CTA
+  const sensitiveFormatted = await formatStoryForPublish({
+    ...teSensitive,
+    source: 'Eenadu',
+    url: 'https://www.eenadu.net/test-health',
+    customCaption: 'పల్నాడులో వైరల్ జ్వర కలకలం 🔥😱 పరీక్షల కోసం నమూనాలు పంపిన అధికారులు!!👇',
+    firstComment: 'మీ ఊర్లో పరిస్థితి ఎలా ఉంది?',
+  }, { imageUrl: '', sourceKind: 'backdrop_only', credit: '' }, REPO_ROOT, testTelCfg);
+  assert.equal(sensitiveFormatted.toneMode, 'STRICT_FACTUAL');
+  assert.equal(/[🔥😱🎉👇🤯🚨]/u.test(sensitiveFormatted.socialCaption), false, 'STRICT_FACTUAL socialCaption must strip hype emojis');
+  assert.equal(sensitiveFormatted.socialCaption.includes('!!'), false, 'STRICT_FACTUAL socialCaption must strip double exclamation marks');
+  assert.ok(!sensitiveFormatted.firstComment || sensitiveFormatted.firstComment === 'NONE', 'STRICT_FACTUAL story must suppress comment bait');
+
+  const normalFormatted = await formatStoryForPublish({
+    title: 'TSRTC announces new Metro feeder bus deadline and free student pass subsidy',
+    description: 'Students can apply online before Friday deadline for subsidized feeder pass.',
+    beat: 'Education & Jobs',
+    source: 'Telangana Today',
+    url: 'https://telanganatoday.com/test-feeder',
+    location: 'Hyderabad, Telangana',
+    customCaption: 'హైదరాబాద్ విద్యార్థులకు శుభవార్త. మెట్రో ఫీడర్ బస్సు పాస్ సబ్సిడీకి శుక్రవారం వరకు దరఖాస్తు గడువు ఉంది.',
+  }, { imageUrl: '', sourceKind: 'backdrop_only', credit: '' }, REPO_ROOT, testTelCfg);
+  assert.ok(normalFormatted.socialCaption.includes('\n\n'), 'Single-block curated copy must gain a mobile fold paragraph break');
+  assert.ok(
+    Object.values(normalFormatted.platformCaptions || {}).some((v) => String(v || '').toLowerCase().includes('subscribe')),
+    'Non-sensitive platformCaptions must include YouTube Subscribe CTA',
+  );
+
+  // 41c. runQualityGate safety checks using known-valid baseline payload
+  const baseValidStory = items[0];
+  const baseCard = {
+    ...polishedFallback.cardData,
+    headline: 'హైదరాబాద్ మెట్రో రెండో దశకు ప్రభుత్వం నిధులు మంజూరు చేసింది',
+  };
+  const baseCaption = `${polishedFallback.socialCaption}`;
+
+  const baselineGate = runQualityGate({
+    story: baseValidStory,
+    cardData: baseCard,
+    socialCaption: baseCaption,
+    skipRender: true,
+    mode: 'carousel',
+  });
+  assert.equal(baselineGate.passed, true, `Clean baseline carousel payload must pass quality gate: ${baselineGate.reasons.join('; ')}`);
+
+  const gateCases = [
+    [
+      'STRICT_FACTUAL hype emoji block',
+      {
+        story: baseValidStory,
+        cardData: baseCard,
+        socialCaption: `${baseCaption}\n😱🔥`,
+        skipRender: true,
+        mode: 'carousel',
+        toneMode: 'STRICT_FACTUAL',
+      },
+    ],
+    [
+      'STRICT_FACTUAL firstComment block',
+      {
+        story: baseValidStory,
+        cardData: baseCard,
+        socialCaption: baseCaption,
+        skipRender: true,
+        mode: 'carousel',
+        toneMode: 'STRICT_FACTUAL',
+        firstComment: 'What do you think? Comment below!',
+      },
+    ],
+    [
+      'PII email block',
+      {
+        story: baseValidStory,
+        cardData: baseCard,
+        socialCaption: `${baseCaption}\nContact tip desk at news.desk@example.com for details.`,
+        skipRender: true,
+        mode: 'carousel',
+      },
+    ],
+    [
+      'Inline card hashtag block',
+      {
+        story: baseValidStory,
+        cardData: { ...baseCard, headline: 'హైదరాబాద్ #Metro రెండో దశకు ప్రభుత్వం నిధులు మంజూరు చేసింది' },
+        socialCaption: baseCaption,
+        skipRender: true,
+        mode: 'carousel',
+      },
+    ],
+    [
+      'Trailing ellipsis headline block',
+      {
+        story: baseValidStory,
+        cardData: { ...baseCard, headline: 'హైదరాబాద్ మెట్రో రెండో దశకు ప్రభుత్వం నిధులు మంజూరు...' },
+        socialCaption: baseCaption,
+        skipRender: true,
+        mode: 'carousel',
+      },
+    ],
+    [
+      'Emoji overload block (>8 emojis)',
+      {
+        story: baseValidStory,
+        cardData: baseCard,
+        socialCaption: `${baseCaption} 🚀🎉🔥✅📌💡⚡🌟🎯💪`,
+        skipRender: true,
+        mode: 'carousel',
+      },
+    ],
+    [
+      'YouTube Shorts title >100 chars block in video mode',
+      {
+        story: baseValidStory,
+        cardData: baseCard,
+        socialCaption: baseCaption,
+        skipRender: true,
+        mode: 'video',
+        platformCaptions: {
+          youtubeTitle: 'A'.repeat(105),
+        },
+      },
+    ],
+  ];
+
+  for (const [label, gateArgs] of gateCases) {
+    const res = runQualityGate(gateArgs);
+    assert.equal(res.passed, false, `${label} must fail runQualityGate`);
+  }
+
+  // @handle must NOT false-positive as PII email (even with .in / .news suffix)
+  const handleCheckGate = runQualityGate({
+    story: baseValidStory,
+    cardData: baseCard,
+    socialCaption: `${baseCaption}\nFollow @enrootone.in and @enrootone.india.news for verified updates.`,
+    skipRender: true,
+    mode: 'carousel',
+  });
+  assert.equal(handleCheckGate.passed, true, `Public @handle must not trigger PII email false positive: ${handleCheckGate.reasons.join('; ')}`);
+
+  // 41d. Reach scoring favors breaking (<3h) + utility deadline + verified photo over stale unillustrated filler
+  const nowMs = Date.now();
+  const breakingUtility = {
+    title: 'TGPSC Group 1 hall ticket download opens today ahead of exam deadline',
+    description: 'Check eligibility and apply online steps before Friday last date.',
+    beat: 'Education & Jobs',
+    priorityRank: 1,
+    hasExplicitTimestamp: true,
+    publishedAt: new Date(nowMs - 90 * 60 * 1000).toISOString(),
+    imageUrl: 'https://example.com/tgpsc.jpg',
+    location: 'Hyderabad, Telangana',
+  };
+  const staleFiller = {
+    title: 'Routine speech delivered at local auditorium',
+    description: 'Leaders attended an evening cultural program.',
+    beat: 'Telangana',
+    priorityRank: 4,
+    hasExplicitTimestamp: true,
+    publishedAt: new Date(nowMs - 40 * 3600 * 1000).toISOString(),
+    imageUrl: '',
+  };
+  const hotScore = scoreStoryReachPotential(breakingUtility, testTelCfg, nowMs);
+  const staleScore = scoreStoryReachPotential(staleFiller, testTelCfg, nowMs);
+  const hotNum = typeof hotScore === 'number' ? hotScore : Number(hotScore?.score ?? 0);
+  const staleNum = typeof staleScore === 'number' ? staleScore : Number(staleScore?.score ?? 0);
+  assert.ok(hotNum > staleNum + 20, `Expected breaking utility photo score (${hotNum}) >> stale filler (${staleNum})`);
+  const rankedReach = rankStoriesForReach([staleFiller, breakingUtility], testTelCfg);
+  assert.equal(rankedReach[0].title, breakingUtility.title, 'rankStoriesForReach must rank fresh breaking utility story first');
 }
 
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, sheet, and reach tests passed.');

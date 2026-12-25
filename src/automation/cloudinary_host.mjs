@@ -17,32 +17,55 @@ export function isCloudinaryConfigured() {
   );
 }
 
+function isTransientUploadFailure(status, data) {
+  if (status === 429 || status >= 500) return true;
+  const msg = String(data?.error?.message || '').toLowerCase();
+  return msg.includes('timeout') || msg.includes('temporarily') || msg.includes('try again');
+}
+
+async function fetchCloudinaryUpload(endpointUrl, makeForm, timeoutMs, retries = 1) {
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    try {
+      const res = await fetch(endpointUrl, {
+        method: 'POST',
+        body: makeForm(),
+        signal: AbortSignal.timeout(timeoutMs)
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data?.secure_url) return data;
+      if (attempt < retries && isTransientUploadFailure(res.status, data)) {
+        await new Promise(r => setTimeout(r, 2500));
+        continue;
+      }
+      throw new Error(`Cloudinary upload failed: ${data?.error?.message || `HTTP ${res.status}`}`);
+    } catch (err) {
+      if (attempt < retries && (err.name === 'TimeoutError' || err.name === 'AbortError' || err.cause?.code)) {
+        await new Promise(r => setTimeout(r, 2500));
+        continue;
+      }
+      throw err;
+    }
+  }
+}
+
 export async function uploadTempPngsToCloudinary(files, folderTag = 'enrootone_temp') {
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME.trim();
   const apiKey = process.env.CLOUDINARY_API_KEY.trim();
   const apiSecret = process.env.CLOUDINARY_API_SECRET.trim();
+  const uploadUrl = `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`;
 
   const results = await Promise.allSettled(files.map(async (file) => {
-    const timestamp = Math.floor(Date.now() / 1000);
-    const paramsToSign = { folder: folderTag, timestamp };
-    const signature = signCloudinary(paramsToSign, apiSecret);
-
-    const form = new FormData();
-    form.append('file', new Blob([file.buffer], { type: 'image/png' }), file.fileName);
-    form.append('api_key', apiKey);
-    form.append('timestamp', String(timestamp));
-    form.append('folder', folderTag);
-    form.append('signature', signature);
-
-    const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/image/upload`, {
-      method: 'POST',
-      body: form,
-      signal: AbortSignal.timeout(25000)
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok || !data.secure_url) {
-      throw new Error(`Cloudinary upload failed: ${data?.error?.message || res.status}`);
-    }
+    const data = await fetchCloudinaryUpload(uploadUrl, () => {
+      const timestamp = Math.floor(Date.now() / 1000);
+      const signature = signCloudinary({ folder: folderTag, timestamp }, apiSecret);
+      const form = new FormData();
+      form.append('file', new Blob([file.buffer], { type: 'image/png' }), file.fileName);
+      form.append('api_key', apiKey);
+      form.append('timestamp', String(timestamp));
+      form.append('folder', folderTag);
+      form.append('signature', signature);
+      return form;
+    }, 25000, 1);
     return {
       url: data.secure_url,
       publicId: data.public_id,
@@ -64,27 +87,19 @@ export async function uploadTempVideoToCloudinary(file, folderTag = 'enrootone_t
   const cloudName = process.env.CLOUDINARY_CLOUD_NAME.trim();
   const apiKey = process.env.CLOUDINARY_API_KEY.trim();
   const apiSecret = process.env.CLOUDINARY_API_SECRET.trim();
+  const uploadUrl = `https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/video/upload`;
 
-  const timestamp = Math.floor(Date.now() / 1000);
-  const paramsToSign = { folder: folderTag, timestamp };
-  const signature = signCloudinary(paramsToSign, apiSecret);
-
-  const form = new FormData();
-  form.append('file', new Blob([file.buffer], { type: file.mimeType || 'video/mp4' }), file.fileName || 'clip.mp4');
-  form.append('api_key', apiKey);
-  form.append('timestamp', String(timestamp));
-  form.append('folder', folderTag);
-  form.append('signature', signature);
-
-  const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(cloudName)}/video/upload`, {
-    method: 'POST',
-    body: form,
-    signal: AbortSignal.timeout(120000)
-  });
-  const data = await res.json();
-  if (!res.ok || !data.secure_url) {
-    throw new Error(`Cloudinary video upload failed: ${data?.error?.message || res.status}`);
-  }
+  const data = await fetchCloudinaryUpload(uploadUrl, () => {
+    const timestamp = Math.floor(Date.now() / 1000);
+    const signature = signCloudinary({ folder: folderTag, timestamp }, apiSecret);
+    const form = new FormData();
+    form.append('file', new Blob([file.buffer], { type: file.mimeType || 'video/mp4' }), file.fileName || 'clip.mp4');
+    form.append('api_key', apiKey);
+    form.append('timestamp', String(timestamp));
+    form.append('folder', folderTag);
+    form.append('signature', signature);
+    return form;
+  }, 120000, 1);
   return [{
     url: data.secure_url,
     publicId: data.public_id,

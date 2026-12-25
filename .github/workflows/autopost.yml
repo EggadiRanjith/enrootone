@@ -2,9 +2,9 @@ name: EnrootOne — Image Carousel Auto-Post
 
 on:
   schedule:
-    # Peak IST Carousel waves: 7:15 AM, 1:15 PM, 7:15 PM IST (01:45, 07:45, 13:45 UTC)
-    # 45-100m safe buffer after Gemini waves & 2.5-3h clear from Video Reels; Night Off 10:00 PM-7:14 AM IST
-    - cron: "45 1,7,13 * * *"
+    # Peak IST Carousel waves +1h catch-up: 7:15/8:15 AM, 1:15/2:15 PM, 7:15/8:15 PM IST
+    # 45-100m safe buffer after Gemini waves & clear from Video Reels; Night Off 10:00 PM-7:14 AM IST
+    - cron: "45 1,2,7,8,13,14 * * *"
   workflow_dispatch:
     inputs:
       channel:

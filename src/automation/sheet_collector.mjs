@@ -119,6 +119,8 @@ export function normalizeFormatTarget(raw) {
   const clean = String(raw || '').trim().toUpperCase().replace(/[^A-Z_]+/g, '_');
   if (clean === 'CAROUSEL' || clean === 'CAROUSEL_ONLY' || clean === 'IMAGE' || clean === 'IMAGE_ONLY') return 'CAROUSEL_ONLY';
   if (clean === 'REEL' || clean === 'REEL_ONLY' || clean === 'VIDEO' || clean === 'VIDEO_ONLY' || clean === 'SHORT') return 'REEL_ONLY';
+  if (clean === 'WEB_ONLY' || clean === 'WEBSITE_ONLY' || clean === 'WEB') return 'WEB_ONLY';
+  if (clean === 'SOCIAL_ONLY' || clean === 'SOCIAL') return 'SOCIAL_ONLY';
   if (clean === 'BOTH' || clean === 'ALL') return 'BOTH';
   if (clean === 'HOLD') return 'HOLD';
   if (clean === 'SKIP' || clean === 'NONE' || clean === 'NA') return 'SKIP';
@@ -134,6 +136,15 @@ export function parsePriorityRank(raw) {
   return 3;
 }
 
+export function resolveStoryTtlHours(story = {}, maxAgeHours = 72) {
+  const cap = Number(maxAgeHours) > 0 ? Number(maxAgeHours) : 72;
+  if (!story?.hasExplicitTimestamp) return cap;
+  const rank = Number(story.priorityRank) || 3;
+  if (rank >= 4) return Math.min(cap, 12);
+  if (rank === 3) return Math.min(cap, 24);
+  return Math.min(cap, 48);
+}
+
 export function isPostSubmodeEnabled(channelCfg = {}, postMode = 'carousel', story = null) {
   const carouselOn = channelCfg?.carouselEnabled !== false;
   const staticVideoOn = channelCfg?.staticVideoEnabled !== false;
@@ -141,7 +152,7 @@ export function isPostSubmodeEnabled(channelCfg = {}, postMode = 'carousel', sto
 
   if (story) {
     const fmt = normalizeFormatTarget(story.formatTarget);
-    if (fmt === 'HOLD' || fmt === 'SKIP') return false;
+    if (fmt === 'HOLD' || fmt === 'SKIP' || fmt === 'WEB_ONLY') return false;
     if (postMode === 'carousel' && fmt === 'REEL_ONLY') return false;
     if (postMode === 'video' && fmt === 'CAROUSEL_ONLY') return false;
   }
@@ -183,7 +194,7 @@ export function parseFeedTimestamp(raw) {
   if (!val) return '';
   let candidate = val;
   if (/^\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}(?::\d{2})?$/.test(val)) {
-    candidate = val.replace(' ', 'T') + 'Z';
+    candidate = val.replace(' ', 'T') + '+05:30';
   }
   const ms = Date.parse(candidate);
   if (!Number.isFinite(ms)) return '';
@@ -416,8 +427,8 @@ const BLOCKED_STOCK_RE = /\b(logo|emblem|seal|map|flag|chart|diagram|icon|signat
 
 function inferRegionHintFromText(text) {
   const lower = String(text || '').toLowerCase();
-  const isAp = /\b(?:andhra|amaravati|vijayawada|visakhapatnam|vizag|tirupati|kurnool|guntur|nellore|rajahmundry|kakinada|polavaram|chandrababu|lokesh|pawan|jagan|appsc|apsrtc|ttd)\b|ఆంధ్ర|ఏపీ\b|అమరావతి|విజయవాడ|విశాఖ|తిరుపతి|గుంటూరు|కర్నూలు|నెల్లూరు|కాకినాడ|రాజమండ్రి|చంద్రబాబు|లోకేష్|పవన్\s*కళ్యాణ్|జనసేన|జగన్/i.test(lower);
-  const isTs = /\b(?:telangana|hyderabad|warangal|karimnagar|nizamabad|khammam|nalgonda|secunderabad|kaleshwaram|revanth|kcr|ktr|tgsrtc|tsrtc|tgpsc|ghmc)\b|తెలంగాణ|హైదరాబాద్|వరంగల్|కరీంనగర్|నిజామాబాద్|ఖమ్మం|రేవంత్/i.test(lower);
+  const isAp = /\b(?:andhra|amaravati|vijayawada|visakhapatnam|vizag|tirupati|kurnool|guntur|nellore|rajahmundry|kakinada|polavaram|palnadu|narasaraopet|bapatla|eluru|ongole|prakasam|chittoor|anakapalli|vizianagaram|srikakulam|kadapa|anantapur|nandyal|chandrababu|lokesh|pawan|jagan|appsc|apsrtc|ttd)\b|ఆంధ్ర|ఏపీ\b|అమరావతి|విజయవాడ|విశాఖ|తిరుపతి|గుంటూరు|కర్నూలు|నెల్లూరు|కాకినాడ|రాజమండ్రి|పల్నాడు|నరసరావుపేట|బాపట్ల|ఏలూరు|ఒంగోలు|ప్రకాశం|చిత్తూరు|అనకాపల్లి|విజయనగరం|శ్రీకాకుళం|కడప|అనంతపురం|చంద్రబాబు|లోకేష్|పవన్\s*కళ్యాణ్|జనసేన|జగన్/i.test(lower);
+  const isTs = /\b(?:telangana|hyderabad|warangal|karimnagar|nizamabad|khammam|nalgonda|secunderabad|kaleshwaram|sircilla|jagtial|peddapalli|kamareddy|siddipet|sangareddy|suryapet|mahabubnagar|adilabad|mancherial|nirmal|revanth|kcr|ktr|tgsrtc|tsrtc|tgpsc|ghmc)\b|తెలంగాణ|హైదరాబాద్|వరంగల్|కరీంనగర్|నిజామాబాద్|ఖమ్మం|సిరిసిల్ల|జగిత్యాల|పెద్దపల్లి|కామారెడ్డి|సిద్దిపేట|సంగారెడ్డి|సూర్యాపేట|ఆదిలాబాద్|మంచిర్యాల|రేవంత్/i.test(lower);
   if (isAp && !isTs) return 'andhra-pradesh';
   return 'telangana';
 }
@@ -553,7 +564,10 @@ export function sheetRowsToStories(rows = [], { sinceRow = 1, hasExactRowNumber 
     const hideHeaderTitle = /^NO[-_\s]?TITLE$/i.test(rawKickerTitle);
     const effectiveCategory = rawCategory || (!hideHeaderTitle ? rawKickerTitle : '');
     const highlightWords = decodeHtmlEntities(cleanSheetField(row.highlight_words || row.highlight || '')).replace(/\s+/g, ' ').trim().slice(0, 60);
-    const ytTitle = decodeHtmlEntities(cleanSheetField(row.yt_title || row.youtube_title || row.reel_title || '')).replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 100);
+    const seoTitle = decodeHtmlEntities(cleanSheetField(row.seo_title || row.yt_title || row.youtube_title || row.reel_title || '')).replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 100);
+    const metaDescription = decodeHtmlEntities(cleanSheetField(row.meta_description || row.seo_description || '')).replace(/\s+/g, ' ').trim().slice(0, 220);
+    const slug = cleanSheetField(row.slug || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-|-$/g, '').slice(0, 100);
+    const webHighlights = decodeHtmlEntities(cleanSheetField(row.web_highlights || row.web_body_extra || '')).trim().slice(0, 1800);
     const sheetLocation = decodeHtmlEntities(cleanSheetField(row.location || row.city || row.district || '')).replace(/\s+/g, ' ').trim().slice(0, 60);
     const beat = decodeHtmlEntities(cleanSheetField(row.beat || row.topic_beat || '')).replace(/\s+/g, ' ').trim().slice(0, 60);
     const customKeywords = parseKeywordList(cleanSheetField(row.keywords || row.search_keywords || ''));
@@ -564,6 +578,7 @@ export function sheetRowsToStories(rows = [], { sinceRow = 1, hasExactRowNumber 
     const abVariant = cleanSheetField(row.ab_variant || row.ab_test_tag || row.experiment_variant || '').slice(0, 48);
     const createdAtRaw = cleanSheetField(row.created_at || row.published_at || row.timestamp || '');
     const parsedCreatedAt = parseFeedTimestamp(createdAtRaw);
+    const webStatus = cleanSheetField(row.web_status || '').toUpperCase();
 
     out.push({
       id: hashString((videoUrl ? `video::${videoUrl}::` : '') + (link || title)),
@@ -582,7 +597,12 @@ export function sheetRowsToStories(rows = [], { sinceRow = 1, hasExactRowNumber 
       kicker: rawKickerTitle,
       hideHeaderTitle,
       highlightWords,
-      ytTitle,
+      seoTitle,
+      ytTitle: seoTitle,
+      metaDescription,
+      slug,
+      webHighlights,
+      webStatus,
       sheetLocation,
       beat,
       customCaption,
@@ -1018,13 +1038,15 @@ export function filterFreshCandidates(rawItems, {
   maxAgeHours = 36
 } = {}) {
   const sorted = [...rawItems].sort(comparePublishedDesc);
-  const ageCutoff = maxAgeHours > 0 ? (Date.now() - maxAgeHours * 3600 * 1000) : 0;
+  const nowMs = Date.now();
 
     const seenPublishers = new Map();
     const unique = [];
     for (const item of sorted) {
       if (seen[item.id] || skipIds.has(item.id)) continue;
       if (PROMO_JUNK_RE.test(item.title || '')) continue;
+      const itemMaxAge = resolveStoryTtlHours(item, maxAgeHours);
+      const ageCutoff = itemMaxAge > 0 ? (nowMs - itemMaxAge * 3600 * 1000) : 0;
       if (ageCutoff && item.publishedAt) {
         const pubMs = Date.parse(item.publishedAt);
         if (Number.isFinite(pubMs) && pubMs < ageCutoff) continue;

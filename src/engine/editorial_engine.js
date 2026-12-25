@@ -15,15 +15,26 @@
   const TELANGANA_TERMS = [
     'telangana', 'hyderabad', 'warangal', 'karimnagar', 'nizamabad', 'khammam',
     'nalgonda', 'mahabubnagar', 'adilabad', 'secunderabad', 'siddipet', 'kaleshwaram',
+    'sircilla', 'rajanna sircilla', 'jagtial', 'peddapalli', 'kamareddy', 'sangareddy',
+    'medak', 'vikarabad', 'nirmal', 'mancherial', 'suryapet', 'mahabubabad', 'wanaparthy',
+    'gadwal', 'kothagudem', 'bhadradri', 'bhupalpally', 'mulugu', 'nagarkurnool', 'narayanpet', 'asifabad', 'jangaon',
     'తెలంగాణ', 'హైదరాబాద్', 'వరంగల్', 'కరీంనగర్', 'నిజామాబాద్', 'ఖమ్మం',
-    'నల్గొండ', 'మహబూబ్', 'ఆదిలాబాద్', 'సికింద్రాబాద్', 'కాళేశ్వరం', 'రేవంత్'
+    'నల్గొండ', 'మహబూబ్', 'ఆదిలాబాద్', 'సికింద్రాబాద్', 'సిద్దిపేట', 'సిరిసిల్ల',
+    'రాజన్న సిరిసిల్ల', 'జగిత్యాల', 'పెద్దపల్లి', 'కామారెడ్డి', 'సంగారెడ్డి', 'మెదక్',
+    'వికారాబాద్', 'నిర్మల్', 'మంచిర్యాల', 'సూర్యాపేట', 'మహబూబాబాద్', 'వనపర్తి',
+    'గద్వాల', 'కొత్తగూడెం', 'భద్రాద్రి', 'భూపాలపల్లి', 'ములుగు', 'జనగామ', 'కాళేశ్వరం', 'రేవంత్'
   ];
 
   const AP_TERMS = [
     'andhra', 'amaravati', 'vijayawada', 'visakhapatnam', 'vizag', 'tirupati',
     'kurnool', 'guntur', 'rajahmundry', 'kakinada', 'nellore', 'polavaram',
+    'palnadu', 'narasaraopet', 'bapatla', 'eluru', 'machilipatnam', 'krishna',
+    'ongole', 'prakasam', 'chittoor', 'madanapalle', 'anakapalli', 'vizianagaram',
+    'srikakulam', 'amalapuram', 'nandyal', 'kadapa', 'anantapur', 'puttaparthi', 'rayachoti',
     'ఆంధ్ర', 'అమరావతి', 'విజయవాడ', 'విశాఖ', 'తిరుపతి', 'కర్నూలు',
-    'గుంటూరు', 'రాజమండ్రి', 'కాకినాడ', 'నెల్లూరు', 'పోలవరం', 'చంద్రబాబు'
+    'గుంటూరు', 'రాజమండ్రి', 'కాకినాడ', 'నెల్లూరు', 'పోలవరం', 'పల్నాడు',
+    'నరసరావుపేట', 'బాపట్ల', 'ఏలూరు', 'మచిలీపట్నం', 'ఒంగోలు', 'ప్రకాశం',
+    'చిత్తూరు', 'అనకాపల్లి', 'విజయనగరం', 'శ్రీకాకుళం', 'నంద్యాల', 'కడప', 'అనంతపురం', 'చంద్రబాబు'
   ];
 
   const RULES = [
@@ -487,27 +498,29 @@
 
   const GEO_PLACES = [
     // Telangana cities & districts
-    { code: 'hyderabad', city: 'Hyderabad', state: 'Telangana', country: 'IN', lat: 17.385, lng: 78.4867, cityTag: '#Hyderabad', stateTag: '#Telangana', terms: ['hyderabad', 'secunderabad', 'ghmc', 'hitec', 'cyberabad', 'gachibowli', 'shamshabad', 'charminar', 'musi', 'jubilee hills', 'banjara hills', 'kukatpally', 'హైదరాబాద్', 'సికింద్రాబాద్', 'శంషాబాద్', 'చార్మినార్', 'మూసీ'] },
-    { code: 'warangal', city: 'Warangal', state: 'Telangana', country: 'IN', lat: 17.9689, lng: 79.5941, cityTag: '#Warangal', stateTag: '#Telangana', terms: ['warangal', 'hanamkonda', 'kazipet', 'వరంగల్', 'హనుమకొండ'] },
-    { code: 'karimnagar', city: 'Karimnagar', state: 'Telangana', country: 'IN', lat: 18.4386, lng: 79.1288, cityTag: '#Karimnagar', stateTag: '#Telangana', terms: ['karimnagar', 'కరీంనగర్'] },
-    { code: 'nizamabad', city: 'Nizamabad', state: 'Telangana', country: 'IN', lat: 18.6725, lng: 78.0941, cityTag: '#Nizamabad', stateTag: '#Telangana', terms: ['nizamabad', 'నిజామాబాద్'] },
-    { code: 'khammam', city: 'Khammam', state: 'Telangana', country: 'IN', lat: 17.2473, lng: 80.1514, cityTag: '#Khammam', stateTag: '#Telangana', terms: ['khammam', 'bhadradri', 'kothagudem', 'ఖమ్మం', 'భద్రాద్రి'] },
-    { code: 'nalgonda', city: 'Nalgonda', state: 'Telangana', country: 'IN', lat: 17.0575, lng: 79.269, cityTag: '#Nalgonda', stateTag: '#Telangana', terms: ['nalgonda', 'yadadri', 'munugode', 'నల్గొండ', 'యాదాద్రి', 'మునుగోడు'] },
-    { code: 'mahabubnagar', city: 'Mahabubnagar', state: 'Telangana', country: 'IN', lat: 16.7488, lng: 78.0035, cityTag: '#Mahabubnagar', stateTag: '#Telangana', terms: ['mahabubnagar', 'nagarkurnool', 'మహబూబ్'] },
-    { code: 'adilabad', city: 'Adilabad', state: 'Telangana', country: 'IN', lat: 19.6641, lng: 78.532, cityTag: '#Adilabad', stateTag: '#Telangana', terms: ['adilabad', 'mancherial', 'ఆదిలాబాద్'] },
-    { code: 'siddipet', city: 'Siddipet', state: 'Telangana', country: 'IN', lat: 18.1019, lng: 78.852, cityTag: '#Siddipet', stateTag: '#Telangana', terms: ['siddipet', 'gajwel', 'erravelli', 'సిద్దిపేట', 'ఎర్రవెల్లి'] },
-    { code: 'sangareddy', city: 'Sangareddy', state: 'Telangana', country: 'IN', lat: 17.6194, lng: 78.0816, cityTag: '#Sangareddy', stateTag: '#Telangana', terms: ['sangareddy', 'zaheerabad', 'patancheru', 'సంగారెడ్డి', 'జహీరాబాద్'] },
+    { code: 'hyderabad', city: 'Hyderabad', state: 'Telangana', country: 'IN', lat: 17.385, lng: 78.4867, cityTag: '#Hyderabad', stateTag: '#Telangana', terms: ['hyderabad', 'secunderabad', 'ghmc', 'hitec', 'cyberabad', 'gachibowli', 'shamshabad', 'charminar', 'musi', 'jubilee hills', 'banjara hills', 'kukatpally', 'vikarabad', 'medchal', 'malkajgiri', 'rangareddy', 'హైదరాబాద్', 'సికింద్రాబాద్', 'శంషాబాద్', 'చార్మినార్', 'మూసీ', 'వికారాబాద్', 'మేడ్చల్', 'రంగారెడ్డి'] },
+    { code: 'sircilla', city: 'Sircilla', state: 'Telangana', country: 'IN', lat: 18.3895, lng: 78.8091, cityTag: '#Sircilla', stateTag: '#Telangana', terms: ['sircilla', 'rajanna sircilla', 'vemulawada', 'సిరిసిల్ల', 'రాజన్న సిరిసిల్ల', 'వేములవాడ'] },
+    { code: 'warangal', city: 'Warangal', state: 'Telangana', country: 'IN', lat: 17.9689, lng: 79.5941, cityTag: '#Warangal', stateTag: '#Telangana', terms: ['warangal', 'hanamkonda', 'kazipet', 'jangaon', 'mahabubabad', 'bhupalpally', 'mulugu', 'వరంగల్', 'హనుమకొండ', 'జనగామ', 'మహబూబాబాద్', 'భూపాలపల్లి', 'ములుగు'] },
+    { code: 'karimnagar', city: 'Karimnagar', state: 'Telangana', country: 'IN', lat: 18.4386, lng: 79.1288, cityTag: '#Karimnagar', stateTag: '#Telangana', terms: ['karimnagar', 'jagtial', 'peddapalli', 'ramagundam', 'manthani', 'కరీంనగర్', 'జగిత్యాల', 'పెద్దపల్లి', 'రామగుండం'] },
+    { code: 'nizamabad', city: 'Nizamabad', state: 'Telangana', country: 'IN', lat: 18.6725, lng: 78.0941, cityTag: '#Nizamabad', stateTag: '#Telangana', terms: ['nizamabad', 'kamareddy', 'bodhan', 'armoor', 'నిజామాబాద్', 'కామారెడ్డి', 'బోధన్'] },
+    { code: 'khammam', city: 'Khammam', state: 'Telangana', country: 'IN', lat: 17.2473, lng: 80.1514, cityTag: '#Khammam', stateTag: '#Telangana', terms: ['khammam', 'bhadradri', 'kothagudem', 'bhadrachalam', 'ఖమ్మం', 'భద్రాద్రి', 'కొత్తగూడెం', 'భద్రాచలం'] },
+    { code: 'nalgonda', city: 'Nalgonda', state: 'Telangana', country: 'IN', lat: 17.0575, lng: 79.269, cityTag: '#Nalgonda', stateTag: '#Telangana', terms: ['nalgonda', 'yadadri', 'bhongir', 'suryapet', 'munugode', 'miryalaguda', 'నల్గొండ', 'యాదాద్రి', 'సూర్యాపేట', 'మునుగోడు'] },
+    { code: 'mahabubnagar', city: 'Mahabubnagar', state: 'Telangana', country: 'IN', lat: 16.7488, lng: 78.0035, cityTag: '#Mahabubnagar', stateTag: '#Telangana', terms: ['mahabubnagar', 'nagarkurnool', 'wanaparthy', 'gadwal', 'narayanpet', 'మహబూబ్', 'నాగర్ కర్నూల్', 'వనపర్తి', 'గద్వాల', 'నారాయణపేట'] },
+    { code: 'adilabad', city: 'Adilabad', state: 'Telangana', country: 'IN', lat: 19.6641, lng: 78.532, cityTag: '#Adilabad', stateTag: '#Telangana', terms: ['adilabad', 'mancherial', 'nirmal', 'asifabad', 'ఆదిలాబాద్', 'మంచిర్యాల', 'నిర్మల్', 'ఆసిఫాబాద్'] },
+    { code: 'siddipet', city: 'Siddipet', state: 'Telangana', country: 'IN', lat: 18.1019, lng: 78.852, cityTag: '#Siddipet', stateTag: '#Telangana', terms: ['siddipet', 'gajwel', 'erravelli', 'medak', 'సిద్దిపేట', 'ఎర్రవెల్లి', 'మెదక్'] },
+    { code: 'sangareddy', city: 'Sangareddy', state: 'Telangana', country: 'IN', lat: 17.6194, lng: 78.0816, cityTag: '#Sangareddy', stateTag: '#Telangana', terms: ['sangareddy', 'zaheerabad', 'patancheru', 'సంగారెడ్డి', 'జహీరాబాద్', 'పటాన్‌చెరు'] },
     // Andhra Pradesh cities & districts
-    { code: 'tirupati', city: 'Tirupati', state: 'Andhra Pradesh', country: 'IN', lat: 13.6288, lng: 79.4192, cityTag: '#Tirupati', stateTag: '#AndhraPradesh', terms: ['tirupati', 'tirumala', 'ttd', 'తిరుపతి', 'తిరుమల', 'టీటీడీ'] },
+    { code: 'tirupati', city: 'Tirupati', state: 'Andhra Pradesh', country: 'IN', lat: 13.6288, lng: 79.4192, cityTag: '#Tirupati', stateTag: '#AndhraPradesh', terms: ['tirupati', 'tirumala', 'ttd', 'chittoor', 'madanapalle', 'srikalahasti', 'తిరుపతి', 'తిరుమల', 'టీటీడీ', 'చిత్తూరు'] },
+    { code: 'palnadu', city: 'Palnadu', state: 'Andhra Pradesh', country: 'IN', lat: 16.2351, lng: 80.0493, cityTag: '#Palnadu', stateTag: '#AndhraPradesh', terms: ['palnadu', 'narasaraopet', 'sattenapalle', 'macherla', 'piduguralla', 'పల్నాడు', 'నరసరావుపేట', 'మాచర్ల'] },
     { code: 'amaravati', city: 'Amaravati', state: 'Andhra Pradesh', country: 'IN', lat: 16.573, lng: 80.3575, cityTag: '#Amaravati', stateTag: '#AndhraPradesh', terms: ['amaravati', 'crda', 'అమరావతి'] },
-    { code: 'vijayawada', city: 'Vijayawada', state: 'Andhra Pradesh', country: 'IN', lat: 16.5062, lng: 80.648, cityTag: '#Vijayawada', stateTag: '#AndhraPradesh', terms: ['vijayawada', 'bezawada', 'విజయవాడ'] },
-    { code: 'visakhapatnam', city: 'Visakhapatnam', state: 'Andhra Pradesh', country: 'IN', lat: 17.6868, lng: 83.2185, cityTag: '#Visakhapatnam', stateTag: '#AndhraPradesh', terms: ['visakhapatnam', 'vizag', 'araku', 'విశాఖ', 'వైజాగ్'] },
-    { code: 'guntur', city: 'Guntur', state: 'Andhra Pradesh', country: 'IN', lat: 16.3067, lng: 80.4365, cityTag: '#Guntur', stateTag: '#AndhraPradesh', terms: ['guntur', 'mangalagiri', 'గుంటూరు', 'మంగళగిరి'] },
-    { code: 'kurnool', city: 'Kurnool', state: 'Andhra Pradesh', country: 'IN', lat: 15.8281, lng: 78.0373, cityTag: '#Kurnool', stateTag: '#AndhraPradesh', terms: ['kurnool', 'nandyal', 'కర్నూలు'] },
-    { code: 'nellore', city: 'Nellore', state: 'Andhra Pradesh', country: 'IN', lat: 14.4426, lng: 79.9865, cityTag: '#Nellore', stateTag: '#AndhraPradesh', terms: ['nellore', 'sricity', 'నెల్లూరు'] },
-    { code: 'rajahmundry', city: 'Rajahmundry', state: 'Andhra Pradesh', country: 'IN', lat: 17.0005, lng: 81.804, cityTag: '#Rajahmundry', stateTag: '#AndhraPradesh', terms: ['rajahmundry', 'east godavari', 'kakinada', 'bhimavaram', 'రాజమండ్రి', 'కాకినాడ', 'భీమవరం'] },
-    { code: 'kadapa', city: 'Kadapa', state: 'Andhra Pradesh', country: 'IN', lat: 14.4673, lng: 78.8242, cityTag: '#Kadapa', stateTag: '#AndhraPradesh', terms: ['kadapa', 'cuddapah', 'కడప'] },
-    { code: 'anantapur', city: 'Anantapur', state: 'Andhra Pradesh', country: 'IN', lat: 14.6819, lng: 77.6006, cityTag: '#Anantapur', stateTag: '#AndhraPradesh', terms: ['anantapur', 'అనంతపురం'] },
+    { code: 'vijayawada', city: 'Vijayawada', state: 'Andhra Pradesh', country: 'IN', lat: 16.5062, lng: 80.648, cityTag: '#Vijayawada', stateTag: '#AndhraPradesh', terms: ['vijayawada', 'bezawada', 'ntr district', 'machilipatnam', 'eluru', 'gudivada', 'విజయవాడ', 'మచిలీపట్నం', 'ఏలూరు'] },
+    { code: 'visakhapatnam', city: 'Visakhapatnam', state: 'Andhra Pradesh', country: 'IN', lat: 17.6868, lng: 83.2185, cityTag: '#Visakhapatnam', stateTag: '#AndhraPradesh', terms: ['visakhapatnam', 'vizag', 'araku', 'anakapalli', 'vizianagaram', 'srikakulam', 'parvathipuram', 'alluri', 'విశాఖ', 'వైజాగ్', 'అనకాపల్లి', 'విజయనగరం', 'శ్రీకాకుళం'] },
+    { code: 'guntur', city: 'Guntur', state: 'Andhra Pradesh', country: 'IN', lat: 16.3067, lng: 80.4365, cityTag: '#Guntur', stateTag: '#AndhraPradesh', terms: ['guntur', 'mangalagiri', 'tenali', 'bapatla', 'ongole', 'prakasam', 'గుంటూరు', 'మంగళగిరి', 'బాపట్ల', 'ఒంగోలు', 'ప్రకాశం'] },
+    { code: 'kurnool', city: 'Kurnool', state: 'Andhra Pradesh', country: 'IN', lat: 15.8281, lng: 78.0373, cityTag: '#Kurnool', stateTag: '#AndhraPradesh', terms: ['kurnool', 'nandyal', 'adoni', 'కర్నూలు', 'నంద్యాల'] },
+    { code: 'nellore', city: 'Nellore', state: 'Andhra Pradesh', country: 'IN', lat: 14.4426, lng: 79.9865, cityTag: '#Nellore', stateTag: '#AndhraPradesh', terms: ['nellore', 'sricity', 'kavali', 'నెల్లూరు'] },
+    { code: 'rajahmundry', city: 'Rajahmundry', state: 'Andhra Pradesh', country: 'IN', lat: 17.0005, lng: 81.804, cityTag: '#Rajahmundry', stateTag: '#AndhraPradesh', terms: ['rajahmundry', 'east godavari', 'kakinada', 'bhimavaram', 'amalapuram', 'west godavari', 'రాజమండ్రి', 'కాకినాడ', 'భీమవరం', 'అమలాపురం'] },
+    { code: 'kadapa', city: 'Kadapa', state: 'Andhra Pradesh', country: 'IN', lat: 14.4673, lng: 78.8242, cityTag: '#Kadapa', stateTag: '#AndhraPradesh', terms: ['kadapa', 'cuddapah', 'rayachoti', 'annamayya', 'pulivendula', 'కడప'] },
+    { code: 'anantapur', city: 'Anantapur', state: 'Andhra Pradesh', country: 'IN', lat: 14.6819, lng: 77.6006, cityTag: '#Anantapur', stateTag: '#AndhraPradesh', terms: ['anantapur', 'hindupur', 'puttaparthi', 'sri sathya sai', 'అనంతపురం', 'పుట్టపర్తి'] },
     // Pan-India metros & states
     { code: 'mumbai', city: 'Mumbai', state: 'Maharashtra', country: 'IN', lat: 19.076, lng: 72.8777, cityTag: '#Mumbai', stateTag: '#Maharashtra', terms: ['mumbai', 'maharashtra', 'sebi', 'rbi', 'sensex', 'nifty', 'bse', 'nse', 'pune', 'nagpur', 'ముంబై', 'మహారాష్ట్ర'] },
     { code: 'delhi-ncr', city: 'New Delhi', state: 'Delhi', country: 'IN', lat: 28.6139, lng: 77.209, cityTag: '#NewDelhi', stateTag: '#Delhi', terms: ['new delhi', 'delhi', 'parliament', 'lok sabha', 'rajya sabha', 'supreme court', 'niti aayog', 'noida', 'gurugram', 'rashtrapati', 'ఢిల్లీ', 'పార్లమెంట్', 'సుప్రీంకోర్టు'] },
@@ -527,8 +540,10 @@
 
   const CITY_TAGS = [
     [/\b(?:hyderabad|secunderabad|ghmc|hitec|cyberabad)\b|హైదరాబాద్|సికింద్రాబాద్/i, '#Hyderabad'],
+    [/\b(?:sircilla|rajanna\s*sircilla|vemulawada)\b|సిరిసిల్ల/i, '#Sircilla'],
     [/\bwarangal\b|వరంగల్/i, '#Warangal'],
     [/\b(?:amaravati|crda)\b|అమరావతి/i, '#Amaravati'],
+    [/\b(?:palnadu|narasaraopet)\b|పల్నాడు|నరసరావుపేట/i, '#Palnadu'],
     [/\bvijayawada\b|విజయవాడ/i, '#Vijayawada'],
     [/\b(?:visakhapatnam|vizag)\b|విశాఖ/i, '#Visakhapatnam'],
     [/\b(?:tirupati|tirumala|ttd)\b|తిరుపతి|తిరుమల/i, '#Tirupati'],
@@ -537,11 +552,15 @@
     [/\bnizamabad\b|నిజామాబాద్/i, '#Nizamabad'],
     [/\bkhammam\b|ఖమ్మం/i, '#Khammam'],
     [/\bnalgonda\b|నల్గొండ/i, '#Nalgonda'],
+    [/\bsiddipet\b|సిద్దిపేట/i, '#Siddipet'],
+    [/\bsuryapet\b|సూర్యాపేట/i, '#Suryapet'],
+    [/\bjagtial\b|జగిత్యాల/i, '#Jagtial'],
     [/\bguntur\b|గుంటూరు/i, '#Guntur'],
     [/\bkurnool\b|కర్నూలు/i, '#Kurnool'],
     [/\bnellore\b|నెల్లూరు/i, '#Nellore'],
     [/\brajahmundry\b|రాజమండ్రి/i, '#Rajahmundry'],
     [/\bkadapa\b|కడప/i, '#Kadapa'],
+    [/\banantapur\b|అనంతపురం/i, '#Anantapur'],
     [/\bmumbai\b|ముంబై/i, '#Mumbai'],
     [/\b(?:new delhi|delhi|parliament)\b|ఢిల్లీ|పార్లమెంట్/i, '#NewDelhi'],
     [/\b(?:bengaluru|bangalore)\b|బెంగళూరు/i, '#Bengaluru'],
@@ -803,7 +822,9 @@
     const fullText = `${sheetLocLower} ${leadText} ${String(cardData.summary || '').toLowerCase()} ${bodyText.toLowerCase()} ${String(story.regionHint || '').toLowerCase()}`;
     const isTelugu = /[\u0C00-\u0C7F]/.test(`${cardData.headline || story.title || ''} ${cardData.summary || ''} ${bodyText}`) || isTeluguChannel(channel);
 
-    // Explicit Sheet location takes top priority, followed by headline/lead, then body
+    // Explicit Sheet location takes top priority; never let unrelated out-of-state body mentions
+    // override an explicit Sheet city/town whose state comes from the Telugu/India region resolver.
+    const isGenericRegionSheetLoc = /^(?:telangana|andhra pradesh|ap|ts|india)$/i.test(sheetLocLower);
     let matchedPlace = sheetLocLower
       ? (GEO_PLACES.find(p =>
         p.city.toLowerCase() === sheetLocLower
@@ -814,9 +835,17 @@
       : null;
 
     if (!matchedPlace) {
-      matchedPlace = GEO_PLACES.find(p => (p.terms || []).some(t => hasTopicTerm(leadText, t)))
-        || GEO_PLACES.find(p => (p.terms || []).some(t => hasTopicTerm(fullText, t)))
-        || null;
+      if (!sheetLocLower || isGenericRegionSheetLoc) {
+        matchedPlace = GEO_PLACES.find(p => (p.terms || []).some(t => hasTopicTerm(leadText, t)))
+          || GEO_PLACES.find(p => (p.terms || []).some(t => hasTopicTerm(fullText, t)))
+          || null;
+      } else {
+        const isApExplicit = resolvedRegion.code === 'andhra-pradesh' || hasTopicTerm(sheetLocLower, 'andhra') || hasTopicTerm(sheetLocLower, 'ap');
+        const isTsExplicit = resolvedRegion.code === 'telangana' || resolvedRegion.code === 'telugu-states' || resolvedRegion.code === 'ts-ap' || hasTopicTerm(sheetLocLower, 'telangana') || hasTopicTerm(sheetLocLower, 'ts');
+        const allowedState = isApExplicit ? 'Andhra Pradesh' : (isTsExplicit || isTeluguChannel(channel) ? 'Telangana' : '');
+        const scopedPlaces = allowedState ? GEO_PLACES.filter(p => p.state === allowedState) : GEO_PLACES;
+        matchedPlace = scopedPlaces.find(p => (p.terms || []).some(t => hasTopicTerm(leadText, t))) || null;
+      }
     }
 
     if (!matchedPlace) {
@@ -831,7 +860,7 @@
 
     const hasGeoMention = Boolean(sheetLocLower) || GEO_PLACES.some(p => (p.terms || []).some(t => hasTopicTerm(fullText, t)));
     const isNationalFallback = !hasGeoMention && !isTeluguChannel(channel);
-    const customCity = sheetLocRaw && !/^(?:telangana|andhra pradesh|ap|ts|india)$/i.test(sheetLocLower) && sheetLocRaw.length <= 28
+    const customCity = sheetLocRaw && !isGenericRegionSheetLoc && sheetLocRaw.length <= 28
       ? sheetLocRaw
       : '';
     const city = isNationalFallback ? '' : (customCity || matchedPlace.city);
@@ -983,8 +1012,8 @@
       fbTags.join(' ')
     ].filter(Boolean).join('\n').trim();
 
-    // YouTube Shorts & FB Reel SEO: prefer explicit Sheet ytTitle when supplied
-    const explicitYtTitle = String(story.ytTitle || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
+    // YouTube Shorts & FB Reel SEO: prefer explicit Sheet seoTitle/ytTitle when supplied
+    const explicitYtTitle = String(story.seoTitle || story.ytTitle || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
     const fbReelTitle = explicitYtTitle
       ? explicitYtTitle.replace(/\s*#shorts\b/gi, '').trim().slice(0, 240)
       : headlineText;

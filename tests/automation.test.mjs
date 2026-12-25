@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import { buildCloudStockQuery, buildOpenAiImagePrompt, canonicalizeStoryUrl, decodeHtmlEntities, extractArticleFromHtml, extractCloudinaryPosterUrl, filterFreshCandidates, getImageDimensions, isPostSubmodeEnabled, isSimilarTitle, isTeluguRelevantStory, loadChannelConfig, normalizeChannelId, parseCsvRows, parseFeedTimestamp, parseHashtagList, pickBalancedBatch, rankStoriesByImportance, resolveStoryMediaNode, sheetRowsToStories } from '../src/automation/sheet_collector.mjs';
+import { buildCloudStockQuery, buildOpenAiImagePrompt, canonicalizeStoryUrl, decodeHtmlEntities, extractArticleFromHtml, extractCloudinaryPosterUrl, filterFreshCandidates, getImageDimensions, isPostSubmodeEnabled, isSimilarTitle, isTeluguRelevantStory, loadChannelConfig, normalizeChannelId, parseCsvRows, parseFeedTimestamp, parseHashtagList, pickBalancedBatch, rankStoriesByImportance, resolveStoryMediaNode, resolveStoryTtlHours, sheetRowsToStories } from '../src/automation/sheet_collector.mjs';
 import { classifyTonePolicy, formatStoryForPublish, loadEditorialContext } from '../src/automation/story_formatter.mjs';
 import { assessCoverInfo, runQualityGate, shouldHoldForHumanApproval } from '../src/automation/quality_gate.mjs';
 import { postFacebookFirstComment, postInstagramFirstComment, publishFacebookReel, publishFacebookSinglePhoto, resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
@@ -29,7 +29,7 @@ import {
   scoreQueueCandidate,
   shouldFetchPostDetail
 } from '../scripts/growth_snapshot.mjs';
-import { formatLiveLinks } from '../scripts/autopost.mjs';
+import { formatLiveLinks, resolveRunLimits } from '../scripts/autopost.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -1831,10 +1831,140 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
   assert.ok(playbookRows.some(r => r[0] === 'TOP_WINNER' && r[1].includes('Winner Post')));
 
   const codeGsSource = fs.readFileSync(path.join(REPO_ROOT, 'src/integrations/relay/Code.gs'), 'utf8');
-  for (const colName of ['kicker_title', 'yt_title', 'location', 'beat', 'keywords', 'virality_angle', 'format_target', 'priority', 'ab_variant', 'decision_reason', 'posted_at', 'live_links', 'total_views', 'perf_summary', 'perf_verdict']) {
-    assert.ok(codeGsSource.includes(`'${colName}'`), `Code.gs must include Telugu column ${colName}`);
+  for (const colName of ['kicker_title', 'seo_title', 'meta_description', 'slug', 'web_highlights', 'location', 'beat', 'keywords', 'virality_angle', 'format_target', 'priority', 'ab_variant', 'web_status', 'decision_reason', 'posted_at', 'live_links', 'total_views', 'perf_summary', 'perf_verdict']) {
+    assert.ok(codeGsSource.includes(`'${colName}'`), `Code.gs must include 32-col curator column ${colName}`);
   }
-  assert.ok(codeGsSource.includes('setupEnrootOneWorkbook') && codeGsSource.includes('setupTeluguWorkbook') && codeGsSource.includes('detectChannelId') && codeGsSource.includes('handleSyncMetrics') && codeGsSource.includes('handleUpdatePlaybook') && codeGsSource.includes('removeBlankGapRows') && codeGsSource.includes('withScriptLock'));
+  assert.ok(codeGsSource.includes('CURATOR_HEADERS_32') && codeGsSource.includes('setupEnrootOneWorkbook') && codeGsSource.includes('setupTeluguWorkbook') && codeGsSource.includes('detectChannelId') && codeGsSource.includes('handleSyncMetrics') && codeGsSource.includes('handleUpdatePlaybook') && codeGsSource.includes('removeBlankGapRows') && codeGsSource.includes('normalizeQueuedRowsUnlocked') && codeGsSource.includes('withScriptLock'));
+}
+
+// 35. 32-col SEO fields, IST timestamps, priority TTL shelf-life, WEB_ONLY, & mode-aware run limits
+{
+  const teluguCfgLive = await loadChannelConfig(REPO_ROOT, 'telugu');
+  const indiaCfgLive = await loadChannelConfig(REPO_ROOT, 'india');
+
+  // IST +05:30 parsing for bare "YYYY-MM-DD HH:mm" timestamps
+  assert.equal(parseFeedTimestamp('2025-12-01 09:00'), '2025-12-01T03:30:00.000Z');
+
+  // Priority freshness shelf-life TTL (12h filler, 24h normal, 48h high/urgent)
+  assert.equal(resolveStoryTtlHours({ hasExplicitTimestamp: true, priorityRank: 1 }, 72), 48);
+  assert.equal(resolveStoryTtlHours({ hasExplicitTimestamp: true, priorityRank: 2 }, 72), 48);
+  assert.equal(resolveStoryTtlHours({ hasExplicitTimestamp: true, priorityRank: 3 }, 72), 24);
+  assert.equal(resolveStoryTtlHours({ hasExplicitTimestamp: true, priorityRank: 4 }, 72), 12);
+  assert.equal(resolveStoryTtlHours({ hasExplicitTimestamp: false, priorityRank: 4 }, 72), 72);
+
+  const ageNow = Date.now();
+  const staleFiller = {
+    id: 'filler-stale',
+    title: 'Old routine memo 18h ago',
+    priorityRank: 4,
+    hasExplicitTimestamp: true,
+    publishedAt: new Date(ageNow - 18 * 3600 * 1000).toISOString()
+  };
+  const activeUrgent = {
+    id: 'urgent-active',
+    title: 'Major payout GO released 18h ago',
+    priorityRank: 1,
+    hasExplicitTimestamp: true,
+    publishedAt: new Date(ageNow - 18 * 3600 * 1000).toISOString()
+  };
+  const freshRes = filterFreshCandidates([staleFiller, activeUrgent], { maxAgeHours: 72 });
+  assert.deepEqual(freshRes.map(x => x.id), ['urgent-active'], '4-FILLER must expire after 12h while 1-URGENT stays active up to 48h');
+
+  // 32-col SEO fields & WEB_ONLY / ALL routing
+  const validArticle32 = 'హైదరాబాద్ మెట్రో రెండో దశ పనులకు కీలక అనుమతులు మంజూరయ్యాయి. ప్రయాణికులకు మెరుగైన రవాణా సౌకర్యాలు అందుబాటులోకి రానున్నాయి.\n\nకొత్త మార్గాల ద్వారా ఐటీ కారిడార్ ప్రయాణ సమయం గణనీయంగా తగ్గనుంది. త్వరలోనే టెండర్ల ప్రక్రియ ప్రారంభం కానుందని అధికారులు తెలిపారు.';
+  const webAndSeoStories = sheetRowsToStories([{
+    _rowNumber: 2,
+    headline: 'హైదరాబాద్ మెట్రో ఫేజ్-2 కొత్త కారిడార్లకు గ్రీన్ సిగ్నల్',
+    full_article: validArticle32,
+    post_description: 'మెట్రో రెండో దశ అప్‌డేట్!',
+    hashtags: '#HyderabadMetro #Telangana #EnrootOne',
+    source_name: 'Eenadu',
+    article_url: 'https://www.eenadu.net/test-metro-phase2',
+    status: 'READY',
+    seo_title: 'Hyderabad Metro Phase 2 New Corridors Approved | TS News',
+    meta_description: 'Hyderabad Metro Phase 2 corridors receive approval reducing IT corridor travel time across city.',
+    slug: 'Hyderabad-Metro Phase 2!',
+    web_highlights: '- Phase 2 covers 76 km\n- IT corridor link approved',
+    web_status: 'READY',
+    format_target: 'WEB_ONLY',
+    priority: '2-HIGH',
+    created_at: '2025-12-01 09:00'
+  }, {
+    _rowNumber: 3,
+    headline: 'భారత అంతరిక్ష సంస్థ ఇస్రో కొత్త రాకెట్ ప్రయోగం విజయవంతం',
+    full_article: validArticle32,
+    article_url: 'https://www.eenadu.net/test-isro-all',
+    status: 'READY',
+    format_target: 'ALL',
+    priority: '1-URGENT',
+    created_at: '2025-12-01 10:00'
+  }]);
+  assert.equal(webAndSeoStories.length, 2);
+  assert.equal(webAndSeoStories[0].seoTitle, 'Hyderabad Metro Phase 2 New Corridors Approved | TS News');
+  assert.equal(webAndSeoStories[0].slug, 'hyderabad-metro-phase-2');
+  assert.equal(webAndSeoStories[0].webStatus, 'READY');
+  assert.ok(webAndSeoStories[0].webHighlights.includes('76 km'));
+  assert.equal(webAndSeoStories[0].formatTarget, 'WEB_ONLY');
+  assert.equal(isPostSubmodeEnabled(teluguCfgLive, 'carousel', webAndSeoStories[0]), false, 'WEB_ONLY must skip social carousel');
+  assert.equal(isPostSubmodeEnabled(teluguCfgLive, 'video', webAndSeoStories[0]), false, 'WEB_ONLY must skip social video');
+  assert.equal(webAndSeoStories[1].formatTarget, 'BOTH', 'ALL must map cleanly to BOTH');
+  assert.equal(isPostSubmodeEnabled(teluguCfgLive, 'carousel', webAndSeoStories[1]), true);
+
+  const seoFmt = await formatStoryForPublish(webAndSeoStories[0], { imageUrl: '', sourceKind: 'backdrop_only', credit: '' }, REPO_ROOT, teluguCfgLive);
+  assert.ok(seoFmt.platformCaptions.youtubeTitle.includes('Hyderabad Metro Phase 2 New Corridors Approved'));
+
+  // Mode-aware limits: Video unlimited drain (max 25, 60s), Carousel cap 1, Carousel urgent burst (2, 180s)
+  const videoLimits = resolveRunLimits([activeUrgent], teluguCfgLive, { postMode: 'video', env: {}, isDryRun: false });
+  assert.equal(videoLimits.maxPosts, 25);
+  assert.equal(videoLimits.cooldownSeconds, 60);
+  assert.equal(videoLimits.postDelayMs, 60000);
+
+  const normalCarouselLimits = resolveRunLimits([activeUrgent, { id: 'high1', priorityRank: 2 }], teluguCfgLive, { postMode: 'carousel', env: {}, isDryRun: false });
+  assert.equal(normalCarouselLimits.maxPosts, 1);
+  assert.equal(normalCarouselLimits.cooldownSeconds, 15);
+  assert.equal(normalCarouselLimits.isUrgentBurst, false);
+
+  const urgentBurstLimits = resolveRunLimits([activeUrgent, { id: 'u2', priorityRank: 1 }], indiaCfgLive, { postMode: 'carousel', env: {}, isDryRun: false });
+  assert.equal(urgentBurstLimits.maxPosts, 2);
+  assert.equal(urgentBurstLimits.cooldownSeconds, 180);
+  assert.equal(urgentBurstLimits.postDelayMs, 180000);
+  assert.equal(urgentBurstLimits.isUrgentBurst, true);
+
+  const overriddenLimits = resolveRunLimits([activeUrgent, { id: 'u2', priorityRank: 1 }], teluguCfgLive, { postMode: 'carousel', flagsMaxPosts: 3, env: {}, isDryRun: true });
+  assert.equal(overriddenLimits.maxPosts, 3);
+  assert.equal(overriddenLimits.postDelayMs, 0);
+
+  // District geo fallback guard: Sircilla/Palnadu/unmapped TS village must never fall back to Tamil Nadu
+  const sircillaRows = sheetRowsToStories([{
+    _rowNumber: 4,
+    headline: 'పదేళ్లలో 10 ప్రభుత్వ ఉద్యోగాలు! సత్తా చాటిన సిరిసిల్ల రైతు బిడ్డ',
+    full_article: `${validArticle32}\n\nగతంలో చెన్నై మరియు తమిళనాడు పరీక్షల అనుభవం కూడా సహకరించిందని పేర్కొన్నారు.`,
+    article_url: 'https://www.eenadu.net/test-sircilla-geo',
+    status: 'READY',
+    location: 'Sircilla'
+  }]);
+  const sircillaFmt = await formatStoryForPublish(sircillaRows[0], { imageUrl: '', sourceKind: 'backdrop_only', credit: '' }, REPO_ROOT, teluguCfgLive);
+  assert.equal(sircillaFmt.locationSignals.city, 'Sircilla');
+  assert.equal(sircillaFmt.locationSignals.state, 'Telangana');
+  assert.equal(sircillaFmt.locationSignals.geoCode, 'sircilla');
+
+  const villageFmt = await formatStoryForPublish({
+    ...sircillaRows[0],
+    id: 'village-ts',
+    sheetLocation: 'Jillella'
+  }, { imageUrl: '', sourceKind: 'backdrop_only', credit: '' }, REPO_ROOT, teluguCfgLive);
+  assert.equal(villageFmt.locationSignals.city, 'Jillella');
+  assert.equal(villageFmt.locationSignals.state, 'Telangana', 'Unmapped Telangana village must keep Telangana state even if body mentions Chennai/Tamil Nadu');
+
+  const palnaduFmt = await formatStoryForPublish({
+    ...sircillaRows[0],
+    id: 'palnadu-ap',
+    title: 'పల్నాడు జిల్లాలో కొత్త సాగునీటి ప్రాజెక్టు పనులు ప్రారంభం',
+    sheetLocation: 'Palnadu'
+  }, { imageUrl: '', sourceKind: 'backdrop_only', credit: '' }, REPO_ROOT, teluguCfgLive);
+  assert.equal(palnaduFmt.locationSignals.city, 'Palnadu');
+  assert.equal(palnaduFmt.locationSignals.state, 'Andhra Pradesh');
+  assert.equal(palnaduFmt.locationSignals.geoCode, 'palnadu');
 }
 
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, sheet, and reach tests passed.');

@@ -25,6 +25,11 @@
   "imageStatusColumn": "status",
   "videoStatusColumn": "video_status",
   "postMode": "carousel",
+  "drainAllReady": true,
+  "drainAllVideos": true,
+  "postCooldownSeconds": 15,
+  "videoCooldownSeconds": 60,
+  "urgentCooldownSeconds": 180,
   "fixedTemplate": "post-001",
   "preferredTemplates": [
     "post-001"
@@ -34,13 +39,13 @@
   "aiImageModel": "gpt-image-2.5-flare",
   "aiImageQuality": "low",
   "aiImageSize": "1024x1024",
-  "drainAllReady": true,
-  "postCooldownSeconds": 15,
   "constraints": {
     "minSlideChars": 300,
     "minTotalChars": 420,
     "maxStoryAgeHours": 72,
     "maxPostsPerRun": 1,
+    "urgentBurstMaxPosts": 2,
+    "maxVideoPostsPerRun": 25,
     "rejectWhitePoster": true,
     "holdSensitive": false
   },

@@ -2,9 +2,9 @@ name: EnrootOne — Video Reels & Shorts Auto-Post
 
 on:
   schedule:
-    # Peak IST Video Reels/Shorts waves: 10:15 AM, 4:15 PM, 10:15 PM IST (04:45, 10:45, 16:45 UTC)
-    # Single cron expression spaced 3h cleanly from Carousels (Overnight Off 10:16 PM-7:14 AM IST)
-    - cron: "45 4,10,16 * * *"
+    # Peak IST Video Reels/Shorts drain +1h catch-up: 10:15/11:15 AM, 4:15/5:15 PM, 10:15 PM IST
+    # Spaced cleanly from Carousels; drains all READY videos in the queue
+    - cron: "45 4,5,10,11,16 * * *"
   workflow_dispatch:
     inputs:
       channel:
@@ -40,7 +40,7 @@ concurrency:
 jobs:
   autopost-video:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

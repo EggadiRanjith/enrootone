@@ -458,6 +458,56 @@ async function publishItemWithChecks({
   }
 }
 
+/**
+ * Compute per-run post count cap and inter-post cooldown from queue urgency and mode.
+ * Video runs drain all READY clips up to maxVideoPostsPerRun; Carousels cap at 1 normally
+ * and auto-burst to urgentBurstMaxPosts (2) when 2+ 1-URGENT items are waiting.
+ */
+export function resolveRunLimits(freshPool = [], channel = {}, {
+  postMode = 'carousel',
+  flagsMaxPosts = null,
+  env = process.env,
+  isDryRun = false
+} = {}) {
+  const c = channel?.constraints || {};
+  const explicitMax = flagsMaxPosts || (Number(env?.MAX_POSTS_PER_RUN) || null);
+  const explicitDelay = (env?.POST_DELAY_SECONDS !== undefined && env?.POST_DELAY_SECONDS !== '')
+    ? Number(env.POST_DELAY_SECONDS)
+    : null;
+
+  if (postMode === 'video') {
+    const drainAll = channel?.drainAllVideos !== false;
+    const maxPosts = explicitMax || (drainAll ? (Number(c.maxVideoPostsPerRun) || 25) : (Number(c.maxPostsPerRun) || 1));
+    const cooldownSeconds = explicitDelay ?? Number(channel?.videoCooldownSeconds ?? channel?.postCooldownSeconds ?? 60);
+    return {
+      maxPosts,
+      cooldownSeconds,
+      postDelayMs: isDryRun ? 0 : Math.max(0, cooldownSeconds) * 1000,
+      urgentCount: 0,
+      isUrgentBurst: false
+    };
+  }
+
+  const urgentCount = (Array.isArray(freshPool) ? freshPool : [])
+    .filter(s => Number(s?.priorityRank) === 1).length;
+  const isUrgentBurst = !explicitMax && urgentCount >= 2;
+  const maxPosts = isUrgentBurst
+    ? (Number(c.urgentBurstMaxPosts) || 2)
+    : (explicitMax || Number(c.maxPostsPerRun) || 1);
+  const cooldownSeconds = explicitDelay ?? (
+    isUrgentBurst
+      ? Number(channel?.urgentCooldownSeconds ?? 180)
+      : Number(channel?.postCooldownSeconds ?? 15)
+  );
+  return {
+    maxPosts,
+    cooldownSeconds,
+    postDelayMs: isDryRun ? 0 : Math.max(0, cooldownSeconds) * 1000,
+    urgentCount,
+    isUrgentBurst
+  };
+}
+
 async function run() {
   await loadLocalEnv(path.join(REPO_ROOT, '.env'));
   const flags = parseFlags(process.argv.slice(2));
@@ -489,9 +539,7 @@ async function run() {
   const outChannelRoot = path.join(OUT_ROOT, stateKey);
 
   const retentionHours = Number(process.env.RETENTION_HOURS) || 72;
-  const maxPosts = flags.maxPosts || Number(process.env.MAX_POSTS_PER_RUN) || Number(c.maxPostsPerRun) || 10;
   const videoFrames = Math.max(93, Math.round((Number(channel.videoDurationSeconds) || 3.1) * 30));
-  const postDelayMs = flags.dryRun ? 0 : (Number(process.env.POST_DELAY_SECONDS ?? channel.postCooldownSeconds ?? 15) * 1000);
   const keepLocal = flags.dryRun || process.env.KEEP_LOCAL_PNGS === 'true';
   const useBalanced = process.env.BALANCED_REGIONS === 'true' || Boolean(channel.balancedRegions);
   const allowLivePublish = !flags.dryRun && process.env.REQUIRE_APPROVAL !== 'true' && channel.autoPostEnabled !== false;
@@ -632,6 +680,15 @@ async function run() {
     return;
   }
 
+  const { maxPosts, cooldownSeconds, postDelayMs, urgentCount, isUrgentBurst } = resolveRunLimits(freshPool, channel, {
+    postMode,
+    flagsMaxPosts: flags.maxPosts,
+    env: process.env,
+    isDryRun: flags.dryRun
+  });
+  if (isUrgentBurst) {
+    console.log(`[${channel.id}] Urgent burst active (${urgentCount} 1-URGENT stories queued) -> max=${maxPosts}, cooldown=${cooldownSeconds}s.`);
+  }
   const targetCount = Math.min(freshPool.length, maxPosts);
   const useChronologicalOnly = process.env.CHRONOLOGICAL_ONLY === 'true';
   let learnings = null;
@@ -642,7 +699,7 @@ async function run() {
   const candidatePool = useBalanced
     ? pickBalancedBatch(rankedPool, rankedPool.length, state)
     : rankedPool;
-  console.log(`[${channel.id}] (${channel.postingBrand || channel.brandName}) Draining up to ${targetCount} READY stories (${freshPool.length} queued, mode=${postMode}, dryRun=${flags.dryRun}).`);
+  console.log(`[${channel.id}] (${channel.postingBrand || channel.brandName}) Draining up to ${targetCount} READY stories (${freshPool.length} queued, mode=${postMode}, cooldown=${cooldownSeconds}s, dryRun=${flags.dryRun}).`);
 
   const needsBatchRenderer = !flags.skipRender && candidatePool.some(s => !s.videoUrl);
   const batchRenderer = needsBatchRenderer ? await createBatchRenderer(REPO_ROOT) : null;

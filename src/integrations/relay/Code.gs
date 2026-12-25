@@ -32,7 +32,7 @@ function detectChannelId(ss) {
   return 'telugu';
 }
 
-var TELUGU_HEADERS_28 = [
+var CURATOR_HEADERS_32 = [
   'headline',
   'full_article',
   'post_description',
@@ -46,7 +46,10 @@ var TELUGU_HEADERS_28 = [
   'first_comment',
   'kicker_title',
   'highlight_words',
-  'yt_title',
+  'seo_title',
+  'meta_description',
+  'slug',
+  'web_highlights',
   'location',
   'beat',
   'keywords',
@@ -55,6 +58,7 @@ var TELUGU_HEADERS_28 = [
   'priority',
   'ab_variant',
   'created_at',
+  'web_status',
   'decision_reason',
   'posted_at',
   'live_links',
@@ -62,6 +66,7 @@ var TELUGU_HEADERS_28 = [
   'perf_summary',
   'perf_verdict'
 ];
+var TELUGU_HEADERS_28 = CURATOR_HEADERS_32;
 
 function normalizeHeader(h) {
   return String(h || '').toLowerCase().trim().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
@@ -71,11 +76,23 @@ function formatIstNow() {
   return Utilities.formatDate(new Date(), 'Asia/Kolkata', 'yyyy-MM-dd HH:mm');
 }
 
+function parseIstCellTimestampMs(val) {
+  if (!val) return NaN;
+  if (val instanceof Date && !isNaN(val.getTime())) return val.getTime();
+  var s = String(val).trim();
+  if (!s) return NaN;
+  var m = s.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?$/);
+  if (m) {
+    return Date.parse(m[1] + '-' + m[2] + '-' + m[3] + 'T' + m[4] + ':' + m[5] + ':' + (m[6] || '00') + '+05:30');
+  }
+  return Date.parse(s);
+}
+
 function onOpen() {
   try {
     SpreadsheetApp.getUi()
       .createMenu('EnrootOne')
-      .addItem('Setup & Clean Workbook (A-AB)', 'setupEnrootOneWorkbook')
+      .addItem('Setup & Clean Workbook (A-AF)', 'setupEnrootOneWorkbook')
       .addItem('Normalize Queue Rows', 'normalizeQueuedRows')
       .addItem('Archive Completed Rows', 'archiveOldRows')
       .addToUi();
@@ -155,10 +172,13 @@ function normalizeQueuedRowsUnlocked() {
   var videoStatusIdx = info.map.video_status;
   var videoUrlIdx = info.map.video_url;
   var formatIdx = info.map.format_target;
+  var priorityIdx = info.map.priority;
   var createdIdx = info.map.created_at;
+  var reasonIdx = info.map.decision_reason;
 
   var startRow = Math.max(2, lastRow - MAX_SCAN_ROWS + 1);
   var values = sheet.getRange(startRow, 1, lastRow - startRow + 1, lastCol).getValues();
+  var nowMs = Date.now();
   var nowIst = formatIstNow();
   var updated = 0;
 
@@ -169,12 +189,38 @@ function normalizeQueuedRowsUnlocked() {
     var vst = videoStatusIdx !== undefined ? String(r[videoStatusIdx] || '').trim().toUpperCase() : '';
     var vurl = videoUrlIdx !== undefined ? String(r[videoUrlIdx] || '').trim() : '';
     var fmt = formatIdx !== undefined ? String(r[formatIdx] || '').trim().toUpperCase() : '';
+    var prio = priorityIdx !== undefined ? String(r[priorityIdx] || '').trim().toUpperCase() : '';
     var hasVideo = Boolean(vurl) && !/^(?:none|no|na|n\/a|null|-+)$/i.test(vurl);
+    var createdMs = createdIdx !== undefined ? parseIstCellTimestampMs(r[createdIdx]) : NaN;
 
     if (createdIdx !== undefined && !String(r[createdIdx] || '').trim() && String(r[0] || '').trim()) {
       sheet.getRange(rowNum, createdIdx + 1).setValue(nowIst);
+      createdMs = nowMs;
       updated += 1;
     }
+
+    // Priority shelf-life auto-expiry (never auto-expire HOLD or FAILED rows)
+    if (!isNaN(createdMs) && (st === 'READY' || vst === 'READY')) {
+      var ttlHours = 48;
+      if (prio.indexOf('4') === 0 || prio.indexOf('FILLER') !== -1) ttlHours = 12;
+      else if (prio.indexOf('3') === 0 || prio.indexOf('NORMAL') !== -1) ttlHours = 24;
+      if (((nowMs - createdMs) / 3600000) > ttlHours) {
+        if (st === 'READY' && statusIdx !== undefined) {
+          sheet.getRange(rowNum, statusIdx + 1).setValue('SKIPPED');
+          st = 'SKIPPED';
+          updated += 1;
+        }
+        if (vst === 'READY' && videoStatusIdx !== undefined) {
+          sheet.getRange(rowNum, videoStatusIdx + 1).setValue('SKIPPED');
+          vst = 'SKIPPED';
+          updated += 1;
+        }
+        if (reasonIdx !== undefined && !String(r[reasonIdx] || '').trim()) {
+          sheet.getRange(rowNum, reasonIdx + 1).setValue('Auto-expired: stale wave item (>' + ttlHours + 'h)');
+        }
+      }
+    }
+
     if (videoStatusIdx !== undefined && !hasVideo) {
       var imgDone = (st === 'POSTED' || st === 'SKIPPED' || st === 'N/A');
       if (fmt === 'CAROUSEL_ONLY' || (imgDone && (vst === 'READY' || !vst))) {
@@ -413,7 +459,8 @@ function archiveOldRows(preserveLatestCount) {
       var vst = (videoIdx !== undefined) ? String(values[i][videoIdx] || '').trim().toUpperCase() : 'N/A';
       var imgDone = (st === 'POSTED' || st === 'SKIPPED' || st === 'N/A');
       var vidDone = (vst === 'POSTED' || vst === 'SKIPPED' || vst === 'N/A');
-      // FAILED and HOLD rows are NEVER auto-archived so they stay visible for attention on Sheet1
+      // FAILED, HOLD, and pending READY social rows stay visible on Sheet1;
+      // web_status stays non-blocking until the static website builder goes live.
       if (imgDone && vidDone) {
         var mappedRow = [];
         for (var c = 0; c < archWidth; c++) mappedRow.push('');
@@ -454,11 +501,12 @@ function applyWorkbookSheetFormatting(sheet, channelId) {
     9: ['READY', 'HOLD', 'POSTED', 'SKIPPED', 'N/A', 'FAILED'],
     10: ['READY', 'HOLD', 'POSTED', 'SKIPPED', 'N/A', 'FAILED'],
     12: ['BREAKING', 'BIG STORY', 'ALERT', 'POLICY', 'TRENDING', 'EXCLUSIVE', 'SPOTLIGHT', 'NO_TITLE'],
-    16: beatsList,
-    18: ['SAVABLE_GUIDE', 'URGENT_ALERT', 'EMOTIONAL_HUMAN', 'LOCAL_PRIDE', 'DEBATE_POLL', 'STRICT_FACTUAL'],
-    19: ['AUTO', 'CAROUSEL_ONLY', 'REEL_ONLY', 'BOTH', 'HOLD', 'SKIP'],
-    20: ['1-URGENT', '2-HIGH', '3-NORMAL', '4-FILLER'],
-    28: ['🔥 WINNER', '✅ SOLID', '⚠️ LOW_REACH', '⏳ MEASURING', '❌ UNAVAILABLE']
+    19: beatsList,
+    21: ['SAVABLE_GUIDE', 'URGENT_ALERT', 'EMOTIONAL_HUMAN', 'LOCAL_PRIDE', 'DEBATE_POLL', 'STRICT_FACTUAL'],
+    22: ['AUTO', 'ALL', 'CAROUSEL_ONLY', 'REEL_ONLY', 'BOTH', 'SOCIAL_ONLY', 'WEB_ONLY', 'HOLD', 'SKIP'],
+    23: ['1-URGENT', '2-HIGH', '3-NORMAL', '4-FILLER'],
+    26: ['READY', 'PUBLISHED', 'HOLD', 'SKIPPED', 'N/A', 'FAILED'],
+    32: ['🔥 WINNER', '✅ SOLID', '⚠️ LOW_REACH', '⏳ MEASURING', '❌ UNAVAILABLE']
   };
   Object.keys(validations).forEach(function (colStr) {
     var colNum = Number(colStr);
@@ -470,7 +518,7 @@ function applyWorkbookSheetFormatting(sheet, channelId) {
   });
 
   var rules = [];
-  var stRange = [sheet.getRange(2, 9, maxRows, 2)];
+  var stRange = [sheet.getRange(2, 9, maxRows, 2), sheet.getRange(2, 26, maxRows, 1)];
   var addEq = function (rangeList, txt, bg, fg) {
     rules.push(
       SpreadsheetApp.newConditionalFormatRule()
@@ -483,10 +531,11 @@ function applyWorkbookSheetFormatting(sheet, channelId) {
   };
   addEq(stRange, 'READY', '#DBEAFE', '#1E3A8A');
   addEq(stRange, 'POSTED', '#DCFCE7', '#14532D');
+  addEq(stRange, 'PUBLISHED', '#DCFCE7', '#14532D');
   addEq(stRange, 'HOLD', '#FEF9C3', '#713F12');
   addEq(stRange, 'SKIPPED', '#F3F4F6', '#4B5563');
   addEq(stRange, 'FAILED', '#FEE2E2', '#991B1B');
-  var verdictRange = [sheet.getRange(2, 28, maxRows, 1)];
+  var verdictRange = [sheet.getRange(2, 32, maxRows, 1)];
   addEq(verdictRange, '🔥 WINNER', '#FEF08A', '#854D0E');
   addEq(verdictRange, '⚠️ LOW_REACH', '#FED7AA', '#9A3412');
   addEq(verdictRange, '❌ UNAVAILABLE', '#F3F4F6', '#4B5563');
@@ -538,10 +587,10 @@ function alignSheetToCanonicalHeaders(sheet, expectedHeaders) {
 
 /**
  * Universal one-click clean reset & upgrade for Telugu OR India Workbook:
- * 1) Re-aligns Archive cleanly to exact 28-column schema (drops any stray/29th header)
+ * 1) Re-aligns Archive cleanly to exact 32-column schema (A-AF)
  * 2) Moves ALL existing records from Sheet1 safely into Archive (marking stuck READY/empty video_status cleanly)
- * 3) Clears Sheet1 below headers & sets exact 28-column schema (A-AB) with dropdowns & color rules
- * 4) Creates/populates Growth_Playbook and formula-driven Dashboard tabs
+ * 3) Clears Sheet1 below headers & sets exact 32-column schema (A-AF) with dropdowns & color rules
+ * 4) Creates/populates Growth_Playbook and 3-card formula-driven Dashboard tabs
  */
 function setupEnrootOneWorkbook() {
   return withScriptLock(function () {
@@ -551,9 +600,9 @@ function setupEnrootOneWorkbook() {
     var main = ss.getSheets()[0];
     var archive = ss.getSheetByName('Archive') || ss.insertSheet('Archive');
 
-    alignSheetToCanonicalHeaders(archive, TELUGU_HEADERS_28);
-    var targetMap = buildCanonicalMap(TELUGU_HEADERS_28);
-    var archWidth = TELUGU_HEADERS_28.length;
+    alignSheetToCanonicalHeaders(archive, CURATOR_HEADERS_32);
+    var targetMap = buildCanonicalMap(CURATOR_HEADERS_32);
+    var archWidth = CURATOR_HEADERS_32.length;
 
     var lastRow = main.getLastRow();
     var lastCol = main.getLastColumn();
@@ -566,17 +615,20 @@ function setupEnrootOneWorkbook() {
         for (var c = 0; c < archWidth; c++) outRow.push('');
         for (var mc = 0; mc < mainInfo.headers.length; mc++) {
           var key = mainInfo.headers[mc];
+          if (key === 'yt_title') key = 'seo_title';
           if (key && targetMap[key] !== undefined) {
             outRow[targetMap[key]] = vals[i][mc];
           }
         }
         var st = String(outRow[8] || '').trim().toUpperCase();
         var vst = String(outRow[9] || '').trim().toUpperCase();
+        var wst = String(outRow[25] || '').trim().toUpperCase();
         var vurl = String(outRow[5] || '').trim();
         var hasVid = Boolean(vurl) && !/^(?:none|no|na|n\/a|null|-+)$/i.test(vurl);
         if (st === 'READY') outRow[8] = 'SKIPPED';
         if (!hasVid && (vst === 'READY' || !vst)) outRow[9] = 'N/A';
         else if (vst === 'READY') outRow[9] = 'SKIPPED';
+        if (!wst) outRow[25] = 'N/A';
         if (outRow[0]) toAppend.push(outRow);
       }
       if (toAppend.length > 0) {
@@ -590,11 +642,11 @@ function setupEnrootOneWorkbook() {
       main.getRange(1, 1, Math.max(1, lastRow), Math.max(lastCol, archWidth)).clearContent();
     }
 
-    main.getRange(1, 1, 1, TELUGU_HEADERS_28.length).setValues([TELUGU_HEADERS_28]);
+    main.getRange(1, 1, 1, CURATOR_HEADERS_32.length).setValues([CURATOR_HEADERS_32]);
     applyWorkbookSheetFormatting(main, channelId);
 
     archive.setFrozenRows(1);
-    archive.getRange(1, 1, 1, TELUGU_HEADERS_28.length)
+    archive.getRange(1, 1, 1, CURATOR_HEADERS_32.length)
       .setBackground('#1F2937')
       .setFontColor('#FFFFFF')
       .setFontWeight('bold');
@@ -604,32 +656,57 @@ function setupEnrootOneWorkbook() {
       handleUpdatePlaybook({
         rows: [
           ['Section', 'Topic / Rule', 'Status', 'Evidence / Metrics', 'Gemini Scheduler Action', 'Updated (IST)'],
-          ['SETUP', 'Playbook Ready', 'INFO', 'Awaiting first npm run growth:sync', 'Read Sheet1 + Archive last 40 rows for 72h dedup; fill A-V.', formatIstNow()],
+          ['SETUP', 'Playbook Ready', 'INFO', 'Awaiting first npm run growth:sync', 'Read Sheet1 + Archive last 40 rows for 72h dedup; fill A-Z (leave AA-AF empty).', formatIstNow()],
           ['RULE', 'Kicker Masthead Variety', 'DOUBLE_DOWN', '7 Editorial Mastheads + NO_TITLE', 'Set kicker_title explicitly: BREAKING / ALERT / POLICY / TRENDING / EXCLUSIVE / SPOTLIGHT / BIG STORY / NO_TITLE.', formatIstNow()],
-          ['RULE', isIndia ? 'India SEO & City Geo Push' : 'Telugu SEO & Geo Push', 'DOUBLE_DOWN', 'Meta locationId + YT Shorts Search', isIndia ? 'Always fill location (Indian city/state), yt_title (<=95 chars + #Shorts), and 5-8 search keywords.' : 'Always fill location (AP/TS city), yt_title (<=95 chars + #Shorts), and 5-8 bilingual keywords.', formatIstNow()]
+          ['RULE', isIndia ? 'India SEO & City Geo Push' : 'Telugu SEO & Geo Push', 'DOUBLE_DOWN', 'Website SEO + Meta Geo + YT Shorts', isIndia ? 'Always fill seo_title, meta_description, slug, web_highlights, location, and 6-8 search keywords.' : 'Always fill seo_title, meta_description, slug, web_highlights, location (AP/TS city), and 6-8 keywords.', formatIstNow()]
         ]
       });
     }
 
     var dash = ss.getSheetByName('Dashboard') || ss.insertSheet('Dashboard');
     dash.clearContents();
-    dash.getRange(1, 1, 10, 2).setValues([
-      [isIndia ? 'EnrootOne India Live Queue Monitor' : 'EnrootOne Telugu Live Queue Monitor', 'Count / Value'],
+    var titleText = isIndia ? 'EnrootOne India News — Live Operations Command' : 'EnrootOne Telugu News — Live Operations Command';
+    dash.getRange(1, 1, 1, 8).merge()
+      .setValue(titleText)
+      .setBackground('#111827')
+      .setFontColor('#FFFFFF')
+      .setFontWeight('bold')
+      .setFontSize(13);
+    dash.getRange(3, 1, 8, 2).setValues([
+      ['LIVE QUEUE STATUS', 'Count'],
       ['Carousel READY (Sheet1)', '=IFERROR(COUNTIF(Sheet1!I2:I,"READY"),0)'],
-      ['Reel READY (Sheet1)', '=IFERROR(COUNTIF(Sheet1!J2:J,"READY"),0)'],
+      ['Video Reel READY (Sheet1)', '=IFERROR(COUNTIF(Sheet1!J2:J,"READY"),0)'],
+      ['Website READY (Sheet1)', '=IFERROR(COUNTIF(Sheet1!Z2:Z,"READY"),0)'],
+      ['1-URGENT Waiting (Sheet1)', '=IFERROR(COUNTIF(Sheet1!W2:W,"1-URGENT"),0)'],
+      ['2-HIGH Waiting (Sheet1)', '=IFERROR(COUNTIF(Sheet1!W2:W,"2-HIGH"),0)'],
       ['HOLD for Review (Sheet1)', '=IFERROR(COUNTIF(Sheet1!I2:I,"HOLD")+COUNTIF(Sheet1!J2:J,"HOLD"),0)'],
-      ['FAILED Needs Attention (Sheet1)', '=IFERROR(COUNTIF(Sheet1!I2:I,"FAILED")+COUNTIF(Sheet1!J2:J,"FAILED"),0)'],
-      ['SKIPPED (Sheet1)', '=IFERROR(COUNTIF(Sheet1!I2:I,"SKIPPED"),0)'],
-      ['Archived Historical Records', '=IFERROR(COUNTA(Archive!A2:A),0)'],
-      ['Measured Winners (🔥 WINNER)', '=IFERROR(COUNTIF(Sheet1!AB2:AB,"🔥 WINNER")+COUNTIF(Archive!AB2:AB,"🔥 WINNER"),0)'],
-      ['Low Reach Posts (⚠️ LOW_REACH)', '=IFERROR(COUNTIF(Sheet1!AB2:AB,"⚠️ LOW_REACH")+COUNTIF(Archive!AB2:AB,"⚠️ LOW_REACH"),0)'],
-      ['Combined Measured Views (All Time)', '=IFERROR(SUM(Sheet1!Z2:Z)+SUM(Archive!Z2:Z),0)']
+      ['FAILED Needs Attention (Sheet1)', '=IFERROR(COUNTIF(Sheet1!I2:I,"FAILED")+COUNTIF(Sheet1!J2:J,"FAILED"),0)']
     ]);
-    dash.getRange(1, 1, 1, 2).setBackground('#111827').setFontColor('#FFFFFF').setFontWeight('bold');
-    dash.setFrozenRows(1);
-    dash.autoResizeColumns(1, 2);
+    dash.getRange(3, 4, 8, 2).setValues([
+      ['TODAY & ARCHIVE TELEMETRY', 'Value'],
+      ['Added Today (IST)', '=IFERROR(COUNTIFS(Sheet1!Y2:Y,">="&TODAY(),Sheet1!Y2:Y,"<"&(TODAY()+1))+COUNTIF(Sheet1!Y2:Y,TEXT(TODAY(),"yyyy-mm-dd")&"*")+COUNTIFS(Archive!Y2:Y,">="&TODAY(),Archive!Y2:Y,"<"&(TODAY()+1))+COUNTIF(Archive!Y2:Y,TEXT(TODAY(),"yyyy-mm-dd")&"*"),0)'],
+      ['Posted Today (IST)', '=IFERROR(COUNTIFS(Sheet1!AB2:AB,">="&TODAY(),Sheet1!AB2:AB,"<"&(TODAY()+1))+COUNTIF(Sheet1!AB2:AB,TEXT(TODAY(),"yyyy-mm-dd")&"*")+COUNTIFS(Archive!AB2:AB,">="&TODAY(),Archive!AB2:AB,"<"&(TODAY()+1))+COUNTIF(Archive!AB2:AB,TEXT(TODAY(),"yyyy-mm-dd")&"*"),0)'],
+      ['SKIPPED Rows (Sheet1)', '=IFERROR(COUNTIF(Sheet1!I2:I,"SKIPPED"),0)'],
+      ['Archived Historical Records', '=IFERROR(COUNTA(Archive!A2:A),0)'],
+      ['Measured Winners (🔥 WINNER)', '=IFERROR(COUNTIF(Sheet1!AF2:AF,"🔥 WINNER")+COUNTIF(Archive!AF2:AF,"🔥 WINNER"),0)'],
+      ['Low Reach Posts (⚠️ LOW_REACH)', '=IFERROR(COUNTIF(Sheet1!AF2:AF,"⚠️ LOW_REACH")+COUNTIF(Archive!AF2:AF,"⚠️ LOW_REACH"),0)'],
+      ['Combined Measured Views (All Time)', '=IFERROR(SUM(Sheet1!AD2:AD)+SUM(Archive!AD2:AD),0)']
+    ]);
+    dash.getRange(3, 7, 6, 2).setValues([
+      ['FORMAT SPLIT (SHEET1)', 'Count'],
+      ['CAROUSEL_ONLY', '=IFERROR(COUNTIF(Sheet1!V2:V,"CAROUSEL_ONLY"),0)'],
+      ['REEL_ONLY', '=IFERROR(COUNTIF(Sheet1!V2:V,"REEL_ONLY"),0)'],
+      ['ALL / BOTH', '=IFERROR(COUNTIF(Sheet1!V2:V,"ALL")+COUNTIF(Sheet1!V2:V,"BOTH"),0)'],
+      ['WEB_ONLY', '=IFERROR(COUNTIF(Sheet1!V2:V,"WEB_ONLY"),0)'],
+      ['SOCIAL_ONLY', '=IFERROR(COUNTIF(Sheet1!V2:V,"SOCIAL_ONLY"),0)']
+    ]);
+    dash.getRange(3, 1, 1, 2).setBackground('#1E3A8A').setFontColor('#FFFFFF').setFontWeight('bold');
+    dash.getRange(3, 4, 1, 2).setBackground('#1E3A8A').setFontColor('#FFFFFF').setFontWeight('bold');
+    dash.getRange(3, 7, 1, 2).setBackground('#1E3A8A').setFontColor('#FFFFFF').setFontWeight('bold');
+    dash.setFrozenRows(2);
+    dash.autoResizeColumns(1, 8);
 
-    return { channel: channelId, archivedRowsCleared: Math.max(0, lastRow - 1), headers: TELUGU_HEADERS_28.length };
+    return { channel: channelId, archivedRowsCleared: Math.max(0, lastRow - 1), headers: CURATOR_HEADERS_32.length };
   });
 }
 

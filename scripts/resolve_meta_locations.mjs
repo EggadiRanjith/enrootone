@@ -21,6 +21,7 @@ const GRAPH_BASE = 'https://graph.facebook.com/v21.0';
 export const TARGET_CITIES_BY_CHANNEL = {
   telugu: [
     { code: 'hyderabad', query: 'Hyderabad', state: 'Telangana', lat: 17.385, lng: 78.4867 },
+    { code: 'sircilla', query: 'Sircilla', state: 'Telangana', lat: 18.3895, lng: 78.8091 },
     { code: 'warangal', query: 'Warangal', state: 'Telangana', lat: 17.9689, lng: 79.5941 },
     { code: 'karimnagar', query: 'Karimnagar', state: 'Telangana', lat: 18.4386, lng: 79.1288 },
     { code: 'nizamabad', query: 'Nizamabad', state: 'Telangana', lat: 18.6725, lng: 78.0941 },
@@ -28,6 +29,7 @@ export const TARGET_CITIES_BY_CHANNEL = {
     { code: 'nalgonda', query: 'Nalgonda', state: 'Telangana', lat: 17.0575, lng: 79.269 },
     { code: 'siddipet', query: 'Siddipet', state: 'Telangana', lat: 18.1019, lng: 78.852 },
     { code: 'tirupati', query: 'Tirupati', state: 'Andhra Pradesh', lat: 13.6288, lng: 79.4192 },
+    { code: 'palnadu', query: 'Narasaraopet Palnadu', state: 'Andhra Pradesh', lat: 16.2351, lng: 80.0493 },
     { code: 'amaravati', query: 'Amaravati Andhra Pradesh', state: 'Andhra Pradesh', lat: 16.573, lng: 80.3575 },
     { code: 'vijayawada', query: 'Vijayawada', state: 'Andhra Pradesh', lat: 16.5062, lng: 80.648 },
     { code: 'visakhapatnam', query: 'Visakhapatnam', state: 'Andhra Pradesh', lat: 17.6868, lng: 83.2185 },

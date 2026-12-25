@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 136,
   "seen": {
-    "s_f3050835": 1797950832831,
     "s_629b6346": 1797958049751,
     "s_680e5ee8": 1797965264639,
     "s_14e94e71": 1797969868982,
@@ -51,9 +50,48 @@
     "s_92c4d4ab": 1798145229343,
     "s_d28fd32a": 1798163208855,
     "s_871497fd": 1798184815086,
-    "s_4db55e1c": 1798206450248
+    "s_4db55e1c": 1798206450248,
+    "s_3c9cf80e": 1798211665499
   },
   "published": [
+    {
+      "id": "s_3c9cf80e",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "Mumbai, Maharashtra",
+      "beat": "Economy & Markets",
+      "audience": "Investors, Taxpayers & Savers",
+      "title": "Failed UPI, ATM or IMPS? RBI Orders ₹100 Daily Auto-Compensation Without Complaints",
+      "link": "https://www.livemint.com/money/failed-upi-transactions-to-earn-customers-100-per-day-rbi-makes-automatic-compensation-mandatory-11798177431204.html",
+      "presetId": "post-001",
+      "category": "ALERT",
+      "kicker": "ALERT",
+      "sheetLocation": "Mumbai",
+      "viralityAngle": "SAVABLE_GUIDE",
+      "priority": "1-URGENT",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": "",
+      "mode": "carousel",
+      "slides": 3,
+      "durationSeconds": null,
+      "hookTrimSec": 0,
+      "headlineLength": 83,
+      "istHour": 20,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "gemini_editorial",
+      "mediaCredit": "Illustrative Visual: EnrootOne Desk",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/16sX201wIxbSUsSthBXjQ1kGTBUI4czc_ (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144656083455582",
+      "instagramId": "18211845502372255",
+      "instagramPermalink": "https://www.instagram.com/p/DhYExi9hu9Q/",
+      "instagramCommentId": "18086959772357142",
+      "facebookCommentId": "122144656083455582_1127412007001441",
+      "instagramStoryId": "18374058844247983",
+      "at": 1798211665499
+    },
     {
       "id": "s_4db55e1c",
       "channelId": "india",
@@ -833,28 +871,6 @@
       "instagramCommentId": "17930109468462896",
       "facebookCommentId": "122143984659455582_1663176545544643",
       "at": 1797958049751
-    },
-    {
-      "id": "s_f3050835",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "CUET PG 2027 Registration Opens: Apply by Jan 11 at nta.gov.in; Exams March 2",
-      "link": "https://indianexpress.com/article/education/cuet-pg-2027-application-out-nta-gov-in-steps-register-eligibility-criteria-registration-fee-exam-date-11015901/",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Indian Express",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/11TZxkh6G_biujEkzeTzwD-5wxTJPqZI_ (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143966563455582",
-      "instagramId": "18483299983140604",
-      "instagramCommentId": "17947614189387399",
-      "facebookCommentId": "122143966563455582_1679082060897998",
-      "at": 1797950832831
     }
   ],
   "failed": [],

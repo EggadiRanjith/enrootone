@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-25",
+  "channelId": "india",
+  "articles": [
+    {
+      "id": "s_3c9cf80e",
+      "slug": "rbi-failed-upi-100-daily-auto-compensation-rules-2026",
+      "channelId": "india",
+      "lang": "en",
+      "mode": "carousel",
+      "istDate": "2026-12-25",
+      "publishedAt": "2026-12-25T15:10:00.000Z",
+      "updatedAt": "2026-12-25T15:14:29.491Z",
+      "headline": "Failed UPI, ATM or IMPS? RBI Orders ₹100 Daily Auto-Compensation Without Complaints",
+      "seoTitle": "RBI Failed UPI Rules 2026: ₹100 Daily Auto-Compensation Guide",
+      "metaDescription": "RBI mandates ₹100 daily automatic compensation for delayed reversals of failed UPI, ATM, IMPS, and card payments with no customer complaint required.",
+      "kicker": "ALERT",
+      "beat": "Economy & Markets",
+      "locationDisplay": "Mumbai, Maharashtra",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "paragraphs": [
+        "The Reserve Bank of India has issued new customer protection directions mandating ₹100 per day automatic compensation when failed UPI, ATM, IMPS, or card debits miss reversal deadlines.",
+        "Effective immediately from December 24, 2026, the RBI (Digital Payments – Customer Protection) Directions, 2026 apply across banks and non-bank payment operators for domestic transactions. Failed person-to-person UPI transfers must be reversed within T+1 day, while unconfirmed merchant UPI payments carry a T+5 day limit. Failed ATM cash debits and PoS or e-commerce card debits must reverse within T+5 days, and IMPS failures within T+1 day.",
+        "For every day past those deadlines, banks must credit ₹100 automatically with no complaint required. Separate timelines also cover AePS, APBS, NACH, and prepaid wallets. Third-party apps like Google Pay and PhonePe must offer simple in-app reporting with unique tracking numbers, and unresolved delays can be escalated to the RBI Integrated Ombudsman Scheme, 2026."
+      ],
+      "highlights": [
+        "Key Takeaways:",
+        "RBI Digital Payments Directions, 2026 require ₹100/day automatic compensation for failed transactions delayed beyond reversal timelines.",
+        "Reversal limits are T+1 day for P2P UPI and IMPS, and T+5 days for merchant UPI, failed ATM withdrawals, and PoS or online card payments.",
+        "Payment apps like Google Pay and PhonePe must provide simple in-app dispute filing with unique tracking reference numbers."
+      ],
+      "faqs": [
+        {
+          "q": "Do customers need to file a complaint to get ₹100 per day?",
+          "a": "No. RBI mandates that the ₹100 per day compensation must be credited automatically without filing a claim or complaint."
+        },
+        {
+          "q": "What if the bank still misses the deadline without paying?",
+          "a": "Customers can escalate unresolved refund delays directly to the RBI Integrated Ombudsman Scheme, 2026."
+        }
+      ],
+      "imageUrl": "",
+      "isDriveHosted": false,
+      "imageCredit": "Illustrative Visual: EnrootOne Desk",
+      "youtubeId": "",
+      "instagramUrl": "https://www.instagram.com/p/DhYExi9hu9Q/",
+      "facebookUrl": "https://www.facebook.com/1298533613339134_122144656083455582",
+      "publisher": "Livemint",
+      "sourceUrl": "https://www.livemint.com/money/failed-upi-transactions-to-earn-customers-100-per-day-rbi-makes-automatic-compensation-mandatory-11798177431204.html",
+      "viralityAngle": "SAVABLE_GUIDE",
+      "isSensitive": false,
+      "adSenseAllowed": true,
+      "keepForever": true,
+      "keywords": [
+        "RBI failed UPI compensation",
+        "100 rupee daily UPI refund",
+        "RBI digital payment rules 2026",
+        "ATM failed withdrawal T+5",
+        "IMPS reversal deadline",
+        "PhonePe Google Pay complaint",
+        "RBI Ombudsman 2026"
+      ],
+      "tags": [
+        "#RBI",
+        "#UPI",
+        "#DigitalPayments",
+        "#PersonalFinance",
+        "#BankingRules",
+        "#IndiaNews",
+        "#EnrootIndia"
+      ]
+    }
+  ]
+}

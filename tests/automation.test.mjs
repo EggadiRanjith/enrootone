@@ -12,6 +12,9 @@ import { destroyCloudinaryAssets, extractCloudinaryAssetFromUrl, uploadTempPngsT
 import { buildYoutubeShortTitle, isYoutubeConfigured, postYoutubeFirstComment, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
 import { computeCenterFocusTransform, interpolateFocusX, resolveVideoMastheadVisibility } from '../src/video/layout_policy.mjs';
 import os from 'node:os';
+import fsPromises from 'node:fs/promises';
+import { appendStoryToWebArchive, buildWebArticleRecord, loadAllWebArticles, optimizeWebImageUrl, pruneExpiredWebShards, publishStoryToWebArchive, shouldPublishStoryToWeb } from '../src/automation/web_publisher.mjs';
+import { buildPagesBundle } from '../scripts/build_pages.mjs';
 import { computeCenterFocusKeyframesFromRgb, computeSmartHookStartSec } from '../src/automation/render_video.mjs';
 import { loadLocalEnv, resolveChannelCredentials, resolveChannelSheetSource } from '../src/automation/env_loader.mjs';
 import { pickChannelMaxReelSeconds, rankStoriesForReach, scoreStoryReachPotential, shouldPublishToFacebookFeed } from '../src/automation/reach_router.mjs';
@@ -2357,8 +2360,8 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
 
 // 41. Safety gate hardening (STRICT_FACTUAL, PII, inline hashtags, ellipsis, emoji overload, yt_title) & viral reach scoring
 {
-  const testTelCfg = loadChannelConfig(REPO_ROOT, 'telugu');
-  const testIndCfg = loadChannelConfig(REPO_ROOT, 'india');
+  const testTelCfg = await loadChannelConfig(REPO_ROOT, 'telugu');
+  const testIndCfg = await loadChannelConfig(REPO_ROOT, 'india');
 
   // 41a. Expanded SENSITIVE_RE coverage in Telugu and English
   const teSensitive = {
@@ -2541,6 +2544,183 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
   assert.ok(hotNum > staleNum + 20, `Expected breaking utility photo score (${hotNum}) >> stale filler (${staleNum})`);
   const rankedReach = rankStoriesForReach([staleFiller, breakingUtility], testTelCfg);
   assert.equal(rankedReach[0].title, breakingUtility.title, 'rankStoriesForReach must rank fresh breaking utility story first');
+}
+
+// 42. Rolling 365-day Web Publisher, AdSense STRICT_FACTUAL guard, Discover schema & static buildPagesBundle
+{
+  const testTelCfg = await loadChannelConfig(REPO_ROOT, 'telugu');
+  const testIndCfg = await loadChannelConfig(REPO_ROOT, 'india');
+
+  // 42a. Eligibility guard blocks RSS, SKIP web_status, and thin articles
+  assert.equal(shouldPublishStoryToWeb({ sourceType: 'rss', rssParagraphs: ['Long paragraph '.repeat(40)] }).eligible, false, 'RSS fallback must be blocked from AdSense site');
+  assert.equal(shouldPublishStoryToWeb({ sourceType: 'sheet_curator', webStatus: 'SKIP', rssParagraphs: ['Long paragraph '.repeat(40)] }).eligible, false, 'web_status=SKIP must exclude story from web');
+  assert.equal(shouldPublishStoryToWeb({ sourceType: 'sheet_curator', snippet: 'Too short for AdSense' }).eligible, false, 'Thin article (<420 chars) must be rejected');
+
+  // 42b. Drive =w1200 optimization & YouTube ID fallback
+  assert.equal(
+    optimizeWebImageUrl('https://drive.google.com/file/d/1AbCdEfGhIjKlMnOpQrStUvWx/view?usp=sharing').url,
+    'https://lh3.googleusercontent.com/d/1AbCdEfGhIjKlMnOpQrStUvWx=w1200'
+  );
+  assert.equal(
+    optimizeWebImageUrl('AUTO', 'https://youtube.com/shorts/dQw4w9WgXcQ').url,
+    'https://i.ytimg.com/vi/dQw4w9WgXcQ/hqdefault.jpg'
+  );
+
+  // 42c. Archive write, 365-day prune keeping SAVABLE_GUIDE, and static site build verification
+  const tmpWebRoot = await fsPromises.mkdtemp(path.join(os.tmpdir(), 'enrootone-web-'));
+  try {
+    await fsPromises.cp(path.join(REPO_ROOT, 'public'), path.join(tmpWebRoot, 'public'), { recursive: true });
+    await fsPromises.cp(path.join(REPO_ROOT, 'src'), path.join(tmpWebRoot, 'src'), { recursive: true });
+    await fsPromises.cp(path.join(REPO_ROOT, 'config'), path.join(tmpWebRoot, 'config'), { recursive: true });
+    await fsPromises.mkdir(path.join(tmpWebRoot, 'data', 'state'), { recursive: true });
+
+    const nowMs = Date.UTC(2026, 11, 25, 11, 0, 0);
+    const oldMs = nowMs - 400 * 24 * 60 * 60 * 1000;
+
+    const oldRoutine = buildWebArticleRecord({
+      story: {
+        id: 'old-routine-1',
+        sourceType: 'sheet_curator',
+        title: 'Old routine traffic advisory across central roads',
+        slug: 'old-routine-traffic-advisory',
+        link: 'https://example.com/old-routine',
+        rssParagraphs: [
+          'Central traffic police announced a two-day diversion plan near major junctions for pipeline maintenance work across the city corridor.',
+          'Commuters traveling between Lakdikapul and Khairatabad during peak evening hours are advised to take alternate feeder routes via Necklace Road and Mint Compound.',
+          'Traffic marshals and signage boards have been stationed at every diversion point to ensure smooth vehicle movement until repair work concludes.'
+        ]
+      },
+      channel: testIndCfg,
+      nowMs: oldMs
+    }).record;
+    oldRoutine.istDate = '2025-11-20';
+    oldRoutine.publishedAt = new Date(oldMs).toISOString();
+    await appendStoryToWebArchive({ repoRoot: tmpWebRoot, record: oldRoutine });
+
+    const oldGuide = buildWebArticleRecord({
+      story: {
+        id: 'old-guide-1',
+        sourceType: 'sheet_curator',
+        title: 'TGPSC One Time Registration step-by-step guide',
+        slug: 'tgpsc-otr-step-by-step-guide',
+        link: 'https://example.com/tgpsc-otr',
+        viralityAngle: 'SAVABLE_GUIDE',
+        rssParagraphs: [
+          'Candidates preparing for Telangana Public Service Commission notifications must complete their One Time Registration profile accurately before submitting online applications.',
+          'Keep scanned Aadhaar card details, SSC memo roll numbers, community certificates, and passport-size photographs ready in the official dimensions specified by TGPSC.',
+          'Verifying mobile OTP and saving the unique TGPSC ID avoids last-minute server errors on closing application deadlines across major recruitment drives.'
+        ]
+      },
+      channel: testTelCfg,
+      nowMs: oldMs
+    }).record;
+    oldGuide.istDate = '2025-11-20';
+    oldGuide.publishedAt = new Date(oldMs).toISOString();
+    await appendStoryToWebArchive({ repoRoot: tmpWebRoot, record: oldGuide });
+
+    const liveTeVideo = await publishStoryToWebArchive({
+      repoRoot: tmpWebRoot,
+      story: {
+        id: 'live-te-vid-1',
+        sourceType: 'sheet_curator',
+        title: 'హైదరాబాద్ మెట్రో రెండో దశ కొత్త మార్గాలు మరియు స్టేషన్ల వివరాలు',
+        link: 'https://example.com/hyd-metro-2',
+        viralityAngle: 'SAVABLE_GUIDE',
+        beat: 'Transport',
+        location: 'Hyderabad, Telangana',
+        imageUrl: 'https://drive.google.com/file/d/1DemoDriveImgId12345/view',
+        rssParagraphs: [
+          'హైదరాబాద్ మెట్రో రెండో దశ విస్తరణలో భాగంగా రాష్ట్ర ప్రభుత్వం కీలక కారిడార్ల ప్రతిపాదనలకు తుది ఆమోదం తెలిపింది.',
+          'శంషాబాద్ విమానాశ్రయం నుంచి నగరంలోని ప్రధాన ఐటీ మరియు నివాస ప్రాంతాలను కలుపుతూ కొత్త స్టేషన్లు అందుబాటులోకి రానున్నాయి.',
+          'రోజువారీ ప్రయాణికులకు ట్రాఫిక్ ఇబ్బందులు తగ్గడంతో పాటు ప్రయాణ సమయం గణనీయంగా ఆదా అవుతుందని అధికారులు వెల్లడించారు.'
+        ],
+        webHighlights: '• 76 కిలోమీటర్ల కొత్త మెట్రో మార్గాలు\n• శంషాబాద్ ఎయిర్‌పోర్ట్‌కు నేరుగా మెట్రో కనెక్టివిటీ\nQ: రెండో దశలో మొత్తం ఎన్ని కారిడార్లు ఉన్నాయి?\nA: ప్రధానంగా ఐటీ, ఓల్డ్ సిటీ మరియు ఎయిర్‌పోర్ట్ మార్గాలను కలుపుతూ కొత్త కారిడార్లు ప్రతిపాదించారు.'
+      },
+      pubRes: { youtubeId: 'dQw4w9WgXcQ', instagramPermalink: 'https://www.instagram.com/reel/abc123/' },
+      channel: testTelCfg,
+      mode: 'video',
+      nowMs
+    });
+    assert.equal(liveTeVideo.written, true, 'Curated Telugu video story with full body must write web shard');
+    assert.equal(liveTeVideo.record.youtubeId, 'dQw4w9WgXcQ');
+    assert.equal(liveTeVideo.record.imageUrl, 'https://lh3.googleusercontent.com/d/1DemoDriveImgId12345=w1200');
+    assert.equal(liveTeVideo.record.faqs.length, 1);
+
+    const liveInSensitive = await publishStoryToWebArchive({
+      repoRoot: tmpWebRoot,
+      story: {
+        id: 'live-in-tragic-1',
+        sourceType: 'sheet_curator',
+        title: 'Four injured in highway pile-up near Vijayawada bypass; rescue teams respond',
+        slug: 'vijayawada-bypass-highway-rescue-update',
+        link: 'https://example.com/vja-rescue',
+        viralityAngle: 'STRICT_FACTUAL',
+        beat: 'Health & Civic',
+        rssParagraphs: [
+          'Emergency response crews cleared traffic near the Vijayawada bypass early Friday after four motorists suffered injuries in a multi-vehicle collision amid dense fog.',
+          'All injured passengers were shifted to the government general hospital where doctors confirmed their condition is stable and under close medical supervision.',
+          'Highway patrol officials urged early morning drivers to use fog lamps and maintain safe braking distances along stretch intersections.'
+        ]
+      },
+      polished: { toneMode: 'STRICT_FACTUAL' },
+      channel: testIndCfg,
+      mode: 'carousel',
+      nowMs
+    });
+    assert.equal(liveInSensitive.written, true);
+    assert.equal(liveInSensitive.record.isSensitive, true);
+    assert.equal(liveInSensitive.record.adSenseAllowed, false);
+
+    // Prune shards > 365 days old: oldRoutine removed, oldGuide migrated to evergreen.telugu.json
+    const pruneOut = await pruneExpiredWebShards({ repoRoot: tmpWebRoot, maxAgeDays: 365, keepGuides: true, nowMs });
+    assert.ok(pruneOut.removedFiles.includes('2025-11-20.india.json'));
+    assert.ok(pruneOut.removedFiles.includes('2025-11-20.telugu.json'));
+    assert.equal(pruneOut.preservedGuides, 1, 'SAVABLE_GUIDE from expired day shard must preserve into evergreen file');
+
+    const loaded = await loadAllWebArticles({ repoRoot: tmpWebRoot });
+    assert.equal(loaded.articles.some(a => a.id === 'old-routine-1'), false, 'Expired routine news must not load');
+    assert.equal(loaded.articles.some(a => a.id === 'old-guide-1'), true, 'Preserved evergreen guide must remain available');
+    assert.equal(loaded.articles.length, 3);
+
+    // Build complete static site bundle in temp _site
+    const tmpSite = path.join(tmpWebRoot, '_site');
+    const buildRes = await buildPagesBundle({
+      repoRoot: tmpWebRoot,
+      siteDir: tmpSite,
+      siteOrigin: 'https://enrootone.com',
+      adsenseClient: 'ca-pub-1234567890123456'
+    });
+    assert.equal(buildRes.articleCount, 3);
+
+    const [homeHtml, adminHtml, robotsTxt, sitemapXml, rssXml, adsTxt, teVidHtml, inSensHtml] = await Promise.all([
+      fsPromises.readFile(path.join(tmpSite, 'index.html'), 'utf8'),
+      fsPromises.readFile(path.join(tmpSite, 'admin.html'), 'utf8'),
+      fsPromises.readFile(path.join(tmpSite, 'robots.txt'), 'utf8'),
+      fsPromises.readFile(path.join(tmpSite, 'sitemap.xml'), 'utf8'),
+      fsPromises.readFile(path.join(tmpSite, 'rss.xml'), 'utf8'),
+      fsPromises.readFile(path.join(tmpSite, 'ads.txt'), 'utf8'),
+      fsPromises.readFile(path.join(tmpSite, 'te', liveTeVideo.record.slug, 'index.html'), 'utf8'),
+      fsPromises.readFile(path.join(tmpSite, 'in', 'vijayawada-bypass-highway-rescue-update', 'index.html'), 'utf8')
+    ]);
+
+    assert.ok(homeHtml.includes('max-image-preview:large'));
+    assert.ok(homeHtml.includes('tgpsc-otr-step-by-step-guide'));
+    assert.ok(adminHtml.includes('noindex,nofollow'), '_site/admin.html must have noindex,nofollow meta');
+    assert.ok(robotsTxt.includes('Disallow: /admin.html') && robotsTxt.includes('Sitemap: https://enrootone.com/sitemap.xml'));
+    assert.ok(sitemapXml.includes('https://enrootone.com/in/vijayawada-bypass-highway-rescue-update/'));
+    assert.ok(rssXml.includes('<rss version="2.0">'));
+    assert.equal(adsTxt.trim(), 'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0');
+
+    assert.ok(teVidHtml.includes('NewsArticle') && teVidHtml.includes('FAQPage'));
+    assert.ok(teVidHtml.includes('youtube-nocookie.com/embed/dQw4w9WgXcQ'));
+    assert.ok(teVidHtml.includes('ca-pub-1234567890123456'), 'Non-sensitive article must allow AdSense when configured');
+
+    assert.ok(inSensHtml.includes('data-sensitive="true"'));
+    assert.equal(inSensHtml.includes('adsbygoogle'), false, 'STRICT_FACTUAL article must suppress AdSense scripts & slots');
+    assert.equal(inSensHtml.includes('ca-pub-1234567890123456'), false, 'STRICT_FACTUAL article must omit AdSense publisher client');
+  } finally {
+    await fsPromises.rm(tmpWebRoot, { recursive: true, force: true });
+  }
 }
 
 console.log('All automation collector, gatekeeper, failure-check, timestamp, tone-policy, fact-validator, sheet, and reach tests passed.');

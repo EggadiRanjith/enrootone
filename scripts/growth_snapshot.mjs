@@ -18,6 +18,7 @@ import { scoreStoryReachPotential } from '../src/automation/reach_router.mjs';
 import { collectUnseenStories, loadChannelConfig, loadState, normalizeChannelId } from '../src/automation/sheet_collector.mjs';
 import { checkMetaTokenHealth, resolvePageAccessToken } from '../src/automation/meta_publisher.mjs';
 import { notifyTelegramNightlySummary } from '../src/automation/quality_gate.mjs';
+import { pruneExpiredWebShards } from '../src/automation/web_publisher.mjs';
 import { isYoutubeConfigured, refreshYoutubeAccessToken, resolveYoutubeCredentials } from '../src/automation/youtube_publisher.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -1192,6 +1193,13 @@ async function main() {
           console.warn(`  [${chId}] Sheet archive cleanup failed: ${err.message}`);
         }
       }
+    }
+  }
+
+  if (archiveSheetFlag || process.argv.includes('--prune-web')) {
+    const pruneRes = await pruneExpiredWebShards({ repoRoot: REPO_ROOT });
+    if (pruneRes.removedFiles.length || pruneRes.preservedGuides) {
+      console.log(`Web archive prune (<${pruneRes.cutoffDateStr}): removed=${pruneRes.removedFiles.length} shard(s), preservedGuides=${pruneRes.preservedGuides}`);
     }
   }
 

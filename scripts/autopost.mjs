@@ -21,6 +21,7 @@ import { destroyCloudinaryAssets, destroySourceCloudinaryVideo, isCloudinaryConf
 import { getInstagramPermalink, postFacebookFirstComment, postInstagramFirstComment, publishFacebookCarousel, publishFacebookReel, publishFacebookSinglePhoto, publishFacebookVideo, publishInstagramCarousel, publishInstagramReel, publishInstagramStory, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 import { isYoutubeConfigured, postYoutubeFirstComment, publishYoutubeShort } from '../src/automation/youtube_publisher.mjs';
 import { loadLocalEnv, resolveChannelCredentials, resolveChannelSheetSource } from '../src/automation/env_loader.mjs';
+import { publishStoryToWebArchive } from '../src/automation/web_publisher.mjs';
 import {
   loadPendingQueue,
   notifyTelegramApproval,
@@ -719,6 +720,22 @@ async function run() {
         });
         pendingQueue = pendingQueue.filter(p => p.id !== target.id);
         await savePendingQueue(pendingPath, pendingQueue);
+        try {
+          const webRes = await publishStoryToWebArchive({
+            repoRoot: REPO_ROOT,
+            story: target.story,
+            cardData: target.cardData,
+            polished: target,
+            pubRes: approveRes,
+            channel,
+            mode: postMode
+          });
+          if (webRes.written) {
+            console.log(`  Saved website article shard -> data/web/${webRes.fileName} (${webRes.record.slug})`);
+          }
+        } catch (webErr) {
+          console.warn(`  Web archive sync skipped (non-fatal): ${webErr.message}`);
+        }
         const approvedPlatforms = [
           approveRes?.instagramId ? 'IG' : '',
           approveRes?.facebookId ? 'FB' : '',
@@ -1025,6 +1042,7 @@ async function run() {
             platformCaptions: polished.platformCaptions || null,
             locationSignals: polished.locationSignals || null,
             firstComment: polished.firstComment || '',
+            toneMode: polished.toneMode || '',
             aiUsed: polished.aiUsed
           });
           await savePendingQueue(pendingPath, pendingQueue);
@@ -1082,6 +1100,24 @@ async function run() {
           liveLinks: formatLiveLinks(pubRes || {}),
           ...(markImageVideoNa ? { companionColumn: channel.videoStatusColumn, companionStatus: 'N/A' } : {})
         });
+        try {
+          const webRes = await publishStoryToWebArchive({
+            repoRoot: REPO_ROOT,
+            story,
+            cardData: polished.cardData,
+            polished,
+            pubRes,
+            channel,
+            mode: postMode
+          });
+          if (webRes.written) {
+            console.log(`  Saved website article shard -> data/web/${webRes.fileName} (${webRes.record.slug})`);
+          } else {
+            console.log(`  Website archive skipped: ${webRes.reason}`);
+          }
+        } catch (webErr) {
+          console.warn(`  Web archive sync skipped (non-fatal): ${webErr.message}`);
+        }
         await notifyTelegramPublished({
           channel,
           mode: postMode,

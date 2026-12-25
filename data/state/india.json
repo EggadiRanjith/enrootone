@@ -1,10 +1,6 @@
 {
   "lastSheetRow": 136,
   "seen": {
-    "s_d721daa3": 1797907619514,
-    "s_576f3d0b": 1797914813686,
-    "s_dfc98158": 1797922019555,
-    "s_5a1d80fd": 1797922976674,
     "s_480741f7": 1797929189240,
     "s_b2f43b84": 1797929190619,
     "s_a46590a2": 1797929192010,
@@ -60,9 +56,46 @@
     "s_a350789a": 1798131183187,
     "s_650f04d3": 1798138051756,
     "s_92c4d4ab": 1798145229343,
-    "s_d28fd32a": 1798163208855
+    "s_d28fd32a": 1798163208855,
+    "s_871497fd": 1798184815086
   },
   "published": [
+    {
+      "id": "s_871497fd",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "New Delhi, India, Delhi",
+      "beat": "Schemes & Welfare",
+      "audience": "Investors, Taxpayers & Savers",
+      "title": "PM Surya Ghar Portal Reopens Jan 4 at 4 PM With 7-Day Rules: Up to ₹78,000 Subsidy",
+      "link": "https://www.livemint.com/money/personal-finance/pm-surya-ghar-yojana-portal-reopens-on-january-4-with-tighter-deadlines-what-applicants-need-to-know-11798094120958.html",
+      "presetId": "post-001",
+      "category": "POLICY",
+      "kicker": "POLICY",
+      "sheetLocation": "New Delhi, India",
+      "viralityAngle": "SAVABLE_GUIDE",
+      "priority": "2-HIGH",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": "",
+      "mode": "carousel",
+      "slides": 3,
+      "durationSeconds": null,
+      "hookTrimSec": 0,
+      "headlineLength": 82,
+      "istHour": 13,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "news_image",
+      "mediaCredit": "Photo: Livemint",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1vRMRVmk6J7VBqC3LUSqyeWGMJYRX4cLS (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144575761455582",
+      "instagramId": "18143804995788847",
+      "instagramCommentId": "18104617724411177",
+      "facebookCommentId": "122144575761455582_1203548222011490",
+      "at": 1798184815087
+    },
     {
       "id": "s_d28fd32a",
       "channelId": "india",
@@ -836,90 +869,6 @@
       "instagramCommentId": "18106345052075979",
       "facebookCommentId": "122143771047455582_989229117387004",
       "at": 1797936434197
-    },
-    {
-      "id": "s_5a1d80fd",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "ISRO Tests Gaganyaan Splashdown Floats Ahead of 2027 Human Spaceflight",
-      "link": "https://indianexpress.com/article/india/isro-gaganyaan-crew-module-uprighting-system-cmus-splashdown-test-2027-11015223/",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Indian Express",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1wsOjQnnckzikQfHTqNhpePHBrcwRALuY (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143741713455582",
-      "instagramId": "18427945975159083",
-      "instagramCommentId": "18005129382018190",
-      "facebookCommentId": "122143741713455582_2692724077855391",
-      "at": 1797922976674
-    },
-    {
-      "id": "s_dfc98158",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Bombay HC Bars Homeopaths From Practicing Allopathy; 800 Clearances Halted",
-      "link": "https://indianexpress.com/article/cities/mumbai/homeopaths-can-no-longer-practice-allopathy-bombay-hc-law-11015307/",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Indian Express",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1H6S9fRRvMAoLu_RqBGgsFLWniVqnsAYS (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143739595455582",
-      "instagramId": "18368991997223324",
-      "at": 1797922019555
-    },
-    {
-      "id": "s_576f3d0b",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "India Bars Foreigners & OCI Holders From Protests; ₹50,000 Fine Rule Set",
-      "link": "https://indianexpress.com/article/india/centre-bars-foreigners-from-joining-protests-agitating-against-state-oci-card-holders-face-restrictions-too-11015721/",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Indian Express",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1-rdWuDMX4nOxlodER6xMzKu8ntx_CwHG (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143727733455582",
-      "instagramId": "18136849825826497",
-      "at": 1797914813686
-    },
-    {
-      "id": "s_d721daa3",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "UPI Frauds Hit Record 19.45 Lakh Cases Worth ₹1,701 Crore in April–Nov FY27",
-      "link": "https://indianexpress.com/article/business/upi-fraud-record-19-45-lakh-cases-fy27-lok-sabha-data-11014984/",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Indian Express",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1E2TsX4Gm9XxPxdBs2OY4VpaqLGJRy7oC (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122143716369455582",
-      "instagramId": "18123456113596223",
-      "instagramCommentId": "18054725705836402",
-      "facebookCommentId": "122143716369455582_2350183479065621",
-      "at": 1797907619514
     }
   ],
   "failed": [],

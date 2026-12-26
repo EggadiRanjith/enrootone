@@ -2,48 +2,40 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f5f0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f7">
   <title>About Us — EnrootOne Newsroom</title>
-  <meta name="description" content="Learn about EnrootOne — independent bilingual digital newsroom covering Telangana, Andhra Pradesh in Telugu and national India updates in English.">
-  <script>(function(){try{var t=localStorage.getItem('enrootone-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)t='dark';if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#101110');}}catch(e){}})();</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500..700;1,6..72,500..700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2320221f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23f7f7f5'%3EE%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Learn about EnrootOne — independent bilingual digital newsroom covering Telangana and Andhra Pradesh in Telugu and national India updates in English.">
+  <script>(function(){try{var t=localStorage.getItem('enrootone-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)t='dark';if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#09090b');}}catch(e){}})();</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d1d1f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='19' font-weight='800' fill='%23f5f5f7'%3EE%3C/text%3E%3C/svg%3E">
   <link rel="alternate" type="application/rss+xml" title="EnrootOne RSS" href="./rss.xml">
-  <link rel="stylesheet" href="styles/news.css">
+  <link rel="stylesheet" href="styles/news.css?v=1">
 </head>
 <body>
   <header class="site-header">
-    <div class="container header-inner">
+    <div class="container header-bar-inner">
       <a class="brand" href="./">
         <span class="brand-mark">E</span>
         <span class="brand-name">EnrootOne</span>
-        <span class="brand-tag">News Desk</span>
       </a>
-      <div class="header-right">
-        <nav class="nav-links" aria-label="Main Navigation">
-          <a class="nav-pill" href="./">Latest</a>
-          <a class="nav-pill" href="./in/">India</a>
-          <a class="nav-pill" href="./te/">తెలుగు</a>
-          <a class="nav-pill" href="./jobs/">Jobs</a>
-          <a class="nav-pill active" href="./about.html">About</a>
-          <a class="nav-pill" href="./editorial-policy.html">Editorial Policy</a>
-          <a class="nav-pill" href="./contact.html">Contact</a>
-        </nav>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a class="nav-pill" href="./">Latest</a>
+        <a class="nav-pill" href="./in/">India</a>
+        <a class="nav-pill is-te" lang="te" href="./te/">తెలుగు</a>
+        <a class="nav-pill" href="./jobs/">Jobs</a>
+      </nav>
+      <div class="nav-primary-wrap">
+        <div class="nav-secondary" aria-label="Newsroom links">
+          <a class="nav-quiet-link active" href="./about.html">About</a>
+          <a class="nav-quiet-link" href="./editorial-policy.html">Policy</a>
+          <a class="nav-quiet-link" href="./contact.html">Contact</a>
+        </div>
         <div class="header-actions">
           <button type="button" id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle Light or Dark reading theme" aria-pressed="false" title="Toggle theme">&#9790;</button>
           <button type="button" id="menu-toggle-btn" class="icon-btn menu-toggle-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" title="Menu">&#9776;</button>
         </div>
       </div>
     </div>
-    <nav class="nav-mobile-tabs" aria-label="Editions">
-      <a class="mobile-tab" href="./">Latest</a>
-      <a class="mobile-tab" href="./in/">India</a>
-      <a class="mobile-tab" href="./te/">తెలుగు</a>
-      <a class="mobile-tab" href="./jobs/">Jobs</a>
-    </nav>
     <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Menu" hidden>
       <div class="container mobile-drawer-grid">
         <a class="drawer-link" href="./">Latest Stories</a>
@@ -61,25 +53,52 @@
     </nav>
   </header>
 
-  <main class="news-main">
+  <main id="main-content" class="news-main">
     <div class="container">
       <article class="prose-card">
         <span class="badge">ENROOTONE MEDIA</span>
         <h1>About EnrootOne</h1>
-        <p><strong>EnrootOne</strong> is an independent digital newsroom delivering fast, verified, citizen-focused journalism across two dedicated channels:</p>
+        <div class="meta-row">
+          <span>Bilingual Digital Newsroom</span>
+          <span class="meta-sep">&middot;</span>
+          <span>English &amp; Telugu</span>
+          <span class="meta-sep">&middot;</span>
+          <span>enrootone.podu.dev</span>
+        </div>
+
+        <p><strong>EnrootOne</strong> is an independent digital newsroom delivering fast, verified, citizen-focused journalism across web articles, visual briefings, and short-form video in both Telugu and English.</p>
+
+        <div class="highlights-box">
+          <h2>Newsroom Snapshot</h2>
+          <ul>
+            <li><strong>Two dedicated desks:</strong> Regional reporting in Telugu for Telangana &amp; Andhra Pradesh, and national policy &amp; economy coverage in English.</li>
+            <li><strong>Utility over noise:</strong> Reports prioritize official dates, eligibility criteria, revised rules, civic safety alerts, and public milestones.</li>
+            <li><strong>Source-backed standards:</strong> Every briefing is verified against recognized regional and national outlets or official statutory releases.</li>
+          </ul>
+        </div>
+
+        <h2>Our Two Editorial Editions</h2>
         <ul>
           <li><strong>EnrootOne Telugu (<code>enrootone.telugu.news</code>):</strong> Covering Telangana and Andhra Pradesh government schemes, jobs &amp; exam notifications, Metro/RTC transit, civic alerts, agriculture, and regional milestones in natural, easy-to-read Telugu.</li>
-          <li><strong>EnrootOne India (<code>enrootone.india.news</code>):</strong> Covering major national policy decisions, RBI/economy updates, railways &amp; infrastructure, public utility rules, science, and national milestones in concise English.</li>
+          <li><strong>EnrootOne India (<code>enrootone.india.news</code>):</strong> Covering major national policy decisions, RBI &amp; economy updates, railways and infrastructure, public utility rules, science, and national milestones in concise English.</li>
         </ul>
 
         <h2>What Makes Our Reporting Different</h2>
-        <p>Instead of sensational clickbait or unverified forwards, our newsroom prioritizes information that directly affects citizens' daily lives — official dates, eligibility criteria, revised rules, civic safety alerts, and public developments verified against trusted regional and national outlets and official agencies.</p>
+        <p>Instead of sensational clickbait or unverified forwards, our newsroom organizes complex announcements into clear takeaways that directly affect citizens' daily lives — official deadlines, revised charges, application links, and safety advisories.</p>
+        <p>Coverage involving accidents, disasters, court verdicts, or loss of life follows our strict factual tone standard (<code>STRICT_FACTUAL</code>) with zero sensationalism and advertising suppressed. Read full details in our <a href="./editorial-policy.html">Editorial &amp; Fact-Check Policy</a>.</p>
 
-        <h2>Our Official Platforms</h2>
-        <ul>
-          <li><strong>Facebook (Telugu):</strong> <a href="https://www.facebook.com/1340993485760400" target="_blank" rel="noopener">EnrootOne.Telugu.News</a></li>
-          <li><strong>Facebook (India):</strong> <a href="https://www.facebook.com/1298533613339134" target="_blank" rel="noopener">EnrootOne Indian News</a></li>
-        </ul>
+        <h2>Official Platforms &amp; Feeds</h2>
+        <p>Follow our verified social channels or browse editions directly on <code>enrootone.podu.dev</code>:</p>
+        <div class="social-follow">
+          <a class="social-btn" href="https://www.facebook.com/1340993485760400" target="_blank" rel="noopener">Facebook Telugu</a>
+          <a class="social-btn" href="https://www.facebook.com/1298533613339134" target="_blank" rel="noopener">Facebook India</a>
+          <a class="btn-sharp" href="./in/">India Edition</a>
+          <a class="btn-sharp" lang="te" href="./te/">తెలుగు ఎడిషన్</a>
+        </div>
+
+        <div class="article-attribution">
+          <span>Questions, corrections, or press releases? Reach our editors via the <a href="./contact.html">Contact &amp; Corrections Desk</a>.</span>
+        </div>
       </article>
     </div>
   </main>
@@ -87,19 +106,19 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div>
-          <a class="brand" href="./">
+        <div class="footer-brand-block">
+          <a class="brand footer-brand" href="./">
             <span class="brand-mark">E</span>
             <span class="brand-name">EnrootOne</span>
           </a>
-          <p class="footer-brand-copy">Independent bilingual digital newsroom delivering fast, verified reports across Telangana, Andhra Pradesh in Telugu and national India policy, economy &amp; tech updates in English.</p>
+          <p class="footer-brand-copy">Independent bilingual digital newsroom delivering fast, verified reports across Telangana &amp; Andhra Pradesh in Telugu and national India updates in English.</p>
           <div class="social-follow">
             <a class="social-btn" href="https://www.facebook.com/1340993485760400" target="_blank" rel="noopener">Facebook Telugu</a>
             <a class="social-btn" href="https://www.facebook.com/1298533613339134" target="_blank" rel="noopener">Facebook India</a>
           </div>
         </div>
         <div class="footer-col">
-          <h3>Editions &amp; Feeds</h3>
+          <h3>Editions</h3>
           <ul>
             <li><a href="./">Latest Stories</a></li>
             <li><a href="./in/">India (English)</a></li>
@@ -109,20 +128,29 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h3>Newsroom &amp; Policy</h3>
+          <h3>Newsroom</h3>
           <ul>
             <li><a href="./about.html">About Us</a></li>
-            <li><a href="./editorial-policy.html">Editorial &amp; Fact-Check Policy</a></li>
-            <li><a href="./contact.html">Contact &amp; Corrections</a></li>
+            <li><a href="./editorial-policy.html">Editorial Policy</a></li>
+            <li><a href="./contact.html">Contact Desk</a></li>
             <li><a href="./terms.html">Terms of Use</a></li>
             <li><a href="./privacy.html">Privacy Policy</a></li>
             <li><a href="./data-deletion.html">Data Deletion</a></li>
           </ul>
         </div>
+        <div class="footer-col">
+          <h3>Official Desks</h3>
+          <ul>
+            <li><a href="./in/">India &middot; FB &amp; IG</a></li>
+            <li><a href="./te/">Telugu &middot; YT, FB &amp; IG</a></li>
+            <li><a href="./contact.html">Corrections &amp; Tips</a></li>
+            <li><a href="./privacy.html">Ad Disclosure</a></li>
+          </ul>
+        </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 EnrootOne Media. Verified regional &amp; national journalism.</span>
-        <span>Built for mobile &amp; desktop speed</span>
+        <span>&copy; 2026 EnrootOne Media.</span>
+        <span>enrootone.podu.dev &middot; Digital Edition</span>
       </div>
     </div>
   </footer>
@@ -132,7 +160,7 @@
       var d=document.documentElement.getAttribute('data-theme')==='dark';
       if(btn){btn.innerHTML=d?'&#9728;':'&#9790;';btn.setAttribute('aria-pressed',d?'true':'false');}
       var m=document.querySelector('meta[name="theme-color"]');
-      if(m)m.setAttribute('content',d?'#101110':'#f6f5f0');
+      if(m)m.setAttribute('content',d?'#09090b':'#f5f5f7');
     }
     syncTheme();
     if(btn){

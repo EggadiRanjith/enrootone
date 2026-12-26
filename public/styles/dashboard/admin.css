@@ -1,0 +1,357 @@
+/* Admin Control Center: global workflow bar, channel cards, KPIs, constraints, and pending queue */
+.admin-section {
+  margin: 20px 0 28px;
+}
+
+.admin-channels-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.admin-channels-grid:has(> :only-child) {
+  grid-template-columns: 1fr;
+}
+
+.admin-channel-card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(16px, 2.2vw, 24px);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+  transition: border-color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+}
+
+.admin-global-bar {
+  margin-bottom: 4px;
+}
+
+.admin-global-row {
+  margin: 0 0 4px;
+}
+
+.admin-global-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-ch-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.admin-ch-top > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.admin-ch-top strong {
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.admin-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.admin-brand-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.admin-open-test {
+  min-height: 40px;
+  padding: 0 14px;
+  font-size: 12.5px;
+}
+
+/* KPI summary bar */
+.admin-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  text-align: center;
+  margin-bottom: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-kpis-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.admin-kpis b {
+  display: block;
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-kpis span {
+  display: block;
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Switch rows */
+.admin-switches-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.admin-toggle-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+.admin-toggle-row.compact {
+  margin: 0;
+  padding: 12px 14px;
+}
+
+.admin-toggle-row > div {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.admin-toggle-title {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.admin-toggle-sub {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Constraints grid */
+.admin-constraints-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 8px;
+}
+
+.admin-constraints-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--soft-ink);
+}
+
+.admin-constraints-grid input {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.admin-checks-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding: 6px 0 8px;
+}
+
+/* Dirty unsaved indicator */
+.admin-channel-card.is-dirty {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--focus-ring), var(--shadow-card);
+}
+
+.admin-channel-card.is-dirty .ch-save-btn {
+  background: var(--accent-fill-hover, var(--accent-fill));
+  border-color: var(--accent-fill-hover, var(--accent-fill));
+}
+
+/* Pending approval queue */
+.admin-pending-box {
+  margin: 12px 0 8px;
+  padding: 14px;
+  background: var(--gold-soft);
+  border: 1px solid rgba(154, 103, 0, 0.24);
+  border-radius: var(--radius-md);
+}
+
+.admin-pending-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.admin-pending-box > strong,
+.admin-pending-head strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.admin-pending-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+.admin-pending-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.admin-pending-info {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
+.admin-pending-row b {
+  display: block;
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.admin-pending-summary {
+  margin: 5px 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--soft-ink);
+}
+
+.admin-pending-row small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.admin-pending-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.empty-desk {
+  grid-column: 1 / -1;
+  width: 100%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 36px 20px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+/* Explicit dark mode polish for Admin Center */
+html[data-theme="dark"] .admin-channel-card,
+html[data-theme="dark"] .empty-desk {
+  background: var(--paper);
+  border-color: var(--line);
+}
+
+html[data-theme="dark"] .admin-kpis,
+html[data-theme="dark"] .admin-toggle-row {
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+html[data-theme="dark"] .admin-pending-box {
+  background: rgba(234, 185, 111, 0.10);
+  border-color: rgba(234, 185, 111, 0.28);
+}
+
+html[data-theme="dark"] .admin-pending-row {
+  background: var(--surface);
+  border-color: var(--line-strong);
+}
+
+@media (max-width: 960px) {
+  .admin-channels-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-constraints-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-global-controls {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .admin-global-controls .ghost-button,
+  .admin-global-controls .mini-btn {
+    flex: 1 1 auto;
+  }
+
+  .admin-open-test {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .admin-pending-actions {
+    width: 100%;
+  }
+
+  .admin-pending-actions .mini-btn {
+    flex: 1 1 calc(50% - 4px);
+  }
+}

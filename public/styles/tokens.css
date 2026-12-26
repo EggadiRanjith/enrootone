@@ -1,0 +1,163 @@
+/* Local bundled webfonts (zero CDN latency on mobile 4G) */
+@font-face {
+  font-family: 'Inter';
+  src: url('../fonts/english/inter.woff2') format('woff2');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('../fonts/english/plus-jakarta-sans.woff2') format('woff2');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Anek Telugu';
+  src: url('../fonts/AnekTelugu-VariableFont_wdth,wght.ttf') format('truetype');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans Telugu';
+  src: url('../fonts/NotoSansTelugu-VariableFont_wdth,wght.ttf') format('truetype');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Light tokens (Apple parchment default) */
+:root {
+  color-scheme: light;
+
+  --bg: #f5f5f7;
+  --paper: #ffffff;
+  --surface: #fafafc;
+  --surface-tint: #ececf1;
+  --surface-strong: #e2e2e8;
+  --glass-bg: rgba(245, 245, 247, 0.80);
+  --glass-bg-scrolled: rgba(255, 255, 255, 0.88);
+
+  --ink: #1d1d1f;
+  --soft-ink: #3a3a3d;
+  --muted: #515154;
+  --subtle: #6e6e73;
+
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.14);
+
+  --accent: #0066cc;
+  --accent-hover: #0052a3;
+  --accent-fill: #0066cc;
+  --accent-fill-hover: #0058b3;
+  --accent-on-fill: #ffffff;
+  --accent-soft: rgba(0, 102, 204, 0.09);
+
+  --india: #0066cc;
+  --india-soft: rgba(0, 102, 204, 0.09);
+  --guide: #0f6237;
+  --guide-soft: rgba(15, 98, 55, 0.09);
+  --urgent: #c81e3a;
+  --urgent-soft: rgba(200, 30, 58, 0.09);
+  --gold-soft: rgba(154, 103, 0, 0.10);
+
+  --cinema-bg: #0b0c0f;
+  --cinema-surface: #14161b;
+  --cinema-line: rgba(255, 255, 255, 0.10);
+  --cinema-ink: #f5f5f7;
+  --cinema-muted: #9ca0ab;
+
+  --footer-bg: #fafafc;
+  --footer-ink: #1d1d1f;
+  --footer-muted: #515154;
+  --footer-line: rgba(0, 0, 0, 0.08);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 14px rgba(0, 0, 0, 0.025);
+  --shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.055), 0 16px 32px rgba(0, 0, 0, 0.04);
+  --shadow-overlay: 0 8px 28px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.06);
+  --focus-ring: rgba(0, 102, 204, 0.32);
+
+  --display: 'Plus Jakarta Sans', 'Inter', 'Anek Telugu', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+  --sans: 'Inter', 'Plus Jakarta Sans', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+  --te-head: 'Anek Telugu', 'Noto Sans Telugu', sans-serif;
+  --te-body: 'Noto Sans Telugu', 'Inter', sans-serif;
+
+  /* 8px spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-base: 240ms;
+  --dur-slow: 400ms;
+
+  --nav-h: 52px;
+  --maxw: 1240px;
+}
+
+/* Dark tokens (Linear stepped obsidian) */
+html[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #09090b;
+  --paper: #121316;
+  --surface: #16171c;
+  --surface-tint: #1d1f26;
+  --surface-strong: #262933;
+  --glass-bg: rgba(9, 9, 11, 0.80);
+  --glass-bg-scrolled: rgba(20, 21, 26, 0.88);
+
+  --ink: #f5f5f7;
+  --soft-ink: #d6d8e0;
+  --muted: #9ca0ab;
+  --subtle: #7c818d;
+
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.16);
+
+  --accent: #2997ff;
+  --accent-hover: #52adff;
+  --accent-fill: #0071e3;
+  --accent-fill-hover: #0066cc;
+  --accent-on-fill: #ffffff;
+  --accent-soft: rgba(41, 151, 255, 0.14);
+
+  --india: #2997ff;
+  --india-soft: rgba(41, 151, 255, 0.14);
+  --guide: #4ade80;
+  --guide-soft: rgba(74, 222, 128, 0.13);
+  --urgent: #ff5c72;
+  --urgent-soft: rgba(255, 92, 114, 0.15);
+  --gold-soft: rgba(234, 185, 111, 0.14);
+
+  --cinema-bg: #050507;
+  --cinema-surface: #0f1014;
+  --cinema-line: rgba(255, 255, 255, 0.09);
+
+  --footer-bg: #0c0d10;
+  --footer-ink: #f5f5f7;
+  --footer-muted: #9ca0ab;
+  --footer-line: rgba(255, 255, 255, 0.08);
+
+  --shadow-xs: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 6px 18px rgba(0, 0, 0, 0.30);
+  --shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 14px 36px rgba(0, 0, 0, 0.48);
+  --shadow-overlay: 0 14px 38px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --focus-ring: rgba(41, 151, 255, 0.40);
+}

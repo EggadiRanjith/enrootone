@@ -2,48 +2,40 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f5f0">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f7">
   <title>Contact &amp; Corrections — EnrootOne</title>
-  <meta name="description" content="Contact the EnrootOne editorial desk for corrections, news tips, copyright notices, or privacy inquiries.">
-  <script>(function(){try{var t=localStorage.getItem('enrootone-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)t='dark';if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#101110');}}catch(e){}})();</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500..700;1,6..72,500..700&family=Noto+Sans+Telugu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2320221f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23f7f7f5'%3EE%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Contact the EnrootOne editorial desk for factual corrections, news tips, copyright attribution, or privacy inquiries.">
+  <script>(function(){try{var t=localStorage.getItem('enrootone-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)t='dark';if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#09090b');}}catch(e){}})();</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d1d1f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='19' font-weight='800' fill='%23f5f5f7'%3EE%3C/text%3E%3C/svg%3E">
   <link rel="alternate" type="application/rss+xml" title="EnrootOne RSS" href="./rss.xml">
-  <link rel="stylesheet" href="styles/news.css">
+  <link rel="stylesheet" href="styles/news.css?v=1">
 </head>
 <body>
   <header class="site-header">
-    <div class="container header-inner">
+    <div class="container header-bar-inner">
       <a class="brand" href="./">
         <span class="brand-mark">E</span>
         <span class="brand-name">EnrootOne</span>
-        <span class="brand-tag">Contact Desk</span>
       </a>
-      <div class="header-right">
-        <nav class="nav-links" aria-label="Main Navigation">
-          <a class="nav-pill" href="./">Latest</a>
-          <a class="nav-pill" href="./in/">India</a>
-          <a class="nav-pill" href="./te/">తెలుగు</a>
-          <a class="nav-pill" href="./jobs/">Jobs</a>
-          <a class="nav-pill" href="./about.html">About</a>
-          <a class="nav-pill" href="./editorial-policy.html">Editorial Policy</a>
-          <a class="nav-pill active" href="./contact.html">Contact</a>
-        </nav>
+      <nav class="nav-links" aria-label="Main Navigation">
+        <a class="nav-pill" href="./">Latest</a>
+        <a class="nav-pill" href="./in/">India</a>
+        <a class="nav-pill is-te" lang="te" href="./te/">తెలుగు</a>
+        <a class="nav-pill" href="./jobs/">Jobs</a>
+      </nav>
+      <div class="nav-primary-wrap">
+        <div class="nav-secondary" aria-label="Newsroom links">
+          <a class="nav-quiet-link" href="./about.html">About</a>
+          <a class="nav-quiet-link" href="./editorial-policy.html">Policy</a>
+          <a class="nav-quiet-link active" href="./contact.html">Contact</a>
+        </div>
         <div class="header-actions">
           <button type="button" id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle Light or Dark reading theme" aria-pressed="false" title="Toggle theme">&#9790;</button>
           <button type="button" id="menu-toggle-btn" class="icon-btn menu-toggle-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" title="Menu">&#9776;</button>
         </div>
       </div>
     </div>
-    <nav class="nav-mobile-tabs" aria-label="Editions">
-      <a class="mobile-tab" href="./">Latest</a>
-      <a class="mobile-tab" href="./in/">India</a>
-      <a class="mobile-tab" href="./te/">తెలుగు</a>
-      <a class="mobile-tab" href="./jobs/">Jobs</a>
-    </nav>
     <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Menu" hidden>
       <div class="container mobile-drawer-grid">
         <a class="drawer-link" href="./">Latest Stories</a>
@@ -61,24 +53,46 @@
     </nav>
   </header>
 
-  <main class="news-main">
+  <main id="main-content" class="news-main">
     <div class="container">
       <article class="prose-card">
         <span class="badge">NEWSROOM DESK</span>
-        <h1>Contact EnrootOne</h1>
-        <p>We welcome reader feedback, factual correction requests, copyright or source attribution inquiries, and official press releases.</p>
+        <h1>Contact &amp; Corrections</h1>
+        <div class="meta-row">
+          <span>Reader &amp; Grievance Desk</span>
+          <span class="meta-sep">&middot;</span>
+          <span>24&ndash;48h Review Window</span>
+          <span class="meta-sep">&middot;</span>
+          <span>enrootone.podu.dev</span>
+        </div>
 
-        <h2>Editorial &amp; Reader Channels</h2>
+        <p>We welcome reader feedback, factual correction requests, copyright or source attribution inquiries, and official press releases across both our Telugu and India desks.</p>
+
+        <div class="highlights-box">
+          <h2>What to Include in a Correction Request</h2>
+          <ul>
+            <li>The exact article headline or full URL on <code>enrootone.podu.dev</code>.</li>
+            <li>The specific date, figure, or statement you would like our editors to review.</li>
+            <li>An official circular, Government Order (GO), or primary source link supporting the update.</li>
+          </ul>
+        </div>
+
+        <h2>Official Editorial Channels</h2>
+        <p>Message the appropriate desk directly through our verified platform channels:</p>
         <ul>
           <li><strong>Telugu News Desk (Telangana &amp; Andhra Pradesh):</strong> Message <a href="https://www.facebook.com/1340993485760400" target="_blank" rel="noopener">EnrootOne.Telugu.News on Facebook</a></li>
           <li><strong>India News Desk (National English):</strong> Message <a href="https://www.facebook.com/1298533613339134" target="_blank" rel="noopener">EnrootOne Indian News on Facebook</a></li>
         </ul>
+        <div class="social-follow">
+          <a class="btn-sharp btn-sharp-primary" href="https://www.facebook.com/1340993485760400" target="_blank" rel="noopener">Message Telugu Desk</a>
+          <a class="btn-sharp" href="https://www.facebook.com/1298533613339134" target="_blank" rel="noopener">Message India Desk</a>
+        </div>
 
-        <h2>Corrections &amp; Takedown Requests</h2>
-        <p>Please include the exact article headline or URL, the specific date/claim to review, and an official reference document or link. Validated correction and grievance requests are reviewed within 24–48 hours under our <a href="./editorial-policy.html">Editorial Policy</a>.</p>
+        <h2>Corrections &amp; Takedown Review</h2>
+        <p>Validated correction, attribution, and grievance requests are reviewed within <strong>24&ndash;48 hours</strong> in accordance with our <a href="./editorial-policy.html">Editorial &amp; Fact-Check Policy</a>. Substantive factual updates are reflected directly on the published story.</p>
 
-        <h2>Privacy &amp; Data Requests</h2>
-        <p>For privacy questions or Meta integration inquiries, please refer to our <a href="./privacy.html">Privacy Policy</a> and <a href="./data-deletion.html">Data Deletion Instructions</a>.</p>
+        <h2>Privacy &amp; Data Inquiries</h2>
+        <p>For questions regarding Meta Platform permissions, website analytics, or integration data removal, review our <a href="./privacy.html">Privacy Policy</a> and <a href="./data-deletion.html">Data Deletion Instructions</a>.</p>
       </article>
     </div>
   </main>
@@ -86,19 +100,19 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
-        <div>
-          <a class="brand" href="./">
+        <div class="footer-brand-block">
+          <a class="brand footer-brand" href="./">
             <span class="brand-mark">E</span>
             <span class="brand-name">EnrootOne</span>
           </a>
-          <p class="footer-brand-copy">Independent bilingual digital newsroom delivering fast, verified reports across Telangana, Andhra Pradesh in Telugu and national India policy, economy &amp; tech updates in English.</p>
+          <p class="footer-brand-copy">Independent bilingual digital newsroom delivering fast, verified reports across Telangana &amp; Andhra Pradesh in Telugu and national India updates in English.</p>
           <div class="social-follow">
             <a class="social-btn" href="https://www.facebook.com/1340993485760400" target="_blank" rel="noopener">Facebook Telugu</a>
             <a class="social-btn" href="https://www.facebook.com/1298533613339134" target="_blank" rel="noopener">Facebook India</a>
           </div>
         </div>
         <div class="footer-col">
-          <h3>Editions &amp; Feeds</h3>
+          <h3>Editions</h3>
           <ul>
             <li><a href="./">Latest Stories</a></li>
             <li><a href="./in/">India (English)</a></li>
@@ -108,20 +122,29 @@
           </ul>
         </div>
         <div class="footer-col">
-          <h3>Newsroom &amp; Policy</h3>
+          <h3>Newsroom</h3>
           <ul>
             <li><a href="./about.html">About Us</a></li>
-            <li><a href="./editorial-policy.html">Editorial &amp; Fact-Check Policy</a></li>
-            <li><a href="./contact.html">Contact &amp; Corrections</a></li>
+            <li><a href="./editorial-policy.html">Editorial Policy</a></li>
+            <li><a href="./contact.html">Contact Desk</a></li>
             <li><a href="./terms.html">Terms of Use</a></li>
             <li><a href="./privacy.html">Privacy Policy</a></li>
             <li><a href="./data-deletion.html">Data Deletion</a></li>
           </ul>
         </div>
+        <div class="footer-col">
+          <h3>Official Desks</h3>
+          <ul>
+            <li><a href="./in/">India &middot; FB &amp; IG</a></li>
+            <li><a href="./te/">Telugu &middot; YT, FB &amp; IG</a></li>
+            <li><a href="./contact.html">Corrections &amp; Tips</a></li>
+            <li><a href="./privacy.html">Ad Disclosure</a></li>
+          </ul>
+        </div>
       </div>
       <div class="footer-bottom">
-        <span>&copy; 2026 EnrootOne Media. Verified regional &amp; national journalism.</span>
-        <span>Built for mobile &amp; desktop speed</span>
+        <span>&copy; 2026 EnrootOne Media.</span>
+        <span>enrootone.podu.dev &middot; Digital Edition</span>
       </div>
     </div>
   </footer>
@@ -131,7 +154,7 @@
       var d=document.documentElement.getAttribute('data-theme')==='dark';
       if(btn){btn.innerHTML=d?'&#9728;':'&#9790;';btn.setAttribute('aria-pressed',d?'true':'false');}
       var m=document.querySelector('meta[name="theme-color"]');
-      if(m)m.setAttribute('content',d?'#101110':'#f6f5f0');
+      if(m)m.setAttribute('content',d?'#09090b':'#f5f5f7');
     }
     syncTheme();
     if(btn){

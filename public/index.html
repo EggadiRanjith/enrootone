@@ -2,19 +2,105 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f7f5">
-  <meta name="description" content="EnrootOne — planning a simpler way to prepare news for social media.">
-  <title>EnrootOne — In the works</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161614'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23f7f7f5'%3EE%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles/site.css?v=v2-20261209">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f7">
+  <meta name="description" content="EnrootOne — independent bilingual digital newsroom delivering verified Telangana, Andhra Pradesh in Telugu and national India news in English.">
+  <title>EnrootOne — Bilingual Telugu &amp; India Newsroom</title>
+  <script>(function(){try{var t=localStorage.getItem('enrootone-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)t='dark';if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#09090b');}}catch(e){}})();</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d1d1f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='19' font-weight='800' fill='%23f5f5f7'%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/site.css?v=2">
 </head>
 <body>
-  <header class="header"><a class="brand" href="#top"><span class="mark">E</span><span class="brand-word">EnrootOne</span></a></header>
-  <main id="top"><section class="intro"><span class="eyebrow"><i></i> IN THE WORKS</span><h1>Good news deserves<br><em>a thoughtful process.</em></h1><p>We’re planning a simpler way to turn news into clear, well-designed social posts. The automation comes first; the website follows.</p><span class="rule"></span><span class="status">ENROOTONE <b>·</b> PLANNING THE FOUNDATION</span></section></main>
-  <footer><span>ENROOTONE</span><span>More soon.</span></footer>
+  <header class="header">
+    <div class="landing-wrap header-inner">
+      <a class="brand" href="./">
+        <span class="mark">E</span>
+        <span class="brand-word">EnrootOne</span>
+        <span class="brand-tag">Newsroom</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary">
+        <a class="nav-link" href="./in/">India</a>
+        <a class="nav-link" lang="te" href="./te/">తెలుగు</a>
+        <a class="nav-link" href="./about.html">About</a>
+        <a class="nav-link" href="./editorial-policy.html">Policy</a>
+        <button type="button" id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle Light or Dark reading theme" aria-pressed="false" title="Toggle theme">&#9790;</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="landing-wrap">
+      <section class="intro">
+        <span class="eyebrow"><i></i> ENROOTONE.PODU.DEV</span>
+        <h1>Verified journalism, built for clarity.</h1>
+        <p class="intro-lead">Independent bilingual digital newsroom covering national policy, economy, and infrastructure in English alongside Telangana &amp; Andhra Pradesh reporting in natural Telugu.</p>
+        <div class="cta-row">
+          <a class="cta-btn primary" href="./in/">India Edition</a>
+          <a class="cta-btn" lang="te" href="./te/">తెలుగు ఎడిషన్</a>
+          <a class="cta-btn" href="./about.html">About Newsroom</a>
+        </div>
+      </section>
+
+      <section class="edition-grid" aria-label="EnrootOne Editions &amp; Standards">
+        <a class="edition-card" href="./in/">
+          <span class="card-kicker india">India · English</span>
+          <h2>EnrootOne India</h2>
+          <p>Concise national briefings on RBI policy, railways, public utility rules, science, and national milestones.</p>
+          <span class="card-link-label">Open India Desk &rarr;</span>
+        </a>
+        <a class="edition-card" href="./te/">
+          <span class="card-kicker guide">Telugu · TS &amp; AP</span>
+          <h2 class="te-title" lang="te">ఎన్‌రూట్‌వన్ తెలుగు</h2>
+          <p>Telangana &amp; Andhra Pradesh welfare schemes, exam notifications, Metro/RTC updates, and civic alerts.</p>
+          <span class="card-link-label">Open Telugu Desk &rarr;</span>
+        </a>
+        <a class="edition-card" href="./editorial-policy.html">
+          <span class="card-kicker">Standards</span>
+          <h2>Editorial &amp; Fact-Check Policy</h2>
+          <p>Source-attributed reporting, strict sensitive-news tone guardrails, and 24–48 hour corrections review.</p>
+          <span class="card-link-label">Read Policy &rarr;</span>
+        </a>
+      </section>
+
+      <div class="status-strip">
+        <span><strong>2 Bilingual Editions</strong> &middot; Telugu &amp; English</span>
+        <span>Verified Official &amp; Regional Sources &middot; enrootone.podu.dev</span>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="landing-wrap footer-inner">
+      <span>&copy; 2026 EnrootOne Media. Verified regional &amp; national journalism.</span>
+      <div class="footer-links">
+        <a href="./about.html">About</a>
+        <a href="./editorial-policy.html">Editorial Policy</a>
+        <a href="./contact.html">Contact</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./data-deletion.html">Data Deletion</a>
+      </div>
+    </div>
+  </footer>
+  <script>(function(){
+    var btn=document.getElementById('theme-toggle-btn');
+    function syncTheme(){
+      var d=document.documentElement.getAttribute('data-theme')==='dark';
+      if(btn){btn.innerHTML=d?'&#9728;':'&#9790;';btn.setAttribute('aria-pressed',d?'true':'false');}
+      var m=document.querySelector('meta[name="theme-color"]');
+      if(m)m.setAttribute('content',d?'#09090b':'#f5f5f7');
+    }
+    syncTheme();
+    if(btn){
+      btn.addEventListener('click',function(){
+        var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+        if(next==='dark')document.documentElement.setAttribute('data-theme','dark');
+        else document.documentElement.removeAttribute('data-theme');
+        try{localStorage.setItem('enrootone-theme',next);}catch(e){}
+        syncTheme();
+      });
+    }
+  })();</script>
 </body>
 </html>

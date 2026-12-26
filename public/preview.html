@@ -2,44 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2f1ed">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f7">
   <meta name="description" content="EnrootOne carousel preview and PNG exporter.">
   <title>Carousel Preview | EnrootOne</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Bodoni+Moda:opsz,wght@6..96,700;6..96,900&family=Inter:wght@400;500;600;700;800&family=Newsreader:wght@600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&family=Oswald:wght@700&family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-  <style>
-    @font-face {
-      font-family: 'Perandory';
-      src: url('fonts/Perandory-Condensed.ttf') format('truetype');
-      font-weight: 400 900;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Playfair Display';
-      src: url('fonts/PlayfairDisplay-VariableFont_wght.ttf') format('truetype');
-      font-weight: 400 900;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: 'Noto Sans Telugu';
-      src: url('fonts/NotoSansTelugu-VariableFont_wdth,wght.ttf') format('truetype');
-      font-weight: 100 900;
-      font-style: normal;
-      font-display: swap;
-    }
-  </style>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161614'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='20' font-weight='700' fill='%23f7f7f5'%3EE%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="styles/site.css?v=v2-20261209">
-  <link rel="stylesheet" href="styles/dashboard.css?v=v2-20261209">
+  <script>(function(){try{var t=localStorage.getItem('enrootone-theme');if(t!=='dark'&&t!=='light'){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',t==='dark'?'#09090b':'#f5f5f7');}catch(_){}})();</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d1d1f'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-size='18' font-weight='800' fill='%23f5f5f7'%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles/dashboard.css?v=1">
+  <script src="../src/web/panel_theme.js?v=1" defer></script>
 </head>
 <body class="gallery-page">
   <header class="header">
     <a class="brand" href="index.html"><span class="mark">E</span><span class="brand-word">EnrootOne</span></a>
-    <a class="header-note" href="admin.html">← ADMIN CENTER</a>
+    <nav class="header-links" aria-label="Primary Navigation">
+      <a class="header-note" href="admin.html">ADMIN</a>
+      <a class="header-note active" href="preview.html">PREVIEW</a>
+      <button type="button" id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false"></button>
+    </nav>
   </header>
 
   <main class="gallery-main">
@@ -84,9 +63,9 @@
     </footer>
   </main>
 
-  <script src="../src/engine/design_tokens.js?v=v2-20261209" defer></script>
-  <script src="../src/engine/carousel_canvas.js?v=v2-20261209" defer></script>
-  <script src="../src/engine/theme_preset.js?v=v2-20261209" defer></script>
-  <script src="../src/web/preview.js?v=v2-20261209" defer></script>
+  <script src="../src/engine/design_tokens.js?v=1" defer></script>
+  <script src="../src/engine/carousel_canvas.js?v=1" defer></script>
+  <script src="../src/engine/theme_preset.js?v=1" defer></script>
+  <script src="../src/web/preview.js?v=1" defer></script>
 </body>
 </html>

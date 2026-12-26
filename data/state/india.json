@@ -1,9 +1,6 @@
 {
   "lastSheetRow": 136,
   "seen": {
-    "s_9433a89a": 1797994047954,
-    "s_2952eaad": 1798001251211,
-    "s_8d505f0b": 1798008422551,
     "s_a0d3520b": 1798012502642,
     "s_25309f83": 1798022821862,
     "s_a3bf6f1f": 1798030047677,
@@ -44,9 +41,47 @@
     "s_871497fd": 1798184815086,
     "s_4db55e1c": 1798206450248,
     "s_3c9cf80e": 1798211665499,
-    "s_5a9c5bb3": 1798249625859
+    "s_5a9c5bb3": 1798249625859,
+    "s_19e65459": 1798271225304
   },
   "published": [
+    {
+      "id": "s_19e65459",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "New Delhi, Delhi",
+      "beat": "Business & Money",
+      "audience": "Local Residents & Commuters",
+      "title": "Sahara Refund Hits ₹10,659 Cr for 49.4 Lakh Depositors: How to Check Status",
+      "link": "https://www.livemint.com/money/sahara-refund-update-10-700-crore-repaid-to-over-48-lakh-depositors-have-you-received-yours-here-s-how-to-check-11798196766097.html",
+      "presetId": "post-001",
+      "category": "BIG STORY",
+      "kicker": "BIG STORY",
+      "sheetLocation": "India",
+      "viralityAngle": "SAVABLE_GUIDE",
+      "priority": "2-HIGH",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": "",
+      "mode": "carousel",
+      "slides": 3,
+      "durationSeconds": null,
+      "hookTrimSec": 0,
+      "headlineLength": 75,
+      "istHour": 13,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "gemini_editorial",
+      "mediaCredit": "Illustrative Visual: EnrootOne Desk",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1re0ZYzEGTVVrRf9WYCJhu_RPfaokPKsI (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144788479455582",
+      "instagramId": "18125037107594945",
+      "instagramPermalink": "https://www.instagram.com/p/DhZ2YIwh6rb/",
+      "facebookCommentId": "122144788479455582_2058397785546344",
+      "instagramStoryId": "18126082064120387",
+      "at": 1798271225305
+    },
     {
       "id": "s_5a9c5bb3",
       "channelId": "india",
@@ -730,70 +765,6 @@
       "instagramCommentId": "18123671894054905",
       "facebookCommentId": "122144100639455582_1050459217360350",
       "at": 1798012502642
-    },
-    {
-      "id": "s_8d505f0b",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Gujarat Makes AI Learning Compulsory for All First-Year College Students",
-      "link": "https://indianexpress.com/article/education/gujarat-makes-ai-foundation-learning-compulsory-for-all-first-year-students-in-colleges-universities-11016564/",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Indian Express",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1dnVS2--oc6zRPnYZP_5hUhIdDJO14XUj (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122144092389455582",
-      "instagramId": "17975123372965615",
-      "instagramCommentId": "18006291015010202",
-      "facebookCommentId": "122144092389455582_1704175108075297",
-      "at": 1798008422551
-    },
-    {
-      "id": "s_2952eaad",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Telangana Unveils 2036 Olympic Roadmap: ₹6 Cr Gold Reward & ₹224 Cr Plan",
-      "link": "https://sports.economictimes.indiatimes.com/news/government-policy/telangana-sets-out-olympic-push-with-224-crore-sports-plan/136943850",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Economic Times (ETSportsWorld)",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1eP5oYZmsTgjKXvzY6pevxqSTERZhHwPo (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122144076795455582",
-      "instagramId": "18001996338058543",
-      "instagramCommentId": "18158761933551742",
-      "facebookCommentId": "122144076795455582_2451581655610733",
-      "at": 1798001251212
-    },
-    {
-      "id": "s_9433a89a",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Singur Land Left Behind by Tata Nano to Host JSW Group's ₹25,000 Cr EV Plant",
-      "link": "https://indianexpress.com/article/cities/kolkata/singur-tata-nano-suvendu-adhikari-jsw-group-11016492/",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Indian Express",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1MwMTT-5wtoIwhbkwcOuU0eoQqCLdz-wo (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122144061195455582",
-      "instagramId": "18157945321556543",
-      "at": 1797994047954
     }
   ],
   "failed": [],

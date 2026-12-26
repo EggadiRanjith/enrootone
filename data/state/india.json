@@ -1,9 +1,6 @@
 {
   "lastSheetRow": 136,
   "seen": {
-    "s_a0d3520b": 1798012502642,
-    "s_25309f83": 1798022821862,
-    "s_a3bf6f1f": 1798030047677,
     "s_6185d0d": 1798037260073,
     "s_85360d6b": 1798044468166,
     "s_114a12bf": 1798044992218,
@@ -42,9 +39,48 @@
     "s_4db55e1c": 1798206450248,
     "s_3c9cf80e": 1798211665499,
     "s_5a9c5bb3": 1798249625859,
-    "s_19e65459": 1798271225304
+    "s_19e65459": 1798271225304,
+    "s_cc48bab3": 1798292839750
   },
   "published": [
+    {
+      "id": "s_cc48bab3",
+      "channelId": "india",
+      "regionHint": "telangana",
+      "geo": "New Delhi, Delhi",
+      "beat": "Policy & Parliament",
+      "audience": "General News Audience",
+      "title": "India Plans Social Media Algorithm Audits & Criminal Rules: Feedback Open Till Jan 31",
+      "link": "https://www.livemint.com/news/india/we-are-open-ashwini-vaishnaw-on-criminal-punishment-against-online-platforms-calls-for-algorithm-transparency-11798263525845.html",
+      "presetId": "post-001",
+      "category": "POLICY",
+      "kicker": "POLICY",
+      "sheetLocation": "New Delhi",
+      "viralityAngle": "DEBATE_POLL",
+      "priority": "2-HIGH",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": "",
+      "mode": "carousel",
+      "slides": 3,
+      "durationSeconds": null,
+      "hookTrimSec": 0,
+      "headlineLength": 85,
+      "istHour": 19,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "gemini_editorial",
+      "mediaCredit": "Illustrative Visual: EnrootOne Desk",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1F5FZbwjtOIWBa1zp4WMtv2VzHmemHy5z (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122144842179455582",
+      "instagramId": "18207484984376326",
+      "instagramPermalink": "https://www.instagram.com/p/DhafmaHBlqk/",
+      "instagramCommentId": "17885248116553845",
+      "facebookCommentId": "122144842179455582_1152826970898879",
+      "instagramStoryId": "17884045983565137",
+      "at": 1798292839750
+    },
     {
       "id": "s_19e65459",
       "channelId": "india",
@@ -701,70 +737,6 @@
       "instagramCommentId": "18120377741038960",
       "facebookCommentId": "122144167755455582_1069344776187681",
       "at": 1798037260073
-    },
-    {
-      "id": "s_a3bf6f1f",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Sahara Refund Update: ₹10,659 Crore Returned to 49.38 Lakh Depositors",
-      "link": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2353215",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Press Information Bureau (PIB)",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1XtRTtBg5XabQiZ_N0Vf1s6VqinR7SkXp (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122144145363455582",
-      "instagramId": "18114931076628712",
-      "at": 1798030047677
-    },
-    {
-      "id": "s_25309f83",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "SEBI's 8 New KYC Rules Start Tomorrow: Demat & Mutual Fund Onboarding Eased",
-      "link": "https://www.livemint.com/money/personal-finance/opening-multiple-demat-or-mutual-fund-accounts-sebi-simplifies-kyc-norms-8-key-changes-for-investors-from-24-december-11795659284549.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1YwdIlrI_m6qbAeohyWXlLzxgeclJrilA (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122144125401455582",
-      "instagramId": "17928422613222892",
-      "instagramCommentId": "17983880028156224",
-      "facebookCommentId": "122144125401455582_974180112298241",
-      "at": 1798022821862
-    },
-    {
-      "id": "s_a0d3520b",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "title": "Google Pixel 11 Prices Hiked Up to ₹15,000 in India From January 1, 2027",
-      "link": "https://www.livemint.com/technology/google-pixel-11-series-prices-hiked-by-up-to-15-000-in-india-check-new-rates-from-january-1-11797935724569.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1pDChb0GLqniFOuyeD8Y1-dAnvZffQXah (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122144100639455582",
-      "instagramId": "18339934336302236",
-      "instagramCommentId": "18123671894054905",
-      "facebookCommentId": "122144100639455582_1050459217360350",
-      "at": 1798012502642
     }
   ],
   "failed": [],

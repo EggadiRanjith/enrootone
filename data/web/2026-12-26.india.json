@@ -4,6 +4,75 @@
   "channelId": "india",
   "articles": [
     {
+      "id": "s_cc48bab3",
+      "slug": "india-online-safety-algorithm-audits-feedback-jan-31-2027",
+      "channelId": "india",
+      "lang": "en",
+      "mode": "carousel",
+      "istDate": "2026-12-26",
+      "publishedAt": "2026-12-26T12:53:00.000Z",
+      "updatedAt": "2026-12-26T13:47:22.608Z",
+      "headline": "India Plans Social Media Algorithm Audits & Criminal Rules: Feedback Open Till Jan 31",
+      "seoTitle": "India Online Safety Draft: Algorithm Audits, Jan 31 Feedback",
+      "metaDescription": "IT Minister Ashwini Vaishnaw calls for social media algorithm audits, user opt-outs, and criminal penalties for severe harms; feedback open till Jan 31, 2027.",
+      "kicker": "POLICY",
+      "beat": "Policy & Parliament",
+      "locationDisplay": "New Delhi, Delhi",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "paragraphs": [
+        "IT Minister Ashwini Vaishnaw called for expert audits of social media algorithms and said India is open to criminal penalties for platforms, with feedback open till Jan 31.",
+        "Speaking on the newly released consultation paper on citizen online safety, Vaishnaw said recommendation systems built to keep users hooked create serious safety risks. He urged platforms to disclose algorithm changes, let users opt out, publish audit findings, and stop blaming the Centre for takedowns triggered by their own policies. Declaring India cannot have digital republics, he noted officials will meet Meta on December 28 over Instagram and Facebook post restrictions, and said turnover-linked fines remain under consideration.",
+        "The draft framework proposes immediate takedowns and criminal action for deepfakes, sextortion, grooming, cyberstalking, harmful bots, and non-consensual intimate imagery. Key child-safety safeguards include age estimation, parental controls, and bans on ad-tracking minors. It also proposes VPN registration, e-commerce seller checks, synthetic content labels, and a decentralised grievance system before final rules are decided after January 31, 2027."
+      ],
+      "highlights": [
+        "Key Takeaways:",
+        "Centre's online safety consultation paper seeks expert algorithm audits, user opt-outs, and public feedback until January 31, 2027.",
+        "Draft calls for immediate takedowns and criminal action on deepfakes, sextortion, grooming, cyberstalking, and non-consensual imagery.",
+        "Child-safety steps include age estimation, parental controls, and ad-tracking bans, alongside VPN registration and seller checks."
+      ],
+      "faqs": [
+        {
+          "q": "When does public consultation on India's online safety draft close?",
+          "a": "Citizens and industry stakeholders can submit formal feedback on the proposed online safety framework until January 31, 2027."
+        },
+        {
+          "q": "Could social media platforms face criminal penalties under the proposals?",
+          "a": "Union Minister Ashwini Vaishnaw said the government is open to criminal punishment for criminal violations and open-minded on turnover-linked fines."
+        }
+      ],
+      "imageUrl": "https://lh3.googleusercontent.com/d/1F5FZbwjtOIWBa1zp4WMtv2VzHmemHy5z=w1200",
+      "isDriveHosted": true,
+      "imageCredit": "Illustrative Visual: EnrootOne Desk",
+      "youtubeId": "",
+      "instagramUrl": "https://www.instagram.com/p/DhafmaHBlqk/",
+      "facebookUrl": "https://www.facebook.com/1298533613339134_122144842179455582",
+      "publisher": "Livemint",
+      "sourceUrl": "https://www.livemint.com/news/india/we-are-open-ashwini-vaishnaw-on-criminal-punishment-against-online-platforms-calls-for-algorithm-transparency-11798263525845.html",
+      "viralityAngle": "DEBATE_POLL",
+      "isSensitive": false,
+      "adSenseAllowed": true,
+      "keepForever": false,
+      "keywords": [
+        "India online safety rules",
+        "social media algorithm audit",
+        "Ashwini Vaishnaw statement",
+        "deepfake takedown law India",
+        "IT ministry consultation paper",
+        "Jan 31 2027 deadline",
+        "digital safety India"
+      ],
+      "tags": [
+        "#OnlineSafety",
+        "#SocialMediaRules",
+        "#DigitalIndia",
+        "#AshwiniVaishnaw",
+        "#AlgorithmAudit",
+        "#Deepfakes",
+        "#EnrootIndia"
+      ]
+    },
+    {
       "id": "s_19e65459",
       "slug": "sahara-refund-10659-crore-paid-how-to-check-status",
       "channelId": "india",

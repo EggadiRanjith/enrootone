@@ -1,9 +1,6 @@
 {
   "lastSheetRow": 248,
   "seen": {
-    "s_c959223e": 1798012479607,
-    "s_f83650e9": 1798022796944,
-    "s_f559abd0": 1798030008186,
     "s_1d2a6dde": 1798037237405,
     "s_a5f90537": 1798044444208,
     "s_6727ab23": 1798044967695,
@@ -50,9 +47,48 @@
     "s_ddf929da": 1798206418675,
     "s_251c2d70": 1798212216287,
     "s_17751439": 1798249593432,
-    "s_8ed0049e": 1798271196383
+    "s_8ed0049e": 1798271196383,
+    "s_57ee5746": 1798292808246
   },
   "published": [
+    {
+      "id": "s_57ee5746",
+      "channelId": "telugu",
+      "regionHint": "andhra-pradesh",
+      "geo": "Kadapa, Andhra Pradesh, Andhra Pradesh",
+      "beat": "Health & Civic",
+      "audience": "Farmers & Rural Households",
+      "title": "ఏపీలో జనవరి 23 నుంచి 'సంజీవని'! 5.30 కోట్ల మందికి డిజిటల్ హెల్త్ కార్డు, 41 పరీక్షలు",
+      "link": "https://telugu.abplive.com/andhra-pradesh/kadapa-cm-chandrababu-announces-statewide-rollout-of-sanjeevani-project-from-january-23-2027-266531",
+      "presetId": "post-001",
+      "category": "POLICY",
+      "kicker": "POLICY",
+      "sheetLocation": "Kadapa, Andhra Pradesh",
+      "viralityAngle": "SAVABLE_GUIDE",
+      "priority": "1-URGENT",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": "",
+      "mode": "carousel",
+      "slides": 3,
+      "durationSeconds": null,
+      "hookTrimSec": 0,
+      "headlineLength": 84,
+      "istHour": 19,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "gemini_editorial",
+      "mediaCredit": "Illustrative Visual: EnrootOne Desk",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1MoAo1xAx-4PyQRFLPBoV0ecfuXFMspEe (1152x864)"
+      ],
+      "facebookId": "1340993485760400_122128744623489140",
+      "instagramId": "18247791139316457",
+      "instagramPermalink": "https://www.instagram.com/p/Dhafh5zoWh2/",
+      "instagramCommentId": "17882693826574102",
+      "facebookCommentId": "122128744623489140_4565181433742632",
+      "instagramStoryId": "18117098645182931",
+      "at": 1798292808246
+    },
     {
       "id": "s_8ed0049e",
       "channelId": "telugu",
@@ -710,70 +746,6 @@
       "instagramCommentId": "18137132356690398",
       "facebookCommentId": "122128195617489140_1731699025153811",
       "at": 1798037237405
-    },
-    {
-      "id": "s_f559abd0",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "యాదాద్రిలో దేవుడిలా వచ్చిన పశువుల డాక్టర్! సీపీఆర్ చేసి 16 ఏళ్ల బాలుడి ప్రాణం కాపాడారు!",
-      "link": "https://tv9telugu.com/telangana/veterinary-doctor-turns-lifesaver-performs-cpr-to-rescue-collapsed-16-year-old-boy-in-yadadri-1986435.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1wDf7RNo1L3SdaQbAs80wWVfOxUrJaROh (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122128178139489140",
-      "instagramId": "18168094672496294",
-      "instagramCommentId": "18347897530275302",
-      "facebookCommentId": "122128178139489140_1691141152450583",
-      "at": 1798030008186
-    },
-    {
-      "id": "s_f83650e9",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "title": "హైదరాబాద్ నిమ్స్ అరుదైన రికార్డు! ఏడాదిలో 201 ఉచిత కిడ్నీ మార్పిడి శస్త్రచికిత్సలు!",
-      "link": "https://tv9telugu.com/telangana/telangana-nims-sets-new-renal-transplant-benchmark-201-free-surgeries-1986264.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/13LFsUnVT_BYZZE0O8zh1o-vJpRBDFgiQ (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122128156197489140",
-      "instagramId": "18162661225526381",
-      "instagramCommentId": "18492186385113700",
-      "facebookCommentId": "122128156197489140_1533289525382495",
-      "at": 1798022796944
-    },
-    {
-      "id": "s_c959223e",
-      "channelId": "ts-ap",
-      "regionHint": "andhra-pradesh",
-      "title": "నాసిరకం ఎరువులు అమ్మిన వ్యాపారికి షాక్! రైతుకు రూ.1.86 లక్షల పరిహారం చెల్లించాలని తీర్పు",
-      "link": "https://tv9telugu.com/andhra-pradesh/kurnool-consumer-commission-orders-rs-1-86-lakh-compensation-for-farmer-over-substandard-fertilizers-1986221.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1hpF5m8DktgWSOmUvxm5NY8ZgrgHdohBR (1200x900)"
-      ],
-      "facebookId": "1340993485760400_122128132797489140",
-      "instagramId": "18139403098815821",
-      "at": 1798012479607
     }
   ],
   "failed": [],

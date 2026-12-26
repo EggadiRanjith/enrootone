@@ -42,7 +42,6 @@ export function formatCompactEditionDate(lang = 'en') {
   try {
     return new Date().toLocaleDateString(lang === 'te' ? 'te-IN' : 'en-IN', {
       timeZone: 'Asia/Kolkata',
-      weekday: 'short',
       day: 'numeric',
       month: 'short',
       year: 'numeric'
@@ -50,6 +49,132 @@ export function formatCompactEditionDate(lang = 'en') {
   } catch (_) {
     return new Date().toISOString().slice(0, 10);
   }
+}
+
+export function cleanLocationDisplay(raw = '') {
+  const parts = String(raw || '').split(',').map(s => s.trim()).filter(Boolean);
+  const out = [];
+  for (const p of parts) {
+    if (!out.length || out[out.length - 1].toLowerCase() !== p.toLowerCase()) out.push(p);
+  }
+  return out.join(', ');
+}
+
+export function formatIstTime(iso = '') {
+  const ms = Date.parse(iso || '');
+  const d = Number.isFinite(ms) ? new Date(ms) : new Date();
+  try {
+    return d.toLocaleTimeString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: true
+    }).toUpperCase() + ' IST';
+  } catch (_) {
+    return 'IST';
+  }
+}
+
+export function formatIstDateKey(iso = '') {
+  const ms = Date.parse(iso || '');
+  if (!Number.isFinite(ms)) return '';
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Kolkata',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).formatToParts(new Date(ms));
+    const map = {};
+    for (const p of parts) map[p.type] = p.value;
+    if (map.year && map.month && map.day) return `${map.year}-${map.month}-${map.day}`;
+  } catch (_) {}
+  return new Date(ms).toISOString().slice(0, 10);
+}
+
+export function formatIstDayParts(dateKeyOrIso = '') {
+  const key = /^\d{4}-\d{2}-\d{2}$/.test(String(dateKeyOrIso))
+    ? `${dateKeyOrIso}T06:00:00+05:30`
+    : String(dateKeyOrIso || '');
+  const ms = Date.parse(key);
+  if (!Number.isFinite(ms)) return { day: '--', mon: '---', year: '----', key: '', label: '' };
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Kolkata',
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric'
+    }).formatToParts(new Date(ms));
+    const map = {};
+    for (const p of parts) map[p.type] = p.value;
+    const day = map.day || '--';
+    const mon = String(map.month || '---').toUpperCase();
+    const year = map.year || '';
+    return {
+      day,
+      mon,
+      year,
+      key: formatIstDateKey(key),
+      label: `${day} ${mon} ${year}`.trim()
+    };
+  } catch (_) {
+    const iso = new Date(ms).toISOString().slice(0, 10);
+    return { day: iso.slice(8, 10), mon: iso.slice(5, 7), year: iso.slice(0, 4), key: iso, label: iso };
+  }
+}
+
+export function slugifySegment(raw = '') {
+  return String(raw || '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '') || 'general';
+}
+
+export function groupArticlesByIstDate(articles = []) {
+  const buckets = new Map();
+  for (const a of articles || []) {
+    const key = /^\d{4}-\d{2}-\d{2}$/.test(String(a?.istDate || ''))
+      ? a.istDate
+      : formatIstDateKey(a?.publishedAt || '');
+    if (!key) continue;
+    if (!buckets.has(key)) buckets.set(key, []);
+    buckets.get(key).push(a);
+  }
+  return [...buckets.entries()]
+    .sort((a, b) => b[0].localeCompare(a[0]))
+    .map(([key, items]) => ({ key, ...formatIstDayParts(key), items }));
+}
+
+export function collectCategoryGroups(articles = []) {
+  const groups = new Map();
+  const addTo = (slug, label, eyebrow, description, article) => {
+    if (!groups.has(slug)) {
+      groups.set(slug, { slug, label, eyebrow, description, items: [], regions: new Set() });
+    }
+    const g = groups.get(slug);
+    if (!g.items.some(x => x.id === article.id)) g.items.push(article);
+    if (article.state) g.regions.add(article.state);
+  };
+
+  for (const a of articles || []) {
+    const beat = String(a?.beat || '').trim();
+    if (beat) {
+      const slug = slugifySegment(beat);
+      addTo(slug, beat, a.channelId === 'telugu' ? 'TELUGU DESK' : 'INDIA COVERAGE', `Latest verified reporting and explainers on ${beat}.`, a);
+    }
+    const hay = `${a?.state || ''} ${a?.locationDisplay || ''} ${a?.city || ''}`.toLowerCase();
+    if (hay.includes('telangana') || hay.includes('hyderabad') || hay.includes('warangal') || hay.includes('karimnagar')) {
+      addTo('telangana', 'Telangana', 'REGIONAL INDIA', 'Developments, policy decisions, civic updates and stories across Telangana.', a);
+    }
+    if (hay.includes('andhra') || hay.includes('amaravati') || hay.includes('vijayawada') || hay.includes('visakhapatnam') || hay.includes('tirupati')) {
+      addTo('andhra-pradesh', 'Andhra Pradesh', 'REGIONAL INDIA', 'Developments, policy decisions, civic updates and stories across Andhra Pradesh.', a);
+    }
+  }
+
+  return [...groups.values()]
+    .map(g => ({ ...g, regions: [...g.regions].sort(), count: g.items.length }))
+    .sort((a, b) => b.count - a.count || a.label.localeCompare(b.label));
 }
 
 export function estimateReadingMinutes(article = {}) {
@@ -62,8 +187,10 @@ export function estimateReadingMinutes(article = {}) {
   return Math.max(1, Math.round(words / 180));
 }
 
+import { getEditionRoute } from './editions.mjs';
+
 export function channelPathSegment(channelId = 'telugu') {
-  return channelId === 'india' ? 'in' : 'te';
+  return getEditionRoute(channelId);
 }
 
 export function resolveArticleRelPath(article) {

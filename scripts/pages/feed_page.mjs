@@ -1,71 +1,36 @@
 import {
   escapeHtml,
+  estimateReadingMinutes,
   formatCompactEditionDate,
+  formatIstTime,
   formatReadableIstDate,
   resolveArticleRelPath,
   resolveCanonicalUrl,
   resolveWebAssetUrl
 } from './utils.mjs';
+import { EDITIONS, getEditionById } from './editions.mjs';
 import { renderHtmlShell } from './chrome.mjs';
 import {
   renderAdSlotHtml,
-  renderBreakingBandHtml,
-  renderBriefingItemHtml,
-  renderCardHtml,
   renderCardPrimaryPill,
-  renderRecommendationsHtml,
-  renderReelsCinemaBandHtml,
   renderThumbnailMarkup,
   renderWireRowHtml
 } from './components.mjs';
 
 export function renderFeedPageHtml({
-  channelFilter = 'all',
+  channelFilter = 'india',
+  edition = null,
   articles = [],
   siteOrigin,
-  prefix = './',
+  prefix = '../',
   buildVersion,
   adsenseClient = '',
   ga4Id = '',
   gscToken = ''
 }) {
-  const isHome = channelFilter === 'all';
-  const isTe = channelFilter === 'telugu';
-  const isIn = channelFilter === 'india';
-  const isJobs = channelFilter === 'jobs';
-
-  const indiaArticles = articles.filter(a => a.channelId === 'india');
-  const teluguArticles = articles.filter(a => a.channelId === 'telugu');
-  const filtered = isJobs ? [] : (isHome ? (indiaArticles.length ? indiaArticles : articles) : articles.filter(a => a.channelId === channelFilter));
-  const regionalTelugu = (isHome && indiaArticles.length && teluguArticles.length) ? teluguArticles.slice(0, teluguArticles.length >= 6 ? 6 : 3) : [];
-
-  const lang = isTe ? 'te' : 'en';
-  const ogLocale = isTe ? 'te_IN' : 'en_IN';
-  const pageTitle = isTe
-    ? 'EnrootOne తెలుగు — తెలంగాణ, ఆంధ్రప్రదేశ్ తాజా వార్తలు'
-    : (isIn ? 'EnrootOne India — National Policy, Economy, Tech & Civic News'
-      : (isJobs ? 'EnrootOne Jobs — Upcoming Recruitment & Exam Notifications'
-        : 'EnrootOne — India Breaking News, Policy, Tech & Telugu Editions'));
-  const pageDesc = isTe
-    ? 'తెలంగాణ, ఆంధ్రప్రదేశ్ ప్రభుత్వ పథకాలు, ఉద్యోగ నోటిఫికేషన్లు, మెట్రో, వాతావరణం మరియు ముఖ్య వార్తలు.'
-    : (isIn ? 'Concise, verified India news covering economy, public policy, railways, science, and civic alerts.'
-      : (isJobs ? 'Dedicated hub for TGPSC, APPSC, DSC, SSC, RRB, and public-sector job alerts, exam schedules, and hall tickets.'
-        : 'Verified digital newsroom covering national India updates in English plus dedicated Telangana & Andhra Pradesh reporting in Telugu.'));
-  const relSelf = isTe ? 'te/' : (isIn ? 'in/' : (isJobs ? 'jobs/' : ''));
-  const activeNav = isTe ? 'te' : (isIn ? 'in' : (isJobs ? 'jobs' : 'home'));
-
-  const lead = filtered[0] || null;
-  const briefing = filtered.slice(1, 5);
-  const videoPool = filtered.filter(a => a.mode === 'video' || a.youtubeId);
-  const writtenPool = filtered.filter(a => a.id !== lead?.id && a.mode !== 'video' && !a.youtubeId);
-  const gridStories = writtenPool.length ? writtenPool.slice(0, 12) : filtered.slice(1, 13).filter(a => !briefing.some(b => b.id === a.id));
-  const breakingBandHtml = !isJobs ? renderBreakingBandHtml(filtered, prefix) : '';
-
-  let bodyHtml = '';
-  if (!filtered.length) {
-    bodyHtml = isJobs
-      ? `<div class="container"><section aria-label="Jobs Desk" class="section-block">
-      <div class="section-bar"><h1 class="section-title">Jobs &amp; Exam Notifications</h1><span class="section-sub">Coming Soon</span></div>
+  if (channelFilter === 'jobs') {
+    const jobsHtml = `<div class="container"><section aria-label="Jobs Desk" class="section-block">
+      <div class="section-bar"><div><p class="eyebrow-red">Careers &amp; Exams</p><h1 class="section-title">Jobs &amp; Exam Notifications</h1></div><span class="section-sub">Coming Soon</span></div>
       <div class="jobs-board-strip" role="list" aria-label="Upcoming exam boards">
         <span class="jobs-board-chip" role="listitem">TGPSC</span>
         <span class="jobs-board-chip" role="listitem">APPSC</span>
@@ -82,110 +47,160 @@ export function renderFeedPageHtml({
           <h2>Dedicated Job Notifications Hub</h2>
           <p>Verified recruitment calendars, hall ticket dates, and official exam updates across TGPSC, APPSC, SSC, RRB, and central agencies will appear here soon.</p>
           <div class="social-follow" style="justify-content:center">
-            <a class="btn-sharp btn-sharp-primary" href="${prefix}">Latest News</a>
-            <a class="btn-sharp" href="${prefix}in/">India Edition</a>
-            <a class="btn-sharp" href="${prefix}te/">తెలుగు వార్తలు</a>
+            <a class="btn-sharp btn-sharp-primary" href="${prefix}">All Editions</a>
+            ${EDITIONS.map(ed => `<a class="btn-sharp" href="${prefix}${ed.route}/"${ed.lang !== 'en' ? ` lang="${escapeHtml(ed.lang)}"` : ''}>${escapeHtml(ed.nativeLabel)}</a>`).join('\n            ')}
           </div>
         </div>
       </div>
-    </section></div>`
-      : `<div class="container"><section class="empty-state section-block">
-      <span class="badge">LIVE AUTOMATED NEWSROOM</span>
-      <h2>${isTe ? 'తెలుగు వార్తల విభాగం సిద్ధంగా ఉంది' : 'EnrootOne Digital Newsroom Is Live'}</h2>
-      <p>${isTe ? 'తెలంగాణ మరియు ఆంధ్రప్రదేశ్ తాజా వార్తలు త్వరలోనే ఇక్కడ కనిపిస్తాయి.' : 'Every verified story published by our Telugu and India desks automatically appears here.'}</p>
+    </section></div>`;
+
+    return renderHtmlShell({
+      lang: 'en',
+      title: 'EnrootOne Jobs — Upcoming Recruitment & Exam Notifications',
+      description: 'Dedicated hub for TGPSC, APPSC, DSC, SSC, RRB, and public-sector job alerts, exam schedules, and hall tickets.',
+      canonicalUrl: resolveCanonicalUrl(siteOrigin, 'jobs/'),
+      prefix,
+      buildVersion,
+      jsonLdBlocks: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'EnrootOne Jobs', url: resolveCanonicalUrl(siteOrigin, 'jobs/') }],
+      adsenseClient,
+      allowAds: Boolean(adsenseClient),
+      ga4Id,
+      gscToken,
+      headerProps: { activeNav: 'jobs', edition: null },
+      mainHtml: jobsHtml,
+      fullBleed: true
+    });
+  }
+
+  const ed = edition || getEditionById(channelFilter);
+  const edBase = `${prefix}${ed.route}/`;
+  const labels = ed.labels;
+  const filtered = articles.filter(a => a.channelId === ed.id);
+  const lead = filtered[0] || null;
+  const topLead = filtered[1] || null;
+  const topRows = filtered.slice(2, 4);
+  const latestFeatured = filtered[4] || filtered[1] || null;
+  const latestRows = filtered.slice(1).filter(a => a.id !== latestFeatured?.id);
+  const uniqueBeats = [...new Set(filtered.map(a => String(a.beat || '').trim()).filter(Boolean))].slice(0, 5);
+
+  let bodyHtml = '';
+  if (!filtered.length) {
+    bodyHtml = `<div class="container"><section class="empty-state section-block">
+      <span class="badge">${escapeHtml(ed.badgeLabel)}</span>
+      <h2>${escapeHtml(ed.pageHeading)}</h2>
+      <p>${escapeHtml(labels.emptyEdition)}</p>
       <div class="social-follow" style="justify-content:center">
-        <a class="btn-sharp btn-sharp-primary" href="https://www.facebook.com/1340993485760400" target="_blank" rel="noopener">Facebook Telugu</a>
-        <a class="btn-sharp" href="https://www.facebook.com/1298533613339134" target="_blank" rel="noopener">Facebook India</a>
-        <a class="btn-sharp" href="${prefix}about.html">About Newsroom</a>
+        ${ed.socialLinks.map(s => `<a class="btn-sharp btn-sharp-primary" href="${escapeHtml(s.href)}" target="_blank" rel="noopener">${escapeHtml(s.label)}</a>`).join('\n        ')}
       </div>
     </section></div>`;
   } else {
-    const leadHasImg = Boolean(resolveWebAssetUrl(lead.imageUrl, { prefix }));
     const leadExcerpt = lead.metaDescription || lead.paragraphs?.[0] || '';
-    const leadCardHtml = `<a class="hero-card${leadHasImg ? '' : ' has-fallback'}" lang="${escapeHtml(lead.lang || 'en')}" href="${prefix}${resolveArticleRelPath(lead)}">
-      <div class="hero-media">${renderThumbnailMarkup(lead, true, { prefix, heroFallback: true })}</div>
+    const leadMins = estimateReadingMinutes(lead);
+
+    // Exact ChatGPT HomePage structure:
+    // 1. Edition Masthead (INDIA / తెలుగు + date + IST)
+    // 2. Full-bleed Hero (THE BIG STORY)
+    // 3. Top Headlines (Lead tinted card + 2 compact rows)
+    // 4. Latest News (Underline category tabs + 16:9 featured card + flat rows + LOAD MORE NEWS)
+    const heroHtml = `<div class="hero-cover-wrap"><a class="hero-card" lang="${escapeHtml(lead.lang || ed.lang)}" href="${prefix}${resolveArticleRelPath(lead)}">
+      <div class="hero-media">${renderThumbnailMarkup(lead, true, { prefix })}</div>
+      <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-body">
-        <div class="meta-row">${renderCardPrimaryPill(lead)}${lead.beat ? `<span class="meta-topic">${escapeHtml(lead.beat)}</span>` : ''}</div>
+        <div class="meta-row"><span class="badge">THE BIG STORY</span>${lead.beat ? `<span class="meta-topic">${escapeHtml(lead.beat)}</span>` : ''}</div>
         <h2 class="hero-title">${escapeHtml(lead.headline)}</h2>
         ${leadExcerpt ? `<p class="hero-desc">${escapeHtml(leadExcerpt)}</p>` : ''}
         <div class="hero-foot">
-          <span class="hero-foot-meta">${escapeHtml(lead.locationDisplay || '')} &middot; ${escapeHtml(formatReadableIstDate(lead.publishedAt, lead.lang))}</span>
-          <span class="btn-sharp-inline">${lead.lang === 'te' ? 'పూర్తి వార్త' : 'Read report'} &rarr;</span>
+          <span class="hero-foot-meta">${escapeHtml(lead.locationDisplay || ed.shortLabel)} &middot; ${leadMins} min read</span>
+          <span class="btn-sharp-inline">${escapeHtml(labels.readReport)} &rarr;</span>
         </div>
       </div>
-    </a>`;
+    </a></div>`;
 
-    const frontStageHtml = briefing.length
-      ? `<div class="frontpage-grid">${leadCardHtml}<aside class="briefing-panel" aria-label="Top Headlines"><div class="briefing-head"><h2><span class="edition-dot" aria-hidden="true"></span>${isTe ? 'ప్రధాన వార్తలు' : 'Top Briefing'}</h2><span class="section-sub">Latest</span></div><div class="briefing-list">${briefing.map((b, i) => renderBriefingItemHtml(b, prefix, i)).join('\n')}</div></aside></div>`
-      : leadCardHtml;
-
-    const wireSectionHtml = gridStories.length
-      ? `<div class="wire-section"><div class="wire-head"><h2 class="wire-heading">${isTe ? 'తాజా తెలుగు నివేదికలు' : 'Top Reports &amp; Explainers'}</h2><span class="section-sub">${gridStories.length} ${gridStories.length === 1 ? 'Report' : 'Reports'}</span></div><div class="wire-list${gridStories.length === 1 ? ' is-single' : ''}">${gridStories.map(a => renderWireRowHtml(a, prefix)).join('\n')}</div></div>`
-      : '';
-
-    const cinemaBandHtml = videoPool.length
-      ? renderReelsCinemaBandHtml({
-          items: videoPool.slice(0, 10),
-          prefix,
-          heading: isTe ? 'తెలుగు షార్ట్స్ & వీడియోలు' : (isIn ? 'Watch: India Reels' : 'Watch: India & National Reels'),
-          sublabel: isTe ? 'YouTube Shorts' : 'Instagram · Facebook',
-          ctaHref: isHome ? `${prefix}in/` : '',
-          ctaText: isHome ? 'All India' : ''
-        })
-      : '';
-
-    const regionalTeluguHtml = regionalTelugu.length
-      ? `<div class="container"><section class="telugu-shelf-section" lang="te" aria-label="Telugu Regional News">
-        <div class="section-bar"><div><span class="telugu-chip">తెలుగు &middot; TS &amp; AP</span><h2 class="section-title">తెలుగు వార్తలు</h2></div><a class="section-link" href="${prefix}te/">All తెలుగు (${teluguArticles.length}) &rarr;</a></div>
-        <div class="news-grid news-grid-telugu">${regionalTelugu.map(a => renderCardHtml(a, prefix)).join('\n')}</div>
-      </section></div>`
-      : '';
-
-    const nonLead = filtered.filter(a => a.id !== lead?.id);
-    const guideItems = nonLead.filter(a => a.keepForever || a.viralityAngle === 'SAVABLE_GUIDE');
-    let recommendedItems = guideItems.slice(0, 4);
-    if (recommendedItems.length < 2) {
-      const used = new Set(recommendedItems.map(a => a.id));
-      recommendedItems = [...recommendedItems, ...nonLead.filter(a => !used.has(a.id))].slice(0, 4);
-    }
-    const guidesBandHtml = recommendedItems.length
-      ? `<div class="guides-band"><div class="container">${renderRecommendationsHtml({ items: recommendedItems, prefix, heading: isTe ? 'ముఖ్య గైడ్‌లు & ఎక్స్‌ప్లైనర్లు' : 'Recommended Guides & Explainers', sublabel: 'High Utility' })}</div></div>`
-      : '';
-
-    bodyHtml = `${breakingBandHtml}
-    <div class="container"><section aria-label="Top Stories" class="section-block">
+    const topHeadlinesHtml = topLead ? `<section class="section-block" aria-label="${escapeHtml(labels.topHeadlines)}">
       <div class="section-bar">
         <div>
-          <div class="section-eyebrow"><span class="edition-dot" aria-hidden="true"></span><span>${escapeHtml(formatCompactEditionDate(lang))} &middot; IST</span></div>
-          <h1 class="section-title">${isTe ? 'తెలుగు వార్తలు &middot; TS &amp; AP' : (isIn ? 'India Desk &middot; Top Reports' : 'Latest India &amp; National News')}</h1>
+          <p class="eyebrow-red">THE LATEST</p>
+          <h2 class="section-title">${escapeHtml(labels.topHeadlines)}</h2>
         </div>
-        ${isHome && teluguArticles.length ? `<a class="section-link" href="${prefix}te/" lang="te">తెలుగు వార్తలు &rarr;</a>` : `<span class="section-sub">${filtered.length} ${filtered.length === 1 ? 'Story' : 'Stories'}</span>`}
+        <a class="section-link" href="${edBase}headlines/">${escapeHtml(labels.viewAll)} &rarr;</a>
       </div>
-      ${frontStageHtml}
+      <div class="frontpage-grid">
+        <a class="hl-lead-card" href="${prefix}${resolveArticleRelPath(topLead)}" lang="${escapeHtml(topLead.lang || ed.lang)}">
+          <div class="meta-row">${renderCardPrimaryPill(topLead)}${topLead.beat ? `<span class="meta-topic">${escapeHtml(topLead.beat)}</span>` : ''}</div>
+          <h3>${escapeHtml(topLead.headline)}</h3>
+          <p class="hl-lead-meta">${escapeHtml(topLead.locationDisplay || '')} &middot; ${escapeHtml(formatReadableIstDate(topLead.publishedAt, topLead.lang))}</p>
+        </a>
+        <div class="wire-list is-single">
+          ${topRows.map(r => renderWireRowHtml(r, prefix)).join('\n')}
+        </div>
+      </div>
+    </section>` : '';
+
+    const tabsHtml = uniqueBeats.length
+      ? `<div class="cat-tabs" role="tablist" aria-label="Section tabs">
+          <button type="button" class="cat-tab active" data-cat-tab="all" role="tab">All</button>
+          ${uniqueBeats.map(b => `<button type="button" class="cat-tab" data-cat-tab="${escapeHtml(b.toLowerCase())}" role="tab">${escapeHtml(b)}</button>`).join('\n')}
+        </div>`
+      : '';
+
+    const latestNewsHtml = `<section class="section-block" style="border-top:1px solid var(--line);" data-tab-feed="1" data-page-size="4" aria-label="${escapeHtml(labels.latestNews)}">
+      <div class="section-bar">
+        <div>
+          <p class="eyebrow-red">LATEST UPDATES</p>
+          <h2 class="section-title">${escapeHtml(labels.latestNews)}</h2>
+        </div>
+        <a class="section-link" href="${edBase}latest/">${escapeHtml(labels.viewAll)} &rarr;</a>
+      </div>
+      ${tabsHtml}
+      ${latestFeatured ? `<a class="featured-wide-card" href="${prefix}${resolveArticleRelPath(latestFeatured)}" lang="${escapeHtml(latestFeatured.lang || ed.lang)}">
+        <div class="featured-wide-media">${renderThumbnailMarkup(latestFeatured, false, { prefix })}</div>
+        <div class="featured-wide-body">
+          <div class="meta-row">${renderCardPrimaryPill(latestFeatured)}${latestFeatured.beat ? `<span class="meta-topic">${escapeHtml(latestFeatured.beat)}</span>` : ''}</div>
+          <h3 class="featured-wide-title">${escapeHtml(latestFeatured.headline)}</h3>
+          <p class="featured-wide-desc">${escapeHtml(latestFeatured.metaDescription || latestFeatured.paragraphs?.[0] || '')}</p>
+          <div class="wire-meta">${escapeHtml(latestFeatured.locationDisplay || '')} &middot; ${escapeHtml(formatReadableIstDate(latestFeatured.publishedAt, latestFeatured.lang))}</div>
+        </div>
+      </a>` : ''}
+      <div class="wire-list">
+        ${latestRows.map(a => `<div data-cat-item="1" data-cat="${escapeHtml(String(a.beat || '').toLowerCase())}">${renderWireRowHtml(a, prefix)}</div>`).join('\n')}
+      </div>
+      <button type="button" class="load-more-btn" data-load-more="1" hidden>${escapeHtml(labels.loadMore)}</button>
+    </section>`;
+
+    bodyHtml = `<div class="container">
+      <div class="edition-masthead">
+        <div>
+          <h1 class="edition-masthead-title">${escapeHtml(ed.shortLabel.toUpperCase())}</h1>
+          <p class="edition-masthead-sub">${escapeHtml(ed.pageSub)}</p>
+        </div>
+        <div class="edition-masthead-time">
+          <span class="edition-masthead-date">${escapeHtml(formatCompactEditionDate(ed.lang))}</span>
+          <span class="edition-masthead-ist">${escapeHtml(formatIstTime(lead.publishedAt))}</span>
+        </div>
+      </div>
+      ${heroHtml}
       ${renderAdSlotHtml(adsenseClient, Boolean(adsenseClient), 'home-top')}
-      ${wireSectionHtml}
-    </section></div>
-    ${cinemaBandHtml}
-    ${regionalTeluguHtml}
-    ${guidesBandHtml}`;
+      ${topHeadlinesHtml}
+      ${latestNewsHtml}
+    </div>`;
   }
 
   return renderHtmlShell({
-    lang,
-    title: pageTitle,
-    description: pageDesc,
-    canonicalUrl: resolveCanonicalUrl(siteOrigin, relSelf),
+    lang: ed.lang,
+    title: ed.homeTitle,
+    description: ed.homeDesc,
+    canonicalUrl: resolveCanonicalUrl(siteOrigin, `${ed.route}/`),
     ogType: 'website',
     ogImage: resolveWebAssetUrl(lead?.imageUrl || '', { siteOrigin, absolute: true }),
-    ogLocale,
+    ogLocale: ed.locale,
     prefix,
     buildVersion,
-    jsonLdBlocks: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: pageTitle, description: pageDesc, url: resolveCanonicalUrl(siteOrigin, relSelf) }],
+    jsonLdBlocks: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: ed.homeTitle, description: ed.homeDesc, url: resolveCanonicalUrl(siteOrigin, `${ed.route}/`) }],
     adsenseClient,
     allowAds: Boolean(adsenseClient),
     ga4Id,
     gscToken,
-    headerProps: { activeNav },
+    headerProps: { activeNav: 'edition-home', edition: ed, editionPrefix: edBase },
     mainHtml: bodyHtml,
     fullBleed: true
   });

@@ -28,64 +28,64 @@
   font-display: swap;
 }
 
-/* Light tokens (Apple parchment default) */
+/* Light tokens — EnrootOne Editorial System (#D52B32 crimson, pure white canvas, flat hairlines) */
 :root {
   color-scheme: light;
 
-  --bg: #f5f5f7;
+  --bg: #ffffff;
   --paper: #ffffff;
-  --surface: #fafafc;
-  --surface-tint: #ececf1;
-  --surface-strong: #e2e2e8;
-  --glass-bg: rgba(245, 245, 247, 0.80);
-  --glass-bg-scrolled: rgba(255, 255, 255, 0.88);
+  --surface: #f3f3f1;
+  --surface-tint: #eaeae8;
+  --surface-strong: #dededc;
+  --glass-bg: rgba(255, 255, 255, 0.94);
+  --glass-bg-scrolled: rgba(255, 255, 255, 0.97);
 
-  --ink: #1d1d1f;
-  --soft-ink: #3a3a3d;
-  --muted: #515154;
-  --subtle: #6e6e73;
+  --ink: #171717;
+  --soft-ink: #303030;
+  --muted: #5f6368;
+  --subtle: #767676;
 
-  --line: rgba(0, 0, 0, 0.08);
-  --line-strong: rgba(0, 0, 0, 0.14);
+  --line: #e5e5e5;
+  --line-strong: #cfcfcf;
 
-  --accent: #0066cc;
-  --accent-hover: #0052a3;
-  --accent-fill: #0066cc;
-  --accent-fill-hover: #0058b3;
+  /* Single brand accent — EnrootOne Crimson */
+  --accent: #d52b32;
+  --accent-hover: #b92229;
+  --accent-fill: #d52b32;
+  --accent-fill-hover: #b92229;
   --accent-on-fill: #ffffff;
-  --accent-soft: rgba(0, 102, 204, 0.09);
+  --accent-soft: rgba(213, 43, 50, 0.08);
 
-  --india: #0066cc;
-  --india-soft: rgba(0, 102, 204, 0.09);
+  --india: #171717;
+  --india-soft: #f3f3f1;
   --guide: #0f6237;
   --guide-soft: rgba(15, 98, 55, 0.09);
-  --urgent: #c81e3a;
-  --urgent-soft: rgba(200, 30, 58, 0.09);
+  --urgent: #d52b32;
+  --urgent-soft: rgba(213, 43, 50, 0.09);
   --gold-soft: rgba(154, 103, 0, 0.10);
 
-  --cinema-bg: #0b0c0f;
-  --cinema-surface: #14161b;
-  --cinema-line: rgba(255, 255, 255, 0.10);
-  --cinema-ink: #f5f5f7;
-  --cinema-muted: #9ca0ab;
+  --cinema-bg: #111111;
+  --cinema-surface: #1a1a1d;
+  --cinema-line: rgba(255, 255, 255, 0.12);
+  --cinema-ink: #f5f5f5;
+  --cinema-muted: #a8a8a8;
 
-  --footer-bg: #fafafc;
-  --footer-ink: #1d1d1f;
-  --footer-muted: #515154;
-  --footer-line: rgba(0, 0, 0, 0.08);
+  --footer-bg: #111111;
+  --footer-ink: #ffffff;
+  --footer-muted: #a8a8a8;
+  --footer-line: #383838;
 
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.03);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.03), 0 4px 14px rgba(0, 0, 0, 0.025);
-  --shadow-hover: 0 4px 14px rgba(0, 0, 0, 0.055), 0 16px 32px rgba(0, 0, 0, 0.04);
-  --shadow-overlay: 0 8px 28px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.06);
-  --focus-ring: rgba(0, 102, 204, 0.32);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.08);
+  --shadow-overlay: 0 12px 35px rgba(0, 0, 0, 0.14);
+  --focus-ring: rgba(213, 43, 50, 0.28);
 
-  --display: 'Plus Jakarta Sans', 'Inter', 'Anek Telugu', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+  --display: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Telugu', 'Anek Telugu', system-ui, -apple-system, sans-serif;
   --sans: 'Inter', 'Plus Jakarta Sans', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
-  --te-head: 'Anek Telugu', 'Noto Sans Telugu', sans-serif;
+  --te-head: 'Noto Sans Telugu', 'Anek Telugu', sans-serif;
   --te-body: 'Noto Sans Telugu', 'Inter', sans-serif;
 
-  /* 8px spacing scale */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -96,68 +96,68 @@
   --space-12: 48px;
   --space-16: 64px;
 
-  --radius-xs: 6px;
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
   --radius-pill: 9999px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --dur-fast: 140ms;
-  --dur-base: 240ms;
-  --dur-slow: 400ms;
+  --dur-base: 220ms;
+  --dur-slow: 360ms;
 
-  --nav-h: 52px;
-  --maxw: 1240px;
+  --nav-h: 58px;
+  --maxw: 1180px;
 }
 
-/* Dark tokens (Linear stepped obsidian) */
+/* Dark tokens — EnrootOne Obsidian */
 html[data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #09090b;
-  --paper: #121316;
-  --surface: #16171c;
-  --surface-tint: #1d1f26;
-  --surface-strong: #262933;
-  --glass-bg: rgba(9, 9, 11, 0.80);
-  --glass-bg-scrolled: rgba(20, 21, 26, 0.88);
+  --bg: #111111;
+  --paper: #171719;
+  --surface: #1e1e21;
+  --surface-tint: #26262a;
+  --surface-strong: #323237;
+  --glass-bg: rgba(17, 17, 17, 0.94);
+  --glass-bg-scrolled: rgba(17, 17, 17, 0.98);
 
-  --ink: #f5f5f7;
-  --soft-ink: #d6d8e0;
-  --muted: #9ca0ab;
-  --subtle: #7c818d;
+  --ink: #f5f5f5;
+  --soft-ink: #d4d4d8;
+  --muted: #a1a1aa;
+  --subtle: #8b8b93;
 
-  --line: rgba(255, 255, 255, 0.09);
-  --line-strong: rgba(255, 255, 255, 0.16);
+  --line: #2d2d32;
+  --line-strong: #404047;
 
-  --accent: #2997ff;
-  --accent-hover: #52adff;
-  --accent-fill: #0071e3;
-  --accent-fill-hover: #0066cc;
+  --accent: #ff575e;
+  --accent-hover: #ff777d;
+  --accent-fill: #d52b32;
+  --accent-fill-hover: #b92229;
   --accent-on-fill: #ffffff;
-  --accent-soft: rgba(41, 151, 255, 0.14);
+  --accent-soft: rgba(255, 87, 94, 0.14);
 
-  --india: #2997ff;
-  --india-soft: rgba(41, 151, 255, 0.14);
+  --india: #f5f5f5;
+  --india-soft: rgba(255, 255, 255, 0.08);
   --guide: #4ade80;
   --guide-soft: rgba(74, 222, 128, 0.13);
-  --urgent: #ff5c72;
-  --urgent-soft: rgba(255, 92, 114, 0.15);
+  --urgent: #ff575e;
+  --urgent-soft: rgba(255, 87, 94, 0.16);
   --gold-soft: rgba(234, 185, 111, 0.14);
 
-  --cinema-bg: #050507;
-  --cinema-surface: #0f1014;
-  --cinema-line: rgba(255, 255, 255, 0.09);
+  --cinema-bg: #080809;
+  --cinema-surface: #141417;
+  --cinema-line: rgba(255, 255, 255, 0.10);
 
-  --footer-bg: #0c0d10;
-  --footer-ink: #f5f5f7;
-  --footer-muted: #9ca0ab;
-  --footer-line: rgba(255, 255, 255, 0.08);
+  --footer-bg: #09090a;
+  --footer-ink: #f5f5f5;
+  --footer-muted: #9a9aa2;
+  --footer-line: #26262b;
 
   --shadow-xs: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
-  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 6px 18px rgba(0, 0, 0, 0.30);
-  --shadow-hover: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 14px 36px rgba(0, 0, 0, 0.48);
-  --shadow-overlay: 0 14px 38px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
-  --focus-ring: rgba(41, 151, 255, 0.40);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --shadow-overlay: 0 14px 36px rgba(0, 0, 0, 0.65);
+  --focus-ring: rgba(255, 87, 94, 0.35);
 }

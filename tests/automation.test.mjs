@@ -2694,8 +2694,12 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
     });
     assert.equal(buildRes.articleCount, 3);
 
-    const [homeHtml, jobsHtml, notFoundHtml, manifestJson, adminHtml, robotsTxt, sitemapXml, rssXml, adsTxt, teVidHtml, inSensHtml] = await Promise.all([
+    const [homeHtml, inEditionHtml, teEditionHtml, inAliasHtml, teAliasHtml, jobsHtml, notFoundHtml, manifestJson, adminHtml, robotsTxt, sitemapXml, rssXml, adsTxt, teVidHtml, inSensHtml] = await Promise.all([
       fsPromises.readFile(path.join(tmpSite, 'index.html'), 'utf8'),
+      fsPromises.readFile(path.join(tmpSite, 'in', 'index.html'), 'utf8'),
+      fsPromises.readFile(path.join(tmpSite, 'te', 'index.html'), 'utf8'),
+      fsPromises.readFile(path.join(tmpSite, 'india', 'index.html'), 'utf8'),
+      fsPromises.readFile(path.join(tmpSite, 'telugu', 'index.html'), 'utf8'),
       fsPromises.readFile(path.join(tmpSite, 'jobs', 'index.html'), 'utf8'),
       fsPromises.readFile(path.join(tmpSite, '404.html'), 'utf8'),
       fsPromises.readFile(path.join(tmpSite, 'site.webmanifest'), 'utf8'),
@@ -2709,7 +2713,7 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
     ]);
 
     assert.ok(homeHtml.includes('max-image-preview:large'));
-    assert.ok(homeHtml.includes('tgpsc-otr-step-by-step-guide'));
+    assert.ok(homeHtml.includes('India, beyond the headlines.') && homeHtml.includes('edition-portal-card'), 'Universal landing page must render edition portal cards');
     assert.ok(homeHtml.includes('G-ENROOT1234') && homeHtml.includes('googletagmanager.com/gtag/js?id=G-ENROOT1234'), 'GA4 tag must render when configured');
     assert.ok(homeHtml.includes('verifyToken_1234567890'), 'Search Console verification meta must render when configured');
     assert.ok(homeHtml.includes('id="theme-toggle-btn"'), 'Responsive Light/Dark theme toggle must render');
@@ -2719,7 +2723,17 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
       && homeHtml.indexOf('href="./te/"') < homeHtml.indexOf('href="./jobs/"'),
       'Nav links must order Latest -> India (middle) -> Telugu -> Jobs'
     );
-    assert.ok(jobsHtml.includes('Dedicated Job Notifications Hub') && jobsHtml.includes('Coming Soon') && jobsHtml.includes('mobile-tab active" href="../jobs/"'), 'Jobs hub must render clean empty launch state');
+    assert.ok(inEditionHtml.includes('vijayawada-bypass-highway-rescue-update') && !inEditionHtml.includes('tgpsc-otr-step-by-step-guide'), 'India edition must scope strictly to India articles');
+    assert.ok(teEditionHtml.includes('tgpsc-otr-step-by-step-guide') && !teEditionHtml.includes('vijayawada-bypass-highway-rescue-update'), 'Telugu edition must scope strictly to Telugu articles');
+    assert.ok(inAliasHtml.includes('https://enrootone.podu.dev/in/') && teAliasHtml.includes('https://enrootone.podu.dev/te/'), 'Alias redirects /india/ and /telugu/ must point to canonical /in/ and /te/');
+    assert.ok(jobsHtml.includes('Dedicated Job Notifications Hub') && jobsHtml.includes('Coming Soon'), 'Jobs hub must render clean empty launch state');
+    assert.ok(
+      homeHtml.includes('href="./in/headlines/"')
+      && homeHtml.includes('href="./in/latest/"')
+      && homeHtml.includes('href="./in/swiper/"')
+      && homeHtml.includes('href="./in/reels/"'),
+      'Bottom navbar must expose Home, Headlines, Latest, Swiper, and Reels'
+    );
     assert.ok(
       homeHtml.includes('id="nav-progress-bar"')
       && homeHtml.includes('id="offline-banner"')
@@ -2728,8 +2742,6 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
       'Homepage must include nav loader, offline banner, toast, and back-to-top'
     );
     assert.equal(homeHtml.includes('filter-chip'), false, 'Homepage must keep feed uncluttered without category filter chip bar');
-    assert.ok(homeHtml.includes('Latest India &amp; National News') && homeHtml.includes('Telugu Regional News'), 'Option A homepage must feature India English top stage and dedicated Telugu shelf below');
-    assert.ok(homeHtml.indexOf('vijayawada-bypass-highway-rescue-update') < homeHtml.indexOf('Telugu Regional News'), 'English Lead story must appear above Telugu section on Latest');
     assert.ok(notFoundHtml.includes('ERROR 404') && notFoundHtml.includes('Story or Page Not Found') && notFoundHtml.includes('noindex,follow'), '404.html error page must render cleanly');
     const parsedManifest = JSON.parse(manifestJson);
     assert.equal(parsedManifest.short_name, 'EnrootOne');

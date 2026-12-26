@@ -3,7 +3,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadAllWebArticles, resolveWebSiteBasePath, resolveWebSiteOrigin } from '../src/automation/web_publisher.mjs';
 import {
-  channelPathSegment,
+  cleanLocationDisplay,
+  collectCategoryGroups,
   injectNoIndexTag,
   normalizeAdsenseClient,
   normalizeGa4MeasurementId,
@@ -12,75 +13,52 @@ import {
   resolveCanonicalUrl
 } from './pages/utils.mjs';
 import {
-  buildTopChromeHtml,
-  renderFooterHtml,
-  renderHeaderHtml,
-  UI_CONTROLS_SCRIPT,
-  UI_OVERLAYS_BOTTOM_HTML
-} from './pages/chrome.mjs';
-import {
   buildRssXml,
   buildSitemapXml,
+  EDITIONS,
   renderArticlePageHtml,
+  renderCategoryPageHtml,
+  renderDiscoverPageHtml,
   renderFeedPageHtml,
-  renderNotFoundPageHtml
+  renderHeadlinesPageHtml,
+  renderLandingPageHtml,
+  renderLatestWirePageHtml,
+  renderNotFoundPageHtml,
+  renderRedirectHtml,
+  renderReelsHubPageHtml,
+  renderSwiperPageHtml,
+  renderTrustPageHtml
 } from './pages/templates.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DEFAULT_REPO_ROOT = path.resolve(__dirname, '..');
 
 const POLICY_PAGES = [
-  ['about.html', 'about', 'About Newsroom'],
+  ['about.html', 'about', 'About EnrootOne'],
   ['editorial-policy.html', 'policy', 'Editorial Policy'],
+  ['corrections.html', 'corrections', 'Corrections'],
   ['contact.html', 'contact', 'Contact Desk'],
-  ['terms.html', 'terms', 'Terms of Use'],
   ['privacy.html', 'privacy', 'Privacy Policy'],
+  ['terms.html', 'terms', 'Terms of Use'],
   ['data-deletion.html', 'data-deletion', 'Data Deletion']
 ];
 
-function findElementBounds(html, tagName, openTagRegex) {
-  const match = openTagRegex.exec(html);
-  if (!match) return null;
-  const start = match.index;
-  const contentStart = start + match[0].length;
-  const tokenRe = new RegExp(`<(\\/)?${tagName}\\b[^>]*>`, 'gi');
-  tokenRe.lastIndex = contentStart;
-  let depth = 1;
-  let token;
-  while ((token = tokenRe.exec(html))) {
-    if (token[1]) {
-      depth -= 1;
-      if (depth === 0) {
-        return { start, contentStart, innerEnd: token.index, outerEnd: token.index + token[0].length };
-      }
-    } else if (!token[0].endsWith('/>')) {
-      depth += 1;
-    }
-  }
-  return null;
-}
-
-function stripElementBlock(html, tagName, openTagRegex) {
-  let out = html;
-  let bounds;
-  while ((bounds = findElementBounds(out, tagName, openTagRegex))) {
-    let tail = bounds.outerEnd;
-    while (tail < out.length && (out[tail] === ' ' || out[tail] === '\t')) tail += 1;
-    if (out.slice(tail, tail + 2) === '\r\n') tail += 2;
-    else if (out[tail] === '\n') tail += 1;
-    out = out.slice(0, bounds.start) + out.slice(tail);
-  }
-  return out;
-}
-
-function unwrapElementBlock(html, tagName, openTagRegex) {
-  let out = html;
-  let bounds;
-  while ((bounds = findElementBounds(out, tagName, openTagRegex))) {
-    const inner = out.slice(bounds.contentStart, bounds.innerEnd).trim();
-    out = out.slice(0, bounds.start) + inner + out.slice(bounds.outerEnd);
-  }
-  return out;
+function serializeFeedItem(a) {
+  return {
+    id: a.id,
+    slug: a.slug,
+    url: resolveArticleRelPath(a),
+    channelId: a.channelId,
+    lang: a.lang || 'en',
+    headline: a.headline,
+    beat: a.beat,
+    excerpt: a.metaDescription || a.paragraphs?.[0] || '',
+    locationDisplay: a.locationDisplay,
+    imageUrl: a.imageUrl || '',
+    isSensitive: Boolean(a.isSensitive),
+    publishedAt: a.publishedAt,
+    hasVideo: Boolean(a.youtubeId || a.mode === 'video')
+  };
 }
 
 export async function bundleStylesheet(repoRoot, targetDir, manifestName = 'news.css') {
@@ -103,49 +81,26 @@ export async function bundleStylesheet(repoRoot, targetDir, manifestName = 'news
 }
 
 export function rewriteStaticHtml(raw, fileName, buildVersion) {
-  let out = raw
+  const out = raw
     .replace(/(["'])\.\.\/src\//g, '$1src/')
     .replace(/(["'])\.\.\/config\//g, '$1config/')
     .replace(/(["'])\.\.\/data\//g, '$1data/')
-    .replace(/\b(href|src)=(["'])(\.\/)?((?:styles\/(?:news|site|dashboard|tokens|panel-fonts)\.css)|(?:src\/(?:web|engine)\/[a-z0-9_-]+\.js))(?:\?v=[^"']*)?\2/gi, (_, attr, q, dotSlash = '', assetPath) => `${attr}=${q}${dotSlash}${assetPath}?v=${buildVersion}${q}`);
+    .replace(/\b(href|src)=(["'])(\.\/)?((?:styles\/(?:news|dashboard|tokens|panel-fonts)\.css)|(?:src\/(?:web|engine)\/[a-z0-9_-]+\.js))(?:\?v=[^"']*)?\2/gi, (_, attr, q, dotSlash = '', assetPath) => `${attr}=${q}${dotSlash}${assetPath}?v=${buildVersion}${q}`);
 
-  if (fileName === 'admin.html' || fileName === 'preview.html') return injectNoIndexTag(out);
+  return (fileName === 'admin.html' || fileName === 'preview.html') ? injectNoIndexTag(out) : out;
+}
 
-  const policyMeta = POLICY_PAGES.find(([file]) => file === fileName);
-  if (!policyMeta) return out;
-
-  const [, activeNav] = policyMeta;
-  const policyNavHtml = `<aside class="policy-nav" aria-label="Newsroom &amp; Policy Navigation"><h3>Newsroom &amp; Policy</h3>${POLICY_PAGES.map(([file, , label]) => `<a class="policy-nav-link${fileName === file ? ' active' : ''}" href="./${file}">${label}</a>`).join('\n')}</aside>`;
-
-  // Strip any pre-existing chrome/overlays/wrappers before injecting canonical ones (idempotent)
-  out = stripElementBlock(out, 'a', /<a\b[^>]*\bclass=["'][^"']*\bskip-link\b[^"']*["'][^>]*>/i);
-  out = stripElementBlock(out, 'div', /<div\b[^>]*\bid=["']nav-progress-bar["'][^>]*>/i);
-  out = stripElementBlock(out, 'div', /<div\b[^>]*\bid=["']offline-banner["'][^>]*>/i);
-  out = stripElementBlock(out, 'nav', /<nav\b[^>]*\bclass=["'][^"']*\bnav-mobile-tabs\b[^"']*["'][^>]*>/i);
-  out = stripElementBlock(out, 'button', /<button\b[^>]*\bid=["']back-to-top["'][^>]*>/i);
-  out = stripElementBlock(out, 'div', /<div\b[^>]*\bid=["']ui-toast["'][^>]*>/i);
-  out = stripElementBlock(out, 'aside', /<aside\b[^>]*\bclass=["'][^"']*\bpolicy-nav\b[^"']*["'][^>]*>/i);
-  out = unwrapElementBlock(out, 'div', /<div\b[^>]*\bclass=["'][^"']*\bpolicy-shell\b[^"']*["'][^>]*>/i);
-
-  out = out
-    .replace(/<meta name="viewport" content="[^"]*">/i, '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">')
-    .replace(/<meta name="theme-color" content="[^"]*">/i, '<meta name="theme-color" content="#f5f5f7">')
-    .replace(/'#101110'/g, "'#09090b'")
-    .replace(/<body([^>]*)>\s*/i, (_, attrs) => `<body${attrs}>\n  ${buildTopChromeHtml({ includeReadProgress: false })}\n  `)
-    .replace(/<main(?![^>]*\bid=)/i, '<main id="main-content"')
-    .replace(/<header\b[^>]*\bclass=["'][^"']*\bsite-header\b[^"']*["'][^>]*>[\s\S]*?<\/header>/i, () => renderHeaderHtml({ prefix: './', activeNav }))
-    .replace(/<article\b[^>]*\bclass=["'][^"']*\bprose-card\b[^"']*["'][^>]*>([\s\S]*?)<\/article>/i, (_, inner) => `<div class="policy-shell">${policyNavHtml}<article class="prose-card">${inner}</article></div>`)
-    .replace(/<footer\b[^>]*\bclass=["'][^"']*\bsite-footer\b[^"']*["'][^>]*>[\s\S]*?<\/footer>\s*/i, () => `${renderFooterHtml({ prefix: './' })}\n  ${UI_OVERLAYS_BOTTOM_HTML}\n  `);
-
-  const uiScriptRe = /<script\b[^>]*data-enrootone-ui="true"[^>]*>[\s\S]*?<\/script>/i;
-  const legacyUiRe = /<script(?:\s+[^>]*)?>\s*\(function\(\)\{[\s\S]*?theme-toggle-btn[\s\S]*?<\/script>/i;
-  if (uiScriptRe.test(out)) return out.replace(uiScriptRe, () => UI_CONTROLS_SCRIPT);
-  if (legacyUiRe.test(out)) return out.replace(legacyUiRe, () => UI_CONTROLS_SCRIPT);
-  return out.replace(/<\/body>/i, () => `${UI_CONTROLS_SCRIPT}\n</body>`);
+async function writeHtml(filePath, html) {
+  await fs.mkdir(path.dirname(filePath), { recursive: true });
+  await fs.writeFile(filePath, html, 'utf8');
 }
 
 /**
  * Assembles the self-contained static deploy bundle in `_site/` for GitHub Pages.
+ * Structure:
+ *   /                -> Universal landing portal
+ *   /{edition.route}/ -> Independent newsroom sub-site per active edition (zero template duplication)
+ *   /jobs/, /*.html  -> Shared global pages
  */
 export async function buildPagesBundle({
   repoRoot = DEFAULT_REPO_ROOT,
@@ -178,51 +133,110 @@ export async function buildPagesBundle({
   await fs.cp(path.join(repoRoot, 'config'), path.join(targetDir, 'config'), { recursive: true });
   await fs.cp(path.join(repoRoot, 'data'), path.join(targetDir, 'data'), { recursive: true }).catch(() => {});
 
-  // Inline modular CSS manifests into single requests for fast mobile 4G loading (throws if any partial is missing)
+  // Inline modular CSS manifests into single fast requests
   await bundleStylesheet(repoRoot, targetDir, 'news.css');
   await bundleStylesheet(repoRoot, targetDir, 'dashboard.css');
 
-  const entries = await fs.readdir(targetDir, { withFileTypes: true });
-  for (const entry of entries) {
-    if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
-    const htmlPath = path.join(targetDir, entry.name);
-    const rewritten = rewriteStaticHtml(await fs.readFile(htmlPath, 'utf8'), entry.name, buildVersion);
-    await fs.writeFile(htmlPath, rewritten, 'utf8');
+  for (const staticFile of ['admin.html', 'preview.html']) {
+    const htmlPath = path.join(targetDir, staticFile);
+    try {
+      const raw = await fs.readFile(htmlPath, 'utf8');
+      await fs.writeFile(htmlPath, rewriteStaticHtml(raw, staticFile, buildVersion), 'utf8');
+    } catch (_) {}
   }
 
   const { articles: loadedArticles } = await loadAllWebArticles({ repoRoot });
   const hasReal = loadedArticles.some(a => !String(a?.id || '').startsWith('demo-'));
-  const articles = hasReal ? loadedArticles.filter(a => !String(a?.id || '').startsWith('demo-')) : loadedArticles;
+  const rawArticles = hasReal ? loadedArticles.filter(a => !String(a?.id || '').startsWith('demo-')) : loadedArticles;
+  const articles = rawArticles.map(a => a?.locationDisplay ? { ...a, locationDisplay: cleanLocationDisplay(a.locationDisplay) } : a);
 
-  const shared = { articles, siteOrigin: origin, buildVersion, adsenseClient: activeAdClient, ga4Id: activeGa4Id, gscToken: activeGscToken };
-  await fs.writeFile(path.join(targetDir, 'index.html'), renderFeedPageHtml({ ...shared, channelFilter: 'all', prefix: './' }), 'utf8');
-  for (const [dir, filter] of [['te', 'telugu'], ['in', 'india'], ['jobs', 'jobs']]) {
-    await fs.mkdir(path.join(targetDir, dir), { recursive: true });
-    await fs.writeFile(path.join(targetDir, dir, 'index.html'), renderFeedPageHtml({ ...shared, channelFilter: filter, prefix: '../' }), 'utf8');
+  const sharedBase = { siteOrigin: origin, buildVersion, adsenseClient: activeAdClient, ga4Id: activeGa4Id, gscToken: activeGscToken };
+  const generatedAt = new Date().toISOString();
+
+  // 1. Universal landing portal (/)
+  await writeHtml(path.join(targetDir, 'index.html'), renderLandingPageHtml({ ...sharedBase, articles, prefix: './' }));
+
+  // 2. Shared global Jobs hub (/jobs/)
+  await writeHtml(path.join(targetDir, 'jobs', 'index.html'), renderFeedPageHtml({ ...sharedBase, channelFilter: 'jobs', articles: [], prefix: '../' }));
+
+  // 3. Shared global Editorial & Trust pages (rendered once at root)
+  for (const [file, key] of POLICY_PAGES) {
+    await writeHtml(path.join(targetDir, file), renderTrustPageHtml({ pageKey: key, siteOrigin: origin, prefix: './', buildVersion, ga4Id: activeGa4Id, gscToken: activeGscToken }));
   }
 
-  for (const article of articles) {
-    const dir = path.join(targetDir, channelPathSegment(article.channelId), article.slug);
-    await fs.mkdir(dir, { recursive: true });
-    let related = articles.filter(a => a.id !== article.id && a.channelId === article.channelId).slice(0, 4);
-    if (!related.length) related = articles.filter(a => a.id !== article.id).slice(0, 4);
-    await fs.writeFile(path.join(dir, 'index.html'), renderArticlePageHtml({ ...shared, article, relatedArticles: related, prefix: '../../' }), 'utf8');
+  // 4. Independent newsroom sub-sites (single loop for all active editions)
+  const categorySitemapPaths = [];
+  let totalCategories = 0;
+
+  for (const edition of EDITIONS) {
+    const edArticles = articles.filter(a => a.channelId === edition.id);
+    const edCategories = collectCategoryGroups(edArticles);
+    const edDir = path.join(targetDir, edition.route);
+    const edShared = { ...sharedBase, edition, articles: edArticles };
+    totalCategories += edCategories.length;
+
+    await writeHtml(path.join(edDir, 'index.html'), renderFeedPageHtml({ ...edShared, channelFilter: edition.id, prefix: '../' }));
+    await writeHtml(path.join(edDir, 'headlines', 'index.html'), renderHeadlinesPageHtml({ ...edShared, prefix: '../../' }));
+    await writeHtml(path.join(edDir, 'latest', 'index.html'), renderLatestWirePageHtml({ ...edShared, prefix: '../../' }));
+    await writeHtml(path.join(edDir, 'explore', 'index.html'), renderDiscoverPageHtml({ ...edShared, categoryGroups: edCategories, prefix: '../../' }));
+    await writeHtml(path.join(edDir, 'swiper', 'index.html'), renderSwiperPageHtml({ ...edShared, prefix: '../../' }));
+    await writeHtml(path.join(edDir, 'reels', 'index.html'), renderReelsHubPageHtml({ ...edShared, prefix: '../../' }));
+
+    for (const group of edCategories) {
+      await writeHtml(path.join(edDir, 'category', group.slug, 'index.html'), renderCategoryPageHtml({ ...edShared, group, prefix: '../../../' }));
+      categorySitemapPaths.push(`${edition.route}/category/${group.slug}/`);
+    }
+
+    for (const article of edArticles) {
+      const related = edArticles.filter(a => a.id !== article.id).slice(0, 4);
+      await writeHtml(
+        path.join(edDir, article.slug, 'index.html'),
+        renderArticlePageHtml({ ...sharedBase, edition, article, relatedArticles: related, prefix: '../../' })
+      );
+    }
+
+    // Edition-scoped search JSON & RSS feed
+    await writeHtml(path.join(edDir, 'data', 'feed.json'), JSON.stringify({
+      generatedAt,
+      edition: edition.id,
+      count: edArticles.length,
+      articles: edArticles.map(serializeFeedItem)
+    }, null, 2));
+    await writeHtml(path.join(edDir, 'rss.xml'), buildRssXml({
+      siteOrigin: origin,
+      articles: edArticles,
+      title: `EnrootOne ${edition.shortLabel}`,
+      description: edition.homeDesc,
+      language: edition.locale.toLowerCase().replace('_', '-'),
+      selfPath: `${edition.route}/`
+    }));
+
+    // Friendly alias redirect stubs (e.g., /india/ -> /in/, /telugu/ -> /te/)
+    for (const alias of edition.aliases || []) {
+      if (alias && alias !== edition.route) {
+        await writeHtml(
+          path.join(targetDir, alias, 'index.html'),
+          renderRedirectHtml({ targetUrl: resolveCanonicalUrl(origin, `${edition.route}/`), label: edition.nativeLabel })
+        );
+      }
+    }
   }
 
-  await fs.mkdir(path.join(targetDir, 'data'), { recursive: true });
-  await fs.writeFile(path.join(targetDir, 'data', 'web-feed.json'), JSON.stringify({
-    generatedAt: new Date().toISOString(),
+  // 5. Combined global Search feed, 404, manifest, sitemap, RSS & robots.txt
+  await writeHtml(path.join(targetDir, 'data', 'web-feed.json'), JSON.stringify({
+    generatedAt,
     count: articles.length,
-    articles: articles.map(a => ({ id: a.id, slug: a.slug, url: resolveArticleRelPath(a), channelId: a.channelId, headline: a.headline, beat: a.beat, locationDisplay: a.locationDisplay, publishedAt: a.publishedAt, hasVideo: Boolean(a.youtubeId) }))
-  }, null, 2), 'utf8');
+    editions: EDITIONS.map(e => ({ id: e.id, route: e.route, label: e.nativeLabel })),
+    articles: articles.map(serializeFeedItem)
+  }, null, 2));
 
-  await fs.writeFile(path.join(targetDir, '404.html'), renderNotFoundPageHtml(shared), 'utf8');
+  await writeHtml(path.join(targetDir, '404.html'), renderNotFoundPageHtml({ ...sharedBase, articles }));
   await fs.writeFile(path.join(targetDir, 'site.webmanifest'), JSON.stringify({
     name: 'EnrootOne Newsroom', short_name: 'EnrootOne', description: 'Verified Telugu & India bilingual digital newsroom.',
     start_url: resolveWebSiteBasePath(origin), scope: resolveWebSiteBasePath(origin),
-    display: 'standalone', background_color: '#f5f5f7', theme_color: '#0066cc'
+    display: 'standalone', background_color: '#ffffff', theme_color: '#d52b32'
   }, null, 2) + '\n', 'utf8');
-  await fs.writeFile(path.join(targetDir, 'sitemap.xml'), buildSitemapXml({ siteOrigin: origin, articles }), 'utf8');
+  await fs.writeFile(path.join(targetDir, 'sitemap.xml'), buildSitemapXml({ siteOrigin: origin, articles, extraPaths: categorySitemapPaths }), 'utf8');
   await fs.writeFile(path.join(targetDir, 'rss.xml'), buildRssXml({ siteOrigin: origin, articles }), 'utf8');
   await fs.writeFile(path.join(targetDir, 'robots.txt'), [
     'User-agent: *', 'Disallow: /admin.html', 'Disallow: /preview.html', 'Disallow: /src/', 'Disallow: /config/',
@@ -235,8 +249,8 @@ export async function buildPagesBundle({
     await fs.writeFile(path.join(targetDir, 'ads.txt'), `google.com, ${adInfo.pubId}, DIRECT, f08c47fec0942fa0\n`, 'utf8');
   }
 
-  console.log(`Built static Pages bundle -> ${targetDir} (${articles.length} articles)`);
-  return { targetDir, articleCount: articles.length, siteOrigin: origin };
+  console.log(`Built static Pages bundle -> ${targetDir} (${EDITIONS.length} editions, ${articles.length} articles, ${totalCategories} scoped categories)`);
+  return { targetDir, editionCount: EDITIONS.length, articleCount: articles.length, categoryCount: totalCategories, siteOrigin: origin };
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);

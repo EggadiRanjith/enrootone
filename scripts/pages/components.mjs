@@ -5,6 +5,44 @@ import {
   resolveArticleRelPath,
   resolveWebAssetUrl
 } from './utils.mjs';
+import { iconSvg } from './icons.mjs';
+
+export function resolveCoverTheme(article = {}) {
+  const key = `${article.beat || ''} ${article.kicker || ''} ${article.category || ''}`.toLowerCase();
+  if (/\b(?:metro|infra|infrastructure|transport|rail|railways|highway|road|bridge|airport)\b/.test(key)) {
+    return { cls: 'metro', icon: 'train' };
+  }
+  if (/\b(?:business|economy|economic|money|market|markets|finance|bank|banking|rbi|tax|refund|budget)\b/.test(key)) {
+    return { cls: 'economy', icon: 'trending' };
+  }
+  if (/\b(?:job|jobs|exam|exams|education|ssc|upsc|recruit|recruitment|career|school|college|student)\b/.test(key)) {
+    return { cls: 'jobs', icon: 'graduationCap' };
+  }
+  if (/\b(?:culture|devotional|tirumala|temple|festival|spiritual|christmas|heritage)\b/.test(key)) {
+    return { cls: 'culture', icon: 'sparkles' };
+  }
+  if (/\b(?:cinema|film|movie|movies|entertainment|music|ott|actor|tollywood|bollywood)\b/.test(key)) {
+    return { cls: 'cinema', icon: 'film' };
+  }
+  if (/\b(?:sport|sports|cricket|football|match|olympics|ipl|badminton|tennis)\b/.test(key)) {
+    return { cls: 'sports', icon: 'trophy' };
+  }
+  if (/\b(?:crime|court|courts|law|safety|legal|police|arrest|scam|fraud)\b/.test(key)) {
+    return { cls: 'law', icon: 'shield' };
+  }
+  if (/\b(?:weather|rain|cyclone|alert|flood|heatwave|storm|monsoon)\b/.test(key)) {
+    return { cls: 'weather', icon: 'cloudRain' };
+  }
+  if (/\b(?:health|medical|hospital|civic|water|power|sanitation)\b/.test(key)) {
+    return { cls: 'health', icon: 'heartPulse' };
+  }
+  if (/\b(?:politics|policy|parliament|government|govt|cabinet|election|minister|cm|pm)\b/.test(key)) {
+    return { cls: 'politics', icon: 'landmark' };
+  }
+  return article.channelId === 'telugu'
+    ? { cls: 'telugu', icon: 'newspaper' }
+    : { cls: 'brand', icon: 'newspaper' };
+}
 
 export function renderVideoBadge(article = {}) {
   if (article?.youtubeId) return '<span class="badge video">SHORTS</span>';
@@ -25,27 +63,24 @@ export function renderCardPrimaryPill(article = {}) {
 export function renderThumbnailMarkup(article, eager = false, { prefix = './', heroFallback = false } = {}) {
   const safeHeadline = escapeHtml(article.headline);
   const isIndia = article.channelId === 'india';
-  const editionTag = isIndia ? 'INDIA DESK' : 'TELUGU DESK';
-  const kickerTag = escapeHtml(article.kicker || (article.mode === 'video' ? 'REEL' : 'BRIEFING'));
-  const deskLabel = escapeHtml(isIndia ? 'National Report' : 'తెలుగు నివేదిక');
+  const theme = resolveCoverTheme(article);
+  const kickerTag = escapeHtml(article.beat || article.kicker || (article.mode === 'video' ? 'REEL' : (isIndia ? 'INDIA' : 'తెలుగు')));
   const locText = escapeHtml(article.locationDisplay || (isIndia ? 'India' : 'Telangana & AP'));
-  const fallbackHtml = `<div class="card-thumb-fallback${isIndia ? ' is-india' : ''}">
-    <div class="fallback-top"><span>ENROOTONE &middot; ${editionTag}</span><span>${kickerTag}</span></div>
-    <div class="fallback-title">${deskLabel}</div>
-    <div class="fallback-foot">${locText}</div>
+  const fallbackHtml = `<div class="card-thumb-fallback cover-art theme-${theme.cls}${isIndia ? ' is-india' : ''}">
+    <div class="cover-art-shape" aria-hidden="true"></div>
+    <div class="cover-art-watermark" aria-hidden="true">${iconSvg(theme.icon, 96)}</div>
+    <div class="cover-art-icon" aria-hidden="true">${iconSvg(theme.icon, 24)}</div>
+    <div class="cover-art-meta">
+      <div class="fallback-title">${kickerTag}</div>
+      <div class="fallback-foot">${locText}</div>
+    </div>
   </div>`;
   const imgSrc = resolveWebAssetUrl(article.imageUrl, { prefix });
   if (imgSrc) {
     return `<div class="media-shimmer">
       ${fallbackHtml}
-      <img class="media-img" src="${escapeHtml(imgSrc)}" alt="${safeHeadline}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';">
+      <img class="media-img" src="${escapeHtml(imgSrc)}" alt="${safeHeadline}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded');" onerror="this.style.display='none';">
     </div>`;
-  }
-  if (heroFallback) {
-    return `<div class="card-thumb-fallback hero-desk-strip${isIndia ? ' is-india' : ''}">
-    <div class="fallback-top"><span>ENROOTONE &middot; ${editionTag}</span><span>${kickerTag}</span></div>
-    <div class="fallback-foot">${locText}</div>
-  </div>`;
   }
   return fallbackHtml;
 }
@@ -131,11 +166,12 @@ export function renderReelsCinemaBandHtml({
         const modeLabel = item.youtubeId ? 'SHORTS' : 'REEL';
         const imgSrc = resolveWebAssetUrl(item.imageUrl, { prefix });
         const href = `${prefix}${resolveArticleRelPath(item)}`;
+        const theme = resolveCoverTheme(item);
         return `<a class="reel-card${isIndia ? ' is-india' : ''}" role="listitem" lang="${escapeHtml(item.lang || 'en')}" href="${href}">
           <div class="reel-poster${imgSrc ? ' has-img' : ''}">
             ${imgSrc
-              ? `<img class="media-img" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.headline)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">`
-              : `<div class="reel-poster-typographic"><span class="reel-poster-kicker">${escapeHtml(item.kicker || item.beat || 'VIDEO')}</span><span class="reel-poster-beat">${escapeHtml(item.beat || (isIndia ? 'India' : 'Telugu'))}</span></div>`}
+              ? `<div class="card-thumb-fallback cover-art theme-${theme.cls}"><div class="cover-art-shape" aria-hidden="true"></div><div class="cover-art-icon" aria-hidden="true">${iconSvg(theme.icon, 24)}</div></div><img class="media-img" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.headline)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded');" onerror="this.style.display='none';">`
+              : `<div class="card-thumb-fallback cover-art theme-${theme.cls}"><div class="cover-art-shape" aria-hidden="true"></div><div class="cover-art-watermark" aria-hidden="true">${iconSvg(theme.icon, 92)}</div><div class="cover-art-icon" aria-hidden="true">${iconSvg(theme.icon, 26)}</div><div class="cover-art-meta"><div class="fallback-title">${escapeHtml(item.beat || (isIndia ? 'India' : 'Telugu'))}</div></div></div>`}
             <div class="reel-poster-scrim" aria-hidden="true"></div>
             <span class="reel-badge-top">${modeLabel}</span>
             <span class="reel-play-glyph" aria-hidden="true">&#9654;</span>

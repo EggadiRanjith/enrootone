@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25T09:33:40.119Z",
+  "updatedAt": "2026-12-25T23:20:50.245Z",
   "accounts": {
     "telugu": {
-      "updatedAt": "2026-12-25T09:33:40.119Z",
-      "facebookFollowers": 271,
-      "instagramFollowers": 52,
-      "youtubeSubscribers": null
+      "updatedAt": "2026-12-25T23:20:50.245Z",
+      "facebookFollowers": 279,
+      "instagramFollowers": 51,
+      "youtubeSubscribers": 2
     },
     "india": {
-      "updatedAt": "2026-12-25T09:33:40.119Z",
+      "updatedAt": "2026-12-25T23:20:50.245Z",
       "facebookFollowers": 1,
       "instagramFollowers": 1,
       "youtubeSubscribers": null
@@ -3463,7 +3463,7 @@
           "lengthSec": 37.141,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1488740949365032/",
-          "updatedAt": "2026-12-25T09:33:46.220Z"
+          "updatedAt": "2026-12-25T23:20:56.533Z"
         }
       },
       "checkpoints": {
@@ -3527,7 +3527,7 @@
           "lengthSec": 42.475,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1919365559497688/",
-          "updatedAt": "2026-12-25T09:33:46.220Z"
+          "updatedAt": "2026-12-25T23:20:56.533Z"
         }
       },
       "checkpoints": {
@@ -3591,7 +3591,7 @@
           "lengthSec": 19.093,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1526906716028966/",
-          "updatedAt": "2026-12-25T09:33:46.220Z"
+          "updatedAt": "2026-12-25T23:20:56.533Z"
         }
       },
       "checkpoints": {
@@ -4224,7 +4224,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122127954783489140/posts/122128515255489140",
-          "updatedAt": "2026-12-25T09:33:42.000Z"
+          "updatedAt": "2026-12-25T23:20:52.875Z"
         },
         "ig_carousel": {
           "status": "ok",
@@ -4321,7 +4321,7 @@
           "comments": 0,
           "shares": 0,
           "permalink": "https://www.facebook.com/122127954783489140/posts/122128451049489140",
-          "updatedAt": "2026-12-25T09:33:42.000Z"
+          "updatedAt": "2026-12-25T23:20:52.875Z"
         },
         "ig_carousel": {
           "status": "ok",
@@ -4331,10 +4331,33 @@
           "reach": 1,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:42.089Z"
+          "updatedAt": "2026-12-25T23:20:51.875Z"
         }
       },
-      "checkpoints": {}
+      "checkpoints": {
+        "h24": {
+          "ig_carousel": {
+            "capturedAt": "2026-12-25T23:20:51.875Z",
+            "ageHours": 26.6,
+            "status": "ok",
+            "likes": 0,
+            "comments": 0,
+            "permalink": "https://www.instagram.com/p/DhWGBB6jUH-/",
+            "reach": 1,
+            "saved": 0,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2026-12-25T23:20:52.875Z",
+            "ageHours": 26.6,
+            "status": "ok",
+            "reactions": 0,
+            "comments": 0,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/122127954783489140/posts/122128451049489140"
+          }
+        }
+      }
     },
     "telugu:s_be031f2e": {
       "key": "telugu:s_be031f2e",
@@ -4379,20 +4402,43 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122127954783489140/posts/122128436493489140",
-          "updatedAt": "2026-12-25T09:33:42.000Z"
+          "updatedAt": "2026-12-25T23:20:52.875Z"
         },
         "ig_carousel": {
           "status": "ok",
           "likes": 0,
           "comments": 1,
           "permalink": "https://www.instagram.com/p/DhV4UZnjztu/",
-          "reach": 1,
+          "reach": 2,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:42.203Z"
+          "updatedAt": "2026-12-25T23:20:51.873Z"
         }
       },
-      "checkpoints": {}
+      "checkpoints": {
+        "h24": {
+          "ig_carousel": {
+            "capturedAt": "2026-12-25T23:20:51.873Z",
+            "ageHours": 28.6,
+            "status": "ok",
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://www.instagram.com/p/DhV4UZnjztu/",
+            "reach": 2,
+            "saved": 0,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2026-12-25T23:20:52.875Z",
+            "ageHours": 28.6,
+            "status": "ok",
+            "reactions": 0,
+            "comments": 1,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/122127954783489140/posts/122128436493489140"
+          }
+        }
+      }
     },
     "telugu:s_9a2bd7a9": {
       "key": "telugu:s_9a2bd7a9",
@@ -4437,7 +4483,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122127954783489140/posts/122128420089489140",
-          "updatedAt": "2026-12-25T09:33:42.000Z"
+          "updatedAt": "2026-12-25T23:20:52.875Z"
         },
         "ig_carousel": {
           "status": "ok",
@@ -4447,10 +4493,33 @@
           "reach": 2,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:42.117Z"
+          "updatedAt": "2026-12-25T23:20:51.917Z"
         }
       },
-      "checkpoints": {}
+      "checkpoints": {
+        "h24": {
+          "ig_carousel": {
+            "capturedAt": "2026-12-25T23:20:51.917Z",
+            "ageHours": 30.6,
+            "status": "ok",
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://www.instagram.com/p/DhVqj0-iSkq/",
+            "reach": 2,
+            "saved": 0,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2026-12-25T23:20:52.875Z",
+            "ageHours": 30.6,
+            "status": "ok",
+            "reactions": 0,
+            "comments": 1,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/122127954783489140/posts/122128420089489140"
+          }
+        }
+      }
     },
     "telugu:s_eca30035": {
       "key": "telugu:s_eca30035",
@@ -4502,10 +4571,10 @@
           "likes": 0,
           "comments": 1,
           "permalink": "https://www.instagram.com/p/DhVc0Q_iZ3N/",
-          "reach": 1,
+          "reach": 2,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:42.066Z"
+          "updatedAt": "2026-12-25T23:20:51.840Z"
         }
       },
       "checkpoints": {
@@ -4586,7 +4655,7 @@
           "reach": 1,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:42.113Z"
+          "updatedAt": "2026-12-25T23:20:52.057Z"
         }
       },
       "checkpoints": {
@@ -4664,10 +4733,10 @@
           "likes": 0,
           "comments": 1,
           "permalink": "https://www.instagram.com/p/DhVBXXEn0pg/",
-          "reach": 1,
+          "reach": 2,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:42.092Z"
+          "updatedAt": "2026-12-25T23:20:51.883Z"
         }
       },
       "checkpoints": {
@@ -5096,13 +5165,13 @@
         },
         "fb_reel": {
           "status": "ok",
-          "views": 244,
+          "views": 247,
           "uniqueViews": null,
           "avgWatchMs": null,
           "lengthSec": 37.675,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1492730262430559/",
-          "updatedAt": "2026-12-25T09:33:42.282Z"
+          "updatedAt": "2026-12-25T23:20:53.395Z"
         }
       },
       "checkpoints": {
@@ -5189,7 +5258,7 @@
           "lengthSec": 43.307,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1031830053317014/",
-          "updatedAt": "2026-12-25T09:33:42.282Z"
+          "updatedAt": "2026-12-25T23:20:53.395Z"
         }
       },
       "checkpoints": {
@@ -5270,13 +5339,13 @@
         },
         "fb_reel": {
           "status": "ok",
-          "views": 247,
+          "views": 252,
           "uniqueViews": null,
           "avgWatchMs": null,
           "lengthSec": 19.136,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1802604471435635/",
-          "updatedAt": "2026-12-25T09:33:42.282Z"
+          "updatedAt": "2026-12-25T23:20:53.395Z"
         }
       },
       "checkpoints": {
@@ -5363,7 +5432,7 @@
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1203287632265382/",
-          "updatedAt": "2026-12-25T09:33:42.282Z"
+          "updatedAt": "2026-12-25T23:20:53.395Z"
         }
       },
       "checkpoints": {
@@ -5444,13 +5513,13 @@
         },
         "fb_reel": {
           "status": "ok",
-          "views": 3224,
+          "views": 5404,
           "uniqueViews": null,
           "avgWatchMs": null,
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1910860193564305/",
-          "updatedAt": "2026-12-25T09:33:42.283Z"
+          "updatedAt": "2026-12-25T23:20:53.395Z"
         }
       },
       "checkpoints": {
@@ -5531,13 +5600,13 @@
         },
         "fb_reel": {
           "status": "ok",
-          "views": 1,
+          "views": 2,
           "uniqueViews": null,
           "avgWatchMs": null,
           "lengthSec": 48.384,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1922516625411308/",
-          "updatedAt": "2026-12-25T09:33:42.283Z"
+          "updatedAt": "2026-12-25T23:20:53.395Z"
         }
       },
       "checkpoints": {
@@ -6658,6 +6727,14 @@
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1483682059937632/",
           "updatedAt": "2026-12-25T09:33:42.283Z"
+        },
+        "yt_short": {
+          "status": "ok",
+          "views": 12,
+          "likes": 0,
+          "comments": 0,
+          "permalink": "https://youtube.com/shorts/TcKBewj_dgw",
+          "updatedAt": "2026-12-25T23:20:51.097Z"
         }
       },
       "checkpoints": {
@@ -6672,6 +6749,15 @@
             "lengthSec": 55.637,
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/1483682059937632/"
+          },
+          "yt_short": {
+            "capturedAt": "2026-12-25T23:20:51.097Z",
+            "ageHours": 39.9,
+            "status": "ok",
+            "views": 12,
+            "likes": 0,
+            "comments": 0,
+            "permalink": "https://youtube.com/shorts/TcKBewj_dgw"
           }
         }
       }
@@ -6722,6 +6808,14 @@
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1674058691226529/",
           "updatedAt": "2026-12-25T09:33:42.283Z"
+        },
+        "yt_short": {
+          "status": "ok",
+          "views": 5,
+          "likes": 0,
+          "comments": 0,
+          "permalink": "https://youtube.com/shorts/OwXrn9uDpuE",
+          "updatedAt": "2026-12-25T23:20:51.097Z"
         }
       },
       "checkpoints": {
@@ -6736,6 +6830,15 @@
             "lengthSec": 28.971,
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/1674058691226529/"
+          },
+          "yt_short": {
+            "capturedAt": "2026-12-25T23:20:51.097Z",
+            "ageHours": 40,
+            "status": "ok",
+            "views": 5,
+            "likes": 0,
+            "comments": 0,
+            "permalink": "https://youtube.com/shorts/OwXrn9uDpuE"
           }
         }
       }
@@ -6786,6 +6889,14 @@
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1151560801010428/",
           "updatedAt": "2026-12-25T09:33:42.283Z"
+        },
+        "yt_short": {
+          "status": "ok",
+          "views": 8,
+          "likes": 1,
+          "comments": 0,
+          "permalink": "https://youtube.com/shorts/kAt6pBtVDXk",
+          "updatedAt": "2026-12-25T23:20:51.097Z"
         }
       },
       "checkpoints": {
@@ -6800,6 +6911,15 @@
             "lengthSec": 51.968,
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/1151560801010428/"
+          },
+          "yt_short": {
+            "capturedAt": "2026-12-25T23:20:51.097Z",
+            "ageHours": 40,
+            "status": "ok",
+            "views": 8,
+            "likes": 1,
+            "comments": 0,
+            "permalink": "https://youtube.com/shorts/kAt6pBtVDXk"
           }
         }
       }
@@ -6850,6 +6970,14 @@
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/3956014021204486/",
           "updatedAt": "2026-12-25T09:33:42.283Z"
+        },
+        "yt_short": {
+          "status": "ok",
+          "views": 2,
+          "likes": 1,
+          "comments": 0,
+          "permalink": "https://youtube.com/shorts/qp45D3-FbTY",
+          "updatedAt": "2026-12-25T23:20:51.097Z"
         }
       },
       "checkpoints": {
@@ -6864,6 +6992,15 @@
             "lengthSec": 19.925,
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/3956014021204486/"
+          },
+          "yt_short": {
+            "capturedAt": "2026-12-25T23:20:51.097Z",
+            "ageHours": 40,
+            "status": "ok",
+            "views": 2,
+            "likes": 1,
+            "comments": 0,
+            "permalink": "https://youtube.com/shorts/qp45D3-FbTY"
           }
         }
       }
@@ -6914,6 +7051,14 @@
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1916203556395182/",
           "updatedAt": "2026-12-25T09:33:42.283Z"
+        },
+        "yt_short": {
+          "status": "ok",
+          "views": 2,
+          "likes": 1,
+          "comments": 0,
+          "permalink": "https://youtube.com/shorts/InJ7t85PGq8",
+          "updatedAt": "2026-12-25T23:20:51.097Z"
         }
       },
       "checkpoints": {
@@ -6928,6 +7073,15 @@
             "lengthSec": 57.877,
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/1916203556395182/"
+          },
+          "yt_short": {
+            "capturedAt": "2026-12-25T23:20:51.097Z",
+            "ageHours": 44.5,
+            "status": "ok",
+            "views": 2,
+            "likes": 1,
+            "comments": 0,
+            "permalink": "https://youtube.com/shorts/InJ7t85PGq8"
           }
         }
       }
@@ -6978,6 +7132,14 @@
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/2254741455452899/",
           "updatedAt": "2026-12-25T09:33:42.283Z"
+        },
+        "yt_short": {
+          "status": "ok",
+          "views": 1,
+          "likes": 1,
+          "comments": 0,
+          "permalink": "https://youtube.com/shorts/9-aqXdfbE4I",
+          "updatedAt": "2026-12-25T23:20:51.097Z"
         }
       },
       "checkpoints": {
@@ -6992,6 +7154,15 @@
             "lengthSec": 28.587,
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/2254741455452899/"
+          },
+          "yt_short": {
+            "capturedAt": "2026-12-25T23:20:51.097Z",
+            "ageHours": 46.5,
+            "status": "ok",
+            "views": 1,
+            "likes": 1,
+            "comments": 0,
+            "permalink": "https://youtube.com/shorts/9-aqXdfbE4I"
           }
         }
       }
@@ -8004,7 +8175,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:43.631Z"
+          "updatedAt": "2026-12-25T23:20:54.598Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -8012,7 +8183,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122144575761455582",
-          "updatedAt": "2026-12-25T09:33:45.605Z"
+          "updatedAt": "2026-12-25T23:20:56.237Z"
         }
       },
       "checkpoints": {}
@@ -8062,7 +8233,7 @@
           "reach": 1,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:43.653Z"
+          "updatedAt": "2026-12-25T23:20:54.537Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -8070,10 +8241,33 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122144533995455582",
-          "updatedAt": "2026-12-25T09:33:45.605Z"
+          "updatedAt": "2026-12-25T23:20:56.237Z"
         }
       },
-      "checkpoints": {}
+      "checkpoints": {
+        "h24": {
+          "ig_carousel": {
+            "capturedAt": "2026-12-25T23:20:54.537Z",
+            "ageHours": 21.6,
+            "status": "ok",
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://www.instagram.com/p/DhWoW9PJQUk/",
+            "reach": 1,
+            "saved": 0,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2026-12-25T23:20:56.237Z",
+            "ageHours": 21.6,
+            "status": "ok",
+            "reactions": 1,
+            "comments": 1,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/122143785327455582/posts/122144533995455582"
+          }
+        }
+      }
     },
     "india:s_92c4d4ab": {
       "key": "india:s_92c4d4ab",
@@ -8120,7 +8314,7 @@
           "reach": 1,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:43.643Z"
+          "updatedAt": "2026-12-25T23:20:54.574Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -8128,10 +8322,33 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122144499471455582",
-          "updatedAt": "2026-12-25T09:33:45.605Z"
+          "updatedAt": "2026-12-25T23:20:56.237Z"
         }
       },
-      "checkpoints": {}
+      "checkpoints": {
+        "h24": {
+          "ig_carousel": {
+            "capturedAt": "2026-12-25T23:20:54.574Z",
+            "ageHours": 26.6,
+            "status": "ok",
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://www.instagram.com/p/DhWGEDkt2PH/",
+            "reach": 1,
+            "saved": 0,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2026-12-25T23:20:56.237Z",
+            "ageHours": 26.6,
+            "status": "ok",
+            "reactions": 1,
+            "comments": 1,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/122143785327455582/posts/122144499471455582"
+          }
+        }
+      }
     },
     "india:s_650f04d3": {
       "key": "india:s_650f04d3",
@@ -8178,7 +8395,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:43.714Z"
+          "updatedAt": "2026-12-25T23:20:54.594Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -8186,10 +8403,33 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122144482275455582",
-          "updatedAt": "2026-12-25T09:33:45.605Z"
+          "updatedAt": "2026-12-25T23:20:56.237Z"
         }
       },
-      "checkpoints": {}
+      "checkpoints": {
+        "h24": {
+          "ig_carousel": {
+            "capturedAt": "2026-12-25T23:20:54.594Z",
+            "ageHours": 28.6,
+            "status": "ok",
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://www.instagram.com/p/DhV4X4YP8ge/",
+            "reach": 0,
+            "saved": 0,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2026-12-25T23:20:56.237Z",
+            "ageHours": 28.6,
+            "status": "ok",
+            "reactions": 1,
+            "comments": 1,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/122143785327455582/posts/122144482275455582"
+          }
+        }
+      }
     },
     "india:s_4d3434ac": {
       "key": "india:s_4d3434ac",
@@ -8236,7 +8476,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:43.654Z"
+          "updatedAt": "2026-12-25T23:20:54.598Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -8244,10 +8484,33 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122144467695455582",
-          "updatedAt": "2026-12-25T09:33:45.605Z"
+          "updatedAt": "2026-12-25T23:20:56.237Z"
         }
       },
-      "checkpoints": {}
+      "checkpoints": {
+        "h24": {
+          "ig_carousel": {
+            "capturedAt": "2026-12-25T23:20:54.598Z",
+            "ageHours": 30.6,
+            "status": "ok",
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://www.instagram.com/p/DhVqndDpoE2/",
+            "reach": 0,
+            "saved": 0,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2026-12-25T23:20:56.237Z",
+            "ageHours": 30.6,
+            "status": "ok",
+            "reactions": 1,
+            "comments": 1,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/122143785327455582/posts/122144467695455582"
+          }
+        }
+      }
     },
     "india:s_b749fd69": {
       "key": "india:s_b749fd69",
@@ -8294,7 +8557,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:43.661Z"
+          "updatedAt": "2026-12-25T23:20:54.587Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -8302,7 +8565,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122144421699455582",
-          "updatedAt": "2026-12-25T09:33:45.605Z"
+          "updatedAt": "2026-12-25T23:20:56.237Z"
         }
       },
       "checkpoints": {
@@ -8375,7 +8638,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:43.582Z"
+          "updatedAt": "2026-12-25T23:20:54.604Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -8383,7 +8646,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122144348427455582",
-          "updatedAt": "2026-12-25T09:33:45.605Z"
+          "updatedAt": "2026-12-25T23:20:56.237Z"
         }
       },
       "checkpoints": {
@@ -8456,7 +8719,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:43.592Z"
+          "updatedAt": "2026-12-25T23:20:54.632Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -8464,7 +8727,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122144295483455582",
-          "updatedAt": "2026-12-25T09:33:45.605Z"
+          "updatedAt": "2026-12-25T23:20:56.237Z"
         }
       },
       "checkpoints": {
@@ -9018,17 +9281,17 @@
           "views": 120,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:43.652Z"
+          "updatedAt": "2026-12-25T23:20:54.738Z"
         },
         "fb_reel": {
           "status": "ok",
-          "views": 56,
+          "views": 62,
           "uniqueViews": null,
           "avgWatchMs": null,
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1530897495606389/",
-          "updatedAt": "2026-12-25T09:33:46.219Z"
+          "updatedAt": "2026-12-25T23:20:56.532Z"
         }
       },
       "checkpoints": {
@@ -9105,7 +9368,7 @@
           "views": 106,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:43.650Z"
+          "updatedAt": "2026-12-25T23:20:54.587Z"
         },
         "fb_reel": {
           "status": "ok",
@@ -9115,7 +9378,7 @@
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1216901644069180/",
-          "updatedAt": "2026-12-25T09:33:46.219Z"
+          "updatedAt": "2026-12-25T23:20:56.532Z"
         }
       },
       "checkpoints": {
@@ -9192,17 +9455,17 @@
           "views": 106,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:43.667Z"
+          "updatedAt": "2026-12-25T23:20:54.601Z"
         },
         "fb_reel": {
           "status": "ok",
-          "views": 215,
+          "views": 218,
           "uniqueViews": null,
           "avgWatchMs": null,
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/2422360258540607/",
-          "updatedAt": "2026-12-25T09:33:46.219Z"
+          "updatedAt": "2026-12-25T23:20:56.533Z"
         }
       },
       "checkpoints": {
@@ -9279,7 +9542,7 @@
           "views": 131,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:43.637Z"
+          "updatedAt": "2026-12-25T23:20:54.573Z"
         },
         "fb_reel": {
           "status": "ok",
@@ -9289,7 +9552,7 @@
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1437084298500878/",
-          "updatedAt": "2026-12-25T09:33:46.219Z"
+          "updatedAt": "2026-12-25T23:20:56.533Z"
         }
       },
       "checkpoints": {
@@ -9366,7 +9629,7 @@
           "views": 154,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:43.689Z"
+          "updatedAt": "2026-12-25T23:20:54.602Z"
         },
         "fb_reel": {
           "status": "ok",
@@ -9376,7 +9639,7 @@
           "lengthSec": 7.467,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/2099095748160975/",
-          "updatedAt": "2026-12-25T09:33:46.219Z"
+          "updatedAt": "2026-12-25T23:20:56.533Z"
         }
       },
       "checkpoints": {
@@ -9453,17 +9716,17 @@
           "views": 107,
           "saved": 1,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:43.613Z"
+          "updatedAt": "2026-12-25T23:20:54.583Z"
         },
         "fb_reel": {
           "status": "ok",
-          "views": 3,
+          "views": 4,
           "uniqueViews": null,
           "avgWatchMs": null,
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1395695049184786/",
-          "updatedAt": "2026-12-25T09:33:46.219Z"
+          "updatedAt": "2026-12-25T23:20:56.533Z"
         }
       },
       "checkpoints": {
@@ -9536,11 +9799,11 @@
           "likes": 0,
           "comments": 0,
           "permalink": "https://www.instagram.com/reel/DhUmK-cha4s/",
-          "reach": 2,
-          "views": 2,
+          "reach": 3,
+          "views": 3,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:43.826Z"
+          "updatedAt": "2026-12-25T23:20:54.593Z"
         },
         "fb_reel": {
           "status": "ok",
@@ -9550,7 +9813,7 @@
           "lengthSec": 31.936,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1834233674537908/",
-          "updatedAt": "2026-12-25T09:33:46.219Z"
+          "updatedAt": "2026-12-25T23:20:56.533Z"
         }
       },
       "checkpoints": {
@@ -9637,7 +9900,7 @@
           "lengthSec": 28.971,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/4312921602174244/",
-          "updatedAt": "2026-12-25T09:33:46.220Z"
+          "updatedAt": "2026-12-25T23:20:56.533Z"
         }
       },
       "checkpoints": {
@@ -9724,7 +9987,7 @@
           "lengthSec": 38.592,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1129712846724413/",
-          "updatedAt": "2026-12-25T09:33:46.220Z"
+          "updatedAt": "2026-12-25T23:20:56.533Z"
         }
       },
       "checkpoints": {
@@ -9805,13 +10068,13 @@
         },
         "fb_reel": {
           "status": "ok",
-          "views": 27,
+          "views": 32,
           "uniqueViews": null,
           "avgWatchMs": null,
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/4589608977963981/",
-          "updatedAt": "2026-12-25T09:33:46.220Z"
+          "updatedAt": "2026-12-25T23:20:56.533Z"
         }
       },
       "checkpoints": {
@@ -9898,7 +10161,7 @@
           "lengthSec": 24.917,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1806950783733770/",
-          "updatedAt": "2026-12-25T09:33:46.220Z"
+          "updatedAt": "2026-12-25T23:20:56.533Z"
         }
       },
       "checkpoints": {
@@ -9974,7 +10237,7 @@
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1220738147059642/",
-          "updatedAt": "2026-12-25T09:33:46.220Z"
+          "updatedAt": "2026-12-25T23:20:56.533Z"
         }
       },
       "checkpoints": {
@@ -10038,7 +10301,7 @@
           "lengthSec": 86.464,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1964152967901871/",
-          "updatedAt": "2026-12-25T09:33:46.220Z"
+          "updatedAt": "2026-12-25T23:20:56.533Z"
         }
       },
       "checkpoints": {
@@ -10086,7 +10349,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-25T09:33:43.666Z"
+          "updatedAt": "2026-12-25T23:20:54.594Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -10094,10 +10357,33 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122144468967455582",
-          "updatedAt": "2026-12-25T09:33:45.605Z"
+          "updatedAt": "2026-12-25T23:20:56.237Z"
         }
       },
-      "checkpoints": {}
+      "checkpoints": {
+        "h24": {
+          "ig_carousel": {
+            "capturedAt": "2026-12-25T23:20:54.594Z",
+            "ageHours": 30.5,
+            "status": "ok",
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://www.instagram.com/p/DhVrRqJJlGO/",
+            "reach": 0,
+            "saved": 0,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2026-12-25T23:20:56.237Z",
+            "ageHours": 30.5,
+            "status": "ok",
+            "reactions": 1,
+            "comments": 1,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/122143785327455582/posts/122144468967455582"
+          }
+        }
+      }
     },
     "india:ig:18094189430285487": {
       "key": "india:ig:18094189430285487",
@@ -10148,7 +10434,7 @@
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1547956477393151/",
-          "updatedAt": "2026-12-25T09:33:46.219Z"
+          "updatedAt": "2026-12-25T23:20:56.533Z"
         }
       },
       "checkpoints": {
@@ -10214,7 +10500,7 @@
           "comments": 0,
           "shares": 0,
           "permalink": "https://www.facebook.com/reel/1530897495606389/",
-          "updatedAt": "2026-12-25T09:33:45.605Z"
+          "updatedAt": "2026-12-25T23:20:56.237Z"
         }
       },
       "checkpoints": {
@@ -10257,7 +10543,7 @@
           "comments": 3,
           "shares": 0,
           "permalink": "https://www.facebook.com/reel/1216901644069180/",
-          "updatedAt": "2026-12-25T09:33:45.605Z"
+          "updatedAt": "2026-12-25T23:20:56.237Z"
         }
       },
       "checkpoints": {
@@ -10300,7 +10586,7 @@
           "comments": 0,
           "shares": 0,
           "permalink": "https://www.facebook.com/reel/2422360258540607/",
-          "updatedAt": "2026-12-25T09:33:45.606Z"
+          "updatedAt": "2026-12-25T23:20:56.237Z"
         }
       },
       "checkpoints": {
@@ -10343,7 +10629,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/reel/1437084298500878/",
-          "updatedAt": "2026-12-25T09:33:45.606Z"
+          "updatedAt": "2026-12-25T23:20:56.237Z"
         }
       },
       "checkpoints": {
@@ -10386,7 +10672,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/reel/2099095748160975/",
-          "updatedAt": "2026-12-25T09:33:45.606Z"
+          "updatedAt": "2026-12-25T23:20:56.237Z"
         }
       },
       "checkpoints": {
@@ -10429,7 +10715,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/reel/1395695049184786/",
-          "updatedAt": "2026-12-25T09:33:45.606Z"
+          "updatedAt": "2026-12-25T23:20:56.237Z"
         }
       },
       "checkpoints": {
@@ -10707,6 +10993,2601 @@
           }
         }
       }
+    },
+    "telugu:s_251c2d70": {
+      "key": "telugu:s_251c2d70",
+      "storyId": "s_251c2d70",
+      "channelId": "telugu",
+      "mode": "carousel",
+      "formatType": "carousel",
+      "isIncidentVideo": false,
+      "category": "BIG STORY",
+      "presetId": "post-001",
+      "geo": "Hyderabad, Telangana, Telangana",
+      "regionHint": "telangana",
+      "beat": "Metro & Transport",
+      "audience": "Investors, Taxpayers & Savers",
+      "kicker": "BIG STORY",
+      "sheetLocation": "Hyderabad, Telangana",
+      "viralityAngle": "SAVABLE_GUIDE",
+      "priority": "1-URGENT",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": null,
+      "title": "తెలంగాణకు రైల్వే బూస్ట్! రీజినల్ రింగ్ రైలు, హైస్పీడ్ కారిడార్లపై సీఎం భేటీ",
+      "titleKey": "తెలంగాణకు రైల్వే బూస్ట్ రీజినల్ రింగ్ రైలు హైస్పీడ్ కారిడార్లపై సీఎం భేట",
+      "link": "https://www.eenadu.net/telugu-news/telangana/cm-revanth-reddy-meets-railway-minister-ashwini-vaishnaw/1801/126235396",
+      "slides": 3,
+      "durationSeconds": 0,
+      "headlineLength": 75,
+      "istHour": 20,
+      "aiUsed": false,
+      "mediaSource": "gemini_editorial",
+      "publishedAt": "2026-12-25T15:23:36.287Z",
+      "publishedAtMs": 1798212216287,
+      "platformIds": {
+        "instagram": "18115458623268584",
+        "facebookPost": "1340993485760400_122128577673489140",
+        "facebookVideo": "",
+        "youtube": ""
+      },
+      "metrics": {
+        "ig_carousel": {
+          "status": "ok",
+          "likes": 1,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/p/DhYF0ACpfYR/",
+          "reach": 1,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:51.865Z"
+        },
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 0,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/122127954783489140/posts/122128577673489140",
+          "updatedAt": "2026-12-25T23:20:52.875Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:s_ddf929da": {
+      "key": "telugu:s_ddf929da",
+      "storyId": "s_ddf929da",
+      "channelId": "telugu",
+      "mode": "carousel",
+      "formatType": "carousel",
+      "isIncidentVideo": false,
+      "category": "BIG STORY",
+      "presetId": "post-001",
+      "geo": "Tirupati, Andhra Pradesh",
+      "regionHint": "andhra-pradesh",
+      "beat": "Tech & Industry",
+      "audience": "Farmers & Rural Households",
+      "kicker": "BIG STORY",
+      "sheetLocation": "Tirupati",
+      "viralityAngle": "LOCAL_PRIDE",
+      "priority": "2-HIGH",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": null,
+      "title": "తిరుపతి స్పేస్ సిటీలో రూ.978 కోట్ల రాకెట్ హబ్! ఏటా 40 రాకెట్లు, 882 ఉద్యోగాలు",
+      "titleKey": "తిరుపతి స్పేస్ సిటీలో రూ 978 కోట్ల రాకెట్ హబ్ ఏటా 40 రాకెట్లు 882 ఉద్యోగ",
+      "link": "https://telugu.abplive.com/andhra-pradesh/tirupati/ap-cm-chandrababu-lays-foundation-for-skyroot-aerospace-city-expans-campus-in-tirupati-district-266477",
+      "slides": 3,
+      "durationSeconds": 0,
+      "headlineLength": 77,
+      "istHour": 19,
+      "aiUsed": false,
+      "mediaSource": "gemini_editorial",
+      "publishedAt": "2026-12-25T13:46:58.676Z",
+      "publishedAtMs": 1798206418676,
+      "platformIds": {
+        "instagram": "18084176240482477",
+        "facebookPost": "1340993485760400_122128561875489140",
+        "facebookVideo": "",
+        "youtube": ""
+      },
+      "metrics": {
+        "ig_carousel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/p/DhX6weQpWCH/",
+          "reach": 1,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:52.013Z"
+        },
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 1,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/122127954783489140/posts/122128561875489140",
+          "updatedAt": "2026-12-25T23:20:52.875Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:s_8e76d2cd": {
+      "key": "telugu:s_8e76d2cd",
+      "storyId": "s_8e76d2cd",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "incident_video",
+      "isIncidentVideo": true,
+      "category": "TRENDING",
+      "presetId": "post-001",
+      "geo": "New Delhi, India, Delhi",
+      "regionHint": "telangana",
+      "beat": "Politics",
+      "audience": "Pilgrims, Devotees & Families",
+      "kicker": "TRENDING",
+      "sheetLocation": "New Delhi, India",
+      "viralityAngle": "EMOTIONAL_HUMAN",
+      "priority": "2-HIGH",
+      "formatTarget": "REEL_ONLY",
+      "abVariant": null,
+      "title": "దిల్లీలో కాంగ్రెస్ నేతల క్రిస్మస్ వేడుకలు: స్వీట్లు పంచుకుంటూ సందడి చేసిన దృశ్యాలు వైరల్",
+      "titleKey": "దిల్లీలో కాంగ్రెస్ నేతల క్రిస్మస్ వేడుకలు స్వీట్లు పంచుకుంటూ సందడి చేసిన",
+      "link": "sheet://row-19",
+      "slides": 1,
+      "durationSeconds": 57.88,
+      "headlineLength": 88,
+      "istHour": 22,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "publishedAt": "2026-12-25T17:01:00.784Z",
+      "publishedAtMs": 1798218060784,
+      "platformIds": {
+        "instagram": "18119791412131335",
+        "facebookPost": "122128599885489140",
+        "facebookVideo": "934527423016246",
+        "youtube": "H04qqzS7QUQ"
+      },
+      "metrics": {
+        "yt_short": {
+          "status": "ok",
+          "views": 5,
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://youtube.com/shorts/H04qqzS7QUQ",
+          "updatedAt": "2026-12-25T23:20:51.095Z"
+        },
+        "ig_reel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/reel/DhYQxEqiMHv/",
+          "reach": 106,
+          "views": 108,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:51.800Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 1,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 57.875,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/934527423016246/",
+          "updatedAt": "2026-12-25T23:20:53.393Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:s_2293e3cb": {
+      "key": "telugu:s_2293e3cb",
+      "storyId": "s_2293e3cb",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "incident_video",
+      "isIncidentVideo": true,
+      "category": "TRENDING",
+      "presetId": "post-001",
+      "geo": "Hyderabad, Telangana, Telangana",
+      "regionHint": "telangana",
+      "beat": "Cinema",
+      "audience": "Pilgrims, Devotees & Families",
+      "kicker": "TRENDING",
+      "sheetLocation": "Hyderabad, Telangana",
+      "viralityAngle": "LOCAL_PRIDE",
+      "priority": "2-HIGH",
+      "formatTarget": "REEL_ONLY",
+      "abVariant": null,
+      "title": "క్రిస్మస్ వేళ రామ్ చరణ్ గుర్రపు స్వారీ! ఇష్టమైన వ్యాపకంలోనే ఆనందం అంటూ శుభాకాంక్షలు",
+      "titleKey": "క్రిస్మస్ వేళ రామ్ చరణ్ గుర్రపు స్వారీ ఇష్టమైన వ్యాపకంలోనే ఆనందం అంటూ శు",
+      "link": "sheet://row-18",
+      "slides": 1,
+      "durationSeconds": 37.96,
+      "headlineLength": 83,
+      "istHour": 22,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "publishedAt": "2026-12-25T16:54:59.454Z",
+      "publishedAtMs": 1798217699454,
+      "platformIds": {
+        "instagram": "",
+        "facebookPost": "122128599075489140",
+        "facebookVideo": "1185532347394868",
+        "youtube": "G4aqVn9Rmkw"
+      },
+      "metrics": {
+        "yt_short": {
+          "status": "ok",
+          "views": 0,
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://youtube.com/shorts/G4aqVn9Rmkw",
+          "updatedAt": "2026-12-25T23:20:51.095Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 2,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 37.958,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/1185532347394868/",
+          "updatedAt": "2026-12-25T23:20:53.393Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:s_7c825754": {
+      "key": "telugu:s_7c825754",
+      "storyId": "s_7c825754",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "incident_video",
+      "isIncidentVideo": true,
+      "category": "SPOTLIGHT",
+      "presetId": "post-001",
+      "geo": "Nalgonda, Telangana, Telangana",
+      "regionHint": "telangana",
+      "beat": "Cinema",
+      "audience": "Entertainment & Viral Viewers",
+      "kicker": "SPOTLIGHT",
+      "sheetLocation": "Nalgonda, Telangana",
+      "viralityAngle": "LOCAL_PRIDE",
+      "priority": "2-HIGH",
+      "formatTarget": "REEL_ONLY",
+      "abVariant": null,
+      "title": "నల్గొండలో మంత్రి కోమటిరెడ్డిని కలిసిన 'ఇడుపు కాయితం' హీరోయిన్ నాగ దుర్గ",
+      "titleKey": "నల్గొండలో మంత్రి కోమటిరెడ్డిని కలిసిన ఇడుపు కాయితం హీరోయిన్ నాగ దుర్గ",
+      "link": "sheet://row-17",
+      "slides": 1,
+      "durationSeconds": 57.88,
+      "headlineLength": 71,
+      "istHour": 22,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "publishedAt": "2026-12-25T16:51:48.052Z",
+      "publishedAtMs": 1798217508052,
+      "platformIds": {
+        "instagram": "18130061662898770",
+        "facebookPost": "122128598247489140",
+        "facebookVideo": "1486716566961784",
+        "youtube": "UuLgMnZnbJA"
+      },
+      "metrics": {
+        "yt_short": {
+          "status": "ok",
+          "views": 0,
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://youtube.com/shorts/UuLgMnZnbJA",
+          "updatedAt": "2026-12-25T23:20:51.095Z"
+        },
+        "ig_reel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/reel/DhYPvxJv_WS/",
+          "reach": 3,
+          "views": 3,
+          "saved": 0,
+          "shares": 1,
+          "updatedAt": "2026-12-25T23:20:51.893Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 1,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 57.875,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/1486716566961784/",
+          "updatedAt": "2026-12-25T23:20:53.393Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:s_e3c76015": {
+      "key": "telugu:s_e3c76015",
+      "storyId": "s_e3c76015",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "incident_video",
+      "isIncidentVideo": true,
+      "category": "BREAKING",
+      "presetId": "post-001",
+      "geo": "Mahabubnagar, Telangana, Telangana",
+      "regionHint": "telangana",
+      "beat": "Politics",
+      "audience": "General News Audience",
+      "kicker": "BREAKING",
+      "sheetLocation": "Mahabubnagar, Telangana",
+      "viralityAngle": "DEBATE_POLL",
+      "priority": "2-HIGH",
+      "formatTarget": "REEL_ONLY",
+      "abVariant": null,
+      "title": "ఎంపీ డీకే అరుణపై వ్యాఖ్యల వివాదం: ఎమ్మెల్సీ బల్మూరి వెంకట్‌పై తీవ్ర ఆగ్రహం",
+      "titleKey": "ఎంపీ డీకే అరుణపై వ్యాఖ్యల వివాదం ఎమ్మెల్సీ బల్మూరి వెంకట్ పై తీవ్ర ఆగ్రహ",
+      "link": "sheet://row-8",
+      "slides": 1,
+      "durationSeconds": 57.88,
+      "headlineLength": 74,
+      "istHour": 21,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "publishedAt": "2026-12-25T15:49:57.811Z",
+      "publishedAtMs": 1798213797811,
+      "platformIds": {
+        "instagram": "17921252808563937",
+        "facebookPost": "122128582359489140",
+        "facebookVideo": "30238969652356254",
+        "youtube": "u5Y0jEyU2JM"
+      },
+      "metrics": {
+        "yt_short": {
+          "status": "ok",
+          "views": 0,
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://youtube.com/shorts/u5Y0jEyU2JM",
+          "updatedAt": "2026-12-25T23:20:51.097Z"
+        },
+        "ig_reel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/reel/DhYIsZfuim6/",
+          "reach": 101,
+          "views": 108,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:51.911Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 3,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 57.877,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/30238969652356254/",
+          "updatedAt": "2026-12-25T23:20:53.394Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:s_fa2338a1": {
+      "key": "telugu:s_fa2338a1",
+      "storyId": "s_fa2338a1",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "incident_video",
+      "isIncidentVideo": true,
+      "category": "BREAKING",
+      "presetId": "post-001",
+      "geo": "Nalgonda, Telangana, Telangana",
+      "regionHint": "telangana",
+      "beat": "Politics",
+      "audience": "General News Audience",
+      "kicker": "BREAKING",
+      "sheetLocation": "Nalgonda, Telangana",
+      "viralityAngle": "DEBATE_POLL",
+      "priority": "2-HIGH",
+      "formatTarget": "REEL_ONLY",
+      "abVariant": null,
+      "title": "మంత్రి కోమటిరెడ్డిపై మాజీ ఎమ్మెల్యే కంచర్ల భూపాల్ రెడ్డి ఫైర్! నల్గొండలో రగడ",
+      "titleKey": "మంత్రి కోమటిరెడ్డిపై మాజీ ఎమ్మెల్యే కంచర్ల భూపాల్ రెడ్డి ఫైర్ నల్గొండలో ",
+      "link": "sheet://row-7",
+      "slides": 1,
+      "durationSeconds": 32.88,
+      "headlineLength": 76,
+      "istHour": 21,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "publishedAt": "2026-12-25T15:45:55.950Z",
+      "publishedAtMs": 1798213555950,
+      "platformIds": {
+        "instagram": "18120942227152676",
+        "facebookPost": "122128581573489140",
+        "facebookVideo": "1463477035856099",
+        "youtube": "yOtx4FxJPpg"
+      },
+      "metrics": {
+        "yt_short": {
+          "status": "ok",
+          "views": 0,
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://youtube.com/shorts/yOtx4FxJPpg",
+          "updatedAt": "2026-12-25T23:20:51.097Z"
+        },
+        "ig_reel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/reel/DhYILs4hkI7/",
+          "reach": 102,
+          "views": 119,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:51.917Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 211,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 32.875,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/1463477035856099/",
+          "updatedAt": "2026-12-25T23:20:53.394Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:s_fc347baf": {
+      "key": "telugu:s_fc347baf",
+      "storyId": "s_fc347baf",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "incident_video",
+      "isIncidentVideo": true,
+      "category": "POLICY",
+      "presetId": "post-001",
+      "geo": "Kozhikode, Kerala, Kerala",
+      "regionHint": "telangana",
+      "beat": "Health & Civic",
+      "audience": "Daily Commuters & Travelers",
+      "kicker": "NO_TITLE",
+      "sheetLocation": "Kozhikode, Kerala",
+      "viralityAngle": "EMOTIONAL_HUMAN",
+      "priority": "2-HIGH",
+      "formatTarget": "REEL_ONLY",
+      "abVariant": null,
+      "title": "83 ఏళ్ల బామ్మ ధైర్యానికి సెల్యూట్! ఫుట్‌పాత్ బైకర్‌కు దారివ్వని వృద్ధురాలు",
+      "titleKey": "83 ఏళ్ల బామ్మ ధైర్యానికి సెల్యూట్ ఫుట్ పాత్ బైకర్ కు దారివ్వని వృద్ధురాల",
+      "link": "sheet://row-20",
+      "slides": 1,
+      "durationSeconds": 55.04,
+      "headlineLength": 74,
+      "istHour": 21,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "publishedAt": "2026-12-25T15:41:18.048Z",
+      "publishedAtMs": 1798213278048,
+      "platformIds": {
+        "instagram": "18133109386657471",
+        "facebookPost": "122128581135489140",
+        "facebookVideo": "1042252048940046",
+        "youtube": "rHPwtqDojIU"
+      },
+      "metrics": {
+        "yt_short": {
+          "status": "ok",
+          "views": 0,
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://youtube.com/shorts/rHPwtqDojIU",
+          "updatedAt": "2026-12-25T23:20:51.097Z"
+        },
+        "ig_reel": {
+          "status": "ok",
+          "likes": 3,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/reel/DhYHwvsIn4I/",
+          "reach": 122,
+          "views": 133,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:52.481Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 1,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 55.041,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/1042252048940046/",
+          "updatedAt": "2026-12-25T23:20:53.394Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:s_a0498220": {
+      "key": "telugu:s_a0498220",
+      "storyId": "s_a0498220",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "incident_video",
+      "isIncidentVideo": true,
+      "category": "TRENDING",
+      "presetId": "post-001",
+      "geo": "Amaravati, Andhra Pradesh",
+      "regionHint": "andhra-pradesh",
+      "beat": "Cinema",
+      "audience": "Students & Job Seekers",
+      "kicker": "TRENDING",
+      "sheetLocation": "United Kingdom / Telugu Diaspora",
+      "viralityAngle": "LOCAL_PRIDE",
+      "priority": "2-HIGH",
+      "formatTarget": "REEL_ONLY",
+      "abVariant": null,
+      "title": "యూకేలోనూ బాలయ్య క్రేజ్! 'జై బాలయ్య' నినాదాలతో హోరెత్తిన ప్రవాస తెలుగు అభిమానుల సందడి",
+      "titleKey": "యూకేలోనూ బాలయ్య క్రేజ్ జై బాలయ్య నినాదాలతో హోరెత్తిన ప్రవాస తెలుగు అభిమా",
+      "link": "sheet://row-6",
+      "slides": 1,
+      "durationSeconds": 57.88,
+      "headlineLength": 84,
+      "istHour": 21,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "publishedAt": "2026-12-25T15:37:47.561Z",
+      "publishedAtMs": 1798213067561,
+      "platformIds": {
+        "instagram": "18114741611627465",
+        "facebookPost": "122128580475489140",
+        "facebookVideo": "1201715015765377",
+        "youtube": "ORS0cNUG2Ik"
+      },
+      "metrics": {
+        "yt_short": {
+          "status": "ok",
+          "views": 0,
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://youtube.com/shorts/ORS0cNUG2Ik",
+          "updatedAt": "2026-12-25T23:20:51.097Z"
+        },
+        "ig_reel": {
+          "status": "ok",
+          "likes": 2,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/reel/DhYHSCQh33A/",
+          "reach": 129,
+          "views": 134,
+          "saved": 0,
+          "shares": 1,
+          "updatedAt": "2026-12-25T23:20:52.024Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 203,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 57.877,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/1201715015765377/",
+          "updatedAt": "2026-12-25T23:20:53.394Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:s_b6fa94ce": {
+      "key": "telugu:s_b6fa94ce",
+      "storyId": "s_b6fa94ce",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "incident_video",
+      "isIncidentVideo": true,
+      "category": "TRENDING",
+      "presetId": "post-001",
+      "geo": "Telangana / India, Telangana",
+      "regionHint": "telangana",
+      "beat": "Crime & Safety",
+      "audience": "Local Residents & Commuters",
+      "kicker": "NO_TITLE",
+      "sheetLocation": "Telangana / India",
+      "viralityAngle": "STRICT_FACTUAL",
+      "priority": "1-URGENT",
+      "formatTarget": "REEL_ONLY",
+      "abVariant": null,
+      "title": "మూఢనమ్మకాలతో చిన్నారుల ప్రాణాలకు ముప్పు! చిన్నారిపై ఓ వ్యక్తి నిలబడిన వీడియో కలకలం",
+      "titleKey": "మూఢనమ్మకాలతో చిన్నారుల ప్రాణాలకు ముప్పు చిన్నారిపై ఓ వ్యక్తి నిలబడిన వీడ",
+      "link": "sheet://row-15",
+      "slides": 1,
+      "durationSeconds": 31.75,
+      "headlineLength": 82,
+      "istHour": 21,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "publishedAt": "2026-12-25T15:33:11.637Z",
+      "publishedAtMs": 1798212791637,
+      "platformIds": {
+        "instagram": "18119813147158058",
+        "facebookPost": "122128579695489140",
+        "facebookVideo": "1027017170465126",
+        "youtube": "uwBeeroMLkA"
+      },
+      "metrics": {
+        "yt_short": {
+          "status": "ok",
+          "views": 3,
+          "likes": 0,
+          "comments": 0,
+          "permalink": "https://youtube.com/shorts/uwBeeroMLkA",
+          "updatedAt": "2026-12-25T23:20:51.097Z"
+        },
+        "ig_reel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 0,
+          "permalink": "https://www.instagram.com/reel/DhYG0n4NMRF/",
+          "reach": 128,
+          "views": 159,
+          "saved": 1,
+          "shares": 2,
+          "updatedAt": "2026-12-25T23:20:51.899Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 120,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 31.75,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/1027017170465126/",
+          "updatedAt": "2026-12-25T23:20:53.394Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:s_72e753f6": {
+      "key": "telugu:s_72e753f6",
+      "storyId": "s_72e753f6",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "incident_video",
+      "isIncidentVideo": true,
+      "category": "BIG STORY",
+      "presetId": "post-001",
+      "geo": "New Delhi, India, Delhi",
+      "regionHint": "telangana",
+      "beat": "Metro & Transport",
+      "audience": "General News Audience",
+      "kicker": "BIG STORY",
+      "sheetLocation": "New Delhi, India",
+      "viralityAngle": "LOCAL_PRIDE",
+      "priority": "1-URGENT",
+      "formatTarget": "REEL_ONLY",
+      "abVariant": null,
+      "title": "భారతీయ రైల్వే చరిత్ర! అమెరికాను దాటి ప్రపంచంలో 2వ అతిపెద్ద కార్గో రైల్వేగా రికార్డు",
+      "titleKey": "భారతీయ రైల్వే చరిత్ర అమెరికాను దాటి ప్రపంచంలో 2వ అతిపెద్ద కార్గో రైల్వేగ",
+      "link": "sheet://row-12",
+      "slides": 1,
+      "durationSeconds": 25.58,
+      "headlineLength": 83,
+      "istHour": 20,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "publishedAt": "2026-12-25T15:29:51.161Z",
+      "publishedAtMs": 1798212591161,
+      "platformIds": {
+        "instagram": "17943357243409079",
+        "facebookPost": "122128579011489140",
+        "facebookVideo": "1734768724809118",
+        "youtube": "eaZQL4ejDio"
+      },
+      "metrics": {
+        "yt_short": {
+          "status": "ok",
+          "views": 0,
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://youtube.com/shorts/eaZQL4ejDio",
+          "updatedAt": "2026-12-25T23:20:51.097Z"
+        },
+        "ig_reel": {
+          "status": "ok",
+          "likes": 3,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/reel/DhYGcKGo7zz/",
+          "reach": 114,
+          "views": 120,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:51.989Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 223,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 25.583,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/1734768724809118/",
+          "updatedAt": "2026-12-25T23:20:53.394Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:s_bdad67c1": {
+      "key": "telugu:s_bdad67c1",
+      "storyId": "s_bdad67c1",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "incident_video",
+      "isIncidentVideo": true,
+      "category": "ALERT",
+      "presetId": "post-001",
+      "geo": "Mumbai, Maharashtra, Maharashtra",
+      "regionHint": "telangana",
+      "beat": "Crime & Safety",
+      "audience": "Local Residents & Commuters",
+      "kicker": "ALERT",
+      "sheetLocation": "Mumbai, Maharashtra",
+      "viralityAngle": "STRICT_FACTUAL",
+      "priority": "1-URGENT",
+      "formatTarget": "REEL_ONLY",
+      "abVariant": null,
+      "title": "రూ.130 కోట్ల డిజిటల్ అరెస్ట్ సైబర్ మోసం గుట్టురట్టు: సిమ్ బాక్స్ ముఠాలోని నలుగురు అరెస్ట్",
+      "titleKey": "రూ 130 కోట్ల డిజిటల్ అరెస్ట్ సైబర్ మోసం గుట్టురట్టు సిమ్ బాక్స్ ముఠాలోని",
+      "link": "sheet://row-10",
+      "slides": 1,
+      "durationSeconds": 47.67,
+      "headlineLength": 89,
+      "istHour": 20,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "publishedAt": "2026-12-25T15:26:14.780Z",
+      "publishedAtMs": 1798212374780,
+      "platformIds": {
+        "instagram": "18121645448037418",
+        "facebookPost": "122128578249489140",
+        "facebookVideo": "2702884866853216",
+        "youtube": "fzJUEVgZCoQ"
+      },
+      "metrics": {
+        "yt_short": {
+          "status": "ok",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "permalink": "https://youtube.com/shorts/fzJUEVgZCoQ",
+          "updatedAt": "2026-12-25T23:20:51.097Z"
+        },
+        "ig_reel": {
+          "status": "ok",
+          "likes": 1,
+          "comments": 0,
+          "permalink": "https://www.instagram.com/reel/DhYF_ljhoUk/",
+          "reach": 110,
+          "views": 113,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:51.969Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 398,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 47.666,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/2702884866853216/",
+          "updatedAt": "2026-12-25T23:20:53.394Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:yt_short:zUOjdebqniE": {
+      "key": "telugu:yt_short:zUOjdebqniE",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "Actress Naga Durga Meets Minister Komatireddy at Nalgonda Office #Shorts",
+      "titleKey": "actress naga durga meets minister komatireddy at nalgonda office shorts",
+      "publishedAt": "2026-12-25T16:46:10.000Z",
+      "publishedAtMs": 1798217170000,
+      "istHour": 22,
+      "platformIds": {
+        "youtube": "zUOjdebqniE"
+      },
+      "metrics": {
+        "yt_short": {
+          "status": "ok",
+          "views": 0,
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://youtube.com/shorts/zUOjdebqniE",
+          "updatedAt": "2026-12-25T23:20:51.095Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:yt_short:lleMzf55dWE": {
+      "key": "telugu:yt_short:lleMzf55dWE",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "Kiran Abbavaram & Reality Team Host Media Lunch at Prasad Labs #Shorts",
+      "titleKey": "kiran abbavaram reality team host media lunch at prasad labs shorts",
+      "publishedAt": "2026-12-25T16:42:09.000Z",
+      "publishedAtMs": 1798216929000,
+      "istHour": 22,
+      "platformIds": {
+        "youtube": "lleMzf55dWE"
+      },
+      "metrics": {
+        "yt_short": {
+          "status": "ok",
+          "views": 0,
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://youtube.com/shorts/lleMzf55dWE",
+          "updatedAt": "2026-12-25T23:20:51.096Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:yt_short:hzhNclGWf58": {
+      "key": "telugu:yt_short:hzhNclGWf58",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "Kerala Headmistress Drives School Bus Home After Driver Falls Ill #Shorts",
+      "titleKey": "kerala headmistress drives school bus home after driver falls ill shorts",
+      "publishedAt": "2026-12-25T16:37:25.000Z",
+      "publishedAtMs": 1798216645000,
+      "istHour": 22,
+      "platformIds": {
+        "youtube": "hzhNclGWf58"
+      },
+      "metrics": {
+        "yt_short": {
+          "status": "ok",
+          "views": 0,
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://youtube.com/shorts/hzhNclGWf58",
+          "updatedAt": "2026-12-25T23:20:51.096Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:yt_short:osFldji7-_g": {
+      "key": "telugu:yt_short:osFldji7-_g",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "MC Stan Drops Trophy on Road? Viral Clip Sparks Online Debate #Shorts",
+      "titleKey": "mc stan drops trophy on road viral clip sparks online debate shorts",
+      "publishedAt": "2026-12-25T16:31:59.000Z",
+      "publishedAtMs": 1798216319000,
+      "istHour": 22,
+      "platformIds": {
+        "youtube": "osFldji7-_g"
+      },
+      "metrics": {
+        "yt_short": {
+          "status": "ok",
+          "views": 0,
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://youtube.com/shorts/osFldji7-_g",
+          "updatedAt": "2026-12-25T23:20:51.096Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:yt_short:0YH4crHaojY": {
+      "key": "telugu:yt_short:0YH4crHaojY",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "Office Argument Turns Into Fight; Man Slips Attempting Kick #Shorts",
+      "titleKey": "office argument turns into fight man slips attempting kick shorts",
+      "publishedAt": "2026-12-25T16:29:02.000Z",
+      "publishedAtMs": 1798216142000,
+      "istHour": 21,
+      "platformIds": {
+        "youtube": "0YH4crHaojY"
+      },
+      "metrics": {
+        "yt_short": {
+          "status": "ok",
+          "views": 0,
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://youtube.com/shorts/0YH4crHaojY",
+          "updatedAt": "2026-12-25T23:20:51.096Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:yt_short:jFJM9bAE7tI": {
+      "key": "telugu:yt_short:jFJM9bAE7tI",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "Crowd Rushes to Collect Spilled Oil After Tanker Overturns on Road #Shorts",
+      "titleKey": "crowd rushes to collect spilled oil after tanker overturns on road short",
+      "publishedAt": "2026-12-25T16:25:13.000Z",
+      "publishedAtMs": 1798215913000,
+      "istHour": 21,
+      "platformIds": {
+        "youtube": "e46ZihSTNSk"
+      },
+      "metrics": {
+        "yt_short": {
+          "status": "ok",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "permalink": "https://youtube.com/shorts/e46ZihSTNSk",
+          "updatedAt": "2026-12-25T23:20:51.097Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:yt_short:tQSqVNk68Xc": {
+      "key": "telugu:yt_short:tQSqVNk68Xc",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "30 Injured in Jalgaon Stampede Over '14 Shirts for Rs 1,000' Offer #Shorts",
+      "titleKey": "30 injured in jalgaon stampede over 14 shirts for rs 1 000 offer shorts",
+      "publishedAt": "2026-12-25T16:21:27.000Z",
+      "publishedAtMs": 1798215687000,
+      "istHour": 21,
+      "platformIds": {
+        "youtube": "tQSqVNk68Xc"
+      },
+      "metrics": {
+        "yt_short": {
+          "status": "ok",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "permalink": "https://youtube.com/shorts/tQSqVNk68Xc",
+          "updatedAt": "2026-12-25T23:20:51.097Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:yt_short:hdjdLMRAr94": {
+      "key": "telugu:yt_short:hdjdLMRAr94",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "Payal Nag Wins Bronze at Dubai 2026 World Archery Para Series #Shorts",
+      "titleKey": "payal nag wins bronze at dubai 2026 world archery para series shorts",
+      "publishedAt": "2026-12-25T16:18:21.000Z",
+      "publishedAtMs": 1798215501000,
+      "istHour": 21,
+      "platformIds": {
+        "youtube": "hdjdLMRAr94"
+      },
+      "metrics": {
+        "yt_short": {
+          "status": "ok",
+          "views": 0,
+          "likes": 0,
+          "comments": 0,
+          "permalink": "https://youtube.com/shorts/hdjdLMRAr94",
+          "updatedAt": "2026-12-25T23:20:51.097Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:ig:18517363330101429": {
+      "key": "telugu:ig:18517363330101429",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "మంత్రి కోమటిరెడ్డితో హీరోయిన్ నాగ దుర్గ మర్యాదపూర్వక భేటీ! 🎬",
+      "titleKey": "మంత్రి కోమటిరెడ్డితో హీరోయిన్ నాగ దుర్గ మర్యాదపూర్వక భేటీ",
+      "publishedAt": "2026-12-25T16:46:43.000Z",
+      "publishedAtMs": 1798217203000,
+      "istHour": 22,
+      "platformIds": {
+        "instagram": "18517363330101429",
+        "facebookPost": "1340993485760400_122128597479489140",
+        "facebookVideo": "2356341721877730"
+      },
+      "metrics": {
+        "ig_reel": {
+          "status": "ok",
+          "likes": 2,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/reel/DhYPSSQAD4S/",
+          "reach": 110,
+          "views": 117,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:51.875Z"
+        },
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 0,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/2356341721877730/",
+          "updatedAt": "2026-12-25T23:20:52.873Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 2,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 57.875,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/2356341721877730/",
+          "updatedAt": "2026-12-25T23:20:53.393Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:ig:18105827537556340": {
+      "key": "telugu:ig:18105827537556340",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "హైదరాబాద్ ప్రసాద్ ల్యాబ్స్‌లో 'రియాలిటీ' టీమ్ ఆత్మీయ సందడి! 🎬",
+      "titleKey": "హైదరాబాద్ ప్రసాద్ ల్యాబ్స్ లో రియాలిటీ టీమ్ ఆత్మీయ సందడి",
+      "publishedAt": "2026-12-25T16:42:09.000Z",
+      "publishedAtMs": 1798216929000,
+      "istHour": 22,
+      "platformIds": {
+        "instagram": "18105827537556340",
+        "facebookPost": "1340993485760400_122128596033489140",
+        "facebookVideo": "1973501444063282"
+      },
+      "metrics": {
+        "ig_reel": {
+          "status": "ok",
+          "likes": 22,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/reel/DhYOy6BttAK/",
+          "reach": 1397,
+          "views": 1478,
+          "saved": 1,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:51.883Z"
+        },
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 0,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/1973501444063282/",
+          "updatedAt": "2026-12-25T23:20:52.873Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 2,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 33.083,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/1973501444063282/",
+          "updatedAt": "2026-12-25T23:20:53.393Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:ig:18069475586527011": {
+      "key": "telugu:ig:18069475586527011",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "పిల్లల కోసం స్వయంగా స్కూల్ బస్సు నడిపిన హెడ్‌మిస్ట్రెస్! 🚌👏",
+      "titleKey": "పిల్లల కోసం స్వయంగా స్కూల్ బస్సు నడిపిన హెడ్ మిస్ట్రెస్",
+      "publishedAt": "2026-12-25T16:38:07.000Z",
+      "publishedAtMs": 1798216687000,
+      "istHour": 22,
+      "platformIds": {
+        "instagram": "18069475586527011",
+        "facebookPost": "1340993485760400_122128595157489140",
+        "facebookVideo": "1188823473522077"
+      },
+      "metrics": {
+        "ig_reel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/reel/DhYOS9GTG2h/",
+          "reach": 108,
+          "views": 114,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:51.930Z"
+        },
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 0,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/1188823473522077/",
+          "updatedAt": "2026-12-25T23:20:52.873Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 1,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 48.458,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/1188823473522077/",
+          "updatedAt": "2026-12-25T23:20:53.393Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:ig:18125014937008955": {
+      "key": "telugu:ig:18125014937008955",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "రోడ్డుపై ట్రోఫీని వదిలేసిన ఎంసీ స్టాన్ క్లిప్ వైరల్! 🎤",
+      "titleKey": "రోడ్డుపై ట్రోఫీని వదిలేసిన ఎంసీ స్టాన్ క్లిప్ వైరల్",
+      "publishedAt": "2026-12-25T16:32:06.000Z",
+      "publishedAtMs": 1798216326000,
+      "istHour": 22,
+      "platformIds": {
+        "instagram": "18125014937008955",
+        "facebookPost": "1340993485760400_122128594017489140",
+        "facebookVideo": "1869500587585903"
+      },
+      "metrics": {
+        "ig_reel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/reel/DhYNpflgpew/",
+          "reach": 133,
+          "views": 187,
+          "saved": 1,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:51.911Z"
+        },
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 0,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/1869500587585903/",
+          "updatedAt": "2026-12-25T23:20:52.873Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 2,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 9.958,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/1869500587585903/",
+          "updatedAt": "2026-12-25T23:20:53.393Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:ig:18398644627231165": {
+      "key": "telugu:ig:18398644627231165",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "ప్రైవేట్ ఆఫీస్‌లో వాగ్వాదం ముదిరి ఘర్షణకు దారితీసింది! 🏢",
+      "titleKey": "ప్రైవేట్ ఆఫీస్ లో వాగ్వాదం ముదిరి ఘర్షణకు దారితీసింది",
+      "publishedAt": "2026-12-25T16:29:09.000Z",
+      "publishedAtMs": 1798216149000,
+      "istHour": 21,
+      "platformIds": {
+        "instagram": "18398644627231165",
+        "facebookPost": "1340993485760400_122128593219489140",
+        "facebookVideo": "2148100289164082"
+      },
+      "metrics": {
+        "ig_reel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/reel/DhYNTljuppf/",
+          "reach": 111,
+          "views": 142,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:52.230Z"
+        },
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 1,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/2148100289164082/",
+          "updatedAt": "2026-12-25T23:20:52.873Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 1,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 20.541,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/2148100289164082/",
+          "updatedAt": "2026-12-25T23:20:53.393Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:ig:18121242056175729": {
+      "key": "telugu:ig:18121242056175729",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "ట్యాంకర్ బోల్తా పడితే సహాయం బదులు నూనె కోసం జనం ఎగబడ్డారు.",
+      "titleKey": "ట్యాంకర్ బోల్తా పడితే సహాయం బదులు నూనె కోసం జనం ఎగబడ్డారు",
+      "publishedAt": "2026-12-25T16:25:33.000Z",
+      "publishedAtMs": 1798215933000,
+      "istHour": 21,
+      "platformIds": {
+        "instagram": "18121242056175729",
+        "facebookPost": "1340993485760400_122128582851489140",
+        "facebookVideo": "1889205458748356"
+      },
+      "metrics": {
+        "ig_reel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 0,
+          "permalink": "https://www.instagram.com/reel/DhYM3pYTzNU/",
+          "reach": 119,
+          "views": 136,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:51.994Z"
+        },
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 0,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/1889205458748356/",
+          "updatedAt": "2026-12-25T23:20:52.873Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 1,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 24.5,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/1889205458748356/",
+          "updatedAt": "2026-12-25T23:20:53.394Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:ig:18140394886736821": {
+      "key": "telugu:ig:18140394886736821",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "రూ.1,000కే 14 షర్టుల ఆఫర్ వద్ద తొక్కిసలాట: 30 మందికి గాయాలు.",
+      "titleKey": "రూ 1 000కే 14 షర్టుల ఆఫర్ వద్ద తొక్కిసలాట 30 మందికి గాయాలు",
+      "publishedAt": "2026-12-25T16:21:39.000Z",
+      "publishedAtMs": 1798215699000,
+      "istHour": 21,
+      "platformIds": {
+        "instagram": "18140394886736821",
+        "facebookPost": "1340993485760400_122128589355489140",
+        "facebookVideo": "2429443297858510"
+      },
+      "metrics": {
+        "ig_reel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 0,
+          "permalink": "https://www.instagram.com/reel/DhYMcqAt-5I/",
+          "reach": 117,
+          "views": 132,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:51.842Z"
+        },
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 0,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/2429443297858510/",
+          "updatedAt": "2026-12-25T23:20:52.873Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 1,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 20.166,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/2429443297858510/",
+          "updatedAt": "2026-12-25T23:20:53.394Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:ig:18008582940103580": {
+      "key": "telugu:ig:18008582940103580",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "video",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "వైకల్యాన్ని జయించి దుబాయ్‌లో పతకం గెలిచిన పాయల్ నాగ్! 🏹🥉",
+      "titleKey": "వైకల్యాన్ని జయించి దుబాయ్ లో పతకం గెలిచిన పాయల్ నాగ్",
+      "publishedAt": "2026-12-25T16:18:27.000Z",
+      "publishedAtMs": 1798215507000,
+      "istHour": 21,
+      "platformIds": {
+        "instagram": "18008582940103580",
+        "facebookPost": "1340993485760400_122128588239489140",
+        "facebookVideo": "1483442713953088"
+      },
+      "metrics": {
+        "ig_reel": {
+          "status": "ok",
+          "likes": 4,
+          "comments": 0,
+          "permalink": "https://www.instagram.com/reel/DhYMGIVhW3r/",
+          "reach": 102,
+          "views": 131,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:51.883Z"
+        },
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 0,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/1483442713953088/",
+          "updatedAt": "2026-12-25T23:20:52.873Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 1,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 14.041,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/1483442713953088/",
+          "updatedAt": "2026-12-25T23:20:53.394Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:fb_post:1340993485760400_122128599885489140": {
+      "key": "telugu:fb_post:1340993485760400_122128599885489140",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "carousel",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "దిల్లీలో కాంగ్రెస్ పార్టీ ఆత్మీయ క్రిస్మస్ వేడుకలు! 🎄🍬",
+      "titleKey": "దిల్లీలో కాంగ్రెస్ పార్టీ ఆత్మీయ క్రిస్మస్ వేడుకలు",
+      "publishedAt": "2026-12-25T16:58:42.000Z",
+      "publishedAtMs": 1798217922000,
+      "istHour": 22,
+      "platformIds": {
+        "facebookPost": "1340993485760400_122128599885489140"
+      },
+      "metrics": {
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 0,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/934527423016246/",
+          "updatedAt": "2026-12-25T23:20:52.873Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:fb_post:1340993485760400_122128599075489140": {
+      "key": "telugu:fb_post:1340993485760400_122128599075489140",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "carousel",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "క్రిస్మస్ రోజున గుర్రపు స్వారీతో అదరగొట్టిన రామ్ చరణ్! 🐎🎄",
+      "titleKey": "క్రిస్మస్ రోజున గుర్రపు స్వారీతో అదరగొట్టిన రామ్ చరణ్",
+      "publishedAt": "2026-12-25T16:54:55.000Z",
+      "publishedAtMs": 1798217695000,
+      "istHour": 22,
+      "platformIds": {
+        "facebookPost": "1340993485760400_122128599075489140"
+      },
+      "metrics": {
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 0,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/1185532347394868/",
+          "updatedAt": "2026-12-25T23:20:52.873Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:fb_post:1340993485760400_122128582359489140": {
+      "key": "telugu:fb_post:1340993485760400_122128582359489140",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "carousel",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "ఎంపీ డీకే అరుణపై వ్యాఖ్యలతో తెలంగాణ రాజకీయాల్లో రగడ! 🔥",
+      "titleKey": "ఎంపీ డీకే అరుణపై వ్యాఖ్యలతో తెలంగాణ రాజకీయాల్లో రగడ",
+      "publishedAt": "2026-12-25T15:49:02.000Z",
+      "publishedAtMs": 1798213742000,
+      "istHour": 21,
+      "platformIds": {
+        "facebookPost": "1340993485760400_122128582359489140"
+      },
+      "metrics": {
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 0,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/30238969652356254/",
+          "updatedAt": "2026-12-25T23:20:52.874Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:fb_post:1340993485760400_122128581573489140": {
+      "key": "telugu:fb_post:1340993485760400_122128581573489140",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "carousel",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "నల్గొండ రాజకీయాల్లో మళ్లీ వేడెక్కిన మాటల యుద్ధం! 🎙️",
+      "titleKey": "నల్గొండ రాజకీయాల్లో మళ్లీ వేడెక్కిన మాటల యుద్ధం ️",
+      "publishedAt": "2026-12-25T15:43:44.000Z",
+      "publishedAtMs": 1798213424000,
+      "istHour": 21,
+      "platformIds": {
+        "facebookPost": "1340993485760400_122128581573489140"
+      },
+      "metrics": {
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 2,
+          "comments": 0,
+          "shares": 1,
+          "permalink": "https://www.facebook.com/reel/1463477035856099/",
+          "updatedAt": "2026-12-25T23:20:52.874Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:fb_post:1340993485760400_122128581135489140": {
+      "key": "telugu:fb_post:1340993485760400_122128581135489140",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "carousel",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "ఫుట్‌పాత్ బైకర్‌కు బుద్ధి చెప్పిన 83 ఏళ్ల బామ్మ ధైర్యం! 👏",
+      "titleKey": "ఫుట్ పాత్ బైకర్ కు బుద్ధి చెప్పిన 83 ఏళ్ల బామ్మ ధైర్యం",
+      "publishedAt": "2026-12-25T15:40:44.000Z",
+      "publishedAtMs": 1798213244000,
+      "istHour": 21,
+      "platformIds": {
+        "facebookPost": "1340993485760400_122128581135489140"
+      },
+      "metrics": {
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 0,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/1042252048940046/",
+          "updatedAt": "2026-12-25T23:20:52.874Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:fb_post:1340993485760400_122128580475489140": {
+      "key": "telugu:fb_post:1340993485760400_122128580475489140",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "carousel",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "విదేశాల్లోనూ తగ్గేదేలే అంటున్న బాలయ్య క్రేజ్! 🔥",
+      "titleKey": "విదేశాల్లోనూ తగ్గేదేలే అంటున్న బాలయ్య క్రేజ్",
+      "publishedAt": "2026-12-25T15:36:41.000Z",
+      "publishedAtMs": 1798213001000,
+      "istHour": 21,
+      "platformIds": {
+        "facebookPost": "1340993485760400_122128580475489140"
+      },
+      "metrics": {
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 5,
+          "comments": 1,
+          "shares": 1,
+          "permalink": "https://www.facebook.com/reel/1201715015765377/",
+          "updatedAt": "2026-12-25T23:20:52.874Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:fb_post:1340993485760400_122128579695489140": {
+      "key": "telugu:fb_post:1340993485760400_122128579695489140",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "carousel",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "విశ్వాసం పేరుతో చిన్నారి ప్రాణాలకు ముప్పు కలిగించే వీడియో కలకలం.",
+      "titleKey": "విశ్వాసం పేరుతో చిన్నారి ప్రాణాలకు ముప్పు కలిగించే వీడియో కలకలం",
+      "publishedAt": "2026-12-25T15:32:37.000Z",
+      "publishedAtMs": 1798212757000,
+      "istHour": 21,
+      "platformIds": {
+        "facebookPost": "1340993485760400_122128579695489140"
+      },
+      "metrics": {
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 3,
+          "comments": 0,
+          "shares": 1,
+          "permalink": "https://www.facebook.com/reel/1027017170465126/",
+          "updatedAt": "2026-12-25T23:20:52.874Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:fb_post:1340993485760400_122128579011489140": {
+      "key": "telugu:fb_post:1340993485760400_122128579011489140",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "carousel",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "ప్రపంచంలోనే 2వ అతిపెద్ద కార్గో రైల్వేగా భారత్ రికార్డు! 🚆🇮🇳",
+      "titleKey": "ప్రపంచంలోనే 2వ అతిపెద్ద కార్గో రైల్వేగా భారత్ రికార్డు",
+      "publishedAt": "2026-12-25T15:28:38.000Z",
+      "publishedAtMs": 1798212518000,
+      "istHour": 20,
+      "platformIds": {
+        "facebookPost": "1340993485760400_122128579011489140"
+      },
+      "metrics": {
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 1,
+          "comments": 0,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/1734768724809118/",
+          "updatedAt": "2026-12-25T23:20:52.874Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:fb_post:1340993485760400_122128578249489140": {
+      "key": "telugu:fb_post:1340993485760400_122128578249489140",
+      "storyId": "",
+      "channelId": "telugu",
+      "mode": "carousel",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "రూ.130 కోట్ల డిజిటల్ అరెస్ట్ సిమ్-బాక్స్ ముఠా అరెస్ట్.",
+      "titleKey": "రూ 130 కోట్ల డిజిటల్ అరెస్ట్ సిమ్ బాక్స్ ముఠా అరెస్ట్",
+      "publishedAt": "2026-12-25T15:25:21.000Z",
+      "publishedAtMs": 1798212321000,
+      "istHour": 20,
+      "platformIds": {
+        "facebookPost": "1340993485760400_122128578249489140"
+      },
+      "metrics": {
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 1,
+          "comments": 0,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/2702884866853216/",
+          "updatedAt": "2026-12-25T23:20:52.875Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "india:s_3c9cf80e": {
+      "key": "india:s_3c9cf80e",
+      "storyId": "s_3c9cf80e",
+      "channelId": "india",
+      "mode": "carousel",
+      "formatType": "carousel",
+      "isIncidentVideo": false,
+      "category": "ALERT",
+      "presetId": "post-001",
+      "geo": "Mumbai, Maharashtra",
+      "regionHint": "telangana",
+      "beat": "Economy & Markets",
+      "audience": "Investors, Taxpayers & Savers",
+      "kicker": "ALERT",
+      "sheetLocation": "Mumbai",
+      "viralityAngle": "SAVABLE_GUIDE",
+      "priority": "1-URGENT",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": null,
+      "title": "Failed UPI, ATM or IMPS? RBI Orders ₹100 Daily Auto-Compensation Without Complaints",
+      "titleKey": "failed upi atm or imps rbi orders 100 daily auto compensation without co",
+      "link": "https://www.livemint.com/money/failed-upi-transactions-to-earn-customers-100-per-day-rbi-makes-automatic-compensation-mandatory-11798177431204.html",
+      "slides": 3,
+      "durationSeconds": 0,
+      "headlineLength": 83,
+      "istHour": 20,
+      "aiUsed": false,
+      "mediaSource": "gemini_editorial",
+      "publishedAt": "2026-12-25T15:14:25.499Z",
+      "publishedAtMs": 1798211665499,
+      "platformIds": {
+        "instagram": "18211845502372255",
+        "facebookPost": "1298533613339134_122144656083455582",
+        "facebookVideo": "",
+        "youtube": ""
+      },
+      "metrics": {
+        "ig_carousel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/p/DhYExi9hu9Q/",
+          "reach": 0,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:54.592Z"
+        },
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 1,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/122143785327455582/posts/122144656083455582",
+          "updatedAt": "2026-12-25T23:20:56.237Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "india:s_4db55e1c": {
+      "key": "india:s_4db55e1c",
+      "storyId": "s_4db55e1c",
+      "channelId": "india",
+      "mode": "carousel",
+      "formatType": "carousel",
+      "isIncidentVideo": false,
+      "category": "POLICY",
+      "presetId": "post-001",
+      "geo": "New Delhi, Delhi",
+      "regionHint": "telangana",
+      "beat": "Policy & Parliament",
+      "audience": "Local Residents & Commuters",
+      "kicker": "POLICY",
+      "sheetLocation": "New Delhi",
+      "viralityAngle": "SAVABLE_GUIDE",
+      "priority": "2-HIGH",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": null,
+      "title": "Lok Sabha Clears 3 GST 2.0 Bills: Arrest Powers Curbed, Threshold Raised to ₹5 Cr",
+      "titleKey": "lok sabha clears 3 gst 2 0 bills arrest powers curbed threshold raised t",
+      "link": "https://www.livemint.com/news/india/fm-says-centre-told-gst-officers-in-october-not-to-arrest-taxpayers-11798125205956.html",
+      "slides": 3,
+      "durationSeconds": 0,
+      "headlineLength": 81,
+      "istHour": 19,
+      "aiUsed": false,
+      "mediaSource": "gemini_editorial",
+      "publishedAt": "2026-12-25T13:47:30.248Z",
+      "publishedAtMs": 1798206450248,
+      "platformIds": {
+        "instagram": "18000307583843405",
+        "facebookPost": "1298533613339134_122144645043455582",
+        "facebookVideo": "",
+        "youtube": ""
+      },
+      "metrics": {
+        "ig_carousel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 0,
+          "permalink": "https://www.instagram.com/p/DhX60uOhlVq/",
+          "reach": 0,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:54.556Z"
+        },
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 0,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/122143785327455582/posts/122144645043455582",
+          "updatedAt": "2026-12-25T23:20:56.237Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "india:s_ea2183f2": {
+      "key": "india:s_ea2183f2",
+      "storyId": "s_ea2183f2",
+      "channelId": "india",
+      "mode": "video",
+      "formatType": "incident_video",
+      "isIncidentVideo": true,
+      "category": "BIG STORY",
+      "presetId": "post-001",
+      "geo": "New Delhi, Delhi",
+      "regionHint": "telangana",
+      "beat": "Infra & Transport",
+      "audience": "General News Audience",
+      "kicker": "BIG STORY",
+      "sheetLocation": "New Delhi",
+      "viralityAngle": "LOCAL_PRIDE",
+      "priority": "2-HIGH",
+      "formatTarget": "REEL_ONLY",
+      "abVariant": null,
+      "title": "Indian Railways Ranks as World's 2nd-Largest Cargo Carrier Amid Freight Push",
+      "titleKey": "indian railways ranks as world s 2nd largest cargo carrier amid freight ",
+      "link": "sheet://row-10",
+      "slides": 1,
+      "durationSeconds": 25.58,
+      "headlineLength": 76,
+      "istHour": 23,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "publishedAt": "2026-12-25T17:53:00.084Z",
+      "publishedAtMs": 1798221180084,
+      "platformIds": {
+        "instagram": "18143617579722166",
+        "facebookPost": "122144677155455582",
+        "facebookVideo": "1490378143230701",
+        "youtube": ""
+      },
+      "metrics": {
+        "ig_reel": {
+          "status": "ok",
+          "likes": 2,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/reel/DhYWydWhqm-/",
+          "reach": 109,
+          "views": 124,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:54.623Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 2,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 25.583,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/1490378143230701/",
+          "updatedAt": "2026-12-25T23:20:56.532Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "india:s_a7f69ec0": {
+      "key": "india:s_a7f69ec0",
+      "storyId": "s_a7f69ec0",
+      "channelId": "india",
+      "mode": "video",
+      "formatType": "incident_video",
+      "isIncidentVideo": true,
+      "category": "ALERT",
+      "presetId": "post-001",
+      "geo": "Jalgaon, Maharashtra",
+      "regionHint": "telangana",
+      "beat": "Crime & Courts",
+      "audience": "Local Residents & Commuters",
+      "kicker": "ALERT",
+      "sheetLocation": "Jalgaon",
+      "viralityAngle": "STRICT_FACTUAL",
+      "priority": "1-URGENT",
+      "formatTarget": "REEL_ONLY",
+      "abVariant": null,
+      "title": "Over 30 Injured After First-Floor Railing Collapses During Discount Sale in Jalgaon",
+      "titleKey": "over 30 injured after first floor railing collapses during discount sale",
+      "link": "sheet://row-20",
+      "slides": 1,
+      "durationSeconds": 20.17,
+      "headlineLength": 83,
+      "istHour": 23,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "publishedAt": "2026-12-25T17:49:26.752Z",
+      "publishedAtMs": 1798220966752,
+      "platformIds": {
+        "instagram": "18082897709446074",
+        "facebookPost": "122144676735455582",
+        "facebookVideo": "1181217137945835",
+        "youtube": ""
+      },
+      "metrics": {
+        "ig_reel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 0,
+          "permalink": "https://www.instagram.com/reel/DhYWTFqKHBi/",
+          "reach": 1,
+          "views": 1,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:54.574Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 5,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 20.166,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/1181217137945835/",
+          "updatedAt": "2026-12-25T23:20:56.532Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "india:s_d156d02e": {
+      "key": "india:s_d156d02e",
+      "storyId": "s_d156d02e",
+      "channelId": "india",
+      "mode": "video",
+      "formatType": "incident_video",
+      "isIncidentVideo": true,
+      "category": "BIG STORY",
+      "presetId": "post-001",
+      "geo": "Rajkot, Gujarat",
+      "regionHint": "telangana",
+      "beat": "Policy & Parliament",
+      "audience": "General News Audience",
+      "kicker": "NO_TITLE",
+      "sheetLocation": "Rajkot",
+      "viralityAngle": "DEBATE_POLL",
+      "priority": "2-HIGH",
+      "formatTarget": "REEL_ONLY",
+      "abVariant": null,
+      "title": "Akhilesh Yadav Remarks in Rajkot: 'We Are From UP and Welcome Everyone'",
+      "titleKey": "akhilesh yadav remarks in rajkot we are from up and welcome everyone",
+      "link": "sheet://row-9",
+      "slides": 1,
+      "durationSeconds": 39.21,
+      "headlineLength": 71,
+      "istHour": 23,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "publishedAt": "2026-12-25T17:45:09.630Z",
+      "publishedAtMs": 1798220709630,
+      "platformIds": {
+        "instagram": "18114421628363935",
+        "facebookPost": "122144676273455582",
+        "facebookVideo": "1211343788250407",
+        "youtube": ""
+      },
+      "metrics": {
+        "ig_reel": {
+          "status": "ok",
+          "likes": 2,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/reel/DhYV5f9BLWa/",
+          "reach": 116,
+          "views": 119,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:54.598Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 32,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 39.211,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/1211343788250407/",
+          "updatedAt": "2026-12-25T23:20:56.532Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "india:s_62bc3223": {
+      "key": "india:s_62bc3223",
+      "storyId": "s_62bc3223",
+      "channelId": "india",
+      "mode": "video",
+      "formatType": "incident_video",
+      "isIncidentVideo": true,
+      "category": "SPOTLIGHT",
+      "presetId": "post-001",
+      "geo": "Balangir, Odisha",
+      "regionHint": "telangana",
+      "beat": "Sports",
+      "audience": "Investors, Taxpayers & Savers",
+      "kicker": "SPOTLIGHT",
+      "sheetLocation": "Balangir",
+      "viralityAngle": "LOCAL_PRIDE",
+      "priority": "1-URGENT",
+      "formatTarget": "REEL_ONLY",
+      "abVariant": null,
+      "title": "Odisha's Quadruple-Amputee Archer Payal Nag Wins Bronze at Dubai Para Series 2026",
+      "titleKey": "odisha s quadruple amputee archer payal nag wins bronze at dubai para se",
+      "link": "sheet://row-19",
+      "slides": 1,
+      "durationSeconds": 14.04,
+      "headlineLength": 81,
+      "istHour": 23,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "publishedAt": "2026-12-25T17:40:36.535Z",
+      "publishedAtMs": 1798220436535,
+      "platformIds": {
+        "instagram": "18000861570026754",
+        "facebookPost": "122144675925455582",
+        "facebookVideo": "1863605741454812",
+        "youtube": ""
+      },
+      "metrics": {
+        "ig_reel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/reel/DhYVaAlB8mA/",
+          "reach": 0,
+          "views": 0,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:54.633Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 1,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 14.041,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/1863605741454812/",
+          "updatedAt": "2026-12-25T23:20:56.532Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "india:s_b5120b7f": {
+      "key": "india:s_b5120b7f",
+      "storyId": "s_b5120b7f",
+      "channelId": "india",
+      "mode": "video",
+      "formatType": "incident_video",
+      "isIncidentVideo": true,
+      "category": "TRENDING",
+      "presetId": "post-001",
+      "geo": "New Delhi, Delhi",
+      "regionHint": "telangana",
+      "beat": "Policy & Parliament",
+      "audience": "Local Residents & Commuters",
+      "kicker": "NO_TITLE",
+      "sheetLocation": "India",
+      "viralityAngle": "STRICT_FACTUAL",
+      "priority": "2-HIGH",
+      "formatTarget": "REEL_ONLY",
+      "abVariant": null,
+      "title": "Office Argument Turns Physical in Private Workplace; Viral Clip Sparks Debate",
+      "titleKey": "office argument turns physical in private workplace viral clip sparks de",
+      "link": "sheet://row-8",
+      "slides": 1,
+      "durationSeconds": 20.54,
+      "headlineLength": 77,
+      "istHour": 23,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "publishedAt": "2026-12-25T17:37:06.974Z",
+      "publishedAtMs": 1798220226974,
+      "platformIds": {
+        "instagram": "18423662725085656",
+        "facebookPost": "122144675493455582",
+        "facebookVideo": "1714769886753764",
+        "youtube": ""
+      },
+      "metrics": {
+        "ig_reel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 0,
+          "permalink": "https://www.instagram.com/reel/DhYVA5wCDD_/",
+          "reach": 0,
+          "views": 0,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:54.564Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 0,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 20.541,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/1714769886753764/",
+          "updatedAt": "2026-12-25T23:20:56.532Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "india:s_dba1d318": {
+      "key": "india:s_dba1d318",
+      "storyId": "s_dba1d318",
+      "channelId": "india",
+      "mode": "video",
+      "formatType": "incident_video",
+      "isIncidentVideo": true,
+      "category": "BIG STORY",
+      "presetId": "post-001",
+      "geo": "Pune, Maharashtra",
+      "regionHint": "telangana",
+      "beat": "Culture & Devotional",
+      "audience": "General News Audience",
+      "kicker": "NO_TITLE",
+      "sheetLocation": "Pune",
+      "viralityAngle": "EMOTIONAL_HUMAN",
+      "priority": "2-HIGH",
+      "formatTarget": "REEL_ONLY",
+      "abVariant": null,
+      "title": "Pune's MG Road Lights Up With Thousands of Balloons for Christmas 2026 Celebrations",
+      "titleKey": "pune s mg road lights up with thousands of balloons for christmas 2026 c",
+      "link": "sheet://row-5",
+      "slides": 1,
+      "durationSeconds": 15.46,
+      "headlineLength": 83,
+      "istHour": 23,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "publishedAt": "2026-12-25T17:34:07.899Z",
+      "publishedAtMs": 1798220047899,
+      "platformIds": {
+        "instagram": "17919440736581184",
+        "facebookPost": "122144675217455582",
+        "facebookVideo": "1795835638172847",
+        "youtube": ""
+      },
+      "metrics": {
+        "ig_reel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/reel/DhYUqUbgfUZ/",
+          "reach": 0,
+          "views": 0,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:54.639Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 4,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 15.458,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/1795835638172847/",
+          "updatedAt": "2026-12-25T23:20:56.532Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "india:s_7db290c8": {
+      "key": "india:s_7db290c8",
+      "storyId": "s_7db290c8",
+      "channelId": "india",
+      "mode": "video",
+      "formatType": "incident_video",
+      "isIncidentVideo": true,
+      "category": "TRENDING",
+      "presetId": "post-001",
+      "geo": "New Delhi, Delhi",
+      "regionHint": "telangana",
+      "beat": "Weather & Alert",
+      "audience": "Local Residents & Commuters",
+      "kicker": "NO_TITLE",
+      "sheetLocation": "India",
+      "viralityAngle": "STRICT_FACTUAL",
+      "priority": "2-HIGH",
+      "formatTarget": "REEL_ONLY",
+      "abVariant": null,
+      "title": "Locals Rush to Collect Spilled Oil From Overturned Tanker on Indian Highway",
+      "titleKey": "locals rush to collect spilled oil from overturned tanker on indian high",
+      "link": "sheet://row-6",
+      "slides": 1,
+      "durationSeconds": 24.5,
+      "headlineLength": 75,
+      "istHour": 23,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "publishedAt": "2026-12-25T17:31:16.638Z",
+      "publishedAtMs": 1798219876638,
+      "platformIds": {
+        "instagram": "18116608124228054",
+        "facebookPost": "122144674659455582",
+        "facebookVideo": "29582995854728793",
+        "youtube": ""
+      },
+      "metrics": {
+        "fb_reel": {
+          "status": "ok",
+          "views": 0,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 24.5,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/29582995854728793/",
+          "updatedAt": "2026-12-25T23:20:56.532Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "india:s_797c012a": {
+      "key": "india:s_797c012a",
+      "storyId": "s_797c012a",
+      "channelId": "india",
+      "mode": "video",
+      "formatType": "incident_video",
+      "isIncidentVideo": true,
+      "category": "ALERT",
+      "presetId": "post-001",
+      "geo": "Mumbai, Maharashtra",
+      "regionHint": "telangana",
+      "beat": "Crime & Courts",
+      "audience": "Local Residents & Commuters",
+      "kicker": "ALERT",
+      "sheetLocation": "Mumbai",
+      "viralityAngle": "STRICT_FACTUAL",
+      "priority": "1-URGENT",
+      "formatTarget": "REEL_ONLY",
+      "abVariant": null,
+      "title": "Mumbai Police Bust ₹130 Cr Digital Arrest SIM-Box Racket Linked to 4,445 Cases",
+      "titleKey": "mumbai police bust 130 cr digital arrest sim box racket linked to 4 445 ",
+      "link": "sheet://row-7",
+      "slides": 1,
+      "durationSeconds": 47.67,
+      "headlineLength": 78,
+      "istHour": 22,
+      "aiUsed": false,
+      "mediaSource": "cloudinary_video",
+      "publishedAt": "2026-12-25T17:27:23.982Z",
+      "publishedAtMs": 1798219643982,
+      "platformIds": {
+        "instagram": "18476602519189868",
+        "facebookPost": "122144674029455582",
+        "facebookVideo": "4173609396272155",
+        "youtube": ""
+      },
+      "metrics": {
+        "ig_reel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 0,
+          "permalink": "https://www.instagram.com/reel/DhYT35nh-Kj/",
+          "reach": 106,
+          "views": 114,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2026-12-25T23:20:54.581Z"
+        },
+        "fb_reel": {
+          "status": "ok",
+          "views": 290,
+          "uniqueViews": null,
+          "avgWatchMs": null,
+          "lengthSec": 47.666,
+          "videoStatus": "ready",
+          "permalink": "https://www.facebook.com/reel/4173609396272155/",
+          "updatedAt": "2026-12-25T23:20:56.532Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "india:fb_post:1298533613339134_122144677155455582": {
+      "key": "india:fb_post:1298533613339134_122144677155455582",
+      "storyId": "",
+      "channelId": "india",
+      "mode": "carousel",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "Indian Railways stands as the world's 2nd-largest cargo carrier.",
+      "titleKey": "indian railways stands as the world s 2nd largest cargo carrier",
+      "publishedAt": "2026-12-25T17:51:56.000Z",
+      "publishedAtMs": 1798221116000,
+      "istHour": 23,
+      "platformIds": {
+        "facebookPost": "1298533613339134_122144677155455582"
+      },
+      "metrics": {
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 1,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/1490378143230701/",
+          "updatedAt": "2026-12-25T23:20:56.236Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "india:fb_post:1298533613339134_122144676735455582": {
+      "key": "india:fb_post:1298533613339134_122144676735455582",
+      "storyId": "",
+      "channelId": "india",
+      "mode": "carousel",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "Over 30 injured as railing collapses during Jalgaon shop sale.",
+      "titleKey": "over 30 injured as railing collapses during jalgaon shop sale",
+      "publishedAt": "2026-12-25T17:47:22.000Z",
+      "publishedAtMs": 1798220842000,
+      "istHour": 23,
+      "platformIds": {
+        "facebookPost": "1298533613339134_122144676735455582"
+      },
+      "metrics": {
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 1,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/1181217137945835/",
+          "updatedAt": "2026-12-25T23:20:56.236Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "india:fb_post:1298533613339134_122144676273455582": {
+      "key": "india:fb_post:1298533613339134_122144676273455582",
+      "storyId": "",
+      "channelId": "india",
+      "mode": "carousel",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "Akhilesh Yadav's brief Rajkot remark goes viral online.",
+      "titleKey": "akhilesh yadav s brief rajkot remark goes viral online",
+      "publishedAt": "2026-12-25T17:43:24.000Z",
+      "publishedAtMs": 1798220604000,
+      "istHour": 23,
+      "platformIds": {
+        "facebookPost": "1298533613339134_122144676273455582"
+      },
+      "metrics": {
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 1,
+          "comments": 1,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/1211343788250407/",
+          "updatedAt": "2026-12-25T23:20:56.236Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "india:fb_post:1298533613339134_122144675925455582": {
+      "key": "india:fb_post:1298533613339134_122144675925455582",
+      "storyId": "",
+      "channelId": "india",
+      "mode": "carousel",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "Odisha's Payal Nag wins bronze at Dubai Para Archery 2026.",
+      "titleKey": "odisha s payal nag wins bronze at dubai para archery 2026",
+      "publishedAt": "2026-12-25T17:39:07.000Z",
+      "publishedAtMs": 1798220347000,
+      "istHour": 23,
+      "platformIds": {
+        "facebookPost": "1298533613339134_122144675925455582"
+      },
+      "metrics": {
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 1,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/1863605741454812/",
+          "updatedAt": "2026-12-25T23:20:56.236Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "india:fb_post:1298533613339134_122144675493455582": {
+      "key": "india:fb_post:1298533613339134_122144675493455582",
+      "storyId": "",
+      "channelId": "india",
+      "mode": "carousel",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "Viral clip shows private office argument turning physical.",
+      "titleKey": "viral clip shows private office argument turning physical",
+      "publishedAt": "2026-12-25T17:36:27.000Z",
+      "publishedAtMs": 1798220187000,
+      "istHour": 23,
+      "platformIds": {
+        "facebookPost": "1298533613339134_122144675493455582"
+      },
+      "metrics": {
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 1,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/1714769886753764/",
+          "updatedAt": "2026-12-25T23:20:56.236Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "india:fb_post:1298533613339134_122144675217455582": {
+      "key": "india:fb_post:1298533613339134_122144675217455582",
+      "storyId": "",
+      "channelId": "india",
+      "mode": "carousel",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "Thousands of balloons light up Pune's MG Road for Christmas.",
+      "titleKey": "thousands of balloons light up pune s mg road for christmas",
+      "publishedAt": "2026-12-25T17:33:22.000Z",
+      "publishedAtMs": 1798220002000,
+      "istHour": 23,
+      "platformIds": {
+        "facebookPost": "1298533613339134_122144675217455582"
+      },
+      "metrics": {
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 1,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/1795835638172847/",
+          "updatedAt": "2026-12-25T23:20:56.237Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "india:fb_post:1298533613339134_122144674659455582": {
+      "key": "india:fb_post:1298533613339134_122144674659455582",
+      "storyId": "",
+      "channelId": "india",
+      "mode": "carousel",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "Crowd rushes to collect spilled oil from overturned tanker.",
+      "titleKey": "crowd rushes to collect spilled oil from overturned tanker",
+      "publishedAt": "2026-12-25T17:30:25.000Z",
+      "publishedAtMs": 1798219825000,
+      "istHour": 23,
+      "platformIds": {
+        "facebookPost": "1298533613339134_122144674659455582"
+      },
+      "metrics": {
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 1,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/29582995854728793/",
+          "updatedAt": "2026-12-25T23:20:56.237Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "india:fb_post:1298533613339134_122144674029455582": {
+      "key": "india:fb_post:1298533613339134_122144674029455582",
+      "storyId": "",
+      "channelId": "india",
+      "mode": "carousel",
+      "formatType": "untracked_or_older",
+      "isIncidentVideo": null,
+      "category": null,
+      "presetId": null,
+      "geo": null,
+      "beat": null,
+      "title": "Mumbai Police bust ₹130 Cr digital arrest SIM-box scam.",
+      "titleKey": "mumbai police bust 130 cr digital arrest sim box scam",
+      "publishedAt": "2026-12-25T17:26:39.000Z",
+      "publishedAtMs": 1798219599000,
+      "istHour": 22,
+      "platformIds": {
+        "facebookPost": "1298533613339134_122144674029455582"
+      },
+      "metrics": {
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 1,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/reel/4173609396272155/",
+          "updatedAt": "2026-12-25T23:20:56.237Z"
+        }
+      },
+      "checkpoints": {}
     }
   }
 }

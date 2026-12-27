@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 248,
   "seen": {
-    "s_eca30035": 1798123605722,
     "s_9a2bd7a9": 1798130812992,
     "s_be031f2e": 1798138026020,
     "s_1062838f": 1798145204175,
@@ -14,9 +13,48 @@
     "s_57ee5746": 1798292808246,
     "s_99a26ef3": 1798336002374,
     "s_ac317ac9": 1798357589659,
-    "s_615e1c7c": 1798379181993
+    "s_615e1c7c": 1798379181993,
+    "s_26821bcd": 1798386072986
   },
   "published": [
+    {
+      "id": "s_26821bcd",
+      "channelId": "telugu",
+      "regionHint": "andhra-pradesh",
+      "geo": "Visakhapatnam, Andhra Pradesh",
+      "beat": "Sports",
+      "audience": "Cricket & Sports Fans",
+      "title": "తెలుగు రాష్ట్రాల గర్వం: 17 ఏళ్ల పాంగి కరుణకుమారికి ప్రధానమంత్రి రాష్ట్రీయ బాల పురస్కార్!",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/general/1799/126236462",
+      "presetId": "post-001",
+      "category": "TRENDING",
+      "kicker": "TRENDING",
+      "sheetLocation": "Alluri Sitarama Raju, Andhra Pradesh",
+      "viralityAngle": "EMOTIONAL_HUMAN",
+      "priority": "2-HIGH",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": "",
+      "mode": "carousel",
+      "slides": 3,
+      "durationSeconds": null,
+      "hookTrimSec": 0,
+      "headlineLength": 88,
+      "istHour": 21,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "gemini_editorial",
+      "mediaCredit": "Illustrative Visual: EnrootOne Desk",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1as5eJ3CWfnPckaLm_nmBoyHEM5zaxkj5 (1152x864)"
+      ],
+      "facebookId": "1340993485760400_122128930173489140",
+      "instagramId": "18122665070100412",
+      "instagramPermalink": "https://www.instagram.com/p/DhdRbL6HuX4/",
+      "instagramCommentId": "17964468492275526",
+      "facebookCommentId": "122128930173489140_3494137974103869",
+      "instagramStoryId": "17970386955234665",
+      "at": 1798386072987
+    },
     {
       "id": "s_615e1c7c",
       "channelId": "telugu",
@@ -462,31 +500,6 @@
       "instagramCommentId": "18126490151295141",
       "facebookCommentId": "122128420089489140_1966070324768168",
       "at": 1798130812992
-    },
-    {
-      "id": "s_eca30035",
-      "channelId": "ts-ap",
-      "regionHint": "telangana",
-      "geo": "Hyderabad, Telangana",
-      "beat": "Finance, Tax & Economy",
-      "audience": "Investors, Taxpayers & Savers",
-      "title": "ఇక 3 గంటల్లోనే హైదరాబాద్‌–విజయవాడ! రూ.10,287 కోట్లతో NH-65 ఆరు లేన్లకు కేంద్రం ఓకే",
-      "link": "https://tv9telugu.com/telangana/hyderabad-vijayawada-highway-expansion-centre-approves-rs-10287-crore-six-lane-nh-65-project-says-minister-kishan-reddy-1987098.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: TV9 Telugu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/17I-psooUVbnD6uuJwdHf4O_FKYfSdpNy (1152x864)"
-      ],
-      "facebookId": "1340993485760400_122128403841489140",
-      "instagramId": "18384596065211512",
-      "instagramCommentId": "18397155712226207",
-      "facebookCommentId": "122128403841489140_1189948373450102",
-      "at": 1798123605722
     }
   ],
   "failed": [],

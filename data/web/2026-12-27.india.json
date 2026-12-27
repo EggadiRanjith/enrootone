@@ -4,6 +4,75 @@
   "channelId": "india",
   "articles": [
     {
+      "id": "s_265bd137",
+      "slug": "upi-sms-alert-rule-jan-1-2027-500-limit-bank-dates",
+      "channelId": "india",
+      "lang": "en",
+      "mode": "carousel",
+      "istDate": "2026-12-27",
+      "publishedAt": "2026-12-27T06:41:00.000Z",
+      "updatedAt": "2026-12-27T07:46:59.630Z",
+      "headline": "No Bank SMS for UPI Payments Under ₹500 From Jan 1: Check New Alert Dates",
+      "seoTitle": "UPI SMS Alert Rule From Jan 1, 2027: ₹500 Limit & Bank Dates",
+      "metaDescription": "From January 1, 2027, banks may stop SMS alerts for UPI payments up to ₹500 under RBI rules; email alerts continue. Check HDFC, ICICI, Axis, Canara dates.",
+      "kicker": "ALERT",
+      "beat": "Economy & Markets",
+      "locationDisplay": "Mumbai, Maharashtra",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "paragraphs": [
+        "From January 1, 2027, Indian banks can drop SMS alerts for UPI and digital payments of ₹500 or less under revised RBI rules, keeping mandatory texts only for ₹501+.",
+        "HDFC Bank, Kotak Mahindra Bank, and Airtel Payments Bank discontinue SMS alerts for eligible payments up to ₹500 from January 1, while Canara Bank sends texts only for debits above ₹200 and credits above ₹500. ICICI Bank starts January 7, Axis Bank January 15, and UCO Bank January 16. Banks must still send free email alerts for every transaction — even ₹1 — if an email address is registered, though email lacks the instant requirement of SMS. Payments themselves continue unaffected.",
+        "The shift also starts a stricter five-calendar-day clock from the transaction date to report unauthorised third-party-breach frauds (including Sundays and holidays), replacing the older three-working-day window after bank notice. Customers should update their registered email ID before January 1, enable bank-app notifications, check statements regularly, and report any suspicious debit promptly to their bank and cybercrime helpline 1930."
+      ],
+      "highlights": [
+        "Key Takeaways:",
+        "Under revised RBI directions, mandatory instant SMS alerts apply only to electronic transactions above ₹500 starting January 1, 2027.",
+        "HDFC, Kotak, Airtel Payments Bank & Canara switch Jan 1; ICICI Jan 7; Axis Jan 15; UCO Bank Jan 16. Free email alerts continue if registered.",
+        "A stricter five-calendar-day window from the debit date applies for reporting third-party-breach frauds (report immediately to bank and 1930)."
+      ],
+      "faqs": [
+        {
+          "q": "Will small UPI payments under ₹500 stop working on January 1?",
+          "a": "No. Payments continue as normal; only bank SMS alerts become optional for transactions of ₹500 or less, while email alerts stay mandatory if registered."
+        },
+        {
+          "q": "What should bank customers do before January 1, 2027?",
+          "a": "Update your registered email address with every bank, turn on mobile banking push alerts, and review account statements regularly for unauthorised debits."
+        }
+      ],
+      "imageUrl": "https://lh3.googleusercontent.com/d/1zNA4gmfksGH_I_L1PbWLCzX_Gv4p8PSn=w1200",
+      "isDriveHosted": true,
+      "imageCredit": "Illustrative Visual: EnrootOne Desk",
+      "youtubeId": "",
+      "instagramUrl": "https://www.instagram.com/p/DhcbKF-wkRa/",
+      "facebookUrl": "https://www.facebook.com/1298533613339134_122144968059455582",
+      "publisher": "Open Magazine",
+      "sourceUrl": "https://openthemagazine.com/business/explained-pay-500-via-upi-you-may-get-no-sms-pay-501-you-will-why-is-rbi-changing-the-rules",
+      "viralityAngle": "SAVABLE_GUIDE",
+      "isSensitive": false,
+      "adSenseAllowed": true,
+      "keepForever": true,
+      "keywords": [
+        "UPI SMS alert rule 2027",
+        "RBI 500 rupee SMS rule",
+        "HDFC bank SMS alert Jan 1",
+        "ICICI bank UPI alert date",
+        "Axis bank SMS changes",
+        "email alert banking India",
+        "cyber fraud 1930"
+      ],
+      "tags": [
+        "#UPIRules",
+        "#RBIGuidelines",
+        "#BankingAlert",
+        "#PersonalFinance",
+        "#HDFCBank",
+        "#ICICIBank",
+        "#EnrootIndia"
+      ]
+    },
+    {
       "id": "s_1b10b779",
       "slug": "vaishno-devi-yatra-suspended-15-srinagar-flights-cancelled-dec-2026",
       "channelId": "india",

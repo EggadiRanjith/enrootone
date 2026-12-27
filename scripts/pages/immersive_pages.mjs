@@ -3,7 +3,8 @@ import {
   estimateReadingMinutes,
   resolveArticleRelPath,
   resolveCanonicalUrl,
-  resolveWebAssetUrl
+  resolveWebAssetUrl,
+  sanitizeSafeHref
 } from './utils.mjs';
 import { getEditionById } from './editions.mjs';
 import { iconSvg, playIconSvg } from './icons.mjs';
@@ -44,9 +45,8 @@ export function renderSwiperPageHtml({
         <h2 class="swiper-title">${escapeHtml(a.headline)}</h2>
         ${summary ? `<p class="swiper-summary">${escapeHtml(summary)}</p>` : ''}
         ${extra ? `<p class="swiper-extra" hidden>${escapeHtml(extra)}</p>` : ''}
-        <div style="display:flex;align-items:center;gap:14px;margin-top:12px;">
-          ${extra ? `<button type="button" class="section-link" data-swiper-expand="1">Read more</button>` : ''}
-          <a class="section-link" style="color:var(--ink);" href="${href}">${escapeHtml(labels.readReport)} ${iconSvg('arrowUpRight', 13)}</a>
+        <div style="display:flex;align-items:center;gap:14px;margin-top:14px;">
+          <a class="section-link" href="${href}">${escapeHtml(labels.readReport)} ${iconSvg('arrowUpRight', 13)}</a>
         </div>
         <div class="swiper-foot">
           <span>${escapeHtml(a.locationDisplay || '')} &middot; ${estimateReadingMinutes(a)} min</span>
@@ -62,7 +62,7 @@ export function renderSwiperPageHtml({
 
   const mainHtml = `<div class="swiper-stage" data-swiper-stage="1">
     <div class="swiper-top-bar">
-      <span class="eyebrow-red" style="margin:0;">${escapeHtml(labels.swiperTitle)}</span>
+      <h1 class="eyebrow-red" style="margin:0;">${escapeHtml(labels.swiperTitle)}</h1>
       <span class="section-sub" data-swiper-counter="1">${deck.length ? `1 / ${deck.length}` : '0 / 0'}</span>
     </div>
     ${deck.length ? cardsHtml : `<div class="empty-state"><h2>No image news cards yet.</h2><p>Photo and carousel news reports appear here. Check <a href="${edBase}reels/">${escapeHtml(labels.reels)}</a> for video updates.</p></div>`}
@@ -89,9 +89,8 @@ export function renderSwiperPageHtml({
   });
 }
 
-// Reels: vertical scroll-snap viewport.
-// Any story with a YouTube ID plays inline (Telugu today, India automatically when YT is added).
-// Stories without YouTube open cleanly on Instagram / Facebook Reels.
+// Reels: vertical scroll-snap viewport with split poster + dark info tray.
+// Redirects directly to YouTube Shorts / Instagram / Facebook Reels (zero inline iframes).
 export function renderReelsHubPageHtml({
   edition = null,
   articles = [],
@@ -111,10 +110,12 @@ export function renderReelsHubPageHtml({
     const href = `${prefix}${resolveArticleRelPath(item)}`;
     const modeLabel = item.youtubeId ? 'SHORTS' : 'REEL';
     const summary = item.metaDescription || item.paragraphs?.[0] || '';
+    const safeIgUrl = sanitizeSafeHref(item.instagramUrl);
+    const safeFbUrl = sanitizeSafeHref(item.facebookUrl);
     const youtubeUrl = item.youtubeId
       ? `https://www.youtube.com/shorts/${encodeURIComponent(item.youtubeId)}`
       : '';
-    const externalUrl = youtubeUrl || item.instagramUrl || item.facebookUrl || '';
+    const externalUrl = youtubeUrl || safeIgUrl || safeFbUrl || '';
     const playLabel = youtubeUrl ? 'Watch on YouTube Shorts' : 'Watch on Instagram Reels';
 
     return `<section class="reel-snap-slide" lang="${escapeHtml(item.lang || ed.lang)}">
@@ -133,9 +134,9 @@ export function renderReelsHubPageHtml({
             ${summary ? `<p class="reel-snap-desc">${escapeHtml(summary)}</p>` : ''}
             <div class="reel-snap-ctas">
               ${youtubeUrl ? `<a class="btn-sharp btn-sharp-primary" style="min-height:36px;padding:0 14px;font-size:12px;" href="${escapeHtml(youtubeUrl)}" target="_blank" rel="noopener noreferrer">${playIconSvg(12)} ${escapeHtml(labels.watchYt)}</a>` : ''}
-              ${!youtubeUrl && item.instagramUrl ? `<a class="btn-sharp btn-sharp-primary" style="min-height:36px;padding:0 14px;font-size:12px;" href="${escapeHtml(item.instagramUrl)}" target="_blank" rel="noopener noreferrer">${playIconSvg(12)} Watch on Instagram</a>` : ''}
-              ${youtubeUrl && item.instagramUrl ? `<a class="btn-sharp" style="min-height:36px;padding:0 12px;font-size:12px;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:#fff;" href="${escapeHtml(item.instagramUrl)}" target="_blank" rel="noopener noreferrer">Instagram</a>` : ''}
-              ${item.facebookUrl ? `<a class="btn-sharp" style="min-height:36px;padding:0 12px;font-size:12px;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:#fff;" href="${escapeHtml(item.facebookUrl)}" target="_blank" rel="noopener noreferrer">Facebook</a>` : ''}
+              ${!youtubeUrl && safeIgUrl ? `<a class="btn-sharp btn-sharp-primary" style="min-height:36px;padding:0 14px;font-size:12px;" href="${escapeHtml(safeIgUrl)}" target="_blank" rel="noopener noreferrer">${playIconSvg(12)} Watch on Instagram</a>` : ''}
+              ${youtubeUrl && safeIgUrl ? `<a class="btn-sharp" style="min-height:36px;padding:0 12px;font-size:12px;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:#fff;" href="${escapeHtml(safeIgUrl)}" target="_blank" rel="noopener noreferrer">Instagram</a>` : ''}
+              ${safeFbUrl ? `<a class="btn-sharp" style="min-height:36px;padding:0 12px;font-size:12px;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:#fff;" href="${escapeHtml(safeFbUrl)}" target="_blank" rel="noopener noreferrer">Facebook</a>` : ''}
               <a class="btn-sharp" style="min-height:36px;padding:0 12px;font-size:12px;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:#fff;" href="${href}">${escapeHtml(labels.readReport)}</a>
             </div>
           </div>
@@ -150,8 +151,8 @@ export function renderReelsHubPageHtml({
   }).join('\n');
 
   const mainHtml = videos.length
-    ? `<div class="reels-snap-stage" aria-label="${escapeHtml(labels.reelsTitle)}">${slidesHtml}</div>`
-    : `<div class="container"><div class="empty-state" style="margin-top:40px;"><h2>No video reels yet.</h2><p>${escapeHtml(labels.emptyEdition)}</p></div></div>`;
+    ? `<h1 class="sr-only">${escapeHtml(labels.reelsTitle)}</h1><div class="reels-snap-stage" aria-label="${escapeHtml(labels.reelsTitle)}">${slidesHtml}</div>`
+    : `<div class="container"><div class="empty-state" style="margin-top:40px;"><h1>${escapeHtml(labels.reelsTitle)}</h1><p>${escapeHtml(labels.emptyEdition)}</p></div></div>`;
 
   return renderHtmlShell({
     lang: ed.lang,

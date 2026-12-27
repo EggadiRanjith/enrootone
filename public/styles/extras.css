@@ -41,7 +41,7 @@
 }
 .cat-tabs::-webkit-scrollbar { display: none; }
 .cat-tab {
-  position: relative; padding: 9px 0; border: 0; background: transparent;
+  position: relative; min-width: 38px; text-align: center; padding: 9px 4px; border: 0; background: transparent;
   font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; flex-shrink: 0;
   cursor: pointer; text-decoration: none; border-bottom: 2px solid transparent;
   transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
@@ -85,8 +85,12 @@
 .discover-tile {
   display: flex; flex-direction: column; gap: 6px; padding: 16px;
   border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
   text-decoration: none; color: var(--ink);
+  transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
+.discover-tile:hover { border-color: var(--line-strong); }
+.discover-tile:active { transform: scale(0.98); }
 .discover-tile svg { color: var(--accent); }
 .discover-tile h3 { margin: 0; font-size: 14.5px; font-weight: 700; }
 .discover-tile p { margin: 0; font-size: 11.5px; color: var(--muted); }
@@ -101,8 +105,8 @@
 
 /* Swiper quick-card view */
 .swiper-stage {
-  background: var(--surface-tint); min-height: calc(100vh - var(--nav-h) - 64px);
-  padding: 20px 14px 28px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: var(--surface-tint); min-height: calc(100vh - var(--nav-h) - 66px);
+  padding: 16px 14px 30px; display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
 .swiper-card {
   width: 100%; max-width: 430px; border-radius: 20px; overflow: hidden;
@@ -182,17 +186,19 @@
 .bigger-picture-box p { margin: 0; font-size: 14.5px; line-height: 1.65; color: var(--soft-ink); }
 
 /* Universal Landing Page (/) — Brand hero, edition portal cards & shared hubs */
-.portal-hero { padding: 20px 0 18px; border-bottom: 1px solid var(--line); }
-.portal-title { margin: 4px 0 8px; font-family: var(--display); font-size: clamp(1.85rem, 8vw, 2.75rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.032em; color: var(--ink); }
-.portal-copy { margin: 0; font-size: 14.5px; line-height: 1.56; color: var(--muted); max-width: 56ch; }
-.edition-portal-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 18px 0 8px; }
+.portal-hero { padding: 14px 0 12px; border-bottom: 1px solid var(--line); }
+.portal-title { margin: 4px 0 6px; font-family: var(--display); font-size: clamp(1.75rem, 7.6vw, 2.75rem); font-weight: 800; line-height: 1.06; letter-spacing: -0.032em; color: var(--ink); }
+.portal-copy { margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); max-width: 56ch; }
+.edition-portal-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 12px 0 6px; }
 .edition-portal-card {
-  display: flex; flex-direction: column; gap: 10px; padding: 18px;
+  display: flex; flex-direction: column; gap: 7px; padding: 14px 16px;
   border-radius: var(--radius-md); border: 1px solid var(--line-strong); background: var(--paper);
+  box-shadow: var(--shadow-card);
   text-decoration: none; color: var(--ink);
   transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 .edition-portal-card:hover { border-color: var(--accent); transform: translateY(-1px); }
+.edition-portal-card:active { transform: scale(0.988); }
 .edition-portal-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .edition-portal-code {
   display: inline-flex; align-items: center; height: 24px; padding: 0 9px;
@@ -212,14 +218,21 @@
 
 /* ChatGPT Home Top Headlines lead card */
 .hl-lead-card {
-  display: flex; flex-direction: column; justify-content: center; gap: 6px;
-  padding: 18px; border-radius: var(--radius-sm);
+  display: flex; flex-direction: column; justify-content: flex-start; gap: 10px;
+  padding: 20px 22px; border-radius: var(--radius-sm);
   background: var(--surface); border: 1px solid var(--line);
+  box-shadow: var(--shadow-card);
   text-decoration: none; color: var(--ink);
+  transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
-.hl-lead-card h3 { margin: 0; font-family: var(--display); font-size: 19px; font-weight: 800; line-height: 1.2; letter-spacing: -0.025em; }
+.hl-lead-card:hover { border-color: var(--line-strong); }
+.hl-lead-card:active { transform: scale(0.992); }
+.hl-lead-card h3 { margin: 0; font-family: var(--display); font-size: 21px; font-weight: 800; line-height: 1.24; letter-spacing: -0.025em; }
 .hl-lead-card:hover h3 { color: var(--accent); }
-.hl-lead-meta { margin: 2px 0 0; font-size: 11px; color: var(--subtle); }
+.hl-lead-excerpt { margin: 0; font-size: 13.5px; line-height: 1.56; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.hl-lead-foot { margin-top: auto; padding-top: 10px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.hl-lead-meta { margin: 0; font-size: 11px; color: var(--subtle); font-variant-numeric: tabular-nums; }
+.hl-lead-cta { font-size: 12px; font-weight: 700; color: var(--accent); white-space: nowrap; }
 
 /* Centered single-column Article & Trust shells matching ChatGPT max-w-3xl */
 .article-single-col { max-width: 760px; margin: 0 auto; }

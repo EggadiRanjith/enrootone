@@ -152,7 +152,7 @@ export function renderCategoryPageHtml({
   return renderHtmlShell({
     lang: ed.lang,
     title: `${group.label} (${ed.shortLabel}) — EnrootOne`,
-    description: group.description || `Latest verified ${ed.shortLabel} reports in ${group.label}.`,
+    description: `${ed.nativeLabel}: ${group.description || `Latest verified reports in ${group.label}.`}`,
     canonicalUrl: resolveCanonicalUrl(siteOrigin, `${ed.route}/category/${group.slug}/`),
     ogLocale: ed.locale,
     prefix,

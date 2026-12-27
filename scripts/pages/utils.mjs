@@ -20,6 +20,14 @@ export function escapeJsonLd(obj) {
   return JSON.stringify(obj).replace(/<\//g, '<\\/');
 }
 
+export function sanitizeSafeHref(raw = '') {
+  const s = String(raw ?? '').trim();
+  if (!s) return '';
+  if (/^(?:https?:\/\/|mailto:)/i.test(s)) return s;
+  if (/^(?:\/|\.\.?\/|#)/.test(s) && !s.startsWith('//')) return s;
+  return '';
+}
+
 export function formatReadableIstDate(iso = '', lang = 'en') {
   const ms = Date.parse(iso || '');
   if (!Number.isFinite(ms)) return '';
@@ -210,6 +218,25 @@ export function resolveWebAssetUrl(rawUrl = '', { prefix = './', siteOrigin = ''
   const relPath = clean.replace(/^\/+/, '');
   if (absolute) return resolveCanonicalUrl(siteOrigin, relPath);
   return `${prefix}${relPath}`;
+}
+
+export function buildResponsiveImageAttrs(rawUrl = '', { eager = false } = {}) {
+  const clean = String(rawUrl || '').trim();
+  const driveMatch = clean.match(/^(https:\/\/lh3\.googleusercontent\.com\/d\/[A-Za-z0-9_-]+)(?:=[^?#]*)?$/i);
+  if (!driveMatch) return { src: clean, srcset: '', sizes: '' };
+  const base = driveMatch[1];
+  if (eager) {
+    return {
+      src: `${base}=w640-rw`,
+      srcset: `${base}=w640-rw 640w, ${base}=w1080-rj 1080w`,
+      sizes: '(min-width: 960px) 760px, 100vw'
+    };
+  }
+  return {
+    src: `${base}=w400-rw`,
+    srcset: `${base}=w400-rw 400w, ${base}=w640-rw 640w`,
+    sizes: '(min-width: 960px) 220px, 112px'
+  };
 }
 
 export function extractInstagramReelEmbedUrl(rawUrl = '') {

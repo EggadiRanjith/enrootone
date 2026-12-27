@@ -129,9 +129,9 @@ export async function buildPagesBundle({
   await fs.mkdir(targetDir, { recursive: true });
 
   await fs.cp(path.join(repoRoot, 'public'), targetDir, { recursive: true });
-  await fs.cp(path.join(repoRoot, 'src'), path.join(targetDir, 'src'), { recursive: true });
-  await fs.cp(path.join(repoRoot, 'config'), path.join(targetDir, 'config'), { recursive: true });
-  await fs.cp(path.join(repoRoot, 'data'), path.join(targetDir, 'data'), { recursive: true }).catch(() => {});
+  await fs.cp(path.join(repoRoot, 'src', 'web'), path.join(targetDir, 'src', 'web'), { recursive: true }).catch(() => {});
+  await fs.cp(path.join(repoRoot, 'src', 'engine'), path.join(targetDir, 'src', 'engine'), { recursive: true }).catch(() => {});
+  await fs.cp(path.join(repoRoot, 'data', 'web', 'media'), path.join(targetDir, 'data', 'web', 'media'), { recursive: true }).catch(() => {});
 
   // Inline modular CSS manifests into single fast requests
   await bundleStylesheet(repoRoot, targetDir, 'news.css');

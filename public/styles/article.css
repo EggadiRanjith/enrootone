@@ -18,7 +18,8 @@
   font-size: clamp(1.5rem, 6.8vw, 2.05rem); font-weight: 800;
   line-height: 1.12; letter-spacing: -0.03em; color: var(--ink);
 }
-.article-dek { margin: 0 0 14px; font-size: 15.5px; line-height: 1.5; color: var(--muted); }
+.article-dek { margin: 0 0 14px; font-size: 16.5px; line-height: 1.5; color: var(--muted); }
+[lang="te"] .article-dek { font-size: 17px; line-height: 1.56; }
 .byline-bar {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
   padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
@@ -36,7 +37,8 @@
 .mobile-only-share { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
 .mobile-only-share .share-btn { width: 100%; min-height: 42px; padding: 0 10px; font-size: 12.5px; }
 
-.article-hero { margin: 0 0 18px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 9; background: var(--surface); }
+.article-hero { width: 100%; margin: 0 0 18px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 9; background: var(--surface); }
+.article-hero .media-shimmer { width: 100%; height: 100%; }
 .article-hero .media-img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--dur-base) var(--ease-out); }
 .article-hero .media-img.is-loaded { opacity: 1; }
 .article-hero-caption { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--subtle); margin: -12px 0 16px; }

@@ -92,9 +92,10 @@
   display: grid; grid-template-columns: minmax(0, 1fr) 86px; gap: 12px; align-items: center;
   padding: 13px 0; border-radius: 0; background: transparent;
   border: 0; border-bottom: 1px solid var(--line); text-decoration: none;
+  transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 .wire-row:last-child { border-bottom: 0; }
-.wire-row:active { opacity: 0.72; }
+.wire-row:active { opacity: 0.72; transform: scale(0.992); }
 .wire-body { min-width: 0; display: flex; flex-direction: column; }
 .wire-title { margin: 0 0 4px; font-family: var(--display); font-size: 15px; font-weight: 700; line-height: 1.28; letter-spacing: -0.015em; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .wire-excerpt { display: none; margin: 0 0 6px; font-size: 13px; line-height: 1.45; color: var(--muted); }
@@ -188,9 +189,11 @@
 .rec-card {
   display: flex; flex-direction: column; padding: 14px; border-radius: var(--radius-sm);
   background: var(--paper); border: 1px solid var(--line); text-decoration: none;
-  transition: border-color var(--dur-fast) var(--ease-out);
+  box-shadow: var(--shadow-card);
+  transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
 }
 .rec-card:hover { border-color: var(--line-strong); }
+.rec-card:active { transform: scale(0.985); }
 .rec-card h3 { margin: 0 0 6px; font-family: var(--display); font-size: 14.5px; font-weight: 700; line-height: 1.32; color: var(--ink); }
 .rec-meta { margin-top: auto; font-size: 11px; color: var(--subtle); font-variant-numeric: tabular-nums; }
 

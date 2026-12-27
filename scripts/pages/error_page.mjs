@@ -9,7 +9,7 @@ export function renderNotFoundPageHtml({ articles = [], siteOrigin, buildVersion
   const mainHtml = `<section class="empty-state" aria-label="Page Not Found">
     <span class="badge">ERROR 404</span>
     <div class="error-code">404</div>
-    <h2>Story or Page Not Found</h2>
+    <h1>Story or Page Not Found</h1>
     <p>This page doesn&apos;t exist or may have been moved. Choose an edition or explore today&apos;s verified reports below.</p>
     <div class="social-follow" style="justify-content:center">
       <a class="btn-sharp btn-sharp-primary" href="${baseHref}">All Editions</a>

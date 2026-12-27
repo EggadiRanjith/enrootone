@@ -19,13 +19,15 @@
   font-weight: 400 800;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0C00-0C7F, U+200C-200D, U+25CC;
 }
 @font-face {
   font-family: 'Noto Sans Telugu';
-  src: url('../fonts/NotoSansTelugu-VariableFont_wdth,wght.ttf') format('truetype');
+  src: url('../fonts/NotoSansTelugu-Web.ttf') format('truetype');
   font-weight: 400 800;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0C00-0C7F, U+200C-200D, U+25CC;
 }
 
 /* Light tokens — EnrootOne Editorial System (#D52B32 crimson, pure white canvas, flat hairlines) */
@@ -43,14 +45,14 @@
   --ink: #171717;
   --soft-ink: #303030;
   --muted: #5f6368;
-  --subtle: #767676;
+  --subtle: #666666;
 
-  --line: #e5e5e5;
-  --line-strong: #cfcfcf;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-strong: rgba(0, 0, 0, 0.16);
 
-  /* Single brand accent — EnrootOne Crimson */
-  --accent: #d52b32;
-  --accent-hover: #b92229;
+  /* Single brand accent — EnrootOne Crimson (text darkened slightly for WCAG AA 4.5:1 on tinted surfaces) */
+  --accent: #c42229;
+  --accent-hover: #a31b21;
   --accent-fill: #d52b32;
   --accent-fill-hover: #b92229;
   --accent-on-fill: #ffffff;
@@ -60,7 +62,7 @@
   --india-soft: #f3f3f1;
   --guide: #0f6237;
   --guide-soft: rgba(15, 98, 55, 0.09);
-  --urgent: #d52b32;
+  --urgent: #c42229;
   --urgent-soft: rgba(213, 43, 50, 0.09);
   --gold-soft: rgba(154, 103, 0, 0.10);
 
@@ -128,8 +130,8 @@ html[data-theme="dark"] {
   --muted: #a1a1aa;
   --subtle: #8b8b93;
 
-  --line: #2d2d32;
-  --line-strong: #404047;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.18);
 
   --accent: #ff575e;
   --accent-hover: #ff777d;

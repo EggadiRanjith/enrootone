@@ -81,7 +81,7 @@ export function renderFeedPageHtml({
   const topRows = filtered.slice(2, 4);
   const latestFeatured = filtered[4] || filtered[1] || null;
   const latestRows = filtered.slice(1).filter(a => a.id !== latestFeatured?.id);
-  const uniqueBeats = [...new Set(filtered.map(a => String(a.beat || '').trim()).filter(Boolean))].slice(0, 5);
+  const uniqueBeats = [...new Set(latestRows.map(a => String(a.beat || '').trim()).filter(Boolean))].slice(0, 5);
 
   let bodyHtml = '';
   if (!filtered.length) {
@@ -128,7 +128,11 @@ export function renderFeedPageHtml({
         <a class="hl-lead-card" href="${prefix}${resolveArticleRelPath(topLead)}" lang="${escapeHtml(topLead.lang || ed.lang)}">
           <div class="meta-row">${renderCardPrimaryPill(topLead)}${topLead.beat ? `<span class="meta-topic">${escapeHtml(topLead.beat)}</span>` : ''}</div>
           <h3>${escapeHtml(topLead.headline)}</h3>
-          <p class="hl-lead-meta">${escapeHtml(topLead.locationDisplay || '')} &middot; ${escapeHtml(formatReadableIstDate(topLead.publishedAt, topLead.lang))}</p>
+          ${(topLead.metaDescription || topLead.paragraphs?.[0]) ? `<p class="hl-lead-excerpt">${escapeHtml(topLead.metaDescription || topLead.paragraphs?.[0])}</p>` : ''}
+          <div class="hl-lead-foot">
+            <span class="hl-lead-meta">${escapeHtml(topLead.locationDisplay || '')} &middot; ${escapeHtml(formatReadableIstDate(topLead.publishedAt, topLead.lang))}</span>
+            <span class="hl-lead-cta">${escapeHtml(labels.readReport)} &rarr;</span>
+          </div>
         </a>
         <div class="wire-list is-single">
           ${topRows.map(r => renderWireRowHtml(r, prefix)).join('\n')}

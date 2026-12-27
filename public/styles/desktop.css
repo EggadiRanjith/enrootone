@@ -83,7 +83,7 @@
     font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; white-space: nowrap;
     border-bottom: 2px solid transparent; transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
   }
-  .nav-pill.is-te, [lang="te"] .nav-pill { font-family: var(--te-head); font-size: 13.5px; line-height: 1.15; padding-top: 2px; }
+  .nav-pill.is-te, [lang="te"] .nav-pill { font-family: var(--te-head); font-size: 13.5px; line-height: 1.35; padding-top: 1px; }
   .nav-pill:hover, .nav-pill.active { color: var(--ink); }
   .nav-pill.active { border-bottom-color: var(--accent); color: var(--accent); }
 
@@ -165,9 +165,9 @@
   .wire-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px; }
   .wire-list.is-single { grid-template-columns: minmax(0, 1fr); }
   .wire-row { padding: 10px 0; grid-template-columns: minmax(0, 1fr) 104px; gap: 12px; }
-  .wire-title { font-size: 14px; line-height: 1.26; margin-bottom: 3px; -webkit-line-clamp: 2; }
+  .wire-title { font-size: 14.5px; line-height: 1.3; margin-bottom: 3px; -webkit-line-clamp: 2; }
   .wire-thumb { width: 104px; height: 72px; }
-  .wire-meta { font-size: 10.5px; }
+  .wire-meta { font-size: 11px; }
   .wire-row:hover .wire-title, .news-card:hover .card-title, .rec-card:hover h3 { color: var(--accent); }
   .featured-wide-card {
     display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: center;
@@ -224,10 +224,10 @@
   .trust-single-col .policy-nav h3 { display: none; }
   .trust-single-col .policy-nav-link { width: auto; min-height: 34px; border: 1px solid var(--line); background: var(--paper); border-radius: var(--radius-xs); }
   .trust-single-col .policy-nav-link.active { background: var(--accent-soft); border-color: rgba(213, 43, 50, 0.25); color: var(--accent); }
-  .article-headline { font-size: clamp(1.55rem, 2.2vw, 1.95rem); margin: 2px 0 6px; }
-  .article-dek { font-size: 14px; line-height: 1.44; margin-bottom: 10px; }
+  .article-headline { font-size: clamp(1.6rem, 2.3vw, 2.05rem); margin: 2px 0 8px; }
+  .article-dek { font-size: 16.5px; line-height: 1.5; margin-bottom: 12px; }
   .byline-bar { padding: 8px 0; margin-bottom: 10px; }
-  .article-hero { margin: 0 0 12px; max-height: 340px; }
+  .article-hero { width: 100%; aspect-ratio: auto; height: 390px; margin: 0 0 12px; }
   .article-hero-caption { margin: -8px 0 12px; font-size: 10.5px; }
   .article-prose { font-size: 15px; line-height: 1.62; max-width: 72ch; }
   .article-prose h2 { margin: 16px 0 6px; font-size: 17px; }

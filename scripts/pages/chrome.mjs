@@ -55,7 +55,7 @@ export function renderHeaderHtml({ prefix = './', activeNav = 'home', edition = 
   return `<header class="site-header" data-prefix="${prefix}" data-feed-url="${escapeHtml(searchFeedUrl)}">
   <div class="container header-bar-inner">
     <a class="brand" href="${edition ? navEdBase : prefix}">
-      <span class="brand-mark"><img src="${prefix}assets/logo-avatar.png" alt="" width="36" height="36" decoding="async"></span>
+      <span class="brand-mark"><img src="${prefix}assets/logo-avatar.webp" alt="" width="36" height="36" decoding="async"></span>
       <span class="brand-name">Enroot<span class="brand-accent">One</span></span>
     </a>
     <nav class="nav-links" aria-label="Main Navigation">
@@ -130,7 +130,7 @@ export function renderFooterHtml({ prefix = './' }) {
     <div class="footer-top-layout">
       <div class="footer-brand-block">
         <a class="brand footer-brand" href="${prefix}">
-          <span class="brand-mark"><img src="${prefix}assets/logo-avatar.png" alt="" width="36" height="36" decoding="async"></span>
+          <span class="brand-mark"><img src="${prefix}assets/logo-avatar.webp" alt="" width="36" height="36" decoding="async"></span>
           <span class="brand-name">Enroot<span class="brand-accent">One</span></span>
         </a>
         <p class="footer-tagline">India, beyond the headlines.</p>

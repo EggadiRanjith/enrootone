@@ -3,7 +3,8 @@ import {
   estimateReadingMinutes,
   formatReadableIstDate,
   resolveArticleRelPath,
-  resolveWebAssetUrl
+  resolveWebAssetUrl,
+  buildResponsiveImageAttrs
 } from './utils.mjs';
 import { iconSvg, playIconSvg } from './icons.mjs';
 
@@ -77,9 +78,11 @@ export function renderThumbnailMarkup(article, eager = false, { prefix = './', h
   </div>`;
   const imgSrc = resolveWebAssetUrl(article.imageUrl, { prefix });
   if (imgSrc) {
+    const resp = buildResponsiveImageAttrs(imgSrc, { eager });
+    const extraAttrs = `${resp.srcset ? ` srcset="${escapeHtml(resp.srcset)}" sizes="${escapeHtml(resp.sizes)}"` : ''}${eager ? ' fetchpriority="high"' : ''}`;
     return `<div class="media-shimmer">
       ${fallbackHtml}
-      <img class="media-img" src="${escapeHtml(imgSrc)}" alt="${safeHeadline}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded');" onerror="this.style.display='none';">
+      <img class="media-img" src="${escapeHtml(resp.src)}"${extraAttrs} alt="${safeHeadline}" loading="${eager ? 'eager' : 'lazy'}" decoding="async" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded');" onerror="this.style.display='none';">
     </div>`;
   }
   return fallbackHtml;

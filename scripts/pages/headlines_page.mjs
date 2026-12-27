@@ -135,7 +135,7 @@ export function renderLatestWirePageHtml({
 
   const rowsHtml = articles.map(a => {
     const excerpt = a.metaDescription || a.paragraphs?.[0] || '';
-    return `<div data-wire-item="1" class="wire-row" style="grid-template-columns:minmax(0,1fr) 86px;">
+    return `<div data-wire-item="1" class="wire-row">
       <a href="${prefix}${resolveArticleRelPath(a)}" lang="${escapeHtml(a.lang || ed.lang)}" style="text-decoration:none;display:block;min-width:0;">
         <div class="meta-row">${renderCardPrimaryPill(a)}${a.beat ? `<span class="meta-topic">${escapeHtml(a.beat)}</span>` : ''}</div>
         <h2 class="wire-title">${escapeHtml(a.headline)}</h2>

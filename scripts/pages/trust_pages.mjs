@@ -44,7 +44,7 @@ function pageContent(pageKey, prefix) {
           <p style="margin:12px 0 0;font-size:10px;font-weight:700;letter-spacing:0.14em;color:var(--subtle);">ENROOTONE MEDIA</p>
         </div>
         <div style="border-radius:var(--radius-sm);min-height:172px;background:#ffffff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden;">
-          <img src="${prefix}assets/logo-full.png" alt="EnrootOne" style="width:100%;max-width:240px;height:auto;display:block;object-fit:contain;">
+          <img src="${prefix}assets/logo-full.webp" alt="EnrootOne" width="600" height="380" style="width:100%;max-width:240px;height:auto;display:block;object-fit:contain;">
         </div>
       </div>
       <p>An independent bilingual digital newsroom covering the developments, decisions and verified civic stories shaping India, Telangana and Andhra Pradesh.</p>

@@ -234,7 +234,11 @@ export async function buildPagesBundle({
   await fs.writeFile(path.join(targetDir, 'site.webmanifest'), JSON.stringify({
     name: 'EnrootOne Newsroom', short_name: 'EnrootOne', description: 'Verified Telugu & India bilingual digital newsroom.',
     start_url: resolveWebSiteBasePath(origin), scope: resolveWebSiteBasePath(origin),
-    display: 'standalone', background_color: '#ffffff', theme_color: '#d52b32'
+    display: 'standalone', background_color: '#ffffff', theme_color: '#d52b32',
+    icons: [
+      { src: `${resolveWebSiteBasePath(origin)}assets/icon-192.png`, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+      { src: `${resolveWebSiteBasePath(origin)}assets/icon-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+    ]
   }, null, 2) + '\n', 'utf8');
   await fs.writeFile(path.join(targetDir, 'sitemap.xml'), buildSitemapXml({ siteOrigin: origin, articles, extraPaths: categorySitemapPaths }), 'utf8');
   await fs.writeFile(path.join(targetDir, 'rss.xml'), buildRssXml({ siteOrigin: origin, articles }), 'utf8');

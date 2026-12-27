@@ -72,7 +72,7 @@
   .header-bar-inner > .brand { justify-self: start; }
   .header-bar-inner > .nav-links { justify-self: center; display: flex; }
   .header-bar-inner > .nav-primary-wrap { justify-self: end; }
-  .brand-mark { width: 30px; height: 30px; font-size: 13px; }
+  .brand-mark { width: 34px; height: 34px; }
   .brand-name { font-size: 17px; }
   .icon-btn, .theme-toggle { width: 34px; height: 34px; }
   .menu-toggle-btn, .nav-mobile-tabs, .quick-strip { display: none; }

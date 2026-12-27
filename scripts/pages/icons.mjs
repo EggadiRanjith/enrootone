@@ -41,3 +41,7 @@ export function iconSvg(name, size = 19, cls = '') {
   const body = PATHS[name] || '';
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${cls ? ` class="${cls}"` : ''}>${body}</svg>`;
 }
+
+export function playIconSvg(size = 24, cls = '') {
+  return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:block;flex-shrink:0;"${cls ? ` class="${cls}"` : ''}><polygon points="8.5 5 19 12 8.5 19 8.5 5"/></svg>`;
+}

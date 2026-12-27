@@ -150,7 +150,7 @@
 .reel-poster-beat { font-family: var(--display); font-size: 15px; font-weight: 700; letter-spacing: -0.02em; color: var(--cinema-ink); }
 .reel-poster-scrim { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.08) 55%, rgba(0, 0, 0, 0.25) 100%); pointer-events: none; }
 .reel-badge-top { position: absolute; top: 8px; left: 8px; padding: 3px 7px; border-radius: var(--radius-xs); background: var(--accent-fill); color: #fff; font-size: 9px; font-weight: 800; letter-spacing: 0.06em; }
-.reel-play-glyph { position: absolute; right: 8px; bottom: 8px; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; padding-left: 2px; background: rgba(255, 255, 255, 0.22); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.36); color: #fff; font-size: 11px; }
+.reel-play-glyph { position: absolute; right: 8px; bottom: 8px; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; padding: 0; background: rgba(255, 255, 255, 0.22); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.36); color: #fff; line-height: 0; }
 .reel-card-body { padding: 10px; display: flex; flex-direction: column; flex: 1; }
 .reel-card-title { margin: 0 0 6px; font-family: var(--display); font-size: 12.5px; font-weight: 600; line-height: 1.32; color: var(--cinema-ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .reel-card-meta { margin-top: auto; font-size: 10.5px; color: var(--cinema-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

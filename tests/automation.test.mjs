@@ -2755,8 +2755,9 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
     assert.equal(adsTxt.trim(), 'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0');
 
     assert.ok(teVidHtml.includes('NewsArticle') && teVidHtml.includes('FAQPage') && teVidHtml.includes('BreadcrumbList'));
-    assert.ok(teVidHtml.includes('id="video-loader"') && teVidHtml.includes('id="read-progress-fill"'), 'Video article must render player loader and read progress indicator');
-    assert.ok(teVidHtml.includes('youtube-nocookie.com/embed/dQw4w9WgXcQ'));
+    assert.ok(teVidHtml.includes('id="read-progress-fill"'), 'Video article must render read progress indicator');
+    assert.ok(teVidHtml.includes('https://www.youtube.com/shorts/dQw4w9WgXcQ'), 'Video article must redirect to YouTube Shorts');
+    assert.equal(teVidHtml.includes('youtube-nocookie.com/embed/'), false, 'Video article must not embed YouTube iframe');
     assert.ok(teVidHtml.includes('api.whatsapp.com/send'), 'Article page must render WhatsApp share button');
     assert.ok(teVidHtml.includes('ca-pub-1234567890123456'), 'Non-sensitive article must allow AdSense when configured');
 

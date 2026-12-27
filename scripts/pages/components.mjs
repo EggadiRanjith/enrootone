@@ -5,7 +5,7 @@ import {
   resolveArticleRelPath,
   resolveWebAssetUrl
 } from './utils.mjs';
-import { iconSvg } from './icons.mjs';
+import { iconSvg, playIconSvg } from './icons.mjs';
 
 export function resolveCoverTheme(article = {}) {
   const key = `${article.beat || ''} ${article.kicker || ''} ${article.category || ''}`.toLowerCase();
@@ -174,7 +174,7 @@ export function renderReelsCinemaBandHtml({
               : `<div class="card-thumb-fallback cover-art theme-${theme.cls}"><div class="cover-art-shape" aria-hidden="true"></div><div class="cover-art-watermark" aria-hidden="true">${iconSvg(theme.icon, 92)}</div><div class="cover-art-icon" aria-hidden="true">${iconSvg(theme.icon, 26)}</div><div class="cover-art-meta"><div class="fallback-title">${escapeHtml(item.beat || (isIndia ? 'India' : 'Telugu'))}</div></div></div>`}
             <div class="reel-poster-scrim" aria-hidden="true"></div>
             <span class="reel-badge-top">${modeLabel}</span>
-            <span class="reel-play-glyph" aria-hidden="true">&#9654;</span>
+            <span class="reel-play-glyph" aria-hidden="true">${playIconSvg(14)}</span>
           </div>
           <div class="reel-card-body">
             <h3 class="reel-card-title">${escapeHtml(item.headline)}</h3>

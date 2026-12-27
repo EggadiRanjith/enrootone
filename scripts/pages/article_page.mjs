@@ -9,7 +9,7 @@ import {
   resolveWebAssetUrl
 } from './utils.mjs';
 import { getEditionById } from './editions.mjs';
-import { iconSvg } from './icons.mjs';
+import { iconSvg, playIconSvg } from './icons.mjs';
 import { renderHtmlShell } from './chrome.mjs';
 import {
   renderAdSlotHtml,
@@ -66,22 +66,24 @@ export function renderArticlePageHtml({
     });
   }
 
+  const youtubeUrl = article.youtubeId
+    ? `https://www.youtube.com/shorts/${encodeURIComponent(article.youtubeId)}`
+    : '';
   const igEmbedUrl = !article.youtubeId ? extractInstagramReelEmbedUrl(article.instagramUrl) : '';
-  const reelButtonsHtml = article.mode === 'video' && !article.youtubeId && (article.instagramUrl || article.facebookUrl)
-    ? `<section class="reel-callout" aria-label="${escapeHtml(labels.watchReelLabel)}">
-        <div class="reel-callout-head"><span class="badge video">REEL</span><span>${escapeHtml(labels.watchReelLabel)}</span></div>
+  const reelButtonsHtml = (youtubeUrl || (article.mode === 'video' && (article.instagramUrl || article.facebookUrl)))
+    ? `<section class="reel-callout" aria-label="${escapeHtml(youtubeUrl ? labels.watchYt : labels.watchReelLabel)}">
+        <div class="reel-callout-head"><span class="badge video">${youtubeUrl ? 'SHORTS' : 'REEL'}</span><span>${escapeHtml(youtubeUrl ? labels.watchYt : labels.watchReelLabel)}</span></div>
         <div class="reel-callout-actions">
-          ${igEmbedUrl ? `<button type="button" class="reel-play-btn" id="play-ig-reel-btn" data-embed="${escapeHtml(igEmbedUrl)}" aria-expanded="false">&#9654; ${escapeHtml(labels.playClip)}</button>` : ''}
+          ${youtubeUrl ? `<a class="btn-sharp btn-sharp-primary" href="${escapeHtml(youtubeUrl)}" target="_blank" rel="noopener noreferrer">${playIconSvg(13)} ${escapeHtml(labels.watchYt)} &rarr;</a>` : ''}
+          ${!youtubeUrl && igEmbedUrl ? `<button type="button" class="reel-play-btn" id="play-ig-reel-btn" data-embed="${escapeHtml(igEmbedUrl)}" aria-expanded="false">${playIconSvg(13)} ${escapeHtml(labels.playClip)}</button>` : ''}
           ${article.instagramUrl ? `<a class="social-btn" href="${escapeHtml(article.instagramUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(labels.watchIg)} &rarr;</a>` : ''}
           ${article.facebookUrl ? `<a class="social-btn" href="${escapeHtml(article.facebookUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(labels.watchFb)} &rarr;</a>` : ''}
         </div>
-        ${igEmbedUrl ? '<div id="inline-reel-stage" class="reel-stage-wrap" hidden></div>' : ''}
+        ${!youtubeUrl && igEmbedUrl ? '<div id="inline-reel-stage" class="reel-stage-wrap" hidden></div>' : ''}
       </section>`
     : '';
 
-  const heroOrVideoHtml = article.youtubeId
-    ? `<div class="video-stage"><div id="video-loader" class="video-loader" role="status"><div class="spinner-ring" aria-hidden="true"></div><span id="video-loader-text">${escapeHtml(labels.loadingPlayer)}</span></div><iframe id="article-video-frame" src="https://www.youtube-nocookie.com/embed/${escapeHtml(article.youtubeId)}?rel=0" title="${escapeHtml(article.headline)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>`
-    : `${article.imageUrl ? `<figure class="article-hero">${renderThumbnailMarkup(article, true, { prefix })}</figure>${article.imageCredit ? `<div class="article-hero-caption"><span>${escapeHtml(article.imageCredit)}</span><span>EnrootOne</span></div>` : ''}` : ''}${reelButtonsHtml}`;
+  const heroOrVideoHtml = `${article.imageUrl ? `<figure class="article-hero">${renderThumbnailMarkup(article, true, { prefix })}</figure>${article.imageCredit ? `<div class="article-hero-caption"><span>${escapeHtml(article.imageCredit)}</span><span>EnrootOne</span></div>` : ''}` : ''}${reelButtonsHtml}`;
 
   const cleanHighlights = filterHighlightItems(article.highlights);
   const highlightsHtml = cleanHighlights.length
@@ -114,6 +116,7 @@ export function renderArticlePageHtml({
       ${article.sourceUrl
         ? `<a class="source-row" href="${escapeHtml(article.sourceUrl)}" target="_blank" rel="nofollow noopener noreferrer">${iconSvg('landmark', 19)}<div style="flex:1;min-width:0;"><strong>${escapeHtml(article.publisher || ed.deskName)}</strong><span>Primary source reference</span></div>${iconSvg('external', 15)}</a>`
         : `<div class="source-row">${iconSvg('fileText', 19)}<div style="flex:1;min-width:0;"><strong>${escapeHtml(article.publisher || ed.deskName)}</strong><span>Verified desk report</span></div></div>`}
+      ${youtubeUrl ? `<a class="source-row" href="${escapeHtml(youtubeUrl)}" target="_blank" rel="noopener noreferrer">${iconSvg('yt', 18)}<div style="flex:1;min-width:0;"><strong>YouTube Shorts</strong><span>Original video on EnrootOne</span></div>${iconSvg('external', 15)}</a>` : ''}
       ${article.instagramUrl ? `<a class="source-row" href="${escapeHtml(article.instagramUrl)}" target="_blank" rel="noopener">${iconSvg('ig', 18)}<div style="flex:1;min-width:0;"><strong>Instagram</strong><span>Original post on EnrootOne</span></div>${iconSvg('external', 15)}</a>` : ''}
       ${article.facebookUrl ? `<a class="source-row" href="${escapeHtml(article.facebookUrl)}" target="_blank" rel="noopener">${iconSvg('fb', 18)}<div style="flex:1;min-width:0;"><strong>Facebook</strong><span>Original post on EnrootOne</span></div>${iconSvg('external', 15)}</a>` : ''}
     </div>

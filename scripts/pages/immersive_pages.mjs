@@ -6,7 +6,7 @@ import {
   resolveWebAssetUrl
 } from './utils.mjs';
 import { getEditionById } from './editions.mjs';
-import { iconSvg } from './icons.mjs';
+import { iconSvg, playIconSvg } from './icons.mjs';
 import { renderHtmlShell } from './chrome.mjs';
 import {
   renderCardPrimaryPill,
@@ -107,49 +107,42 @@ export function renderReelsHubPageHtml({
 
   const videos = articles.filter(a => a.mode === 'video' || a.youtubeId);
 
-  const slidesHtml = videos.map(item => {
+  const slidesHtml = videos.map((item, idx) => {
     const href = `${prefix}${resolveArticleRelPath(item)}`;
-    const imgSrc = resolveWebAssetUrl(item.imageUrl, { prefix });
     const modeLabel = item.youtubeId ? 'SHORTS' : 'REEL';
     const summary = item.metaDescription || item.paragraphs?.[0] || '';
-    const ytEmbedUrl = item.youtubeId
-      ? `https://www.youtube-nocookie.com/embed/${escapeHtml(item.youtubeId)}?rel=0&playsinline=1&autoplay=1`
+    const youtubeUrl = item.youtubeId
+      ? `https://www.youtube.com/shorts/${encodeURIComponent(item.youtubeId)}`
       : '';
-    const externalUrl = item.instagramUrl || item.facebookUrl || '';
-
-    if (ytEmbedUrl) {
-      // Pure clean YouTube Shorts embed directly in the frame — zero extra Play button / Now Playing bar clutter!
-      return `<section class="reel-snap-slide" lang="${escapeHtml(item.lang || ed.lang)}">
-        <div class="reel-snap-frame">
-          <iframe class="reel-pure-iframe" src="https://www.youtube-nocookie.com/embed/${escapeHtml(item.youtubeId)}?rel=0&playsinline=1" title="${escapeHtml(item.headline)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
-        </div>
-      </section>`;
-    }
+    const externalUrl = youtubeUrl || item.instagramUrl || item.facebookUrl || '';
+    const playLabel = youtubeUrl ? 'Watch on YouTube Shorts' : 'Watch on Instagram Reels';
 
     return `<section class="reel-snap-slide" lang="${escapeHtml(item.lang || ed.lang)}">
       <div class="reel-snap-frame">
-        ${imgSrc
-          ? `<img class="media-img" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.headline)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded');" onerror="this.style.display='none';">`
-          : renderThumbnailMarkup(item, false, { prefix })}
-        ${externalUrl ? `<a class="reel-center-play" href="${escapeHtml(externalUrl)}" target="_blank" rel="noopener" aria-label="Watch on Instagram Reels">&#9654;</a>` : ''}
-        <div class="reel-snap-scrim">
+        <div class="reel-snap-media">
+          ${renderThumbnailMarkup(item, idx === 0, { prefix })}
+          ${externalUrl ? `<a class="reel-center-play" href="${escapeHtml(externalUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${playLabel}">${playIconSvg(26)}</a>` : ''}
+        </div>
+        <div class="reel-snap-tray">
           <div class="reel-snap-copy">
             <div class="meta-row" style="margin:0 0 6px;">
               <span class="badge video" style="background:var(--accent-fill);color:#fff;">${modeLabel}</span>
-              <span style="font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.85);">${escapeHtml(item.beat || ed.shortLabel)}</span>
+              <span style="font-size:10.5px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:rgba(255,255,255,0.78);">${escapeHtml(item.beat || ed.shortLabel)}</span>
             </div>
             <h2 class="reel-snap-title">${escapeHtml(item.headline)}</h2>
             ${summary ? `<p class="reel-snap-desc">${escapeHtml(summary)}</p>` : ''}
             <div class="reel-snap-ctas">
-              ${item.instagramUrl ? `<a class="btn-sharp btn-sharp-primary" style="min-height:36px;padding:0 14px;font-size:12px;" href="${escapeHtml(item.instagramUrl)}" target="_blank" rel="noopener">&#9654; Watch on Instagram</a>` : ''}
-              ${item.facebookUrl ? `<a class="btn-sharp" style="min-height:36px;padding:0 12px;font-size:12px;background:rgba(0,0,0,0.62);border-color:rgba(255,255,255,0.34);color:#fff;" href="${escapeHtml(item.facebookUrl)}" target="_blank" rel="noopener">Facebook</a>` : ''}
-              <a class="btn-sharp" style="min-height:36px;padding:0 12px;font-size:12px;background:rgba(0,0,0,0.62);border-color:rgba(255,255,255,0.34);color:#fff;" href="${href}">${escapeHtml(labels.readReport)}</a>
+              ${youtubeUrl ? `<a class="btn-sharp btn-sharp-primary" style="min-height:36px;padding:0 14px;font-size:12px;" href="${escapeHtml(youtubeUrl)}" target="_blank" rel="noopener noreferrer">${playIconSvg(12)} ${escapeHtml(labels.watchYt)}</a>` : ''}
+              ${!youtubeUrl && item.instagramUrl ? `<a class="btn-sharp btn-sharp-primary" style="min-height:36px;padding:0 14px;font-size:12px;" href="${escapeHtml(item.instagramUrl)}" target="_blank" rel="noopener noreferrer">${playIconSvg(12)} Watch on Instagram</a>` : ''}
+              ${youtubeUrl && item.instagramUrl ? `<a class="btn-sharp" style="min-height:36px;padding:0 12px;font-size:12px;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:#fff;" href="${escapeHtml(item.instagramUrl)}" target="_blank" rel="noopener noreferrer">Instagram</a>` : ''}
+              ${item.facebookUrl ? `<a class="btn-sharp" style="min-height:36px;padding:0 12px;font-size:12px;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:#fff;" href="${escapeHtml(item.facebookUrl)}" target="_blank" rel="noopener noreferrer">Facebook</a>` : ''}
+              <a class="btn-sharp" style="min-height:36px;padding:0 12px;font-size:12px;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:#fff;" href="${href}">${escapeHtml(labels.readReport)}</a>
             </div>
           </div>
           <div class="reel-snap-rail">
-            ${!item.isSensitive ? `<button type="button" class="reel-rail-btn" data-like-id="${escapeHtml(item.id)}" aria-label="Like">${iconSvg('heart', 20)}</button>` : ''}
-            <button type="button" class="reel-rail-btn" data-bookmark-id="${escapeHtml(item.id)}" data-bookmark-title="${escapeHtml(item.headline)}" data-bookmark-url="${href}" aria-label="Save">${iconSvg('bookmark', 20)}</button>
-            <a class="reel-rail-btn" href="${href}" aria-label="Read full report">${iconSvg('fileText', 20)}</a>
+            ${!item.isSensitive ? `<button type="button" class="reel-rail-btn" data-like-id="${escapeHtml(item.id)}" aria-label="Like">${iconSvg('heart', 19)}</button>` : ''}
+            <button type="button" class="reel-rail-btn" data-bookmark-id="${escapeHtml(item.id)}" data-bookmark-title="${escapeHtml(item.headline)}" data-bookmark-url="${href}" aria-label="Save">${iconSvg('bookmark', 19)}</button>
+            <a class="reel-rail-btn" href="${href}" aria-label="Read full report">${iconSvg('fileText', 19)}</a>
           </div>
         </div>
       </div>

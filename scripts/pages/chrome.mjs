@@ -55,7 +55,7 @@ export function renderHeaderHtml({ prefix = './', activeNav = 'home', edition = 
   return `<header class="site-header" data-prefix="${prefix}" data-feed-url="${escapeHtml(searchFeedUrl)}">
   <div class="container header-bar-inner">
     <a class="brand" href="${edition ? navEdBase : prefix}">
-      <span class="brand-mark">E</span>
+      <span class="brand-mark"><img src="${prefix}assets/logo-avatar.png" alt="" width="36" height="36" decoding="async"></span>
       <span class="brand-name">Enroot<span class="brand-accent">One</span></span>
     </a>
     <nav class="nav-links" aria-label="Main Navigation">
@@ -130,7 +130,7 @@ export function renderFooterHtml({ prefix = './' }) {
     <div class="footer-top-layout">
       <div class="footer-brand-block">
         <a class="brand footer-brand" href="${prefix}">
-          <span class="brand-mark">E</span>
+          <span class="brand-mark"><img src="${prefix}assets/logo-avatar.png" alt="" width="36" height="36" decoding="async"></span>
           <span class="brand-name">Enroot<span class="brand-accent">One</span></span>
         </a>
         <p class="footer-tagline">India, beyond the headlines.</p>
@@ -223,7 +223,8 @@ export function renderHtmlShell({
   <meta name="twitter:description" content="${escapeHtml(description)}">
   ${ogImage ? `<meta name="twitter:image" content="${escapeHtml(ogImage)}">` : ''}
   <script>(function(){try{var t=localStorage.getItem('enrootone-theme');if(!t&&window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)t='dark';if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#111111');}}catch(e){}})();</script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171717'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-size='19' font-weight='800' fill='%23d52b32'%3EE%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" sizes="32x32" href="${prefix}assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="${prefix}assets/icon-192.png">
   <link rel="manifest" href="${prefix}site.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="EnrootOne RSS" href="${prefix}rss.xml">
   <link rel="stylesheet" href="${prefix}styles/news.css?v=${escapeHtml(buildVersion)}">

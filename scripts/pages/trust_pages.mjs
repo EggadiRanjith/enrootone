@@ -43,14 +43,8 @@ function pageContent(pageKey, prefix) {
           <h1 style="margin:0;">India deserves more than headlines.</h1>
           <p style="margin:12px 0 0;font-size:10px;font-weight:700;letter-spacing:0.14em;color:var(--subtle);">ENROOTONE MEDIA</p>
         </div>
-        <div class="card-thumb-fallback cover-art theme-brand" style="border-radius:var(--radius-sm);min-height:172px;">
-          <div class="cover-art-shape" aria-hidden="true"></div>
-          <div class="cover-art-watermark" aria-hidden="true">${iconSvg('newspaper', 96)}</div>
-          <div class="cover-art-icon" aria-hidden="true">${iconSvg('newspaper', 24)}</div>
-          <div class="cover-art-meta">
-            <div class="fallback-title">Independent Newsroom</div>
-            <div class="fallback-foot">enrootone.podu.dev</div>
-          </div>
+        <div style="border-radius:var(--radius-sm);min-height:172px;background:#ffffff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:12px;overflow:hidden;">
+          <img src="${prefix}assets/logo-full.png" alt="EnrootOne" style="width:100%;max-width:240px;height:auto;display:block;object-fit:contain;">
         </div>
       </div>
       <p>An independent bilingual digital newsroom covering the developments, decisions and verified civic stories shaping India, Telangana and Andhra Pradesh.</p>

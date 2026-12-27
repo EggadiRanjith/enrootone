@@ -1,11 +1,6 @@
 {
   "lastSheetRow": 136,
   "seen": {
-    "s_7c98691f": 1798102033289,
-    "s_449c560e": 1798109218846,
-    "s_1abfe442": 1798109220471,
-    "s_c1234c8f": 1798109222552,
-    "s_cb31c35a": 1798116436670,
     "s_b749fd69": 1798123630148,
     "s_4d3434ac": 1798130838432,
     "s_a350789a": 1798131183187,
@@ -19,9 +14,48 @@
     "s_19e65459": 1798271225304,
     "s_cc48bab3": 1798292839750,
     "s_1b10b779": 1798336033369,
-    "s_265bd137": 1798357616802
+    "s_265bd137": 1798357616802,
+    "s_5e95da59": 1798379214001
   },
   "published": [
+    {
+      "id": "s_5e95da59",
+      "channelId": "india",
+      "regionHint": "andhra-pradesh",
+      "geo": "Amaravati, Andhra Pradesh",
+      "beat": "Tech & Space",
+      "audience": "Students & Job Seekers",
+      "title": "Skyroot Starts ₹400 Cr Tirupati Rocket Campus to Build 40 Vikram Launches a Year",
+      "link": "https://geospatial.economictimes.indiatimes.com/news/space-earth-observation/skyroot-begins-work-on-400-crore-rocket-campus-in-tirupati/137058533",
+      "presetId": "post-001",
+      "category": "SPOTLIGHT",
+      "kicker": "SPOTLIGHT",
+      "sheetLocation": "Amaravati",
+      "viralityAngle": "LOCAL_PRIDE",
+      "priority": "2-HIGH",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": "",
+      "mode": "carousel",
+      "slides": 3,
+      "durationSeconds": null,
+      "hookTrimSec": 0,
+      "headlineLength": 80,
+      "istHour": 19,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "gemini_editorial",
+      "mediaCredit": "Illustrative Visual: EnrootOne Desk",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1zdxNvNaxd1q_YNJeqdyskGdsC8nKQGom (1200x900)"
+      ],
+      "facebookId": "1298533613339134_122145048957455582",
+      "instagramId": "18480210040188316",
+      "instagramPermalink": "https://www.instagram.com/p/DhdEWNUnBUQ/",
+      "instagramCommentId": "17977158023964273",
+      "facebookCommentId": "122145048957455582_1942596900512980",
+      "instagramStoryId": "18053041754829467",
+      "at": 1798379214001
+    },
     {
       "id": "s_265bd137",
       "channelId": "india",
@@ -480,56 +514,6 @@
       "instagramCommentId": "18442014895151212",
       "facebookCommentId": "122144421699455582_3723265344488856",
       "at": 1798123630148
-    },
-    {
-      "id": "s_cb31c35a",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "geo": "New Delhi, Delhi",
-      "beat": "Finance, Tax & Economy",
-      "audience": "Investors, Taxpayers & Savers",
-      "title": "UPI MDR Charges Above ₹2,000 Stay on Hold: What Consumers & Merchants Should Know",
-      "link": "https://www.livemint.com/money/relief-for-merchants-upi-mdr-rollout-for-transactions-above-rs-2-000-put-on-hold-no-fresh-date-announced-yet-11798046480519.html",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Livemint",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/110wVmEoMOH6ajPWqfgEKb2iePSFu20Dk (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122144348427455582",
-      "instagramId": "18139807861677403",
-      "instagramCommentId": "18206873329385577",
-      "facebookCommentId": "122144348427455582_1169814229089975",
-      "at": 1798116436670
-    },
-    {
-      "id": "s_7c98691f",
-      "channelId": "india",
-      "regionHint": "telangana",
-      "geo": "Hyderabad, Telangana",
-      "beat": "Public Policy & Current Affairs",
-      "audience": "General News Audience",
-      "title": "Christmas Eve Supermoon 2026 Tonight: Biggest Full Moon Since 2018 — IST Times",
-      "link": "https://timesofindia.indiatimes.com/etimes/trending/bigger-brighter-closer-christmas-eves-cold-moon-will-be-the-biggest-and-brightest-supermoon-since-2018/articleshow/136909395.cms",
-      "presetId": "post-001",
-      "mode": "carousel",
-      "slides": 3,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: The Times of India",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1VhRXv9ZOoagxGR6mDksdBkw04eKKBJJh (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122144295483455582",
-      "instagramId": "18145130110533833",
-      "instagramCommentId": "17913498255329486",
-      "facebookCommentId": "122144295483455582_1195527730106124",
-      "at": 1798102033289
     }
   ],
   "failed": [],

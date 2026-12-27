@@ -4,6 +4,75 @@
   "channelId": "india",
   "articles": [
     {
+      "id": "s_5e95da59",
+      "slug": "skyroot-400-crore-tirupati-rocket-campus-xpanse-2026",
+      "channelId": "india",
+      "lang": "en",
+      "mode": "carousel",
+      "istDate": "2026-12-27",
+      "publishedAt": "2026-12-27T13:32:00.000Z",
+      "updatedAt": "2026-12-27T13:46:56.942Z",
+      "headline": "Skyroot Starts ₹400 Cr Tirupati Rocket Campus to Build 40 Vikram Launches a Year",
+      "seoTitle": "Skyroot ₹400 Cr Tirupati Rocket Campus: 40 Launches a Year",
+      "metaDescription": "Skyroot begins its ₹400-crore, 294.67-acre Xpanse rocket campus in Tirupati near Sriharikota to build 40 Vikram rockets a year and reusable launchers.",
+      "kicker": "SPOTLIGHT",
+      "beat": "Tech & Space",
+      "locationDisplay": "Amaravati, Andhra Pradesh",
+      "city": "Amaravati",
+      "state": "Andhra Pradesh",
+      "paragraphs": [
+        "Skyroot Aerospace has begun building its ₹400-crore Xpanse rocket campus across 294.67 acres in Tirupati, aiming to scale Vikram launch output to 40 rockets yearly.",
+        "Andhra Pradesh Chief Minister N Chandrababu Naidu laid the foundation stone for the integrated manufacturing, assembly, and testing facility at the proposed Space City, about 60 km from India's main spaceport at Sriharikota. Spanning over 2 million sq ft of built-up area, Xpanse will house rocket-stage fabrication, liquid and cryogenic engine test beds, propellant storage, and next-generation reusable launch vehicle development, while generating around 300 direct jobs.",
+        "Co-founder and CEO Pawan Kumar Chandana said combining manufacturing and testing on one campus will shorten transport times to the Satish Dhawan Space Centre and speed up turnaround for commercial small-satellite missions. Alongside IISER Tirupati, local institutions plan to introduce a BTech course in space engineering from the next academic year to strengthen the regional aerospace ecosystem."
+      ],
+      "highlights": [
+        "Key Takeaways:",
+        "Skyroot Aerospace launched its ₹400-crore Xpanse campus across 294.67 acres (2M+ sq ft) in Tirupati's proposed Space City, ~60 km from Sriharikota.",
+        "Integrated facility combines stage manufacturing, liquid and cryogenic engine testing, and reusable rocket development to reach 40 Vikram rockets a year.",
+        "Expected to create around 300 direct jobs alongside plans for a BTech course in space engineering in Tirupati next academic year."
+      ],
+      "faqs": [
+        {
+          "q": "Where is Skyroot's new Xpanse rocket campus located?",
+          "a": "It is coming up at Space City in Tirupati district, Andhra Pradesh, roughly 60 km from ISRO's Satish Dhawan Space Centre at Sriharikota."
+        },
+        {
+          "q": "How many rockets will Skyroot be able to produce with Xpanse?",
+          "a": "Across its campuses including Xpanse, Skyroot targets a combined production capacity of 40 Vikram series rockets per year plus reusable launch vehicles."
+        }
+      ],
+      "imageUrl": "https://lh3.googleusercontent.com/d/1zdxNvNaxd1q_YNJeqdyskGdsC8nKQGom=w1200",
+      "isDriveHosted": true,
+      "imageCredit": "Illustrative Visual: EnrootOne Desk",
+      "youtubeId": "",
+      "instagramUrl": "https://www.instagram.com/p/DhdEWNUnBUQ/",
+      "facebookUrl": "https://www.facebook.com/1298533613339134_122145048957455582",
+      "publisher": "ETGeoSpatial",
+      "sourceUrl": "https://geospatial.economictimes.indiatimes.com/news/space-earth-observation/skyroot-begins-work-on-400-crore-rocket-campus-in-tirupati/137058533",
+      "viralityAngle": "LOCAL_PRIDE",
+      "isSensitive": false,
+      "adSenseAllowed": true,
+      "keepForever": false,
+      "keywords": [
+        "Skyroot Aerospace Tirupati",
+        "Xpanse rocket campus",
+        "400 crore space city Andhra",
+        "Vikram rocket production",
+        "reusable rockets India",
+        "Sriharikota private space",
+        "Indian space startup"
+      ],
+      "tags": [
+        "#SkyrootAerospace",
+        "#IndianSpaceTech",
+        "#Tirupati",
+        "#Sriharikota",
+        "#VikramRocket",
+        "#SpaceCity",
+        "#EnrootIndia"
+      ]
+    },
+    {
       "id": "s_265bd137",
       "slug": "upi-sms-alert-rule-jan-1-2027-500-limit-bank-dates",
       "channelId": "india",

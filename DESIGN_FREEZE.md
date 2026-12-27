@@ -1,10 +1,11 @@
-# EnrootOne — Design Freeze Specification
+# EnrootOne — Design & Implementation Specification
 
-**Status:** Frozen (`2026-12-27`, branch `main` base `789b703`)
+**Status:** Synchronised Working Specification (`2026-12-28`, base `main` `1f32fa0` + Phases 4 Batch 1, Batch 2 & Batch 3 P2 — *not a final product certification*)
 **Live Domain:** `https://enrootone.podu.dev/`
-**Build Command:** `npm run build:pages` → static output in `_site/` (2 editions, 40 articles, 24 scoped categories, 90 HTML files at freeze snapshot)
+**Build Command:** `npm run build:pages` → static output in `_site/` (2 editions, 40 articles, 24 scoped categories, 90 HTML files at current snapshot)
+**Direction:** Modern Editorial Precision (`[D01]`) — conservative hardening + disciplined visual consistency, preserving EnrootOne's existing editorial architecture and brand identity.
 
-> Future visual changes require a reproducible defect, evidence, impact assessment, and explicit approval. Security fixes, accessibility defects, and genuine bugs may still be fixed without altering this approved design.
+> Approved design principles (`D01–D14`) are distinct from implemented CSS details below. Future visual changes require reproducible evidence, impact review, and explicit approval. Deferred P3 items and separate editorial data-pipeline issues remain explicitly tracked in Section 8.
 
 ---
 
@@ -44,7 +45,8 @@ Defined in `public/styles/tokens.css`.
 | `--accent` / `--accent-hover` | `#c42229` / `#a31b21` | `#ff575e` / `#ff777d` | Text links, eyebrows, active tabs (`≥ 5.16:1` on light tints) |
 | `--accent-fill` / `--accent-fill-hover` | `#d52b32` / `#b92229` | `#d52b32` / `#b92229` | Primary CTA buttons & badges (white ink `4.98:1`) |
 | `--guide` | `#0f6237` | `#4ade80` | Guide badges |
-| `--line` / `--line-strong` | `#e5e5e5` / `#cfcfcf` | `#2d2d32` / `#404047` | Hairline dividers & borders |
+| `--line` / `--line-strong` | `rgba(0, 0, 0, 0.08)` / `rgba(0, 0, 0, 0.16)` | `rgba(255, 255, 255, 0.09)` / `rgba(255, 255, 255, 0.18)` | Crisp translucent hairline dividers & borders |
+| `--shadow-card` | `0 1px 2px rgba(0, 0, 0, 0.04)` | `0 1px 0 rgba(255, 255, 255, 0.04) inset` | Subtle surface separation (no decorative glow/neon) |
 | `--footer-bg` / `--footer-muted` | `#111111` / `#a8a8a8` | `#09090a` / `#9a9aa2` | Publication footer |
 
 ---
@@ -54,12 +56,14 @@ Defined in `public/styles/tokens.css`.
 |---|---|---|---|---|---|
 | English Display / Headlines | `Plus Jakarta Sans` | `public/fonts/english/plus-jakarta-sans.woff2` | `400 800` | `1.14–1.28` | `-0.015em` to `-0.028em` |
 | English Body / UI | `Inter` | `public/fonts/english/inter.woff2` | `400 800` | `1.48–1.6` | normal |
-| Telugu Headlines | `Noto Sans Telugu` | `public/fonts/NotoSansTelugu-Web.ttf` (`303 KB` instanced `wdth=100` `wght=400–800` Telugu subset, `unicode-range: U+0C00-0C7F, U+200C-200D, U+25CC`) | `700` | `1.44` | **`0` (mandatory)** |
-| Telugu Body / Nav | `Noto Sans Telugu` | Same bundled variable font | `400–600` | `1.2` nav / `1.5+` body | **`0`** |
+| Telugu Headlines | `Noto Sans Telugu` | `public/fonts/NotoSansTelugu-Web.ttf` (`309,924 B` instanced `wdth=100` `wght=400–800` Telugu subset, `unicode-range: U+0C00-0C7F, U+200C-200D, U+25CC`) — loaded on `/`, `/404.html`, `/about.html`, and all `/te/*` | `700` | `1.44` | **`0` (mandatory)** |
+| Telugu Body / Nav | `Noto Sans Telugu` | Same bundled variable font on dynamic/Telugu routes | `400–600` | `1.2` nav / `1.5+` body | **`0`** |
+| Telugu Fixed Chrome (EN routes) | `Noto Sans Telugu Chrome` | `public/fonts/NotoSansTelugu-Chrome.ttf` (`75,488 B`, `--layout-features=*`, exact 8 fixed chrome words on `/in/*`, `/jobs/`, and trust pages excluding `/about.html`) | `400–800` | Same optical metrics | **`0`** |
 
-- **Spacing Scale:** `--space-1: 4px`, `--space-2: 8px`, `--space-3: 12px`, `--space-4: 16px`, `--space-5: 20px`, `--space-6: 24px`, `--space-8: 32px`, `--space-12: 48px`, `--space-16: 64px`
-- **Radii:** `--radius-xs: 4px`, `--radius-sm: 6px`, `--radius-md: 10px`, `--radius-lg: 14px`, `--radius-pill: 9999px`
-- **Motion:** `--ease-out: cubic-bezier(0.22, 1, 0.36, 1)`, durations `140ms / 220ms / 360ms`; native scrolling only; `prefers-reduced-motion: reduce` collapses transitions to `0.01ms`.
+- **Spacing Scale:** Foundational `4px` base (`--space-1: 4px` to `--space-16: 64px`); `14px` mobile gutter retained intentionally (`D04`).
+- **Radii:** Approved semantic preference (`D05`): `0px` / `4px` / `8px` / `9999px` (implemented CSS currently retains `--radius-xs: 4px`, `--radius-sm: 6px`, `--radius-md: 10px`, `--radius-lg: 14px`, `--radius-pill: 9999px`; global radius consolidation remains deferred/unimplemented).
+- **Motion:** `--ease-out: cubic-bezier(0.22, 1, 0.36, 1)`, durations `140ms / 220ms / 360ms`; tactile `:active` press feedback on cards/tabs/rows; native scrolling only; `prefers-reduced-motion: reduce` collapses transitions to `0.01ms` (`D11`).
+- **Bottom Navigation Active State:** Tinted `--accent-soft` pill behind active SVG icon (`stroke-width: 2.25`, constant geometry to prevent shift).
 
 ---
 
@@ -90,4 +94,32 @@ Defined in `public/styles/tokens.css`.
   - Telugu Article: `2,785 KB → 590 KB` (`-79%`), LCP **`14.39s → 2.08s` (6.9× faster)**, CLS `0.0297`
   - *(Note: Lab numbers are single-run emulated measurements, not real-user CrUX field data. Further TTF→WOFF2 compression is optional post-freeze.)*
 - **Unverified Environments (`NOT TESTED`):** Firefox desktop, macOS Safari / iOS WebKit, real Android/iOS physical devices, screen readers (NVDA / VoiceOver / TalkBack), live HTTP response security headers (CSP/HSTS), and real-user CrUX field data.
-- **Local Verification Results at Freeze:** `npm run build:pages` PASS · `npm test` PASS · `npm run health` PASS · `28×12` Chrome matrix PASS (`0` overflows) · `6/6` Edge routes PASS · `9/9` E2E user journeys PASS · `9/9` isolated content-fixture checks PASS · Telugu conjunct proof PASS (`ov320 = 0`, `ov360 = 0`).
+- **Local Verification Results (Batch 3 snapshot):** `npm run build:pages` PASS · `npm test` PASS · `npm run health` PASS · `audit_seo_hygiene.mjs` PASS (`0` issues) · `qa_content_fixtures.mjs` PASS (`9/9`) · `qa_edge_and_journeys.mjs` PASS (`9/9` Chrome journeys, `6/6` Edge routes) · `git diff --check` PASS.
+
+---
+
+## 8. Completed Batches, Deferred P3 & Separate Data Track
+- **Batch 1 (P0 — Closed):**
+  - `F01`: Localized Telugu Load More label via `data-more-label` + `<span class="load-more-text">` child (preserves button children/icons).
+  - `F02`: Mobile Swiper top-aligned (`+85px` IN / `+74px` TE clearance at `390×844`; reachable with `121px`/`157px` scroll and `+22px` clearance at `320×640`), single-line read-time (`nowrap-meta`).
+  - `F03`: Accurate footer social icons (`fb` for verified FB URLs, internal `reels` icon & EnrootOne wording for `/te/reels/`, no YouTube icon/label for internal links).
+  - `F11`: Centralized Telugu UI & 19-key runtime dictionary in `scripts/pages/editions.mjs` passed via escaped `<body data-i18n="...">` with zero `innerHTML` dictionary injection.
+- **Batch 2 (P1 — Closed):**
+  - `F04`: `textarea, select` inherit UI font; invalid `<select>` renders error border.
+  - `F05`/`F06`: Compact non-truncating `.wire-meta` (controlled wrap, `<time datetime aria-label title>` intact) and compact `1 min` hero read-time at `≤360px`.
+  - `F07`: `/jobs/` header wrap + right-edge fade mask on informational `<span role="listitem">` exam-chip strip (no unnecessary `tabindex`).
+  - `F08`: Distinct Search `Clear` (`క్లియర్`) & `Close` (`మూసివేయి`) actions with native clear hidden and `Escape`/focus restoration preserved.
+  - `F09`/`F10`: Reused `playIconSvg(13)` on IG toggle close (`0` Unicode `&#9654;` in `_site/`); `/terms.html` accurately states links to external YouTube Shorts and embedded Instagram Reels (16 on-demand IG iframe buttons, 0 YT iframes).
+  - `F16`/`F19`: Desktop Swiper tightened (`Previous`/`Next` / `మునుపటి`/`తదుపరి`, centered `12px` gap); balanced Drawer Editions (`1+2`), `/jobs/` (`3-in-1`), and `/404.html` (`2×2`) button layouts.
+  - `F11` follow-ups: Localized Telugu month names in `formatIstDayParts()` (`27 డిసెం 2026`) and `'తెలుగు విభాగం'` category eyebrow.
+- **Batch 3 (P2 — Implemented, pending final review):**
+  - `F13`: Scoped `NotoSansTelugu-Chrome.ttf` (`75,488 B` vs `309,924 B`, **`-234.4 KB` / `-76%`** on `/in/*`, `/jobs/`, trust pages; `/in/swiper/` saves **`309.9 KB`** until drawer opens). Full font retained on `/`, `/404.html`, `/about.html`, and all `/te/*`.
+  - `F14a`: Removed 36 verified superseded legacy CSS classes (`_site/styles/news.css`: **`93,888 B → 86,414 B` raw**, **`17,519 B → 16,306 B` gzip**, `!important` `9 → 6`). `skeleton-*` preserved. No minification performed.
+  - `F24`: This document synchronized with actual approved/implemented state.
+- **Deferred / Closed P3 Decisions:**
+  - `F15` (Reels background): **Closed** — keep solid `#09090b`, no blur.
+  - `F17` (Dark-mode `/about.html` logo framing): **Deferred** — white artwork retained; no `filter: invert()` or `mix-blend-mode: multiply`.
+  - `F23` (`admin.html`/`preview.html` legacy `E` mark): **Deferred** (private utility pages).
+- **Separate Upstream Data-Pipeline Track (Outside UI Scope):**
+  - `F12`: Telugu article data shards (`data/web/*.telugu.json`) contain English `metaDescription`, `highlights`, `faqs`, and raw `beat` labels (`headline` & `body` are 100% Telugu). `.bigger-picture-box` remains gated on `ed.lang === 'en'`.
+  - `F22`: Historical India shard (`2026-12-25.india.json`) has missing `imageUrl` (`8/23`), missing `sourceUrl` (`16/23`), and `0/16` videos with `youtubeId`.

@@ -118,11 +118,11 @@ export function renderArticlePageHtml({
     <p style="margin:0 0 10px;font-size:12.5px;color:var(--muted);">${escapeHtml(labels.sourcesSub)}</p>
     <div class="sources-list">
       ${safeSourceUrl
-        ? `<a class="source-row" href="${escapeHtml(safeSourceUrl)}" target="_blank" rel="nofollow noopener noreferrer">${iconSvg('landmark', 19)}<div style="flex:1;min-width:0;"><strong>${escapeHtml(article.publisher || ed.deskName)}</strong><span>Primary source reference</span></div>${iconSvg('external', 15)}</a>`
-        : `<div class="source-row">${iconSvg('fileText', 19)}<div style="flex:1;min-width:0;"><strong>${escapeHtml(article.publisher || ed.deskName)}</strong><span>Verified desk report</span></div></div>`}
-      ${youtubeUrl ? `<a class="source-row" href="${escapeHtml(youtubeUrl)}" target="_blank" rel="noopener noreferrer">${iconSvg('yt', 18)}<div style="flex:1;min-width:0;"><strong>YouTube Shorts</strong><span>Original video on EnrootOne</span></div>${iconSvg('external', 15)}</a>` : ''}
-      ${safeIgUrl ? `<a class="source-row" href="${escapeHtml(safeIgUrl)}" target="_blank" rel="noopener">${iconSvg('ig', 18)}<div style="flex:1;min-width:0;"><strong>Instagram</strong><span>Original post on EnrootOne</span></div>${iconSvg('external', 15)}</a>` : ''}
-      ${safeFbUrl ? `<a class="source-row" href="${escapeHtml(safeFbUrl)}" target="_blank" rel="noopener">${iconSvg('fb', 18)}<div style="flex:1;min-width:0;"><strong>Facebook</strong><span>Original post on EnrootOne</span></div>${iconSvg('external', 15)}</a>` : ''}
+        ? `<a class="source-row" href="${escapeHtml(safeSourceUrl)}" target="_blank" rel="nofollow noopener noreferrer">${iconSvg('landmark', 19)}<div style="flex:1;min-width:0;"><strong>${escapeHtml(article.publisher || ed.deskName)}</strong><span>${escapeHtml(labels.primarySourceRef)}</span></div>${iconSvg('external', 15)}</a>`
+        : `<div class="source-row">${iconSvg('fileText', 19)}<div style="flex:1;min-width:0;"><strong>${escapeHtml(article.publisher || ed.deskName)}</strong><span>${escapeHtml(labels.verifiedDeskReport)}</span></div></div>`}
+      ${youtubeUrl ? `<a class="source-row" href="${escapeHtml(youtubeUrl)}" target="_blank" rel="noopener noreferrer">${iconSvg('yt', 18)}<div style="flex:1;min-width:0;"><strong>YouTube Shorts</strong><span>${escapeHtml(labels.origVideoOn)}</span></div>${iconSvg('external', 15)}</a>` : ''}
+      ${safeIgUrl ? `<a class="source-row" href="${escapeHtml(safeIgUrl)}" target="_blank" rel="noopener">${iconSvg('ig', 18)}<div style="flex:1;min-width:0;"><strong>Instagram</strong><span>${escapeHtml(labels.origPostOn)}</span></div>${iconSvg('external', 15)}</a>` : ''}
+      ${safeFbUrl ? `<a class="source-row" href="${escapeHtml(safeFbUrl)}" target="_blank" rel="noopener">${iconSvg('fb', 18)}<div style="flex:1;min-width:0;"><strong>Facebook</strong><span>${escapeHtml(labels.origPostOn)}</span></div>${iconSvg('external', 15)}</a>` : ''}
     </div>
   </section>`;
 
@@ -146,7 +146,7 @@ export function renderArticlePageHtml({
   const mainHtml = `<div class="article-single-col">
     <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${prefix}">EnrootOne</a><span aria-hidden="true">&rsaquo;</span><a href="${edBase}">${escapeHtml(ed.shortLabel)}</a>${article.beat ? `<span aria-hidden="true">&rsaquo;</span><span>${escapeHtml(article.beat)}</span>` : ''}</nav>
     <article class="article-main" data-sensitive="${article.isSensitive ? 'true' : 'false'}">
-      <div class="meta-row">${renderCardPrimaryPill(article)}${article.beat ? `<span class="meta-topic">${escapeHtml(article.beat)}</span>` : ''}<span class="meta-sep">&middot;</span><span>${readMins} min read</span></div>
+      <div class="meta-row">${renderCardPrimaryPill(article)}${article.beat ? `<span class="meta-topic">${escapeHtml(article.beat)}</span>` : ''}<span class="meta-sep">&middot;</span><span>${escapeHtml(labels.readTimeFmt.replace('{n}', String(readMins)))}</span></div>
       <h1 class="article-headline">${escapeHtml(article.headline)}</h1>
       ${article.metaDescription ? `<p class="article-dek">${escapeHtml(article.metaDescription)}</p>` : ''}
       <div class="byline-bar">
@@ -165,15 +165,16 @@ export function renderArticlePageHtml({
       ${renderAdSlotHtml(adsenseClient, allowAds, 'bottom-article')}
       ${sourcesHtml}
       ${endBlockHtml}
-      ${renderRecommendationsHtml({ items: relatedArticles.slice(0, 4), prefix, heading: labels.relatedStories, sublabel: labels.keepReading })}
+      ${renderRecommendationsHtml({ items: relatedArticles.slice(0, 4), prefix, heading: labels.relatedStories, sublabel: labels.keepReading, readTimeFmt: labels.readTimeFmt })}
     </article>
   </div>
   <script>(function(){
+    var tr=window.enrootTr||function(_,fb){return fb;};
     var btns=document.querySelectorAll('#copy-story-link,[data-copy-trigger]');
-    function done(b,o){if(!b.classList.contains('byline-icon-btn'))b.textContent='Copied!';if(window.showEnrootToast)window.showEnrootToast('Story link copied','success');if(!b.classList.contains('byline-icon-btn'))setTimeout(function(){b.textContent=o;},1800);}
+    function done(b,o){if(!b.classList.contains('byline-icon-btn'))b.textContent=tr('copiedBtn','Copied!');if(window.showEnrootToast)window.showEnrootToast(tr('linkCopied','Story link copied'),'success');if(!b.classList.contains('byline-icon-btn'))setTimeout(function(){b.textContent=o;},1800);}
     for(var i=0;i<btns.length;i++){(function(b){var o=b.textContent;b.addEventListener('click',function(){var u=window.location.href;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){done(b,o);});}});})(btns[i]);}
     var pb=document.getElementById('play-ig-reel-btn'),st=document.getElementById('inline-reel-stage');
-    if(pb&&st){pb.addEventListener('click',function(){var src=pb.getAttribute('data-embed');if(!src)return;var open=!st.hasAttribute('hidden');if(open){st.setAttribute('hidden','');pb.setAttribute('aria-expanded','false');pb.innerHTML='&#9654; ${escapeHtml(labels.playClip)}';return;}st.removeAttribute('hidden');pb.setAttribute('aria-expanded','true');pb.textContent='${escapeHtml(labels.hideClip)}';if(!st.querySelector('iframe')){st.innerHTML='<div class="video-stage"><div class="video-loader" role="status"><div class="spinner-ring" aria-hidden="true"></div><span>Loading Reel player…</span></div><iframe src="'+src.replace(/"/g,'&quot;')+'" title="${escapeHtml(String(article.headline || '').replace(/[\r\n]+/g, ' ').replace(/\\/g, ' ')).replace(/'/g, '')}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>';var fr=st.querySelector('iframe'),ld=st.querySelector('.video-loader');if(fr){fr.addEventListener('load',function(){if(typeof navigator!=='undefined'&&navigator.onLine===false)return;fr.classList.add('is-loaded');if(ld)ld.setAttribute('hidden','');});}}});}
+    if(pb&&st){pb.addEventListener('click',function(){var src=pb.getAttribute('data-embed');if(!src)return;var open=!st.hasAttribute('hidden');if(open){st.setAttribute('hidden','');pb.setAttribute('aria-expanded','false');pb.innerHTML='${playIconSvg(13).replace(/'/g, "\\'")} ${escapeHtml(labels.playClip)}';return;}st.removeAttribute('hidden');pb.setAttribute('aria-expanded','true');pb.textContent='${escapeHtml(labels.hideClip)}';if(!st.querySelector('iframe')){st.innerHTML='<div class="video-stage"><div class="video-loader" role="status"><div class="spinner-ring" aria-hidden="true"></div><span>Loading Reel player…</span></div><iframe src="'+src.replace(/"/g,'&quot;')+'" title="${escapeHtml(String(article.headline || '').replace(/[\r\n]+/g, ' ').replace(/\\/g, ' ')).replace(/'/g, '')}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>';var fr=st.querySelector('iframe'),ld=st.querySelector('.video-loader');if(fr){fr.addEventListener('load',function(){if(typeof navigator!=='undefined'&&navigator.onLine===false)return;fr.classList.add('is-loaded');if(ld)ld.setAttribute('hidden','');});}}});}
   })();</script>`;
 
   return renderHtmlShell({
@@ -193,6 +194,7 @@ export function renderArticlePageHtml({
     gscToken,
     includeReadProgress: true,
     headerProps: { activeNav: ed.id, edition: ed, editionPrefix: edBase },
-    mainHtml
+    mainHtml,
+    teChromeOnly: ed.lang === 'en' && !/[\u0C00-\u0C7F]/.test(mainHtml)
   });
 }

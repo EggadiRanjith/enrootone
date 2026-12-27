@@ -6,9 +6,6 @@
 .breadcrumbs a { text-decoration: none; transition: color var(--dur-fast) var(--ease-out); }
 .breadcrumbs a:hover { color: var(--accent); }
 
-.article-grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
-.article-share-rail { display: none; }
-
 .article-main {
   min-width: 0; background: var(--paper); border: 0;
   border-radius: 0; padding: 4px 0 20px; box-shadow: none;
@@ -32,10 +29,6 @@
   background: var(--paper); color: var(--ink); display: grid; place-items: center; cursor: pointer;
 }
 .byline-icon-btn:hover, .byline-icon-btn.is-active { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
-
-/* Side-by-side 2-button mobile share strip */
-.mobile-only-share { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
-.mobile-only-share .share-btn { width: 100%; min-height: 42px; padding: 0 10px; font-size: 12.5px; }
 
 .article-hero { width: 100%; margin: 0 0 18px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid var(--line); aspect-ratio: 16 / 9; background: var(--surface); }
 .article-hero .media-shimmer { width: 100%; height: 100%; }
@@ -114,16 +107,6 @@
 .faq-answer { padding: 0 14px 12px; font-size: 13.5px; line-height: 1.56; color: var(--muted); }
 .faq-answer p { margin: 0; }
 
-.article-attribution { margin-top: 22px; padding: 14px; border-radius: var(--radius-sm); background: var(--surface); display: flex; flex-direction: column; gap: 10px; font-size: 12.5px; color: var(--muted); }
-.article-attribution a { color: var(--accent); font-weight: 600; }
 .article-main .recommend-section { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
-
-.sidebar-card { display: none; padding: 16px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--line); }
-.sidebar-card h2 { margin: 0 0 10px; padding-bottom: 8px; border-bottom: 2px solid var(--ink); font-family: var(--display); font-size: 14.5px; font-weight: 800; }
-.related-list { display: flex; flex-direction: column; }
-.related-item { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
-.related-item:last-child { border-bottom: 0; padding-bottom: 0; }
-.related-item:hover h3 { color: var(--accent); }
-.related-item h3 { margin: 0; font-family: var(--display); font-size: 14px; font-weight: 700; line-height: 1.34; color: var(--ink); }
 
 .ad-slot { margin: 18px 0; min-height: 90px; border-radius: var(--radius-sm); background: var(--surface); border: 1px dashed var(--line-strong); overflow: hidden; }

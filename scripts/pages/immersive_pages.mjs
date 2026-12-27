@@ -49,11 +49,11 @@ export function renderSwiperPageHtml({
           <a class="section-link" href="${href}">${escapeHtml(labels.readReport)} ${iconSvg('arrowUpRight', 13)}</a>
         </div>
         <div class="swiper-foot">
-          <span>${escapeHtml(a.locationDisplay || '')} &middot; ${estimateReadingMinutes(a)} min</span>
+          <span class="swiper-foot-meta">${escapeHtml(a.locationDisplay || '')}${a.locationDisplay ? ' &middot; ' : ''}<span class="nowrap-meta" aria-label="${escapeHtml(labels.readTimeAriaFmt.replace('{n}', String(estimateReadingMinutes(a))))}">${escapeHtml(labels.readTimeShortFmt.replace('{n}', String(estimateReadingMinutes(a))))}</span></span>
           <div class="swiper-actions">
-            ${!a.isSensitive ? `<button type="button" class="swiper-icon-btn" data-like-id="${escapeHtml(a.id)}" aria-label="Like story">${iconSvg('heart', 17)}</button>` : ''}
-            <button type="button" class="swiper-icon-btn" data-bookmark-id="${escapeHtml(a.id)}" data-bookmark-title="${escapeHtml(a.headline)}" data-bookmark-url="${href}" aria-label="Save story">${iconSvg('bookmark', 17)}</button>
-            <button type="button" class="swiper-icon-btn" data-share-url="${href}" aria-label="Copy story link">${iconSvg('share', 17)}</button>
+            ${!a.isSensitive ? `<button type="button" class="swiper-icon-btn" data-like-id="${escapeHtml(a.id)}" aria-label="${escapeHtml(labels.likeStory)}">${iconSvg('heart', 17)}</button>` : ''}
+            <button type="button" class="swiper-icon-btn" data-bookmark-id="${escapeHtml(a.id)}" data-bookmark-title="${escapeHtml(a.headline)}" data-bookmark-url="${href}" aria-label="${escapeHtml(labels.saveStory)}">${iconSvg('bookmark', 17)}</button>
+            <button type="button" class="swiper-icon-btn" data-share-url="${href}" aria-label="${escapeHtml(labels.copyStoryLink)}">${iconSvg('share', 17)}</button>
           </div>
         </div>
       </div>
@@ -65,10 +65,10 @@ export function renderSwiperPageHtml({
       <h1 class="eyebrow-red" style="margin:0;">${escapeHtml(labels.swiperTitle)}</h1>
       <span class="section-sub" data-swiper-counter="1">${deck.length ? `1 / ${deck.length}` : '0 / 0'}</span>
     </div>
-    ${deck.length ? cardsHtml : `<div class="empty-state"><h2>No image news cards yet.</h2><p>Photo and carousel news reports appear here. Check <a href="${edBase}reels/">${escapeHtml(labels.reels)}</a> for video updates.</p></div>`}
+    ${deck.length ? cardsHtml : `<div class="empty-state"><h2>${escapeHtml(labels.noImageCards)}</h2><p>${escapeHtml(labels.noImageCardsDesc)} <a href="${edBase}reels/">${escapeHtml(labels.reels)}</a></p></div>`}
     ${deck.length > 1 ? `<div class="swiper-hints">
-      <button type="button" class="swiper-hint-btn" data-swiper-prev="1">&larr; Revert</button>
-      <button type="button" class="swiper-hint-btn is-next" data-swiper-next="1">Skip &rarr;</button>
+      <button type="button" class="swiper-hint-btn" data-swiper-prev="1">&larr; ${escapeHtml(labels.prev)}</button>
+      <button type="button" class="swiper-hint-btn is-next" data-swiper-next="1">${escapeHtml(labels.next)} &rarr;</button>
     </div>` : ''}
   </div>`;
 
@@ -85,7 +85,8 @@ export function renderSwiperPageHtml({
     headerProps: { activeNav: 'swiper', edition: ed, editionPrefix: edBase },
     mainHtml,
     fullBleed: true,
-    hideFooter: true
+    hideFooter: true,
+    teChromeOnly: ed.lang === 'en' && !/[\u0C00-\u0C7F]/.test(mainHtml)
   });
 }
 
@@ -116,13 +117,13 @@ export function renderReelsHubPageHtml({
       ? `https://www.youtube.com/shorts/${encodeURIComponent(item.youtubeId)}`
       : '';
     const externalUrl = youtubeUrl || safeIgUrl || safeFbUrl || '';
-    const playLabel = youtubeUrl ? 'Watch on YouTube Shorts' : 'Watch on Instagram Reels';
+    const playLabel = youtubeUrl ? labels.watchYtShortsAria : labels.watchIgReelsAria;
 
     return `<section class="reel-snap-slide" lang="${escapeHtml(item.lang || ed.lang)}">
       <div class="reel-snap-frame">
         <div class="reel-snap-media">
           ${renderThumbnailMarkup(item, idx === 0, { prefix })}
-          ${externalUrl ? `<a class="reel-center-play" href="${escapeHtml(externalUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${playLabel}">${playIconSvg(26)}</a>` : ''}
+          ${externalUrl ? `<a class="reel-center-play" href="${escapeHtml(externalUrl)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeHtml(playLabel)}">${playIconSvg(26)}</a>` : ''}
         </div>
         <div class="reel-snap-tray">
           <div class="reel-snap-copy">
@@ -134,16 +135,16 @@ export function renderReelsHubPageHtml({
             ${summary ? `<p class="reel-snap-desc">${escapeHtml(summary)}</p>` : ''}
             <div class="reel-snap-ctas">
               ${youtubeUrl ? `<a class="btn-sharp btn-sharp-primary" style="min-height:36px;padding:0 14px;font-size:12px;" href="${escapeHtml(youtubeUrl)}" target="_blank" rel="noopener noreferrer">${playIconSvg(12)} ${escapeHtml(labels.watchYt)}</a>` : ''}
-              ${!youtubeUrl && safeIgUrl ? `<a class="btn-sharp btn-sharp-primary" style="min-height:36px;padding:0 14px;font-size:12px;" href="${escapeHtml(safeIgUrl)}" target="_blank" rel="noopener noreferrer">${playIconSvg(12)} Watch on Instagram</a>` : ''}
+              ${!youtubeUrl && safeIgUrl ? `<a class="btn-sharp btn-sharp-primary" style="min-height:36px;padding:0 14px;font-size:12px;" href="${escapeHtml(safeIgUrl)}" target="_blank" rel="noopener noreferrer">${playIconSvg(12)} ${escapeHtml(labels.watchOnIgBtn)}</a>` : ''}
               ${youtubeUrl && safeIgUrl ? `<a class="btn-sharp" style="min-height:36px;padding:0 12px;font-size:12px;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:#fff;" href="${escapeHtml(safeIgUrl)}" target="_blank" rel="noopener noreferrer">Instagram</a>` : ''}
               ${safeFbUrl ? `<a class="btn-sharp" style="min-height:36px;padding:0 12px;font-size:12px;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:#fff;" href="${escapeHtml(safeFbUrl)}" target="_blank" rel="noopener noreferrer">Facebook</a>` : ''}
               <a class="btn-sharp" style="min-height:36px;padding:0 12px;font-size:12px;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:#fff;" href="${href}">${escapeHtml(labels.readReport)}</a>
             </div>
           </div>
           <div class="reel-snap-rail">
-            ${!item.isSensitive ? `<button type="button" class="reel-rail-btn" data-like-id="${escapeHtml(item.id)}" aria-label="Like">${iconSvg('heart', 19)}</button>` : ''}
-            <button type="button" class="reel-rail-btn" data-bookmark-id="${escapeHtml(item.id)}" data-bookmark-title="${escapeHtml(item.headline)}" data-bookmark-url="${href}" aria-label="Save">${iconSvg('bookmark', 19)}</button>
-            <a class="reel-rail-btn" href="${href}" aria-label="Read full report">${iconSvg('fileText', 19)}</a>
+            ${!item.isSensitive ? `<button type="button" class="reel-rail-btn" data-like-id="${escapeHtml(item.id)}" aria-label="${escapeHtml(labels.likeStory)}">${iconSvg('heart', 19)}</button>` : ''}
+            <button type="button" class="reel-rail-btn" data-bookmark-id="${escapeHtml(item.id)}" data-bookmark-title="${escapeHtml(item.headline)}" data-bookmark-url="${href}" aria-label="${escapeHtml(labels.saveStory)}">${iconSvg('bookmark', 19)}</button>
+            <a class="reel-rail-btn" href="${href}" aria-label="${escapeHtml(labels.readFullReport)}">${iconSvg('fileText', 19)}</a>
           </div>
         </div>
       </div>
@@ -167,6 +168,7 @@ export function renderReelsHubPageHtml({
     headerProps: { activeNav: 'reels', edition: ed, editionPrefix: edBase },
     mainHtml,
     fullBleed: true,
-    hideFooter: true
+    hideFooter: true,
+    teChromeOnly: ed.lang === 'en' && !/[\u0C00-\u0C7F]/.test(mainHtml)
   });
 }

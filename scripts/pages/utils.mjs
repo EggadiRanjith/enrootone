@@ -46,6 +46,33 @@ export function formatReadableIstDate(iso = '', lang = 'en') {
   }
 }
 
+export function formatCompactIstDate(iso = '', lang = 'en') {
+  const ms = Date.parse(iso || '');
+  if (!Number.isFinite(ms)) return '';
+  try {
+    const d = new Date(ms);
+    const curYear = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', year: 'numeric' }).format(new Date());
+    const itemYear = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', year: 'numeric' }).format(d);
+    const includeYear = itemYear !== curYear;
+    const loc = lang === 'te' ? 'te-IN' : 'en-IN';
+    const datePart = d.toLocaleDateString(loc, {
+      timeZone: 'Asia/Kolkata',
+      day: 'numeric',
+      month: 'short',
+      ...(includeYear ? { year: 'numeric' } : {})
+    });
+    const timePart = d.toLocaleTimeString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: true
+    }).toLowerCase();
+    return `${datePart} · ${timePart}`;
+  } catch (_) {
+    return formatReadableIstDate(iso, lang);
+  }
+}
+
 export function formatCompactEditionDate(lang = 'en') {
   try {
     return new Date().toLocaleDateString(lang === 'te' ? 'te-IN' : 'en-IN', {
@@ -100,24 +127,27 @@ export function formatIstDateKey(iso = '') {
   return new Date(ms).toISOString().slice(0, 10);
 }
 
-export function formatIstDayParts(dateKeyOrIso = '') {
+export function formatIstDayParts(dateKeyOrIso = '', lang = 'en') {
   const key = /^\d{4}-\d{2}-\d{2}$/.test(String(dateKeyOrIso))
     ? `${dateKeyOrIso}T06:00:00+05:30`
     : String(dateKeyOrIso || '');
   const ms = Date.parse(key);
   if (!Number.isFinite(ms)) return { day: '--', mon: '---', year: '----', key: '', label: '' };
   try {
+    const dt = new Date(ms);
     const parts = new Intl.DateTimeFormat('en-US', {
       timeZone: 'Asia/Kolkata',
       day: '2-digit',
       month: 'short',
       year: 'numeric'
-    }).formatToParts(new Date(ms));
+    }).formatToParts(dt);
     const map = {};
     for (const p of parts) map[p.type] = p.value;
     const day = map.day || '--';
-    const mon = String(map.month || '---').toUpperCase();
     const year = map.year || '';
+    const mon = lang === 'te'
+      ? new Intl.DateTimeFormat('te-IN', { timeZone: 'Asia/Kolkata', month: 'short' }).format(dt)
+      : String(map.month || '---').toUpperCase();
     return {
       day,
       mon,
@@ -139,7 +169,7 @@ export function slugifySegment(raw = '') {
     .replace(/^-+|-+$/g, '') || 'general';
 }
 
-export function groupArticlesByIstDate(articles = []) {
+export function groupArticlesByIstDate(articles = [], lang = 'en') {
   const buckets = new Map();
   for (const a of articles || []) {
     const key = /^\d{4}-\d{2}-\d{2}$/.test(String(a?.istDate || ''))
@@ -151,7 +181,7 @@ export function groupArticlesByIstDate(articles = []) {
   }
   return [...buckets.entries()]
     .sort((a, b) => b[0].localeCompare(a[0]))
-    .map(([key, items]) => ({ key, ...formatIstDayParts(key), items }));
+    .map(([key, items]) => ({ key, ...formatIstDayParts(key, lang), items }));
 }
 
 export function collectCategoryGroups(articles = []) {
@@ -169,7 +199,7 @@ export function collectCategoryGroups(articles = []) {
     const beat = String(a?.beat || '').trim();
     if (beat) {
       const slug = slugifySegment(beat);
-      addTo(slug, beat, a.channelId === 'telugu' ? 'TELUGU DESK' : 'INDIA COVERAGE', `Latest verified reporting and explainers on ${beat}.`, a);
+      addTo(slug, beat, a.channelId === 'telugu' ? 'తెలుగు విభాగం' : 'INDIA COVERAGE', `Latest verified reporting and explainers on ${beat}.`, a);
     }
     const hay = `${a?.state || ''} ${a?.locationDisplay || ''} ${a?.city || ''}`.toLowerCase();
     if (hay.includes('telangana') || hay.includes('hyderabad') || hay.includes('warangal') || hay.includes('karimnagar')) {

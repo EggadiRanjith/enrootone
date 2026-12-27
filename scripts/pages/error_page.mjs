@@ -11,7 +11,7 @@ export function renderNotFoundPageHtml({ articles = [], siteOrigin, buildVersion
     <div class="error-code">404</div>
     <h1>Story or Page Not Found</h1>
     <p>This page doesn&apos;t exist or may have been moved. Choose an edition or explore today&apos;s verified reports below.</p>
-    <div class="social-follow" style="justify-content:center">
+    <div class="social-follow" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:300px;margin:0 auto;">
       <a class="btn-sharp btn-sharp-primary" href="${baseHref}">All Editions</a>
       ${EDITIONS.map(ed => `<a class="btn-sharp" href="${baseHref}${ed.route}/"${ed.lang !== 'en' ? ` lang="${escapeHtml(ed.lang)}"` : ''}>${escapeHtml(ed.shortLabel)}</a>`).join('\n      ')}
       <a class="btn-sharp" href="${baseHref}jobs/">Jobs</a>

@@ -1,7 +1,4 @@
 /* Mobile-first policy pages, institutional prose & 404 empty state */
-.policy-shell { display: grid; grid-template-columns: 1fr; gap: 14px; }
-.policy-shell > * { min-width: 0; }
-
 .policy-nav {
   display: flex; gap: 6px; overflow-x: auto; padding: 6px 0 10px;
   border-radius: 0; background: transparent; border: 0; border-bottom: 1px solid var(--line);

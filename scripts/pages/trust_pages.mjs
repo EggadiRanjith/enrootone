@@ -282,7 +282,7 @@ function pageContent(pageKey, prefix) {
       <h2>Full terms</h2>
       ${accordion('Informational purpose', 'News, schemes & job alerts.', '<p>Articles, scheme summaries, exam calendars, and civic updates published on EnrootOne are intended for general public awareness. Always verify final legal, financial, recruitment, or compliance decisions on the official government portal or circular.</p>')}
       ${accordion('Original summaries & attribution', 'Ownership and trademarks.', '<p>EnrootOne publishes original Telugu and English summaries with primary source attribution. Third-party trademarks, agency names and organization logos belong to their respective owners.</p>')}
-      ${accordion('Embedded media & external links', 'YouTube Shorts & Instagram Reels.', '<p>Pages may feature embedded YouTube Shorts, Instagram Reels, or external source citations. EnrootOne is not responsible for the uptime, availability, or policies of external websites.</p>')}
+      ${accordion('External video links & embedded reels', 'YouTube Shorts, Instagram Reels & source links.', '<p>Pages may include links to external YouTube Shorts, embedded Instagram Reels, or external source citations. EnrootOne is not responsible for the uptime, availability, or policies of external websites.</p>')}
       ${accordion('Updates & takedown notices', 'How to reach the desk.', '<p>These terms may be revised periodically as the publication expands. For attribution notices or takedown requests, visit our <a href="./contact.html">Contact &amp; Corrections page</a>.</p>')}
     </section>`;
   }
@@ -334,6 +334,7 @@ export function renderTrustPageHtml({
     ga4Id,
     gscToken,
     headerProps: { activeNav: pageKey },
-    mainHtml
+    mainHtml,
+    teChromeOnly: pageKey !== 'about'
   });
 }

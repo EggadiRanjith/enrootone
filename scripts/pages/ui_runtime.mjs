@@ -1,11 +1,14 @@
-export function buildTopChromeHtml({ includeReadProgress = false } = {}) {
-  return `<a class="skip-link" href="#main-content">Skip to content</a>
+export function buildTopChromeHtml({ includeReadProgress = false, labels = null } = {}) {
+  const skip = (labels?.skipToContent || 'Skip to content').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const off = (labels?.offlineBanner || "You're offline — loaded articles remain readable.").replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  const retry = (labels?.retry || 'Retry').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  return `<a class="skip-link" href="#main-content">${skip}</a>
   <div id="nav-progress-bar" class="nav-progress-bar" aria-hidden="true"></div>
   ${includeReadProgress ? '<div class="read-progress-track" aria-hidden="true"><div id="read-progress-fill" class="read-progress-fill"></div></div>' : ''}
   <div id="offline-banner" class="offline-banner" role="status" aria-live="polite" hidden>
     <div class="container offline-inner">
-      <span>You&apos;re offline — loaded articles remain readable.</span>
-      <button type="button" id="offline-retry-btn" class="offline-retry-btn">Retry</button>
+      <span>${off}</span>
+      <button type="button" id="offline-retry-btn" class="offline-retry-btn">${retry}</button>
     </div>
   </div>`;
 }
@@ -35,6 +38,10 @@ export const UI_CONTROLS_SCRIPT = `<script data-enrootone-ui="true">(function(){
   var hdr=document.querySelector('.site-header');
   var sitePrefix=(hdr&&hdr.getAttribute('data-prefix'))||'./';
   var feedUrl=(hdr&&hdr.getAttribute('data-feed-url'))||(sitePrefix+'data/web-feed.json');
+  var I18N={};
+  try{var rawI18n=document.body&&document.body.getAttribute('data-i18n');if(rawI18n)I18N=JSON.parse(rawI18n)||{};}catch(e){I18N={};}
+  function tr(k,fb){return (typeof I18N[k]==='string'&&I18N[k])?I18N[k]:fb;}
+  window.enrootTr=tr;
 
   /* Theme toggle */
   var btn=document.getElementById('theme-toggle-btn');
@@ -63,8 +70,10 @@ export const UI_CONTROLS_SCRIPT = `<script data-enrootone-ui="true">(function(){
   var sBtn=document.getElementById('search-toggle-btn');
   var sOv=document.getElementById('search-overlay');
   var sIn=document.getElementById('search-input');
+  var sClear=document.getElementById('search-clear-btn');
   var sClose=document.getElementById('search-close-btn');
   var sRes=document.getElementById('search-results');
+  function syncSearchClear(){if(sClear&&sIn)sClear.hidden=!sIn.value;}
   var feedCache=null,feedPromise=null;
   function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});}
   function loadFeed(){
@@ -78,8 +87,33 @@ export const UI_CONTROLS_SCRIPT = `<script data-enrootone-ui="true">(function(){
     var term=String(q||'').trim().toLowerCase();
     loadFeed().then(function(list){
       var hits=term?list.filter(function(a){return String((a.headline||'')+' '+(a.beat||'')+' '+(a.locationDisplay||'')+' '+(a.excerpt||'')).toLowerCase().indexOf(term)!==-1;}):list.slice(0,6);
-      if(!hits.length){sRes.innerHTML='<p class="search-empty">No matching stories found. Try another keyword.</p>';return;}
-      sRes.innerHTML=hits.slice(0,12).map(function(a){return '<a class="search-result-item" href="'+esc(sitePrefix+a.url)+'"><span class="search-result-cat">'+esc(a.beat||(a.channelId==='india'?'India':'Telugu'))+'</span><span class="search-result-title">'+esc(a.headline)+'</span><span class="search-result-meta">'+esc(a.locationDisplay||'')+'</span></a>';}).join('');
+      if(!hits.length){
+        var emp=document.createElement('p');
+        emp.className='search-empty';
+        emp.textContent=tr('searchEmpty','No matching stories found. Try another keyword.');
+        sRes.innerHTML='';
+        sRes.appendChild(emp);
+        return;
+      }
+      sRes.innerHTML='';
+      var frag=document.createDocumentFragment();
+      hits.slice(0,12).forEach(function(a){
+        var lk=document.createElement('a');
+        lk.className='search-result-item';
+        lk.setAttribute('href',sitePrefix+a.url);
+        var cat=document.createElement('span');
+        cat.className='search-result-cat';
+        cat.textContent=a.beat||(a.channelId==='india'?'India':'తెలుగు');
+        var tt=document.createElement('span');
+        tt.className='search-result-title';
+        tt.textContent=a.headline||'';
+        var mt=document.createElement('span');
+        mt.className='search-result-meta';
+        mt.textContent=a.locationDisplay||'';
+        lk.appendChild(cat);lk.appendChild(tt);lk.appendChild(mt);
+        frag.appendChild(lk);
+      });
+      sRes.appendChild(frag);
     });
   }
   function setSearch(open,restoreFocus){
@@ -87,9 +121,10 @@ export const UI_CONTROLS_SCRIPT = `<script data-enrootone-ui="true">(function(){
     if(open){sOv.removeAttribute('hidden');if(sBtn)sBtn.setAttribute('aria-expanded','true');renderSearch(sIn?sIn.value:'');if(sIn)setTimeout(function(){sIn.focus();},40);}
     else{sOv.setAttribute('hidden','');if(sBtn){sBtn.setAttribute('aria-expanded','false');if(restoreFocus)sBtn.focus();}}
   }
-  if(sBtn)sBtn.addEventListener('click',function(){setSearch(sOv&&sOv.hasAttribute('hidden'));});
-  if(sClose)sClose.addEventListener('click',function(){setSearch(false);});
-  if(sIn)sIn.addEventListener('input',function(){renderSearch(sIn.value);});
+  if(sBtn)sBtn.addEventListener('click',function(){setSearch(sOv&&sOv.hasAttribute('hidden'));syncSearchClear();});
+  if(sClose)sClose.addEventListener('click',function(){setSearch(false,true);});
+  if(sClear)sClear.addEventListener('click',function(){if(!sIn)return;sIn.value='';syncSearchClear();renderSearch('');sIn.focus();});
+  if(sIn)sIn.addEventListener('input',function(){syncSearchClear();renderSearch(sIn.value);});
 
   /* Bookmarks in localStorage */
   var BM_KEY='enrootone-bookmarks';
@@ -97,8 +132,23 @@ export const UI_CONTROLS_SCRIPT = `<script data-enrootone-ui="true">(function(){
     var box=document.getElementById('drawer-saved-list');
     if(!box)return;
     var saved=readJson(BM_KEY,[]);
-    if(!saved.length){box.innerHTML='<p style="font-size:12px;color:var(--muted);margin:0;">Tap Save on any report or card to bookmark it for later on this device.</p>';return;}
-    box.innerHTML=saved.slice(0,6).map(function(b){return '<a class="drawer-link" style="display:block;padding:8px 10px;min-height:0;white-space:normal;line-height:1.3;" href="'+esc(b.url||sitePrefix)+'">'+esc(b.title||'Saved story')+'</a>';}).join('');
+    if(!saved.length){
+      var sp=document.createElement('p');
+      sp.style.cssText='font-size:12px;color:var(--muted);margin:0;';
+      sp.textContent=tr('savedEmpty','Tap Save on any report or card to bookmark it for later on this device.');
+      box.innerHTML='';
+      box.appendChild(sp);
+      return;
+    }
+    box.innerHTML='';
+    saved.slice(0,6).forEach(function(b){
+      var sa=document.createElement('a');
+      sa.className='drawer-link';
+      sa.style.cssText='display:block;padding:8px 10px;min-height:0;white-space:normal;line-height:1.3;';
+      sa.setAttribute('href',b.url||sitePrefix);
+      sa.textContent=b.title||tr('savedFallback','Saved story');
+      box.appendChild(sa);
+    });
   }
   function syncBookmarks(){
     var saved=readJson(BM_KEY,[]);
@@ -121,8 +171,8 @@ export const UI_CONTROLS_SCRIPT = `<script data-enrootone-ui="true">(function(){
     var url=b.getAttribute('data-bookmark-url')||window.location.href;
     var saved=readJson(BM_KEY,[]);
     var idx=-1;for(var i=0;i<saved.length;i++)if(saved[i].id===id){idx=i;break;}
-    if(idx!==-1){saved.splice(idx,1);showToast('Removed from saved');}
-    else{saved.unshift({id:id,title:title,url:url,at:Date.now()});showToast('Story saved for later','success');}
+    if(idx!==-1){saved.splice(idx,1);showToast(tr('removedSaved','Removed from saved'));}
+    else{saved.unshift({id:id,title:title,url:url,at:Date.now()});showToast(tr('savedForLater','Story saved for later'),'success');}
     writeJson(BM_KEY,saved.slice(0,40));
     syncBookmarks();
   });
@@ -181,10 +231,10 @@ export const UI_CONTROLS_SCRIPT = `<script data-enrootone-ui="true">(function(){
     var off=typeof navigator!=='undefined'&&navigator.onLine===false;
     if(offlineBanner){if(off)offlineBanner.removeAttribute('hidden');else offlineBanner.setAttribute('hidden','');}
     var vn=document.getElementById('video-loader-text');
-    if(vn&&off)vn.textContent='Offline: video player needs internet. Full news report remains below.';
+    if(vn&&off)vn.textContent=tr('offlineVideo','Offline: video player needs internet. Full news report remains below.');
   }
-  window.addEventListener('online',function(){syncOnline();showToast('Back online','success');});
-  window.addEventListener('offline',function(){syncOnline();showToast('You are offline','error');});
+  window.addEventListener('online',function(){syncOnline();showToast(tr('backOnline','Back online'),'success');});
+  window.addEventListener('offline',function(){syncOnline();showToast(tr('youAreOffline','You are offline'),'error');});
   if(offlineRetry)offlineRetry.addEventListener('click',function(){window.location.reload();});
   syncOnline();
 
@@ -228,7 +278,15 @@ export const UI_CONTROLS_SCRIPT = `<script data-enrootone-ui="true">(function(){
         if(ok){totalMatch++;items[k].hidden=shown>=limit;if(shown<limit)shown++;}
         else items[k].hidden=true;
       }
-      if(more){more.hidden=shown>=totalMatch;more.textContent='Load more news ('+(totalMatch-shown)+' left)';}
+      if(more){
+        var left=totalMatch-shown;
+        more.hidden=left<=0;
+        var fmt=more.getAttribute('data-more-label')||tr('loadMoreFmt','Load more news ({n} left)');
+        var txt=fmt.replace('{n}',String(left));
+        var lblEl=more.querySelector('.load-more-text');
+        if(lblEl)lblEl.textContent=txt;
+        else more.textContent=txt;
+      }
     }
     for(var m=0;m<tabs.length;m++){(function(tab){
       tab.addEventListener('click',function(){
@@ -323,7 +381,7 @@ export const UI_CONTROLS_SCRIPT = `<script data-enrootone-ui="true">(function(){
     for(var f=0;f<fbBtns.length;f++){(function(fb){fb.addEventListener('click',function(){
       fbMap[slugKey]=fb.getAttribute('data-feedback-btn');
       writeJson('enrootone-feedback',fbMap);paintFb();
-      showToast('Thanks for your feedback!','success');
+      showToast(tr('feedbackThanks','Thanks for your feedback!'),'success');
     });})(fbBtns[f]);}
     paintFb();
   }
@@ -346,22 +404,22 @@ export const UI_CONTROLS_SCRIPT = `<script data-enrootone-ui="true">(function(){
         if(bad)ok=false;
         payload[input.name||input.id||'field']=val;
       }
-      if(!ok){showToast('Please fix the highlighted fields','error');return;}
+      if(!ok){showToast(tr('fixFields','Please fix the highlighted fields'),'error');return;}
       var endpoint=form.getAttribute('data-form-endpoint')||'';
       var mailto=form.getAttribute('data-mailto')||'';
       if(endpoint){
         fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
-          .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);form.reset();showToast('Submitted to editorial desk','success');})
-          .catch(function(){showToast('Unable to submit online — please email us directly','error');});
+          .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);form.reset();showToast(tr('submittedDesk','Submitted to editorial desk'),'success');})
+          .catch(function(){showToast(tr('submitError','Unable to submit online — please email us directly'),'error');});
         return;
       }
       if(mailto){
         var body=Object.keys(payload).map(function(k){return k+': '+payload[k];}).join('\\n');
         var subject=form.getAttribute('data-subject')||'EnrootOne Desk Enquiry';
         window.location.href='mailto:'+mailto+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-        showToast('Opened email draft — press send in your mail app','info');
+        showToast(tr('openedMail','Opened email draft — press send in your mail app'),'info');
       } else {
-        showToast('Form validated locally — direct email desk not configured yet','info');
+        showToast(tr('formValidatedLocal','Form validated locally — direct email desk not configured yet'),'info');
       }
     });
   })(forms[fm]);}
@@ -406,9 +464,9 @@ export const UI_CONTROLS_SCRIPT = `<script data-enrootone-ui="true">(function(){
     });
     sw.addEventListener('click',function(e){
       var ex=e.target&&e.target.closest?e.target.closest('[data-swiper-expand]'):null;
-      if(ex){var card=ex.closest('[data-swiper-card]'),p=card&&card.querySelector('.swiper-extra');if(p){p.hidden=!p.hidden;ex.textContent=p.hidden?'Read more':'Show less';}}
+      if(ex){var card=ex.closest('[data-swiper-card]'),p=card&&card.querySelector('.swiper-extra');if(p){p.hidden=!p.hidden;ex.textContent=p.hidden?tr('readMore','Read more'):tr('showLess','Show less');}}
       var sh=e.target&&e.target.closest?e.target.closest('[data-share-url]'):null;
-      if(sh){var u=sh.getAttribute('data-share-url');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(new URL(u,window.location.href).href).then(function(){showToast('Story link copied','success');});}
+      if(sh){var u=sh.getAttribute('data-share-url');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(new URL(u,window.location.href).href).then(function(){showToast(tr('linkCopied','Story link copied'),'success');});}
     });
     show(0);
   }

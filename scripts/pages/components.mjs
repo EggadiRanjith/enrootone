@@ -1,6 +1,7 @@
 import {
   escapeHtml,
   estimateReadingMinutes,
+  formatCompactIstDate,
   formatReadableIstDate,
   resolveArticleRelPath,
   resolveWebAssetUrl,
@@ -125,7 +126,11 @@ export function renderBriefingItemHtml(article, prefix, index = 0) {
 export function renderWireRowHtml(article, prefix) {
   const href = `${prefix}${resolveArticleRelPath(article)}`;
   const excerpt = article.metaDescription || article.paragraphs?.[0] || '';
-  const dateLabel = formatReadableIstDate(article.publishedAt, article.lang);
+  const fullDateLabel = formatReadableIstDate(article.publishedAt, article.lang);
+  const compactDateLabel = formatCompactIstDate(article.publishedAt, article.lang);
+  const timeHtml = fullDateLabel
+    ? `<time datetime="${escapeHtml(article.publishedAt)}" title="${escapeHtml(fullDateLabel)}" aria-label="${escapeHtml(fullDateLabel)}">${escapeHtml(compactDateLabel)}</time>`
+    : '';
   return `<a class="wire-row" lang="${escapeHtml(article.lang || 'en')}" href="${href}" data-channel="${escapeHtml(article.channelId)}" data-beat="${escapeHtml(article.beat)}" data-mode="${escapeHtml(article.mode)}">
   <div class="wire-body">
     <div class="meta-row">
@@ -134,7 +139,7 @@ export function renderWireRowHtml(article, prefix) {
     </div>
     <h3 class="wire-title">${escapeHtml(article.headline)}</h3>
     ${excerpt ? `<p class="wire-excerpt">${escapeHtml(excerpt)}</p>` : ''}
-    <div class="wire-meta">${escapeHtml(article.locationDisplay || '')} &middot; ${escapeHtml(dateLabel)}</div>
+    <div class="wire-meta">${escapeHtml(article.locationDisplay || '')}${article.locationDisplay && timeHtml ? ' &middot; ' : ''}${timeHtml}</div>
   </div>
   <div class="wire-thumb">
     ${renderThumbnailMarkup(article, false, { prefix })}
@@ -213,7 +218,7 @@ export function renderCardHtml(article, prefix) {
 </a>`;
 }
 
-export function renderRecommendationsHtml({ items = [], prefix, heading = 'Recommended Guides & Reads', sublabel = 'Editors Pick' }) {
+export function renderRecommendationsHtml({ items = [], prefix, heading = 'Recommended Guides & Reads', sublabel = 'Editors Pick', readTimeFmt = '{n} min read' }) {
   if (!items.length) return '';
   const balanced = items.length >= 4 ? items.slice(0, 4) : (items.length === 3 ? items.slice(0, 2) : items);
   return `<section class="recommend-section" aria-label="${escapeHtml(heading)}">
@@ -230,7 +235,7 @@ export function renderRecommendationsHtml({ items = [], prefix, heading = 'Recom
           ${item.beat ? `<span class="meta-topic">${escapeHtml(item.beat)}</span>` : ''}
         </div>
         <h3>${escapeHtml(item.headline)}</h3>
-        <div class="rec-meta">${escapeHtml(item.locationDisplay || '')} &middot; ${mins} min read</div>
+        <div class="rec-meta">${escapeHtml(item.locationDisplay || '')} &middot; ${escapeHtml(readTimeFmt.replace('{n}', String(mins)))}</div>
       </a>`;
     }).join('\n')}
   </div>

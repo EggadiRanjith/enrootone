@@ -21,7 +21,7 @@ export function renderHeaderHtml({ prefix = './', activeNav = 'home', edition = 
 
   const searchFeedUrl = edition ? `${navEdBase}data/feed.json` : `${prefix}data/web-feed.json`;
   const searchPlaceholder = edition
-    ? `Search ${edition.shortLabel} stories…`
+    ? labels.searchPlaceholder
     : 'Search India, Telangana, AP…';
 
   // Exact 5-item navigation from user's ChatGPT code:
@@ -52,79 +52,96 @@ export function renderHeaderHtml({ prefix = './', activeNav = 'home', edition = 
     `<a class="${tabCls(item.key)}" href="${item.href}">${iconSvg(item.icon, 19)}<span>${escapeHtml(item.label)}</span></a>`
   ).join('\n  ');
 
+  const navEdLabel = edition ? edition.shortLabel : navEd.shortLabel;
+  const sectionsHeading = labels.sectionsLabelFmt.replace('{name}', navEdLabel);
+
   return `<header class="site-header" data-prefix="${prefix}" data-feed-url="${escapeHtml(searchFeedUrl)}">
   <div class="container header-bar-inner">
     <a class="brand" href="${edition ? navEdBase : prefix}">
       <span class="brand-mark"><img src="${prefix}assets/logo-avatar.webp" alt="" width="36" height="36" decoding="async"></span>
       <span class="brand-name">Enroot<span class="brand-accent">One</span></span>
     </a>
-    <nav class="nav-links" aria-label="Main Navigation">
+    <nav class="nav-links" aria-label="${escapeHtml(labels.navMainAria)}">
       ${desktopNavHtml}
     </nav>
     <div class="nav-primary-wrap">
-      <div class="nav-secondary" aria-label="Editions">
-        <a class="nav-quiet-link${!edition && activeNav === 'home' ? ' active' : ''}" href="${prefix}">All</a>
+      <div class="nav-secondary" aria-label="${escapeHtml(labels.editionsLabel)}">
+        <a class="nav-quiet-link${!edition && activeNav === 'home' ? ' active' : ''}" href="${prefix}">${escapeHtml(edition ? 'All' : 'All')}</a>
         ${editionSwitcherLinks}
       </div>
       <div class="header-actions">
-        <button type="button" id="search-toggle-btn" class="icon-btn" aria-label="Search stories" aria-expanded="false" aria-controls="search-overlay" title="Search">${iconSvg('search', 19)}</button>
-        <button type="button" id="theme-toggle-btn" class="theme-toggle" aria-label="Toggle Light or Dark reading theme" aria-pressed="false" title="Toggle theme">${iconSvg('moon', 19)}</button>
-        <button type="button" id="menu-toggle-btn" class="icon-btn menu-toggle-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" title="Menu">${iconSvg('menu', 20)}</button>
+        <button type="button" id="search-toggle-btn" class="icon-btn" aria-label="${escapeHtml(labels.searchAria)}" aria-expanded="false" aria-controls="search-overlay" title="${escapeHtml(labels.searchAria)}">${iconSvg('search', 19)}</button>
+        <button type="button" id="theme-toggle-btn" class="theme-toggle" aria-label="${escapeHtml(labels.themeToggleAria)}" aria-pressed="false" title="${escapeHtml(labels.themeToggleAria)}">${iconSvg('moon', 19)}</button>
+        <button type="button" id="menu-toggle-btn" class="icon-btn menu-toggle-btn" aria-label="${escapeHtml(labels.menuToggleAria)}" aria-expanded="false" aria-controls="mobile-nav-drawer" title="${escapeHtml(labels.menuToggleAria)}">${iconSvg('menu', 20)}</button>
       </div>
     </div>
   </div>
   <div id="search-overlay" class="search-overlay" role="search" hidden>
     <div class="container">
       <div class="search-form-row">
-        <input id="search-input" class="search-input" type="search" placeholder="${escapeHtml(searchPlaceholder)}" aria-label="Search articles" autocomplete="off">
-        <button type="button" id="search-close-btn" class="icon-btn" aria-label="Close search">${iconSvg('x', 19)}</button>
+        <div class="search-input-wrap">
+          <input id="search-input" class="search-input" type="search" placeholder="${escapeHtml(searchPlaceholder)}" aria-label="${escapeHtml(labels.searchAria)}" autocomplete="off">
+          <button type="button" id="search-clear-btn" class="search-clear-btn" aria-label="${escapeHtml(labels.searchClearAria)}" hidden>${escapeHtml(labels.searchClear)}</button>
+        </div>
+        <button type="button" id="search-close-btn" class="search-close-btn" aria-label="${escapeHtml(labels.searchCloseAria)}">${escapeHtml(labels.searchClose)}</button>
       </div>
       <div id="search-results" class="search-results"></div>
     </div>
   </div>
-  <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile Menu" hidden>
+  <nav id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="${escapeHtml(labels.menuToggleAria)}" hidden>
     <div class="container">
-      <p class="drawer-section-label">Editions</p>
-      <div class="mobile-drawer-grid">
-        <a class="${drawerCls('home')}" href="${prefix}">All Editions</a>
+      <p class="drawer-section-label">${escapeHtml(labels.editionsLabel)}</p>
+      <div class="mobile-drawer-grid is-editions">
+        <a class="${drawerCls('home')}" href="${prefix}">${escapeHtml(labels.allEditions)}</a>
         ${drawerEditionsHtml}
       </div>
-      <p class="drawer-section-label">${escapeHtml(navEd.shortLabel)} Sections</p>
+      <p class="drawer-section-label">${escapeHtml(sectionsHeading)}</p>
       <div class="mobile-drawer-grid">
         <a class="${drawerCls('headlines')}" href="${navEdBase}headlines/">${escapeHtml(labels.headlines)}</a>
         <a class="${drawerCls('latest')}" href="${navEdBase}latest/">${escapeHtml(labels.latest)}</a>
         <a class="${drawerCls('swiper')}" href="${navEdBase}swiper/">${escapeHtml(labels.swiper)}</a>
         <a class="${drawerCls('reels')}" href="${navEdBase}reels/">${escapeHtml(labels.reels)}</a>
         <a class="${drawerCls('explore')}" href="${navEdBase}explore/">${escapeHtml(labels.discover)}</a>
-        <a class="${drawerCls('jobs')}" href="${prefix}jobs/">Jobs &amp; Alerts</a>
+        <a class="${drawerCls('jobs')}" href="${prefix}jobs/">${escapeHtml(labels.jobsAlerts)}</a>
       </div>
-      <p class="drawer-section-label">Saved Stories</p>
+      <p class="drawer-section-label">${escapeHtml(labels.savedStories)}</p>
       <div id="drawer-saved-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px;"></div>
-      <p class="drawer-section-label">Editorial Standards</p>
+      <p class="drawer-section-label">${escapeHtml(labels.editorialStandards)}</p>
       <div class="mobile-drawer-grid">
-        <a class="${drawerCls('about')}" href="${prefix}about.html">About EnrootOne</a>
-        <a class="${drawerCls('policy')}" href="${prefix}editorial-policy.html">Editorial Policy</a>
-        <a class="${drawerCls('corrections')}" href="${prefix}corrections.html">Corrections</a>
-        <a class="${drawerCls('contact')}" href="${prefix}contact.html">Contact Desk</a>
-        <a class="${drawerCls('privacy')}" href="${prefix}privacy.html">Privacy Policy</a>
-        <a class="${drawerCls('terms')}" href="${prefix}terms.html">Terms of Use</a>
-        <a class="${drawerCls('data-deletion')}" href="${prefix}data-deletion.html">Data Deletion</a>
-        <a class="drawer-link" href="${prefix}rss.xml">RSS Feed</a>
+        <a class="${drawerCls('about')}" href="${prefix}about.html">${escapeHtml(labels.aboutEnroot)}</a>
+        <a class="${drawerCls('policy')}" href="${prefix}editorial-policy.html">${escapeHtml(labels.editorialPolicy)}</a>
+        <a class="${drawerCls('corrections')}" href="${prefix}corrections.html">${escapeHtml(labels.corrections)}</a>
+        <a class="${drawerCls('contact')}" href="${prefix}contact.html">${escapeHtml(labels.contactDesk)}</a>
+        <a class="${drawerCls('privacy')}" href="${prefix}privacy.html">${escapeHtml(labels.privacyPolicy)}</a>
+        <a class="${drawerCls('terms')}" href="${prefix}terms.html">${escapeHtml(labels.termsOfUse)}</a>
+        <a class="${drawerCls('data-deletion')}" href="${prefix}data-deletion.html">${escapeHtml(labels.dataDeletion)}</a>
+        <a class="drawer-link" href="${prefix}rss.xml">${escapeHtml(labels.rssFeed)}</a>
       </div>
     </div>
   </nav>
 </header>
-<nav class="nav-mobile-tabs" aria-label="Bottom Navigation">
+<nav class="nav-mobile-tabs" aria-label="${escapeHtml(labels.navBottomAria)}">
   ${mobileTabsHtml}
 </nav>`;
 }
 
-export function renderFooterHtml({ prefix = './' }) {
+export function renderFooterHtml({ prefix = './', edition = null }) {
   const editionsHtml = EDITIONS.map(ed => `<a class="footer-edition-row" href="${prefix}${ed.route}/">
               <span><span class="footer-edition-title"${ed.lang !== 'en' ? ` lang="${escapeHtml(ed.lang)}"` : ''}>${escapeHtml(ed.nativeLabel)}</span><span class="footer-edition-sub"${ed.lang !== 'en' ? ` lang="${escapeHtml(ed.lang)}"` : ''}>${escapeHtml(ed.subtitle)}</span></span>
               <span class="footer-edition-code">${escapeHtml(ed.code)}</span>
             </a>`).join('\n            ');
 
+  const socialItems = [];
+  if (!edition || edition.id === 'telugu') {
+    socialItems.push(`<a href="https://www.facebook.com/1340993485760400" target="_blank" rel="noopener noreferrer" aria-label="${edition?.id === 'telugu' ? 'Facebook తెలుగు' : 'Facebook Telugu'}" title="${edition?.id === 'telugu' ? 'Facebook తెలుగు' : 'Facebook Telugu'}">${iconSvg('fb', 17)}</a>`);
+    socialItems.push(`<a href="${prefix}te/reels/" aria-label="${edition?.id === 'telugu' ? 'EnrootOne తెలుగు రీల్స్' : 'EnrootOne Telugu Reels'}" title="${edition?.id === 'telugu' ? 'EnrootOne తెలుగు రీల్స్' : 'EnrootOne Telugu Reels'}">${iconSvg('reels', 17)}</a>`);
+  }
+  if (!edition || edition.id === 'india') {
+    socialItems.push(`<a href="https://www.facebook.com/1298533613339134" target="_blank" rel="noopener noreferrer" aria-label="Facebook India" title="Facebook India">${iconSvg('fb', 17)}</a>`);
+  }
+  const socialsAria = edition?.id === 'telugu' ? 'సోషల్ లింక్‌లు' : 'Social Links';
+
+  const fLabels = (edition || getEditionById('india')).labels;
   return `<footer class="site-footer">
   <div class="container">
     <div class="footer-top-layout">
@@ -133,35 +150,33 @@ export function renderFooterHtml({ prefix = './' }) {
           <span class="brand-mark"><img src="${prefix}assets/logo-avatar.webp" alt="" width="36" height="36" decoding="async"></span>
           <span class="brand-name">Enroot<span class="brand-accent">One</span></span>
         </a>
-        <p class="footer-tagline">India, beyond the headlines.</p>
-        <p class="footer-brand-copy">An independent digital news publication covering the developments, decisions and stories shaping India.</p>
+        <p class="footer-tagline">${escapeHtml(fLabels.footerTagline)}</p>
+        <p class="footer-brand-copy">${escapeHtml(fLabels.footerCopy)}</p>
       </div>
       <div class="footer-grid">
         <div class="footer-col">
-          <h3>Our Editions</h3>
+          <h3>${escapeHtml(fLabels.ourEditions)}</h3>
           <div class="footer-editions">
             ${editionsHtml}
           </div>
         </div>
         <div class="footer-col">
-          <h3>Editorial Standards</h3>
+          <h3>${escapeHtml(fLabels.editorialStandards)}</h3>
           <ul class="footer-links-2col">
-            <li><a href="${prefix}about.html">About EnrootOne</a></li>
-            <li><a href="${prefix}editorial-policy.html">Editorial Policy</a></li>
-            <li><a href="${prefix}corrections.html">Fact-checking</a></li>
-            <li><a href="${prefix}corrections.html">Corrections</a></li>
-            <li><a href="${prefix}contact.html">Contact</a></li>
-            <li><a href="${prefix}privacy.html">Privacy &amp; Terms</a></li>
+            <li><a href="${prefix}about.html">${escapeHtml(fLabels.aboutEnroot)}</a></li>
+            <li><a href="${prefix}editorial-policy.html">${escapeHtml(fLabels.editorialPolicy)}</a></li>
+            <li><a href="${prefix}corrections.html">${escapeHtml(fLabels.factChecking)}</a></li>
+            <li><a href="${prefix}corrections.html">${escapeHtml(fLabels.corrections)}</a></li>
+            <li><a href="${prefix}contact.html">${escapeHtml(fLabels.contact)}</a></li>
+            <li><a href="${prefix}privacy.html">${escapeHtml(fLabels.privacyTerms)}</a></li>
           </ul>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 EnrootOne</span>
-      <div class="footer-socials" aria-label="Social Links">
-        <a href="https://www.facebook.com/1340993485760400" target="_blank" rel="noopener" aria-label="Facebook Telugu" title="Facebook Telugu">${iconSvg('fb', 17)}</a>
-        <a href="https://www.facebook.com/1298533613339134" target="_blank" rel="noopener" aria-label="Facebook India" title="Facebook India">${iconSvg('ig', 17)}</a>
-        <a href="${prefix}te/reels/" aria-label="Telugu YouTube Shorts" title="Telugu YouTube Shorts">${iconSvg('yt', 18)}</a>
+      <div class="footer-socials" aria-label="${socialsAria}">
+        ${socialItems.join('\n        ')}
       </div>
     </div>
   </div>
@@ -188,7 +203,8 @@ export function renderHtmlShell({
   headerProps = {},
   mainHtml = '',
   fullBleed = false,
-  hideFooter = false
+  hideFooter = false,
+  teChromeOnly = false
 }) {
   const ga4Html = ga4Id
     ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${escapeHtml(ga4Id)}"></script>
@@ -200,6 +216,9 @@ export function renderHtmlShell({
     : '';
   const ldHtml = jsonLdBlocks.map(b => `<script type="application/ld+json">${escapeJsonLd(b)}</script>`).join('\n  ');
 
+  const shellEd = headerProps.edition || getEditionById('india');
+  const uiRuntimeAttr = escapeHtml(JSON.stringify(shellEd.uiRuntime || {}));
+  const bttLabel = shellEd.labels?.backToTop || 'Back to top';
   return `<!doctype html>
 <html lang="${escapeHtml(lang)}">
 <head>
@@ -232,14 +251,14 @@ export function renderHtmlShell({
   ${ga4Html}
   ${adsScript}
 </head>
-<body>
-  ${buildTopChromeHtml({ includeReadProgress })}
+<body data-i18n="${uiRuntimeAttr}"${teChromeOnly ? ' data-te-font="chrome"' : ''}>
+  ${buildTopChromeHtml({ includeReadProgress, labels: shellEd.labels })}
   ${renderHeaderHtml({ prefix, ...headerProps })}
   <main id="main-content" class="news-main${fullBleed ? ' is-bleed' : ''}">
     ${fullBleed ? mainHtml : `<div class="container">\n      ${mainHtml}\n    </div>`}
   </main>
-  ${hideFooter ? '' : renderFooterHtml({ prefix })}
-  ${UI_OVERLAYS_BOTTOM_HTML}
+  ${hideFooter ? '' : renderFooterHtml({ prefix, edition: headerProps.edition || null })}
+  ${UI_OVERLAYS_BOTTOM_HTML.replace(/aria-label="Back to top" title="Back to top"/, `aria-label="${escapeHtml(bttLabel)}" title="${escapeHtml(bttLabel)}"`)}
   ${UI_CONTROLS_SCRIPT}
 </body>
 </html>\n`;

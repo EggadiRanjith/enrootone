@@ -29,6 +29,20 @@
   font-display: swap;
   unicode-range: U+0C00-0C7F, U+200C-200D, U+25CC;
 }
+@font-face {
+  font-family: 'Noto Sans Telugu Chrome';
+  src: url('../fonts/NotoSansTelugu-Chrome.ttf') format('truetype');
+  font-weight: 400 800;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0C00-0C7F, U+200C-200D, U+25CC;
+}
+body[data-te-font="chrome"] {
+  --display: 'Plus Jakarta Sans', 'Inter', 'Noto Sans Telugu Chrome', system-ui, -apple-system, sans-serif;
+  --sans: 'Inter', 'Plus Jakarta Sans', 'Noto Sans Telugu Chrome', system-ui, -apple-system, sans-serif;
+  --te-head: 'Noto Sans Telugu Chrome', sans-serif;
+  --te-body: 'Noto Sans Telugu Chrome', 'Inter', sans-serif;
+}
 
 /* Light tokens — EnrootOne Editorial System (#D52B32 crimson, pure white canvas, flat hairlines) */
 :root {

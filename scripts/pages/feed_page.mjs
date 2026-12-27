@@ -2,6 +2,7 @@ import {
   escapeHtml,
   estimateReadingMinutes,
   formatCompactEditionDate,
+  formatCompactIstDate,
   formatIstTime,
   formatReadableIstDate,
   resolveArticleRelPath,
@@ -30,7 +31,7 @@ export function renderFeedPageHtml({
 }) {
   if (channelFilter === 'jobs') {
     const jobsHtml = `<div class="container"><section aria-label="Jobs Desk" class="section-block">
-      <div class="section-bar"><div><p class="eyebrow-red">Careers &amp; Exams</p><h1 class="section-title">Jobs &amp; Exam Notifications</h1></div><span class="section-sub">Coming Soon</span></div>
+      <div class="section-bar jobs-section-bar"><div><p class="eyebrow-red">Careers &amp; Exams</p><h1 class="section-title">Jobs &amp; Exam Notifications</h1></div><span class="section-sub">Coming Soon</span></div>
       <div class="jobs-board-strip" role="list" aria-label="Upcoming exam boards">
         <span class="jobs-board-chip" role="listitem">TGPSC</span>
         <span class="jobs-board-chip" role="listitem">APPSC</span>
@@ -48,7 +49,7 @@ export function renderFeedPageHtml({
           <p>Verified recruitment calendars, hall ticket dates, and official exam updates across TGPSC, APPSC, SSC, RRB, and central agencies will appear here soon.</p>
           <div class="social-follow" style="justify-content:center">
             <a class="btn-sharp btn-sharp-primary" href="${prefix}">All Editions</a>
-            ${EDITIONS.map(ed => `<a class="btn-sharp" href="${prefix}${ed.route}/"${ed.lang !== 'en' ? ` lang="${escapeHtml(ed.lang)}"` : ''}>${escapeHtml(ed.nativeLabel)}</a>`).join('\n            ')}
+            ${EDITIONS.map(ed => `<a class="btn-sharp" href="${prefix}${ed.route}/"${ed.lang !== 'en' ? ` lang="${escapeHtml(ed.lang)}"` : ''}>${escapeHtml(ed.shortLabel)}</a>`).join('\n            ')}
           </div>
         </div>
       </div>
@@ -68,7 +69,8 @@ export function renderFeedPageHtml({
       gscToken,
       headerProps: { activeNav: 'jobs', edition: null },
       mainHtml: jobsHtml,
-      fullBleed: true
+      fullBleed: true,
+      teChromeOnly: true
     });
   }
 
@@ -106,20 +108,25 @@ export function renderFeedPageHtml({
       <div class="hero-media">${renderThumbnailMarkup(lead, true, { prefix })}</div>
       <div class="hero-scrim" aria-hidden="true"></div>
       <div class="hero-body">
-        <div class="meta-row"><span class="badge">THE BIG STORY</span>${lead.beat ? `<span class="meta-topic">${escapeHtml(lead.beat)}</span>` : ''}</div>
+        <div class="meta-row"><span class="badge">${escapeHtml(labels.bigStory)}</span>${lead.beat ? `<span class="meta-topic">${escapeHtml(lead.beat)}</span>` : ''}</div>
         <h2 class="hero-title">${escapeHtml(lead.headline)}</h2>
         ${leadExcerpt ? `<p class="hero-desc">${escapeHtml(leadExcerpt)}</p>` : ''}
         <div class="hero-foot">
-          <span class="hero-foot-meta">${escapeHtml(lead.locationDisplay || ed.shortLabel)} &middot; ${leadMins} min read</span>
+          <span class="hero-foot-meta">${escapeHtml(lead.locationDisplay || ed.shortLabel)} &middot; <span class="nowrap-meta" aria-label="${escapeHtml(labels.readTimeAriaFmt.replace('{n}', String(leadMins)))}"><span class="hero-read-full">${escapeHtml(labels.readTimeFmt.replace('{n}', String(leadMins)))}</span><span class="hero-read-short">${escapeHtml(labels.readTimeShortFmt.replace('{n}', String(leadMins)))}</span></span></span>
           <span class="btn-sharp-inline">${escapeHtml(labels.readReport)} &rarr;</span>
         </div>
       </div>
     </a></div>`;
 
+    const topLeadFullDate = formatReadableIstDate(topLead?.publishedAt, topLead?.lang);
+    const topLeadCompactDate = formatCompactIstDate(topLead?.publishedAt, topLead?.lang);
+    const topLeadTimeHtml = topLead?.publishedAt
+      ? `<time datetime="${escapeHtml(topLead.publishedAt)}" aria-label="${escapeHtml(topLeadFullDate)}" title="${escapeHtml(topLeadFullDate)}">${escapeHtml(topLeadCompactDate)}</time>`
+      : '';
     const topHeadlinesHtml = topLead ? `<section class="section-block" aria-label="${escapeHtml(labels.topHeadlines)}">
       <div class="section-bar">
         <div>
-          <p class="eyebrow-red">THE LATEST</p>
+          <p class="eyebrow-red">${escapeHtml(labels.theLatest)}</p>
           <h2 class="section-title">${escapeHtml(labels.topHeadlines)}</h2>
         </div>
         <a class="section-link" href="${edBase}headlines/">${escapeHtml(labels.viewAll)} &rarr;</a>
@@ -130,7 +137,7 @@ export function renderFeedPageHtml({
           <h3>${escapeHtml(topLead.headline)}</h3>
           ${(topLead.metaDescription || topLead.paragraphs?.[0]) ? `<p class="hl-lead-excerpt">${escapeHtml(topLead.metaDescription || topLead.paragraphs?.[0])}</p>` : ''}
           <div class="hl-lead-foot">
-            <span class="hl-lead-meta">${escapeHtml(topLead.locationDisplay || '')} &middot; ${escapeHtml(formatReadableIstDate(topLead.publishedAt, topLead.lang))}</span>
+            <span class="hl-lead-meta">${topLead.locationDisplay ? `${escapeHtml(topLead.locationDisplay)} &middot; ` : ''}${topLeadTimeHtml}</span>
             <span class="hl-lead-cta">${escapeHtml(labels.readReport)} &rarr;</span>
           </div>
         </a>
@@ -141,8 +148,8 @@ export function renderFeedPageHtml({
     </section>` : '';
 
     const tabsHtml = uniqueBeats.length
-      ? `<div class="cat-tabs" role="tablist" aria-label="Section tabs">
-          <button type="button" class="cat-tab active" data-cat-tab="all" role="tab">All</button>
+      ? `<div class="cat-tabs" role="tablist" aria-label="${escapeHtml(labels.filterBySection)}">
+          <button type="button" class="cat-tab active" data-cat-tab="all" role="tab">${escapeHtml(labels.allFilter)}</button>
           ${uniqueBeats.map(b => `<button type="button" class="cat-tab" data-cat-tab="${escapeHtml(b.toLowerCase())}" role="tab">${escapeHtml(b)}</button>`).join('\n')}
         </div>`
       : '';
@@ -150,7 +157,7 @@ export function renderFeedPageHtml({
     const latestNewsHtml = `<section class="section-block" style="border-top:1px solid var(--line);" data-tab-feed="1" data-page-size="4" aria-label="${escapeHtml(labels.latestNews)}">
       <div class="section-bar">
         <div>
-          <p class="eyebrow-red">LATEST UPDATES</p>
+          <p class="eyebrow-red">${escapeHtml(labels.latestUpdates)}</p>
           <h2 class="section-title">${escapeHtml(labels.latestNews)}</h2>
         </div>
         <a class="section-link" href="${edBase}latest/">${escapeHtml(labels.viewAll)} &rarr;</a>
@@ -168,7 +175,7 @@ export function renderFeedPageHtml({
       <div class="wire-list">
         ${latestRows.map(a => `<div data-cat-item="1" data-cat="${escapeHtml(String(a.beat || '').toLowerCase())}">${renderWireRowHtml(a, prefix)}</div>`).join('\n')}
       </div>
-      <button type="button" class="load-more-btn" data-load-more="1" hidden>${escapeHtml(labels.loadMore)}</button>
+      <button type="button" class="load-more-btn" data-load-more="1" data-more-label="${escapeHtml(labels.loadMoreFmt)}" hidden><span class="load-more-text">${escapeHtml(labels.loadMore)}</span></button>
     </section>`;
 
     bodyHtml = `<div class="container">
@@ -206,6 +213,7 @@ export function renderFeedPageHtml({
     gscToken,
     headerProps: { activeNav: 'edition-home', edition: ed, editionPrefix: edBase },
     mainHtml: bodyHtml,
-    fullBleed: true
+    fullBleed: true,
+    teChromeOnly: ed.lang === 'en' && !/[\u0C00-\u0C7F]/.test(bodyHtml)
   });
 }

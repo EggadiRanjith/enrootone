@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 248,
   "seen": {
-    "s_42414b94": 1798163187967,
     "s_ca013428": 1798184791945,
     "s_ddf929da": 1798206418675,
     "s_251c2d70": 1798212216287,
@@ -12,9 +11,48 @@
     "s_ac317ac9": 1798357589659,
     "s_615e1c7c": 1798379181993,
     "s_26821bcd": 1798386072986,
-    "s_a07c8e02": 1798422377275
+    "s_a07c8e02": 1798422377275,
+    "s_21fd782b": 1798443991957
   },
   "published": [
+    {
+      "id": "s_21fd782b",
+      "channelId": "telugu",
+      "regionHint": "andhra-pradesh",
+      "geo": "Amaravati, Andhra Pradesh, Andhra Pradesh",
+      "beat": "Tech & Industry",
+      "audience": "Investors, Taxpayers & Savers",
+      "title": "ఏపీలో పెట్టుబడులకు 5 కీలక సంస్కరణలు! 3 రోజుల్లోనే ఎంఎస్‌ఎంఈ అనుమతులు, నాలా రద్దు",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/the-target-is-to-achieve-rs-12-lakh-crores-by-november/1799/126237185",
+      "presetId": "post-001",
+      "category": "BIG STORY",
+      "kicker": "BIG STORY",
+      "sheetLocation": "Amaravati, Andhra Pradesh",
+      "viralityAngle": "SAVABLE_GUIDE",
+      "priority": "2-HIGH",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": "",
+      "mode": "carousel",
+      "slides": 3,
+      "durationSeconds": null,
+      "hookTrimSec": 0,
+      "headlineLength": 80,
+      "istHour": 13,
+      "isIncidentVideo": false,
+      "aiUsed": false,
+      "mediaSource": "gemini_editorial",
+      "mediaCredit": "Illustrative Visual: EnrootOne Desk",
+      "mediaAudit": [
+        "Gemini image OK: https://lh3.googleusercontent.com/d/1hFr0cpWUt2y6aeXBNWd_jvl-QXtiLuPL (1152x864)"
+      ],
+      "facebookId": "1340993485760400_122129040069489140",
+      "instagramId": "17925788970530939",
+      "instagramPermalink": "https://www.instagram.com/p/Dhe_5mVjzgW/",
+      "instagramCommentId": "17899520595621460",
+      "facebookCommentId": "122129040069489140_1701001088473768",
+      "instagramStoryId": "18137741206707884",
+      "at": 1798443991957
+    },
     {
       "id": "s_a07c8e02",
       "channelId": "telugu",
@@ -429,40 +467,6 @@
       "instagramCommentId": "17902251051412956",
       "facebookCommentId": "122128515255489140_2199000774062631",
       "at": 1798184791945
-    },
-    {
-      "id": "s_42414b94",
-      "channelId": "telugu",
-      "regionHint": "telangana",
-      "geo": "Palnadu, Telangana",
-      "beat": "Health & Civic",
-      "audience": "Local Residents & Commuters",
-      "title": "పల్నాడులో నిపా వైరస్ నిర్ధారణ కాలేదు: వదంతులు నమ్మొద్దన్న కలెక్టర్, వైద్య శాఖ",
-      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/authorities-alert-on-the-spread-of-rumors-that-nipah-virus-was-the-cause-of-death-of-a-young-man/1799/126234943",
-      "presetId": "post-001",
-      "category": "ALERT",
-      "kicker": "ALERT",
-      "sheetLocation": "Palnadu",
-      "viralityAngle": "STRICT_FACTUAL",
-      "priority": "2-HIGH",
-      "formatTarget": "CAROUSEL_ONLY",
-      "abVariant": "",
-      "mode": "carousel",
-      "slides": 3,
-      "durationSeconds": null,
-      "hookTrimSec": 0,
-      "headlineLength": 77,
-      "istHour": 7,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "news_image",
-      "mediaCredit": "Photo: Eenadu",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1oMU4T3KlW8U5B6E72_noIawn-x0N4gyg (1152x864)"
-      ],
-      "facebookId": "1340993485760400_122128480905489140",
-      "instagramId": "17918175963595555",
-      "at": 1798163187967
     }
   ],
   "failed": [],

@@ -40,12 +40,14 @@ export function renderHeaderHtml({ prefix = './', activeNav = 'home', edition = 
 
   const editionSwitcherLinks = EDITIONS.map(ed => {
     const isAct = edition && edition.id === ed.id;
-    return `<a class="nav-quiet-link${isAct ? ' active' : ''}"${ed.lang !== 'en' ? ` lang="${escapeHtml(ed.lang)}"` : ''} href="${prefix}${ed.route}/">${escapeHtml(ed.shortLabel)}</a>`;
+    const lbl = edition?.lang === 'te' && ed.id === 'india' ? 'భారత్' : ed.shortLabel;
+    return `<a class="nav-quiet-link${isAct ? ' active' : ''}"${ed.lang !== 'en' ? ` lang="${escapeHtml(ed.lang)}"` : ''} href="${prefix}${ed.route}/">${escapeHtml(lbl)}</a>`;
   }).join('\n        ');
 
   const drawerEditionsHtml = EDITIONS.map(ed => {
     const act = edition?.id === ed.id;
-    return `<a class="${act ? 'drawer-link active' : 'drawer-link'}"${ed.lang !== 'en' ? ` lang="${escapeHtml(ed.lang)}"` : ''} href="${prefix}${ed.route}/">${escapeHtml(ed.nativeLabel)}</a>`;
+    const lbl = edition?.lang === 'te' && ed.id === 'india' ? 'భారత్ · ఆంగ్లం' : ed.nativeLabel;
+    return `<a class="${act ? 'drawer-link active' : 'drawer-link'}"${ed.lang !== 'en' ? ` lang="${escapeHtml(ed.lang)}"` : ''} href="${prefix}${ed.route}/">${escapeHtml(lbl)}</a>`;
   }).join('\n        ');
 
   const mobileTabsHtml = navItems.map(item =>
@@ -59,14 +61,14 @@ export function renderHeaderHtml({ prefix = './', activeNav = 'home', edition = 
   <div class="container header-bar-inner">
     <a class="brand" href="${edition ? navEdBase : prefix}">
       <span class="brand-mark"><img src="${prefix}assets/logo-avatar.webp" alt="" width="36" height="36" decoding="async"></span>
-      <span class="brand-name">Enroot<span class="brand-accent">One</span></span>
+      <span class="brand-name">${edition?.lang === 'te' ? 'ఎన్‌రూట్‌<span class="brand-accent">వన్</span>' : 'Enroot<span class="brand-accent">One</span>'}</span>
     </a>
     <nav class="nav-links" aria-label="${escapeHtml(labels.navMainAria)}">
       ${desktopNavHtml}
     </nav>
     <div class="nav-primary-wrap">
       <div class="nav-secondary" aria-label="${escapeHtml(labels.editionsLabel)}">
-        <a class="nav-quiet-link${!edition && activeNav === 'home' ? ' active' : ''}" href="${prefix}">${escapeHtml(edition ? 'All' : 'All')}</a>
+        <a class="nav-quiet-link${!edition && activeNav === 'home' ? ' active' : ''}" href="${prefix}">${escapeHtml(edition?.lang === 'te' ? 'అన్నీ' : 'All')}</a>
         ${editionSwitcherLinks}
       </div>
       <div class="header-actions">
@@ -126,20 +128,26 @@ export function renderHeaderHtml({ prefix = './', activeNav = 'home', edition = 
 }
 
 export function renderFooterHtml({ prefix = './', edition = null }) {
-  const editionsHtml = EDITIONS.map(ed => `<a class="footer-edition-row" href="${prefix}${ed.route}/">
-              <span><span class="footer-edition-title"${ed.lang !== 'en' ? ` lang="${escapeHtml(ed.lang)}"` : ''}>${escapeHtml(ed.nativeLabel)}</span><span class="footer-edition-sub"${ed.lang !== 'en' ? ` lang="${escapeHtml(ed.lang)}"` : ''}>${escapeHtml(ed.subtitle)}</span></span>
-              <span class="footer-edition-code">${escapeHtml(ed.code)}</span>
-            </a>`).join('\n            ');
+  const isTePage = edition?.lang === 'te';
+  const editionsHtml = EDITIONS.map(ed => {
+    const title = isTePage && ed.id === 'india' ? 'భారత్ · ఆంగ్లం' : ed.nativeLabel;
+    const sub = isTePage && ed.id === 'india' ? 'జాతీయ విధానాలు, ఆర్థికం, ఉద్యోగాలు, సైన్స్ & పౌర వార్తలు' : ed.subtitle;
+    const code = isTePage ? (ed.id === 'india' ? 'ఆంగ్లం' : 'తెలుగు') : ed.code;
+    return `<a class="footer-edition-row" href="${prefix}${ed.route}/">
+              <span><span class="footer-edition-title"${ed.lang !== 'en' && !isTePage ? ` lang="${escapeHtml(ed.lang)}"` : ''}>${escapeHtml(title)}</span><span class="footer-edition-sub"${ed.lang !== 'en' && !isTePage ? ` lang="${escapeHtml(ed.lang)}"` : ''}>${escapeHtml(sub)}</span></span>
+              <span class="footer-edition-code">${escapeHtml(code)}</span>
+            </a>`;
+  }).join('\n            ');
 
   const socialItems = [];
   if (!edition || edition.id === 'telugu') {
-    socialItems.push(`<a href="https://www.facebook.com/1340993485760400" target="_blank" rel="noopener noreferrer" aria-label="${edition?.id === 'telugu' ? 'Facebook తెలుగు' : 'Facebook Telugu'}" title="${edition?.id === 'telugu' ? 'Facebook తెలుగు' : 'Facebook Telugu'}">${iconSvg('fb', 17)}</a>`);
-    socialItems.push(`<a href="${prefix}te/reels/" aria-label="${edition?.id === 'telugu' ? 'EnrootOne తెలుగు రీల్స్' : 'EnrootOne Telugu Reels'}" title="${edition?.id === 'telugu' ? 'EnrootOne తెలుగు రీల్స్' : 'EnrootOne Telugu Reels'}">${iconSvg('reels', 17)}</a>`);
+    socialItems.push(`<a href="https://www.facebook.com/1340993485760400" target="_blank" rel="noopener noreferrer" aria-label="${isTePage ? 'ఫేస్‌బుక్ తెలుగు' : 'Facebook Telugu'}" title="${isTePage ? 'ఫేస్‌బుక్ తెలుగు' : 'Facebook Telugu'}">${iconSvg('fb', 17)}</a>`);
+    socialItems.push(`<a href="${prefix}te/reels/" aria-label="${isTePage ? 'ఎన్‌రూట్‌వన్ తెలుగు రీల్స్' : 'EnrootOne Telugu Reels'}" title="${isTePage ? 'ఎన్‌రూట్‌వన్ తెలుగు రీల్స్' : 'EnrootOne Telugu Reels'}">${iconSvg('reels', 17)}</a>`);
   }
   if (!edition || edition.id === 'india') {
     socialItems.push(`<a href="https://www.facebook.com/1298533613339134" target="_blank" rel="noopener noreferrer" aria-label="Facebook India" title="Facebook India">${iconSvg('fb', 17)}</a>`);
   }
-  const socialsAria = edition?.id === 'telugu' ? 'సోషల్ లింక్‌లు' : 'Social Links';
+  const socialsAria = isTePage ? 'సోషల్ లింక్‌లు' : 'Social Links';
 
   const fLabels = (edition || getEditionById('india')).labels;
   return `<footer class="site-footer">
@@ -148,7 +156,7 @@ export function renderFooterHtml({ prefix = './', edition = null }) {
       <div class="footer-brand-block">
         <a class="brand footer-brand" href="${prefix}">
           <span class="brand-mark"><img src="${prefix}assets/logo-avatar.webp" alt="" width="36" height="36" decoding="async"></span>
-          <span class="brand-name">Enroot<span class="brand-accent">One</span></span>
+          <span class="brand-name">${isTePage ? 'ఎన్‌రూట్‌<span class="brand-accent">వన్</span>' : 'Enroot<span class="brand-accent">One</span>'}</span>
         </a>
         <p class="footer-tagline">${escapeHtml(fLabels.footerTagline)}</p>
         <p class="footer-brand-copy">${escapeHtml(fLabels.footerCopy)}</p>
@@ -174,7 +182,7 @@ export function renderFooterHtml({ prefix = './', edition = null }) {
       </div>
     </div>
     <div class="footer-bottom">
-      <span>&copy; 2026 EnrootOne</span>
+      <span>&copy; 2026 ${isTePage ? 'ఎన్‌రూట్‌వన్' : 'EnrootOne'}</span>
       <div class="footer-socials" aria-label="${socialsAria}">
         ${socialItems.join('\n        ')}
       </div>

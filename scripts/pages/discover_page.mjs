@@ -86,7 +86,7 @@ export function renderDiscoverPageHtml({
 
   return renderHtmlShell({
     lang: ed.lang,
-    title: `${labels.discover} ${ed.shortLabel} — EnrootOne`,
+    title: `${labels.discover} ${ed.shortLabel} — ${ed.lang === 'te' ? 'ఎన్‌రూట్‌వన్' : 'EnrootOne'}`,
     description: labels.exploreSub,
     canonicalUrl: resolveCanonicalUrl(siteOrigin, `${ed.route}/explore/`),
     ogLocale: ed.locale,
@@ -120,8 +120,8 @@ export function renderCategoryPageHtml({
   const subTabs = [...new Set(group.items.map(a => String(a.city || a.state || '').trim()).filter(Boolean))].slice(0, 6);
 
   const mainHtml = `<section class="section-block section-block-tight" data-tab-feed="1" data-page-size="8">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${edBase}">${escapeHtml(ed.shortLabel)}</a><span>&rsaquo;</span><a href="${edBase}explore/">${escapeHtml(labels.discover)}</a><span>&rsaquo;</span><span>${escapeHtml(group.label)}</span></nav>
-    <p class="eyebrow-red">${escapeHtml(ed.badgeLabel)} &middot; ${escapeHtml(group.eyebrow || 'SECTION')}</p>
+    <nav class="breadcrumbs" aria-label="${ed.lang === 'te' ? 'మార్గదర్శి' : 'Breadcrumb'}"><a href="${edBase}">${escapeHtml(ed.shortLabel)}</a><span>&rsaquo;</span><a href="${edBase}explore/">${escapeHtml(labels.discover)}</a><span>&rsaquo;</span><span>${escapeHtml(group.label)}</span></nav>
+    <p class="eyebrow-red">${escapeHtml(ed.badgeLabel)} &middot; ${escapeHtml(group.eyebrow || (ed.lang === 'te' ? 'విభాగం' : 'SECTION'))}</p>
     <h1 class="section-title" style="font-size:clamp(1.7rem,6.5vw,2.3rem);margin-bottom:8px;">${escapeHtml(group.label)}</h1>
     <p style="margin:0 0 18px;font-size:14.5px;color:var(--muted);max-width:52ch;">${escapeHtml(group.description || '')}</p>
 
@@ -152,8 +152,8 @@ export function renderCategoryPageHtml({
 
   return renderHtmlShell({
     lang: ed.lang,
-    title: `${group.label} (${ed.shortLabel}) — EnrootOne`,
-    description: `${ed.nativeLabel}: ${group.description || `Latest verified reports in ${group.label}.`}`,
+    title: `${group.label} (${ed.shortLabel}) — ${ed.lang === 'te' ? 'ఎన్‌రూట్‌వన్' : 'EnrootOne'}`,
+    description: ed.lang === 'te' ? `${ed.nativeLabel}: ${group.description || `${group.label} తాజా నిర్ధారిత వార్తలు.`}` : `${ed.nativeLabel}: ${group.description || `Latest verified reports in ${group.label}.`}`,
     canonicalUrl: resolveCanonicalUrl(siteOrigin, `${ed.route}/category/${group.slug}/`),
     ogLocale: ed.locale,
     prefix,

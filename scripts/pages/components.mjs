@@ -47,16 +47,18 @@ export function resolveCoverTheme(article = {}) {
 }
 
 export function renderVideoBadge(article = {}) {
-  if (article?.youtubeId) return '<span class="badge video">SHORTS</span>';
-  if (article?.mode === 'video') return '<span class="badge video">REEL</span>';
+  const isTe = article?.lang === 'te' || article?.channelId === 'telugu';
+  if (article?.youtubeId) return `<span class="badge video">${isTe ? 'షార్ట్స్' : 'SHORTS'}</span>`;
+  if (article?.mode === 'video') return `<span class="badge video">${isTe ? 'రీల్' : 'REEL'}</span>`;
   return '';
 }
 
 export function renderCardPrimaryPill(article = {}) {
   const videoPill = renderVideoBadge(article);
   if (videoPill) return videoPill;
+  const isTe = article?.lang === 'te' || article?.channelId === 'telugu';
   if (article.keepForever || article.viralityAngle === 'SAVABLE_GUIDE') {
-    return '<span class="badge guide">GUIDE</span>';
+    return `<span class="badge guide">${isTe ? 'మార్గదర్శి' : 'GUIDE'}</span>`;
   }
   const isIndia = article.channelId === 'india';
   return `<span class="${isIndia ? 'badge india' : 'badge'}">${isIndia ? 'INDIA' : 'తెలుగు'}</span>`;
@@ -66,8 +68,9 @@ export function renderThumbnailMarkup(article, eager = false, { prefix = './', h
   const safeHeadline = escapeHtml(article.headline);
   const isIndia = article.channelId === 'india';
   const theme = resolveCoverTheme(article);
-  const kickerTag = escapeHtml(article.beat || article.kicker || (article.mode === 'video' ? 'REEL' : (isIndia ? 'INDIA' : 'తెలుగు')));
-  const locText = escapeHtml(article.locationDisplay || (isIndia ? 'India' : 'Telangana & AP'));
+  const isTe = article?.lang === 'te' || article?.channelId === 'telugu';
+  const kickerTag = escapeHtml(article.beat || article.kicker || (article.mode === 'video' ? (isTe ? 'రీల్' : 'REEL') : (isIndia ? 'INDIA' : 'తెలుగు')));
+  const locText = escapeHtml(article.locationDisplay || (isIndia ? 'India' : 'తెలంగాణ & ఆంధ్రప్రదేశ్'));
   const fallbackHtml = `<div class="card-thumb-fallback cover-art theme-${theme.cls}${isIndia ? ' is-india' : ''}">
     <div class="cover-art-shape" aria-hidden="true"></div>
     <div class="cover-art-watermark" aria-hidden="true">${iconSvg(theme.icon, 96)}</div>
@@ -94,13 +97,15 @@ export function renderBreakingBandHtml(articles = [], prefix = './') {
     a && (/^(?:ALERT|BREAKING)$/i.test(String(a.kicker || '').trim()) || String(a.priority || '').startsWith('1-'))
   );
   if (!urgent) return '';
-  const stamp = /^ALERT$/i.test(String(urgent.kicker || '').trim()) ? 'ALERT' : 'BREAKING';
-  return `<div class="breaking-band" role="region" aria-label="Breaking Update">
+  const isTe = urgent?.lang === 'te' || urgent?.channelId === 'telugu';
+  const isAlert = /^ALERT$/i.test(String(urgent.kicker || '').trim());
+  const stamp = isAlert ? (isTe ? 'హెచ్చరిక' : 'ALERT') : (isTe ? 'బ్రేకింగ్' : 'BREAKING');
+  return `<div class="breaking-band" role="region" aria-label="${isTe ? 'తాజా బ్రేకింగ్' : 'Breaking Update'}">
   <div class="container breaking-inner">
     <span class="breaking-stamp">${stamp}</span>
     <a class="breaking-link" lang="${escapeHtml(urgent.lang || 'en')}" href="${prefix}${resolveArticleRelPath(urgent)}">
       <span class="breaking-text">${escapeHtml(urgent.headline)}</span>
-      <span class="breaking-cta" aria-hidden="true">Read &rarr;</span>
+      <span class="breaking-cta" aria-hidden="true">${isTe ? 'చదవండి' : 'Read'} &rarr;</span>
     </a>
   </div>
 </div>`;
@@ -171,7 +176,8 @@ export function renderReelsCinemaBandHtml({
     <div class="reels-track" role="list">
       ${items.map(item => {
         const isIndia = item.channelId === 'india';
-        const modeLabel = item.youtubeId ? 'SHORTS' : 'REEL';
+        const isTe = item.lang === 'te' || item.channelId === 'telugu';
+        const modeLabel = item.youtubeId ? (isTe ? 'షార్ట్స్' : 'SHORTS') : (isTe ? 'రీల్' : 'REEL');
         const imgSrc = resolveWebAssetUrl(item.imageUrl, { prefix });
         const href = `${prefix}${resolveArticleRelPath(item)}`;
         const theme = resolveCoverTheme(item);
@@ -179,14 +185,14 @@ export function renderReelsCinemaBandHtml({
           <div class="reel-poster${imgSrc ? ' has-img' : ''}">
             ${imgSrc
               ? `<div class="card-thumb-fallback cover-art theme-${theme.cls}"><div class="cover-art-shape" aria-hidden="true"></div><div class="cover-art-icon" aria-hidden="true">${iconSvg(theme.icon, 24)}</div></div><img class="media-img" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.headline)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onload="this.classList.add('is-loaded');" onerror="this.style.display='none';">`
-              : `<div class="card-thumb-fallback cover-art theme-${theme.cls}"><div class="cover-art-shape" aria-hidden="true"></div><div class="cover-art-watermark" aria-hidden="true">${iconSvg(theme.icon, 92)}</div><div class="cover-art-icon" aria-hidden="true">${iconSvg(theme.icon, 26)}</div><div class="cover-art-meta"><div class="fallback-title">${escapeHtml(item.beat || (isIndia ? 'India' : 'Telugu'))}</div></div></div>`}
+              : `<div class="card-thumb-fallback cover-art theme-${theme.cls}"><div class="cover-art-shape" aria-hidden="true"></div><div class="cover-art-watermark" aria-hidden="true">${iconSvg(theme.icon, 92)}</div><div class="cover-art-icon" aria-hidden="true">${iconSvg(theme.icon, 26)}</div><div class="cover-art-meta"><div class="fallback-title">${escapeHtml(item.beat || (isIndia ? 'India' : 'తెలుగు'))}</div></div></div>`}
             <div class="reel-poster-scrim" aria-hidden="true"></div>
             <span class="reel-badge-top">${modeLabel}</span>
             <span class="reel-play-glyph" aria-hidden="true">${playIconSvg(14)}</span>
           </div>
           <div class="reel-card-body">
             <h3 class="reel-card-title">${escapeHtml(item.headline)}</h3>
-            <span class="reel-card-meta">${escapeHtml(item.locationDisplay || (isIndia ? 'India' : 'TS & AP'))}</span>
+            <span class="reel-card-meta">${escapeHtml(item.locationDisplay || (isIndia ? 'India' : 'తెలంగాణ & ఏపీ'))}</span>
           </div>
         </a>`;
       }).join('\n')}

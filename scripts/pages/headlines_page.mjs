@@ -65,7 +65,7 @@ export function renderHeadlinesPageHtml({
       </div>
       <div class="edition-masthead-time">
         <span class="edition-masthead-date">${escapeHtml(formatCompactEditionDate(ed.lang))}</span>
-        <span class="edition-masthead-ist">${escapeHtml(formatIstTime(articles[0]?.publishedAt || ''))}</span>
+        <span class="edition-masthead-ist">${escapeHtml(formatIstTime(articles[0]?.publishedAt || '', ed.lang))}</span>
       </div>
     </div>
 
@@ -104,8 +104,8 @@ export function renderHeadlinesPageHtml({
 
   return renderHtmlShell({
     lang: ed.lang,
-    title: `${labels.headlinesTitle} — EnrootOne`,
-    description: `Browse important ${ed.shortLabel} headlines sorted by section and verified publication date.`,
+    title: `${labels.headlinesTitle} — ${ed.lang === 'te' ? 'ఎన్‌రూట్‌వన్' : 'EnrootOne'}`,
+    description: ed.lang === 'te' ? 'విభాగం మరియు తేదీ వారీగా ప్రధాన తెలుగు వార్తలు.' : `Browse important ${ed.shortLabel} headlines sorted by section and verified publication date.`,
     canonicalUrl: resolveCanonicalUrl(siteOrigin, `${ed.route}/headlines/`),
     ogLocale: ed.locale,
     prefix,
@@ -167,8 +167,8 @@ export function renderLatestWirePageHtml({
 
   return renderHtmlShell({
     lang: ed.lang,
-    title: `${labels.latestTitle} — EnrootOne`,
-    description: `Chronological stream of the latest verified EnrootOne ${ed.shortLabel} reports.`,
+    title: `${labels.latestTitle} — ${ed.lang === 'te' ? 'ఎన్‌రూట్‌వన్' : 'EnrootOne'}`,
+    description: ed.lang === 'te' ? 'తాజా తెలుగు వార్తల సమయానుసార ప్రవాహం.' : `Chronological stream of the latest verified EnrootOne ${ed.shortLabel} reports.`,
     canonicalUrl: resolveCanonicalUrl(siteOrigin, `${ed.route}/latest/`),
     ogLocale: ed.locale,
     prefix,

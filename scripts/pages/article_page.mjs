@@ -74,9 +74,11 @@ export function renderArticlePageHtml({
     ? `https://www.youtube.com/shorts/${encodeURIComponent(article.youtubeId)}`
     : '';
   const igEmbedUrl = !article.youtubeId ? extractInstagramReelEmbedUrl(safeIgUrl) : '';
+  const isTePage = ed.lang === 'te';
+  const brandText = isTePage ? 'ఎన్‌రూట్‌వన్' : 'EnrootOne';
   const reelButtonsHtml = (youtubeUrl || (article.mode === 'video' && (safeIgUrl || safeFbUrl)))
     ? `<section class="reel-callout" aria-label="${escapeHtml(youtubeUrl ? labels.watchYt : labels.watchReelLabel)}">
-        <div class="reel-callout-head"><span class="badge video">${youtubeUrl ? 'SHORTS' : 'REEL'}</span><span>${escapeHtml(youtubeUrl ? labels.watchYt : labels.watchReelLabel)}</span></div>
+        <div class="reel-callout-head"><span class="badge video">${youtubeUrl ? (isTePage ? 'షార్ట్స్' : 'SHORTS') : (isTePage ? 'రీల్' : 'REEL')}</span><span>${escapeHtml(youtubeUrl ? labels.watchYt : labels.watchReelLabel)}</span></div>
         <div class="reel-callout-actions">
           ${youtubeUrl ? `<a class="btn-sharp btn-sharp-primary" href="${escapeHtml(youtubeUrl)}" target="_blank" rel="noopener noreferrer">${playIconSvg(13)} ${escapeHtml(labels.watchYt)} &rarr;</a>` : ''}
           ${!youtubeUrl && igEmbedUrl ? `<button type="button" class="reel-play-btn" id="play-ig-reel-btn" data-embed="${escapeHtml(igEmbedUrl)}" aria-expanded="false">${playIconSvg(13)} ${escapeHtml(labels.playClip)}</button>` : ''}
@@ -87,7 +89,7 @@ export function renderArticlePageHtml({
       </section>`
     : '';
 
-  const heroOrVideoHtml = `${article.imageUrl ? `<figure class="article-hero">${renderThumbnailMarkup(article, true, { prefix })}</figure>${article.imageCredit ? `<div class="article-hero-caption"><span>${escapeHtml(article.imageCredit)}</span><span>EnrootOne</span></div>` : ''}` : ''}${reelButtonsHtml}`;
+  const heroOrVideoHtml = `${article.imageUrl ? `<figure class="article-hero">${renderThumbnailMarkup(article, true, { prefix })}</figure>${article.imageCredit ? `<div class="article-hero-caption"><span>${escapeHtml(article.imageCredit)}</span><span>${brandText}</span></div>` : ''}` : ''}${reelButtonsHtml}`;
 
   const cleanHighlights = filterHighlightItems(article.highlights);
   const highlightsHtml = cleanHighlights.length
@@ -120,9 +122,9 @@ export function renderArticlePageHtml({
       ${safeSourceUrl
         ? `<a class="source-row" href="${escapeHtml(safeSourceUrl)}" target="_blank" rel="nofollow noopener noreferrer">${iconSvg('landmark', 19)}<div style="flex:1;min-width:0;"><strong>${escapeHtml(article.publisher || ed.deskName)}</strong><span>${escapeHtml(labels.primarySourceRef)}</span></div>${iconSvg('external', 15)}</a>`
         : `<div class="source-row">${iconSvg('fileText', 19)}<div style="flex:1;min-width:0;"><strong>${escapeHtml(article.publisher || ed.deskName)}</strong><span>${escapeHtml(labels.verifiedDeskReport)}</span></div></div>`}
-      ${youtubeUrl ? `<a class="source-row" href="${escapeHtml(youtubeUrl)}" target="_blank" rel="noopener noreferrer">${iconSvg('yt', 18)}<div style="flex:1;min-width:0;"><strong>YouTube Shorts</strong><span>${escapeHtml(labels.origVideoOn)}</span></div>${iconSvg('external', 15)}</a>` : ''}
-      ${safeIgUrl ? `<a class="source-row" href="${escapeHtml(safeIgUrl)}" target="_blank" rel="noopener">${iconSvg('ig', 18)}<div style="flex:1;min-width:0;"><strong>Instagram</strong><span>${escapeHtml(labels.origPostOn)}</span></div>${iconSvg('external', 15)}</a>` : ''}
-      ${safeFbUrl ? `<a class="source-row" href="${escapeHtml(safeFbUrl)}" target="_blank" rel="noopener">${iconSvg('fb', 18)}<div style="flex:1;min-width:0;"><strong>Facebook</strong><span>${escapeHtml(labels.origPostOn)}</span></div>${iconSvg('external', 15)}</a>` : ''}
+      ${youtubeUrl ? `<a class="source-row" href="${escapeHtml(youtubeUrl)}" target="_blank" rel="noopener noreferrer">${iconSvg('yt', 18)}<div style="flex:1;min-width:0;"><strong>${isTePage ? 'యూట్యూబ్ షార్ట్స్' : 'YouTube Shorts'}</strong><span>${escapeHtml(labels.origVideoOn)}</span></div>${iconSvg('external', 15)}</a>` : ''}
+      ${safeIgUrl ? `<a class="source-row" href="${escapeHtml(safeIgUrl)}" target="_blank" rel="noopener">${iconSvg('ig', 18)}<div style="flex:1;min-width:0;"><strong>${isTePage ? 'ఇన్‌స్టాగ్రామ్' : 'Instagram'}</strong><span>${escapeHtml(labels.origPostOn)}</span></div>${iconSvg('external', 15)}</a>` : ''}
+      ${safeFbUrl ? `<a class="source-row" href="${escapeHtml(safeFbUrl)}" target="_blank" rel="noopener">${iconSvg('fb', 18)}<div style="flex:1;min-width:0;"><strong>${isTePage ? 'ఫేస్‌బుక్' : 'Facebook'}</strong><span>${escapeHtml(labels.origPostOn)}</span></div>${iconSvg('external', 15)}</a>` : ''}
     </div>
   </section>`;
 
@@ -144,7 +146,7 @@ export function renderArticlePageHtml({
   </div>`;
 
   const mainHtml = `<div class="article-single-col">
-    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="${prefix}">EnrootOne</a><span aria-hidden="true">&rsaquo;</span><a href="${edBase}">${escapeHtml(ed.shortLabel)}</a>${article.beat ? `<span aria-hidden="true">&rsaquo;</span><span>${escapeHtml(article.beat)}</span>` : ''}</nav>
+    <nav class="breadcrumbs" aria-label="${isTePage ? 'మార్గదర్శి' : 'Breadcrumb'}"><a href="${prefix}">${brandText}</a><span aria-hidden="true">&rsaquo;</span><a href="${edBase}">${escapeHtml(ed.shortLabel)}</a>${article.beat ? `<span aria-hidden="true">&rsaquo;</span><span>${escapeHtml(article.beat)}</span>` : ''}</nav>
     <article class="article-main" data-sensitive="${article.isSensitive ? 'true' : 'false'}">
       <div class="meta-row">${renderCardPrimaryPill(article)}${article.beat ? `<span class="meta-topic">${escapeHtml(article.beat)}</span>` : ''}<span class="meta-sep">&middot;</span><span>${escapeHtml(labels.readTimeFmt.replace('{n}', String(readMins)))}</span></div>
       <h1 class="article-headline">${escapeHtml(article.headline)}</h1>
@@ -174,12 +176,12 @@ export function renderArticlePageHtml({
     function done(b,o){if(!b.classList.contains('byline-icon-btn'))b.textContent=tr('copiedBtn','Copied!');if(window.showEnrootToast)window.showEnrootToast(tr('linkCopied','Story link copied'),'success');if(!b.classList.contains('byline-icon-btn'))setTimeout(function(){b.textContent=o;},1800);}
     for(var i=0;i<btns.length;i++){(function(b){var o=b.textContent;b.addEventListener('click',function(){var u=window.location.href;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){done(b,o);});}});})(btns[i]);}
     var pb=document.getElementById('play-ig-reel-btn'),st=document.getElementById('inline-reel-stage');
-    if(pb&&st){pb.addEventListener('click',function(){var src=pb.getAttribute('data-embed');if(!src)return;var open=!st.hasAttribute('hidden');if(open){st.setAttribute('hidden','');pb.setAttribute('aria-expanded','false');pb.innerHTML='${playIconSvg(13).replace(/'/g, "\\'")} ${escapeHtml(labels.playClip)}';return;}st.removeAttribute('hidden');pb.setAttribute('aria-expanded','true');pb.textContent='${escapeHtml(labels.hideClip)}';if(!st.querySelector('iframe')){st.innerHTML='<div class="video-stage"><div class="video-loader" role="status"><div class="spinner-ring" aria-hidden="true"></div><span>Loading Reel player…</span></div><iframe src="'+src.replace(/"/g,'&quot;')+'" title="${escapeHtml(String(article.headline || '').replace(/[\r\n]+/g, ' ').replace(/\\/g, ' ')).replace(/'/g, '')}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>';var fr=st.querySelector('iframe'),ld=st.querySelector('.video-loader');if(fr){fr.addEventListener('load',function(){if(typeof navigator!=='undefined'&&navigator.onLine===false)return;fr.classList.add('is-loaded');if(ld)ld.setAttribute('hidden','');});}}});}
+    if(pb&&st){pb.addEventListener('click',function(){var src=pb.getAttribute('data-embed');if(!src)return;var open=!st.hasAttribute('hidden');if(open){st.setAttribute('hidden','');pb.setAttribute('aria-expanded','false');pb.innerHTML='${playIconSvg(13).replace(/'/g, "\\'")} ${escapeHtml(labels.playClip)}';return;}st.removeAttribute('hidden');pb.setAttribute('aria-expanded','true');pb.textContent='${escapeHtml(labels.hideClip)}';if(!st.querySelector('iframe')){st.innerHTML='<div class="video-stage"><div class="video-loader" role="status"><div class="spinner-ring" aria-hidden="true"></div><span>${escapeHtml(labels.loadingPlayer)}</span></div><iframe src="'+src.replace(/"/g,'&quot;')+'" title="${escapeHtml(String(article.headline || '').replace(/[\r\n]+/g, ' ').replace(/\\/g, ' ')).replace(/'/g, '')}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div>';var fr=st.querySelector('iframe'),ld=st.querySelector('.video-loader');if(fr){fr.addEventListener('load',function(){if(typeof navigator!=='undefined'&&navigator.onLine===false)return;fr.classList.add('is-loaded');if(ld)ld.setAttribute('hidden','');});}}});}
   })();</script>`;
 
   return renderHtmlShell({
     lang: article.lang || ed.lang,
-    title: `${article.seoTitle || article.headline} — EnrootOne`,
+    title: `${article.seoTitle || article.headline} — ${brandText}`,
     description: article.metaDescription || article.paragraphs?.[0] || article.headline,
     canonicalUrl,
     ogType: 'article',

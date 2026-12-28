@@ -74,8 +74,8 @@ export function renderSwiperPageHtml({
 
   return renderHtmlShell({
     lang: ed.lang,
-    title: `${labels.swiperTitle} — EnrootOne`,
-    description: `Swipe through concise, verified ${ed.shortLabel} image briefing cards.`,
+    title: `${labels.swiperTitle} — ${ed.lang === 'te' ? 'ఎన్‌రూట్‌వన్' : 'EnrootOne'}`,
+    description: ed.lang === 'te' ? 'తెలుగు క్విక్ వార్తా కార్డులను సులభంగా స్వైప్ చేసి చదవండి.' : `Swipe through concise, verified ${ed.shortLabel} image briefing cards.`,
     canonicalUrl: resolveCanonicalUrl(siteOrigin, `${ed.route}/swiper/`),
     ogLocale: ed.locale,
     prefix,
@@ -107,9 +107,10 @@ export function renderReelsHubPageHtml({
 
   const videos = articles.filter(a => a.mode === 'video' || a.youtubeId);
 
+  const isTe = ed.lang === 'te';
   const slidesHtml = videos.map((item, idx) => {
     const href = `${prefix}${resolveArticleRelPath(item)}`;
-    const modeLabel = item.youtubeId ? 'SHORTS' : 'REEL';
+    const modeLabel = item.youtubeId ? (isTe ? 'షార్ట్స్' : 'SHORTS') : (isTe ? 'రీల్' : 'REEL');
     const summary = item.metaDescription || item.paragraphs?.[0] || '';
     const safeIgUrl = sanitizeSafeHref(item.instagramUrl);
     const safeFbUrl = sanitizeSafeHref(item.facebookUrl);
@@ -136,8 +137,8 @@ export function renderReelsHubPageHtml({
             <div class="reel-snap-ctas">
               ${youtubeUrl ? `<a class="btn-sharp btn-sharp-primary" style="min-height:36px;padding:0 14px;font-size:12px;" href="${escapeHtml(youtubeUrl)}" target="_blank" rel="noopener noreferrer">${playIconSvg(12)} ${escapeHtml(labels.watchYt)}</a>` : ''}
               ${!youtubeUrl && safeIgUrl ? `<a class="btn-sharp btn-sharp-primary" style="min-height:36px;padding:0 14px;font-size:12px;" href="${escapeHtml(safeIgUrl)}" target="_blank" rel="noopener noreferrer">${playIconSvg(12)} ${escapeHtml(labels.watchOnIgBtn)}</a>` : ''}
-              ${youtubeUrl && safeIgUrl ? `<a class="btn-sharp" style="min-height:36px;padding:0 12px;font-size:12px;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:#fff;" href="${escapeHtml(safeIgUrl)}" target="_blank" rel="noopener noreferrer">Instagram</a>` : ''}
-              ${safeFbUrl ? `<a class="btn-sharp" style="min-height:36px;padding:0 12px;font-size:12px;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:#fff;" href="${escapeHtml(safeFbUrl)}" target="_blank" rel="noopener noreferrer">Facebook</a>` : ''}
+              ${youtubeUrl && safeIgUrl ? `<a class="btn-sharp" style="min-height:36px;padding:0 12px;font-size:12px;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:#fff;" href="${escapeHtml(safeIgUrl)}" target="_blank" rel="noopener noreferrer">${isTe ? 'ఇన్‌స్టాగ్రామ్' : 'Instagram'}</a>` : ''}
+              ${safeFbUrl ? `<a class="btn-sharp" style="min-height:36px;padding:0 12px;font-size:12px;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:#fff;" href="${escapeHtml(safeFbUrl)}" target="_blank" rel="noopener noreferrer">${isTe ? 'ఫేస్‌బుక్' : 'Facebook'}</a>` : ''}
               <a class="btn-sharp" style="min-height:36px;padding:0 12px;font-size:12px;background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.22);color:#fff;" href="${href}">${escapeHtml(labels.readReport)}</a>
             </div>
           </div>
@@ -157,8 +158,8 @@ export function renderReelsHubPageHtml({
 
   return renderHtmlShell({
     lang: ed.lang,
-    title: `${labels.reelsTitle} — EnrootOne`,
-    description: `Watch short-form EnrootOne ${ed.shortLabel} vertical video coverage directly inside the page.`,
+    title: `${labels.reelsTitle} — ${ed.lang === 'te' ? 'ఎన్‌రూట్‌వన్' : 'EnrootOne'}`,
+    description: ed.lang === 'te' ? 'ఎన్‌రూట్‌వన్ తెలుగు షార్ట్స్ & వీడియో వార్తలను చూడండి.' : `Watch short-form EnrootOne ${ed.shortLabel} vertical video coverage directly inside the page.`,
     canonicalUrl: resolveCanonicalUrl(siteOrigin, `${ed.route}/reels/`),
     ogLocale: ed.locale,
     prefix,

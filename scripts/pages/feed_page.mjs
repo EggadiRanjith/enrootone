@@ -186,7 +186,7 @@ export function renderFeedPageHtml({
         </div>
         <div class="edition-masthead-time">
           <span class="edition-masthead-date">${escapeHtml(formatCompactEditionDate(ed.lang))}</span>
-          <span class="edition-masthead-ist">${escapeHtml(formatIstTime(lead.publishedAt))}</span>
+          <span class="edition-masthead-ist">${escapeHtml(formatIstTime(lead.publishedAt, ed.lang))}</span>
         </div>
       </div>
       ${heroHtml}

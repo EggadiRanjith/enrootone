@@ -28,11 +28,42 @@ export function sanitizeSafeHref(raw = '') {
   return '';
 }
 
+function formatTeluguIstClock(d) {
+  try {
+    const parts = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Kolkata',
+      hour: 'numeric',
+      minute: '2-digit',
+      hour12: false
+    }).formatToParts(d);
+    const map = {};
+    for (const p of parts) map[p.type] = p.value;
+    const h24 = Number(map.hour || 0) % 24;
+    const min = map.minute || '00';
+    const h12 = h24 % 12 || 12;
+    const period = h24 < 12 ? 'ఉ.' : (h24 < 16 ? 'మ.' : (h24 < 19 ? 'సా.' : 'రా.'));
+    return `${period} ${h12}:${min}`;
+  } catch (_) {
+    return '';
+  }
+}
+
 export function formatReadableIstDate(iso = '', lang = 'en') {
   const ms = Date.parse(iso || '');
   if (!Number.isFinite(ms)) return '';
   try {
-    return new Date(ms).toLocaleString(lang === 'te' ? 'te-IN' : 'en-IN', {
+    const d = new Date(ms);
+    if (lang === 'te') {
+      const datePart = d.toLocaleDateString('te-IN', {
+        timeZone: 'Asia/Kolkata',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      });
+      const timePart = formatTeluguIstClock(d);
+      return `${datePart}, ${timePart}`.trim();
+    }
+    return d.toLocaleString('en-IN', {
       timeZone: 'Asia/Kolkata',
       day: 'numeric',
       month: 'short',
@@ -61,12 +92,14 @@ export function formatCompactIstDate(iso = '', lang = 'en') {
       month: 'short',
       ...(includeYear ? { year: 'numeric' } : {})
     });
-    const timePart = d.toLocaleTimeString('en-IN', {
-      timeZone: 'Asia/Kolkata',
-      hour: 'numeric',
-      minute: '2-digit',
-      hour12: true
-    }).toLowerCase();
+    const timePart = lang === 'te'
+      ? formatTeluguIstClock(d)
+      : d.toLocaleTimeString('en-IN', {
+          timeZone: 'Asia/Kolkata',
+          hour: 'numeric',
+          minute: '2-digit',
+          hour12: true
+        }).toLowerCase();
     return `${datePart} · ${timePart}`;
   } catch (_) {
     return formatReadableIstDate(iso, lang);
@@ -95,10 +128,13 @@ export function cleanLocationDisplay(raw = '') {
   return out.join(', ');
 }
 
-export function formatIstTime(iso = '') {
+export function formatIstTime(iso = '', lang = 'en') {
   const ms = Date.parse(iso || '');
   const d = Number.isFinite(ms) ? new Date(ms) : new Date();
   try {
+    if (lang === 'te') {
+      return `${formatTeluguIstClock(d)} (భా.స.)`;
+    }
     return d.toLocaleTimeString('en-IN', {
       timeZone: 'Asia/Kolkata',
       hour: '2-digit',
@@ -106,7 +142,7 @@ export function formatIstTime(iso = '') {
       hour12: true
     }).toUpperCase() + ' IST';
   } catch (_) {
-    return 'IST';
+    return lang === 'te' ? 'భా.స.' : 'IST';
   }
 }
 
@@ -161,8 +197,27 @@ export function formatIstDayParts(dateKeyOrIso = '', lang = 'en') {
   }
 }
 
+const TE_BEAT_SLUGS = {
+  'రాజకీయాలు': 'politics',
+  'సినిమా': 'cinema',
+  'ఆరోగ్యం & పౌర సేవలు': 'health-and-civic',
+  'నేరం & భద్రత': 'crime-and-safety',
+  'మెట్రో & రవాణా': 'metro-and-transport',
+  'ఆధ్యాత్మికం & తిరుమల': 'devotional-and-tirumala',
+  'క్రీడలు': 'sports',
+  'రైతులు & వ్యవసాయం': 'farmers-and-agri',
+  'పథకాలు & సంక్షేమం': 'schemes-and-welfare',
+  'ఆర్థికం & మార్కెట్లు': 'economy-and-markets',
+  'ఉద్యోగాలు & పరీక్షలు': 'jobs-and-exams',
+  'వాతావరణం & హెచ్చరిక': 'weather-and-alert',
+  'విధానం & పార్లమెంట్': 'policy-and-parliament',
+  'టెక్నాలజీ & అంతరిక్షం': 'tech-and-space',
+};
+
 export function slugifySegment(raw = '') {
-  return String(raw || '')
+  const clean = String(raw || '').trim();
+  if (TE_BEAT_SLUGS[clean]) return TE_BEAT_SLUGS[clean];
+  return clean
     .toLowerCase()
     .replace(/&/g, ' and ')
     .replace(/[^a-z0-9]+/g, '-')
@@ -196,17 +251,36 @@ export function collectCategoryGroups(articles = []) {
   };
 
   for (const a of articles || []) {
+    const isTe = a?.channelId === 'telugu' || a?.lang === 'te';
     const beat = String(a?.beat || '').trim();
     if (beat) {
       const slug = slugifySegment(beat);
-      addTo(slug, beat, a.channelId === 'telugu' ? 'తెలుగు విభాగం' : 'INDIA COVERAGE', `Latest verified reporting and explainers on ${beat}.`, a);
+      addTo(
+        slug,
+        beat,
+        isTe ? 'తెలుగు విభాగం' : 'INDIA COVERAGE',
+        isTe ? `${beat} విభాగానికి సంబంధించిన తాజా నిర్ధారిత వార్తలు, విశ్లేషణలు.` : `Latest verified reporting and explainers on ${beat}.`,
+        a
+      );
     }
     const hay = `${a?.state || ''} ${a?.locationDisplay || ''} ${a?.city || ''}`.toLowerCase();
-    if (hay.includes('telangana') || hay.includes('hyderabad') || hay.includes('warangal') || hay.includes('karimnagar')) {
-      addTo('telangana', 'Telangana', 'REGIONAL INDIA', 'Developments, policy decisions, civic updates and stories across Telangana.', a);
+    if (hay.includes('telangana') || hay.includes('hyderabad') || hay.includes('warangal') || hay.includes('karimnagar') || hay.includes('తెలంగాణ') || hay.includes('హైదరాబాద్') || hay.includes('వరంగల్') || hay.includes('నల్గొండ') || hay.includes('మహబూబ్')) {
+      addTo(
+        'telangana',
+        isTe ? 'తెలంగాణ' : 'Telangana',
+        isTe ? 'తెలుగు రాష్ట్రాలు' : 'REGIONAL INDIA',
+        isTe ? 'తెలంగాణకు సంబంధించిన ప్రభుత్వ నిర్ణయాలు, పౌర అప్‌డేట్లు, ముఖ్య వార్తలు.' : 'Developments, policy decisions, civic updates and stories across Telangana.',
+        a
+      );
     }
-    if (hay.includes('andhra') || hay.includes('amaravati') || hay.includes('vijayawada') || hay.includes('visakhapatnam') || hay.includes('tirupati')) {
-      addTo('andhra-pradesh', 'Andhra Pradesh', 'REGIONAL INDIA', 'Developments, policy decisions, civic updates and stories across Andhra Pradesh.', a);
+    if (hay.includes('andhra') || hay.includes('amaravati') || hay.includes('vijayawada') || hay.includes('visakhapatnam') || hay.includes('tirupati') || hay.includes('ఆంధ్రప్రదేశ్') || hay.includes('అమరావతి') || hay.includes('విజయవాడ') || hay.includes('విశాఖపట్నం') || hay.includes('తిరుపతి') || hay.includes('గుంటూరు') || hay.includes('కడప')) {
+      addTo(
+        'andhra-pradesh',
+        isTe ? 'ఆంధ్రప్రదేశ్' : 'Andhra Pradesh',
+        isTe ? 'తెలుగు రాష్ట్రాలు' : 'REGIONAL INDIA',
+        isTe ? 'ఆంధ్రప్రదేశ్‌కు సంబంధించిన ప్రభుత్వ నిర్ణయాలు, పౌర అప్‌డేట్లు, ముఖ్య వార్తలు.' : 'Developments, policy decisions, civic updates and stories across Andhra Pradesh.',
+        a
+      );
     }
   }
 

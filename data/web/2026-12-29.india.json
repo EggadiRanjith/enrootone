@@ -4,6 +4,74 @@
   "channelId": "india",
   "articles": [
     {
+      "id": "s_61cca7d9",
+      "slug": "isro-gaganyaan-1-orbital-module-clears-vibration-test-2027",
+      "channelId": "india",
+      "lang": "en",
+      "mode": "carousel",
+      "istDate": "2026-12-29",
+      "publishedAt": "2026-12-29T07:43:00.000Z",
+      "updatedAt": "2026-12-29T07:46:59.111Z",
+      "headline": "ISRO's Gaganyaan-1 Orbital Module Clears 1.48x Vibration Test Ahead of Q1 Launch",
+      "seoTitle": "ISRO Gaganyaan-1 Orbital Module Clears Key Launch Tests",
+      "metaDescription": "ISRO's Gaganyaan-1 Orbital Module with 450+ sensors passed 1.48x vibration tests in Bengaluru, heading to Sriharikota in January for Q1 2027 launch.",
+      "kicker": "SPOTLIGHT",
+      "beat": "Tech & Space",
+      "locationDisplay": "Bengaluru, Karnataka",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "paragraphs": [
+        "ISRO's Gaganyaan-1 Orbital Module passed critical environmental tests in Bengaluru on December 27, clearing a major hurdle ahead of India's Q1 2027 uncrewed flight.",
+        "Conducted at the UR Rao Satellite Centre, the integrated module—linking the Crew Module and Service Module—was fitted with over 450 sensors and mounted on a shaker table. Engineers subjected it to vibration levels 1.48 times higher than estimated launch loads, and performance closely matched predicted responses, confirming design margins. Before the shake test, the module also cleared thermovacuum cycling, mission simulations, 138 polarity-check configurations for onboard sensors and thrusters, and solar panel and Quadrifilar Helix Antenna deployment tests.",
+        "The uncrewed G1 mission will carry the humanoid robot Vyommitra to validate launch, orbit, and recovery systems before crewed flights. Final electromagnetic interference, acoustic, and solar panel checks will follow ahead of dispatch to Sriharikota in January 2027 for parachute assembly, propellant filling, and integration with the human-rated launch vehicle."
+      ],
+      "highlights": [
+        "Key Takeaways:",
+        "Gaganyaan-1 (G1) Orbital Module—combining the Crew Module and Service Module—cleared environmental tests on December 27, 2026, at ISRO's UR Rao Satellite Centre in Bengaluru.",
+        "Fitted with over 450 sensors, the module handled vibration levels 1.48 times estimated launch loads after clearing thermovacuum cycling, 138 polarity checks, and antenna/solar deployment tests.",
+        "Following final electromagnetic interference and acoustic checks, it ships to Sriharikota in January 2027 ahead of the uncrewed Q1 2027 launch carrying humanoid Vyommitra."
+      ],
+      "faqs": [
+        {
+          "q": "When is India's uncrewed Gaganyaan-1 mission targeted to launch?",
+          "a": "ISRO targets the uncrewed G1 launch in Q1 2027 from Sriharikota after final EMI, acoustic, parachute, and propellant-filling checks."
+        },
+        {
+          "q": "What will fly aboard the Gaganyaan-1 Orbital Module?",
+          "a": "No human astronauts will fly on G1; the mission will carry the humanoid robot Vyommitra to validate onboard sensors, orbit performance, and recovery systems ahead of crewed flights."
+        }
+      ],
+      "imageUrl": "https://lh3.googleusercontent.com/d/1dh8ch6CisylPDvGVQL0q1J6PDQeMQ90_=w1200",
+      "isDriveHosted": true,
+      "imageCredit": "Illustrative Visual: EnrootOne Desk",
+      "youtubeId": "",
+      "instagramUrl": "https://www.instagram.com/p/DhhkvdABXm6/",
+      "facebookUrl": "https://www.facebook.com/1298533613339134_122145693735455582",
+      "publisher": "ISRO / The Indian Express",
+      "sourceUrl": "https://www.isro.gov.in/OrbitalModuleforG1.html",
+      "viralityAngle": "LOCAL_PRIDE",
+      "isSensitive": false,
+      "adSenseAllowed": true,
+      "keepForever": false,
+      "keywords": [
+        "ISRO Gaganyaan-1 Orbital Module",
+        "Gaganyaan G1 launch date Q1 2027",
+        "UR Rao Satellite Centre vibration test",
+        "Vyommitra uncrewed mission",
+        "Sriharikota January 2027 dispatch",
+        "Indian human spaceflight mission"
+      ],
+      "tags": [
+        "#ISRO",
+        "#Gaganyaan1",
+        "#Vyommitra",
+        "#IndianSpace",
+        "#Sriharikota",
+        "#SciencePride",
+        "#EnrootIndia"
+      ]
+    },
+    {
       "id": "s_89688968",
       "slug": "dec-31-2026-deadlines-belated-itr-aadhaar-sim-binding",
       "channelId": "india",

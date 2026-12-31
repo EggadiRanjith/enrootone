@@ -1,7 +1,6 @@
 {
   "lastSheetRow": 136,
   "seen": {
-    "s_5e95da59": 1798379214001,
     "s_40d18706": 1798422405359,
     "s_a40eefe5": 1798444022775,
     "s_18625f28": 1798465622420,
@@ -10,7 +9,8 @@
     "s_82d6c84b": 1798577935146,
     "s_8cfa2dc2": 1798595214488,
     "s_f9a6df40": 1798620116615,
-    "s_efa80423": 1798638418331
+    "s_efa80423": 1798638418331,
+    "s_bbcaba4f": 1798681606304
   },
   "published": [
     {
@@ -351,46 +351,17 @@
       "instagramCommentId": "18152291044571949",
       "instagramStoryId": "18127488439948212",
       "at": 1798422405359
-    },
-    {
-      "id": "s_5e95da59",
-      "channelId": "india",
-      "regionHint": "andhra-pradesh",
-      "geo": "Amaravati, Andhra Pradesh",
-      "beat": "Tech & Space",
-      "audience": "Students & Job Seekers",
-      "title": "Skyroot Starts ₹400 Cr Tirupati Rocket Campus to Build 40 Vikram Launches a Year",
-      "link": "https://geospatial.economictimes.indiatimes.com/news/space-earth-observation/skyroot-begins-work-on-400-crore-rocket-campus-in-tirupati/137058533",
-      "presetId": "post-001",
-      "category": "SPOTLIGHT",
-      "kicker": "SPOTLIGHT",
-      "sheetLocation": "Amaravati",
-      "viralityAngle": "LOCAL_PRIDE",
-      "priority": "2-HIGH",
-      "formatTarget": "CAROUSEL_ONLY",
-      "abVariant": "",
-      "mode": "carousel",
-      "slides": 3,
-      "durationSeconds": null,
-      "hookTrimSec": 0,
-      "headlineLength": 80,
-      "istHour": 19,
-      "isIncidentVideo": false,
-      "aiUsed": false,
-      "mediaSource": "gemini_editorial",
-      "mediaCredit": "Illustrative Visual: EnrootOne Desk",
-      "mediaAudit": [
-        "Gemini image OK: https://lh3.googleusercontent.com/d/1zdxNvNaxd1q_YNJeqdyskGdsC8nKQGom (1200x900)"
-      ],
-      "facebookId": "1298533613339134_122145048957455582",
-      "instagramId": "18480210040188316",
-      "instagramPermalink": "https://www.instagram.com/p/DhdEWNUnBUQ/",
-      "instagramCommentId": "17977158023964273",
-      "facebookCommentId": "122145048957455582_1942596900512980",
-      "instagramStoryId": "18053041754829467",
-      "at": 1798379214001
     }
   ],
   "failed": [],
-  "blocked": []
+  "blocked": [
+    {
+      "id": "s_bbcaba4f",
+      "title": "JEE Main 2027 Session 1 City Slip Out: Admit Card on Jan 13, Exams Jan 20-28",
+      "reasons": [
+        "Raw email address leaked in publish copy"
+      ],
+      "at": 1798681606304
+    }
+  ]
 }

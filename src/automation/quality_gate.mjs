@@ -297,14 +297,57 @@ function buildGitHubRunUrl(env = process.env) {
   return `${srv}/${repo}/actions/runs/${encodeURIComponent(runId)}`;
 }
 
-export function buildTelegramInlineKeyboard(buttons = []) {
+function cleanTelegramLocation(raw = '') {
+  const parts = String(raw || '').split(',').map(s => s.trim()).filter(Boolean);
+  const out = [];
+  for (const p of parts) {
+    if (!out.length || out[out.length - 1].toLowerCase() !== p.toLowerCase()) out.push(p);
+  }
+  return out.join(', ');
+}
+
+function truncateTelegramText(str = '', maxLen = 110) {
+  const clean = String(str || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  return `${clean.slice(0, Math.max(1, maxLen - 1)).trimEnd()}…`;
+}
+
+export function normalizeTelegramErrorKey(stage = '', errorMessage = '') {
+  const s = String(stage || '').toLowerCase().trim();
+  const m = String(errorMessage || '')
+    .toLowerCase()
+    .replace(/https?:\/\/\S+/g, '<url>')
+    .replace(/\b[0-9a-f]{8,}\b/g, '<hex>')
+    .replace(/\b\d{4,}\b/g, '<num>')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 140);
+  return `${s}|${m}`;
+}
+
+function summarizeTelegramError(errStr = '') {
+  const raw = String(errStr || 'Unknown error').replace(/\s+/g, ' ').trim();
+  if (/exceeded the number of videos they may upload|uploadLimitExceeded/i.test(raw)) {
+    return 'YouTube daily upload quota exceeded';
+  }
+  if (/session has expired|error validating access token|invalid_grant|unauthorized|token/i.test(raw)) {
+    return truncateTelegramText(raw, 110);
+  }
+  if (/tofu|font|glyph|blank|cors/i.test(raw)) {
+    return truncateTelegramText(raw, 110);
+  }
+  return truncateTelegramText(raw, 110);
+}
+
+export function buildTelegramInlineKeyboard(buttons = [], { perRow = 2 } = {}) {
   const valid = (Array.isArray(buttons) ? buttons : [])
     .filter(b => b && b.text && /^https?:\/\//i.test(String(b.url || '').trim()))
     .map(b => ({ text: String(b.text).slice(0, 48), url: String(b.url).trim() }));
   if (!valid.length) return null;
+  const cols = Math.max(1, Math.min(3, Number(perRow) || 2));
   const rows = [];
-  for (let i = 0; i < valid.length; i += 3) {
-    rows.push(valid.slice(i, i + 3));
+  for (let i = 0; i < valid.length; i += cols) {
+    rows.push(valid.slice(i, i + cols));
   }
   return { inline_keyboard: rows };
 }
@@ -323,12 +366,12 @@ function resolveTelegramSendConfig(optsOrEnv) {
   return { env, parseMode, replyMarkup, disableNotification };
 }
 
-export async function sendTelegramMessage(text, optsOrEnv = process.env) {
+export async function sendTelegramMessageResult(text, optsOrEnv = process.env) {
   const { env, parseMode, replyMarkup, disableNotification } = resolveTelegramSendConfig(optsOrEnv);
   const botToken = String(env?.TELEGRAM_BOT_TOKEN || '').trim();
   const chatId = String(env?.TELEGRAM_CHAT_ID || '').trim();
   const bodyText = String(text || '').trim().slice(0, 3900);
-  if (!botToken || !chatId || !bodyText) return false;
+  if (!botToken || !chatId || !bodyText) return { ok: false, messageId: null };
 
   const payload = {
     chat_id: chatId,
@@ -345,6 +388,69 @@ export async function sendTelegramMessage(text, optsOrEnv = process.env) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
       signal: AbortSignal.timeout(12000)
+    });
+    if (!res.ok) return { ok: false, messageId: null };
+    try {
+      const json = await res.json();
+      const messageId = json?.result?.message_id ?? null;
+      return { ok: true, messageId };
+    } catch (_) {
+      return { ok: true, messageId: null };
+    }
+  } catch (_) {
+    return { ok: false, messageId: null };
+  }
+}
+
+export async function sendTelegramMessage(text, optsOrEnv = process.env) {
+  const res = await sendTelegramMessageResult(text, optsOrEnv);
+  return res.ok;
+}
+
+export async function editTelegramMessage(messageId, text, optsOrEnv = process.env) {
+  const { env, parseMode, replyMarkup } = resolveTelegramSendConfig(optsOrEnv);
+  const botToken = String(env?.TELEGRAM_BOT_TOKEN || '').trim();
+  const chatId = String(env?.TELEGRAM_CHAT_ID || '').trim();
+  const bodyText = String(text || '').trim().slice(0, 3900);
+  if (!botToken || !chatId || !messageId || !bodyText) return false;
+
+  const payload = {
+    chat_id: chatId,
+    message_id: messageId,
+    text: bodyText,
+    disable_web_page_preview: true
+  };
+  if (parseMode) payload.parse_mode = parseMode;
+  if (replyMarkup) payload.reply_markup = replyMarkup;
+
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(botToken)}/editMessageText`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: AbortSignal.timeout(12000)
+    });
+    return res.ok;
+  } catch (_) {
+    return false;
+  }
+}
+
+export async function pinTelegramMessage(messageId, env = process.env, { disableNotification = true } = {}) {
+  const botToken = String(env?.TELEGRAM_BOT_TOKEN || '').trim();
+  const chatId = String(env?.TELEGRAM_CHAT_ID || '').trim();
+  if (!botToken || !chatId || !messageId) return false;
+
+  try {
+    const res = await fetch(`https://api.telegram.org/bot${encodeURIComponent(botToken)}/pinChatMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        chat_id: chatId,
+        message_id: messageId,
+        disable_notification: Boolean(disableNotification)
+      }),
+      signal: AbortSignal.timeout(10000)
     });
     return res.ok;
   } catch (_) {
@@ -388,14 +494,12 @@ export async function sendTelegramPhoto({
 }
 
 export async function notifyTelegramApproval({ story, preset, cardData, holdReason, channel = null }) {
+  const summaryLine = cardData?.summary ? truncateTelegramText(cardData.summary, 180) : '';
   const msg = [
-    `⏳ <b>EnrootOne Gatekeeper Hold</b> [<code>${escapeTelegramHtml(story.id)}</code>]`,
-    `<b>Reason:</b> ${escapeTelegramHtml(holdReason)}`,
-    `<b>Template:</b> ${escapeTelegramHtml(preset.id)} · Slides: ${1 + (cardData?.slides?.length || 0)}`,
-    '',
-    `<b>Headline:</b> ${escapeTelegramHtml(cardData?.headline || story?.title || '')}`,
-    cardData?.summary ? escapeTelegramHtml(cardData.summary) : '',
-    '',
+    `⏳ <b>EnrootOne Hold</b> [<code>${escapeTelegramHtml(story.id)}</code>]`,
+    `<b>${escapeTelegramHtml(truncateTelegramText(cardData?.headline || story?.title || '', 110))}</b>`,
+    `<b>Reason:</b> ${escapeTelegramHtml(holdReason)} · ${escapeTelegramHtml(preset.id)} (${1 + (cardData?.slides?.length || 0)} slides)`,
+    summaryLine ? `<blockquote expandable>${escapeTelegramHtml(summaryLine)}</blockquote>` : '',
     `Approve: <code>approve_id=${escapeTelegramHtml(story.id)}</code>`
   ].filter(Boolean).join('\n');
 
@@ -403,8 +507,8 @@ export async function notifyTelegramApproval({ story, preset, cardData, holdReas
   const replyMarkup = buildTelegramInlineKeyboard([
     story?.link && /^https?:\/\//i.test(story.link) ? { text: '📰 Source', url: story.link } : null,
     sheetUrl ? { text: '📄 Open Sheet', url: sheetUrl } : null
-  ]);
-  return sendTelegramMessage(msg, { env: process.env, parseMode: 'HTML', replyMarkup });
+  ], { perRow: 2 });
+  return sendTelegramMessage(msg, { env: process.env, parseMode: 'HTML', replyMarkup, disableNotification: false });
 }
 
 export async function notifyTelegramPublished({
@@ -423,18 +527,14 @@ export async function notifyTelegramPublished({
   abVariant = '',
   sheetUrl = '',
   photoBuffer = null,
-  disableNotification = false
+  includeSheetButton = false,
+  disableNotification = true
 } = {}) {
   const brand = channel?.id === 'india' ? 'INDIA' : (channel?.id === 'telugu' ? 'TELUGU' : (channel?.postingBrand || 'ENROOTONE').toUpperCase());
   const modeLabel = mode === 'video' ? 'VIDEO REEL/SHORT' : 'CAROUSEL LIVE';
-  const titleText = escapeTelegramHtml(String(headline || story?.title || story?.id || '').trim().slice(0, 180));
-  const locStr = String(locationDisplay || story?.sheetLocation || '').trim();
+  const titleText = escapeTelegramHtml(truncateTelegramText(headline || story?.title || story?.id || '', 110));
+  const locStr = cleanTelegramLocation(locationDisplay || story?.sheetLocation || '');
   const abStr = String(abVariant || '').trim();
-
-  const metaParts = [
-    locStr ? `📍 ${escapeTelegramHtml(locStr)}` : '',
-    abStr ? `🏷 AB:${escapeTelegramHtml(abStr)}` : ''
-  ].filter(Boolean);
 
   const ticks = [];
   if (igUrl || /\bIG\b/.test(platforms)) ticks.push('IG ✓');
@@ -443,19 +543,24 @@ export async function notifyTelegramPublished({
   if (ytUrl || /\bYT\b/.test(platforms)) ticks.push('YT ✓');
   if (Number(commentsPosted) > 0) ticks.push(`Comments:${commentsPosted}`);
 
-  const resolvedSheetUrl = sheetUrl || buildSheetUrl(channel?.sheetId);
+  const metaParts = [
+    ticks.length ? `<code>${escapeTelegramHtml(ticks.join(' · '))}</code>` : '',
+    locStr ? `📍 ${escapeTelegramHtml(locStr)}` : '',
+    abStr ? `AB:${escapeTelegramHtml(abStr)}` : ''
+  ].filter(Boolean);
+
+  const resolvedSheetUrl = includeSheetButton ? (sheetUrl || buildSheetUrl(channel?.sheetId)) : '';
   const replyMarkup = buildTelegramInlineKeyboard([
     igUrl ? { text: '📸 Instagram', url: igUrl } : null,
     fbUrl ? { text: '📘 Facebook', url: fbUrl } : null,
     ytUrl ? { text: '▶️ YouTube', url: ytUrl } : null,
     resolvedSheetUrl ? { text: '📄 Open Sheet', url: resolvedSheetUrl } : null
-  ]);
+  ], { perRow: 2 });
 
   const lines = [
-    `✅ <b>EnrootOne ${escapeTelegramHtml(brand)} · ${modeLabel}</b>`,
-    `<b>${titleText}</b>`,
+    `✓ <b>EnrootOne ${escapeTelegramHtml(brand)} · ${modeLabel}</b>`,
+    titleText,
     metaParts.length ? metaParts.join(' · ') : '',
-    ticks.length ? `<code>${escapeTelegramHtml(ticks.join(' · '))}</code>` : '',
     (!igUrl && !fbUrl && !ytUrl && liveLinks) ? escapeTelegramHtml(liveLinks) : ''
   ].filter(Boolean);
 
@@ -472,39 +577,168 @@ export async function notifyTelegramPublished({
   return sendTelegramMessage(caption, { env: process.env, parseMode: 'HTML', replyMarkup, disableNotification });
 }
 
-export async function notifyTelegramError({
+function buildTelegramErrorPayload({
   channel = null,
   mode = 'carousel',
   stage = 'publish',
   story = null,
-  errorMessage = ''
+  storyIds = [],
+  count = 1,
+  errorMessage = '',
+  env = process.env
 } = {}) {
   const brand = channel?.postingBrand || channel?.id || 'EnrootOne';
-  const errStr = String(errorMessage || 'Unknown error').trim().slice(0, 500);
+  const errStr = String(errorMessage || 'Unknown error').trim().slice(0, 600);
+  const summary = summarizeTelegramError(errStr);
   const isTokenErr = /token|oauth|expired|session|invalid_grant|permission|unauthorized/i.test(errStr);
   const isRenderGateErr = /tofu|font|glyph|blank|cors/i.test(errStr);
+  const repeatBadge = count > 1 ? ` <b>(×${count})</b>` : '';
   const header = isTokenErr
-    ? `🔑 <b>EnrootOne ${escapeTelegramHtml(brand)} · TOKEN / AUTH ALERT</b> (${escapeTelegramHtml(mode)})`
+    ? `🔑 <b>EnrootOne ${escapeTelegramHtml(brand)} · TOKEN / AUTH ALERT</b> (${escapeTelegramHtml(mode)})${repeatBadge}`
     : (isRenderGateErr
-      ? `🎨 <b>EnrootOne ${escapeTelegramHtml(brand)} · RENDER / TOFU GATE BLOCKED</b> (${escapeTelegramHtml(mode)})`
-      : `🚨 <b>EnrootOne ${escapeTelegramHtml(brand)} · ERROR</b> (${escapeTelegramHtml(mode)})`);
-  const storyLine = story?.title || story?.id
-    ? `<b>Story:</b> ${escapeTelegramHtml(String(story.title || '').slice(0, 140))} [<code>${escapeTelegramHtml(story.id || '')}</code>]`
-    : '';
+      ? `🎨 <b>EnrootOne ${escapeTelegramHtml(brand)} · RENDER / TOFU GATE BLOCKED</b> (${escapeTelegramHtml(mode)})${repeatBadge}`
+      : `🚨 <b>EnrootOne ${escapeTelegramHtml(brand)} · ERROR</b> (${escapeTelegramHtml(mode)})${repeatBadge}`);
+
+  const ids = Array.from(new Set([
+    ...(Array.isArray(storyIds) ? storyIds : []),
+    story?.id || ''
+  ].filter(Boolean)));
+  const storyLine = count > 1 && ids.length > 1
+    ? `<b>Stories:</b> ${count} affected (<code>${escapeTelegramHtml(ids.slice(0, 5).join(', '))}${ids.length > 5 ? ', …' : ''}</code>)`
+    : (story?.title || story?.id
+      ? `<b>Story:</b> ${escapeTelegramHtml(truncateTelegramText(story.title || '', 90))} [<code>${escapeTelegramHtml(story.id || '')}</code>]`
+      : '');
+
+  const showExpandable = errStr.length > summary.length || (count > 1 && ids.length > 1);
+  const rawBlock = showExpandable
+    ? `<blockquote expandable><code>${escapeTelegramHtml(errStr)}</code>${ids.length > 5 ? `\nIDs: <code>${escapeTelegramHtml(ids.slice(0, 20).join(', '))}</code>` : ''}</blockquote>`
+    : `<code>${escapeTelegramHtml(errStr)}</code>`;
+
   const lines = [
     header,
-    `<b>Stage:</b> ${escapeTelegramHtml(stage)}`,
+    `<b>Stage:</b> ${escapeTelegramHtml(stage)} · <b>${escapeTelegramHtml(summary)}</b>`,
     storyLine,
-    `<b>Details:</b> <code>${escapeTelegramHtml(errStr)}</code>`
+    rawBlock
   ].filter(Boolean);
 
-  const runUrl = buildGitHubRunUrl(process.env);
+  const runUrl = buildGitHubRunUrl(env);
   const sheetUrl = buildSheetUrl(channel?.sheetId);
   const replyMarkup = buildTelegramInlineKeyboard([
-    runUrl ? { text: '🔁 View GitHub Run', url: runUrl } : null,
+    runUrl ? { text: '🔁 View Run', url: runUrl } : null,
     sheetUrl ? { text: '📄 Open Sheet', url: sheetUrl } : null
-  ]);
-  return sendTelegramMessage(lines.join('\n'), { env: process.env, parseMode: 'HTML', replyMarkup });
+  ], { perRow: 2 });
+
+  return { text: lines.join('\n'), replyMarkup };
+}
+
+export async function upsertTelegramErrorAlert({
+  channel = null,
+  mode = 'carousel',
+  stage = 'publish',
+  story = null,
+  storyIds = [],
+  count = 1,
+  errorMessage = '',
+  editMessageId = null,
+  pin = undefined,
+  env = process.env
+} = {}) {
+  const { text, replyMarkup } = buildTelegramErrorPayload({
+    channel,
+    mode,
+    stage,
+    story,
+    storyIds,
+    count,
+    errorMessage,
+    env
+  });
+
+  if (editMessageId) {
+    const edited = await editTelegramMessage(editMessageId, text, { env, parseMode: 'HTML', replyMarkup });
+    if (edited) return { ok: true, messageId: editMessageId, pinned: false };
+  }
+
+  const res = await sendTelegramMessageResult(text, {
+    env,
+    parseMode: 'HTML',
+    replyMarkup,
+    disableNotification: false
+  });
+  const shouldPin = pin === undefined ? env?.TELEGRAM_PIN_ERRORS !== 'false' : Boolean(pin);
+  let pinned = false;
+  if (res.ok && res.messageId && shouldPin) {
+    pinned = await pinTelegramMessage(res.messageId, env, { disableNotification: true });
+  }
+  return { ok: res.ok, messageId: res.messageId, pinned };
+}
+
+export async function notifyTelegramError(opts = {}) {
+  const res = await upsertTelegramErrorAlert(opts);
+  return res.ok;
+}
+
+export async function upsertTelegramRunSummary({
+  channel = null,
+  mode = 'video',
+  status = 'RUNNING',
+  liveCount = 0,
+  failedCount = 0,
+  heldCount = 0,
+  skippedCount = 0,
+  igCount = 0,
+  fbCount = 0,
+  ytCount = 0,
+  topError = '',
+  topErrorCount = 0,
+  editMessageId = null,
+  env = process.env
+} = {}) {
+  const brand = channel?.id === 'india' ? 'INDIA' : (channel?.id === 'telugu' ? 'TELUGU' : (channel?.postingBrand || 'ENROOTONE').toUpperCase());
+  const modeIcon = mode === 'video' ? '🎬' : '📰';
+  const modeLabel = mode === 'video' ? 'VIDEO' : 'CAROUSEL';
+  const stateLabel = status === 'DONE'
+    ? (failedCount > 0 ? 'DONE · HAS ERRORS' : 'DONE')
+    : 'RUNNING…';
+
+  const counts = [
+    `<b>${liveCount}</b> live`,
+    failedCount > 0 ? `<b>${failedCount}</b> err` : '',
+    heldCount > 0 ? `<b>${heldCount}</b> held` : '',
+    skippedCount > 0 ? `${skippedCount} skip` : ''
+  ].filter(Boolean).join(' · ');
+
+  const platParts = [`IG✓${igCount}`, `FB✓${fbCount}`];
+  if (mode === 'video' || ytCount > 0) platParts.push(`YT✓${ytCount}`);
+
+  const lines = [
+    `${modeIcon} <b>${escapeTelegramHtml(brand)} ${modeLabel}</b> · ${stateLabel}`,
+    `${counts} · <code>${platParts.join(' ')}</code>`
+  ];
+  if (topError) {
+    const suffix = topErrorCount > 1 ? ` (×${topErrorCount})` : '';
+    lines.push(`⚠️ ${escapeTelegramHtml(summarizeTelegramError(topError))}${suffix}`);
+  }
+
+  const runUrl = buildGitHubRunUrl(env);
+  const sheetUrl = buildSheetUrl(channel?.sheetId);
+  const replyMarkup = buildTelegramInlineKeyboard([
+    runUrl ? { text: '🔁 View Run', url: runUrl } : null,
+    sheetUrl ? { text: '📄 Open Sheet', url: sheetUrl } : null
+  ], { perRow: 2 });
+
+  const text = lines.join('\n');
+  if (editMessageId) {
+    const edited = await editTelegramMessage(editMessageId, text, { env, parseMode: 'HTML', replyMarkup });
+    if (edited) return { ok: true, messageId: editMessageId };
+  }
+  const res = await sendTelegramMessageResult(text, {
+    env,
+    parseMode: 'HTML',
+    replyMarkup,
+    disableNotification: true
+  });
+  return { ok: res.ok, messageId: res.messageId };
 }
 
 export async function notifyTelegramEmptyQueue({ channel = null, mode = 'carousel' } = {}, env = process.env) {
@@ -512,7 +746,7 @@ export async function notifyTelegramEmptyQueue({ channel = null, mode = 'carouse
   const sheetUrl = buildSheetUrl(channel?.sheetId);
   const replyMarkup = buildTelegramInlineKeyboard([
     sheetUrl ? { text: '📄 Open Sheet', url: sheetUrl } : null
-  ]);
+  ], { perRow: 2 });
   const msg = [
     `🟡 <b>EnrootOne ${escapeTelegramHtml(brand)} · Queue Empty (${escapeTelegramHtml(mode)})</b>`,
     'No <code>READY</code> stories waiting in <code>Sheet1</code> — check Gemini Scheduler.'
@@ -550,12 +784,10 @@ export async function notifyTelegramNightlySummary(snapshot = {}, env = process.
     const f = ch.formats || {};
     const acc = ch.accounts || {};
     const badge = chId === 'india' ? '🔵 INDIA' : '🔴 TELUGU';
-    lines.push('', `<b>${badge}</b> (${escapeTelegramHtml(ch.postingBrand || chId)})`);
-
     const igF = acc.instagramFollowers ?? ch.meta?.instagram?.profile?.followers_count ?? '—';
     const fbF = acc.facebookFollowers ?? ch.meta?.facebook?.pageInfo?.followers_count ?? '—';
     const ytS = acc.youtubeSubscribers ?? ch.youtube?.subscribers ?? '—';
-    lines.push(`Followers: IG <b>${igF}</b> · FB <b>${fbF}</b> · YT <b>${ytS}</b>`);
+    lines.push('', `<b>${badge}</b> · IG <b>${igF}</b> · FB <b>${fbF}</b> · YT <b>${ytS}</b>`);
 
     const igReelEng = [
       Number(f.ig_reel?.totalSaved) > 0 ? `${f.ig_reel.totalSaved} saves` : '',
@@ -586,19 +818,19 @@ export async function notifyTelegramNightlySummary(snapshot = {}, env = process.
     }
 
     if (ch.topPost?.title) {
-      const safeTitle = escapeTelegramHtml(ch.topPost.title.slice(0, 56));
+      const safeTitle = escapeTelegramHtml(truncateTelegramText(ch.topPost.title, 48));
       const linkedTitle = ch.topPost.permalink && /^https?:\/\//i.test(ch.topPost.permalink)
         ? `<a href="${escapeTelegramHtml(ch.topPost.permalink)}">${safeTitle}</a>`
         : `"${safeTitle}"`;
-      lines.push(`🏆 Best: ${linkedTitle} (<b>${ch.topPost.views}</b> views)`);
+      lines.push(`🏆 ${linkedTitle} (<b>${ch.topPost.views}</b>)`);
     }
 
     const carQ = ch.queue?.carouselReadyCount;
     const vidQ = ch.queue?.videoReadyCount;
     if (carQ !== undefined || vidQ !== undefined) {
-      lines.push(`📥 Queue READY: <b>${carQ || 0}</b> Carousels · <b>${vidQ || 0}</b> Videos`);
+      lines.push(`📥 READY: <b>${carQ || 0}</b> Carousels · <b>${vidQ || 0}</b> Videos`);
     } else {
-      lines.push(`📥 Queue READY: <b>${ch.queue?.readyCandidates?.length ?? 0}</b> stories`);
+      lines.push(`📥 READY: <b>${ch.queue?.readyCandidates?.length ?? 0}</b> stories`);
     }
 
     if (ch.meta?.tokenHealth?.isExpiringSoon) {
@@ -616,14 +848,15 @@ export async function notifyTelegramNightlySummary(snapshot = {}, env = process.
 
   if (tokenIssues.length) {
     lines.push('', `⚠️ <b>API / Token Warnings (${tokenIssues.length}):</b>`);
-    for (const w of tokenIssues.slice(0, 4)) lines.push(`• <code>${escapeTelegramHtml(w)}</code>`);
+    const body = tokenIssues.slice(0, 6).map(w => `• <code>${escapeTelegramHtml(truncateTelegramText(w, 120))}</code>`).join('\n');
+    lines.push(tokenIssues.length > 1 ? `<blockquote expandable>${body}</blockquote>` : body);
   } else {
     lines.push('', '✅ <i>All connected APIs &amp; tokens healthy</i>');
   }
 
   const runUrl = buildGitHubRunUrl(env);
   const replyMarkup = buildTelegramInlineKeyboard([
-    runUrl ? { text: '📊 Open Insights Run', url: runUrl } : null
-  ]);
-  return sendTelegramMessage(lines.join('\n'), { env, parseMode: 'HTML', replyMarkup });
+    runUrl ? { text: '📊 Insights Run', url: runUrl } : null
+  ], { perRow: 2 });
+  return sendTelegramMessage(lines.join('\n'), { env, parseMode: 'HTML', replyMarkup, disableNotification: true });
 }

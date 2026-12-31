@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 import { buildCloudStockQuery, buildOpenAiImagePrompt, canonicalizeStoryUrl, decodeHtmlEntities, extractArticleFromHtml, extractCloudinaryPosterUrl, filterFreshCandidates, getImageDimensions, isPostSubmodeEnabled, isSimilarTitle, isTeluguRelevantStory, loadChannelConfig, normalizeChannelId, normalizeGoogleDriveImageUrl, parseCsvRows, parseFeedTimestamp, parseHashtagList, pickBalancedBatch, rankStoriesByImportance, resolveStoryMediaNode, resolveStoryTtlHours, sheetRowsToStories } from '../src/automation/sheet_collector.mjs';
 import { classifyTonePolicy, formatStoryForPublish, loadEditorialContext } from '../src/automation/story_formatter.mjs';
-import { assessCoverInfo, notifyTelegramEmptyQueue, notifyTelegramError, notifyTelegramNightlySummary, notifyTelegramPublished, runQualityGate, shouldHoldForHumanApproval } from '../src/automation/quality_gate.mjs';
+import { assessCoverInfo, normalizeTelegramErrorKey, notifyTelegramEmptyQueue, notifyTelegramError, notifyTelegramNightlySummary, notifyTelegramPublished, runQualityGate, shouldHoldForHumanApproval, upsertTelegramErrorAlert, upsertTelegramRunSummary } from '../src/automation/quality_gate.mjs';
 import { checkMetaTokenHealth, getInstagramPermalink, postFacebookFirstComment, postInstagramFirstComment, publishFacebookReel, publishFacebookSinglePhoto, publishInstagramStory, resolvePageAccessToken, verifyMetaAccessToken } from '../src/automation/meta_publisher.mjs';
 import { createBatchRenderer, evaluateEnglishFontProbe, evaluateTeluguFontProbe } from '../src/automation/render_carousel.mjs';
 import { buildCloudinaryStoryImageUrl, destroyCloudinaryAssets, extractCloudinaryAssetFromUrl, uploadTempPngsToCloudinary, uploadTempVideoToCloudinary } from '../src/automation/cloudinary_host.mjs';
@@ -2201,10 +2201,18 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
     if (sUrl.includes('/sendPhoto')) {
       const form = init.body;
       tgCalls.push({ kind: 'photo', caption: String(form.get('caption') || ''), replyMarkup: JSON.parse(String(form.get('reply_markup') || '{}')) });
-      return new Response(JSON.stringify({ ok: true }), { status: 200 });
+      return new Response(JSON.stringify({ ok: true, result: { message_id: 100 + tgCalls.length } }), { status: 200 });
     }
     if (sUrl.includes('/sendMessage')) {
       tgCalls.push({ kind: 'message', payload: JSON.parse(String(init.body || '{}')) });
+      return new Response(JSON.stringify({ ok: true, result: { message_id: 200 + tgCalls.length } }), { status: 200 });
+    }
+    if (sUrl.includes('/editMessageText')) {
+      tgCalls.push({ kind: 'edit', payload: JSON.parse(String(init.body || '{}')) });
+      return new Response(JSON.stringify({ ok: true, result: { message_id: JSON.parse(String(init.body || '{}')).message_id } }), { status: 200 });
+    }
+    if (sUrl.includes('/pinChatMessage')) {
+      tgCalls.push({ kind: 'pin', payload: JSON.parse(String(init.body || '{}')) });
       return new Response(JSON.stringify({ ok: true }), { status: 200 });
     }
     if (sUrl.includes('/debug_token')) {
@@ -2228,12 +2236,15 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
       fbUrl: 'https://www.facebook.com/123',
       storyPublished: true,
       commentsPosted: 2,
+      locationDisplay: 'Amaravati, Andhra Pradesh, Andhra Pradesh',
       photoBuffer: fakeSlidePng
     });
     assert.equal(tgCalls[0].kind, 'photo');
     assert.ok(tgCalls[0].caption.includes('IG ✓ · Story ✓ · FB ✓ · Comments:2'));
+    assert.ok(tgCalls[0].caption.includes('Amaravati, Andhra Pradesh') && !tgCalls[0].caption.includes('Andhra Pradesh, Andhra Pradesh'));
     assert.equal(tgCalls[0].replyMarkup.inline_keyboard[0][0].text, '📸 Instagram');
-    assert.equal(tgCalls[0].replyMarkup.inline_keyboard[0][2].text, '📄 Open Sheet');
+    assert.equal(tgCalls[0].replyMarkup.inline_keyboard[0][1].text, '📘 Facebook');
+    assert.equal(tgCalls[0].replyMarkup.inline_keyboard[0].length, 2, 'Live post button row must stay 2 buttons wide with no clipped Open Sheet button');
 
     await notifyTelegramError({
       channel: { id: 'telugu', sheetId: 'sheet_te_1' },
@@ -2241,12 +2252,72 @@ assert.equal(polishedExcl.cardData.category, 'EXCLUSIVE');
       stage: 'Render / Tofu Gatekeeper',
       errorMessage: 'Gatekeeper BLOCKED: Telugu glyphs rendered as missing-glyph tofu boxes'
     });
+    assert.equal(tgCalls[1].kind, 'message');
     assert.ok(tgCalls[1].payload.text.includes('RENDER / TOFU GATE BLOCKED'));
     assert.equal(tgCalls[1].payload.reply_markup.inline_keyboard[0][0].url, 'https://github.com/EggadiRanjith/enrootone/actions/runs/555111');
+    assert.equal(tgCalls[2].kind, 'pin', 'Critical error alert must auto-pin to top of bot chat');
+    assert.equal(tgCalls[2].payload.disable_notification, true, 'Pin action itself must stay silent');
+
+    const err1 = await upsertTelegramErrorAlert({
+      channel: { id: 'telugu', sheetId: 'sheet_te_1' },
+      mode: 'video',
+      stage: 'Permanent Failure',
+      story: { id: 's_11111111', title: 'Story One' },
+      storyIds: ['s_11111111'],
+      count: 1,
+      errorMessage: 'YouTube: YouTube resumable init failed: The user has exceeded the number of videos they may upload.'
+    });
+    assert.equal(err1.ok, true);
+    assert.equal(err1.pinned, true);
+    await upsertTelegramErrorAlert({
+      channel: { id: 'telugu', sheetId: 'sheet_te_1' },
+      mode: 'video',
+      stage: 'Permanent Failure',
+      story: { id: 's_22222222', title: 'Story Two' },
+      storyIds: ['s_11111111', 's_22222222'],
+      count: 2,
+      errorMessage: 'YouTube: YouTube resumable init failed: The user has exceeded the number of videos they may upload.',
+      editMessageId: err1.messageId
+    });
+    const editErrCall = tgCalls.find(c => c.kind === 'edit');
+    assert.ok(editErrCall && editErrCall.payload.text.includes('(×2)') && editErrCall.payload.text.includes('YouTube daily upload quota exceeded'));
+    assert.ok(editErrCall.payload.text.includes('<blockquote expandable>'));
+    assert.equal(
+      normalizeTelegramErrorKey('Permanent Failure', 'Failed for 1234567890 on https://a.test'),
+      normalizeTelegramErrorKey('Permanent Failure', 'Failed for 9876543210 on https://b.test')
+    );
+
+    const runCard1 = await upsertTelegramRunSummary({
+      channel: { id: 'telugu', sheetId: 'sheet_te_1' },
+      mode: 'video',
+      status: 'RUNNING',
+      liveCount: 2,
+      igCount: 2,
+      fbCount: 2,
+      ytCount: 1
+    });
+    assert.equal(runCard1.ok, true);
+    const runCard2 = await upsertTelegramRunSummary({
+      channel: { id: 'telugu', sheetId: 'sheet_te_1' },
+      mode: 'video',
+      status: 'DONE',
+      liveCount: 3,
+      failedCount: 2,
+      igCount: 3,
+      fbCount: 3,
+      ytCount: 1,
+      topError: 'YouTube resumable init failed: The user has exceeded the number of videos they may upload.',
+      topErrorCount: 2,
+      editMessageId: runCard1.messageId
+    });
+    assert.equal(runCard2.messageId, runCard1.messageId);
+    const runDoneEdit = tgCalls.filter(c => c.kind === 'edit').pop();
+    assert.ok(runDoneEdit.payload.text.includes('DONE · HAS ERRORS') && runDoneEdit.payload.text.includes('IG✓3 FB✓3 YT✓1'));
 
     await notifyTelegramEmptyQueue({ channel: { id: 'telugu', sheetId: 'sheet_te_1' }, mode: 'carousel' });
-    assert.equal(tgCalls[2].payload.disable_notification, true);
-    assert.ok(tgCalls[2].payload.text.includes('Queue Empty'));
+    const emptyCall = tgCalls.filter(c => c.kind === 'message').pop();
+    assert.equal(emptyCall.payload.disable_notification, true);
+    assert.ok(emptyCall.payload.text.includes('Queue Empty'));
 
     const soonHealth = await checkMetaTokenHealth({ accessToken: 'soon_tok' });
     assert.equal(soonHealth.ok, true);

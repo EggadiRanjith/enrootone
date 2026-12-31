@@ -24,6 +24,7 @@ import { loadLocalEnv, resolveChannelCredentials, resolveChannelSheetSource } fr
 import { buildSocialWebLinks, optimizeWebImageUrl, publishStoryToWebArchive, resolveWebSiteOrigin, saveWebArticlePosterFile } from '../src/automation/web_publisher.mjs';
 import {
   loadPendingQueue,
+  normalizeTelegramErrorKey,
   notifyTelegramApproval,
   notifyTelegramEmptyQueue,
   notifyTelegramError,
@@ -31,7 +32,9 @@ import {
   assessCoverInfo,
   runQualityGate,
   savePendingQueue,
-  shouldHoldForHumanApproval
+  shouldHoldForHumanApproval,
+  upsertTelegramErrorAlert,
+  upsertTelegramRunSummary
 } from '../src/automation/quality_gate.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -840,6 +843,7 @@ async function run() {
           approveRes?.facebookId ? 'FB' : '',
           approveRes?.youtubeId ? 'YT' : ''
         ].filter(Boolean).join('+');
+        const sendPhotos = process.env.TELEGRAM_SEND_PHOTOS === 'true';
         await notifyTelegramPublished({
           channel,
           mode: postMode,
@@ -852,7 +856,8 @@ async function run() {
           commentsPosted: [approveRes?.instagramCommentId, approveRes?.facebookCommentId, approveRes?.youtubeCommentId].filter(Boolean).length,
           locationDisplay: target.locationSignals?.locationDisplay || '',
           abVariant: target.story?.abVariant || '',
-          photoBuffer: postMode !== 'video' ? files?.[0]?.buffer : null
+          photoBuffer: (sendPhotos && postMode !== 'video') ? files?.[0]?.buffer : null,
+          disableNotification: true
         });
       } else {
         console.log(`[DRY-RUN][${channel.id}] Approved story [${target.id}] passed gatekeeper (${files.length} asset(s)).`);
@@ -932,8 +937,71 @@ async function run() {
   const needsBatchRenderer = !flags.skipRender && candidatePool.some(s => !s.videoUrl);
   const batchRenderer = needsBatchRenderer ? await createBatchRenderer(REPO_ROOT) : null;
   const videoRenderer = (!flags.skipRender && postMode === 'video') ? await createVideoRenderer(REPO_ROOT) : null;
+  const sendPhotos = process.env.TELEGRAM_SEND_PHOTOS === 'true';
   let failureCount = 0;
   let succeededCount = 0;
+  let liveCount = 0;
+  let heldCount = 0;
+  let skippedCount = 0;
+  let igCount = 0;
+  let fbCount = 0;
+  let ytCount = 0;
+  let runSummaryMsgId = null;
+  const errorGroups = new Map();
+  let topError = '';
+  let topErrorCount = 0;
+  const useLiveRunCard = !flags.dryRun && postMode === 'video' && targetCount > 1;
+
+  const updateRunCard = async (status = 'RUNNING') => {
+    if (flags.dryRun) return;
+    const shouldSend = Boolean(runSummaryMsgId)
+      || (postMode === 'video' && (liveCount > 1 || (status === 'DONE' && (liveCount + failureCount + heldCount > 1 || failureCount > 0))));
+    if (!shouldSend) return;
+    const res = await upsertTelegramRunSummary({
+      channel,
+      mode: postMode,
+      status,
+      liveCount,
+      failedCount: failureCount,
+      heldCount,
+      skippedCount,
+      igCount,
+      fbCount,
+      ytCount,
+      topError,
+      topErrorCount,
+      editMessageId: runSummaryMsgId
+    });
+    if (res?.messageId) runSummaryMsgId = res.messageId;
+  };
+
+  const reportRunError = async (stage, storyObj, errorMessage) => {
+    const key = normalizeTelegramErrorKey(stage, errorMessage);
+    let grp = errorGroups.get(key);
+    if (!grp) {
+      grp = { count: 0, storyIds: [], messageId: null, stage, errorMessage };
+      errorGroups.set(key, grp);
+    }
+    grp.count += 1;
+    if (storyObj?.id && !grp.storyIds.includes(storyObj.id)) {
+      grp.storyIds.push(storyObj.id);
+    }
+    if (grp.count >= topErrorCount) {
+      topError = errorMessage;
+      topErrorCount = grp.count;
+    }
+    const res = await upsertTelegramErrorAlert({
+      channel,
+      mode: postMode,
+      stage,
+      story: storyObj,
+      storyIds: grp.storyIds,
+      count: grp.count,
+      errorMessage,
+      editMessageId: grp.messageId
+    });
+    if (res?.messageId) grp.messageId = res.messageId;
+  };
 
   try {
     for (let idx = 0; idx < candidatePool.length && succeededCount < targetCount; idx++) {
@@ -945,6 +1013,7 @@ async function run() {
         // Skip Carousel safely whenever row provides a Cloudinary video_url (handled exclusively by video workflow)
         if (postMode === 'carousel' && rawStory.videoUrl) {
           console.log(`  SKIPPED [${rawStory.id}]: video_url provided — Carousel skipped safely so video workflow handles it.`);
+          skippedCount += 1;
           if (!flags.dryRun) {
             state.seen[rawStory.id] = Date.now();
             advanceSheetCursor(state, rawStory);
@@ -963,6 +1032,7 @@ async function run() {
         const allowMinimalVideoText = postMode === 'video' && Boolean(story.videoUrl);
         if (!allowMinimalVideoText && rawSourceChars < 420) {
           console.log(`  SKIPPED [${story.id}]: Insufficient full-article content (${rawSourceChars} chars < 420 min). Trying next story.`);
+          skippedCount += 1;
           state.blocked.unshift({
             id: story.id,
             title: story.title,
@@ -1160,7 +1230,9 @@ async function run() {
             holdReason: `[${channel.postingBrand || channel.id}] ${holdCheck.reason}`,
             channel
           });
+          heldCount += 1;
           succeededCount += 1;
+          await updateRunCard('RUNNING');
           continue;
         }
 
@@ -1244,21 +1316,29 @@ async function run() {
         } catch (webErr) {
           console.warn(`  Web archive sync skipped (non-fatal): ${webErr.message}`);
         }
-        await notifyTelegramPublished({
-          channel,
-          mode: postMode,
-          story,
-          headline: polished.cardData?.headline,
-          platforms: publishedPlatforms,
-          liveLinks: formatLiveLinks(pubRes || {}),
-          ...resolvePlatformDirectUrls(pubRes || {}),
-          storyPublished: Boolean(pubRes?.instagramStoryId),
-          commentsPosted: [pubRes?.instagramCommentId, pubRes?.facebookCommentId, pubRes?.youtubeCommentId].filter(Boolean).length,
-          locationDisplay: polished.locationSignals?.locationDisplay || '',
-          abVariant: story.abVariant || '',
-          photoBuffer: postMode !== 'video' ? files?.[0]?.buffer : null,
-          disableNotification: postMode === 'video' && succeededCount >= 1
-        });
+        liveCount += 1;
+        if (pubRes?.instagramId) igCount += 1;
+        if (pubRes?.facebookId) fbCount += 1;
+        if (pubRes?.youtubeId) ytCount += 1;
+        if (useLiveRunCard) {
+          await updateRunCard('RUNNING');
+        } else {
+          await notifyTelegramPublished({
+            channel,
+            mode: postMode,
+            story,
+            headline: polished.cardData?.headline,
+            platforms: publishedPlatforms,
+            liveLinks: formatLiveLinks(pubRes || {}),
+            ...resolvePlatformDirectUrls(pubRes || {}),
+            storyPublished: Boolean(pubRes?.instagramStoryId),
+            commentsPosted: [pubRes?.instagramCommentId, pubRes?.facebookCommentId, pubRes?.youtubeCommentId].filter(Boolean).length,
+            locationDisplay: polished.locationSignals?.locationDisplay || '',
+            abVariant: story.abVariant || '',
+            photoBuffer: (sendPhotos && postMode !== 'video') ? files?.[0]?.buffer : null,
+            disableNotification: true
+          });
+        }
         succeededCount += 1;
 
         if (succeededCount < targetCount && idx < candidatePool.length - 1 && postDelayMs > 0) {
@@ -1277,13 +1357,8 @@ async function run() {
               reason: `Partial publish (${err.message.slice(0, 140)})`,
               postedAt: formatIstStamp()
             });
-            await notifyTelegramError({
-              channel,
-              mode: postMode,
-              stage: 'Partial Platform Error',
-              story: rawStory,
-              errorMessage: err.message
-            });
+            await reportRunError('Partial Platform Error', rawStory, err.message);
+            await updateRunCard('RUNNING');
           }
         }
         console.error(`  Story [${rawStory.id}] FAILED:`, err.message);
@@ -1300,21 +1375,20 @@ async function run() {
           const failCountForStory = state.failed.filter(f => f?.id === rawStory.id).length;
           const isRenderGate = /tofu|font|glyph|blank|cors/i.test(err.message);
           if (failCountForStory >= maxRetries || isAuthOrTokenError(err) || isRenderGate) {
-            await notifyTelegramError({
-              channel,
-              mode: postMode,
-              stage: isAuthOrTokenError(err)
+            await reportRunError(
+              isAuthOrTokenError(err)
                 ? 'Auth / Token Error'
-                : (isRenderGate ? 'Render / Tofu Gatekeeper' : `Permanent Failure (${failCountForStory}x)`),
-              story: rawStory,
-              errorMessage: err.message
-            });
+                : (isRenderGate ? 'Render / Tofu Gatekeeper' : 'Permanent Failure'),
+              rawStory,
+              err.message
+            );
           }
           if (failCountForStory >= maxRetries) {
             await notifySheetStatus(rawStory, 'FAILED', statusField, channelWebhookUrl, {
               reason: `FAILED (${failCountForStory}x): ${err.message.slice(0, 180)}`
             });
           }
+          await updateRunCard('RUNNING');
         }
       } finally {
         if (!keepLocal) {
@@ -1330,6 +1404,7 @@ async function run() {
   if (!flags.dryRun) {
     await saveState(statePath, state);
     await savePendingQueue(pendingPath, pendingQueue);
+    await updateRunCard('DONE');
   }
   if (failureCount > 0 && succeededCount === 0) {
     throw new Error(`[${channel.id}] Completed with ${failureCount} failed/blocked story check(s).`);

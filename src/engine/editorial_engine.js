@@ -881,9 +881,19 @@
     const city = isNationalFallback ? '' : (customCity || matchedPlace.city);
     const state = isNationalFallback ? 'India' : matchedPlace.state;
     const country = channel?.defaultCountry || 'IN';
-    const locationDisplay = city && state && state !== 'India' && city.toLowerCase() !== state.toLowerCase()
+    const rawLocationParts = (city && state && state !== 'India' && city.toLowerCase() !== state.toLowerCase()
       ? `${city}, ${state}`
-      : (city || state || 'India');
+      : (city || state || 'India'))
+      .split(',')
+      .map(s => s.trim())
+      .filter(Boolean);
+    const dedupedLocationParts = [];
+    for (const part of rawLocationParts) {
+      if (!dedupedLocationParts.length || dedupedLocationParts[dedupedLocationParts.length - 1].toLowerCase() !== part.toLowerCase()) {
+        dedupedLocationParts.push(part);
+      }
+    }
+    const locationDisplay = dedupedLocationParts.join(', ') || 'India';
 
     const geoCode = isNationalFallback ? 'india' : matchedPlace.code;
     const cfgLocMap = channel?.locationPageIds || {};

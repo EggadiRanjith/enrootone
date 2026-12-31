@@ -4,6 +4,75 @@
   "channelId": "india",
   "articles": [
     {
+      "id": "s_8a43f3ea",
+      "slug": "cbdt-extends-fast-ds-2026-foreign-asset-deadline-jan-31-2027",
+      "channelId": "india",
+      "lang": "en",
+      "mode": "carousel",
+      "istDate": "2026-12-31",
+      "publishedAt": "2026-12-31T13:03:00.000Z",
+      "updatedAt": "2026-12-31T13:47:02.042Z",
+      "headline": "CBDT Extends FAST-DS 2026 Deadline to Jan 31: ₹22,000 Cr+ Foreign Assets Filed",
+      "seoTitle": "FAST-DS 2026 Deadline Extended to Jan 31: Fees, Rules & Penalty",
+      "metaDescription": "CBDT extended the FAST-DS 2026 foreign asset disclosure deadline to January 31, 2027. Check Form 1 rules, Category 1 and 2 fees, and ₹10 lakh penalty norms.",
+      "kicker": "POLICY",
+      "beat": "Economy & Markets",
+      "locationDisplay": "New Delhi, Delhi",
+      "city": "New Delhi",
+      "state": "Delhi",
+      "paragraphs": [
+        "The CBDT extended the FAST-DS 2026 foreign asset disclosure deadline by one month to January 31, 2027, after 36,000 taxpayers declared over ₹22,000 crore.",
+        "Originally closing on December 31, the Foreign Assets of Small Taxpayers Disclosure Scheme covers overseas bank accounts, shares, ESOPs, RSUs, and investments introduced under the Finance Act, 2026. The Income Tax Department confirmed over 36,000 Form 1 declarations were filed by December 29, with tax professionals seeking more time to collect historical overseas records.",
+        "Under Category 1, unreported foreign income or unexplained assets up to ₹1 crore draw 60% total levy (30% tax plus an equal amount). Category 2 covers explained-source assets up to ₹5 crore for a flat ₹1 lakh fee. Skipping disclosure risks a ₹10 lakh annual penalty per assessment year under the Black Money Act, 2015, except non-immovable assets under ₹20 lakh."
+      ],
+      "highlights": [
+        "Key Takeaways:",
+        "CBDT extended the FAST-DS 2026 filing deadline from December 31, 2026 to January 31, 2027; over 36,000 taxpayers have already filed Form 1 declaring ₹22,000 crore+ in overseas assets.",
+        "Category 1 (unreported income/unexplained assets up to ₹1 crore) attracts a 60% total charge (30% tax + equal amount); Category 2 (explained-source assets up to ₹5 crore) has a ₹1 lakh fixed fee.",
+        "Eligible assets include foreign bank accounts, shares, ESOPs, and RSUs; non-disclosure can trigger ₹10 lakh per assessment year under the Black Money Act, 2015."
+      ],
+      "faqs": [
+        {
+          "q": "Who is eligible to file under FAST-DS 2026?",
+          "a": "Small taxpayers holding previously unreported foreign bank accounts, shares, ESOPs, RSUs, or overseas investments within the ₹1 crore (Category 1) or ₹5 crore (Category 2) limits."
+        },
+        {
+          "q": "What penalty applies if foreign assets remain undisclosed?",
+          "a": "Non-disclosure can attract a ₹10 lakh penalty per assessment year under the Black Money Act, 2015 (with relief for non-immovable assets valued up to ₹20 lakh), plus possible prosecution."
+        }
+      ],
+      "imageUrl": "https://lh3.googleusercontent.com/d/1QeIJGCYhkl_tCPorIDMTl6t81k8klX5m=w1200",
+      "isDriveHosted": true,
+      "imageCredit": "Illustrative Visual: EnrootOne Desk",
+      "youtubeId": "",
+      "instagramUrl": "https://www.instagram.com/p/DhnXinQBON_/",
+      "facebookUrl": "https://www.facebook.com/1298533613339134_122146282773455582",
+      "publisher": "Business Standard / ET CFO",
+      "sourceUrl": "https://www.business-standard.com/finance/personal-finance/fast-ds-2026-foreign-asset-disclosure-deadline-extended-to-january-31-126123100563_1.html",
+      "viralityAngle": "SAVABLE_GUIDE",
+      "isSensitive": false,
+      "adSenseAllowed": true,
+      "keepForever": true,
+      "keywords": [
+        "FAST-DS 2026 deadline extended",
+        "January 31 2027",
+        "CBDT foreign asset disclosure",
+        "Form 1 FAST-DS",
+        "ESOP RSU tax India",
+        "Black Money Act penalty",
+        "Income Tax Department"
+      ],
+      "tags": [
+        "#FASTDS2026",
+        "#IncomeTaxIndia",
+        "#CBDT",
+        "#ForeignAssets",
+        "#RSU",
+        "#PersonalFinance",
+        "#EnrootIndia"
+      ]
+    },
+    {
       "id": "s_e9ce8818",
       "slug": "centre-forms-delimitation-commission-satish-chandra-sharma-2029",
       "channelId": "india",

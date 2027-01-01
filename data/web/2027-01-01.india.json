@@ -4,6 +4,75 @@
   "channelId": "india",
   "articles": [
     {
+      "id": "s_6e501701",
+      "slug": "rbi-25000-cyber-fraud-refund-rule-jan-1-2027-guide",
+      "channelId": "india",
+      "lang": "en",
+      "mode": "carousel",
+      "istDate": "2027-01-01",
+      "publishedAt": "2027-01-01T06:49:00.000Z",
+      "updatedAt": "2027-01-01T07:47:07.637Z",
+      "headline": "RBI's ₹25,000 Cyber Fraud Refund Starts Today: Who Qualifies & 5-Day Rule",
+      "seoTitle": "RBI ₹25,000 Cyber Fraud Refund Rule Starts Jan 1, 2027: Guide",
+      "metaDescription": "From Jan 1, 2027, RBI lets eligible online fraud victims claim 85% of net loss up to Rs 25,000 for losses up to Rs 50,000 if reported within 5 calendar days.",
+      "kicker": "ALERT",
+      "beat": "Economy & Markets",
+      "locationDisplay": "Mumbai, Maharashtra",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "paragraphs": [
+        "From January 1, 2027, victims of eligible online banking frauds can claim up to ₹25,000 back from their bank under new RBI rules — even if they shared an OTP or PIN.",
+        "Under the Reserve Bank of India's Third Amendment Directions issued on June 24, 2026, individuals and sole proprietors suffering gross losses up to ₹50,000 can receive 85% of their net loss after recoveries, capped at ₹25,000. Losses above ₹50,000 do not qualify under this one-year scheme, which can be claimed only once in a lifetime (including across joint accounts). Victims must report the fraud to both their bank and cybercrime.gov.in or helpline 1930 within five calendar days of the transaction.",
+        "Banks must investigate domestic fraud complaints and determine liability within 45 calendar days — cut from 90 days earlier — and 60 days for cross-border cases, then pay approved claims within five calendar days. For third-party breaches, the zero-liability reporting window also shifts to five calendar days. RBI data tabled in the Rajya Sabha on December 29 showed 384 cyber incidents involving ₹419.23 crore in 2026 (up to December 21), against 181 incidents and ₹76.08 crore in 2025."
+      ],
+      "highlights": [
+        "Key Takeaways:",
+        "Effective January 1, 2027, eligible individuals (including sole proprietors) losing up to ₹50,000 in qualifying online banking frauds can claim 85% of net loss, capped at ₹25,000, once in a lifetime.",
+        "Even cases involving customer negligence such as sharing an OTP, PIN, or password can qualify if the bank establishes the loss is genuine; victims must report to both their bank and cybercrime.gov.in (or helpline 1930) within 5 calendar days.",
+        "Banks must resolve domestic fraud complaints within 45 calendar days (down from 90 days) and disburse approved payouts within 5 calendar days."
+      ],
+      "faqs": [
+        {
+          "q": "Can you claim the ₹25,000 RBI refund if you lost ₹80,000 in an online scam?",
+          "a": "No. The scheme strictly applies to complaints with gross losses of up to ₹50,000; higher-value frauds do not qualify for this specific compensation mechanism."
+        },
+        {
+          "q": "What is the deadline to report a fraudulent transaction under the new RBI rules?",
+          "a": "Victims must notify both their bank and the National Cyber Crime Reporting Portal (cybercrime.gov.in) or helpline 1930 within five calendar days of the transaction date."
+        }
+      ],
+      "imageUrl": "https://lh3.googleusercontent.com/d/1zxnZ8xvURciS1HEjf0ytJFPN7s3D8vW9=w1200",
+      "isDriveHosted": true,
+      "imageCredit": "Illustrative Visual: EnrootOne Desk",
+      "youtubeId": "",
+      "instagramUrl": "https://www.instagram.com/p/DhpTI5MPj9S/",
+      "facebookUrl": "https://www.facebook.com/1298533613339134_122146441029455582",
+      "publisher": "Business Standard / The Financial Express",
+      "sourceUrl": "https://www.business-standard.com/finance/personal-finance/cyber-fraud-refund-guide-who-qualifies-under-rbi-s-2027-banking-rules-126123100345_1.html",
+      "viralityAngle": "SAVABLE_GUIDE",
+      "isSensitive": false,
+      "adSenseAllowed": true,
+      "keepForever": true,
+      "keywords": [
+        "RBI cyber fraud refund 2027",
+        "Rs 25000 fraud compensation",
+        "RBI January 1 2027 rules",
+        "online banking fraud 5 day rule",
+        "helpline 1930 cybercrime",
+        "OTP scam refund India",
+        "UPI fraud rule"
+      ],
+      "tags": [
+        "#RBIRules",
+        "#CyberFraud",
+        "#OnlineBanking",
+        "#PersonalFinanceIndia",
+        "#UPIFraud",
+        "#Helpline1930",
+        "#EnrootIndia"
+      ]
+    },
+    {
       "id": "s_73cffdd1",
       "slug": "small-savings-interest-rates-jan-mar-2027-ppf-scss-ssy",
       "channelId": "india",

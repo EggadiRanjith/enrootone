@@ -1,15 +1,15 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-31T00:21:15.290Z",
+  "updatedAt": "2027-01-01T00:01:47.726Z",
   "accounts": {
     "telugu": {
-      "updatedAt": "2026-12-31T00:21:15.290Z",
+      "updatedAt": "2027-01-01T00:01:47.726Z",
       "facebookFollowers": 280,
       "instagramFollowers": 50,
       "youtubeSubscribers": 2
     },
     "india": {
-      "updatedAt": "2026-12-31T00:21:15.290Z",
+      "updatedAt": "2027-01-01T00:01:47.726Z",
       "facebookFollowers": 1,
       "instagramFollowers": 1,
       "youtubeSubscribers": null
@@ -5171,7 +5171,7 @@
           "lengthSec": 37.675,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1492730262430559/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.613Z"
         }
       },
       "checkpoints": {
@@ -5284,7 +5284,7 @@
           "lengthSec": 43.307,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1031830053317014/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.613Z"
         }
       },
       "checkpoints": {
@@ -5397,7 +5397,7 @@
           "lengthSec": 19.136,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1802604471435635/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.613Z"
         }
       },
       "checkpoints": {
@@ -5510,7 +5510,7 @@
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1203287632265382/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.613Z"
         }
       },
       "checkpoints": {
@@ -5617,13 +5617,13 @@
         },
         "fb_reel": {
           "status": "ok",
-          "views": 5638,
+          "views": 5639,
           "uniqueViews": null,
           "avgWatchMs": null,
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1910860193564305/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.613Z"
         }
       },
       "checkpoints": {
@@ -6864,7 +6864,7 @@
           "likes": 0,
           "comments": 0,
           "permalink": "https://youtube.com/shorts/TcKBewj_dgw",
-          "updatedAt": "2026-12-31T00:21:16.194Z"
+          "updatedAt": "2027-01-01T00:01:48.712Z"
         }
       },
       "checkpoints": {
@@ -6967,7 +6967,7 @@
           "likes": 0,
           "comments": 0,
           "permalink": "https://youtube.com/shorts/OwXrn9uDpuE",
-          "updatedAt": "2026-12-31T00:21:16.194Z"
+          "updatedAt": "2027-01-01T00:01:48.712Z"
         }
       },
       "checkpoints": {
@@ -7070,7 +7070,7 @@
           "likes": 1,
           "comments": 0,
           "permalink": "https://youtube.com/shorts/kAt6pBtVDXk",
-          "updatedAt": "2026-12-31T00:21:16.194Z"
+          "updatedAt": "2027-01-01T00:01:48.712Z"
         }
       },
       "checkpoints": {
@@ -7169,11 +7169,11 @@
         },
         "yt_short": {
           "status": "ok",
-          "views": 2,
+          "views": 3,
           "likes": 1,
           "comments": 0,
           "permalink": "https://youtube.com/shorts/qp45D3-FbTY",
-          "updatedAt": "2026-12-31T00:21:16.194Z"
+          "updatedAt": "2027-01-01T00:01:48.712Z"
         }
       },
       "checkpoints": {
@@ -7276,7 +7276,7 @@
           "likes": 1,
           "comments": 0,
           "permalink": "https://youtube.com/shorts/InJ7t85PGq8",
-          "updatedAt": "2026-12-31T00:21:16.194Z"
+          "updatedAt": "2027-01-01T00:01:48.712Z"
         }
       },
       "checkpoints": {
@@ -9592,13 +9592,13 @@
         },
         "fb_reel": {
           "status": "ok",
-          "views": 65,
+          "views": 68,
           "uniqueViews": null,
           "avgWatchMs": null,
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1530897495606389/",
-          "updatedAt": "2026-12-31T00:21:19.752Z"
+          "updatedAt": "2027-01-01T00:01:54.094Z"
         }
       },
       "checkpoints": {
@@ -9705,13 +9705,13 @@
         },
         "fb_reel": {
           "status": "ok",
-          "views": 262,
+          "views": 264,
           "uniqueViews": null,
           "avgWatchMs": null,
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1216901644069180/",
-          "updatedAt": "2026-12-31T00:21:19.752Z"
+          "updatedAt": "2027-01-01T00:01:54.094Z"
         }
       },
       "checkpoints": {
@@ -9824,7 +9824,7 @@
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/2422360258540607/",
-          "updatedAt": "2026-12-31T00:21:19.752Z"
+          "updatedAt": "2027-01-01T00:01:54.094Z"
         }
       },
       "checkpoints": {
@@ -9937,7 +9937,7 @@
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1437084298500878/",
-          "updatedAt": "2026-12-31T00:21:19.752Z"
+          "updatedAt": "2027-01-01T00:01:54.094Z"
         }
       },
       "checkpoints": {
@@ -10044,13 +10044,13 @@
         },
         "fb_reel": {
           "status": "ok",
-          "views": 19,
+          "views": 20,
           "uniqueViews": null,
           "avgWatchMs": null,
           "lengthSec": 7.467,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/2099095748160975/",
-          "updatedAt": "2026-12-31T00:21:19.752Z"
+          "updatedAt": "2027-01-01T00:01:54.094Z"
         }
       },
       "checkpoints": {
@@ -10163,7 +10163,7 @@
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1395695049184786/",
-          "updatedAt": "2026-12-31T00:21:19.752Z"
+          "updatedAt": "2027-01-01T00:01:54.094Z"
         }
       },
       "checkpoints": {
@@ -10276,7 +10276,7 @@
           "lengthSec": 31.936,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1834233674537908/",
-          "updatedAt": "2026-12-31T00:21:19.752Z"
+          "updatedAt": "2027-01-01T00:01:54.094Z"
         }
       },
       "checkpoints": {
@@ -10389,7 +10389,7 @@
           "lengthSec": 28.971,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/4312921602174244/",
-          "updatedAt": "2026-12-31T00:21:19.752Z"
+          "updatedAt": "2027-01-01T00:01:54.094Z"
         }
       },
       "checkpoints": {
@@ -10502,7 +10502,7 @@
           "lengthSec": 38.592,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1129712846724413/",
-          "updatedAt": "2026-12-31T00:21:19.752Z"
+          "updatedAt": "2027-01-01T00:01:54.094Z"
         }
       },
       "checkpoints": {
@@ -10975,7 +10975,7 @@
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1547956477393151/",
-          "updatedAt": "2026-12-31T00:21:19.752Z"
+          "updatedAt": "2027-01-01T00:01:54.094Z"
         }
       },
       "checkpoints": {
@@ -11766,7 +11766,7 @@
           "likes": 0,
           "comments": 1,
           "permalink": "https://youtube.com/shorts/H04qqzS7QUQ",
-          "updatedAt": "2026-12-31T00:21:16.193Z"
+          "updatedAt": "2027-01-01T00:01:48.711Z"
         },
         "ig_reel": {
           "status": "ok",
@@ -11777,7 +11777,7 @@
           "views": 115,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.294Z"
+          "updatedAt": "2027-01-01T00:01:49.298Z"
         },
         "fb_reel": {
           "status": "ok",
@@ -11787,7 +11787,7 @@
           "lengthSec": 57.875,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/934527423016246/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.612Z"
         }
       },
       "checkpoints": {
@@ -11858,6 +11858,40 @@
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/934527423016246/"
           }
+        },
+        "d7": {
+          "yt_short": {
+            "capturedAt": "2027-01-01T00:01:48.711Z",
+            "ageHours": 151,
+            "status": "ok",
+            "views": 7,
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://youtube.com/shorts/H04qqzS7QUQ"
+          },
+          "ig_reel": {
+            "capturedAt": "2027-01-01T00:01:49.298Z",
+            "ageHours": 151,
+            "status": "ok",
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://www.instagram.com/reel/DhYQxEqiMHv/",
+            "reach": 110,
+            "views": 115,
+            "saved": 0,
+            "shares": 0
+          },
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:50.532Z",
+            "ageHours": 151,
+            "status": "ok",
+            "views": 1,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 57.875,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/934527423016246/"
+          }
         }
       }
     },
@@ -11904,7 +11938,7 @@
           "likes": 1,
           "comments": 1,
           "permalink": "https://youtube.com/shorts/G4aqVn9Rmkw",
-          "updatedAt": "2026-12-31T00:21:16.193Z"
+          "updatedAt": "2027-01-01T00:01:48.711Z"
         },
         "fb_reel": {
           "status": "ok",
@@ -11914,7 +11948,7 @@
           "lengthSec": 37.958,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1185532347394868/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.612Z"
         }
       },
       "checkpoints": {
@@ -11953,6 +11987,28 @@
           "fb_reel": {
             "capturedAt": "2026-12-29T02:12:35.264Z",
             "ageHours": 81.3,
+            "status": "ok",
+            "views": 3,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 37.958,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/1185532347394868/"
+          }
+        },
+        "d7": {
+          "yt_short": {
+            "capturedAt": "2027-01-01T00:01:48.711Z",
+            "ageHours": 151.1,
+            "status": "ok",
+            "views": 1,
+            "likes": 1,
+            "comments": 1,
+            "permalink": "https://youtube.com/shorts/G4aqVn9Rmkw"
+          },
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:50.535Z",
+            "ageHours": 151.1,
             "status": "ok",
             "views": 3,
             "uniqueViews": null,
@@ -12007,7 +12063,7 @@
           "likes": 0,
           "comments": 1,
           "permalink": "https://youtube.com/shorts/UuLgMnZnbJA",
-          "updatedAt": "2026-12-31T00:21:16.193Z"
+          "updatedAt": "2027-01-01T00:01:48.711Z"
         },
         "ig_reel": {
           "status": "ok",
@@ -12018,7 +12074,7 @@
           "views": 11,
           "saved": 0,
           "shares": 1,
-          "updatedAt": "2026-12-31T00:21:16.351Z"
+          "updatedAt": "2027-01-01T00:01:49.313Z"
         },
         "fb_reel": {
           "status": "ok",
@@ -12028,7 +12084,7 @@
           "lengthSec": 57.875,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1486716566961784/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.612Z"
         }
       },
       "checkpoints": {
@@ -12099,6 +12155,40 @@
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/1486716566961784/"
           }
+        },
+        "d7": {
+          "yt_short": {
+            "capturedAt": "2027-01-01T00:01:48.711Z",
+            "ageHours": 151.2,
+            "status": "ok",
+            "views": 0,
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://youtube.com/shorts/UuLgMnZnbJA"
+          },
+          "ig_reel": {
+            "capturedAt": "2027-01-01T00:01:49.313Z",
+            "ageHours": 151.2,
+            "status": "ok",
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://www.instagram.com/reel/DhYPvxJv_WS/",
+            "reach": 11,
+            "views": 11,
+            "saved": 0,
+            "shares": 1
+          },
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:50.595Z",
+            "ageHours": 151.2,
+            "status": "ok",
+            "views": 1,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 57.875,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/1486716566961784/"
+          }
         }
       }
     },
@@ -12145,7 +12235,7 @@
           "likes": 0,
           "comments": 1,
           "permalink": "https://youtube.com/shorts/u5Y0jEyU2JM",
-          "updatedAt": "2026-12-31T00:21:16.194Z"
+          "updatedAt": "2027-01-01T00:01:48.711Z"
         },
         "ig_reel": {
           "status": "ok",
@@ -12166,7 +12256,7 @@
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/30238969652356254/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.612Z"
         }
       },
       "checkpoints": {
@@ -12237,6 +12327,28 @@
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/30238969652356254/"
           }
+        },
+        "d7": {
+          "yt_short": {
+            "capturedAt": "2027-01-01T00:01:48.711Z",
+            "ageHours": 152.2,
+            "status": "ok",
+            "views": 1,
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://youtube.com/shorts/u5Y0jEyU2JM"
+          },
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:50.511Z",
+            "ageHours": 152.2,
+            "status": "ok",
+            "views": 3,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 57.877,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/30238969652356254/"
+          }
         }
       }
     },
@@ -12279,11 +12391,11 @@
       "metrics": {
         "yt_short": {
           "status": "ok",
-          "views": 1,
+          "views": 3,
           "likes": 0,
           "comments": 1,
           "permalink": "https://youtube.com/shorts/yOtx4FxJPpg",
-          "updatedAt": "2026-12-31T00:21:16.194Z"
+          "updatedAt": "2027-01-01T00:01:48.712Z"
         },
         "ig_reel": {
           "status": "ok",
@@ -12298,13 +12410,13 @@
         },
         "fb_reel": {
           "status": "ok",
-          "views": 217,
+          "views": 218,
           "uniqueViews": null,
           "avgWatchMs": null,
           "lengthSec": 32.875,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1463477035856099/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.612Z"
         }
       },
       "checkpoints": {
@@ -12375,6 +12487,28 @@
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/1463477035856099/"
           }
+        },
+        "d7": {
+          "yt_short": {
+            "capturedAt": "2027-01-01T00:01:48.712Z",
+            "ageHours": 152.3,
+            "status": "ok",
+            "views": 3,
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://youtube.com/shorts/yOtx4FxJPpg"
+          },
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:50.562Z",
+            "ageHours": 152.3,
+            "status": "ok",
+            "views": 218,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 32.875,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/1463477035856099/"
+          }
         }
       }
     },
@@ -12421,7 +12555,7 @@
           "likes": 0,
           "comments": 1,
           "permalink": "https://youtube.com/shorts/rHPwtqDojIU",
-          "updatedAt": "2026-12-31T00:21:16.194Z"
+          "updatedAt": "2027-01-01T00:01:48.712Z"
         },
         "ig_reel": {
           "status": "ok",
@@ -12442,7 +12576,7 @@
           "lengthSec": 55.041,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1042252048940046/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.612Z"
         }
       },
       "checkpoints": {
@@ -12513,6 +12647,28 @@
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/1042252048940046/"
           }
+        },
+        "d7": {
+          "yt_short": {
+            "capturedAt": "2027-01-01T00:01:48.712Z",
+            "ageHours": 152.3,
+            "status": "ok",
+            "views": 1,
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://youtube.com/shorts/rHPwtqDojIU"
+          },
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:50.532Z",
+            "ageHours": 152.3,
+            "status": "ok",
+            "views": 1,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 55.041,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/1042252048940046/"
+          }
         }
       }
     },
@@ -12559,7 +12715,7 @@
           "likes": 0,
           "comments": 1,
           "permalink": "https://youtube.com/shorts/ORS0cNUG2Ik",
-          "updatedAt": "2026-12-31T00:21:16.194Z"
+          "updatedAt": "2027-01-01T00:01:48.712Z"
         },
         "ig_reel": {
           "status": "ok",
@@ -12580,7 +12736,7 @@
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1201715015765377/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.612Z"
         }
       },
       "checkpoints": {
@@ -12639,6 +12795,28 @@
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/1201715015765377/"
           }
+        },
+        "d7": {
+          "yt_short": {
+            "capturedAt": "2027-01-01T00:01:48.712Z",
+            "ageHours": 152.4,
+            "status": "ok",
+            "views": 1,
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://youtube.com/shorts/ORS0cNUG2Ik"
+          },
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:50.572Z",
+            "ageHours": 152.4,
+            "status": "ok",
+            "views": 415,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 57.877,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/1201715015765377/"
+          }
         }
       }
     },
@@ -12681,11 +12859,11 @@
       "metrics": {
         "yt_short": {
           "status": "ok",
-          "views": 46,
+          "views": 49,
           "likes": 2,
           "comments": 1,
           "permalink": "https://youtube.com/shorts/uwBeeroMLkA",
-          "updatedAt": "2026-12-31T00:21:16.194Z"
+          "updatedAt": "2027-01-01T00:01:48.712Z"
         },
         "ig_reel": {
           "status": "ok",
@@ -12706,7 +12884,7 @@
           "lengthSec": 31.75,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1027017170465126/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.612Z"
         }
       },
       "checkpoints": {
@@ -12765,6 +12943,28 @@
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/1027017170465126/"
           }
+        },
+        "d7": {
+          "yt_short": {
+            "capturedAt": "2027-01-01T00:01:48.712Z",
+            "ageHours": 152.5,
+            "status": "ok",
+            "views": 49,
+            "likes": 2,
+            "comments": 1,
+            "permalink": "https://youtube.com/shorts/uwBeeroMLkA"
+          },
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:50.535Z",
+            "ageHours": 152.5,
+            "status": "ok",
+            "views": 134,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 31.75,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/1027017170465126/"
+          }
         }
       }
     },
@@ -12811,7 +13011,7 @@
           "likes": 0,
           "comments": 1,
           "permalink": "https://youtube.com/shorts/eaZQL4ejDio",
-          "updatedAt": "2026-12-31T00:21:16.194Z"
+          "updatedAt": "2027-01-01T00:01:48.712Z"
         },
         "ig_reel": {
           "status": "ok",
@@ -12832,7 +13032,7 @@
           "lengthSec": 25.583,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1734768724809118/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.612Z"
         }
       },
       "checkpoints": {
@@ -12891,6 +13091,28 @@
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/1734768724809118/"
           }
+        },
+        "d7": {
+          "yt_short": {
+            "capturedAt": "2027-01-01T00:01:48.712Z",
+            "ageHours": 152.5,
+            "status": "ok",
+            "views": 0,
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://youtube.com/shorts/eaZQL4ejDio"
+          },
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:50.528Z",
+            "ageHours": 152.5,
+            "status": "ok",
+            "views": 227,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 25.583,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/1734768724809118/"
+          }
         }
       }
     },
@@ -12937,7 +13159,7 @@
           "likes": 0,
           "comments": 0,
           "permalink": "https://youtube.com/shorts/fzJUEVgZCoQ",
-          "updatedAt": "2026-12-31T00:21:16.194Z"
+          "updatedAt": "2027-01-01T00:01:48.712Z"
         },
         "ig_reel": {
           "status": "ok",
@@ -12958,7 +13180,7 @@
           "lengthSec": 47.666,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/2702884866853216/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.612Z"
         }
       },
       "checkpoints": {
@@ -13017,6 +13239,28 @@
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/2702884866853216/"
           }
+        },
+        "d7": {
+          "yt_short": {
+            "capturedAt": "2027-01-01T00:01:48.712Z",
+            "ageHours": 152.6,
+            "status": "ok",
+            "views": 0,
+            "likes": 0,
+            "comments": 0,
+            "permalink": "https://youtube.com/shorts/fzJUEVgZCoQ"
+          },
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:50.599Z",
+            "ageHours": 152.6,
+            "status": "ok",
+            "views": 676,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 47.666,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/2702884866853216/"
+          }
         }
       }
     },
@@ -13046,7 +13290,7 @@
           "likes": 0,
           "comments": 1,
           "permalink": "https://youtube.com/shorts/zUOjdebqniE",
-          "updatedAt": "2026-12-31T00:21:16.193Z"
+          "updatedAt": "2027-01-01T00:01:48.711Z"
         }
       },
       "checkpoints": {
@@ -13067,6 +13311,17 @@
             "ageHours": 81.4,
             "status": "ok",
             "views": 0,
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://youtube.com/shorts/zUOjdebqniE"
+          }
+        },
+        "d7": {
+          "yt_short": {
+            "capturedAt": "2027-01-01T00:01:48.711Z",
+            "ageHours": 151.3,
+            "status": "ok",
+            "views": 1,
             "likes": 0,
             "comments": 1,
             "permalink": "https://youtube.com/shorts/zUOjdebqniE"
@@ -13100,7 +13355,7 @@
           "likes": 0,
           "comments": 1,
           "permalink": "https://youtube.com/shorts/lleMzf55dWE",
-          "updatedAt": "2026-12-31T00:21:16.193Z"
+          "updatedAt": "2027-01-01T00:01:48.711Z"
         }
       },
       "checkpoints": {
@@ -13119,6 +13374,17 @@
           "yt_short": {
             "capturedAt": "2026-12-29T02:12:32.082Z",
             "ageHours": 81.5,
+            "status": "ok",
+            "views": 4,
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://youtube.com/shorts/lleMzf55dWE"
+          }
+        },
+        "d7": {
+          "yt_short": {
+            "capturedAt": "2027-01-01T00:01:48.711Z",
+            "ageHours": 151.3,
             "status": "ok",
             "views": 4,
             "likes": 0,
@@ -13154,7 +13420,7 @@
           "likes": 0,
           "comments": 1,
           "permalink": "https://youtube.com/shorts/hzhNclGWf58",
-          "updatedAt": "2026-12-31T00:21:16.193Z"
+          "updatedAt": "2027-01-01T00:01:48.711Z"
         }
       },
       "checkpoints": {
@@ -13173,6 +13439,17 @@
           "yt_short": {
             "capturedAt": "2026-12-29T02:12:32.082Z",
             "ageHours": 81.6,
+            "status": "ok",
+            "views": 0,
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://youtube.com/shorts/hzhNclGWf58"
+          }
+        },
+        "d7": {
+          "yt_short": {
+            "capturedAt": "2027-01-01T00:01:48.711Z",
+            "ageHours": 151.4,
             "status": "ok",
             "views": 0,
             "likes": 0,
@@ -13208,7 +13485,7 @@
           "likes": 0,
           "comments": 1,
           "permalink": "https://youtube.com/shorts/osFldji7-_g",
-          "updatedAt": "2026-12-31T00:21:16.193Z"
+          "updatedAt": "2027-01-01T00:01:48.711Z"
         }
       },
       "checkpoints": {
@@ -13227,6 +13504,17 @@
           "yt_short": {
             "capturedAt": "2026-12-29T02:12:32.082Z",
             "ageHours": 81.7,
+            "status": "ok",
+            "views": 0,
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://youtube.com/shorts/osFldji7-_g"
+          }
+        },
+        "d7": {
+          "yt_short": {
+            "capturedAt": "2027-01-01T00:01:48.711Z",
+            "ageHours": 151.5,
             "status": "ok",
             "views": 0,
             "likes": 0,
@@ -13262,7 +13550,7 @@
           "likes": 0,
           "comments": 1,
           "permalink": "https://youtube.com/shorts/0YH4crHaojY",
-          "updatedAt": "2026-12-31T00:21:16.193Z"
+          "updatedAt": "2027-01-01T00:01:48.711Z"
         }
       },
       "checkpoints": {
@@ -13281,6 +13569,17 @@
           "yt_short": {
             "capturedAt": "2026-12-29T02:12:32.082Z",
             "ageHours": 81.7,
+            "status": "ok",
+            "views": 0,
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://youtube.com/shorts/0YH4crHaojY"
+          }
+        },
+        "d7": {
+          "yt_short": {
+            "capturedAt": "2027-01-01T00:01:48.711Z",
+            "ageHours": 151.5,
             "status": "ok",
             "views": 0,
             "likes": 0,
@@ -13316,7 +13615,7 @@
           "likes": 0,
           "comments": 0,
           "permalink": "https://youtube.com/shorts/e46ZihSTNSk",
-          "updatedAt": "2026-12-31T00:21:16.194Z"
+          "updatedAt": "2027-01-01T00:01:48.711Z"
         }
       },
       "checkpoints": {
@@ -13335,6 +13634,17 @@
           "yt_short": {
             "capturedAt": "2026-12-29T02:12:32.082Z",
             "ageHours": 81.8,
+            "status": "ok",
+            "views": 1,
+            "likes": 0,
+            "comments": 0,
+            "permalink": "https://youtube.com/shorts/jFJM9bAE7tI"
+          }
+        },
+        "d7": {
+          "yt_short": {
+            "capturedAt": "2027-01-01T00:01:48.711Z",
+            "ageHours": 151.6,
             "status": "ok",
             "views": 1,
             "likes": 0,
@@ -13370,7 +13680,7 @@
           "likes": 0,
           "comments": 0,
           "permalink": "https://youtube.com/shorts/tQSqVNk68Xc",
-          "updatedAt": "2026-12-31T00:21:16.194Z"
+          "updatedAt": "2027-01-01T00:01:48.711Z"
         }
       },
       "checkpoints": {
@@ -13389,6 +13699,17 @@
           "yt_short": {
             "capturedAt": "2026-12-29T02:12:32.082Z",
             "ageHours": 81.9,
+            "status": "ok",
+            "views": 3,
+            "likes": 0,
+            "comments": 0,
+            "permalink": "https://youtube.com/shorts/tQSqVNk68Xc"
+          }
+        },
+        "d7": {
+          "yt_short": {
+            "capturedAt": "2027-01-01T00:01:48.711Z",
+            "ageHours": 151.7,
             "status": "ok",
             "views": 3,
             "likes": 0,
@@ -13424,7 +13745,7 @@
           "likes": 0,
           "comments": 0,
           "permalink": "https://youtube.com/shorts/hdjdLMRAr94",
-          "updatedAt": "2026-12-31T00:21:16.194Z"
+          "updatedAt": "2027-01-01T00:01:48.711Z"
         }
       },
       "checkpoints": {
@@ -13443,6 +13764,17 @@
           "yt_short": {
             "capturedAt": "2026-12-29T02:12:32.082Z",
             "ageHours": 81.9,
+            "status": "ok",
+            "views": 2,
+            "likes": 0,
+            "comments": 0,
+            "permalink": "https://youtube.com/shorts/hdjdLMRAr94"
+          }
+        },
+        "d7": {
+          "yt_short": {
+            "capturedAt": "2027-01-01T00:01:48.711Z",
+            "ageHours": 151.7,
             "status": "ok",
             "views": 2,
             "likes": 0,
@@ -13479,11 +13811,11 @@
           "likes": 2,
           "comments": 1,
           "permalink": "https://www.instagram.com/reel/DhYPSSQAD4S/",
-          "reach": 116,
-          "views": 124,
+          "reach": 117,
+          "views": 125,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.325Z"
+          "updatedAt": "2027-01-01T00:01:49.242Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -13491,7 +13823,7 @@
           "comments": 0,
           "shares": 0,
           "permalink": "https://www.facebook.com/reel/2356341721877730/",
-          "updatedAt": "2026-12-31T00:21:17.844Z"
+          "updatedAt": "2027-01-01T00:01:50.417Z"
         },
         "fb_reel": {
           "status": "ok",
@@ -13501,7 +13833,7 @@
           "lengthSec": 57.875,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/2356341721877730/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.612Z"
         }
       },
       "checkpoints": {
@@ -13572,6 +13904,40 @@
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/2356341721877730/"
           }
+        },
+        "d7": {
+          "ig_reel": {
+            "capturedAt": "2027-01-01T00:01:49.242Z",
+            "ageHours": 151.3,
+            "status": "ok",
+            "likes": 2,
+            "comments": 1,
+            "permalink": "https://www.instagram.com/reel/DhYPSSQAD4S/",
+            "reach": 117,
+            "views": 125,
+            "saved": 0,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2027-01-01T00:01:50.417Z",
+            "ageHours": 151.3,
+            "status": "ok",
+            "reactions": 0,
+            "comments": 0,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/reel/1486716566961784/"
+          },
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:50.557Z",
+            "ageHours": 151.3,
+            "status": "ok",
+            "views": 2,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 57.875,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/2356341721877730/"
+          }
         }
       }
     },
@@ -13606,7 +13972,7 @@
           "views": 1497,
           "saved": 1,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.458Z"
+          "updatedAt": "2027-01-01T00:01:49.289Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -13614,7 +13980,7 @@
           "comments": 0,
           "shares": 0,
           "permalink": "https://www.facebook.com/reel/1973501444063282/",
-          "updatedAt": "2026-12-31T00:21:17.844Z"
+          "updatedAt": "2027-01-01T00:01:50.417Z"
         },
         "fb_reel": {
           "status": "ok",
@@ -13624,7 +13990,7 @@
           "lengthSec": 33.083,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1973501444063282/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.612Z"
         }
       },
       "checkpoints": {
@@ -13695,6 +14061,40 @@
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/1973501444063282/"
           }
+        },
+        "d7": {
+          "ig_reel": {
+            "capturedAt": "2027-01-01T00:01:49.289Z",
+            "ageHours": 151.3,
+            "status": "ok",
+            "likes": 21,
+            "comments": 1,
+            "permalink": "https://www.instagram.com/reel/DhYOy6BttAK/",
+            "reach": 1420,
+            "views": 1497,
+            "saved": 1,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2027-01-01T00:01:50.417Z",
+            "ageHours": 151.3,
+            "status": "ok",
+            "reactions": 0,
+            "comments": 0,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/reel/1973501444063282/"
+          },
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:50.558Z",
+            "ageHours": 151.3,
+            "status": "ok",
+            "views": 6,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 33.083,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/1973501444063282/"
+          }
         }
       }
     },
@@ -13725,11 +14125,11 @@
           "likes": 0,
           "comments": 1,
           "permalink": "https://www.instagram.com/reel/DhYOS9GTG2h/",
-          "reach": 114,
-          "views": 123,
+          "reach": 115,
+          "views": 124,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.326Z"
+          "updatedAt": "2027-01-01T00:01:49.263Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -13737,7 +14137,7 @@
           "comments": 0,
           "shares": 0,
           "permalink": "https://www.facebook.com/reel/1188823473522077/",
-          "updatedAt": "2026-12-31T00:21:17.844Z"
+          "updatedAt": "2027-01-01T00:01:50.417Z"
         },
         "fb_reel": {
           "status": "ok",
@@ -13747,7 +14147,7 @@
           "lengthSec": 48.458,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1188823473522077/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.612Z"
         }
       },
       "checkpoints": {
@@ -13818,6 +14218,40 @@
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/1188823473522077/"
           }
+        },
+        "d7": {
+          "ig_reel": {
+            "capturedAt": "2027-01-01T00:01:49.263Z",
+            "ageHours": 151.4,
+            "status": "ok",
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://www.instagram.com/reel/DhYOS9GTG2h/",
+            "reach": 115,
+            "views": 124,
+            "saved": 0,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2027-01-01T00:01:50.417Z",
+            "ageHours": 151.4,
+            "status": "ok",
+            "reactions": 0,
+            "comments": 0,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/reel/1188823473522077/"
+          },
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:50.533Z",
+            "ageHours": 151.4,
+            "status": "ok",
+            "views": 1,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 48.458,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/1188823473522077/"
+          }
         }
       }
     },
@@ -13852,7 +14286,7 @@
           "views": 199,
           "saved": 1,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.310Z"
+          "updatedAt": "2027-01-01T00:01:49.257Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -13870,7 +14304,7 @@
           "lengthSec": 9.958,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1869500587585903/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.612Z"
         }
       },
       "checkpoints": {
@@ -13941,6 +14375,31 @@
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/1869500587585903/"
           }
+        },
+        "d7": {
+          "ig_reel": {
+            "capturedAt": "2027-01-01T00:01:49.257Z",
+            "ageHours": 151.5,
+            "status": "ok",
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://www.instagram.com/reel/DhYNpflgpew/",
+            "reach": 141,
+            "views": 199,
+            "saved": 1,
+            "shares": 0
+          },
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:50.556Z",
+            "ageHours": 151.5,
+            "status": "ok",
+            "views": 2,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 9.958,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/1869500587585903/"
+          }
         }
       }
     },
@@ -13993,7 +14452,7 @@
           "lengthSec": 20.541,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/2148100289164082/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.612Z"
         }
       },
       "checkpoints": {
@@ -14064,6 +14523,19 @@
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/2148100289164082/"
           }
+        },
+        "d7": {
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:50.554Z",
+            "ageHours": 151.5,
+            "status": "ok",
+            "views": 2,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 20.541,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/2148100289164082/"
+          }
         }
       }
     },
@@ -14116,7 +14588,7 @@
           "lengthSec": 24.5,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1889205458748356/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.612Z"
         }
       },
       "checkpoints": {
@@ -14187,6 +14659,19 @@
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/1817336509378820/"
           }
+        },
+        "d7": {
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:50.569Z",
+            "ageHours": 151.6,
+            "status": "ok",
+            "views": 2,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 24.5,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/1817336509378820/"
+          }
         }
       }
     },
@@ -14239,7 +14724,7 @@
           "lengthSec": 20.166,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/2429443297858510/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.612Z"
         }
       },
       "checkpoints": {
@@ -14310,6 +14795,19 @@
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/2429443297858510/"
           }
+        },
+        "d7": {
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:50.581Z",
+            "ageHours": 151.7,
+            "status": "ok",
+            "views": 1,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 20.166,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/2429443297858510/"
+          }
         }
       }
     },
@@ -14362,7 +14860,7 @@
           "lengthSec": 14.041,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1483442713953088/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.612Z"
         }
       },
       "checkpoints": {
@@ -14433,6 +14931,19 @@
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/1483442713953088/"
           }
+        },
+        "d7": {
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:50.611Z",
+            "ageHours": 151.7,
+            "status": "ok",
+            "views": 1,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 14.041,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/1483442713953088/"
+          }
         }
       }
     },
@@ -14462,7 +14973,7 @@
           "comments": 0,
           "shares": 0,
           "permalink": "https://www.facebook.com/reel/934527423016246/",
-          "updatedAt": "2026-12-31T00:21:17.844Z"
+          "updatedAt": "2027-01-01T00:01:50.417Z"
         }
       },
       "checkpoints": {
@@ -14481,6 +14992,17 @@
           "fb_feed": {
             "capturedAt": "2026-12-29T02:12:34.970Z",
             "ageHours": 81.2,
+            "status": "ok",
+            "reactions": 0,
+            "comments": 0,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/reel/934527423016246/"
+          }
+        },
+        "d7": {
+          "fb_feed": {
+            "capturedAt": "2027-01-01T00:01:50.417Z",
+            "ageHours": 151.1,
             "status": "ok",
             "reactions": 0,
             "comments": 0,
@@ -14516,7 +15038,7 @@
           "comments": 0,
           "shares": 0,
           "permalink": "https://www.facebook.com/reel/1185532347394868/",
-          "updatedAt": "2026-12-31T00:21:17.844Z"
+          "updatedAt": "2027-01-01T00:01:50.417Z"
         }
       },
       "checkpoints": {
@@ -14535,6 +15057,17 @@
           "fb_feed": {
             "capturedAt": "2026-12-29T02:12:34.970Z",
             "ageHours": 81.3,
+            "status": "ok",
+            "reactions": 0,
+            "comments": 0,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/reel/1185532347394868/"
+          }
+        },
+        "d7": {
+          "fb_feed": {
+            "capturedAt": "2027-01-01T00:01:50.417Z",
+            "ageHours": 151.1,
             "status": "ok",
             "reactions": 0,
             "comments": 0,
@@ -15074,7 +15607,7 @@
           "lengthSec": 25.583,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1490378143230701/",
-          "updatedAt": "2026-12-31T00:21:19.751Z"
+          "updatedAt": "2027-01-01T00:01:54.093Z"
         }
       },
       "checkpoints": {
@@ -15119,6 +15652,19 @@
           "fb_reel": {
             "capturedAt": "2026-12-29T02:12:38.437Z",
             "ageHours": 80.3,
+            "status": "ok",
+            "views": 2,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 25.583,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/1490378143230701/"
+          }
+        },
+        "d7": {
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:52.901Z",
+            "ageHours": 150.1,
             "status": "ok",
             "views": 2,
             "uniqueViews": null,
@@ -15180,13 +15726,13 @@
         },
         "fb_reel": {
           "status": "ok",
-          "views": 17,
+          "views": 19,
           "uniqueViews": null,
           "avgWatchMs": null,
           "lengthSec": 20.166,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1181217137945835/",
-          "updatedAt": "2026-12-31T00:21:19.751Z"
+          "updatedAt": "2027-01-01T00:01:54.093Z"
         }
       },
       "checkpoints": {
@@ -15233,6 +15779,19 @@
             "ageHours": 80.4,
             "status": "ok",
             "views": 16,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 20.166,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/1181217137945835/"
+          }
+        },
+        "d7": {
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:52.907Z",
+            "ageHours": 150.2,
+            "status": "ok",
+            "views": 19,
             "uniqueViews": null,
             "avgWatchMs": null,
             "lengthSec": 20.166,
@@ -15298,7 +15857,7 @@
           "lengthSec": 39.211,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1211343788250407/",
-          "updatedAt": "2026-12-31T00:21:19.751Z"
+          "updatedAt": "2027-01-01T00:01:54.093Z"
         }
       },
       "checkpoints": {
@@ -15345,6 +15904,19 @@
             "ageHours": 80.5,
             "status": "ok",
             "views": 37,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 39.211,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/1211343788250407/"
+          }
+        },
+        "d7": {
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:52.807Z",
+            "ageHours": 150.3,
+            "status": "ok",
+            "views": 38,
             "uniqueViews": null,
             "avgWatchMs": null,
             "lengthSec": 39.211,
@@ -15410,7 +15982,7 @@
           "lengthSec": 14.041,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1863605741454812/",
-          "updatedAt": "2026-12-31T00:21:19.751Z"
+          "updatedAt": "2027-01-01T00:01:54.093Z"
         }
       },
       "checkpoints": {
@@ -15457,6 +16029,19 @@
             "ageHours": 80.5,
             "status": "ok",
             "views": 2,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 14.041,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/1863605741454812/"
+          }
+        },
+        "d7": {
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:52.818Z",
+            "ageHours": 150.4,
+            "status": "ok",
+            "views": 5,
             "uniqueViews": null,
             "avgWatchMs": null,
             "lengthSec": 14.041,
@@ -15522,7 +16107,7 @@
           "lengthSec": 20.541,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1714769886753764/",
-          "updatedAt": "2026-12-31T00:21:19.751Z"
+          "updatedAt": "2027-01-01T00:01:54.093Z"
         }
       },
       "checkpoints": {
@@ -15567,6 +16152,19 @@
           "fb_reel": {
             "capturedAt": "2026-12-29T02:12:38.442Z",
             "ageHours": 80.6,
+            "status": "ok",
+            "views": 0,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 20.541,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/1714769886753764/"
+          }
+        },
+        "d7": {
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:52.869Z",
+            "ageHours": 150.4,
             "status": "ok",
             "views": 0,
             "uniqueViews": null,
@@ -15628,13 +16226,13 @@
         },
         "fb_reel": {
           "status": "ok",
-          "views": 8,
+          "views": 11,
           "uniqueViews": null,
           "avgWatchMs": null,
           "lengthSec": 15.458,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1795835638172847/",
-          "updatedAt": "2026-12-31T00:21:19.752Z"
+          "updatedAt": "2027-01-01T00:01:54.093Z"
         }
       },
       "checkpoints": {
@@ -15681,6 +16279,19 @@
             "ageHours": 80.6,
             "status": "ok",
             "views": 8,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 15.458,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/1795835638172847/"
+          }
+        },
+        "d7": {
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:54.093Z",
+            "ageHours": 150.5,
+            "status": "ok",
+            "views": 11,
             "uniqueViews": null,
             "avgWatchMs": null,
             "lengthSec": 15.458,
@@ -15735,7 +16346,7 @@
           "lengthSec": 24.5,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/29582995854728793/",
-          "updatedAt": "2026-12-31T00:21:19.752Z"
+          "updatedAt": "2027-01-01T00:01:54.094Z"
         }
       },
       "checkpoints": {
@@ -15756,6 +16367,19 @@
           "fb_reel": {
             "capturedAt": "2026-12-29T02:12:38.450Z",
             "ageHours": 80.7,
+            "status": "ok",
+            "views": 5,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 24.5,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/29582995854728793/"
+          }
+        },
+        "d7": {
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:52.904Z",
+            "ageHours": 150.5,
             "status": "ok",
             "views": 5,
             "uniqueViews": null,
@@ -15817,13 +16441,13 @@
         },
         "fb_reel": {
           "status": "ok",
-          "views": 652,
+          "views": 657,
           "uniqueViews": null,
           "avgWatchMs": null,
           "lengthSec": 47.666,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/4173609396272155/",
-          "updatedAt": "2026-12-31T00:21:19.752Z"
+          "updatedAt": "2027-01-01T00:01:54.094Z"
         }
       },
       "checkpoints": {
@@ -15876,6 +16500,19 @@
             "videoStatus": "ready",
             "permalink": "https://www.facebook.com/reel/4173609396272155/"
           }
+        },
+        "d7": {
+          "fb_reel": {
+            "capturedAt": "2027-01-01T00:01:52.865Z",
+            "ageHours": 150.6,
+            "status": "ok",
+            "views": 657,
+            "uniqueViews": null,
+            "avgWatchMs": null,
+            "lengthSec": 47.666,
+            "videoStatus": "ready",
+            "permalink": "https://www.facebook.com/reel/4173609396272155/"
+          }
         }
       }
     },
@@ -15905,7 +16542,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/reel/1490378143230701/",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.666Z"
         }
       },
       "checkpoints": {
@@ -15924,6 +16561,17 @@
           "fb_feed": {
             "capturedAt": "2026-12-29T02:12:38.276Z",
             "ageHours": 80.3,
+            "status": "ok",
+            "reactions": 0,
+            "comments": 1,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/reel/1490378143230701/"
+          }
+        },
+        "d7": {
+          "fb_feed": {
+            "capturedAt": "2027-01-01T00:01:52.666Z",
+            "ageHours": 150.2,
             "status": "ok",
             "reactions": 0,
             "comments": 1,
@@ -16356,7 +17004,7 @@
           "reach": 1,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.264Z"
+          "updatedAt": "2027-01-01T00:01:49.220Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -16364,7 +17012,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122127954783489140/posts/122128744623489140",
-          "updatedAt": "2026-12-31T00:21:17.844Z"
+          "updatedAt": "2027-01-01T00:01:50.416Z"
         }
       },
       "checkpoints": {
@@ -16459,7 +17107,7 @@
           "reach": 1,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.348Z"
+          "updatedAt": "2027-01-01T00:01:49.204Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -16467,7 +17115,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122127954783489140/posts/122128700439489140",
-          "updatedAt": "2026-12-31T00:21:17.844Z"
+          "updatedAt": "2027-01-01T00:01:50.416Z"
         }
       },
       "checkpoints": {
@@ -16562,7 +17210,7 @@
           "reach": 1,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.266Z"
+          "updatedAt": "2027-01-01T00:01:49.247Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -16570,7 +17218,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122127954783489140/posts/122128666899489140",
-          "updatedAt": "2026-12-31T00:21:17.844Z"
+          "updatedAt": "2027-01-01T00:01:50.416Z"
         }
       },
       "checkpoints": {
@@ -16663,7 +17311,7 @@
           "likes": 0,
           "comments": 1,
           "permalink": "https://youtube.com/shorts/7qkOnc2lilA",
-          "updatedAt": "2026-12-31T00:21:16.193Z"
+          "updatedAt": "2027-01-01T00:01:48.711Z"
         },
         "ig_reel": {
           "status": "ok",
@@ -16674,7 +17322,7 @@
           "views": 137,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.395Z"
+          "updatedAt": "2027-01-01T00:01:49.269Z"
         },
         "fb_reel": {
           "status": "ok",
@@ -16684,7 +17332,7 @@
           "lengthSec": 12.875,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1229954946205185/",
-          "updatedAt": "2026-12-31T00:21:18.205Z"
+          "updatedAt": "2027-01-01T00:01:50.612Z"
         }
       },
       "checkpoints": {
@@ -16784,7 +17432,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/reel/1229954946205185/",
-          "updatedAt": "2026-12-31T00:21:17.844Z"
+          "updatedAt": "2027-01-01T00:01:50.416Z"
         }
       },
       "checkpoints": {
@@ -16857,7 +17505,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:19.078Z"
+          "updatedAt": "2027-01-01T00:01:52.491Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -16865,7 +17513,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122144842179455582",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.666Z"
         }
       },
       "checkpoints": {
@@ -16960,7 +17608,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:19.170Z"
+          "updatedAt": "2027-01-01T00:01:52.413Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -16968,7 +17616,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122144788479455582",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.666Z"
         }
       },
       "checkpoints": {
@@ -17063,7 +17711,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:19.151Z"
+          "updatedAt": "2027-01-01T00:01:52.731Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -17071,7 +17719,7 @@
           "comments": 2,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122144749263455582",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.666Z"
         }
       },
       "checkpoints": {
@@ -17167,7 +17815,7 @@
           "views": 1,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:20.015Z"
+          "updatedAt": "2027-01-01T00:01:52.460Z"
         },
         "fb_reel": {
           "status": "ok",
@@ -17177,7 +17825,7 @@
           "lengthSec": 43.666,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/2535139633675720/",
-          "updatedAt": "2026-12-31T00:21:19.751Z"
+          "updatedAt": "2027-01-01T00:01:54.093Z"
         }
       },
       "checkpoints": {
@@ -17279,7 +17927,7 @@
           "views": 2,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:18.965Z"
+          "updatedAt": "2027-01-01T00:01:52.375Z"
         },
         "fb_reel": {
           "status": "ok",
@@ -17289,7 +17937,7 @@
           "lengthSec": 55.041,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1443823907823712/",
-          "updatedAt": "2026-12-31T00:21:19.751Z"
+          "updatedAt": "2027-01-01T00:01:54.093Z"
         }
       },
       "checkpoints": {
@@ -17391,7 +18039,7 @@
           "views": 128,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:19.002Z"
+          "updatedAt": "2027-01-01T00:01:52.364Z"
         },
         "fb_reel": {
           "status": "ok",
@@ -17401,7 +18049,7 @@
           "lengthSec": 57.875,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1199023676154149/",
-          "updatedAt": "2026-12-31T00:21:19.751Z"
+          "updatedAt": "2027-01-01T00:01:54.093Z"
         }
       },
       "checkpoints": {
@@ -17503,7 +18151,7 @@
           "views": 30,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:18.965Z"
+          "updatedAt": "2027-01-01T00:01:52.412Z"
         },
         "fb_reel": {
           "status": "ok",
@@ -17513,7 +18161,7 @@
           "lengthSec": 57.877,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1920512682280071/",
-          "updatedAt": "2026-12-31T00:21:19.751Z"
+          "updatedAt": "2027-01-01T00:01:54.093Z"
         }
       },
       "checkpoints": {
@@ -17615,7 +18263,7 @@
           "views": 134,
           "saved": 0,
           "shares": 4,
-          "updatedAt": "2026-12-31T00:21:19.002Z"
+          "updatedAt": "2027-01-01T00:01:52.435Z"
         }
       },
       "checkpoints": {
@@ -17695,17 +18343,17 @@
           "views": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:19.010Z"
+          "updatedAt": "2027-01-01T00:01:52.367Z"
         },
         "fb_reel": {
           "status": "ok",
-          "views": 7,
+          "views": 8,
           "uniqueViews": null,
           "avgWatchMs": null,
           "lengthSec": 48.458,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/1450490300630104/",
-          "updatedAt": "2026-12-31T00:21:19.751Z"
+          "updatedAt": "2027-01-01T00:01:54.093Z"
         }
       },
       "checkpoints": {
@@ -17807,7 +18455,7 @@
           "views": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:19.029Z"
+          "updatedAt": "2027-01-01T00:01:52.471Z"
         },
         "fb_reel": {
           "status": "ok",
@@ -17817,7 +18465,7 @@
           "lengthSec": 9.958,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/2152327342109655/",
-          "updatedAt": "2026-12-31T00:21:19.751Z"
+          "updatedAt": "2027-01-01T00:01:54.093Z"
         }
       },
       "checkpoints": {
@@ -17919,17 +18567,17 @@
           "views": 136,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:19.012Z"
+          "updatedAt": "2027-01-01T00:01:52.383Z"
         },
         "fb_reel": {
           "status": "ok",
-          "views": 2,
+          "views": 3,
           "uniqueViews": null,
           "avgWatchMs": null,
           "lengthSec": 53.166,
           "videoStatus": "ready",
           "permalink": "https://www.facebook.com/reel/2268629640732689/",
-          "updatedAt": "2026-12-31T00:21:19.751Z"
+          "updatedAt": "2027-01-01T00:01:54.093Z"
         }
       },
       "checkpoints": {
@@ -18011,7 +18659,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/reel/2535139633675720/",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.666Z"
         }
       },
       "checkpoints": {
@@ -18065,7 +18713,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/reel/1443823907823712/",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.666Z"
         }
       },
       "checkpoints": {
@@ -18119,7 +18767,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/reel/1199023676154149/",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.666Z"
         }
       },
       "checkpoints": {
@@ -18173,7 +18821,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/reel/1920512682280071/",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.666Z"
         }
       },
       "checkpoints": {
@@ -18227,7 +18875,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/reel/1450490300630104/",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.666Z"
         }
       },
       "checkpoints": {
@@ -18281,7 +18929,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/reel/2152327342109655/",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.666Z"
         }
       },
       "checkpoints": {
@@ -18335,7 +18983,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/reel/2268629640732689/",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.666Z"
         }
       },
       "checkpoints": {
@@ -18408,7 +19056,7 @@
           "reach": 2,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.283Z"
+          "updatedAt": "2027-01-01T00:01:49.955Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -18416,7 +19064,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122127954783489140/posts/122128930173489140",
-          "updatedAt": "2026-12-31T00:21:17.843Z"
+          "updatedAt": "2027-01-01T00:01:50.416Z"
         }
       },
       "checkpoints": {
@@ -18511,7 +19159,7 @@
           "reach": 1,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.265Z"
+          "updatedAt": "2027-01-01T00:01:49.214Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -18519,7 +19167,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122127954783489140/posts/122128914099489140",
-          "updatedAt": "2026-12-31T00:21:17.843Z"
+          "updatedAt": "2027-01-01T00:01:50.416Z"
         }
       },
       "checkpoints": {
@@ -18614,7 +19262,7 @@
           "reach": 3,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.273Z"
+          "updatedAt": "2027-01-01T00:01:49.431Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -18622,7 +19270,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122127954783489140/posts/122128865589489140",
-          "updatedAt": "2026-12-31T00:21:17.843Z"
+          "updatedAt": "2027-01-01T00:01:50.416Z"
         }
       },
       "checkpoints": {
@@ -18717,7 +19365,7 @@
           "reach": 2,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.282Z"
+          "updatedAt": "2027-01-01T00:01:49.747Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -18725,7 +19373,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122127954783489140/posts/122128834851489140",
-          "updatedAt": "2026-12-31T00:21:17.844Z"
+          "updatedAt": "2027-01-01T00:01:50.416Z"
         }
       },
       "checkpoints": {
@@ -18820,7 +19468,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:18.965Z"
+          "updatedAt": "2027-01-01T00:01:52.389Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -18828,7 +19476,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122145048957455582",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.665Z"
         }
       },
       "checkpoints": {
@@ -18923,7 +19571,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:19.088Z"
+          "updatedAt": "2027-01-01T00:01:52.597Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -18931,7 +19579,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122144968059455582",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.666Z"
         }
       },
       "checkpoints": {
@@ -19026,7 +19674,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:18.993Z"
+          "updatedAt": "2027-01-01T00:01:52.409Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -19034,7 +19682,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122144923197455582",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.666Z"
         }
       },
       "checkpoints": {
@@ -19129,7 +19777,7 @@
           "reach": 2,
           "saved": 1,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.289Z"
+          "updatedAt": "2027-01-01T00:01:49.267Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -19137,7 +19785,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122127954783489140/posts/122129232957489140",
-          "updatedAt": "2026-12-31T00:21:17.843Z"
+          "updatedAt": "2027-01-01T00:01:50.416Z"
         }
       },
       "checkpoints": {
@@ -19156,6 +19804,28 @@
           "fb_feed": {
             "capturedAt": "2026-12-30T00:09:56.240Z",
             "ageHours": 22.4,
+            "status": "ok",
+            "reactions": 0,
+            "comments": 1,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/122127954783489140/posts/122129232957489140"
+          }
+        },
+        "h72": {
+          "ig_carousel": {
+            "capturedAt": "2027-01-01T00:01:49.267Z",
+            "ageHours": 70.3,
+            "status": "ok",
+            "likes": 0,
+            "comments": 0,
+            "permalink": "https://www.instagram.com/p/Dhg7frbJRFJ/",
+            "reach": 2,
+            "saved": 1,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2027-01-01T00:01:50.416Z",
+            "ageHours": 70.3,
             "status": "ok",
             "reactions": 0,
             "comments": 1,
@@ -19210,7 +19880,7 @@
           "reach": 4,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.290Z"
+          "updatedAt": "2027-01-01T00:01:49.160Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -19218,7 +19888,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122127954783489140/posts/122129113053489140",
-          "updatedAt": "2026-12-31T00:21:17.843Z"
+          "updatedAt": "2027-01-01T00:01:50.416Z"
         }
       },
       "checkpoints": {
@@ -19237,6 +19907,28 @@
           "fb_feed": {
             "capturedAt": "2026-12-30T00:09:56.240Z",
             "ageHours": 34.4,
+            "status": "ok",
+            "reactions": 0,
+            "comments": 1,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/122127954783489140/posts/122129113053489140"
+          }
+        },
+        "h72": {
+          "ig_carousel": {
+            "capturedAt": "2027-01-01T00:01:49.160Z",
+            "ageHours": 82.3,
+            "status": "ok",
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://www.instagram.com/p/DhfpGT4m7Nk/",
+            "reach": 4,
+            "saved": 0,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2027-01-01T00:01:50.416Z",
+            "ageHours": 82.3,
             "status": "ok",
             "reactions": 0,
             "comments": 1,
@@ -19291,7 +19983,7 @@
           "reach": 4,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.331Z"
+          "updatedAt": "2027-01-01T00:01:49.220Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -19299,7 +19991,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122127954783489140/posts/122129040069489140",
-          "updatedAt": "2026-12-31T00:21:17.843Z"
+          "updatedAt": "2027-01-01T00:01:50.416Z"
         }
       },
       "checkpoints": {
@@ -19394,7 +20086,7 @@
           "reach": 2,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.311Z"
+          "updatedAt": "2027-01-01T00:01:49.181Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -19402,7 +20094,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122127954783489140/posts/122129006799489140",
-          "updatedAt": "2026-12-31T00:21:17.843Z"
+          "updatedAt": "2027-01-01T00:01:50.416Z"
         }
       },
       "checkpoints": {
@@ -19497,7 +20189,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:18.924Z"
+          "updatedAt": "2027-01-01T00:01:52.349Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -19505,7 +20197,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122145650811455582",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.665Z"
         }
       },
       "checkpoints": {
@@ -19524,6 +20216,28 @@
           "fb_feed": {
             "capturedAt": "2026-12-30T00:09:58.643Z",
             "ageHours": 22.4,
+            "status": "ok",
+            "reactions": 0,
+            "comments": 1,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/122143785327455582/posts/122145650811455582"
+          }
+        },
+        "h72": {
+          "ig_carousel": {
+            "capturedAt": "2027-01-01T00:01:52.349Z",
+            "ageHours": 70.2,
+            "status": "ok",
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://www.instagram.com/p/Dhg7kSyBK_R/",
+            "reach": 0,
+            "saved": 0,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2027-01-01T00:01:52.665Z",
+            "ageHours": 70.2,
             "status": "ok",
             "reactions": 0,
             "comments": 1,
@@ -19578,7 +20292,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:19.046Z"
+          "updatedAt": "2027-01-01T00:01:52.444Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -19586,7 +20300,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122145566895455582",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.665Z"
         }
       },
       "checkpoints": {
@@ -19605,6 +20319,28 @@
           "fb_feed": {
             "capturedAt": "2026-12-30T00:09:58.643Z",
             "ageHours": 34.4,
+            "status": "ok",
+            "reactions": 0,
+            "comments": 1,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/122143785327455582/posts/122145566895455582"
+          }
+        },
+        "h72": {
+          "ig_carousel": {
+            "capturedAt": "2027-01-01T00:01:52.444Z",
+            "ageHours": 82.2,
+            "status": "ok",
+            "likes": 0,
+            "comments": 0,
+            "permalink": "https://www.instagram.com/p/DhfpKLNBq6V/",
+            "reach": 0,
+            "saved": 0,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2027-01-01T00:01:52.665Z",
+            "ageHours": 82.2,
             "status": "ok",
             "reactions": 0,
             "comments": 1,
@@ -19659,7 +20395,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:18.903Z"
+          "updatedAt": "2027-01-01T00:01:52.420Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -19667,7 +20403,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122145210117455582",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.665Z"
         }
       },
       "checkpoints": {
@@ -19762,7 +20498,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:18.970Z"
+          "updatedAt": "2027-01-01T00:01:53.001Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -19770,7 +20506,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122145141015455582",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.665Z"
         }
       },
       "checkpoints": {
@@ -19865,7 +20601,7 @@
           "reach": 2,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.265Z"
+          "updatedAt": "2027-01-01T00:01:49.158Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -19873,7 +20609,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122127954783489140/posts/122129341227489140",
-          "updatedAt": "2026-12-31T00:21:17.843Z"
+          "updatedAt": "2027-01-01T00:01:50.416Z"
         }
       },
       "checkpoints": {
@@ -19946,7 +20682,7 @@
           "reach": 1,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.315Z"
+          "updatedAt": "2027-01-01T00:01:49.279Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -19954,7 +20690,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122127954783489140/posts/122129275275489140",
-          "updatedAt": "2026-12-31T00:21:17.843Z"
+          "updatedAt": "2027-01-01T00:01:50.416Z"
         }
       },
       "checkpoints": {
@@ -19973,6 +20709,28 @@
           "fb_feed": {
             "capturedAt": "2026-12-31T00:21:17.843Z",
             "ageHours": 40.6,
+            "status": "ok",
+            "reactions": 0,
+            "comments": 1,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/122127954783489140/posts/122129275275489140"
+          }
+        },
+        "h72": {
+          "ig_carousel": {
+            "capturedAt": "2027-01-01T00:01:49.279Z",
+            "ageHours": 64.3,
+            "status": "ok",
+            "likes": 0,
+            "comments": 0,
+            "permalink": "https://www.instagram.com/p/Dhhkrqnjj1p/",
+            "reach": 1,
+            "saved": 0,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2027-01-01T00:01:50.416Z",
+            "ageHours": 64.3,
             "status": "ok",
             "reactions": 0,
             "comments": 1,
@@ -20027,7 +20785,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:18.928Z"
+          "updatedAt": "2027-01-01T00:01:52.518Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -20035,7 +20793,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122145803421455582",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.665Z"
         }
       },
       "checkpoints": {
@@ -20108,7 +20866,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:19.030Z"
+          "updatedAt": "2027-01-01T00:01:52.412Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -20116,7 +20874,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122145693735455582",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.665Z"
         }
       },
       "checkpoints": {
@@ -20135,6 +20893,28 @@
           "fb_feed": {
             "capturedAt": "2026-12-31T00:21:19.458Z",
             "ageHours": 40.6,
+            "status": "ok",
+            "reactions": 0,
+            "comments": 1,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/122143785327455582/posts/122145693735455582"
+          }
+        },
+        "h72": {
+          "ig_carousel": {
+            "capturedAt": "2027-01-01T00:01:52.412Z",
+            "ageHours": 64.2,
+            "status": "ok",
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://www.instagram.com/p/DhhkvdABXm6/",
+            "reach": 0,
+            "saved": 0,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2027-01-01T00:01:52.665Z",
+            "ageHours": 64.2,
             "status": "ok",
             "reactions": 0,
             "comments": 1,
@@ -20186,10 +20966,10 @@
           "likes": 0,
           "comments": 1,
           "permalink": "https://www.instagram.com/p/Dhkyrp8paXa/",
-          "reach": 1,
+          "reach": 2,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.264Z"
+          "updatedAt": "2027-01-01T00:01:49.267Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -20197,10 +20977,33 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122127954783489140/posts/122129581149489140",
-          "updatedAt": "2026-12-31T00:21:17.843Z"
+          "updatedAt": "2027-01-01T00:01:50.415Z"
         }
       },
-      "checkpoints": {}
+      "checkpoints": {
+        "h24": {
+          "ig_carousel": {
+            "capturedAt": "2027-01-01T00:01:49.267Z",
+            "ageHours": 34.3,
+            "status": "ok",
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://www.instagram.com/p/Dhkyrp8paXa/",
+            "reach": 2,
+            "saved": 0,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2027-01-01T00:01:50.415Z",
+            "ageHours": 34.3,
+            "status": "ok",
+            "reactions": 0,
+            "comments": 1,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/122127954783489140/posts/122129581149489140"
+          }
+        }
+      }
     },
     "telugu:s_be212f15": {
       "key": "telugu:s_be212f15",
@@ -20244,10 +21047,10 @@
           "likes": 0,
           "comments": 1,
           "permalink": "https://www.instagram.com/p/DhjgR7rjAG6/",
-          "reach": 1,
+          "reach": 2,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:16.273Z"
+          "updatedAt": "2027-01-01T00:01:49.271Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -20255,7 +21058,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122127954783489140/posts/122129467095489140",
-          "updatedAt": "2026-12-31T00:21:17.843Z"
+          "updatedAt": "2027-01-01T00:01:50.415Z"
         }
       },
       "checkpoints": {
@@ -20328,7 +21131,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:18.918Z"
+          "updatedAt": "2027-01-01T00:01:52.425Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -20336,10 +21139,33 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122145983319455582",
-          "updatedAt": "2026-12-31T00:21:19.457Z"
+          "updatedAt": "2027-01-01T00:01:52.665Z"
         }
       },
-      "checkpoints": {}
+      "checkpoints": {
+        "h24": {
+          "ig_carousel": {
+            "capturedAt": "2027-01-01T00:01:52.425Z",
+            "ageHours": 34.2,
+            "status": "ok",
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://www.instagram.com/p/DhkyvmEBC0n/",
+            "reach": 0,
+            "saved": 0,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2027-01-01T00:01:52.665Z",
+            "ageHours": 34.2,
+            "status": "ok",
+            "reactions": 0,
+            "comments": 1,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/122143785327455582/posts/122145983319455582"
+          }
+        }
+      }
     },
     "india:s_f9a6df40": {
       "key": "india:s_f9a6df40",
@@ -20386,7 +21212,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:18.964Z"
+          "updatedAt": "2027-01-01T00:01:52.516Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -20394,10 +21220,33 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122145920103455582",
-          "updatedAt": "2026-12-31T00:21:19.457Z"
+          "updatedAt": "2027-01-01T00:01:52.665Z"
         }
       },
-      "checkpoints": {}
+      "checkpoints": {
+        "h24": {
+          "ig_carousel": {
+            "capturedAt": "2027-01-01T00:01:52.516Z",
+            "ageHours": 39.3,
+            "status": "ok",
+            "likes": 0,
+            "comments": 0,
+            "permalink": "https://www.instagram.com/p/DhkP03Ch6Al/",
+            "reach": 0,
+            "saved": 0,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2027-01-01T00:01:52.665Z",
+            "ageHours": 39.3,
+            "status": "ok",
+            "reactions": 0,
+            "comments": 1,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/122143785327455582/posts/122145920103455582"
+          }
+        }
+      }
     },
     "india:s_8cfa2dc2": {
       "key": "india:s_8cfa2dc2",
@@ -20444,7 +21293,7 @@
           "reach": 0,
           "saved": 0,
           "shares": 0,
-          "updatedAt": "2026-12-31T00:21:19.072Z"
+          "updatedAt": "2027-01-01T00:01:52.383Z"
         },
         "fb_feed": {
           "status": "ok",
@@ -20452,7 +21301,7 @@
           "comments": 1,
           "shares": 0,
           "permalink": "https://www.facebook.com/122143785327455582/posts/122145837567455582",
-          "updatedAt": "2026-12-31T00:21:19.458Z"
+          "updatedAt": "2027-01-01T00:01:52.665Z"
         }
       },
       "checkpoints": {
@@ -20479,6 +21328,319 @@
           }
         }
       }
+    },
+    "telugu:s_63981ee1": {
+      "key": "telugu:s_63981ee1",
+      "storyId": "s_63981ee1",
+      "channelId": "telugu",
+      "mode": "carousel",
+      "formatType": "carousel",
+      "isIncidentVideo": false,
+      "category": "POLICY",
+      "presetId": "post-001",
+      "geo": "Amaravati, Andhra Pradesh",
+      "regionHint": "andhra-pradesh",
+      "beat": "Farmers & Agri",
+      "audience": "Farmers & Rural Households",
+      "kicker": "POLICY",
+      "sheetLocation": "Amaravati, Andhra Pradesh",
+      "viralityAngle": "SAVABLE_GUIDE",
+      "priority": "2-HIGH",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": null,
+      "title": "ఏపీ రైతు బజార్లలో తక్కువ ధరకే ఉల్లి, టమాటా: రైతుల నుంచి నేరుగా కొనుగోలుకు ఆదేశం",
+      "titleKey": "ఏపీ రైతు బజార్లలో తక్కువ ధరకే ఉల్లి టమాటా రైతుల నుంచి నేరుగా కొనుగోలుకు ",
+      "link": "https://tv9telugu.com/andhra-pradesh/ap-rythu-bazar-update-andhra-pradesh-to-sell-tomatoes-and-onions-at-affordable-prices-under-no-loss-no-profit-policy-1992035.html",
+      "slides": 3,
+      "durationSeconds": 0,
+      "headlineLength": 79,
+      "istHour": 19,
+      "aiUsed": false,
+      "mediaSource": "gemini_editorial",
+      "publishedAt": "2026-12-31T13:46:33.275Z",
+      "publishedAtMs": 1798724793275,
+      "platformIds": {
+        "instagram": "17987129543980414",
+        "facebookPost": "1340993485760400_122129799051489140",
+        "facebookVideo": "",
+        "youtube": ""
+      },
+      "metrics": {
+        "ig_carousel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/p/DhnXetIl6x_/",
+          "reach": 0,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2027-01-01T00:01:49.292Z"
+        },
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 1,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/122127954783489140/posts/122129799051489140",
+          "updatedAt": "2027-01-01T00:01:50.415Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:s_47a38f7a": {
+      "key": "telugu:s_47a38f7a",
+      "storyId": "s_47a38f7a",
+      "channelId": "telugu",
+      "mode": "carousel",
+      "formatType": "carousel",
+      "isIncidentVideo": false,
+      "category": "BREAKING",
+      "presetId": "post-001",
+      "geo": "Hyderabad, Telangana",
+      "regionHint": "telangana",
+      "beat": "Metro & Transport",
+      "audience": "Farmers & Rural Households",
+      "kicker": "BREAKING",
+      "sheetLocation": "Hyderabad, Telangana",
+      "viralityAngle": "SAVABLE_GUIDE",
+      "priority": "1-URGENT",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": null,
+      "title": "హైదరాబాద్‌లో న్యూ ఇయర్ ఆంక్షలు: రాత్రి 11 నుంచి 11 ఫ్లైఓవర్లు బంద్, 1 వరకు మెట్రో",
+      "titleKey": "హైదరాబాద్ లో న్యూ ఇయర్ ఆంక్షలు రాత్రి 11 నుంచి 11 ఫ్లైఓవర్లు బంద్ 1 వరకు",
+      "link": "https://tv9telugu.com/telangana/hyderabad/hyderabad-new-year-2027-traffic-restrictions-check-flyover-closures-traffic-diversions-timings-and-parking-locations-1991992.html",
+      "slides": 3,
+      "durationSeconds": 0,
+      "headlineLength": 81,
+      "istHour": 13,
+      "aiUsed": false,
+      "mediaSource": "gemini_editorial",
+      "publishedAt": "2026-12-31T07:46:30.191Z",
+      "publishedAtMs": 1798703190191,
+      "platformIds": {
+        "instagram": "18256150405309577",
+        "facebookPost": "1340993485760400_122129745105489140",
+        "facebookVideo": "",
+        "youtube": ""
+      },
+      "metrics": {
+        "ig_carousel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/p/DhmuRpKnA-u/",
+          "reach": 2,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2027-01-01T00:01:49.220Z"
+        },
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 1,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/122127954783489140/posts/122129745105489140",
+          "updatedAt": "2027-01-01T00:01:50.415Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "telugu:s_2698ceb4": {
+      "key": "telugu:s_2698ceb4",
+      "storyId": "s_2698ceb4",
+      "channelId": "telugu",
+      "mode": "carousel",
+      "formatType": "carousel",
+      "isIncidentVideo": false,
+      "category": "ALERT",
+      "presetId": "post-001",
+      "geo": "Amaravati, Andhra Pradesh, Andhra Pradesh",
+      "regionHint": "andhra-pradesh",
+      "beat": "Jobs & Exams",
+      "audience": "Farmers & Rural Households",
+      "kicker": "ALERT",
+      "sheetLocation": "Amaravati, Andhra Pradesh",
+      "viralityAngle": "SAVABLE_GUIDE",
+      "priority": "2-HIGH",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": null,
+      "title": "ఏపీ నిరుద్యోగులకు అలర్ట్: 8 రకాల పోస్టులకు ఏపీపీఎస్సీ పరీక్షల షెడ్యూల్ విడుదల!",
+      "titleKey": "ఏపీ నిరుద్యోగులకు అలర్ట్ 8 రకాల పోస్టులకు ఏపీపీఎస్సీ పరీక్షల షెడ్యూల్ వి",
+      "link": "https://www.eenadu.net/telugu-news/andhra-pradesh/appsc-exam-schedule-released-for-8-types-of-posts/1799/126239026",
+      "slides": 3,
+      "durationSeconds": 0,
+      "headlineLength": 78,
+      "istHour": 7,
+      "aiUsed": false,
+      "mediaSource": "gemini_editorial",
+      "publishedAt": "2026-12-31T01:46:35.211Z",
+      "publishedAtMs": 1798681595211,
+      "platformIds": {
+        "instagram": "18115787075246684",
+        "facebookPost": "1340993485760400_122129699325489140",
+        "facebookVideo": "",
+        "youtube": ""
+      },
+      "metrics": {
+        "ig_carousel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/p/DhmFFjOjmNp/",
+          "reach": 2,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2027-01-01T00:01:49.204Z"
+        },
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 1,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/122127954783489140/posts/122129699325489140",
+          "updatedAt": "2027-01-01T00:01:50.415Z"
+        }
+      },
+      "checkpoints": {
+        "h24": {
+          "ig_carousel": {
+            "capturedAt": "2027-01-01T00:01:49.204Z",
+            "ageHours": 22.3,
+            "status": "ok",
+            "likes": 0,
+            "comments": 1,
+            "permalink": "https://www.instagram.com/p/DhmFFjOjmNp/",
+            "reach": 2,
+            "saved": 0,
+            "shares": 0
+          },
+          "fb_feed": {
+            "capturedAt": "2027-01-01T00:01:50.415Z",
+            "ageHours": 22.3,
+            "status": "ok",
+            "reactions": 0,
+            "comments": 1,
+            "shares": 0,
+            "permalink": "https://www.facebook.com/122127954783489140/posts/122129699325489140"
+          }
+        }
+      }
+    },
+    "india:s_8a43f3ea": {
+      "key": "india:s_8a43f3ea",
+      "storyId": "s_8a43f3ea",
+      "channelId": "india",
+      "mode": "carousel",
+      "formatType": "carousel",
+      "isIncidentVideo": false,
+      "category": "POLICY",
+      "presetId": "post-001",
+      "geo": "New Delhi, Delhi",
+      "regionHint": "telangana",
+      "beat": "Economy & Markets",
+      "audience": "Investors, Taxpayers & Savers",
+      "kicker": "POLICY",
+      "sheetLocation": "New Delhi",
+      "viralityAngle": "SAVABLE_GUIDE",
+      "priority": "2-HIGH",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": null,
+      "title": "CBDT Extends FAST-DS 2026 Deadline to Jan 31: ₹22,000 Cr+ Foreign Assets Filed",
+      "titleKey": "cbdt extends fast ds 2026 deadline to jan 31 22 000 cr foreign assets fi",
+      "link": "https://www.business-standard.com/finance/personal-finance/fast-ds-2026-foreign-asset-disclosure-deadline-extended-to-january-31-126123100563_1.html",
+      "slides": 3,
+      "durationSeconds": 0,
+      "headlineLength": 78,
+      "istHour": 19,
+      "aiUsed": false,
+      "mediaSource": "gemini_editorial",
+      "publishedAt": "2026-12-31T13:46:59.436Z",
+      "publishedAtMs": 1798724819436,
+      "platformIds": {
+        "instagram": "18128339756085542",
+        "facebookPost": "1298533613339134_122146282773455582",
+        "facebookVideo": "",
+        "youtube": ""
+      },
+      "metrics": {
+        "ig_carousel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 1,
+          "permalink": "https://www.instagram.com/p/DhnXinQBON_/",
+          "reach": 0,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2027-01-01T00:01:52.367Z"
+        },
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 1,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/122143785327455582/posts/122146282773455582",
+          "updatedAt": "2027-01-01T00:01:52.665Z"
+        }
+      },
+      "checkpoints": {}
+    },
+    "india:s_e9ce8818": {
+      "key": "india:s_e9ce8818",
+      "storyId": "s_e9ce8818",
+      "channelId": "india",
+      "mode": "carousel",
+      "formatType": "carousel",
+      "isIncidentVideo": false,
+      "category": "BIG STORY",
+      "presetId": "post-001",
+      "geo": "New Delhi, Delhi",
+      "regionHint": "telangana",
+      "beat": "Policy & Parliament",
+      "audience": "Local Residents & Commuters",
+      "kicker": "BIG STORY",
+      "sheetLocation": "New Delhi",
+      "viralityAngle": "SAVABLE_GUIDE",
+      "priority": "1-URGENT",
+      "formatTarget": "CAROUSEL_ONLY",
+      "abVariant": null,
+      "title": "Centre Forms Delimitation Commission: Ex-SC Judge to Head 2-Year Seat Redraw",
+      "titleKey": "centre forms delimitation commission ex sc judge to head 2 year seat red",
+      "link": "https://indianexpress.com/article/india/delimitation-commission-panel-satish-chandra-sharma-head-gyanesh-kumar-member-women-reservation-11027569/",
+      "slides": 3,
+      "durationSeconds": 0,
+      "headlineLength": 76,
+      "istHour": 13,
+      "aiUsed": false,
+      "mediaSource": "gemini_editorial",
+      "publishedAt": "2026-12-31T07:46:55.856Z",
+      "publishedAtMs": 1798703215856,
+      "platformIds": {
+        "instagram": "18152279308577905",
+        "facebookPost": "1298533613339134_122146229949455582",
+        "facebookVideo": "",
+        "youtube": ""
+      },
+      "metrics": {
+        "ig_carousel": {
+          "status": "ok",
+          "likes": 0,
+          "comments": 0,
+          "permalink": "https://www.instagram.com/p/DhmuVTcwfpq/",
+          "reach": 0,
+          "saved": 0,
+          "shares": 0,
+          "updatedAt": "2027-01-01T00:01:52.441Z"
+        },
+        "fb_feed": {
+          "status": "ok",
+          "reactions": 0,
+          "comments": 1,
+          "shares": 0,
+          "permalink": "https://www.facebook.com/122143785327455582/posts/122146229949455582",
+          "updatedAt": "2027-01-01T00:01:52.665Z"
+        }
+      },
+      "checkpoints": {}
     }
   }
 }
